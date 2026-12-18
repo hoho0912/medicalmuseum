@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.51",
-  "version": "1.0.51",
-  "generatedAt": "2026-12-18T10:20:43+09:00",
+  "editionCode": "DAU-3D-v1.0.52",
+  "version": "1.0.52",
+  "generatedAt": "2026-12-19T05:40:15+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 565,
-  "totalBytes": 166871637,
+  "fileCount": 570,
+  "totalBytes": 173942676,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -72,6 +72,11 @@
       "sha256": "d0d64883063d632819095275abf659d6e2accf350e6b9c680ab1676ffee52593"
     },
     {
+      "path": "blender/build_houses_1913.py",
+      "bytes": 15399,
+      "sha256": "5c2bc7058628b1905ebceac25dd76288486d0125fca17087b4181fb9db86944d"
+    },
+    {
       "path": "blender/build_landmarks.py",
       "bytes": 69311,
       "sha256": "fcbc0e511dfca46c326220607683b88ce730207db8f9acfc0e12a28390fa9c2b"
@@ -123,8 +128,8 @@
     },
     {
       "path": "scripts/apply_years_and_grades.py",
-      "bytes": 7511,
-      "sha256": "fcefca651fd67fa0ce0f977982e0214dc7211712aa22e263b10d450750343255"
+      "bytes": 9267,
+      "sha256": "c298ff9a346b98677b7add238207976d38d61fb10b35fe84772307deab116b82"
     },
     {
       "path": "scripts/auto_matcher.py",
@@ -148,8 +153,8 @@
     },
     {
       "path": "scripts/build_contents_data.py",
-      "bytes": 14446,
-      "sha256": "ec296f8d2119111df8ac59e502e30df200794a346d95a1400b9d2ffa8ac6d80b"
+      "bytes": 15285,
+      "sha256": "d254b2d505a1a2e029c00268b840d50a4789e00e9ac8c25c72ae2dfd43b29974"
     },
     {
       "path": "scripts/build_era_source_table.py",
@@ -160,6 +165,11 @@
       "path": "scripts/build_geodata.py",
       "bytes": 60597,
       "sha256": "44dcec06ee28a031abac13bd240eb183d7734b30e2f1a0113e942886e3341f55"
+    },
+    {
+      "path": "scripts/build_houses_1913.py",
+      "bytes": 39795,
+      "sha256": "b4f1022f4c28c0ca6740060d64cbd5374e535edece74f53f9a197e8feb489620"
     },
     {
       "path": "scripts/build_madeungsan_1906_overlay.py",
@@ -178,8 +188,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 72445,
-      "sha256": "7b21f035d4aa276d9d647f8aa9100ba4fd59b3fbf854cc5719849bff561e57aa"
+      "bytes": 73496,
+      "sha256": "ca5d58b8264ca8668cdeeb2d02caaf17b36b29442e69d7c455b88dca4f21c43a"
     },
     {
       "path": "scripts/check_after_change.py",
@@ -323,8 +333,8 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 132343,
-      "sha256": "47f780f557ffd41544c8fb503a5d7f3a201d42301d39f120b8649ae34be7f034"
+      "bytes": 132419,
+      "sha256": "65d36112fc9ab7b67e40c11cdffce7db6b26547b0968b416414a1f7482a2e790"
     },
     {
       "path": "viewer/assets/contents/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
@@ -837,6 +847,11 @@
       "sha256": "17e318cb91668893464caf0c2fe8045daada633eb7d8586cdf2673037d8e5df1"
     },
     {
+      "path": "viewer/assets/maps/overlay_contours_1922.png",
+      "bytes": 377382,
+      "sha256": "585f2fffd0a821cb7d201ef55c3dff9da73455518bbd4253337f42032765c73b"
+    },
+    {
       "path": "viewer/assets/models/annex_east.glb",
       "bytes": 117984,
       "sha256": "c450dcf9bd81b84792dd6c4310da029861cbb64bf24c53241fe2356822b98bee"
@@ -865,6 +880,11 @@
       "path": "viewer/assets/models/colonial_residence.glb",
       "bytes": 25224,
       "sha256": "c0d80750928d2d68f7d5acbd007e09c9402686c1ae4584a652ad5417e6b7d261"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e2_00.glb",
+      "bytes": 5796152,
+      "sha256": "1ead3d2c185f187b9613ff5ea0624ad4e3b08d2f5b19fe6c52aefe4581dafe88"
     },
     {
       "path": "viewer/assets/models/context_pack_e45_00.glb",
@@ -1143,8 +1163,8 @@
     },
     {
       "path": "viewer/assets/models/manifest.json",
-      "bytes": 3103697,
-      "sha256": "e2bd749f8baef13ed1380b49957e3613f3796f33d9a775a52552ab3f677a2f4a"
+      "bytes": 3331857,
+      "sha256": "fe486fe7f84a24777bcbb1383639826729be114bf6c330f3a526c168c9b892cf"
     },
     {
       "path": "viewer/assets/models/med_dorm.glb",
@@ -2583,13 +2603,13 @@
     },
     {
       "path": "viewer/data/building_years.csv",
-      "bytes": 75757,
-      "sha256": "1b93404bea0762ab3bc49b6d696f8891f716efb0c4714814462e68b187a1a6ab"
+      "bytes": 78701,
+      "sha256": "c2f86d5dd14e5fc511a551a1f96ca128425b51aa21a5af705c271252b10ee02f"
     },
     {
       "path": "viewer/data/buildings.json",
-      "bytes": 5163418,
-      "sha256": "3d3a1111b423e7c4a7fbf4bfa6d4c55b9c216d21c6ac34ab7d4c789e8debb4cc"
+      "bytes": 5566068,
+      "sha256": "90242438de7c38f48c737f282822664590180dbcb93acf05c670ce94b75090a4"
     },
     {
       "path": "viewer/data/contents.json",
@@ -2620,6 +2640,11 @@
       "path": "viewer/data/glb_plinth_baselines.json",
       "bytes": 341160,
       "sha256": "92d15b11c953488dd815e99d034c764eebf1e45f5c0772b965ee8a8883ce4743"
+    },
+    {
+      "path": "viewer/data/houses_1913.json",
+      "bytes": 202044,
+      "sha256": "69434384501b2a9b705196644b1257e9e0c475194cf283196d60ebb05b656d0f"
     },
     {
       "path": "viewer/data/landmarks_3d.json",
@@ -2684,12 +2709,12 @@
     {
       "path": "viewer/index.html",
       "bytes": 34589,
-      "sha256": "e8e22d1e314ca062f22fcaccfee3afef17c90e0261d7d38ec525cc402610d4db"
+      "sha256": "8cb4ad9dc4fab9e71f44b3d206e0593bb919fdd33145cc77b928025adfe55580"
     },
     {
       "path": "viewer/js/app.js",
-      "bytes": 266535,
-      "sha256": "42a2cc12f9e85d3baf86d47200b44c1bc32f735183aec35d723f7c7ca852a5d4"
+      "bytes": 269326,
+      "sha256": "c4e54c4db96875df48bc012ee94bf935797718aa1ee0abf945857763545bd66a"
     },
     {
       "path": "viewer/js/buildings.js",

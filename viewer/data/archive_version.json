@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.51판 (Edition 1.0.51 · Build 2026.12.18)",
-  "version": "1.0.51",
-  "editionCode": "DAU-3D-v1.0.51",
-  "releasedAt": "2026-12-18T10:20:43+09:00",
+  "edition": "제1.0.52판 (Edition 1.0.52 · Build 2026.12.19)",
+  "version": "1.0.52",
+  "editionCode": "DAU-3D-v1.0.52",
+  "releasedAt": "2026-12-19T05:40:15+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -41,15 +41,25 @@
       0.22,
       24.07
     ],
-    "totalBuildings3D": 5318,
-    "blenderGlbModelsMapped": 5318,
-    "uniqueBlenderGlbFiles": 223,
+    "totalBuildings3D": 5669,
+    "blenderGlbModelsMapped": 5669,
+    "uniqueBlenderGlbFiles": 224,
     "calibratedPhotoPresets": 67,
     "landmarks3dPoints": 127,
     "excavationSurveyZones": 16,
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.52",
+      "edition": "제1.0.52판",
+      "date": "2026-12-19",
+      "highlights": [
+        "2기 화면에 전기(1910～1920)·후기(1921～1923)를 가른 근거를 안내 글로 넣음(문화재청 《대한의원본관 실측조사보고서》 2002, 62쪽 표2.2·63쪽). 경성의학전문학교 4동의 준공을 1917년으로 고치고(『京城醫學專門學校一覽』 大正14年판 沿革略), 2·3기 화면의 세부 연도 범위를 연도 대장의 준공·철거 연도에서 계산함",
+        "2기 전기 화면에 1913 지적원도 「垈」 필지의 추정 민가 351채(초가·기와·일본식)를 넣음. 참고 주택은 국립중앙박물관 유리건판 7352(1925)·엽서 40105이고, 원본은 blender/context_pack_e2_00.blend. 대학천 물길과 1913 도로를 피해 놓았고, 기와 ㄷ자 집의 지붕은 날개가 이어지게 고침",
+        "0～2기 화면의 등고선 그림을 1922년 추정 등고선(viewer/assets/maps/overlay_contours_1922.png)으로 바꾸고 더 굵고 진하게 그림. 3～7기는 기존 등고선 그림 그대로"
+      ]
+    },
     {
       "version": "1.0.51",
       "edition": "제1.0.51판",
@@ -566,5 +576,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.51.json"
+  "fileManifest": "data/archive_files_v1.0.52.json"
 }

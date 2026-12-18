@@ -15,6 +15,7 @@ blender/*.blend
 !blender/central_lab_w.blend
 !blender/charity_ward_sw.blend
 !blender/colonial_residence.blend
+!blender/context_pack_e2_00.blend
 !blender/corridor_e.blend
 !blender/corridor_e_1908.blend
 !blender/corridor_kitchen_1908.blend
@@ -134,3 +135,7 @@ blender/textures_batch*/
 
 # 폴더마다 다른 보관본(T31)을 가리키는 링크
 영희전_조사_*
+
+# 작업일지·지시대장은 git으로 관리하지 않는다(2026-12-18 사용자 말씀)
+작업일지*.md
+지시대장*.md

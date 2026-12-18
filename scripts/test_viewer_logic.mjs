@@ -495,6 +495,7 @@ function testPresetActiveEraTabTransition() {
     };
     const setMapLayer = (m) => { state.mapLayer = m; };
     const syncTerrainForCurrentState = () => {};
+    const syncContourLayerForEra = () => {};
     const syncMapEraHint = () => {};
     const syncDaehanPlazaPosition = () => {};
     const populatePnpLandmarkSelect = () => {};
@@ -913,7 +914,7 @@ function testEra2SubPeriodTerrain() {
     };
     const setMapLayer = (m) => { state.mapLayer = m; };
     const noop = () => {};
-    const syncTerrainForCurrentState = noop, syncMapEraHint = noop, syncDaehanPlazaPosition = noop, syncPresetCompareButtons = noop,
+    const syncContourLayerForEra = noop, syncTerrainForCurrentState = noop, syncMapEraHint = noop, syncDaehanPlazaPosition = noop, syncPresetCompareButtons = noop,
       populatePnpLandmarkSelect = noop, buildPnp3DAnchors = noop, ensureEraModelsLoaded = noop;
     let syncEraSubBarsRef = null;
     const updateEraVisibility = () => syncEraSubBarsRef();

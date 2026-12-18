@@ -2,7 +2,7 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 105,
+  "modelCount": 106,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
@@ -45,6 +45,14 @@
       "originScript": "blender/build_era23_complete.py",
       "protectedInBatch": false,
       "glbSha256": "c0d80750928d2d68f7d5acbd007e09c9402686c1ae4584a652ad5417e6b7d261"
+    },
+    "context_pack_e2_00": {
+      "blend": "blender/context_pack_e2_00.blend",
+      "glb": "viewer/assets/models/context_pack_e2_00.glb",
+      "originScript": "blender/build_houses_1913.py",
+      "protectedInBatch": false,
+      "glbSha256": "1ead3d2c185f187b9613ff5ea0624ad4e3b08d2f5b19fe6c52aefe4581dafe88",
+      "lastInstalledAt": "2026-12-19 05:34:43"
     },
     "corridor_e": {
       "blend": "blender/corridor_e.blend",

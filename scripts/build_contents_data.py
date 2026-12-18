@@ -72,7 +72,16 @@ SAME_AS_PRESET = {
     "kr_media_snuh_1908_rear_wards_original": "preset_1908_rear_wards",
 }
 
-EXTRA_IMG = os.path.join(ROOT, "sources/contents_images")
+# 작업 폴더를 지운 뒤 콘텐츠 원본은 외장 디스크 T31에 보관했다(2026-12-18). 저장소에 없으면 보관본을 쓴다.
+T31_BACKUP = "/Volumes/T31/daehan_uiwon_보관_20261218/orca/workspaces/daehan_uiwon"
+
+
+def first_dir(*paths):
+    return next((p for p in paths if os.path.isdir(p)), paths[0])
+
+
+EXTRA_IMG = first_dir(os.path.join(ROOT, "sources/contents_images"),
+                      os.path.join(T31_BACKUP, "지도수정작업/sources/contents_images"))
 OUT_TXT = os.path.join(OUT_IMG, "texts")
 HANGUL = re.compile(r"[가-힣]")
 LETTER = re.compile(r"[가-힣぀-ヿ一-鿿々A-Za-z]")
@@ -178,8 +187,16 @@ def add_image(full, stem, wanted):
 
 
 def default_source():
-    sibling = os.path.join(os.path.dirname(ROOT), "콘텐츠-수집", "contents")
-    return sibling if os.path.isdir(sibling) else os.path.join(ROOT, "contents")
+    # 통합 목록 판이 가장 높은 곳을 쓴다: 옆 작업 폴더, T31 보관본, 저장소 안 contents/
+    cands = [os.path.join(os.path.dirname(ROOT), "콘텐츠-수집", "contents"),
+             os.path.join(T31_BACKUP, "콘텐츠-수집", "contents"),
+             os.path.join(ROOT, "contents")]
+    def ver(d):
+        try:
+            return tuple(int(x) for x in json.load(open(os.path.join(d, "manifest_combined.json"), encoding="utf-8"))["collectionVersion"].split("."))
+        except Exception:
+            return (-1,)
+    return max(cands, key=ver)
 
 
 def main():

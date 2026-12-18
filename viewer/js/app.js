@@ -822,6 +822,38 @@ function buildMountainBackdrop() {
   scene.add(mountainGroup);
 }
 
+// 등고선 그림: 0～2기는 1922년 추정 등고선(1922년 경성도 인쇄 높이 27곳 + 2023년 국토지리정보원 1:5,000, out/contour_1922_20261218),
+// 3～7기는 기존 overlay_contours.png. 보이는 방식(투명도·높이)은 같다.
+const contourTexByKey = {};
+function contourTexForEra(era) {
+  const key = (Number.isInteger(era) && era <= 2) ? 'y1922' : 'now';
+  if (!contourTexByKey[key]) {
+    const url = key === 'y1922'
+      ? 'assets/maps/overlay_contours_1922.png?v=2026-12-18-1922est-b'
+      : 'assets/maps/overlay_contours.png?v=2026-12-16-v1044';
+    const t = texLoader.load(url);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    contourTexByKey[key] = t;
+  }
+  return contourTexByKey[key];
+}
+// 0～2기 1922년 등고선은 지형을 알아보기 쉽게 같은 진하기 막대 값의 2.2배로 보인다(최대 1).
+const CONTOUR_1922_OPACITY_GAIN = 2.2;
+function contourOpacityForEra(era = state.era) {
+  const gain = (Number.isInteger(era) && era <= 2) ? CONTOUR_1922_OPACITY_GAIN : 1.0;
+  return Math.min(1, state.contourAlpha * gain);
+}
+function syncContourLayerForEra() {
+  if (!contourMesh) return;
+  const t = contourTexForEra(state.era);
+  if (contourMesh.material.map !== t) {
+    contourMesh.material.map = t;
+    contourMesh.material.needsUpdate = true;
+  }
+  contourMesh.material.opacity = contourOpacityForEra();
+}
+
 function buildTerrain() {
   const { x_min, x_max, z_min, z_max } = demData.bounds_m;
   const wM = x_max - x_min;
@@ -845,10 +877,11 @@ function buildTerrain() {
   const cTex = texLoader.load('assets/maps/overlay_contours.png?v=2026-12-16-v1044');
   cTex.colorSpace = THREE.SRGBColorSpace;
   cTex.anisotropy = 8;
+  contourTexByKey.now = cTex;
   const contourMat = new THREE.MeshBasicMaterial({
-    map: cTex,
+    map: contourTexForEra(state.era),
     transparent: true,
-    opacity: state.contourAlpha,
+    opacity: contourOpacityForEra(),
     depthWrite: false,
   });
   contourMesh = new THREE.Mesh(terrainGeom, contourMat);
@@ -875,6 +908,8 @@ function applyTerrainExaggeration() {
 }
 
 const ERA0_GUIDE_HTML = '<strong>0기 (1906 대한의원 착공 이전 · 마등산·함춘원):</strong> 광무 10년(1906) 7월 한성부 기수 김한표가 축척 1:1,200으로 측도한 《마등산실형도(馬登山實形圖)》(한국학중앙연구원 장서각 RD04549)를 창경궁 궁장·함춘원·영희전·신작로 기준점 7점 유사변환으로 정합해 표시합니다. 대한의원 착공(1907) 이전의 함춘원(含春苑)·마등산(馬登山)·책응소(策應所)·관유 원야·민유 경지 분포와 창경궁·영희전 기존 전각을 대조할 수 있습니다. <span class="era-quote-cite">(3D 지형 높이는 원도에 표고 수치 등고선이 없어 1기 1908~1910 원지형 기반 격자를 함께 사용합니다)</span>';
+
+const ERA2_GUIDE_HTML = '<strong>2기 (1910–1923 조선총독부의원 확장) · 전기 1910–1920 / 후기 1921–1923 구분 근거:</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1921. 외래진료소 신축 착수」 · 「1924. 2. 보통 외래진료소 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62쪽 〈표2.2〉 대한의원 관련 주요 건축일지)</span> · 「1921년에는 본관 남서측으로 외래진료소를 착수하기 시작하여, 1924년 2월 완공을 보았다.」 <span class="era-quote-cite">(같은 보고서 63쪽)</span><br/>이 뷰어는 1921년 외래진료소 신축 착수를 경계로 1910～1920년을 전기(바탕 지도 1913 연건·원남·동숭 지적원도, 대표 연도 1916), 1921～1923년을 후기(바탕 지도 1922 조선총독부 경성도, 대표 연도 1922)로 나눕니다. 외래진료소가 완공된 1924년부터는 3기입니다.';
 
 const ERA4_GUIDE_HTML = '<strong>4기 (1946–1967 서울대 의대 부속병원):</strong> 「1946년 8월 22일 \'국립서울대학교 설립에 관한 법령\'에 의거하여 서울대학교 의학부와 경성의학전문학교가 통합, 국립서울대학교 의과대학이 출범하였다. 이에 따라 경성대학 의학부 부속병원(연건동)은 제1부속병원으로, 경성의학전문학교 부속병원은 제2부속병원으로 새로이 출범하였다.」 · 「종전 후 서울대학교 의과대학 및 부속병원은 미네소타 프로젝트, UNKRA, China Medical Board(미국 록펠러 재단) 등 선진국의 원조 및 기술지원과 내외의 학문적 열정을 바탕으로 눈부신 발전을 거듭하였다. 이후 6.25동란 시 피해를 입어 개수하였으나, 창호와 천장, 난간 등은 원래의 모습을 그대로 지니고 있어, 복구되면서 서울에서의 중추적 종합병원으로서의 기능을 하게 되었다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span> · 「건평6백여평의 4층콘크리트 본관을 짓게된것이다… 제2호관(학생관)을 가교사(음대가 쓰던)자리에다신축… 다시 제3관을신축… 서울대학교 생약연구소의 청사가 바로 잇대어지어져서」 <span class="era-quote-cite">(《경향신문》 1974.4.9 4면)</span>';
 
@@ -2399,10 +2434,11 @@ function updateEraVisibility() {
   const eraCtxNote = document.getElementById('era-context-note');
   const eraPrimaryQuote = document.getElementById('era-primary-quote');
   const eraCtxSub = document.getElementById('era-context-subnote');
-  const hasPrimaryQuote = state.era === 0 || state.era === 4 || state.era === 5 || state.era === 6;
+  const hasPrimaryQuote = state.era === 0 || state.era === 2 || state.era === 4 || state.era === 5 || state.era === 6;
   const showSubNote = Boolean(state.showContext && state.era >= 4);
   if (eraPrimaryQuote) {
     if (state.era === 0) eraPrimaryQuote.innerHTML = ERA0_GUIDE_HTML;
+    else if (state.era === 2) eraPrimaryQuote.innerHTML = ERA2_GUIDE_HTML;
     else if (state.era === 4) eraPrimaryQuote.innerHTML = ERA4_GUIDE_HTML;
     else if (state.era === 5) eraPrimaryQuote.innerHTML = ERA5_GUIDE_HTML;
     else if (state.era === 6) eraPrimaryQuote.innerHTML = ERA6_GUIDE_HTML;
@@ -2549,7 +2585,8 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
       ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')} — ${escapeHtml(b.yearVerifiedBy || '')})</span><br/><strong>나오는 시대:</strong> ${escapeHtml(b.erasFrom === '연도' ? '연도에서 계산' : (b.erasFrom || '손으로 적음'))}`
       : '<br/><strong>연도:</strong> 연도 대장에 없음 (나오는 시대는 손으로 적은 값)')
     + '</div>';
-  const ctxHint = b.category === 'context'
+  // 1913 지적원도 추정 민가(h1913_)는 OSM 윤곽으로 만든 건물이 아니므로 이 안내를 붙이지 않는다
+  const ctxHint = (b.category === 'context' && !String(b.id).startsWith('h1913_'))
     ? '<div class="map-era-hint">참고: 준공 연도 기록을 확인하지 못한 외곽 주변 건물은 OSM 평면·위성 높이 기반 매스 참고 표시입니다.</div>'
     : '';
   const demolishQuoteHtml = ((b.eras.includes(3) || b.eras.includes(4) || b.eras.includes(5)) && !b.eras.includes(6))
@@ -3195,6 +3232,7 @@ function setEra(eraNum) {
       state.photoCompareMode = 'custom';
     }
   }
+  syncContourLayerForEra();
   // 연도·시대가 바뀌어 땅 높이가 달라질 때만 땅·건물·나무·길을 다시 놓는다
   syncTerrainForCurrentState();
   document.querySelectorAll('.era-btn').forEach((b) => {
@@ -5220,7 +5258,7 @@ function wireUI(mats) {
   document.getElementById('rng-contour').addEventListener('input', (e) => {
     state.contourAlpha = parseFloat(e.target.value);
     document.getElementById('val-contour').textContent = `${Math.round(state.contourAlpha * 100)}%`;
-    contourMesh.material.opacity = state.contourAlpha;
+    contourMesh.material.opacity = contourOpacityForEra();
   });
 
   document.getElementById('chk-labels').addEventListener('change', (e) => {

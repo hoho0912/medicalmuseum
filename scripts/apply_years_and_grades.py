@@ -52,6 +52,7 @@ GRADE_BY_PREFIX = {
     "1989 정사영상": "윤곽",
     "1968 시가도": "윤곽",
     "1968 시가도 윤곽 기반 단순 매스": "윤곽",
+    "1913 지적원도 대지 추정 민가": "추정",  # scripts/build_houses_1913.py (2026-12-18)
 }
 GRADE_TEXT = {
     "실측": "실측도면·3차원 모델링 자료가 있음",
@@ -96,6 +97,20 @@ def eras_from_years(built, demolished, eras):
     return out
 
 
+# 세부 연도가 있는 시대(2기 1916·1922, 3기 1928·1936 — viewer/js/app.js 의 ERA_SUB_YEARS).
+# 준공·철거 연도가 시대 안에 들면 그 시대 화면의 세부 연도 칸(eraYearRange)도 연도에서 계산한다(2026-12-18).
+SUB_YEAR_ERAS = (2, 3)
+
+
+def era_year_range(built, demolished, start, end):
+    """그 시대 안에서 건물이 서 있던 연도 범위. 시대 전체이면 None."""
+    y0 = built if (built is not None and built > start) else start
+    y1 = (demolished - 1) if (demolished is not None and demolished - 1 < end) else end
+    if y0 == start and y1 == end:
+        return None
+    return [y0, y1]
+
+
 def source_prefix(source):
     return re.split(r"[—(:·]", str(source or ""))[0].strip()
 
@@ -130,6 +145,22 @@ def apply(buildings, manifest_models, years, eras):
                 changes.append((b["id"], b["name"], sorted(b["eras"]), calc, row["built_text"]))
                 b["eras"] = calc
             b["erasFrom"] = "연도"
+            for num, start, end in eras:
+                if num not in SUB_YEAR_ERAS or num not in b["eras"]:
+                    continue
+                rng = era_year_range(built, demolished, start, end)
+                cur = (b.get("eraYearRange") or {}).get(str(num))
+                if rng is None:
+                    # 연도를 고쳐 시대 전체가 되면 앞서 적힌 범위를 지운다(남겨 두면 화면에서 계속 숨는다)
+                    if cur is not None:
+                        changes.append((b["id"], b["name"], f"{num}기 세부 연도 {cur}", None, row["built_text"]))
+                        del b["eraYearRange"][str(num)]
+                        if not b["eraYearRange"]:
+                            del b["eraYearRange"]
+                    continue
+                if cur != rng:
+                    changes.append((b["id"], b["name"], f"{num}기 세부 연도 {cur}", rng, row["built_text"]))
+                    b.setdefault("eraYearRange", {})[str(num)] = rng
         else:
             b["erasFrom"] = "손으로 적음: " + (row["keep_reason"] or "eras_rule=keep")
     return buildings, changes

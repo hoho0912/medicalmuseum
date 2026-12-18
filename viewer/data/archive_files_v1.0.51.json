@@ -1,0 +1,2835 @@
+{
+  "editionCode": "DAU-3D-v1.0.51",
+  "version": "1.0.51",
+  "generatedAt": "2026-12-18T10:20:43+09:00",
+  "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
+  "fileCount": 565,
+  "totalBytes": 166871637,
+  "files": [
+    {
+      "path": "blender/arch_lib.py",
+      "bytes": 39137,
+      "sha256": "9d7242c71471e292c2f87ae8657d799ed38f9a0df2adfd2d4150cdff64c555e3"
+    },
+    {
+      "path": "blender/build_annexes.py",
+      "bytes": 70751,
+      "sha256": "75d62514e9b19d466749a5169eea251503050ce9fece45f735d6f483da481c7c"
+    },
+    {
+      "path": "blender/build_daehan_landscape.py",
+      "bytes": 37356,
+      "sha256": "590e48e3c8f6f78c7ec9e430618c99d83f44cc7161710f5448e8790b4472c369"
+    },
+    {
+      "path": "blender/build_daehan_main.py",
+      "bytes": 148487,
+      "sha256": "ddbfbfc97b0d0aca22efa1678e0b73d2e424dfc239198f62bc48f9f2da21a963"
+    },
+    {
+      "path": "blender/build_eojaesil_1925.py",
+      "bytes": 2716,
+      "sha256": "8237a19cb63605f6bd4fbeab832f8da7df2b86a6a32e7f93e8c2c4fa5333e39c"
+    },
+    {
+      "path": "blender/build_era12_remaining.py",
+      "bytes": 14499,
+      "sha256": "c521f450076731b99ce5bc3fef71d2771d6309e4a109f5008c53fe627d05d120"
+    },
+    {
+      "path": "blender/build_era1_1908_support.py",
+      "bytes": 74559,
+      "sha256": "ad97c38d269193297966126171784e9d2cab16dcf3528df9cebb304a1b9f9aca"
+    },
+    {
+      "path": "blender/build_era1_1908_wards.py",
+      "bytes": 43134,
+      "sha256": "0f7653e3d20a1f830405ce75dac5417cb82c833ef39af8a8af2629fe328bb10f"
+    },
+    {
+      "path": "blender/build_era23_complete.py",
+      "bytes": 26783,
+      "sha256": "29963718dcb9ef68efd6197f3199383a0740b07c5a55a1a53d992308430c211c"
+    },
+    {
+      "path": "blender/build_era23_split.py",
+      "bytes": 42865,
+      "sha256": "40610bb894e3fc35f6516f418ce98e33ed37aaa42b95ab00d7ff551d1d4babd9"
+    },
+    {
+      "path": "blender/build_era45_all.py",
+      "bytes": 27624,
+      "sha256": "85f95424e6e28bcea6b30c3667ecad1b68734cc3e563bcfdfc08e2b9443f7328"
+    },
+    {
+      "path": "blender/build_era45_wards.py",
+      "bytes": 31417,
+      "sha256": "1a012288b82761ea40c09c74d3c2a49dfc23aebb213b5c168cf554662c9e5001"
+    },
+    {
+      "path": "blender/build_hospital_and_univ.py",
+      "bytes": 67272,
+      "sha256": "d0d64883063d632819095275abf659d6e2accf350e6b9c680ab1676ffee52593"
+    },
+    {
+      "path": "blender/build_landmarks.py",
+      "bytes": 69311,
+      "sha256": "fcbc0e511dfca46c326220607683b88ce730207db8f9acfc0e12a28390fa9c2b"
+    },
+    {
+      "path": "blender/build_modern_hospital.py",
+      "bytes": 109374,
+      "sha256": "3d6de385c7ee96f9a2f244bfda53a3e2fb8b41336510bcd445b0ce9449675b6e"
+    },
+    {
+      "path": "blender/build_p2_new5.py",
+      "bytes": 30525,
+      "sha256": "d48ed00f341b6c6283212d223963e3a83fd9fc0966ba68cf634528e6a2342077"
+    },
+    {
+      "path": "blender/build_palaces.py",
+      "bytes": 8650,
+      "sha256": "e2b9376f9b3d31e8d58ee8b227485dc64e083f92c3f9012086f29fbdcd26a2b1"
+    },
+    {
+      "path": "blender/build_palaces_extra.py",
+      "bytes": 15000,
+      "sha256": "8cada35cdeed103fa0a9ef788a2f40272dc783c01ab966f3e59bfe3ab1e01e86"
+    },
+    {
+      "path": "blender/build_yeonghuijeon_precinct.py",
+      "bytes": 120936,
+      "sha256": "e4f3850b9c18974f25261713939706bfb9d1ea4f4be2fe7fb3be917b2c24f29f"
+    },
+    {
+      "path": "blender/finish_yeonghuijeon_1925.py",
+      "bytes": 2522,
+      "sha256": "07ea7c3729ee76c3f89277fe950056c603e035d6431d3021dec99107ad3066c4"
+    },
+    {
+      "path": "blender/generate_modern_textures.py",
+      "bytes": 16286,
+      "sha256": "be8352b3df1a9c1b029eb347ee45b5979d356fa8c5c642219ea9ea7011fd6689"
+    },
+    {
+      "path": "blender/generate_textures.py",
+      "bytes": 21169,
+      "sha256": "f091028e5d542847a4b068b48851f9515eb06066bd82f413e28010e58b4aba48"
+    },
+    {
+      "path": "scripts/apply_pre1978_ground.py",
+      "bytes": 5429,
+      "sha256": "c11564b88587b5ba4dd37cbad70749ed8cb87adfb3927283ab4ab65f319abfe5"
+    },
+    {
+      "path": "scripts/apply_years_and_grades.py",
+      "bytes": 7511,
+      "sha256": "fcefca651fd67fa0ce0f977982e0214dc7211712aa22e263b10d450750343255"
+    },
+    {
+      "path": "scripts/auto_matcher.py",
+      "bytes": 64666,
+      "sha256": "cabc8531ee4d073d98c0533b78e2470cbde1a0bcdb0deb27dc1b83ffac572eb6"
+    },
+    {
+      "path": "scripts/blend_export.py",
+      "bytes": 18003,
+      "sha256": "8366c9ce8a87aa58a8f1309f41400628991bf1276ba7a049b3e2317b4e8d0f03"
+    },
+    {
+      "path": "scripts/blend_look.py",
+      "bytes": 9874,
+      "sha256": "3d9ecc8cf193598c8d726c9f63fb84a17b001ffe5b251cf8f0461b26a256652d"
+    },
+    {
+      "path": "scripts/build_catalog_and_presets.py",
+      "bytes": 172263,
+      "sha256": "52d0fb7e2e23f62f04ada64ccf09411facf3446129d25a1e677f6e482e5223dc"
+    },
+    {
+      "path": "scripts/build_contents_data.py",
+      "bytes": 14446,
+      "sha256": "ec296f8d2119111df8ac59e502e30df200794a346d95a1400b9d2ffa8ac6d80b"
+    },
+    {
+      "path": "scripts/build_era_source_table.py",
+      "bytes": 4224,
+      "sha256": "06172ae31476826a275c637aa8786e0f11a50f9287f0ffc19427552d736ead83"
+    },
+    {
+      "path": "scripts/build_geodata.py",
+      "bytes": 60597,
+      "sha256": "44dcec06ee28a031abac13bd240eb183d7734b30e2f1a0113e942886e3341f55"
+    },
+    {
+      "path": "scripts/build_madeungsan_1906_overlay.py",
+      "bytes": 47656,
+      "sha256": "2c5e1bed51b7924e6bc9d24b6ce6e32ae3cc383a401c8f5cc8ecbdc2b1f4413d"
+    },
+    {
+      "path": "scripts/build_map_spec_table.py",
+      "bytes": 12760,
+      "sha256": "57bab9063c90fe268fc46b2a15070c3105ed41970463088151a1b9894d67160c"
+    },
+    {
+      "path": "scripts/build_terrain_periods.py",
+      "bytes": 17519,
+      "sha256": "25896ac07bdb1b98b7ecb420cf584f8f05d3e09b7728b8b0654f8c635c33fe3b"
+    },
+    {
+      "path": "scripts/build_version_manifest.py",
+      "bytes": 72445,
+      "sha256": "7b21f035d4aa276d9d647f8aa9100ba4fd59b3fbf854cc5719849bff561e57aa"
+    },
+    {
+      "path": "scripts/check_after_change.py",
+      "bytes": 152923,
+      "sha256": "5ce1a500e04952f76e2f858ebb2eb67844f9f94645c91224885f43fc7cb2d3dd"
+    },
+    {
+      "path": "scripts/check_era_consistency.py",
+      "bytes": 3608,
+      "sha256": "7843dc6e1b591d58f0ef437a488e1088c69e2c0dd7d30240b9c46a3bb1dd3681"
+    },
+    {
+      "path": "scripts/check_glb_coplanar.py",
+      "bytes": 14599,
+      "sha256": "5088c36d9004287b119696221011d99ab5ca8fcffe4c3fdd74b890ac4f17abd9"
+    },
+    {
+      "path": "scripts/check_map_overlay.py",
+      "bytes": 26885,
+      "sha256": "d2ea721dd38d5e025f6924190a7734733642a921823d028517018adac711424b"
+    },
+    {
+      "path": "scripts/contents_text_fixes.json",
+      "bytes": 5085,
+      "sha256": "a8c6d705a0df66c7f9f2b705acc184259b2e55e0d6fd9b3476e64b8eea365648"
+    },
+    {
+      "path": "scripts/glb_mesh_snap_helper.cjs",
+      "bytes": 6752,
+      "sha256": "d71f708cc38d26df971cd5f9d6ba70ed3730f54ad8c5636708f7d2602e0330a2"
+    },
+    {
+      "path": "scripts/map_anchor_check.py",
+      "bytes": 24668,
+      "sha256": "f12baf5ff15dea5deb316ff84f59512c83d25fab8d066d652406c518f03d07a8"
+    },
+    {
+      "path": "scripts/map_builders/__init__.py",
+      "bytes": 83,
+      "sha256": "fced39fc20be0f7350dc3001bfdb9c4c0a31ae6a98d604e6525abf8d1b253aa7"
+    },
+    {
+      "path": "scripts/map_builders/base_and_early.py",
+      "bytes": 52059,
+      "sha256": "33e1f9d7306a2ceff92c66631597a2e797d18d63325ba926fdeb3b697b971cfa"
+    },
+    {
+      "path": "scripts/map_builders/era2_3_maps.py",
+      "bytes": 56013,
+      "sha256": "858cb817b23b72e7b84b64e85aede1b7061531b4a98f2f47087f00e9c8a95344"
+    },
+    {
+      "path": "scripts/map_builders/era4_5_maps.py",
+      "bytes": 46836,
+      "sha256": "b5101e5025a542373c47c3e0a894fcddf6f34f7e5592ff4ac52663375d8b7f63"
+    },
+    {
+      "path": "scripts/map_builders/era6_7_maps.py",
+      "bytes": 74766,
+      "sha256": "7730cefa7e56effa5838d3400db947400e858bcfd8385b888198920b97214a86"
+    },
+    {
+      "path": "scripts/map_standards.py",
+      "bytes": 64791,
+      "sha256": "91de7de24d27996c6cd837383559ba73a6e51b55e8a99a332d641baeca07ef6e"
+    },
+    {
+      "path": "scripts/match_photo.py",
+      "bytes": 45794,
+      "sha256": "1e2ee81bca5f4ab6bfb2690ebba0a74da89b254cc16a20fd5834169c9bca5bad"
+    },
+    {
+      "path": "scripts/model_swap.py",
+      "bytes": 33169,
+      "sha256": "7732ce6c5122cafcf798c52fa16f6393056dbf2685617021c7e1f2455caf3037"
+    },
+    {
+      "path": "scripts/optimize_non_context_glbs.py",
+      "bytes": 32523,
+      "sha256": "9514e5da4a22b89d7c825208e2cef490b12cd7611a04df528778cb37b46921a8"
+    },
+    {
+      "path": "scripts/pack_context_glbs.mjs",
+      "bytes": 18933,
+      "sha256": "62cf3518bcbff7dbba8aa5150f80ce3d6585562a491bc2dc66ee3639fa68b337"
+    },
+    {
+      "path": "scripts/photo_height_from_camera.py",
+      "bytes": 4479,
+      "sha256": "9caf79b8d887c3083a2b69e1598175bf23bdea3cf4a0c23fff3a1628361e9f7b"
+    },
+    {
+      "path": "scripts/photo_match_index.npz",
+      "bytes": 1128833,
+      "sha256": "9e50d38f1cd88be8d8452099dfbe79cf6646065c0695c84931c0bb956f6b93fe"
+    },
+    {
+      "path": "scripts/photo_style_solve.py",
+      "bytes": 7651,
+      "sha256": "026ba6254bb5c2f2c12e951c66878835bebd0a8f484528aa80e9bffa6b4455df"
+    },
+    {
+      "path": "scripts/publish_github.py",
+      "bytes": 6452,
+      "sha256": "861813180c93996192026f569c6c904fd6cd7147782744b9a05abb30b2587be1"
+    },
+    {
+      "path": "scripts/qa_zfighting.mjs",
+      "bytes": 9351,
+      "sha256": "de5c58a2c0fe36540898f271b52d6176f2ba295600952b7ed5d9069901010ffb"
+    },
+    {
+      "path": "scripts/realign_presets.py",
+      "bytes": 39641,
+      "sha256": "176782b8f1a4161332bd5b53f1c76bab80b455cb689993e28d9949a57d58d385"
+    },
+    {
+      "path": "scripts/serve_viewer.sh",
+      "bytes": 1172,
+      "sha256": "0bc85a611a2e3097a8d2ebb7de10d744eb833a8a3044358d40270a7df30a971d"
+    },
+    {
+      "path": "scripts/shared_files.py",
+      "bytes": 15332,
+      "sha256": "34db4c2727ac7a2a928f78dbd28d11a687eeb425cf35f66ce442c4482abac91e"
+    },
+    {
+      "path": "scripts/shared_files.txt",
+      "bytes": 695,
+      "sha256": "9a2afcb56aeeb0eca74823f4b96e999f9c647bbdff2eac0b7d7b7a48447c1266"
+    },
+    {
+      "path": "scripts/sync_landmarks_3d.py",
+      "bytes": 12942,
+      "sha256": "deb788208d505a02c4ad43cf969347e58e7b43db006cc5ccebb7773ffe19c6fd"
+    },
+    {
+      "path": "scripts/terrain_loader.py",
+      "bytes": 12516,
+      "sha256": "d002b43398639cd4049aa51792bbec2b0eebe1b8135af2a244e5fd7744d5feda"
+    },
+    {
+      "path": "scripts/test_viewer_logic.mjs",
+      "bytes": 132343,
+      "sha256": "47f780f557ffd41544c8fb503a5d7f3a201d42301d39f120b8649ae34be7f034"
+    },
+    {
+      "path": "viewer/assets/contents/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
+      "bytes": 464572,
+      "sha256": "f3a193e3380053fc1fc1b45a104e0e95b1016ea697122c6d18803e2c8a3b0757"
+    },
+    {
+      "path": "viewer/assets/contents/jp_lit_matano_ashikui_yuki_daehan.jpg",
+      "bytes": 407274,
+      "sha256": "113d20f369407a8aa29ff30adda8f714e5a3702467f17ffe9265df7076b3f752"
+    },
+    {
+      "path": "viewer/assets/contents/jp_lit_yamazaki_nosei_keijo_hosp.jpg",
+      "bytes": 286043,
+      "sha256": "6c08bdede8dbcef40e8d63a2ce5bb8310a43eb328a7787b2c4d007382f5d8ed4"
+    },
+    {
+      "path": "viewer/assets/contents/jp_lit_yanagi_shinto_bi_sister.jpg",
+      "bytes": 174750,
+      "sha256": "e71c03e943a91abc3513863ae3879b269240e859b2c485dd7b8630a872038ee0"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_juntendo_sato_uniform_portrait.jpg",
+      "bytes": 229058,
+      "sha256": "56f5f00145a1bea20e75458504bf87021059a2522a29af054f79d85074e03586"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_naj_ggc_hospital_edict_original.jpg",
+      "bytes": 159476,
+      "sha256": "64a321d6230e1b0c744cce7aad18c604210009b8e006cc69cffb76a635e8ac1a"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_ndl_portrait_sato_susumu.jpg",
+      "bytes": 175019,
+      "sha256": "bc2ac4ac51fef007871bc84de820b81bc509ac4dafac0ece10e8b4887d73e75b"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_ndl_portrait_shiga_kiyoshi.jpg",
+      "bytes": 572007,
+      "sha256": "5f913a9910ed1e611348380481112082fef9d9f9912863f547eef487d7ca5212"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report.jpg",
+      "bytes": 212275,
+      "sha256": "a808044bb63615067e1d7030a63fbccf698cc534853a225ec3d1cfeb602f4d65"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_catalog_ggc_cinema_1936.jpg",
+      "bytes": 217861,
+      "sha256": "02d1dfbea2c8cea9ad5d9e4379531101688e98aee7b0b3c3544f59166bf7c25c"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_illus_sakura_taxi_hosp_front_ad_1933.jpg",
+      "bytes": 300747,
+      "sha256": "f5033255615dd4d6c92cbd7d065dd1000b41dae8649c2904163c8ba80c4d55dd"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_illus_sato_gozo_keijo_medical_ads_1929.jpg",
+      "bytes": 272510,
+      "sha256": "1f2561165767221f4460f97a99f56c62a0f73f8383fe5bf63627254e29049f5c"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_map_ggc_hospital_plan_1923.jpg",
+      "bytes": 277260,
+      "sha256": "1a92ebc5aaef374c90d9d6d26e31bcffea8d949ac6b6b68dbd32bc977fc018a9"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_map_ggc_hospital_plan_1924.jpg",
+      "bytes": 302041,
+      "sha256": "7ade8afeed96e112ab37eeeea255171e87dc6e5fc4bb113aa0c23014aef8c24a"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_map_keijo_bus_birdseye_1940.jpg",
+      "bytes": 360852,
+      "sha256": "17bf03db4387d3025ae8859695df92cd4845a694fef5d9c645c575a5ea6b7468"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_map_keijo_electric_tram_1935.jpg",
+      "bytes": 196177,
+      "sha256": "f44512479b7ede3748065bc4bdd32a7637b7b219de607c2930b53957f9202f3c"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_map_keijo_univ_site_plan_1934.jpg",
+      "bytes": 360290,
+      "sha256": "add4df8791969404ff1db9fcf74d4a350db610a9b9c9534d97256e24e6f4f97d"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_ggc_hosp_interior_1913.jpg",
+      "bytes": 144464,
+      "sha256": "a27580bbb44ef1aa53ac5f3eaa9a9001bc1f1d6c90bf821f6d736833a6806ed0"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_jacar_kyuryo_1912_courtyard.jpg",
+      "bytes": 427073,
+      "sha256": "91d3e9f8fb056bc13b3c24bbba52b757290716c1f2491adb91fffdb780e3211c"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_ndl_keijou_1939_gakuyukai_clubs.jpg",
+      "bytes": 206017,
+      "sha256": "7b4a41c6df01f20daf988477e2cb65d72fcae303ab0cc99f404353c4f292a62d"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_ndl_keijou_1939_gakuyukai_clubs_p2.jpg",
+      "bytes": 202648,
+      "sha256": "66a67562c7dcfbd5b661a16fce282abc8d0e0fc224dd1909beb144f2f4ba97c2"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_ndl_keijou_1939_med_career_table.jpg",
+      "bytes": 231044,
+      "sha256": "39123400bf44239fd7a89e8b75d10fac091572a347ee8bbec5da90c435de79e3"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_ndl_keijou_1939_med_specialists.jpg",
+      "bytes": 221500,
+      "sha256": "45c259940a327cce82679f641a0823bdeb24ff0b7054c4a015965d7578b643ef"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_plate_sato_susumu_bust_biography_1935.jpg",
+      "bytes": 189888,
+      "sha256": "7cd82f6d49adc7f643f674b9c72fe6b9e56afaa8fb9db31926c4bb4f9fa8fd84"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_postcard_fukuoka_keijo_120views_14884.jpg",
+      "bytes": 212724,
+      "sha256": "befec340790920961a2f8e3217239da19f05e623d02037184b47589bd866cd69"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_postcard_fukuoka_keijo_120views_14893.jpg",
+      "bytes": 311813,
+      "sha256": "c80b8dade62e28458ecbaacbdd802337a492c223b041f74bb5f5ae80fbce9ffd"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_song_keijo_univ_prep_1930.jpg",
+      "bytes": 113799,
+      "sha256": "0fee677e6b7b2f0a8b793b3149aab3c49662d0a0384fd5c3cc4bfbeed5468fee"
+    },
+    {
+      "path": "viewer/assets/contents/jp_story_cholera_1919_ggc_quarantine.jpg",
+      "bytes": 138925,
+      "sha256": "3237e86c60cebbba547cc1b1dde074f0ed914734c232afbcdd398e528a430609"
+    },
+    {
+      "path": "viewer/assets/contents/jp_story_kankoku_boeki_daehan_1908.jpg",
+      "bytes": 238707,
+      "sha256": "475f5e3740b2b26d9b805911831430f8212ae6a6bc8797aed40ac3e9d2bf1500"
+    },
+    {
+      "path": "viewer/assets/contents/jp_story_kashida_ggc_psychiatry_1913.jpg",
+      "bytes": 206684,
+      "sha256": "b4e305b6bec3e6279efdabbf78a229b523e24503ebe5641edebacca847d4e095"
+    },
+    {
+      "path": "viewer/assets/contents/jp_story_yamashita_okagebanashi_daehan.jpg",
+      "bytes": 317722,
+      "sha256": "86f214788f5083a8e14589e90704fb72750615ef73b694fb23cc15eca93e5a9e"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_dongeun_1908_rear_postcard.jpg",
+      "bytes": 64101,
+      "sha256": "b1a3b761fd109336123a2ef27251fca7e550289a7c24d20b147ca098f40e7526"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_hangeul_18933_1908_album.jpg",
+      "bytes": 281301,
+      "sha256": "c447d1eee3f61049a7aef7719f5b46368c39e9ad24f0c56c439481d3e8f12125"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_hangeul_18933_1908_album_p3_sports.jpg",
+      "bytes": 249102,
+      "sha256": "9c5b48c88ef65a31c369803b73e0198e516ea444b0fc8f65951f11b815b6f0aa"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_hangeul_18933_1908_album_p4_grad.jpg",
+      "bytes": 245582,
+      "sha256": "2691b675b39b4e2d470c1e167ec11b1501cab8493fc828c93b31f70c17ca62ea"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_nmk_16518_changgyeong_east_glass.jpg",
+      "bytes": 366917,
+      "sha256": "e5792bac3c4a8504de6f483e44169c68ff5101037ff2531bde42e00d0766e6bf"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_ppa_124266_1925_stamp_wide.jpg",
+      "bytes": 429793,
+      "sha256": "c44b4fd58e62bf68322c9406211bab3ccf4817d8dc99c463d7ebfbfe1bebc908"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_sha_80582_1921_wide_panorama.jpg",
+      "bytes": 323308,
+      "sha256": "7bfb7f3d5ae525be46085a2049a76601cb7617d3748ded585f9953891511beea"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1908_opening_postcard_set.jpg",
+      "bytes": 312474,
+      "sha256": "d8e6bef01dd873f2fa816a141d08b3a9092b49a58c184880c7a4a2d475cb9510"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1916_soccer_sw_ne.jpg",
+      "bytes": 107970,
+      "sha256": "13f1dcb71be4d8d90ddf811b807c4438437316b9be61febc24db92aace8c3721"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1927_east_dome_group.jpg",
+      "bytes": 137048,
+      "sha256": "0e077905709bc013b923fddecaa9928703856b5fd44a4eccd4c3e0ecc8df5203"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1927_wide_panorama.jpg",
+      "bytes": 76116,
+      "sha256": "b3db1b1d65ea6670198c9c7025dda1971d5bee2203e7cfb39a7d1a7da735f6c3"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1930_med1_outpatient_steps.jpg",
+      "bytes": 149002,
+      "sha256": "8ccbca1af983533ace66fa15b32ee4c24759f968025bc0fa8e9cbfd3f4f99a2d"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1932_psych_ward.jpg",
+      "bytes": 160978,
+      "sha256": "ab715d242f123c3795dbbedd8db4241ab382f8aba244465b9f6e41d01baa0f7b"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1935_charity_clinic.jpg",
+      "bytes": 179654,
+      "sha256": "1d0ab291506dd0bc153527c9300ea86f68a3569a87693fdd88807ab177d6e700"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1946_urology_portico.jpg",
+      "bytes": 155535,
+      "sha256": "8ecd69f3552053858481359ae643244d2d83a1bfb09019c4ba4a321331bbab21"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1947_nurses_forecourt.jpg",
+      "bytes": 105295,
+      "sha256": "3507826f29ec0587d59599aa4ac0a6e86a6073e93d0307a2db323de547088fb7"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1958_surgery_portico.jpg",
+      "bytes": 131803,
+      "sha256": "30e2f41814645d416e6c28f0124a58913532a6cd00d099a8949b0563b8ae56f1"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1959_intern1_portico.jpg",
+      "bytes": 163818,
+      "sha256": "f02bc0db8005b5d7b416a5faa1f7cc8317e7a4931b189503a91ad9be73b38993"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1959_outpatient_jeep.jpg",
+      "bytes": 121146,
+      "sha256": "75ca42f200a889028437ef40764c4acb5be4b54d4462c234975f9d993d66f2ba"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1970s_old_ward_rooftops.jpg",
+      "bytes": 102242,
+      "sha256": "7dd5a96b4485acee98677a7c0abe5ff0d768c9075676fc3f64b1de73860db988"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1973_clinical_skybridge.jpg",
+      "bytes": 129872,
+      "sha256": "51c64dcfc56d9a3f8bfa572f52e489496f443766f14f8240f21b18c8ac5daa40"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1973_obgyn_newbldg.jpg",
+      "bytes": 130707,
+      "sha256": "792243ec815b06df368919219c0b5b16a71a87eb099a3826421c45bde64db8cb"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_1979_snowy_courtyard.jpg",
+      "bytes": 130278,
+      "sha256": "89e247e332e5cc3a79db4463c9eda26bc5892f655363c64841e3a578bf0b75ee"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_snuh_2000s_west_elevated.jpg",
+      "bytes": 114753,
+      "sha256": "83f8bb1245581c5e18f9141a8d8fad68126d5b0a328f39cc4ba0f30622945946"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_waks_04053_1908_ward_interior.jpg",
+      "bytes": 158299,
+      "sha256": "79a108607abe4107fc64b5b7e8a6eaf8f2cc62f69c1065b3003defb9ef9f654a"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_waks_04053_1908_ward_interior_2.jpg",
+      "bytes": 70114,
+      "sha256": "23b473e6677dd52bef353655c6582958afb7c171dcac813654748a529737b82c"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_waks_04484_east_dome_foreground.jpg",
+      "bytes": 148380,
+      "sha256": "7eca6b1df53e8c00bc5417eeb60d2262375f37ca6e5ce032e7f5b15f266df732"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_waks_04484_east_dome_foreground_2.jpg",
+      "bytes": 64174,
+      "sha256": "0ad5f6a09d0e6bb0c3a09640109583c6d4366b473f58798ee7ce86f4b0c7c65b"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_waks_1274_naksan_overview.jpg",
+      "bytes": 286626,
+      "sha256": "991ec9f511bb15e923621b6df86a9a7b2b3ac111505b3ee9b0af26f392514ae9"
+    },
+    {
+      "path": "viewer/assets/contents/kr_media_waks_1274_naksan_overview_2.jpg",
+      "bytes": 109499,
+      "sha256": "e84f6e0816da543d4af73012ab82a2ec177c7982bd1353ac5f3a4f267d43622e"
+    },
+    {
+      "path": "viewer/assets/contents/texts/01_1892_korean_repository_v1_kyengmokung.txt",
+      "bytes": 1508,
+      "sha256": "1cd5d3b08babd101c3d5d108d15635441d802c61b749fb16649fe1891726ab8b"
+    },
+    {
+      "path": "viewer/assets/contents/texts/02_1895_allen_korean_repository_v2_yungheichun_kyungmohkung.txt",
+      "bytes": 6882,
+      "sha256": "d00b902dec0c6ebfc2a415e90cd867f89b68a83d2a78bb5b550a50e1e3123f7f"
+    },
+    {
+      "path": "viewer/assets/contents/texts/03_1902_gale_ras_hanyang_kyungmokung_yungheuijun.txt",
+      "bytes": 3183,
+      "sha256": "48fefabc88ee301033a99d62d9b07964fb3b62650e85fd22280c423d686640b7"
+    },
+    {
+      "path": "viewer/assets/contents/texts/04_1908_scranton_kmf_v4_taihanuiwon.txt",
+      "bytes": 18617,
+      "sha256": "10b99c861177462c8f1d6fc12f8fa8c367bc1a7946d91a01ddbd416b95cd0029"
+    },
+    {
+      "path": "viewer/assets/contents/texts/05_1908_ladd_in_korea_with_marquis_ito_p331_333.txt",
+      "bytes": 3124,
+      "sha256": "c7f3456bbc70f860640d120df08b2c0b341d477518b346358bad6beac1b30010"
+    },
+    {
+      "path": "viewer/assets/contents/texts/06_1910_far_eastern_review_taihan_hospital.txt",
+      "bytes": 2160,
+      "sha256": "9ab341a8380df46e42f4c897fefbe636a1e88f8ba1be6043ddb3133fd642cec2"
+    },
+    {
+      "path": "viewer/assets/contents/texts/07_1913_kmf_v9_government_hospital_seoul.txt",
+      "bytes": 2470,
+      "sha256": "d10e99c91818337fddd9c8b15c4fb7ee40f0322778d738844f6797ce7a5f64b6"
+    },
+    {
+      "path": "viewer/assets/contents/texts/08_1914_scidmore_far_eastern_review_govgen_hospital.txt",
+      "bytes": 3073,
+      "sha256": "eb4f825e207a0646012bc0d653d72e3e077e98e4a33da6290de471129d2f01ce"
+    },
+    {
+      "path": "viewer/assets/contents/texts/09_1926_ireland_new_korea_taihan_govgen_hospital.txt",
+      "bytes": 4695,
+      "sha256": "976d03e84b821e55b87355c045fc52f10af4b3db4cdf7466277f554d50c40dc0"
+    },
+    {
+      "path": "viewer/assets/contents/texts/10_1944_grajdanzev_modern_korea_gov_hospital_keijo_univ.txt",
+      "bytes": 5271,
+      "sha256": "269fa7217ce2071c335bed5a79ce66c77e637980b6f941471bd304e6782581fa"
+    },
+    {
+      "path": "viewer/assets/contents/texts/11_2017_robert_neff_casati_1909_taihan_hospital.txt",
+      "bytes": 1067,
+      "sha256": "80c1ef59ff5ab545917665927e6124aad9ce0247aa3a0d966b5dfa4a92e643f2"
+    },
+    {
+      "path": "viewer/assets/contents/texts/12_1902_gale_ras_hanyang_fulltext.txt",
+      "bytes": 93772,
+      "sha256": "3c125a1eef8d3143f3a2395b38ba837c0855bdaf9e4d6018f0a5e11c04f9eb50"
+    },
+    {
+      "path": "viewer/assets/contents/texts/13_1915_bowman_raskb_v6_korean_medicine.txt",
+      "bytes": 40533,
+      "sha256": "198dc63871fe4d5a6fa409409ced65bf3a618af75d637e6ff92a0161c9dffa5d"
+    },
+    {
+      "path": "viewer/assets/contents/texts/14_1951_chapin_raskb_v32_palaces_in_seoul.txt",
+      "bytes": 68565,
+      "sha256": "b7c2ee817bf6ab74f502ee096f6297039f274fbb7200c05c631aa32e3dd3588f"
+    },
+    {
+      "path": "viewer/assets/contents/texts/15_1955_umn_report1_snu_rehabilitation.txt",
+      "bytes": 443439,
+      "sha256": "495613f34177ad00c3a330007387626fc546570de9270e8529371fc47a696f35"
+    },
+    {
+      "path": "viewer/assets/contents/texts/16_1956_maloney_umn_snu_college_of_medicine.txt",
+      "bytes": 111026,
+      "sha256": "0adcc5ac2c6ddee0b88059773a2f5408de14a0a02e538e5fec710aa70a546015"
+    },
+    {
+      "path": "viewer/assets/contents/texts/17_1958_mitchell_umn_snu_hospital.txt",
+      "bytes": 142647,
+      "sha256": "acc569cf8f6ae32b12d6544f47a2b467d676900f567b64a62b79af87cce8de05"
+    },
+    {
+      "path": "viewer/assets/contents/texts/18_1959_schimert_umn_snu_college_of_medicine.txt",
+      "bytes": 65327,
+      "sha256": "cff47e5662533f046e8834256ce7b88d17782d57e6ddbf8d5cf002c8aa7ac430"
+    },
+    {
+      "path": "viewer/assets/contents/texts/19_1961_gault_umn_snu_medicine_hospital.txt",
+      "bytes": 253529,
+      "sha256": "e73d3fc3edfa4418c764a62e4a9c4c355dd35377225e9e63ee4df0c00109c10c"
+    },
+    {
+      "path": "viewer/assets/contents/texts/20_1962_umn_final_report15_snu.txt",
+      "bytes": 165677,
+      "sha256": "13c77d861058a27ed8f55b7496007f7a8bd991ed1cfb6e883de45dd69983121f"
+    },
+    {
+      "path": "viewer/assets/contents/texts/21_1989_clark_raskb_v64_seoul_1937.txt",
+      "bytes": 50541,
+      "sha256": "180e4704828faa7cd679971d7f9c519bd8b51d97a3a0fc1b53cac0aab35f832c"
+    },
+    {
+      "path": "viewer/assets/contents/texts/22_1999_gault_umn_oral_history.txt",
+      "bytes": 117723,
+      "sha256": "23d400bf45ead1b3b0667fea17233c41ab3de7b916b720f921b17836f06baf65"
+    },
+    {
+      "path": "viewer/assets/contents/texts/23_2017_kendall_raskb_v92_changgyeonggung.txt",
+      "bytes": 40235,
+      "sha256": "d340f6aeb509968ae1ad432d02d079742b479f0425ec6d8a9fff8737b5436b24"
+    },
+    {
+      "path": "viewer/assets/contents/texts/24_2019_kornegay_raskb_v94_daegu_hospital.txt",
+      "bytes": 30830,
+      "sha256": "d6b6d2d56fafd04607dcf41e4fbe9eadff6a8821838e4369dcd4d04ed6b31dce"
+    },
+    {
+      "path": "viewer/assets/maps/base_hillshade.jpg",
+      "bytes": 165551,
+      "sha256": "ba495f6afe283f088f6e9017a824870c81a72d966d5822a8d327ad1501281307"
+    },
+    {
+      "path": "viewer/assets/maps/map_1906_madeungsan.jpg",
+      "bytes": 3248567,
+      "sha256": "b227bf870d59fa1d55675a42aeb0c2a8b85e33108e2838c91ac1fe9dc483f238"
+    },
+    {
+      "path": "viewer/assets/maps/map_1908_blueprint.jpg",
+      "bytes": 3081913,
+      "sha256": "dc3d91f972b22fd2ae13288de5d746d712e9ade973c2deb8ba4ecac79157441c"
+    },
+    {
+      "path": "viewer/assets/maps/map_1913_cadastral.jpg",
+      "bytes": 5793758,
+      "sha256": "9c182a8ce619596e8580482808849db4a3bb0033dc63be0f2b87962cfc29073b"
+    },
+    {
+      "path": "viewer/assets/maps/map_1916_site.jpg",
+      "bytes": 1773853,
+      "sha256": "cd5c59459a44256299ceb404d5b47660f168edc35b2b8111ca001c51106e2e3e"
+    },
+    {
+      "path": "viewer/assets/maps/map_1922_topo.jpg",
+      "bytes": 1903902,
+      "sha256": "013e964e613e27fd91972a5ca1cd803d84d3940762ef345a9c730eb8bb484818"
+    },
+    {
+      "path": "viewer/assets/maps/map_1936_parcel.jpg",
+      "bytes": 3885658,
+      "sha256": "19549212fe589d5fe48dd1541a0c11643bbdb987a9775b594486da7dedc1f2db"
+    },
+    {
+      "path": "viewer/assets/maps/map_1946_ams.jpg",
+      "bytes": 1202464,
+      "sha256": "9885c23ceecad404311524247d6fed1aa2580a9e438c981a50d71ab3dbdebf5b"
+    },
+    {
+      "path": "viewer/assets/maps/map_1951_ams_l952.jpg",
+      "bytes": 1036731,
+      "sha256": "7b9f084d1e6470fc850312f11f6fb27b149258ed4e09b9989c8a8c9972653a7c"
+    },
+    {
+      "path": "viewer/assets/maps/map_1968_seoul.jpg",
+      "bytes": 1000880,
+      "sha256": "702cfdd62e79d7d9d3a666334e1d263b2cde9971225a771ba1029490cc6f2596"
+    },
+    {
+      "path": "viewer/assets/maps/map_1970_ams_l952.jpg",
+      "bytes": 1521923,
+      "sha256": "eee65ec5dfe24c4df5e39a9d1af2ecfaf5894eedcc2ea9bdfc73caaffeeee1a6"
+    },
+    {
+      "path": "viewer/assets/maps/map_1989_era6_map.jpg",
+      "bytes": 3959701,
+      "sha256": "f54180257073083c41ae08a11892666daa5324a1a94c952bd6fe16ac8fdb3018"
+    },
+    {
+      "path": "viewer/assets/maps/map_1989_ortho.jpg",
+      "bytes": 1983911,
+      "sha256": "529120167c847369059f48ba990588b6580e83e292f58d7a609e11ce326acb0e"
+    },
+    {
+      "path": "viewer/assets/maps/map_1996_ortho.jpg",
+      "bytes": 1679157,
+      "sha256": "7bd0b42b9257c0f2c62a4b04b6773775c0459770ba59ed15c77a5fa67a4243c3"
+    },
+    {
+      "path": "viewer/assets/maps/map_2020_ortho.jpg",
+      "bytes": 1911451,
+      "sha256": "071eb8883b2f7f0b058d8c11e55acf55632218bbe9576ee17d959426f8118be4"
+    },
+    {
+      "path": "viewer/assets/maps/map_present_osm.jpg",
+      "bytes": 4077855,
+      "sha256": "36830007a96cca51a5af63d2f5ba89a5b2aafc5b79f11bba0f559858154aac86"
+    },
+    {
+      "path": "viewer/assets/maps/overlay_contours.png",
+      "bytes": 383410,
+      "sha256": "17e318cb91668893464caf0c2fe8045daada633eb7d8586cdf2673037d8e5df1"
+    },
+    {
+      "path": "viewer/assets/models/annex_east.glb",
+      "bytes": 117984,
+      "sha256": "c450dcf9bd81b84792dd6c4310da029861cbb64bf24c53241fe2356822b98bee"
+    },
+    {
+      "path": "viewer/assets/models/annex_west.glb",
+      "bytes": 141384,
+      "sha256": "8468825071be71decadc07b0c166d3168596c16822c820ff12afc5af5adbcc3b"
+    },
+    {
+      "path": "viewer/assets/models/central_lab_e.glb",
+      "bytes": 71440,
+      "sha256": "f2f664a9f25e08aadacb9f019870ad42a84e63484a79a132feb51f5579244bb2"
+    },
+    {
+      "path": "viewer/assets/models/central_lab_w.glb",
+      "bytes": 58448,
+      "sha256": "b75443ff240af44e71f4e63662f21a49af21b215a88e4b7ab0abd87ef63c12bc"
+    },
+    {
+      "path": "viewer/assets/models/charity_ward_sw.glb",
+      "bytes": 72712,
+      "sha256": "dfa2bbe14e51a2478663092bb4514e1511cb44cdc2c2efee1e90d7cd14c1d5ff"
+    },
+    {
+      "path": "viewer/assets/models/colonial_residence.glb",
+      "bytes": 25224,
+      "sha256": "c0d80750928d2d68f7d5acbd007e09c9402686c1ae4584a652ad5417e6b7d261"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e45_00.glb",
+      "bytes": 1739244,
+      "sha256": "839de9262a4d03b9719251e814b22d5bcdf7b20f01525fe4c45ff5395341a3c7"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e45_01.glb",
+      "bytes": 1780192,
+      "sha256": "3cd479738f8e175d6ef54776f6a43239db66dd3652c5900bacf6c9a6ff9b5cb7"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e45_02.glb",
+      "bytes": 1750940,
+      "sha256": "63c177537cdcbd31fe4bfcc8da702689856c5948b104d230c0fd82b0acc24c72"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e4_00.glb",
+      "bytes": 1098728,
+      "sha256": "5af2f52815773cc03dedd60f0b8139e02d8257fda92d027bcd131bbbfbc8a119"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e5_00.glb",
+      "bytes": 1181132,
+      "sha256": "66fccf079fefa1535e2654850b40026391437fe3cfe2e11195de2aaaeee6fade"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_00.glb",
+      "bytes": 2256928,
+      "sha256": "c37c59623f1546c129060d669b7af85228a2c860d6d0453c80fec1fc4a290a0e"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_01.glb",
+      "bytes": 2233768,
+      "sha256": "e87deba57f74b0447ff9c9b7be700611e7875c3aba09999fc92e10e1c4ac92ef"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_02.glb",
+      "bytes": 2236228,
+      "sha256": "fc275db2e5d5c3145c43a9b0074c947b71f98532b7a8b2b0214d4f485bcda7ae"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_03.glb",
+      "bytes": 2246528,
+      "sha256": "8f55b281f8c69b1daa051fe026c651fbdf248d5922cae18e8e35f3f0ddc1d9ca"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_04.glb",
+      "bytes": 2012136,
+      "sha256": "cb833b87a388bbd333b9f50103a929a5f07fd34dd6f20fb82522ce3a137bf042"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_05.glb",
+      "bytes": 2098764,
+      "sha256": "d18ced282373ba1f73863d15330e73a678ad69c921db94672e05f69eb10c3859"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_06.glb",
+      "bytes": 2396460,
+      "sha256": "4810da106bcc1784ba6201a12bc33bdfebc8fd53fc2dd2e8f95875d063df3cb8"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e67_07.glb",
+      "bytes": 2300864,
+      "sha256": "25304c3b1feecff9fb4be80c755a8692133897affbb946ef9edce3b3bb9db3e9"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e6_00.glb",
+      "bytes": 818876,
+      "sha256": "84a226a5aef118f93579b5e6b32f69f098e570016931efdb4f9c1bc53d4cacea"
+    },
+    {
+      "path": "viewer/assets/models/context_pack_e7_00.glb",
+      "bytes": 1732336,
+      "sha256": "ef8942e4a64daa8ce0f891ab450820512c086efabd97d3432df1d36088e36dc7"
+    },
+    {
+      "path": "viewer/assets/models/corridor_e.glb",
+      "bytes": 41436,
+      "sha256": "645b0445c88f7465845a04fba5eeff694deb260d84e313bc6493c9421c746d64"
+    },
+    {
+      "path": "viewer/assets/models/corridor_e_1908.glb",
+      "bytes": 60696,
+      "sha256": "e96e719bad87c8e361d0a2bfcea2d480ef5c67b28904dfd8bbae23606ce3cdfa"
+    },
+    {
+      "path": "viewer/assets/models/corridor_kitchen_1908.glb",
+      "bytes": 35164,
+      "sha256": "2e2669fbf2a5202b412a7a8933f2f0182a7292d982fc728ce598d6fe03bbecc3"
+    },
+    {
+      "path": "viewer/assets/models/corridor_rc_center_n_1936.glb",
+      "bytes": 32404,
+      "sha256": "178025d7af6319b6833f83b92ee0a18c83adfa8410ed9b2c3525c5fd98900581"
+    },
+    {
+      "path": "viewer/assets/models/corridor_rc_center_s_1940.glb",
+      "bytes": 34264,
+      "sha256": "2cb04a4fa40949536697bcbe399bc893cafcbe4f87be8634e668171590d28003"
+    },
+    {
+      "path": "viewer/assets/models/corridor_w.glb",
+      "bytes": 48084,
+      "sha256": "f8f68fb97cc1009a58a78ccac01e2f9524cd9bad7d8fbdc254f254657e95e028"
+    },
+    {
+      "path": "viewer/assets/models/corridor_w_1908.glb",
+      "bytes": 73556,
+      "sha256": "1894164eef2e7a0b7d952e00c899c660e65f31fc91e205030d61d191f7e0bb49"
+    },
+    {
+      "path": "viewer/assets/models/corridor_x_mid_1908.glb",
+      "bytes": 28480,
+      "sha256": "0b948b401bb124942dcd1906fff0aba3d556d1ab3215a6b85172131100feb5fb"
+    },
+    {
+      "path": "viewer/assets/models/daehan_front_plaza.glb",
+      "bytes": 157192,
+      "sha256": "a132a3f598047f5a5a7e233d5140874f160de30987465528fd7562dfd9e3bf10"
+    },
+    {
+      "path": "viewer/assets/models/daehan_front_plaza_early.glb",
+      "bytes": 54688,
+      "sha256": "dcede9b178ba0636d0be3921228d5ab1c7a46ea02ca486a61a7512a59ac81354"
+    },
+    {
+      "path": "viewer/assets/models/daehan_front_plaza_now.glb",
+      "bytes": 157240,
+      "sha256": "2631e54c5f6bc2a1085401b0af39f9ee6bd2776eb145c8408d6458a8a91a93e7"
+    },
+    {
+      "path": "viewer/assets/models/daehan_main.glb",
+      "bytes": 477388,
+      "sha256": "7982b9bb15a2d210493784c8581bf9b25b59792e7f990acdda1e22acf4104728"
+    },
+    {
+      "path": "viewer/assets/models/daehan_main_side_ramps_1908.glb",
+      "bytes": 4164,
+      "sha256": "7bd033a4648a0c0dccf1e9420f67434a9c27e8a978885694aebea515c6a9cf24"
+    },
+    {
+      "path": "viewer/assets/models/dental_college_1970.glb",
+      "bytes": 26552,
+      "sha256": "5b8f75cf1641b618cba63e7bad41edaa477d751b16b2889a7e013621781c1eda"
+    },
+    {
+      "path": "viewer/assets/models/dongsung_south_u.glb",
+      "bytes": 80584,
+      "sha256": "e1668aefa151f27dc7014c02d2ebb0c305739a7f8c0d1aae017b45b086948f07"
+    },
+    {
+      "path": "viewer/assets/models/hamchunmun.glb",
+      "bytes": 172608,
+      "sha256": "91c989bc8fb003a265c1136ed0453d45d6c693d1c14189e8d82f07d1e7734bb9"
+    },
+    {
+      "path": "viewer/assets/models/hosp_autopsy_lab.glb",
+      "bytes": 26888,
+      "sha256": "6472334e99195e74425ef6bc8242e3f4427098113ebaf5d2dbed505badfa7b4d"
+    },
+    {
+      "path": "viewer/assets/models/hosp_boiler_chimney.glb",
+      "bytes": 32448,
+      "sha256": "63c42c1ab322bdca52cd36f659f7e5b5fc14a5d2949d106a173218073e86d63f"
+    },
+    {
+      "path": "viewer/assets/models/hosp_branch_ward.glb",
+      "bytes": 24060,
+      "sha256": "1dfba9f9ab0d5d36da69d5eb43bb29b06c87704935e2eb52ec4c0a9c6739d560"
+    },
+    {
+      "path": "viewer/assets/models/iso_1908.glb",
+      "bytes": 35720,
+      "sha256": "bc4a09091810649fa3885976dc3b82eb9d8b2e2ecbcffd5feec0603c5f1a39f5"
+    },
+    {
+      "path": "viewer/assets/models/iso_1908_orig.glb",
+      "bytes": 90212,
+      "sha256": "42d5b8f9da6e9f6466c0f6fbdcafc8b92af62f184091cbc790ef2e3bbc771e3f"
+    },
+    {
+      "path": "viewer/assets/models/keijo_hosp_surg_1930.glb",
+      "bytes": 355800,
+      "sha256": "1d1f05bd91abb34d0131e231f82f76356ac46b8db2553dc47c2cbe741e0a8bba"
+    },
+    {
+      "path": "viewer/assets/models/keijo_med_1916_old.glb",
+      "bytes": 137852,
+      "sha256": "31b57c492a24bd61571e84bdf1c10af45acb4ae5c35bd93fb9ae17992851498c"
+    },
+    {
+      "path": "viewer/assets/models/keijo_med_east_quad.glb",
+      "bytes": 162688,
+      "sha256": "4d31b66e48385f47aa64f8517e435e145f2e32fc1f6e89a4915a29afec6fc695"
+    },
+    {
+      "path": "viewer/assets/models/keijo_med_main.glb",
+      "bytes": 247860,
+      "sha256": "13a68c5f24a0966972a48c4f83b71b9f35104b11310b3f7c9e0bb09b5f4f4a45"
+    },
+    {
+      "path": "viewer/assets/models/keijo_med_main_1926.glb",
+      "bytes": 198240,
+      "sha256": "8e038628a17440ce635a16688c1fca1039ae50589eb37426fec05504e1125a02"
+    },
+    {
+      "path": "viewer/assets/models/keijo_med_north_lab.glb",
+      "bytes": 320840,
+      "sha256": "9df8aa08b7772904d8d7c4ea8a724708e37ee91b674adbca1234affe9457946c"
+    },
+    {
+      "path": "viewer/assets/models/keijo_med_west_basic.glb",
+      "bytes": 270216,
+      "sha256": "fe7754e8a1f73ba303cbfe6ae9233ee17d6f5cbadc0457fdfe8d3cb2f0c0468a"
+    },
+    {
+      "path": "viewer/assets/models/keijo_psych_1927.glb",
+      "bytes": 107728,
+      "sha256": "4f1611306b28b55837cbcf21724f24e25baff14fe35883429896a735729f8eb1"
+    },
+    {
+      "path": "viewer/assets/models/keijo_research_2f.glb",
+      "bytes": 36228,
+      "sha256": "d2d8c6e5c30db3ba74df822075905c2a25357448d98cb840224de960ea29d6e6"
+    },
+    {
+      "path": "viewer/assets/models/keijo_univ_east_lib.glb",
+      "bytes": 211276,
+      "sha256": "89f565d15dce4cc46e809c90e2de23a310d8dc8173663e6102773c1208c8cf80"
+    },
+    {
+      "path": "viewer/assets/models/keijo_univ_law_lit.glb",
+      "bytes": 154504,
+      "sha256": "7d9f7190692b217942d92e5a678001671d793792e4c634822c0c1313081ff788"
+    },
+    {
+      "path": "viewer/assets/models/keijo_univ_science_hall.glb",
+      "bytes": 191972,
+      "sha256": "e4056c16c5f519805b1df765d11a3299cc624d9f0ce46693caf2aab4666460cb"
+    },
+    {
+      "path": "viewer/assets/models/keijo_univ_south_hall.glb",
+      "bytes": 49056,
+      "sha256": "923cd48efbd75a8910801eb5be709358475326d47a765d8aac145f9d8caec633"
+    },
+    {
+      "path": "viewer/assets/models/kitchen_1908.glb",
+      "bytes": 46272,
+      "sha256": "6ee75675aacbcdc20c10e83d30c89fb8b2b767cb15859a00e37393af1bb4ceba"
+    },
+    {
+      "path": "viewer/assets/models/knou_auditorium_e_2020.glb",
+      "bytes": 13036,
+      "sha256": "0eff59e37a8d5b9f07284b9dc7db64a3fc1787f54ddffe79386eed3400aeccd2"
+    },
+    {
+      "path": "viewer/assets/models/knou_main_sw_2020.glb",
+      "bytes": 16488,
+      "sha256": "ed2df512409d452348da779f31388854e43f0cc65f18419c0db1efe498270cb2"
+    },
+    {
+      "path": "viewer/assets/models/kth_main_h_west.glb",
+      "bytes": 149752,
+      "sha256": "b05103751bcceef6c54a7262b293d7b97838ff96fa576e9c6b76534b20272f72"
+    },
+    {
+      "path": "viewer/assets/models/kth_north_east_wing.glb",
+      "bytes": 84800,
+      "sha256": "6803f5c2d2d26ff0a40d0572cf6a11f1ff29746f2ea1d188e35a0d7ee8927afc"
+    },
+    {
+      "path": "viewer/assets/models/kth_workshop_hall.glb",
+      "bytes": 37480,
+      "sha256": "6d9831d59b52f2dca0efeb3974d0a4f9ca2784da085509bfab80d6567b588280"
+    },
+    {
+      "path": "viewer/assets/models/manifest.json",
+      "bytes": 3103697,
+      "sha256": "e2bd749f8baef13ed1380b49957e3613f3796f33d9a775a52552ab3f677a2f4a"
+    },
+    {
+      "path": "viewer/assets/models/med_dorm.glb",
+      "bytes": 18376,
+      "sha256": "2abe0283015629c4786b7c3b3396e905b69b28c0438d88b29aba9617a7ab9757"
+    },
+    {
+      "path": "viewer/assets/models/med_dorm_e.glb",
+      "bytes": 13288,
+      "sha256": "5dba5e403498636d86eccd04f0632f099263bfdde53393792c41e066b947c148"
+    },
+    {
+      "path": "viewer/assets/models/ne_aux_1908.glb",
+      "bytes": 37576,
+      "sha256": "f71a90e46be11246b1ca11998f398f00ee8266b5616b11bd1a0d0facc97fddcc"
+    },
+    {
+      "path": "viewer/assets/models/new_changgyeong_elem_n_1960s.glb",
+      "bytes": 11732,
+      "sha256": "96a84c998f90a24f5a59f440c66bf4630888c620fd6d7fcba359af9c7df46e02"
+    },
+    {
+      "path": "viewer/assets/models/new_med_se_wing_1960s.glb",
+      "bytes": 11736,
+      "sha256": "29ab40644b165be442f9d1689fded867937f28763950fc258db5d7a6c8e2199b"
+    },
+    {
+      "path": "viewer/assets/models/new_med_south_wing_1960s.glb",
+      "bytes": 10612,
+      "sha256": "a7d54104eba0cb6390eb0db084025e02b5fee8fbf85b4e29d52d4be577f26b85"
+    },
+    {
+      "path": "viewer/assets/models/new_pharm_col_u_1958.glb",
+      "bytes": 22872,
+      "sha256": "4faee63ab24378a3fcb623516b60cbe39e6346c916b877e3dddd9d207b538a03"
+    },
+    {
+      "path": "viewer/assets/models/new_pharm_south_annex_1968.glb",
+      "bytes": 9436,
+      "sha256": "9e69750235102a8174ac0f6eef82e17df7719fbddfcf7052f15ff2cb590b2ca6"
+    },
+    {
+      "path": "viewer/assets/models/nurses_dorm_1911.glb",
+      "bytes": 66080,
+      "sha256": "edb80e4d68766a427bcb5624026868765c64de779b062ad51505abfaa851eb45"
+    },
+    {
+      "path": "viewer/assets/models/nursing_main.glb",
+      "bytes": 10528,
+      "sha256": "bfb54e8e43fbe0687f3c583bcc9998239d2e021ba048b1e157ae131c149e8239"
+    },
+    {
+      "path": "viewer/assets/models/old_dental.glb",
+      "bytes": 14068,
+      "sha256": "8bdaffa4cd306db550330015ab3a21354af265ae1d976f6a2857544bf0b65e26"
+    },
+    {
+      "path": "viewer/assets/models/outpatient_1924.glb",
+      "bytes": 177492,
+      "sha256": "81850c50c52ef69b56a1d2d5c9a296407ec25af6a064a092e26d4692db421c62"
+    },
+    {
+      "path": "viewer/assets/models/outpatient_rc_1932.glb",
+      "bytes": 92788,
+      "sha256": "35e8398336d2903fcadba269701ba9265ef7675de906ce3c8dfffac6440ad467"
+    },
+    {
+      "path": "viewer/assets/models/pharm_1908.glb",
+      "bytes": 20616,
+      "sha256": "83bfb74e289f743fc9c596db0ffef6c6b841c4b5691eca5298b7f2a306f23b26"
+    },
+    {
+      "path": "viewer/assets/models/psych_ward_1913.glb",
+      "bytes": 55936,
+      "sha256": "7f8d676c3d33cf86595ed84a837c41a1a484f6949c7f4e506500ee9119ed76c1"
+    },
+    {
+      "path": "viewer/assets/models/r19282599.glb",
+      "bytes": 1721104,
+      "sha256": "1c339640e9845e1b1d8e2fd05bc1754f1d36db2c991bde5c7e976d1eeb77f169"
+    },
+    {
+      "path": "viewer/assets/models/r19282599_1977_const.glb",
+      "bytes": 100340,
+      "sha256": "c0e1b2cb20975a9bf0fa7401cde54f00fbe6d0351dbcda3d8eede11578d010df"
+    },
+    {
+      "path": "viewer/assets/models/r19282599_1978.glb",
+      "bytes": 1205320,
+      "sha256": "82fd11be74444325a53a2a80bde4f841e9cb945dc346af8a7ae1e690dad1597c"
+    },
+    {
+      "path": "viewer/assets/models/r2264939.glb",
+      "bytes": 8340,
+      "sha256": "ea9da87863463fb58701929991c327250a9c60dbd8f28120b92193521e946282"
+    },
+    {
+      "path": "viewer/assets/models/snu_med_basic_w_1960s.glb",
+      "bytes": 133188,
+      "sha256": "4c86f3ac3cca5fe2d5e79e5323e52ec7d527edc1a600f97b9316ef6fcdca10bd"
+    },
+    {
+      "path": "viewer/assets/models/snu_med_main_1960s.glb",
+      "bytes": 230880,
+      "sha256": "e875fc265abe842a0ff4ded8e94a37c4f5c5260123399dd5d024a731ef0737e1"
+    },
+    {
+      "path": "viewer/assets/models/snuh_service.glb",
+      "bytes": 15724,
+      "sha256": "275f6d67586fd3f2aaf5dfa728a80f3b7275b7f93130eef38379978b0b204a30"
+    },
+    {
+      "path": "viewer/assets/models/w1027666925.glb",
+      "bytes": 17360,
+      "sha256": "c3fc8f466f99aaabb3a5b9ba6890cdb56eff4a62402f2a03d507c64c8ee1b1eb"
+    },
+    {
+      "path": "viewer/assets/models/w1027666926.glb",
+      "bytes": 22636,
+      "sha256": "da41605a1371f227693059ff3619dbdf165a2fceb3b9dbf8aa961e8711a57d73"
+    },
+    {
+      "path": "viewer/assets/models/w1214916484.glb",
+      "bytes": 19108,
+      "sha256": "3fe7ca617f745ae3c9b2b858a3d518af0e8040944ae45d2be8c3bcbecb2e9f65"
+    },
+    {
+      "path": "viewer/assets/models/w1214916486.glb",
+      "bytes": 10484,
+      "sha256": "abb7efebdaf5d4359f65c55e20902a56ef46107faa9cbde431848938e75aeac4"
+    },
+    {
+      "path": "viewer/assets/models/w1214916487.glb",
+      "bytes": 15836,
+      "sha256": "f9a3f591e855ed9e501670cfbf6843d8c7fbf3c559c1266f121046c78e4da139"
+    },
+    {
+      "path": "viewer/assets/models/w1214916489.glb",
+      "bytes": 16280,
+      "sha256": "87f8e9e16b711110c565e3c5ea902c7e6399f98ebf104209b970e418517b2bce"
+    },
+    {
+      "path": "viewer/assets/models/w1214916500.glb",
+      "bytes": 22760,
+      "sha256": "16f3a5536fbbb447eddd6d0f4167d2467e3664923c1e3842db4c5c0bddb31e04"
+    },
+    {
+      "path": "viewer/assets/models/w1214916501.glb",
+      "bytes": 7908,
+      "sha256": "02bd3e37a2027e9b2c414727b989685458c0edd8ba24656c26213ca744020aad"
+    },
+    {
+      "path": "viewer/assets/models/w1214916503.glb",
+      "bytes": 21984,
+      "sha256": "1f671ea1f097d8ecc2c8c7f21da3a4a76521e912256ec19cc4637038ac08155c"
+    },
+    {
+      "path": "viewer/assets/models/w1214916504.glb",
+      "bytes": 16596,
+      "sha256": "2ed6da67434d54d2ca273e9bd3365e0d87b91f4d46852ee740c16d2c1be0877f"
+    },
+    {
+      "path": "viewer/assets/models/w1214916505.glb",
+      "bytes": 11916,
+      "sha256": "8cdeaef70d881fec26d15ca2a508a53003891b17bbcb7ee3a413cdf8b9390d0a"
+    },
+    {
+      "path": "viewer/assets/models/w1214916506.glb",
+      "bytes": 19056,
+      "sha256": "03e25641a35e7755f58923283f20c213b03f89876a84a8fe55254c2cb55e4bca"
+    },
+    {
+      "path": "viewer/assets/models/w1214916507.glb",
+      "bytes": 13252,
+      "sha256": "036ff638e5cd4f3c2e74885fb9a47d9ae3b654e0d4048854f0dd0bc583dce5ca"
+    },
+    {
+      "path": "viewer/assets/models/w1214940239.glb",
+      "bytes": 18184,
+      "sha256": "8ee5ef509124304a79d4111f7cb6b60b3bac121aa9f8ca9a66b97a7c70058d19"
+    },
+    {
+      "path": "viewer/assets/models/w1214940241.glb",
+      "bytes": 13664,
+      "sha256": "198365c4b1f91c91ba2c74b653f54fad5742903dfc3ca600c6ec901ff4b1ffec"
+    },
+    {
+      "path": "viewer/assets/models/w1214940242.glb",
+      "bytes": 9848,
+      "sha256": "d3bfde2348d381b7522607be4c6ae7be96454b6150eff2e74f3e5f4fba7983ec"
+    },
+    {
+      "path": "viewer/assets/models/w1214940244.glb",
+      "bytes": 9864,
+      "sha256": "7a359e9d81c9f237486f1715baa50d50d56aab3711eb6341d16a31f0551c2ada"
+    },
+    {
+      "path": "viewer/assets/models/w1214940245.glb",
+      "bytes": 15460,
+      "sha256": "003ac36e0730c7047add2b19beb062855220147930f4900c8a223ab4d949ec9b"
+    },
+    {
+      "path": "viewer/assets/models/w1215230909.glb",
+      "bytes": 8348,
+      "sha256": "ea5b7592bfde532b79e9ba008c22da7a3bcaf1f0c352453d11b74412f1278ef7"
+    },
+    {
+      "path": "viewer/assets/models/w1215230911.glb",
+      "bytes": 7428,
+      "sha256": "53c44a45a08f22b58721e838fa781685ef91895d01f5e6ed638f169e26afe9ff"
+    },
+    {
+      "path": "viewer/assets/models/w1409124974.glb",
+      "bytes": 13120,
+      "sha256": "c4488f7123f1e1b0affc7f9736b5134dedfaa4d39c4873ee3dad90041fae8d5b"
+    },
+    {
+      "path": "viewer/assets/models/w1409124993.glb",
+      "bytes": 7372,
+      "sha256": "4772acd9cea48e82e7c0a6b7ab9ba7e858a0451196171313c6114ac58cfa9278"
+    },
+    {
+      "path": "viewer/assets/models/w1409124994.glb",
+      "bytes": 9260,
+      "sha256": "e07f67b0c1e0546cacdc3f55146731be9e2889f1910c15860b214fe5c6d32822"
+    },
+    {
+      "path": "viewer/assets/models/w1409124998.glb",
+      "bytes": 8728,
+      "sha256": "0d62a0fb92e517bc7902fe37af2726f5d35bfd4cfd02b350e3fdf2eceb95cc60"
+    },
+    {
+      "path": "viewer/assets/models/w1409125004.glb",
+      "bytes": 8840,
+      "sha256": "0d94fe55252ea5f366871e3afb2229a4b375d925635aef10a3c138df9fd7588f"
+    },
+    {
+      "path": "viewer/assets/models/w1409125010.glb",
+      "bytes": 9828,
+      "sha256": "0ad90654aef32cf153e81b55e429569c3e90822f5da7b71afe4c445ec78b3aa9"
+    },
+    {
+      "path": "viewer/assets/models/w1445743593.glb",
+      "bytes": 7744,
+      "sha256": "7ab01a4049a29fd53118304db3c4377a0b3963dac2ae5ebba16db37fee74f5d7"
+    },
+    {
+      "path": "viewer/assets/models/w1488534054.glb",
+      "bytes": 8504,
+      "sha256": "9760479b90bf27b7f10de742aa48ab07d2d925b6864bb0f53c3b66c859a2c841"
+    },
+    {
+      "path": "viewer/assets/models/w1511791056.glb",
+      "bytes": 14916,
+      "sha256": "c3f9eaacc210fef8fe569bdcaa06c8ded2295b08e4b2b3ec2896fa94d489f646"
+    },
+    {
+      "path": "viewer/assets/models/w1556492541.glb",
+      "bytes": 8256,
+      "sha256": "86d2eaa5c995ac5ad4483b561a80ba748722bc7605ac70a9c1213476064f9736"
+    },
+    {
+      "path": "viewer/assets/models/w1556492543.glb",
+      "bytes": 16020,
+      "sha256": "44f576cb451c55cda1f36791c5b4d7d3fbcc13b4cf5c54113fae80de97348f3a"
+    },
+    {
+      "path": "viewer/assets/models/w1556492545.glb",
+      "bytes": 21408,
+      "sha256": "71571c5cb088303ae6fc156d421613195f863b9a820577220fcce1fd6e1a1e44"
+    },
+    {
+      "path": "viewer/assets/models/w1556492546.glb",
+      "bytes": 9188,
+      "sha256": "3fff1eddfc7465a92519be60fab012386d929f8cf27898163f765a2b2d0b7f16"
+    },
+    {
+      "path": "viewer/assets/models/w1556492566.glb",
+      "bytes": 7308,
+      "sha256": "0e3ce11b3527fb6606a578595e30bd5831cac628c23796491aa693e13f78fb64"
+    },
+    {
+      "path": "viewer/assets/models/w1556492567.glb",
+      "bytes": 8628,
+      "sha256": "21406d5c3efe40875da90a3a30723ce6d4b6c0f48e0ba22a90c41862aa1ae3fb"
+    },
+    {
+      "path": "viewer/assets/models/w1556492568.glb",
+      "bytes": 8484,
+      "sha256": "c41785ac06fc33d01856ea3691310dac209bf5902c517da252691d2c449b86f4"
+    },
+    {
+      "path": "viewer/assets/models/w1556492569.glb",
+      "bytes": 7940,
+      "sha256": "485f7858271e8041a19be388d0e20980225c32f0519c98dcf88ea2fc9897d827"
+    },
+    {
+      "path": "viewer/assets/models/w1556492570.glb",
+      "bytes": 7280,
+      "sha256": "7b136e82e7d9ad6d7f73a1008784045c5a00aaa06e6b7de6547bedc6d4a63eca"
+    },
+    {
+      "path": "viewer/assets/models/w1556492587.glb",
+      "bytes": 7808,
+      "sha256": "fbc3183e36a56e060aace773c99a8412c2d20646280afd1d29f1bc1a7ebf8e4f"
+    },
+    {
+      "path": "viewer/assets/models/w1556492591.glb",
+      "bytes": 8052,
+      "sha256": "4d0541edb7e8abafa10ca1de0c6e9d4c741aecfe3bed4f488b8b8059e94f3fc2"
+    },
+    {
+      "path": "viewer/assets/models/w1556492592.glb",
+      "bytes": 7168,
+      "sha256": "8180571772484decd0ed1aceefc224ef2e9fa65698835432e02bbddec63d0866"
+    },
+    {
+      "path": "viewer/assets/models/w1556492593.glb",
+      "bytes": 8348,
+      "sha256": "c922ed88367a1c1f2864ac2215da99caae6c54c275a2150ddb1a35f4f4e69e03"
+    },
+    {
+      "path": "viewer/assets/models/w1556492594.glb",
+      "bytes": 7240,
+      "sha256": "833647c854d7c0cae11a9c3fd813c9e286216461f6a543361fbf99ea91cd8842"
+    },
+    {
+      "path": "viewer/assets/models/w1556492595.glb",
+      "bytes": 8872,
+      "sha256": "94890cc0953b119dd1605085e6acb9e4ab99a685d7f7e3b43e19d93632eee393"
+    },
+    {
+      "path": "viewer/assets/models/w1556492596.glb",
+      "bytes": 7984,
+      "sha256": "b3a740cbe10ebcf55a5d8cfbc5f0e4d7f6190b3b8d32c6b85f3d63ed86899dd3"
+    },
+    {
+      "path": "viewer/assets/models/w1556492597.glb",
+      "bytes": 8148,
+      "sha256": "5323c544243af96da5b0198661f8fc596dfe83973352b7f42d44bc439e25c812"
+    },
+    {
+      "path": "viewer/assets/models/w1556492598.glb",
+      "bytes": 9536,
+      "sha256": "a35db4fe1088ba9aadaaf7971e6bbd705d97db92a384f8f6196e472c3f45e8b3"
+    },
+    {
+      "path": "viewer/assets/models/w1556492599.glb",
+      "bytes": 10288,
+      "sha256": "5d8c6081affcac93045b7b3c2b0d4fd9a06769be4c0e787f0301d7a29d9251e1"
+    },
+    {
+      "path": "viewer/assets/models/w1556492600.glb",
+      "bytes": 8816,
+      "sha256": "b02615b652df34153c6cd2155f38b95320c80b14304b0207cf99c3821494350f"
+    },
+    {
+      "path": "viewer/assets/models/w1556492601.glb",
+      "bytes": 8336,
+      "sha256": "add2a2c98a2792dfa85d742e0c6eff1680ce79de7bbcaffa4f3f1f2259cb08c5"
+    },
+    {
+      "path": "viewer/assets/models/w1556492602.glb",
+      "bytes": 7296,
+      "sha256": "f2f98a584c4bd5a53ba4d02a4ff9f9e9d1df80490a6b06acfc31b3018647e3d1"
+    },
+    {
+      "path": "viewer/assets/models/w1556492603.glb",
+      "bytes": 7688,
+      "sha256": "76892a420064f22092633e09f8ad9d745a94bb62880fcebd8829c1cac570fbf3"
+    },
+    {
+      "path": "viewer/assets/models/w1556492604.glb",
+      "bytes": 7164,
+      "sha256": "a2171db5f9075df3369c1f27d7c5fa333fde97826e59f012bc9fe8f9ecb8139b"
+    },
+    {
+      "path": "viewer/assets/models/w1556492605.glb",
+      "bytes": 8196,
+      "sha256": "6d2ffb6ee723dd65d1a5d4ea3f5917c64331224d7dfe4565dd94c76134fb7785"
+    },
+    {
+      "path": "viewer/assets/models/w1556492606.glb",
+      "bytes": 7516,
+      "sha256": "2f9ff72a68260c511016ac5f9ac9e8f37331a74ab47ac0f92acc7d37d541ad6c"
+    },
+    {
+      "path": "viewer/assets/models/w1556492607.glb",
+      "bytes": 8640,
+      "sha256": "1ff8056fafc6c287af0efbc40f0e6384c214b0a3d3cb428094ff1aca8078b7e7"
+    },
+    {
+      "path": "viewer/assets/models/w1556492608.glb",
+      "bytes": 8096,
+      "sha256": "ca8753512674c0e4b8b69934907bfdb9f90a16dcb63b2442e7551598e72e0bb0"
+    },
+    {
+      "path": "viewer/assets/models/w1556492609.glb",
+      "bytes": 8468,
+      "sha256": "107effc6f87919445dc60988271f02d22245dfebf21439938c8d9769cc35236b"
+    },
+    {
+      "path": "viewer/assets/models/w1556492613.glb",
+      "bytes": 15776,
+      "sha256": "d457ec5d57898082c05be180141226a128b68e60d3d5a3a3bed6016409345299"
+    },
+    {
+      "path": "viewer/assets/models/w1556492614.glb",
+      "bytes": 21588,
+      "sha256": "dbcb3dd32e95c5d08116d756a1c9cb0c663ca7942265db091cd8aa4571bc2ab1"
+    },
+    {
+      "path": "viewer/assets/models/w1556492618.glb",
+      "bytes": 10712,
+      "sha256": "e10406bfb06cd158bee0f2b6ce9d6d269d35383f01c88831d6608627f070c711"
+    },
+    {
+      "path": "viewer/assets/models/w1556492619.glb",
+      "bytes": 7520,
+      "sha256": "c85bf9a7dbe745617ead674da00c842b4506e00fc549f101693c34f32a929c71"
+    },
+    {
+      "path": "viewer/assets/models/w1556492620.glb",
+      "bytes": 8812,
+      "sha256": "4c4bc07c820fe50c9dc14c8ff9abcc1d6f4427513f3acb6c2740a4feca7a16f0"
+    },
+    {
+      "path": "viewer/assets/models/w1556492621.glb",
+      "bytes": 9220,
+      "sha256": "247504d6df248837bc7c1de9f5f9a073bb27ce918b5d944ac4a8499977c46dcb"
+    },
+    {
+      "path": "viewer/assets/models/w1556492622.glb",
+      "bytes": 8416,
+      "sha256": "4763f9d75ce3ead1561aa9f10cf05090603ed14dd105cc01424be145b542e0ca"
+    },
+    {
+      "path": "viewer/assets/models/w1556492623.glb",
+      "bytes": 10388,
+      "sha256": "47a16ac77fded482e80733f1b5bae575c55505322c4c9061a1808e9ec4cc60ce"
+    },
+    {
+      "path": "viewer/assets/models/w1556492624.glb",
+      "bytes": 10928,
+      "sha256": "a756b4e6e1955c48bfc30dc48af87af44e7428d090455c547e96e9e97abcc7ee"
+    },
+    {
+      "path": "viewer/assets/models/w170199402.glb",
+      "bytes": 7740,
+      "sha256": "412a90e7e54c380009538b6c91bc3de405921659a46886bc6e122d90c3f6b80b"
+    },
+    {
+      "path": "viewer/assets/models/w170199411.glb",
+      "bytes": 7672,
+      "sha256": "1eeca45c50ffcadb0bfd319dbc1c5a9be817c323e29a0b1a0d7eff7d5e673fbd"
+    },
+    {
+      "path": "viewer/assets/models/w170199436.glb",
+      "bytes": 7752,
+      "sha256": "9d6040208835db61ce9445fe8cd79d26dcc9c106d9d49b9b22e8c45176e1a951"
+    },
+    {
+      "path": "viewer/assets/models/w170403781.glb",
+      "bytes": 9100,
+      "sha256": "590af923b6e8bbd10bb18f5989be8123f2b22e39b4a49299dfb7a2e119870475"
+    },
+    {
+      "path": "viewer/assets/models/w170403785.glb",
+      "bytes": 7820,
+      "sha256": "8ba1723c7038f6d776ec537c858638bd2b5c8c3c474f3173f4f56efc2064a9c1"
+    },
+    {
+      "path": "viewer/assets/models/w170403802.glb",
+      "bytes": 9396,
+      "sha256": "7f4e99e8cce2b8ac4c4805344d485c6c1c71ea9e514b0e40236d2274a30bd120"
+    },
+    {
+      "path": "viewer/assets/models/w170403806.glb",
+      "bytes": 8420,
+      "sha256": "fc5927c049d5cdba35eb71cc1f588d85075ea678c76d9f891964f2f01be9f56e"
+    },
+    {
+      "path": "viewer/assets/models/w170403820.glb",
+      "bytes": 9020,
+      "sha256": "0231683c866febf37ba1e59ddcb1440d9a0839699409ece33f1e1b5488e4fe64"
+    },
+    {
+      "path": "viewer/assets/models/w301282738.glb",
+      "bytes": 7792,
+      "sha256": "3677f929af500a28e6007b6cd77ad00a01a04364a0e820b75a8d91eb46cf4611"
+    },
+    {
+      "path": "viewer/assets/models/w304259111.glb",
+      "bytes": 44340,
+      "sha256": "45eacffbcf23556f3ef6b44784233882e6c96770f1d4e290a085341bda1fb816"
+    },
+    {
+      "path": "viewer/assets/models/w380863258.glb",
+      "bytes": 91924,
+      "sha256": "194d6f8dd7936fb6ac33de5d556601c0a9efd38d331931d3b5c01f030ef9f37c"
+    },
+    {
+      "path": "viewer/assets/models/w380863260.glb",
+      "bytes": 9016,
+      "sha256": "777cdde0eeaaf7a2c30346c8dc47b24f612891f9872457b46a6c57f1ecdbd079"
+    },
+    {
+      "path": "viewer/assets/models/w380863262.glb",
+      "bytes": 18332,
+      "sha256": "243a4a3feac7396bf327d66655f558a16b4a0a01686ccc475957cd20fb8d387b"
+    },
+    {
+      "path": "viewer/assets/models/w380863263.glb",
+      "bytes": 34044,
+      "sha256": "93c07f1d9787e6615c1ca10a97f16cb00c7aa145adc6aaa4e6429e16cbe35a88"
+    },
+    {
+      "path": "viewer/assets/models/w380863264.glb",
+      "bytes": 12400,
+      "sha256": "68ab8324f88f494d2164f92d8db27df5985346a27354a2a2bc30006daa360a16"
+    },
+    {
+      "path": "viewer/assets/models/w380863266.glb",
+      "bytes": 8736,
+      "sha256": "06b20402373fd3b8bd0f0ae13c86867a64ed3214eb3896dc30685f616b324e84"
+    },
+    {
+      "path": "viewer/assets/models/w382428479.glb",
+      "bytes": 8452,
+      "sha256": "fcc4efe6e74f3ef539341c65db905f02651346f87bd0ee89f2ecd6c823013e47"
+    },
+    {
+      "path": "viewer/assets/models/w415939728.glb",
+      "bytes": 75364,
+      "sha256": "bc5dc266fe510e01f0e67011993ad3f4bd433618a87c2c0dd856f913565a9c1a"
+    },
+    {
+      "path": "viewer/assets/models/w415939731.glb",
+      "bytes": 12704,
+      "sha256": "dc925d5111425bf20fb4731ba49225f3f55c68bbd848376329b738d824ba555e"
+    },
+    {
+      "path": "viewer/assets/models/w415939732.glb",
+      "bytes": 14092,
+      "sha256": "388e3e9c15a6924d3e99984c80b1cc74d803000333c54d861e4a42c35ef04cd8"
+    },
+    {
+      "path": "viewer/assets/models/w415939736.glb",
+      "bytes": 10704,
+      "sha256": "3ab5d31941288c81de7e2b8aef082f7f749bc185bd7a61c0540f52fb5df40699"
+    },
+    {
+      "path": "viewer/assets/models/w415939739.glb",
+      "bytes": 14632,
+      "sha256": "59b204500a5c3fb606d9c45848e3eb8c251b18cef96471844533a889b2034567"
+    },
+    {
+      "path": "viewer/assets/models/w415940188.glb",
+      "bytes": 17220,
+      "sha256": "4bb783c3fb426dd5e095d4c3fba60796bdda9e8d41ba76de37412d563143cca8"
+    },
+    {
+      "path": "viewer/assets/models/w415971814.glb",
+      "bytes": 35336,
+      "sha256": "0f60bb8b8a80b7504ff92e71da6b0ce7f13d89ef2bc3554c7c11a0a8eff69607"
+    },
+    {
+      "path": "viewer/assets/models/w415971815.glb",
+      "bytes": 26956,
+      "sha256": "927ead8baee2f6c6d271dccfc57938761d2eeb32c9c0fea810dbd5473ddfd8bc"
+    },
+    {
+      "path": "viewer/assets/models/w612979929.glb",
+      "bytes": 10620,
+      "sha256": "f4e303209c31abddc9b3fb96b12980379ba22b11e93bfedfdf1918c95edc7c2d"
+    },
+    {
+      "path": "viewer/assets/models/w612979930.glb",
+      "bytes": 10848,
+      "sha256": "ad0d539f39a1ff9252e4ff6c572cc3618ae023aa6abc537f452e9258e587525c"
+    },
+    {
+      "path": "viewer/assets/models/w613332355.glb",
+      "bytes": 54900,
+      "sha256": "43ff3c58554a091ad383dcd3854b0795fbf4e7a3dc679d958782345c2a8ce0be"
+    },
+    {
+      "path": "viewer/assets/models/w613371838.glb",
+      "bytes": 44212,
+      "sha256": "930597d44fa1f1d9831840fb7278630105f6a7e83d92ff1154b92d8a6ec8a7a4"
+    },
+    {
+      "path": "viewer/assets/models/w613371843.glb",
+      "bytes": 7732,
+      "sha256": "47894e112091faf92e04ca47d74a7475ccdc37debbbe0ae91cfd7c1559db0d6b"
+    },
+    {
+      "path": "viewer/assets/models/w613392450.glb",
+      "bytes": 9744,
+      "sha256": "395509904b106c4a6ed89acf930841fd3e6892369743553154bd784b60ab5c5a"
+    },
+    {
+      "path": "viewer/assets/models/w613392451.glb",
+      "bytes": 7720,
+      "sha256": "5fd0b32409647281666afffe97c1e11025ce3a347dac46aeecc98ff626244cd6"
+    },
+    {
+      "path": "viewer/assets/models/w613392452.glb",
+      "bytes": 7680,
+      "sha256": "40a34d25282a6c0ae72ec6ad3277fa1c104c34c65090a2e14c4cee7daec21191"
+    },
+    {
+      "path": "viewer/assets/models/w613392454.glb",
+      "bytes": 77788,
+      "sha256": "498cb1eb3c6979a9357b30559c0e739e4cb8c29439d1be5fd821d57ef3033651"
+    },
+    {
+      "path": "viewer/assets/models/w613392455.glb",
+      "bytes": 44944,
+      "sha256": "3c6b8685a7b18e698eaf8ad6240cec15ed1b254e20cdd48b70fd124d48fbfce1"
+    },
+    {
+      "path": "viewer/assets/models/w750371347.glb",
+      "bytes": 61244,
+      "sha256": "c43d61c01aa0ea42fe155f7eb2341e7cff64fac6e6fad5d7978ae959b18708fb"
+    },
+    {
+      "path": "viewer/assets/models/w776794476.glb",
+      "bytes": 115900,
+      "sha256": "45e78e4048bc7f8b220875628b3c452c8ad8c6ac1c54c194976ee38b49b2052b"
+    },
+    {
+      "path": "viewer/assets/models/w788109479.glb",
+      "bytes": 8452,
+      "sha256": "b31a7fe58afe2127e76ea77888d0e47b7c3bfa0d8c79f430ffb2e4d76541808e"
+    },
+    {
+      "path": "viewer/assets/models/w788109480.glb",
+      "bytes": 11600,
+      "sha256": "d215ccdff2406fe6d361324cf0b4e3053c093cb537d4a0b599ac43d3fdc5fc85"
+    },
+    {
+      "path": "viewer/assets/models/w788109482.glb",
+      "bytes": 7656,
+      "sha256": "6f18070775e280b4ba5ca03549cfc5ae8e54a5d7d39866f8f05f92f0c52bee7d"
+    },
+    {
+      "path": "viewer/assets/models/w788109483.glb",
+      "bytes": 7800,
+      "sha256": "e7e6a6a1f70f9ddbdff235130d8c700e96ff745e4094c2bf18f16b01d751b716"
+    },
+    {
+      "path": "viewer/assets/models/w788109486.glb",
+      "bytes": 7596,
+      "sha256": "93f62189860fc4ed643a0a9127f50fb96afa269b95ab220277668b0169d242f7"
+    },
+    {
+      "path": "viewer/assets/models/w788109487.glb",
+      "bytes": 8460,
+      "sha256": "4d4055e1ea1fdf7493b31b3195dd38a4facac3ed563eb1db5461781b73479f64"
+    },
+    {
+      "path": "viewer/assets/models/w788188054.glb",
+      "bytes": 139572,
+      "sha256": "ff34d1c0e46879454a79443183ad1e5c24315a9ccbe53f4149ebc2dc42537809"
+    },
+    {
+      "path": "viewer/assets/models/w788188055.glb",
+      "bytes": 226408,
+      "sha256": "1abe65e1d5738278c435192c9ece02ed03a1f4b496f0cdf10e1213db5d819d80"
+    },
+    {
+      "path": "viewer/assets/models/w788188056.glb",
+      "bytes": 10328,
+      "sha256": "36e5d4c6ca304bb98269c1648c8ea61df8325edc793dd752de9f9dbddf0afe83"
+    },
+    {
+      "path": "viewer/assets/models/w788189946.glb",
+      "bytes": 30256,
+      "sha256": "8ea4fdf947cc4d52a7388e2d5a4b76db98c4fe8d367aa91bdc160f20e142993b"
+    },
+    {
+      "path": "viewer/assets/models/w788189947.glb",
+      "bytes": 29712,
+      "sha256": "a1258f5b55d03d88e70190be5d134dae2a60fea96a87d23e5c499882ac927f37"
+    },
+    {
+      "path": "viewer/assets/models/w788189948.glb",
+      "bytes": 43724,
+      "sha256": "d16402b6aff902f3a17ddc1603990b8de97c8459ee2d4f1779f38452f0147f25"
+    },
+    {
+      "path": "viewer/assets/models/w788189949.glb",
+      "bytes": 43960,
+      "sha256": "77d72c49dc7346c80122fda078215fa5404ef71cc1f9e7387ec6dca75e322dbc"
+    },
+    {
+      "path": "viewer/assets/models/ward1_site.glb",
+      "bytes": 7244,
+      "sha256": "6d11e588c5dd457714efe11ffb2fa4a082dab5254ebe4561cbf70bb64526e565"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908.glb",
+      "bytes": 77652,
+      "sha256": "238eb4cb9931d3c449031672818d12266b8fca25a2a4967b24214501b68dba40"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_t1_e.glb",
+      "bytes": 81136,
+      "sha256": "a52492674f35388733e6569a374303c6d78c92650bbd6a1c82c03338272808fa"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_t1_w.glb",
+      "bytes": 80756,
+      "sha256": "b9f87ab5998cee45e64c412c392a6765d56b779415a6720eb7cb975cc0783f1f"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_t2_e.glb",
+      "bytes": 70976,
+      "sha256": "570c80c1acd4b579588b8d55af52101f3cb804965ec8499b685c9b8f169dd9a3"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_t2_w.glb",
+      "bytes": 70560,
+      "sha256": "6340a853c6cea4efbf193f78b52be77c0c7778c4e0c7b8ee04061e9091c617b9"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_t3_e.glb",
+      "bytes": 83020,
+      "sha256": "c3053818a155c251de0d92a4d11295d4f1d1cb48476db8b93bbdff7356c31400"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_t3_w.glb",
+      "bytes": 81504,
+      "sha256": "4e5835066b6faa99806d6d92e70f2990a38263e9e05a2bc704d31adb25963070"
+    },
+    {
+      "path": "viewer/assets/models/ward_1908_w.glb",
+      "bytes": 77644,
+      "sha256": "fcaf5ed903164d501d3c55cbb86ce7ca019a992485623262f4c57e86ca630685"
+    },
+    {
+      "path": "viewer/assets/models/ward_rc_r1_1940.glb",
+      "bytes": 239372,
+      "sha256": "57459fd950e739fc7d924cdba0846e5766acc2bc11947bbc1c3ade0a6e43272b"
+    },
+    {
+      "path": "viewer/assets/models/ward_rc_r2_1939.glb",
+      "bytes": 233612,
+      "sha256": "4160bc145428b32536e56155a97bede5530fbc32db08d0840ac319003de00f4c"
+    },
+    {
+      "path": "viewer/assets/models/ward_rc_r3_1936.glb",
+      "bytes": 199624,
+      "sha256": "0c1d17cb270b806871eb480a35710197d2b5dbc473390f24f79c031f28487aec"
+    },
+    {
+      "path": "viewer/assets/models/ward_rc_r4_1935.glb",
+      "bytes": 165952,
+      "sha256": "3b7b8b67efa50efb2ba1b3a43c5fe83528dde14f30c08d64edfcd4660d39ca6d"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_annex_n1.glb",
+      "bytes": 496772,
+      "sha256": "36d3d8da03f69582ff348b8d576223dc6c25bb448a9693069243308d7c9555e3"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_annex_n2.glb",
+      "bytes": 163128,
+      "sha256": "f7500cac8bbcba2e01170608434d247363117282cd7f56b39b5eea3cc20ab49d"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_east_gate.glb",
+      "bytes": 242540,
+      "sha256": "d97e74bf1e484199bf4b5c57eade1764fbb3d909aa95882de62766da2952a75a"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_eoro_1908.glb",
+      "bytes": 3964,
+      "sha256": "f16c6e9688b8cba71abdce04a5eeac91b81689be9e5364bb75cd674e05c009fb"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_eoro_1925.glb",
+      "bytes": 4008,
+      "sha256": "3f0dd014603cc8c5602eda21a34a2f3fdeb7dfb011ef40bde3cf5855c8d686dc"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_guard_ne.glb",
+      "bytes": 458744,
+      "sha256": "efb3a21ce6a007a305ec319d63b99903161035bb521ee5c0820ad4565f09082e"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_guard_s.glb",
+      "bytes": 146884,
+      "sha256": "a939cf5bd876ded4ab6dc4a3a088e48460c4a2bf711adf1fc8714061d9dca54a"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_jungsammun.glb",
+      "bytes": 484412,
+      "sha256": "124f0cd86a69f782aeda798d535e627dd3884925d86e5aae08eed97919608a46"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_main.glb",
+      "bytes": 236644,
+      "sha256": "bbb20ef576c1f20cd07183d193492963b4109534ce23616d02bd0c48f53955f0"
+    },
+    {
+      "path": "viewer/assets/models/yonghuijeon_wing_glass_1925.glb",
+      "bytes": 7720,
+      "sha256": "685fab6967497dc6724bda5420c0a4d7eed3820d4e8c1501f50d2ed05ebb4164"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1908_front_saplings.jpg",
+      "bytes": 509885,
+      "sha256": "0b7b5b1b475d6238f5493815935e0f2e6275b5ba7085258a667f4008a1f86a50"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1908_rear_wards_p188.jpg",
+      "bytes": 60974,
+      "sha256": "a1e9bb902a3f996275e9ea81259ab25b92c0f17ccdc8c3931e6602f7b4932fb1"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1908_rutgers.jpg",
+      "bytes": 561132,
+      "sha256": "6dc1ace0ccbaf522323d70411d737fb38ae78ae63dd27390417846231d26f9cf"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1910_daehan.jpg",
+      "bytes": 277040,
+      "sha256": "cac66429717593c7c50bce14e8aefab6d0d9d2072708cb4dc4c8449a087dbffb"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1910_field_front.jpg",
+      "bytes": 870773,
+      "sha256": "658293169733f69d55ff99ad843a8e4aa51697960c604ece6d85ccab88db7aeb"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1911_annual1_wide.jpg",
+      "bytes": 191555,
+      "sha256": "84852020d8fc562426e5ff2c00af1dba68b25d55b570e255691bb2f068157912"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1912_ggh_south.jpg",
+      "bytes": 219465,
+      "sha256": "16d0f8aefefcd26cb02a5f4ca563bcfdf173b87832b6d62471504854ca3e9092"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1913_annual_honkan_3071_vol2.jpg",
+      "bytes": 461860,
+      "sha256": "d2eeeb5e84259a461bc2dec4e889f2dfcd50c2f1e2f88a44f842d5356dba17a4"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1913_panorama.jpg",
+      "bytes": 303867,
+      "sha256": "358b04bfb5e37da701fe8624cf697708834ec12f243e4a88cc1ca92d424f4250"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1915_gov_hosp.jpg",
+      "bytes": 599294,
+      "sha256": "f92fd1a51bc955ee05522b293ee05bd9ae5dbe87a60cd0a680eaad2e734b8b5b"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1916_annual_honkan_3071_vol3.jpg",
+      "bytes": 411745,
+      "sha256": "7ac26cddecacdd8ec09dccb59539a6d15f0ef782129824fe77868d6f5b3d2f62"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1920s_gov_hosp_south.jpg",
+      "bytes": 414974,
+      "sha256": "f7caee739ba92950a16b33028f14f72c6ae068c6fd06a354109482a085e9df37"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1920s_hinode_gov_hosp.jpg",
+      "bytes": 173048,
+      "sha256": "96a070ca44cca48e8f1998f92054ce111f1ed9281f88cd279c3aaaaf761b7437"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1920s_tower_top_snuh.jpg",
+      "bytes": 33788,
+      "sha256": "e0a49e4c8f4f8bdf8e8264a0e9ccbe6f32062f5e8c8622e30731acac5ccd93e1"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1921_gov_hosp.jpg",
+      "bytes": 200361,
+      "sha256": "642feadd4ef07bb5e7779ea03ad641cbec54f78d39b8c3cbd3fe04ae5415109f"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1923_annual8_sw.jpg",
+      "bytes": 428385,
+      "sha256": "43c7701b50f9ff07de3a416ec23e8ce4f94ae78ffb94d9f956e144ee3d5062ff"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1924_outpatient_glass.jpg",
+      "bytes": 624512,
+      "sha256": "a69e59e2adac9d2c4e605b2e7b093e68d245a2b7c9e19fec4ccc8c4165609ade"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1924_outpatient_shisei.jpg",
+      "bytes": 157074,
+      "sha256": "d33edd36f2a5e19c10ae0cf94ab162749f43a2ab9eb573507e46e0c3874f79aa"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1924_zenmen_s.jpg",
+      "bytes": 525755,
+      "sha256": "ff811a648476f0dabcfc92aedee02a4a802ba57d7cd34b806a3c28ecdd5d6330"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7352.jpg",
+      "bytes": 993066,
+      "sha256": "55bd9362a25bfea0e73c3b30ec3869489dc118c50da7c08ec5ce9e501b4d7fca"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7353.jpg",
+      "bytes": 978205,
+      "sha256": "dc7bc9480a6d4066d73d8d1f090850063b914d82433a38c0cccf5023f96b576b"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7354.jpg",
+      "bytes": 1009003,
+      "sha256": "a520a2687ceec49c39d9bf3b796e5844502e8598594115257aa4c30c6bbda871"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7355.jpg",
+      "bytes": 941281,
+      "sha256": "6967d68ceaed945ec28f72f2d10562de79894391c0e486c4fc64d4e23d26e023"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7356.jpg",
+      "bytes": 864609,
+      "sha256": "6cd392ca19f7171ce38e09aff76f3b7e32cf128a1ccf6ef2b63274b7914da2f9"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7357.jpg",
+      "bytes": 972349,
+      "sha256": "c028ec351e25bab8501a8ef20209df559d4e1483c063a1747c61b118c76412e9"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7359.jpg",
+      "bytes": 1006644,
+      "sha256": "00055f7d16c0871a225dbe8e208539d8448afcdbe39bc937129dbe8d7d070857"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7360.jpg",
+      "bytes": 1048621,
+      "sha256": "c89ce42c1a006006c5086058a0fa512ab9788bcb21fdaf9b363f1c76bffa5b80"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7362.jpg",
+      "bytes": 1236342,
+      "sha256": "af409ff9e6377d3684880cece1d2d13fd3a15b356ae4896e50e70680e44a7f65"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7363.jpg",
+      "bytes": 1131248,
+      "sha256": "3021dc9db9cb3888cb524d8c4f69988ad85585aa325a0ab06c7c182f842b72db"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7364.jpg",
+      "bytes": 1034343,
+      "sha256": "7a593208d1202f8468d02191c0697be8ac4c9f6bbb33d502de7bc1d573e8db34"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7366.jpg",
+      "bytes": 1074358,
+      "sha256": "c4837ac8799c5a5ec304de813bd5fcd603fcc270602db4fac7fc1510e3b15925"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7367.jpg",
+      "bytes": 1019737,
+      "sha256": "2f6382ec0d0b6e0c40f2ec922e0b925e42e51a3a93740d03df767f0874b5af44"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_nmk_gp7370.jpg",
+      "bytes": 1358177,
+      "sha256": "b0c7d8dffffba8848953dda58b6996775eb06f06bacaa175b1f3bfaed2b8910a"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1925_pines_side.jpg",
+      "bytes": 682465,
+      "sha256": "6c573963ed2884e6782b875680b3503d77879537837d2ef780d0aa3a375590b9"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1926_zenmen_se.jpg",
+      "bytes": 548679,
+      "sha256": "cfee32aa403a0f4549110212301b189e2e64b523c5109e860b63d9b9d0f9955f"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1928_gov_hosp_20yr.jpg",
+      "bytes": 210296,
+      "sha256": "b9bd83c7c6094a01f77b493a16f7bcecd1c23986604b2c0c9dcd2cfd2e4f854f"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1928_yoran_se.jpg",
+      "bytes": 257868,
+      "sha256": "e9790ebcbb51e3e2eed9d09a2fb0162d8eefbda579233f41a1fe7188380a145b"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1930s_hosp_postcard.jpg",
+      "bytes": 520396,
+      "sha256": "80f907c1ca54c8c018250535bfea5ab1e89867cfd2b898939f653df5821715f0"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1930s_imperial_univ_hosp_se.jpg",
+      "bytes": 825866,
+      "sha256": "843ccb1214ebccfd765e97137e4e19b3f76766ad2aba6e4bf24e5907057e3b0b"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1930s_med_main.jpg",
+      "bytes": 327041,
+      "sha256": "b85f21612775272563437dc1756ef0564666ba31bfbd2b6dc38fe567033dc8ff"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1930s_outpatient_cars.jpg",
+      "bytes": 84969,
+      "sha256": "2de3e02e5a9f76c32c7c879490c5cff0542f5edc5a1876d2e565a3ceb9d7d24a"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1930s_rc_annex_1932.jpg",
+      "bytes": 75106,
+      "sha256": "92153459bce05586793e2972c1ef5aacbf8713cc5b3ae6a693698c2c4cdf62b3"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1930s_univ_aerial.jpg",
+      "bytes": 669741,
+      "sha256": "3ffc6e0fc5a8cae5f41651c420ab4918bbf23ff1f565b946cb2ec4bcabc30f77"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1934_keijo_univ.jpg",
+      "bytes": 160813,
+      "sha256": "03af330e971a473fe27f7023d453896dd1c60754d65f17d0b871bd9b9d0a8b6c"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1936_keijo_univ_hosp.jpg",
+      "bytes": 190514,
+      "sha256": "41bd66974a7e222411ef47ea88be7256effaf112acc4b149136868a1d0e06076"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1939_keijo_hosp_chimney.jpg",
+      "bytes": 181085,
+      "sha256": "42f56b46b67e0d29ab082020629d9a851893ffc47f801dd2a6d787e09ba1f990"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1960_campus_aerial.jpg",
+      "bytes": 301958,
+      "sha256": "81463acb36369702b282d2b4de1956950a8c1197e20beb9721ecd24f05e0e9ff"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1960_campus_aerial_south.jpg",
+      "bytes": 112584,
+      "sha256": "c25a578ad8ae97dcebda5d802d340454aa4c11a4b4d2d111031a125c52e03093"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1960_old_wards_aerial.jpg",
+      "bytes": 593390,
+      "sha256": "21680f4c6380f4b7f0c8cd1a14048cb95f003c3d4c67d671d6114b44b48ab4ec"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1968_main_gate.jpg",
+      "bytes": 175534,
+      "sha256": "d39a7c63949714bf91f5826b7de627a2afd8354462fab8b0b34b98275c410c5f"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1973_main_front.jpg",
+      "bytes": 220150,
+      "sha256": "bdc551d68e5e8ce0a574fb46f89d7850bfb4979fd67242f7a89da5b12c305f03"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1973_ward3.jpg",
+      "bytes": 220546,
+      "sha256": "14638d81ecf0f212246d5c2ee3f87039522aad655ea46c4491b85d7c3c4ce951"
+    },
+    {
+      "path": "viewer/assets/photos/photo_1983_main_front.jpg",
+      "bytes": 578806,
+      "sha256": "0fee00b82b3d9a685910c4d49e5a97ec74dfca3004381e10647d38613dc4c739"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_main_aerial.jpg",
+      "bytes": 206393,
+      "sha256": "5438d7594d8a368069243211ccfad44ed5fbce29121cba7573da50924bf06946"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_report_high_se.jpg",
+      "bytes": 493375,
+      "sha256": "944f28bcf305f54bee53b2390b2de3f6b7c67a4aa3e51d79a3a26ab0a093e45d"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_report_night_sw.jpg",
+      "bytes": 401140,
+      "sha256": "4d4af29808d2ee9cf06dca4879cac90c62bc9ce61308490e9b5522b63422ec8f"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_report_p012_a.jpg",
+      "bytes": 339499,
+      "sha256": "c36bd7c7a77144b08fe81afd504367b5eb36065c730c45a67351554dd14930ac"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_report_p012_b.jpg",
+      "bytes": 390456,
+      "sha256": "04cede4080b7a194ce928b96053e3ce7a9f4b68b03ef832e51073e2bb179d80c"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_report_p012_c.jpg",
+      "bytes": 385899,
+      "sha256": "2e9e9fb62e2790d0da2a87cf95bebc6cdb89c16a4b638ac0a4b7ad8c8c49d1a2"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2002_report_p012_d.jpg",
+      "bytes": 296366,
+      "sha256": "893e1c210bfd282388775a985cc8ef2a8e6b383048fa0a82fc7ccab6c3cdb486"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2007_high_se.jpg",
+      "bytes": 480520,
+      "sha256": "6a0c5181bd18bd86476f2c08482c1a515be167a11550cd3b9a6c94205b17160e"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2009_front_axis.jpg",
+      "bytes": 352402,
+      "sha256": "8bc0e853f14ae6c9ef42783545e8afdd0f327caa46b565837a877694bad83886"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2020_front_se.jpg",
+      "bytes": 427918,
+      "sha256": "abe494d2f1fc7df6a02f024c353f183ee15ba497c3b2f10d8251492cdd60bfb7"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2020_rear_north.jpg",
+      "bytes": 498148,
+      "sha256": "f32de081112eabe39f728d77cdb845599f9d4ec3445d49549456ada4146dc44b"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2020_side_entrance.jpg",
+      "bytes": 573405,
+      "sha256": "79d82a883ac9b6272b2e867a2045b352aa0af71cd1a0fc3e7d527b26fc51fffd"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2025_daehan_front.jpg",
+      "bytes": 339766,
+      "sha256": "4eb37217d32fc6ee01bdaf73d2e776d552430452ac0c4d2c9a3e50bf26ec01dc"
+    },
+    {
+      "path": "viewer/assets/photos/photo_2026_tower_close.jpg",
+      "bytes": 475404,
+      "sha256": "571a96019752fab33014b27bf667e3c80c48eb52505b1a62cd97f50363f125d5"
+    },
+    {
+      "path": "viewer/assets/photos/photo_modern_gongup.jpg",
+      "bytes": 498440,
+      "sha256": "c015a272a2b672ba92970996798e6126094d213a9fc87271538adc6aad01b0dd"
+    },
+    {
+      "path": "viewer/assets/textures/clapboard_white_albedo_88cab925.png",
+      "bytes": 72645,
+      "sha256": "88cab925643528eca7f826898f95ea60085c4ff92480ff41bd2095bf824af3bf"
+    },
+    {
+      "path": "viewer/assets/textures/clapboard_white_normal_0770a0ae.png",
+      "bytes": 2493,
+      "sha256": "0770a0ae471e442a8f8122ea076d4a6b8047b2b3e5b6ae88b2f884b4d0b9f94f"
+    },
+    {
+      "path": "viewer/assets/textures/clapboard_white_roughness_50e2160b.png",
+      "bytes": 5058,
+      "sha256": "50e2160bf0bcc148d5be02ac230ef6240f863dd68da2a5b6b409dcb3220a7dca"
+    },
+    {
+      "path": "viewer/assets/textures/clock_face_ff70ddd4.png",
+      "bytes": 188642,
+      "sha256": "ff70ddd467837d1263bada5b772e4219592ca54d00eac59b1625416d16f0bce4"
+    },
+    {
+      "path": "viewer/assets/textures/copper_roof_albedo_5412c167.png",
+      "bytes": 73860,
+      "sha256": "5412c16766d330079ae04bd147cb7910f4b09f08ea49d60c5d2e7bf77c56c0b0"
+    },
+    {
+      "path": "viewer/assets/textures/copper_roof_normal_887d2fe8.png",
+      "bytes": 2401,
+      "sha256": "887d2fe82b7e9b585dd1e703d37b06b32708c9d4a2a95fb3cf6769f5355d26ed"
+    },
+    {
+      "path": "viewer/assets/textures/copper_roof_roughness_9298a892.png",
+      "bytes": 5054,
+      "sha256": "9298a892cb732c976a779565abec774e3f57d3014373ec493d2f199b1c331045"
+    },
+    {
+      "path": "viewer/assets/textures/fountain_water_albedo_cd2e4250.png",
+      "bytes": 120603,
+      "sha256": "cd2e4250024678f45a8a568049cd3b4cdfda3cd745d52715ec6de3cf0a22332b"
+    },
+    {
+      "path": "viewer/assets/textures/fountain_water_normal_220199be.png",
+      "bytes": 115517,
+      "sha256": "220199be041ed301aa57df3bc213eed2e3f48a69c1ba63acc397a091b1acc9d1"
+    },
+    {
+      "path": "viewer/assets/textures/fountain_water_roughness_97278a0f.png",
+      "bytes": 4951,
+      "sha256": "97278a0fab672b5cbd6eba3dd4828a779eada964042cdf03f7d3a8c6f791f59e"
+    },
+    {
+      "path": "viewer/assets/textures/giwa_clay_albedo_678f6f91.png",
+      "bytes": 84785,
+      "sha256": "678f6f91c5d63a6887fe734915a7a40310eb827dd2e3bcd978016db9da0fae5f"
+    },
+    {
+      "path": "viewer/assets/textures/giwa_clay_normal_03bcd63a.png",
+      "bytes": 344831,
+      "sha256": "03bcd63a21ff20e4a021b29217c7e0d88aa95c667bad9d00445f369c9151c28a"
+    },
+    {
+      "path": "viewer/assets/textures/giwa_clay_roughness_66c17e40.png",
+      "bytes": 4951,
+      "sha256": "66c17e40af28ec615fe6e20a7cc344c1ca0af349d4ab3e5e68c1d258d11f1ce9"
+    },
+    {
+      "path": "viewer/assets/textures/giwa_roof_albedo_b3bf6873.png",
+      "bytes": 219123,
+      "sha256": "b3bf6873673d1c940909143edc543a8ca795a3fdeb0026d8072bd70cccb8ef0b"
+    },
+    {
+      "path": "viewer/assets/textures/giwa_roof_normal_1d273333.png",
+      "bytes": 6424,
+      "sha256": "1d2733332d1586dea734f3c19a4398c0089b11a2263b8f226b13aa1c85781426"
+    },
+    {
+      "path": "viewer/assets/textures/giwa_roof_roughness_766d0aeb.png",
+      "bytes": 5092,
+      "sha256": "766d0aebcb096000bd7446734c8f38fcd4551e18a89a36c913e9fd5848a61758"
+    },
+    {
+      "path": "viewer/assets/textures/granite_albedo_783a44eb.jpg",
+      "bytes": 55610,
+      "sha256": "783a44eb762ae54d958bb0012462e2659cf3d697038a505f87f7cb3518c9921c"
+    },
+    {
+      "path": "viewer/assets/textures/granite_albedo_9506af8a.png",
+      "bytes": 334403,
+      "sha256": "9506af8afc41dc4db10deff33c700d18e98dfcb9c43b2d0047106eae766ee9b8"
+    },
+    {
+      "path": "viewer/assets/textures/granite_normal_75b53482.png",
+      "bytes": 3200,
+      "sha256": "75b53482b7451bc7b2bccd4f5655059d1e096ca93c595877942ec1b9e54e8aed"
+    },
+    {
+      "path": "viewer/assets/textures/granite_normal_afa2eaac.jpg",
+      "bytes": 12081,
+      "sha256": "afa2eaac3745b3949985a872c80048e316d59c071d08c6638e00ad7b14c32086"
+    },
+    {
+      "path": "viewer/assets/textures/granite_roughness_18ec0c56.jpg",
+      "bytes": 29992,
+      "sha256": "18ec0c565816a4022f4b4d11691c0feed70404d9b986619a4dac208af68af408"
+    },
+    {
+      "path": "viewer/assets/textures/granite_roughness_4d3e4f5a.png",
+      "bytes": 107137,
+      "sha256": "4d3e4f5ac2744af7b1b27938b8386f3564b7239666cdad40b74bfff9574b1f8e"
+    },
+    {
+      "path": "viewer/assets/textures/hanok_plaster_albedo_50eb5fb5.png",
+      "bytes": 82005,
+      "sha256": "50eb5fb5f3b39f821b87a1367a63bb7f0a3cbfd56634bebdfece5a580d7a89ac"
+    },
+    {
+      "path": "viewer/assets/textures/hanok_plaster_normal_ce7e46af.png",
+      "bytes": 185806,
+      "sha256": "ce7e46af80529245b6553f538917fd99968999ac794096a390c066131bc613d5"
+    },
+    {
+      "path": "viewer/assets/textures/ochre_tile_albedo_4e18a3dd.png",
+      "bytes": 96457,
+      "sha256": "4e18a3dd33519ae2a3cced68be62367274b63a63d4e60ecb063ea48ac173d18f"
+    },
+    {
+      "path": "viewer/assets/textures/ochre_tile_normal_a6b83a58.png",
+      "bytes": 44648,
+      "sha256": "a6b83a58a0369bf7017e513e1a4056da0bfc17f57835b08d4f5ae4178e929481"
+    },
+    {
+      "path": "viewer/assets/textures/ochre_tile_roughness_8ef48dc0.png",
+      "bytes": 7782,
+      "sha256": "8ef48dc08a56104b6623db224307bcb39dddb0ec1daae141156f94cb6942b79e"
+    },
+    {
+      "path": "viewer/assets/textures/pine_bark_albedo_a5d519e0.png",
+      "bytes": 151201,
+      "sha256": "a5d519e000c20ad7f56aa4016d5931b3044fd6548471aabcee7e3c496f6fe2b1"
+    },
+    {
+      "path": "viewer/assets/textures/pine_bark_normal_4c56fef9.png",
+      "bytes": 82953,
+      "sha256": "4c56fef987476f905e2a58c63f70ef9b37a83aae23ae25620ceb15751494ea54"
+    },
+    {
+      "path": "viewer/assets/textures/pine_bark_roughness_cb2a852b.png",
+      "bytes": 4951,
+      "sha256": "cb2a852b13a198e6104cacdde74ac2a60646d7e40dcfda63c32a26dcad42a726"
+    },
+    {
+      "path": "viewer/assets/textures/pine_foliage_albedo_dbb21755.png",
+      "bytes": 203805,
+      "sha256": "dbb21755b5939430034063e491e5996e378f98a297a0ab9dc17014adcf9fd2f9"
+    },
+    {
+      "path": "viewer/assets/textures/pine_foliage_normal_130c1d93.png",
+      "bytes": 280893,
+      "sha256": "130c1d932d5d51fe29bf773ea71166b3d8cd344795912ec68b2ba6d4aa14518a"
+    },
+    {
+      "path": "viewer/assets/textures/pine_foliage_roughness_f5da0513.png",
+      "bytes": 4951,
+      "sha256": "f5da051302e834182f92392dcf74f4c7f75c7a1e082485b26d2e6042e0e32482"
+    },
+    {
+      "path": "viewer/assets/textures/plaque_daehan_da8f2933.png",
+      "bytes": 84455,
+      "sha256": "da8f293386d9524782a41a943707c6dd6a225ee67550459c8959910eaca90968"
+    },
+    {
+      "path": "viewer/assets/textures/plaza_paver_albedo_7e0e7c2e.png",
+      "bytes": 89837,
+      "sha256": "7e0e7c2eaf81dcb853e76bc67f64646ae3550d535888851ec148a356df1691a9"
+    },
+    {
+      "path": "viewer/assets/textures/plaza_paver_normal_746b306b.png",
+      "bytes": 4983,
+      "sha256": "746b306bb40cd247c117dd6ef4be120760218c5ce104e7bc412ec325c7991ed9"
+    },
+    {
+      "path": "viewer/assets/textures/plaza_paver_roughness_0ee0b88d.png",
+      "bytes": 6479,
+      "sha256": "0ee0b88dfe0b0be3fbddaaa8e15725b2fe67e96f64ec345319465ebdae5eaf0a"
+    },
+    {
+      "path": "viewer/assets/textures/plinth_brick_albedo_a2fec08d.png",
+      "bytes": 94647,
+      "sha256": "a2fec08d7578ebc63f94d56a9638ddb60b77bb1e04baed0b0b081383a726bda3"
+    },
+    {
+      "path": "viewer/assets/textures/plinth_brick_normal_26f9b8d1.png",
+      "bytes": 33512,
+      "sha256": "26f9b8d1adeb0bde34e3e13cba156c14c0e1383468631bfc4de1a20fd3c2ae31"
+    },
+    {
+      "path": "viewer/assets/textures/plinth_brick_roughness_02b76d0d.png",
+      "bytes": 7208,
+      "sha256": "02b76d0d50402560aa0eec5ac870349b220c85889d922f7a84f53a0392388438"
+    },
+    {
+      "path": "viewer/assets/textures/red_brick_albedo_994e1057.png",
+      "bytes": 93929,
+      "sha256": "994e105735f68ec0134d7a901c484a1f3dfa347083e81f308a3065ecd30fd861"
+    },
+    {
+      "path": "viewer/assets/textures/red_brick_normal_894d751c.png",
+      "bytes": 33118,
+      "sha256": "894d751c85135256bb4a7fd919283551a572f32a247f6b407227c6eb79b5bd49"
+    },
+    {
+      "path": "viewer/assets/textures/red_brick_roughness_aeffdb24.png",
+      "bytes": 7223,
+      "sha256": "aeffdb24c858d24bc2e43c9d9e8fe16c48e06d547a3e1360e40c8704ce7b2637"
+    },
+    {
+      "path": "viewer/assets/textures/sign_cancer_east_f6924654.jpg",
+      "bytes": 13320,
+      "sha256": "f6924654cc28f11c53eaeab336dd7efde9874693d2442209ef6765418a67a413"
+    },
+    {
+      "path": "viewer/assets/textures/sign_cancer_research_vert_2b6ea3a7.png",
+      "bytes": 12018,
+      "sha256": "2b6ea3a736c7b91c341b798351e4f63105cb0ed9967d79d235b1645565ea40ff"
+    },
+    {
+      "path": "viewer/assets/textures/sign_cancer_west_0fa96b24.jpg",
+      "bytes": 13001,
+      "sha256": "0fa96b24df7afbaf2ac90e7ec4bce7dbc9b4d36007bef3949641a3e69f679ed3"
+    },
+    {
+      "path": "viewer/assets/textures/sign_children_sw_8b3685f7.png",
+      "bytes": 26623,
+      "sha256": "8b3685f753629a48e211f4fc87cc9a494f55a628bb0b54b952a298810d1df82a"
+    },
+    {
+      "path": "viewer/assets/textures/sign_daehan_center_bc59b110.jpg",
+      "bytes": 30838,
+      "sha256": "bc59b11047b8ca46cf2ae0a8ae1519ec47336843a5c13945ed87100c22f1a9c4"
+    },
+    {
+      "path": "viewer/assets/textures/sign_er_emergency_alpha_b7eb08e2.png",
+      "bytes": 18613,
+      "sha256": "b7eb08e2ab8e6a2e43a78ba86830bbeecbee6b259b160243db041082ffe7bea8"
+    },
+    {
+      "path": "viewer/assets/textures/sign_er_horiz_red_alpha_acc9eb41.png",
+      "bytes": 27092,
+      "sha256": "acc9eb4186cb6e4c9a0c0f03433957ed17c372d554154c02cc1479e5ac7e50ba"
+    },
+    {
+      "path": "viewer/assets/textures/sign_er_pediatric_ddd77c36.png",
+      "bytes": 15454,
+      "sha256": "ddd77c36c3a0aee88bef05875a0bc273811aca8d871e096a50d809e5be532b3c"
+    },
+    {
+      "path": "viewer/assets/textures/sign_er_vert_red_alpha_6df316c4.png",
+      "bytes": 36691,
+      "sha256": "6df316c4250762f201f0eeba7f62fb3420325163c7cf44c620184063654b2f38"
+    },
+    {
+      "path": "viewer/assets/textures/sign_snuh_lobby_fascia_p6_d6a0f5b4.png",
+      "bytes": 15268,
+      "sha256": "d6a0f5b4d1efde5b5fda7c4b07151f40465683bf738f5c4bc97cb5612221d507"
+    },
+    {
+      "path": "viewer/assets/textures/sign_snuh_rooftop_alpha_0093feae.png",
+      "bytes": 28616,
+      "sha256": "0093feaedca1f493150987ed7cb577e3b7bd25242133ff9e7d01825492af6be8"
+    },
+    {
+      "path": "viewer/assets/textures/snu_med_sign_85ce26ac.png",
+      "bytes": 16203,
+      "sha256": "85ce26acafa2c735b291161a7856b3656511da66e79dba02bdeec22c0efe69d0"
+    },
+    {
+      "path": "viewer/assets/textures/white_plaster_albedo_b80ac023.png",
+      "bytes": 71659,
+      "sha256": "b80ac023becf3489239c3ad103107aa278479af117a39ff0fd2d9ebdf78c8040"
+    },
+    {
+      "path": "viewer/assets/textures/white_plaster_normal_f71c8806.png",
+      "bytes": 152179,
+      "sha256": "f71c880627da64c9b8ef7322d5da04db9e3ad5107d954b8e9f81fdb2e265ea88"
+    },
+    {
+      "path": "viewer/data/building_years.csv",
+      "bytes": 75757,
+      "sha256": "1b93404bea0762ab3bc49b6d696f8891f716efb0c4714814462e68b187a1a6ab"
+    },
+    {
+      "path": "viewer/data/buildings.json",
+      "bytes": 5163418,
+      "sha256": "3d3a1111b423e7c4a7fbf4bfa6d4c55b9c216d21c6ac34ab7d4c789e8debb4cc"
+    },
+    {
+      "path": "viewer/data/contents.json",
+      "bytes": 659788,
+      "sha256": "82476d108dd827d14c3c89a39fd8b4a08a852f4673a6dae08455f4b282f80e98"
+    },
+    {
+      "path": "viewer/data/dem_grid.json",
+      "bytes": 338902,
+      "sha256": "0dac7da5c2a00bb0ebcc1f03354e01759e6f10736479232af943eead551a9e49"
+    },
+    {
+      "path": "viewer/data/dem_pre1978_patch.json",
+      "bytes": 13442,
+      "sha256": "99e8e43d35aca2f838883f8611dcd369f920cb34a3e4cf8fea442df00c3503d3"
+    },
+    {
+      "path": "viewer/data/download_links.json",
+      "bytes": 2315,
+      "sha256": "0d182deca33dcef2b6549b84bc4382d2df3340dfee9af6bea9627c6f11de5fc6"
+    },
+    {
+      "path": "viewer/data/excavation_zones.json",
+      "bytes": 32840,
+      "sha256": "6a2255875b0292e93d7152641e5310286eca41d19a221b19678059117859901a"
+    },
+    {
+      "path": "viewer/data/glb_plinth_baselines.json",
+      "bytes": 341160,
+      "sha256": "92d15b11c953488dd815e99d034c764eebf1e45f5c0772b965ee8a8883ce4743"
+    },
+    {
+      "path": "viewer/data/landmarks_3d.json",
+      "bytes": 45463,
+      "sha256": "cb422d2b6abc0491e2e79885ffad597b011473eda5139785a9897de9f2bbe26f"
+    },
+    {
+      "path": "viewer/data/madeungsan_1906_legend.json",
+      "bytes": 85996,
+      "sha256": "5473f0f8ea529f52f0fa8414665cc27282a682871648a8d863c71b68e1ecad20"
+    },
+    {
+      "path": "viewer/data/map_anchor_checks.json",
+      "bytes": 70317,
+      "sha256": "0ab891117ecc5df1037cb40449c59500d10a4bbd11e0e5c9617b1452948b944c"
+    },
+    {
+      "path": "viewer/data/map_calibration_metrics.json",
+      "bytes": 39411,
+      "sha256": "7fc7c300ac82717d2d28641354bcf57107747ef198a3fbaa6ade33c4a6d8b0c1"
+    },
+    {
+      "path": "viewer/data/map_hospital_offsets.json",
+      "bytes": 61432,
+      "sha256": "6f05bcfffe66ecd09aeb11a66843c087c0291348cc37d65c56cb94c648bffab8"
+    },
+    {
+      "path": "viewer/data/outer_maps/outer_1907_keijo_6400.jpg",
+      "bytes": 2234191,
+      "sha256": "3534b6448e2cc4a14eaff9ff7c7d6b714e8745ab877bd142273df7a14f1a916a"
+    },
+    {
+      "path": "viewer/data/outer_maps/outer_1927_6400.jpg",
+      "bytes": 3923665,
+      "sha256": "6d64bba84532d9a0505db34b38c8b7a5edc83963ccf4390ebd416ebff30a00c4"
+    },
+    {
+      "path": "viewer/data/photo_presets.json",
+      "bytes": 181488,
+      "sha256": "f8605a3cff1adddc0c957f295c2778402cdff5d29cc5e7954e8ec33984ff7f25"
+    },
+    {
+      "path": "viewer/data/terrain_now_2023.json",
+      "bytes": 342156,
+      "sha256": "5f9e6608434075850e3e0d0f3c56e057396b64713455bfa325bf520c33f2f5b5"
+    },
+    {
+      "path": "viewer/data/terrain_periods.json",
+      "bytes": 1317119,
+      "sha256": "a8afd7d5945143c009d945a57d087ca88dca81eee3bde2f193cbfa84d23ae0ca"
+    },
+    {
+      "path": "viewer/data/terrain_sources_used.json",
+      "bytes": 629307,
+      "sha256": "bdfffcd7e85639b6e93228dbe630aa1f59082e0c0e56cf677dfc77309b9f0210"
+    },
+    {
+      "path": "viewer/data/vectors.json",
+      "bytes": 1091182,
+      "sha256": "08d48ed3a841387f828221fa16b34174a7bd01f8259a864d81afef933d77abb5"
+    },
+    {
+      "path": "viewer/index.html",
+      "bytes": 34589,
+      "sha256": "e8e22d1e314ca062f22fcaccfee3afef17c90e0261d7d38ec525cc402610d4db"
+    },
+    {
+      "path": "viewer/js/app.js",
+      "bytes": 266535,
+      "sha256": "42a2cc12f9e85d3baf86d47200b44c1bc32f735183aec35d723f7c7ca852a5d4"
+    },
+    {
+      "path": "viewer/js/buildings.js",
+      "bytes": 22546,
+      "sha256": "3e803c8c74490b2d3a9fa89d4369217e4d750098dde4a25b907f98473dcd2baa"
+    },
+    {
+      "path": "viewer/js/excavation.js",
+      "bytes": 11668,
+      "sha256": "7548921acfdb49d7072c3ccdbec1b0cc322273173b4fb3a0eae13e360cdf0969"
+    },
+    {
+      "path": "viewer/js/explore.js",
+      "bytes": 27705,
+      "sha256": "06a9396fc9eb7b51473f0d2bf276d854a37bcace08e189a791c4a3f7c1f0609f"
+    },
+    {
+      "path": "viewer/js/madeungsan_overlay.js",
+      "bytes": 23484,
+      "sha256": "a989caf4189b2be69b4ded2896e255ad6a04560859e6fa539dcdeb3b746a1cef"
+    },
+    {
+      "path": "viewer/js/materials.js",
+      "bytes": 17340,
+      "sha256": "ced87c836393d5f0353f33f2c11079fcd281501f563aa8eaee5bbc2e8b20dfe8"
+    },
+    {
+      "path": "viewer/js/pnp_solver.js",
+      "bytes": 10231,
+      "sha256": "23e737319fd509b3bac81299d6840cb4e2335e4e1e5cae1965e6dee78179a9d0"
+    },
+    {
+      "path": "viewer/js/viewpoint.js",
+      "bytes": 5250,
+      "sha256": "170d68e421814687b1dbf1b458f3c8ab2fc6bd8f6efd3e20c695404b56606a33"
+    },
+    {
+      "path": "viewer/package-lock.json",
+      "bytes": 514,
+      "sha256": "d091fd5cbfec75d430521fee6be0e0d777d2632ba3fc217594961a68d5473df2"
+    },
+    {
+      "path": "viewer/package.json",
+      "bytes": 249,
+      "sha256": "048b992f37964524552cf08615075b77b26fef5cdd1212a9e193edb138ae7023"
+    },
+    {
+      "path": "viewer/style.css",
+      "bytes": 51182,
+      "sha256": "ac1d0a3a77db4e4589a626651bf96725066d4c25f5a8633c47be700da18b99a9"
+    },
+    {
+      "path": "viewer/vendor/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "viewer/vendor/three/build/three.cjs",
+      "bytes": 631,
+      "sha256": "b326d5a8b9639e18e3d8debae1c331eaaf426ec703bf218c5ab72b9d6bfa1e94"
+    },
+    {
+      "path": "viewer/vendor/three/build/three.core.js",
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+    },
+    {
+      "path": "viewer/vendor/three/build/three.module.js",
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+    },
+    {
+      "path": "viewer/vendor/three/build/three.tsl.js",
+      "bytes": 1065544,
+      "sha256": "d8f3cdb8b85b799a5631bd9a8d77e185d88ce1eb1bb051f48b332728a5423e3f"
+    },
+    {
+      "path": "viewer/vendor/three/build/three.webgpu.js",
+      "bytes": 1350894,
+      "sha256": "eafead3154ec06093f3108bddceab360f048a6fcebd7c085d5aae0ab5404bd25"
+    },
+    {
+      "path": "viewer/vendor/three/build/three.webgpu.nodes.js",
+      "bytes": 2390925,
+      "sha256": "ec7ebc386f04be2ed99728d38cf4510bf9234579f2393b97dd8afc2070ad191c"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/controls/OrbitControls.js",
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 4960,
+      "sha256": "55f466192cc84298755a424c5e040345006b2ee1455589b3b54126c2ea4123f4"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.js",
+      "bytes": 512465,
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm",
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js",
+      "bytes": 58456,
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/loaders/DRACOLoader.js",
+      "bytes": 19155,
+      "sha256": "344684542690b7381d86970bbc428a87c89293730f9e9ec8be592b9e5b3263a9"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 119861,
+      "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/renderers/CSS2DRenderer.js",
+      "bytes": 7990,
+      "sha256": "256abfc6ae1aa20eb83c10d7a0e26534527df65872e4d52da6354bee78288c34"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 39153,
+      "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7"
+    },
+    {
+      "path": "viewer/vendor/three/examples/jsm/utils/SkeletonUtils.js",
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+    },
+    {
+      "path": "viewer/vendor/three/package.json",
+      "bytes": 3818,
+      "sha256": "87f2c99a8718e5fdd6f5e51427fde52c6075f2f698ddf8f7b4e162882df93940"
+    }
+  ]
+}

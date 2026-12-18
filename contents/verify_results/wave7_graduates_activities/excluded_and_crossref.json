@@ -1,0 +1,83 @@
+{
+  "wave": "Wave 7 (Graduates, Careers & Non-Independence Activities)",
+  "created_at": "2026-12-11",
+  "excluded_affiliation_mismatch": [
+    {
+      "title": "劉榮標, 「抗酸性菌染色法ノ改良ニ就テ」 (『日本獸醫學雜誌』 1권 5호, 1939, p.539)",
+      "source_url": "https://www.jstage.jst.go.jp/article/jvms1939/1/5/1_5_539/_article/-char/ja/",
+      "reason": "J-STAGE 검색 시 본문 인용문헌에 경성의학전문학교가 포함되어 검색되었으나, PDF 1쪽 원판을 이미지로 렌더링해 직접 육안 판독한 결과 저자 소속이 '北里研究所獣疫部(기타사토연구소 수역부)'로 확인되어 연건동 소속 목록에서 제외함."
+    }
+  ],
+  "crossref_already_in_archive": [
+    {
+      "existing_record_id": "jp_story_yakushi_1913_ggc_med_institute",
+      "note": "1913년 『藥學雜誌』 382호 장오카 겐스케 통신(대한의원 조선어·관비 → 총독부의원 일본어·사비 전환, 누적 졸업생 115명 및 자혜의원·본원 조수·도쿄/교토제대 선과 진학 경로)은 Wave 5에 이미 수록됨."
+    },
+    {
+      "existing_record_id": "jp_news_keijo_193403_osawa_moxol_toad",
+      "note": "1934년 경성일보 두꺼비 뜸 영약 '모크솔' 공동 연구의 김능기(경성제대 의학부 1회 졸업생)·김형익 사례는 Wave 3에 이미 수록됨."
+    },
+    {
+      "existing_record_id": "jp_story_jjhp_2018_roche_keijo_pharmacy",
+      "note": "조선총독부의원 약국 근무 조선인 약제사 이정재의 스위스 로슈 조선인 1호 MR 발탁 실화는 Wave 5에 이미 수록됨."
+    },
+    {
+      "existing_record_id": "kr_media_hangeul_18933_1908_album",
+      "note": "1908.6 낙산 대한의원 운동회 및 1909.11 대한의원 부속의학교 제2회 졸업식 단체사진(여백 지석영 학감·유병필 의관 등 교관 명단 필기 확인)은 Wave 6에 이미 수록됨."
+    },
+    {
+      "existing_record_id": "jp_story_kubo_skull_strike_1921",
+      "note": "대한의사학회 PDF URL(kjmh-17-2-223.pdf)은 Wave 2 구보 사건 카드에 이미 등록되어 있어 URL 중복 방지를 위해 박영희·홍태숙(2008, 의사 독립운동가 156명) 별도 등재를 생략하고 본 교차참조에 기록함."
+    }
+  ],
+  "unverified_or_restricted_reference_candidates": [
+    {
+      "category": "primary_book_pending_fulltext",
+      "title": "『朝鮮の農村衛生』(1940, 岩波書店) · 『土幕民の生活・衛生』(1942, 岩波書店) 및 다나카 마사시(田中正四, 1985) 『医学史研究』 회고 논문",
+      "reference_url": "https://cir.nii.ac.jp/crid/1520573330275344512",
+      "status": "CiNii OpenSearch API로 1942년 단행본(CRID 1571417125867514496)과 1985년 회고 논문(CRID 1520573330275344512) 서지를 확인했으나 웹 페이지가 HTTP 202를 반환하고 단행본·논문 원판 본문 미열람 상태이므로 우선 확보 참고 항목으로 분리 관리."
+    },
+    {
+      "category": "NDL_restricted",
+      "title": "『京城医学専門学校一覧』 (大正14-15년 PID 940642, 昭和2-8년 PID 1447278~1447298)",
+      "reference_url": "https://ndlsearch.ndl.go.jp/books/R100000039-I1447298",
+      "status": "NDL 디지털화 소장은 확인되나 IIIF 공개 API 404 반환(송신·관내 열람 제한 대상). 원판 미열람으로 분리 관리."
+    },
+    {
+      "category": "secondary_citation_pending_primary",
+      "title": "『日本醫籍錄』(朝鮮篇, 1938년 등) — 일제강점기 조선 전역 의사 출신교·개업지 인명부",
+      "reference_url": "https://www.medhist.or.kr/upload/pdf/kjmh-23-3-429.pdf",
+      "status": "김근배(2014) 논문에 인용된 핵심 1차 의사 인명부이나 디지털 원문은 미열람 상태로 분리 관리."
+    },
+    {
+      "category": "portal_query_pending",
+      "title": "한국학중앙연구원 한국학진흥사업성과포털(WAKS) '근대 한국의 학력 엘리트 DB' (『경성의학전문학교일람』 1924~1932 등 수록)",
+      "reference_url": "https://waks.aks.ac.kr/",
+      "status": "포털 접속(HTTP 200)과 과제 수록 사실은 확인했으나 개별 졸업생 전수 쿼리는 미실행으로 분리 관리."
+    },
+    {
+      "category": "secondary_citation_pending_primary",
+      "title": "황상익 『근대 의료의 풍경』(프레시안 연재) 인용 2차 통계 — 의학강습소 제1회 27명 성적순 명단(김용채·이만규 등) 및 경성의전 35년 누계 2,315명 중 조선인 986명",
+      "reference_url": "http://www.snumd.net/cmnt/1123/contentInfo.do",
+      "status": "서울의대 동창회 연혁(snumd.net)에서 제1회 27명·경성의전 1회 48명 등은 직접 확인했으나, 27명 원 관보·매일신보 지면 및 2,315명/986명 원 통계표는 미열람으로 분리 관리."
+    },
+    {
+      "category": "secondary_citation_pending_primary",
+      "title": "메이지대학 사료센터 — 1929년 6월 5일 메이지대학 야구부 조선 원정 경성구장 '医専軍'(경성의학전문학교 팀) 대전 기록",
+      "reference_url": "https://www.meiji.ac.jp/history/",
+      "status": "웹 검색 요약에서 1929년 6월 5일 경성구장 경기 기록이 확인되었으나 개별 기사 URL 직접 열람 미확보로 분리 관리."
+    },
+    {
+      "category": "secondary_citation_pending_primary",
+      "title": "규슈대학 등 일본 측 경성제국대학 예과 기숙사 '進修寮(진수료)' 생활사 연구",
+      "reference_url": "https://catalog.lib.kyushu-u.ac.jp/",
+      "status": "침대 위 다다미·일본화 양식 급식 및 조선인 학생 퇴료 일화가 2차 검색으로 확인되었으나 논문 원문 미열람으로 분리 관리."
+    },
+    {
+      "category": "secondary_citation_pending_primary",
+      "title": "일본 외무성 외교사료(JACAR) — 1939년 11월 경성제국대학 의학부 태국(시암) 순회진료단 파견 외교 절충 문서",
+      "reference_url": "https://www.jacar.archives.go.jp/",
+      "status": "2차 검색으로 문서 존재가 확인되었으나 개별 JACAR 레퍼런스 코드 원문 미열람으로 분리 관리."
+    }
+  ]
+}

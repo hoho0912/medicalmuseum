@@ -1,0 +1,947 @@
+{
+  "category": "newspaper_article",
+  "title": "근현대 신문기사",
+  "description": "황성신문·매일신보·동아일보·조선일보·매일경제·중앙일보 등 원문 보도 자료",
+  "count": 14,
+  "items": [
+    {
+      "record_id": "news_hwangseong_190703_edict",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "勅令 (칙령 제9호 大韓醫院官制)",
+      "date_or_period": "1907-03-29",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "한성 대한의원 본원 (의정부 직속)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "황성신문 1907년 3월 29일자 1면 1단에 실린 칙령 제9호 「대한의원관제」 반포 보도이다. 대한의원을 의정부 직속으로 한성에 설치하여 위생·의육·치병 업무를 관장하도록 규정하고, 원장(내부대신 겸임)·고문 각 1인, 의원 17인, 교관 7인, 약제사 9인 등 직제와 치료부·교육부·위생부의 3부 편제를 명시하였다.",
+      "key_excerpt_or_fact": "「勅令第九號 大韓醫院官制 第一條 大韓醫院은 議政府에 直隷야 此를 漢城에 設置고 衛生 醫育 治病의 事를 掌케 이라 ... 第六條 大韓醫院을 左開三部로 分이라 一 治療部 二 敎育部 三 衛生部」(황성신문 1907년 3월 29일 1면 1단)",
+      "source_title": "勅令 (황성신문 1907년 3월 29일 1면 1단)",
+      "source_institution": "황성신문사 / 국립중앙도서관 대한민국 신문아카이브 (원소장처: 국립고궁박물관)",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093801077",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (1907년 발행 신문 원문, 국립중앙도서관 대한민국 신문아카이브 공개 자료)",
+      "map_alignment_notes": "1기(1908 대한의원) 레이어 진입 시 daehan_main 중심에 대한의원 창설 법령 기점 카드로 배치하여 치료·교육·위생 3부 체계를 안내한다.",
+      "relative_card_path": "newspaper_articles/news_hwangseong_190703_edict.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "news_hwangseong_190711_madusan",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "本院이 本月九, 十 兩日에 統內馬登山新築大韓醫院으로 移接홈",
+      "date_or_period": "1907-11-08",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "동서 통내 마두산(옛 함춘원 구릉) 신축 대한의원",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "황성신문 1907년 11월 8일자 3면 2단에 게재된 대한의원 명의의 청사 이전 공고이다. 대한의원이 1907년 11월 9일과 10일 양일간 옛 함춘원 언덕인 통내 마두산(馬登山)에 새로 건립한 대한의원 부지로 이전함을 알렸다.",
+      "key_excerpt_or_fact": "「○本院이 本月九, 十 兩日에 統內馬登山新築大韓醫院으로 移接홈 十一月七日 大韓醫院」(황성신문 1907년 11월 8일 3면 2단)",
+      "source_title": "本院이 本月九, 十 兩日에 統內馬登山新築大韓醫院으로 移接홈 (황성신문 1907년 11월 8일 3면 2단)",
+      "source_institution": "황성신문사 / 국립중앙도서관 대한민국 신문아카이브 (원소장처: 국립고궁박물관)",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093813958",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (1907년 발행 신문 원문, 국립중앙도서관 대한민국 신문아카이브 공개 자료)",
+      "map_alignment_notes": "1기 지형 레이어에서 마두산(함춘원 구릉) 고저차와 daehan_main·초기 목조 병실(ward_w1, ward_e1) 배치를 조망하는 남측 시점 핀에 연결한다.",
+      "relative_card_path": "newspaper_articles/news_hwangseong_190711_madusan.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "news_hwangseong_190810_opening",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "開院式에 勅語",
+      "date_or_period": "1908-10-25",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 정면 현관 및 개원식장",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "황성신문 1908년 10월 25일자 2면 3단에 보도된 대한의원 개원식 기사이다. 전날인 1908년 10월 24일 거행된 대한의원 개원식에 순종 황제가 시종원경 윤덕영을 파견하여 칙어(현 국가등록문화유산 「대한의원 개원 칙서」)를 내렸음을 전한다.",
+      "key_excerpt_or_fact": "「●開院式에 勅語 皇上陛下셔 昨日大韓醫院開院式에 侍從院卿尹德榮氏를 命送샤 優渥 勅語를 下셧다더라」(황성신문 1908년 10월 25일 2면 3단)",
+      "source_title": "開院式에 勅語 (황성신문 1908년 10월 25일 2면 3단)",
+      "source_institution": "황성신문사 / 국립중앙도서관 대한민국 신문아카이브 (원소장처: 국립고궁박물관)",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093835750",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (1908년 발행 신문 원문, 국립중앙도서관 대한민국 신문아카이브 공개 자료)",
+      "map_alignment_notes": "1기 daehan_main 정면 현관 차대기 포치 앞 기준점에 고정하고, 개원 당시 배치된 약국(pharm_1908) 및 동서 병실(ward_w1, ward_e1)과 연계해 개원식 장면을 설명한다.",
+      "relative_card_path": "newspaper_articles/news_hwangseong_190810_opening.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "news_maeil_191807_nurse_iso",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "간호부 순직, 전염병실에 근무중",
+      "date_or_period": "1918-07-23",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 북측·동북측 전염병실 및 간호부기숙사",
+      "target_building_ids": [
+        "iso_1908",
+        "inf_ward_ne_1911",
+        "nurses_dorm_1911"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "매일신보 1918년 7월 23일자 3면 5단에 실린 조선총독부의원 전염병실 근무 간호부(히라이) 순직 보도이다. 국립중앙도서관 대한민국 신문아카이브 서지·기사 메타데이터상 전염병 격리 병동에서 근무하던 간호부가 감염 위험 속에 순직한 사건을 다룬 기사로 확인된다.",
+      "key_excerpt_or_fact": "매일신보 1918년 7월 23일 3면 5단 원제 「간호부 순직, 전염병실에 근무중」, 아카이브 색인 키워드 「平井, 총독부의원」(원문 이미지는 아카이브 열람 기준, 본문 텍스트 미수록)",
+      "source_title": "간호부 순직, 전염병실에 근무중 (매일신보 1918년 7월 23일 3면 5단)",
+      "source_institution": "매일신보사 / 국립중앙도서관 대한민국 신문아카이브 (원소장처: 한국연구원)",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00094053837",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (1918년 발행 신문, 국립중앙도서관 대한민국 신문아카이브 공개 서지·이미지)",
+      "map_alignment_notes": "2기(1910~1923 조선총독부의원) 레이어에서 본관 북측 구릉 상단 격리병실(iso_1908), 1911년 증축 동북측 제7호 전염병동(inf_ward_ne_1911), 본관 동남측 간호부기숙사(nurses_dorm_1911)를 연결하는 동선 핀으로 활용한다.",
+      "relative_card_path": "newspaper_articles/news_maeil_191807_nurse_iso.md",
+      "resolved_anchors": [
+        {
+          "building_id": "iso_1908",
+          "building_name": "북측 전염병실 (격리병실)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -6.22,
+            -136.31
+          ],
+          "ground_y": 63.14,
+          "height": 6.2
+        },
+        {
+          "building_id": "inf_ward_ne_1911",
+          "building_name": "동북측 제7호 전염병동 (1911.3 준공)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            89.25,
+            -154.5
+          ],
+          "ground_y": 49.02,
+          "height": 6.2
+        },
+        {
+          "building_id": "nurses_dorm_1911",
+          "building_name": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            107.0,
+            28.65
+          ],
+          "ground_y": 43.76,
+          "height": 7.8
+        }
+      ]
+    },
+    {
+      "record_id": "news_donga_192307_charity",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "總督府醫院의 施療部를擴張",
+      "date_or_period": "1923-07-18",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 시료부 벽돌양관 (남서측 시료병실·외래 구역)",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "동아일보 1923년 7월 18일자 3면 기사로, 조선총독부의원이 빈민 무료 진료를 맡던 시료부를 확장하여 신축 벽돌양관을 완공하고 7월 23일부터 진료를 개시한다는 소식을 보도하였다. 기존 시료부의 연간 진료 한도는 6만 명이었으나 전년도에 25만 명이 몰리면서, 일반 시료 환자에게 평균 10전의 실비를 받고 경찰서 발급 무료진찰권 소지 적빈자만 무료 수용하는 새 규정을 도입했다고 전한다.",
+      "key_excerpt_or_fact": "「웅대한 벽돌양관도 임의 완성이되얏슴으로 오는이십삼일부터는 개시를할터인대 ... 본시시료부의 매년치료한뎡이 륙만명이엇스나 ... 작년도에도 이십오만명이리는다수의환자를수용하기에 이르럿슴으로」(동아일보 1923년 7월 18일 3면)",
+      "source_title": "總督府醫院의 施療部를擴張 (동아일보 1923년 7월 18일 3면)",
+      "source_institution": "동아일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1923071800209203011&officeId=00020&publishDate=1923-07-18",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호·아카이브 열람 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "2기 남서측 시료병실·분병실 구역(charity_ward_sw_1916)과 본관(daehan_main) 사이에 배치해 1923년 시료부 벽돌양관 확충과 무료진찰권 제도 전환을 시각화한다.",
+      "relative_card_path": "newspaper_articles/news_donga_192307_charity.md",
+      "resolved_anchors": [
+        {
+          "building_id": "charity_ward_sw_1916",
+          "building_name": "남서측 시료병실 · 분병실 본동 (病室)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -132.5,
+            90.0
+          ],
+          "ground_y": 40.27,
+          "height": 6.8
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "news_donga_192312_question",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "總督府醫院에게 質問하노라",
+      "date_or_period": "1923-12-30",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 분5·분6·분8병실 (무산·실비 입원 병동)",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "ward_w1",
+        "ward_w2",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "동아일보 1923년 12월 30일자 1면에 실린 입원 환자 보호자의 공개 질의 기고이다. 필자는 소아의 병으로 10월 한 달간 조선총독부의원 분6병실에 입원하고 이후 3개월간 외래 통원을 하며 겪은 열악한 위생 상태, 분5·분6·분8병실 무산 환자에 대한 찬밥·쉰밥 급식, 수술 전 환자용 우유·계란의 유용, 조선인 환자에 대한 하대 실태를 조목조목 고발하였다.",
+      "key_excerpt_or_fact": "「나는 小兒의病을爲하야지난 十月分에 一個月ㅅ동안朝鮮總督府醫院分六病室에 入院하얏던사람이다 ... 分五,分六,分八病室에잇는無產患者에게는 點心과夕飯은꼭々 찬밥이아니면 쉰밥을주어서」(동아일보 1923년 12월 30일 1면)",
+      "source_title": "總督府醫院에게 質問하노라 (동아일보 1923년 12월 30일 1면)",
+      "source_institution": "동아일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1923123000209201025&officeId=00020&publishDate=1923-12-30",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호·아카이브 열람 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "2기 일반·분병실 구역(charity_ward_sw_1916, ward_w1, ward_w2)에 배치하여 화려한 본관 외관과 대비되는 식민지 병동 내부의 계층·민족 차별 증언을 연결한다.",
+      "relative_card_path": "newspaper_articles/news_donga_192312_question.md",
+      "resolved_anchors": [
+        {
+          "building_id": "charity_ward_sw_1916",
+          "building_name": "남서측 시료병실 · 분병실 본동 (病室)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -132.5,
+            90.0
+          ],
+          "ground_y": 40.27,
+          "height": 6.8
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_w2",
+          "building_name": "서 제2호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.29,
+            -54.09
+          ],
+          "ground_y": 54.0,
+          "height": 6.2
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "news_chosun_192706_psychward",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "東八號室狂人 又一名脫走!",
+      "date_or_period": "1927-06-03",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "조선총독부의원 동 제8호실 (정신병실 · 1927년 신축 정신병동 전환기)",
+      "target_building_ids": [
+        "keijo_psych_1927",
+        "psych_ward_1913"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선일보 1927년 6월 3일자 2면 보도로, 총독부의원 동8호실(정신병실)에 1926년 12월부터 입원 치료 중이던 25세 환자가 1927년 5월 31일 밤 감시를 피해 병동을 이탈해 용산 방면을 배회하다 용산경찰서에 보호·인계된 사건을 전한다. 기사는 병자에 대한 불친절과 정신병 환자 감시 부실로 탈주 사건이 잇따르면서 병원에 대한 여론 비난이 높아졌다고 지적하였다.",
+      "key_excerpt_or_fact": "「총독부의원(總督府醫院)에는지난삼십일일밤에 또다시동팔호(東八號)실에잇는정신병환자 한명이감시인의 눈을피하야 어대로인지뛰어나갓다는바 ... 룡산(龍山)방면에배회하는것을룡산서(龍山署)원이 발견 보호」(조선일보 1927년 6월 3일 2면)",
+      "source_title": "東八號室狂人 又一名脫走! (조선일보 1927년 6월 3일 2면)",
+      "source_institution": "조선일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1927060300239202013&officeId=00023&publishDate=1927-06-03",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호·아카이브 열람 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "2기 동측 구 제8호 정신병실(psych_ward_1913)이 1926년 경성제대 의학부 착공으로 철거되고 1927년 4월 서북측 신축 정신병동(keijo_psych_1927)으로 이전한 직후의 운영 실태를 두 건물 전환 핀으로 대조해 보여준다.",
+      "relative_card_path": "newspaper_articles/news_chosun_192706_psychward.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_psych_1927",
+          "building_name": "경성제대 부속의원 신축 정신병동 (1927.4 준공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -90.17,
+            -154.75
+          ],
+          "ground_y": 61.53,
+          "height": 8.4
+        },
+        {
+          "building_id": "psych_ward_1913",
+          "building_name": "제생원 정신병실 · 동 제8호 병실 (精神病室, 1913~1926)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            195.0,
+            -219.0
+          ],
+          "ground_y": 48.92,
+          "height": 7.2
+        }
+      ]
+    },
+    {
+      "record_id": "news_donga_192806_transfer",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "看板밧구는 總督府醫院",
+      "date_or_period": "1928-06-02",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 부속의원 본관 및 외래진료소 일곽",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "outpatient_1924"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "동아일보 1928년 6월 2일자 2면 기사로, 조선총독부의원이 전날인 1928년 6월 1일 경성제국대학 의학부 부속의원으로 정식 간판을 교체했음을 보도하였다. 일반 환자 진료는 기존과 동일하게 유지하되 내과를 2개 과에서 3개 과로, 외과를 1개 과에서 3개 과(마쓰이·오가와·나카무라 외과)로 확장하고 시가 원장 후임으로 하야노 안과과장이 원장으로 승임될 예정임을 전한다.",
+      "key_excerpt_or_fact": "「총독부의원이 경성뎨대 부속의원으로 된다는것은 긔보한바어니와 작일일에는 정식으로간판을밧구으게되엇다 ... 내과(內科)는 ... 금번에 뎨삼과를늘여서 ... 외과(外科)도역시종래에는 하나이엇든것을 일일부터는 ▲松井外科▲小川外科▲中村 外科등세과로」(동아일보 1928년 6월 2일 2면)",
+      "source_title": "看板밧구는 總督府醫院 (동아일보 1928년 6월 2일 2면)",
+      "source_institution": "동아일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1928060200209202021&officeId=00020&publishDate=1928-06-02",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호·아카이브 열람 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "3기(1928~1945 경성제국대학 의학부·부속의원) 시대 전환 기점 카드로 daehan_main, keijo_med_main, outpatient_1924를 묶는 캠퍼스 조감 뷰에 배치한다.",
+      "relative_card_path": "newspaper_articles/news_donga_192806_transfer.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "news_chosun_193107_bangjeonghwan",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "少年少女의親友 方定煥氏別世",
+      "date_or_period": "1931-07-25",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 부속의원 입원 병동",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선일보 1931년 7월 25일자 2면에 보도된 소파 방정환의 부고 기사이다. 동화집 《사랑의 선물》과 잡지 《어린이》로 소년소녀 문학과 어린이 운동을 이끈 방정환이 신장병으로 경성제국대학 부속병원에 입원해 치료받다가 1931년 7월 23일 밤 8시 50분 향년 33세로 별세했으며, 7월 25일 오후 1시 천도교기념관에서 영결식을 거행하고 홍제원 화장장에서 장례를 치른다고 전한다.",
+      "key_excerpt_or_fact": "「소파방정환(小波方定煥)씨는 그동안신장병으로 경싱대학병원에 입원하야 치료중이다 가의약의 효과를못보고 작이십삼일밤여덜시오십분 에삼십삼제의앗가운 나히를남기고 제상을떠낫다」(조선일보 1931년 7월 25일 2면)",
+      "source_title": "少年少女의親友 方定煥氏別世 (조선일보 1931년 7월 25일 2면)",
+      "source_institution": "조선일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1931072500239202013&officeId=00023&publishDate=1931-07-25",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호·아카이브 열람 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "3기 부속의원 병동 구역(daehan_main, ward_w1, ward_e1)에 인물 서거 기록 핀으로 배치하고 소파 방정환 관련 인물 아카이브와 교차 연결한다. (원사료별 임종 시각 표기 차이: 방정환연구소 연보는 오후 6시 45분, 1931-07-25 조선일보는 밤 8시 50분으로 기록)",
+      "relative_card_path": "newspaper_articles/news_chosun_193107_bangjeonghwan.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "news_chosun_193803_ahnchangho",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "島山安昌浩長逝 昨日城大病院에서",
+      "date_or_period": "1938-03-11",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 부속의원 이와이(岩井) 내과 병동 및 대학 구내 별실",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1",
+        "morgue_1916"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선일보 1938년 3월 11일자 2면에 실린 도산 안창호의 서거 속보이다. 안창호가 1937년 12월 24일 경성제대병원 이와이(岩井) 내과에 입원해 폐결핵·늑막염·복막염·위하수·장결핵으로 치료받다 1938년 3월 10일 오전 0시 향년 60세로 별세했으며, 주치의 김용필 의사의 소견과 함께 시신이 날이 밝으면서 대학 구내 별실로 옮겨졌음을 보도하였다.",
+      "key_excerpt_or_fact": "「작년십이월이십사일 경성대학병원암정내과(城大病院岩井內科)에 입원하야 ... 십일오전령시 다시 숨길을 돌리지못하고 세상을떠낫다 ... 주치의 김용필(金容弼)의사의발을듯건대 병은 입원할당시에 페결핵,륵막염,복막염,위하수등」(조선일보 1938년 3월 11일 2면)",
+      "source_title": "島山安昌浩長逝 昨日城大病院에서 (조선일보 1938년 3월 11일 2면)",
+      "source_institution": "조선일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1938031100239202021&officeId=00023&publishDate=1938-03-11",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호·아카이브 열람 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "3기 부속의원 내과 입원 병동(daehan_main, ward_w1, ward_e1)과 시실(morgue_1916) 축에 정합해 1937년 12월 병보석 입원부터 1938년 3월 10일 서거까지의 공간 경로를 표시한다.",
+      "relative_card_path": "newspaper_articles/news_chosun_193803_ahnchangho.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "morgue_1916",
+          "building_name": "시실 (屍室 · 영안실)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -193.0,
+            -137.25
+          ],
+          "ground_y": 37.87,
+          "height": 5.0
+        }
+      ]
+    },
+    {
+      "record_id": "news_donga_197811_newbuilding",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "12月 문여는「11年工事」새 서울大學病院",
+      "date_or_period": "1978-11-25",
+      "era_ids": [
+        4
+      ],
+      "spatial_anchor": "서울대학교병원 신축 본관 (종로구 연건동 28 구 병원 뒤편, 지하 1층·지상 13층)",
+      "target_building_ids": [
+        "r19282599",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "동아일보 1978년 11월 25일자 6면 기사로, 1967년 12월 연건동 28 구 서울대병원 뒤편 부지에 착공해 11년 만에 공정을 마친 신축 서울대학교병원 본관의 개원 준비 현황을 보도하였다. 지하 1층·지상 13층, 연건평 24,952평, 1,056병상 규모로 총공사비 300억 원이 투입되었으며, 약 90억 원(1,800만 달러) 상당의 코발트60 암치료기 등 최신 의료기기 100여 대를 도입해 시험 가동에 들어갔다고 전한다.",
+      "key_excerpt_or_fact": "「지난67년12월 鍾路구蓮建동28 현서울대병원뒤편부지에 착공된이래 ... 지하1층 지상13층 연건평 2만4천9백52평규모의 공정을 모두 마무리 짓고 ... 병상만도 1천56개」(동아일보 1978년 11월 25일 6면)",
+      "source_title": "12月 문여는「11年工事」새 서울大學病院 (동아일보 1978년 11월 25일 6면)",
+      "source_institution": "동아일보 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1978112500209206007&officeId=00020&publishDate=1978-11-25",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "4기(현대화 전환기) 레이어에서 구 대한의원 본관(daehan_main) 북측 뒤편 구 병동 자리에 들어선 13층 신축 본관(r19282599)에 직접 정합한다.",
+      "relative_card_path": "newspaper_articles/news_donga_197811_newbuilding.md",
+      "resolved_anchors": [
+        {
+          "building_id": "r19282599",
+          "building_name": "서울대학교병원 본관 (1978, 13층)",
+          "building_eras": [
+            4,
+            5
+          ],
+          "center_xz": [
+            11.93,
+            -130.54
+          ],
+          "ground_y": 61.91,
+          "height": 42.9
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "news_mk_199202_museum",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "医學박물관 내달 개관 서울大병원 국내 처음",
+      "date_or_period": "1992-02-28",
+      "era_ids": [
+        4,
+        5
+      ],
+      "spatial_anchor": "서울대학교병원 의학박물관 (구 대한의원 본관 시계탑 건물)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "매일경제 1992년 2월 28일자 19면 보도로, 서울대학교병원이 옛 대한의원 본관(시계탑 건물)에 국내 대학병원 최초로 의학박물관을 개관한다는 소식을 전한다. 1979년부터 박물관 설립을 추진해 1987년 시계탑 건물 개보수 공사를 마쳤으며, 소장품 656점 중 상아 청진기와 국내 최초 안과교과서 등 의료기기 196점과 고서 200권을 전시 준비 중이라고 보도하였다.",
+      "key_excerpt_or_fact": "「서울대병원시계탑 건물에국내 대학병원으로는 처음으로 의학박물관이 내달중개관 ... 6백56점의 소장품중 진열키로 확정된 의료기기 1백96점,도서 2백권」(매일경제 1992년 2월 28일 19면)",
+      "source_title": "医學박물관 내달 개관 서울大병원 국내 처음 (매일경제 1992년 2월 28일 19면)",
+      "source_institution": "매일경제 / 네이버 뉴스라이브러리",
+      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1992022800099219014&officeId=00009&publishDate=1992-02-28",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호 대상 (서지·사실 요약 및 짧은 핵심 구절만 인용, 전문 전재 금지)",
+      "map_alignment_notes": "4기(1992년 개관)~5기(현재) daehan_main에 정합하여 병원 진료 본관에서 근현대 의학사 전시 공간(의학박물관)으로 기능이 전환된 시점을 설명한다.",
+      "relative_card_path": "newspaper_articles/news_mk_199202_museum.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "news_joongang_201405_clockrestore",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "서울대병원 대한의원 시계탑 기계식 복원 성공",
+      "date_or_period": "2014-05-09",
+      "era_ids": [
+        1,
+        5
+      ],
+      "spatial_anchor": "대한의원 본관 중앙 시계탑 (현 서울대병원 의학박물관 시계탑 전시실)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "중앙일보 2014년 5월 9일자 보도로, 서울대학교병원이 1908년 대한의원 본관 준공 당시 설치된 탑시계를 기계식 원형으로 복원하여 2014년 5월 8일 공개 전시하고 기념 특별전 「병원과 시간」을 열었음을 전한다. 대한의원 시계탑은 관문각(1880년대 말)과 한성전기회사 사옥(1901년)이 소실된 뒤 국내에 현존하는 가장 오래된 시계탑이며, 19세기 후반 영국 제작 추정 평판(flatbed) 프레임 구조의 기계식 대형 탑시계임을 소개하였다.",
+      "key_excerpt_or_fact": "2014년 5월 8일 대한의원 1층에서 열린 기계식 탑시계 복원 공개 및 특별전 「병원과 시간」 개최, 1908년 설치 당시 평판 프레임 구조 기계식 시계 원형 복원 사실 보도(중앙일보 2014년 5월 9일)",
+      "source_title": "서울대병원 대한의원 시계탑 기계식 복원 성공",
+      "source_institution": "중앙일보",
+      "source_url": "https://www.joongang.co.kr/article/14634971",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호 대상 (서지·사실 요약만 수록, 기사 본문 전재 금지)",
+      "map_alignment_notes": "daehan_main 중앙 시계탑(GL+29.72m) 상부 돔·문자판 시점 프리셋과 연결해 1908년 원형 설치와 2014년 기계식 복원 서사를 대비한다.",
+      "relative_card_path": "newspaper_articles/news_joongang_201405_clockrestore.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "news_chosun_202504_massacre",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "北 서울대병원 ‘집단 학살’ 진실화해위 20년 만에 인정",
+      "date_or_period": "2025-04-08",
+      "era_ids": [
+        3,
+        4,
+        5
+      ],
+      "spatial_anchor": "서울대학교병원 구 본관·병동 일대 및 후문 야산 (현 이름 모를 자유전사비 일곽)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward1_site",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "조선일보 2025년 4월 8일자 보도로, 제2기 진실·화해를위한과거사정리위원회가 전체회의에서 1950년 6·25전쟁 발발 직후 북한 인민군이 서울대병원에 진입해 국군 부상병과 민간인 환자를 살해한 사건을 집단 학살로 규정하고 진실규명을 의결했음을 전한다. 위원회는 미 극동사령부 한국전쟁범죄조사단(KWC) 보고서와 목격자 진술 등을 대조해 당초 소위원회 추정치(1,000명)에서 전체회의 최종 규정 규모를 최소 330명 이상으로 정리하였으며, 1963년 병원 후문에 세워진 「이름 모를 자유전사비」의 경위도 함께 보도하였다.",
+      "key_excerpt_or_fact": "2025년 4월 8일 진실화해위 전체회의에서 1950년 6월 서울대병원 학살 사건을 북한군에 의한 집단 학살로 진실규명 의결, 최종 희생 규모 최소 330명 이상 규정 및 미군 KWC 보고서·1963년 「이름 모를 자유전사비」 건립 사실 보도(조선일보 2025년 4월 8일)",
+      "source_title": "北 서울대병원 ‘집단 학살’ 진실화해위 20년 만에 인정",
+      "source_institution": "조선일보",
+      "source_url": "https://www.chosun.com/national/2025/04/08/MQ5SK4XTEFDGNM4W7M3L63DQEI/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호 대상 (서지·사실 요약만 수록, 기사 본문 전재 금지)",
+      "map_alignment_notes": "4기·5기 레이어에서 구 대한의원 본관(daehan_main), 제1병동 보존 유구(ward1_site), 구 의대 본관(keijo_med_main) 북측 후면 능선(자유전사비 방향)을 아우르는 6·25 현대사 기억 레이어 핀으로 배치한다.",
+      "relative_card_path": "newspaper_articles/news_chosun_202504_massacre.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward1_site",
+          "building_name": "대한의원 제1병동 터 (보존 유구)",
+          "building_eras": [
+            4,
+            5
+          ],
+          "center_xz": [
+            -30.0,
+            -53.0
+          ],
+          "ground_y": 53.77,
+          "height": 0.4
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    }
+  ]
+}

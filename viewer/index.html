@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.51판 · v1.0.51)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css?v=1.0.51" />
+  <style>
+    .era-sub-bar {
+      position: fixed;
+      top: 84px;
+      left: var(--panel-left-offset);
+      right: var(--panel-right-offset);
+      margin: 0 auto;
+      width: fit-content;
+      z-index: 19;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      background: rgba(20, 23, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-brass);
+      border-radius: 8px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      white-space: nowrap;
+    }
+    .era-sub-bar.hidden { display: none; }
+    .era-sub-label {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brass);
+      padding-right: 4px;
+    }
+    .era-sub-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ivory-dim);
+      padding-left: 4px;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Canvas & Photo Calibration Overlay Stack -->
+  <div id="stage">
+    <div id="webgl-container"></div>
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-box" id="loading-box">3D 지형 · 건축 모델 불러오는 중...</div>
+    </div>
+    <div id="photo-overlay-layer" class="hidden">
+      <div id="photo-stage-box">
+        <img id="photo-overlay-img" alt="비교 사진 오버레이" />
+        <svg id="photo-grid-svg" class="hidden" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="33.33" y1="0" x2="33.33" y2="100" />
+          <line x1="66.67" y1="0" x2="66.67" y2="100" />
+          <line x1="0" y1="33.33" x2="100" y2="33.33" />
+          <line x1="0" y1="66.67" x2="100" y2="66.67" />
+          <line x1="50" y1="0" x2="50" y2="100" class="centerline" />
+          <line x1="0" y1="50" x2="100" y2="50" class="centerline" />
+        </svg>
+        <div id="photo-stage-badge" class="photo-stage-badge">시프트 렌즈 1:1 정합</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header & Era Timeline Bar -->
+  <header class="topbar">
+    <button type="button" class="brand" id="btn-home" title="열어 둔 것을 모두 닫고 처음 화면으로 돌아갑니다">
+      <h1>대한의원 일대 3D 지도</h1>
+      <span class="brand-home">처음 화면</span>
+    </button>
+    <div class="top-search" role="search">
+      <input type="search" id="inp-bldg-search" autocomplete="off" placeholder="건물 · 인물 · 사건 · 옛 사진 검색" aria-label="건물, 이야기와 기록, 옛 사진, 발굴조사 검색" />
+      <button type="button" class="tool-btn" id="btn-open-list" aria-expanded="false">목록</button>
+    </div>
+
+    <div class="era-bar" role="tablist" aria-label="시대 선택">
+      <button class="era-btn" data-era="0">
+        <span class="era-year">0기 · 1906</span>
+        <span class="era-label">대한의원 이전</span>
+      </button>
+      <button class="era-btn active" data-era="1">
+        <span class="era-year">1기 · 1908</span>
+        <span class="era-label">대한의원 창건</span>
+      </button>
+      <button class="era-btn" data-era="2">
+        <span class="era-year">2기 · 1910–1923</span>
+        <span class="era-label">총독부의원 확장</span>
+      </button>
+      <button class="era-btn" data-era="3">
+        <span class="era-year">3기 · 1924–1945</span>
+        <span class="era-label">경성제대 · 부속의원</span>
+      </button>
+      <button class="era-btn" data-era="4">
+        <span class="era-year">4기 · 1946–1967</span>
+        <span class="era-label">서울대 의대 부속병원</span>
+      </button>
+      <button class="era-btn" data-era="5">
+        <span class="era-year">5기 · 1968–1977</span>
+        <span class="era-label">새 본관 공사</span>
+      </button>
+      <button class="era-btn" data-era="6">
+        <span class="era-year">6기 · 1978–2001</span>
+        <span class="era-label">서울대병원 현대화</span>
+      </button>
+      <button class="era-btn" data-era="7">
+        <span class="era-year">7기 · 2004–현재</span>
+        <span class="era-label">현재 캠퍼스</span>
+      </button>
+    </div>
+
+    <div class="quick-views">
+      <button type="button" class="tool-btn" data-drawer="map" title="바탕 지도를 바꾸고 지도에 보일 것을 고릅니다">지도 설정</button>
+      <button type="button" class="tool-btn" data-drawer="photo" title="옛 사진을 3D 지도에 겹쳐 보고 촬영 위치를 찾습니다">사진 비교</button>
+      <button type="button" class="tool-btn" data-drawer="help" title="쓰는 법과 이 지도에 관한 설명">안내</button>
+    </div>
+  </header>
+
+  <!-- Era 2 (1910–1923) Early / Late Sub-Period Toggle Bar -->
+  <div id="era2-sub-bar" class="era-sub-bar hidden" role="group" aria-label="2기 전기·후기 세부 시기 전환">
+    <span class="era-sub-label">2기 세부 시기</span>
+    <div class="pcb-group">
+      <button type="button" class="pcb-btn era2-sub-btn active" id="btn-era2-early" data-subyear="1916" data-meta="지형 1916년" title="2기 전기(1910–1920): 대표 지형 1916년 · 총독부의원 날개채·병동·해부실 확장기">2기 전기 1910–20</button>
+      <button type="button" class="pcb-btn era2-sub-btn" id="btn-era2-late" data-subyear="1922" data-meta="지형 1922년 (외래본관 완공 전 자연사면)" title="2기 후기(1921–1923): 지형 1922년(1911～1923 2기 행 + 1921～1923 외래본관 완공 전 자연사면·북동 대지 전이 행) · 1928년 석축 절토 미혼입">2기 후기 1921–23</button>
+    </div>
+    <span class="era-sub-meta" id="era2-sub-meta">지형 1916년</span>
+  </div>
+
+  <!-- Era 3 (1924–1945) Early / Late Sub-Period Toggle Bar -->
+  <div id="era3-sub-bar" class="era-sub-bar hidden" role="group" aria-label="3기 전기·후기 세부 시기 전환">
+    <span class="era-sub-label">3기 세부 시기</span>
+    <div class="pcb-group">
+      <button type="button" class="pcb-btn era3-sub-btn" id="btn-era3-early" data-subyear="1928" data-meta="지형 1928년 (행 3)" title="3기 전기(1924–1934): 대표 지형 1928년(행 3) · 외래본관 신축·의학부 창설 및 목조 병동 존치기">3기 전기 1924–34</button>
+      <button type="button" class="pcb-btn era3-sub-btn active" id="btn-era3-late" data-subyear="1936" data-meta="지형 1936년 (행 4)" title="3기 후기(1935–1945): 대표 지형 1936년(행 4) · 철근콘크리트(RC) 병동 개축기">3기 후기 1935–45</button>
+    </div>
+    <span class="era-sub-meta" id="era3-sub-meta">지형 1936년 (행 4)</span>
+  </div>
+
+  <!-- Floating Photo Comparison Bar (visible during photo preset / overlay mode) -->
+  <div id="photo-compare-bar" class="photo-compare-bar hidden">
+    <span class="pcb-title" id="pcb-title">고사진 중첩 비교</span>
+    <div class="pcb-group">
+      <button class="pcb-btn active" id="btn-cmp-era">당시 복원 중첩</button>
+      <button class="pcb-btn" id="btn-cmp-present">현재 모습(7기) 중첩</button>
+    </div>
+    <button class="pcb-btn pcb-bird-btn" id="btn-pcb-bird" title="3D 지형 위에서 이 사진을 찍은 곳과 방향을 봅니다">🚁 조감으로 촬영위치 보기</button>
+    <button class="pcb-btn" id="btn-pcb-reset" title="사진을 찍은 원래 시점으로 되돌립니다">찍은 시점으로</button>
+    <button class="pcb-btn" id="btn-pcb-info" title="사진 설명과 겹쳐 보는 방법을 엽니다">설명·조절</button>
+    <button class="pcb-close" id="btn-pcb-close" title="사진을 닫고 바로 앞에 보던 화면으로 돌아갑니다">← 사진 닫고 돌아가기</button>
+  </div>
+
+  <!-- Live Photographer Locator Minimap Card (WHERE WAS THIS TAKEN?) -->
+  <div id="photo-locator-card" class="photo-locator-card hidden">
+    <div class="plc-head">
+      <span class="plc-badge" id="plc-title">📍 촬영 위치 안내</span>
+      <button class="plc-mode-link" id="btn-plc-toggle-view" title="촬영자 시점 / 조감 위치보기 전환">조감 보기</button>
+    </div>
+    <div id="plc-thumb-wrap" class="plc-thumb-wrap hidden">
+      <img id="plc-thumb-img" alt="비교 고사진 썸네일" />
+    </div>
+    <canvas id="locator-minimap-canvas" width="420" height="284"></canvas>
+    <div class="plc-foot" id="plc-foot">촬영 지점 및 시야각 분석 중...</div>
+  </div>
+
+  <!-- 첫 화면: 지금 시대에 어떤 자료가 얼마나 있는지 -->
+  <nav id="era-summary" class="era-summary" aria-label="지금 시대의 자료"></nav>
+
+  <!-- 목록: 검색 결과와 건물·이야기·옛 사진·발굴조사 색인 -->
+  <aside class="dock dock-left collapsed" id="panel-left" aria-label="검색 결과와 목록">
+    <section class="card card-grow">
+      <div class="card-head index-card-head">
+        <div class="index-tabs" role="tablist" aria-label="목록 종류">
+          <button class="idx-tab active" id="tab-idx-all" data-tab="all" role="tab" aria-selected="true">전체</button>
+          <button class="idx-tab" id="tab-idx-buildings" data-tab="buildings" role="tab" aria-selected="false">건물</button>
+          <button class="idx-tab" id="tab-idx-contents" data-tab="contents" role="tab" aria-selected="false">이야기·기록</button>
+          <button class="idx-tab" id="tab-idx-photos" data-tab="photos" role="tab" aria-selected="false">옛 사진</button>
+          <button class="idx-tab" id="tab-idx-excavation" data-tab="excavation" role="tab" aria-selected="false">발굴조사</button>
+        </div>
+        <button type="button" class="panel-close" id="btn-close-list" aria-label="목록 닫기">✕</button>
+      </div>
+      <div class="scope-row">
+        <div class="pcb-group" role="group" aria-label="찾을 시대">
+          <button type="button" class="pcb-btn active" id="btn-scope-era">지금 시대</button>
+          <button type="button" class="pcb-btn" id="btn-scope-all">모든 시대</button>
+        </div>
+        <span class="pill" id="bldg-count-pill">0동</span>
+      </div>
+      <div id="pane-idx-all" class="idx-pane">
+        <div id="all-list" class="scroll-list"></div>
+      </div>
+      <div id="pane-idx-buildings" class="idx-pane hidden">
+        <div class="search-row">
+          <select id="sel-bldg-cat" aria-label="건물 종류">
+            <option value="all">모든 건물</option>
+            <option value="heritage">근대 문화유산</option>
+            <option value="demolished">소실·철거 건물</option>
+            <option value="hospital">병원 건물군</option>
+            <option value="campus">의대·간호대</option>
+            <option value="palace">창경궁·사당</option>
+          </select>
+        </div>
+        <div id="bldg-list" class="scroll-list"></div>
+      </div>
+      <div id="pane-idx-contents" class="idx-pane hidden">
+        <div class="search-row">
+          <select id="sel-content-cat" aria-label="이야기·기록 종류">
+            <option value="all">모든 종류</option>
+            <option value="real_figure">인물</option>
+            <option value="historical_story">역사 이야기·사건</option>
+            <option value="newspaper_article">신문기사</option>
+            <option value="literature_essay">문학·수필</option>
+            <option value="media_visual_audio">사진·그림·영상·음원</option>
+          </select>
+          <select id="sel-content-region" aria-label="자료가 나온 곳">
+            <option value="all">한국·일본·영어권</option>
+            <option value="KR">한국</option>
+            <option value="JP">일본</option>
+            <option value="EN">영어권</option>
+          </select>
+        </div>
+        <div id="content-list" class="scroll-list"></div>
+      </div>
+      <div id="pane-idx-photos" class="idx-pane hidden">
+        <label class="chk pane-note"><input type="checkbox" id="chk-photos-onmap" /><span>촬영 위치를 지도에 표시</span></label>
+        <div id="photo-list" class="scroll-list"></div>
+      </div>
+      <div id="pane-idx-excavation" class="idx-pane hidden">
+        <button type="button" class="chip-btn chip-btn-excavation" id="btn-toggle-excavation" title="2004~2025 연건동 일대 발굴조사 16개 구역을 지도에 표시하거나 끕니다">발굴 구역을 지도에 표시</button>
+        <div class="exc-filter-bar" role="toolbar" aria-label="발굴구역 필터">
+          <button class="exc-filter-btn active" data-exc-filter="all">전체</button>
+          <button class="exc-filter-btn" data-exc-filter="heritage">사적정비</button>
+          <button class="exc-filter-btn" data-exc-filter="salvage">구제발굴</button>
+          <button class="exc-filter-btn" data-exc-filter="pdf">PDF확보</button>
+          <button class="exc-filter-btn" data-exc-filter="early">04~14</button>
+          <button class="exc-filter-btn" data-exc-filter="recent">15~25</button>
+        </div>
+        <div class="exc-opts-row">
+          <label class="chk exc-badge-chk"><input type="checkbox" id="chk-excavation-badges" checked /><span>번호 배지</span></label>
+          <div class="exc-quick-btns">
+            <button class="chip-btn exc-mini-btn" id="btn-excavation-overview" title="16개 발굴구역 전체가 한눈에 보이도록 수직 평면 시점으로 이동">전체 평면</button>
+            <button class="chip-btn exc-mini-btn" id="btn-excavation-era7" title="현재 캠퍼스(7기) 위로 발굴구역을 겹쳐 보기">7기 대조</button>
+          </div>
+        </div>
+        <div class="exc-legend-strip">
+          <span><i class="exc-sw exc-sw-solid"></i>PDF확보(9·11·13)</span>
+          <span><i class="exc-sw exc-sw-dash"></i>요약·현황</span>
+          <span><i class="exc-sw exc-sw-sub"></i>실측 내부유구</span>
+        </div>
+        <div id="excavation-list" class="scroll-list"></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- 오른쪽: 상세 · 지도 설정 · 사진 비교 · 안내 가운데 하나만 연다 -->
+  <aside class="dock dock-right collapsed" id="panel-right">
+    <section class="card drawer hidden" id="inspector-card" data-drawer-name="detail">
+      <div class="card-head">
+        <button type="button" class="back-btn hidden" id="btn-detail-back" title="바로 앞에 보던 것으로 돌아갑니다">← 뒤로</button>
+        <h2 id="insp-title-heading">건물</h2>
+        <span class="pill" id="insp-badge">미선택</span>
+        <button type="button" class="panel-close" data-close-drawer aria-label="상세 닫기">✕</button>
+      </div>
+      <div id="inspector-body" class="inspector-body"></div>
+    </section>
+
+    <section class="card drawer hidden" id="drawer-map" data-drawer-name="map">
+      <div class="card-head">
+        <h2>지도 설정</h2>
+        <button type="button" class="panel-close" data-close-drawer aria-label="지도 설정 닫기">✕</button>
+      </div>
+      <div class="field">
+        <label for="sel-map-layer">바탕 지도</label>
+        <select id="sel-map-layer">
+          <optgroup label="기본 지도">
+            <option value="1906_madeungsan">1906 마등산실형도 · 장서각 RD04549 — 0기</option>
+            <option value="1908_blueprint" selected>1908 대한의원 배치도 원도 — 1기</option>
+            <option value="1913_cadastral">1913 연건·원남·동숭 지적원도 12도엽 — 2기 전기</option>
+            <option value="1922_topo">1922 조선총독부 경성도 — 2기 후기</option>
+            <option value="1936_parcel">1936 대경성정도 제5·4·2호 — 3기</option>
+            <option value="1951_ams_l952">1951 미 육군지도국 AMS L952 서울북부도 — 4기</option>
+            <option value="1970_ams_l952">1970년대 미군 서울 시가도 — 5기</option>
+            <option value="1989_era6_map">1989–1996 기준 6기 전용 디지털 지도 — 6기</option>
+            <option value="present_osm">2023 현대 디지털 지도 · NGII 1:5,000 + OSM — 7기</option>
+          </optgroup>
+          <optgroup label="비교 지도">
+            <option value="1916_site">1916 총독부의원 부지평면도</option>
+            <option value="1946_ams">1946 미 육군지도국 AMS L951 프린스턴판</option>
+            <option value="1968_seoul">1968 최신서울특별시가도</option>
+            <option value="1989_ortho">1989 서울시 항공 정사영상</option>
+            <option value="1996_ortho">1996 서울시 항공 정사영상</option>
+            <option value="2020_ortho">2020 서울시 항공 정사영상</option>
+          </optgroup>
+        </select>
+      </div>
+      <details class="more" id="map-usage-wrap" open>
+        <summary>시대별로 쓴 지도</summary>
+        <div id="map-usage" class="map-usage"></div>
+        <p class="pnp-range-note">0～3기의 기본 지도는 병원 구역만 그린 도면이어서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았습니다. 그래서 바깥 지도가 여러 시대에 같이 쓰입니다. 줄을 누르면 그 지도로 바뀝니다.</p>
+      </details>
+      <div class="sub-head">지도에 보일 것</div>
+      <div class="toggle-grid">
+        <label class="chk"><input type="checkbox" id="chk-labels" checked /><span>건물·도로 이름</span></label>
+        <label class="chk"><input type="checkbox" id="chk-roads" checked /><span>도로</span></label>
+        <label class="chk"><input type="checkbox" id="chk-ghost" checked /><span>소실 건물 윤곽</span></label>
+        <label class="chk" title="캠퍼스 외곽 주변 건물은 준공연도 사료가 없는 현대 OSM 매스 참고 표시입니다"><input type="checkbox" id="chk-context" checked /><span>외곽 주변건물</span></label>
+        <label class="chk"><input type="checkbox" id="chk-walls" checked /><span>성곽·궁장</span></label>
+        <label class="chk"><input type="checkbox" id="chk-trees" checked /><span>나무</span></label>
+        <label class="chk"><input type="checkbox" id="chk-frustums" /><span>옛 사진 촬영 위치</span></label>
+        <label class="chk" title="2004~2025 연건동 일대 매장문화재 발굴·시굴·입회조사 16개 구역"><input type="checkbox" id="chk-excavation" /><span>발굴조사 구역</span></label>
+        <label class="chk chk-span2 hidden" id="chk-madeungsan-wrap" title="1906 마등산실형도 원도 기주(記註) 10종과 북측 영희전(永禧殿) 구역을 3D 지형 위에 채색 중첩 표시합니다"><input type="checkbox" id="chk-madeungsan-legend" checked /><span>마등산실형도 땅 쓰임새 색칠</span></label>
+      </div>
+      <div id="madeungsan-legend-card" class="madeungsan-legend hidden" aria-label="1906 마등산실형도 기주 범례">
+        <div class="madeungsan-legend-head">
+          <span class="madeungsan-legend-title">마등산실형도 기주(記註 10종) · 영희전</span>
+          <span class="madeungsan-legend-sub">항목 클릭 시 개별 켜기/끄기</span>
+        </div>
+        <div id="madeungsan-legend-grid" class="madeungsan-legend-grid"></div>
+      </div>
+
+      <details class="more">
+        <summary>이름표 색 안내</summary>
+      <div id="label-color-legend" class="label-legend" aria-label="건물·도로 이름표 색 기준">
+        <div class="label-legend-list">
+          <div class="label-legend-row" data-legend-kind="road" title="이름표 위에 커서를 두면 원판 표기와 사료 출처를 표시합니다">
+            <span class="label-swatch swatch-road" aria-hidden="true"></span>
+            <span class="label-legend-text">도로·지명 이름표</span>
+            <span class="label-legend-role">지도 인쇄 · 클릭 불가 · 출처 표시</span>
+          </div>
+          <div class="label-legend-row" data-legend-kind="heritage">
+            <span class="label-swatch swatch-heritage" aria-hidden="true"></span>
+            <span class="label-legend-text">근대 문화유산</span>
+            <span class="label-legend-role">건물 · 클릭 선택</span>
+          </div>
+          <div class="label-legend-row" data-legend-kind="palace">
+            <span class="label-swatch swatch-palace" aria-hidden="true"></span>
+            <span class="label-legend-text">창경궁·사당</span>
+            <span class="label-legend-role">건물 · 클릭 선택</span>
+          </div>
+          <div class="label-legend-row" data-legend-kind="demolished">
+            <span class="label-swatch swatch-demolished" aria-hidden="true"></span>
+            <span class="label-legend-text">소실·철거 건물</span>
+            <span class="label-legend-role">건물 · 클릭 선택</span>
+          </div>
+          <div class="label-legend-row" data-legend-kind="general">
+            <span class="label-swatch swatch-general" aria-hidden="true"></span>
+            <span class="label-legend-text">병원 건물군 · 의대·간호대</span>
+            <span class="label-legend-role">건물 · 클릭 선택</span>
+          </div>
+          <div class="label-legend-row" data-legend-kind="camera">
+            <span class="label-swatch swatch-camera" aria-hidden="true">📷</span>
+            <span class="label-legend-text">촬영 시야 콘</span>
+            <span class="label-legend-role">고사진 · 클릭 비교</span>
+          </div>
+        </div>
+      </div>
+      </details>
+      <details class="more" id="era-context-note">
+        <summary>이 시대 설명</summary>
+        <div id="era-primary-quote" class="era-demolish-quote"></div>
+        <div id="era-context-subnote" class="era-context-subnote hidden">준공 연도 기록을 확인하지 못한 외곽 주변 건물은 지도·항공사진·OSM 평면으로 만든 것이며 4~7기에 함께 표시합니다.</div>
+      </details>
+      <details class="more">
+        <summary>세밀한 조정</summary>
+        <div class="sliders-grid">
+          <label class="slider-row">
+            <span>지형 기복 배율 <strong id="val-exag">1.0×</strong></span>
+            <input type="range" id="rng-exag" min="1.0" max="2.5" step="0.1" value="1.0" />
+          </label>
+          <label class="slider-row">
+            <span>등고선 진하기 <strong id="val-contour">35%</strong></span>
+            <input type="range" id="rng-contour" min="0" max="1" step="0.05" value="0.35" />
+          </label>
+        </div>
+        <label class="chk"><input type="checkbox" id="chk-wireframe" /><span>건물 모서리 선 강조</span></label>
+        <label class="chk"><input type="checkbox" id="chk-frustums-all-eras" /><span>모든 시대의 촬영 위치 함께 보기</span></label>
+      </details>
+      <details class="more">
+        <summary>이 지도의 정확도와 출처</summary>
+        <div id="map-era-hint" class="map-era-hint hidden"></div>
+        <div id="map-calib-meta" class="pnp-range-note"></div>
+        <div id="map-road-meta" class="pnp-range-note"></div>
+        <div class="pnp-range-note">땅 높이 격자: DEM 5m · 1600×880m</div>
+        <div id="non-dem-visual-note" class="pnp-range-note">참고: 6·7기 새 본관 남쪽 상부 데크·현대 포장·사면 수목·성곽·원경 산 능선은 격자 DEM(5m) 외 시각 참고 요소입니다.</div>
+      </details>
+    </section>
+
+    <section class="card drawer hidden" id="drawer-photo" data-drawer-name="photo">
+      <div class="card-head">
+        <h2>사진 비교</h2>
+        <button type="button" class="panel-close" data-close-drawer aria-label="사진 비교 닫기">✕</button>
+      </div>
+      <div class="preset-row">
+        <label for="sel-photo-preset">3D 지도에 겹쳐 볼 옛 사진</label>
+        <select id="sel-photo-preset">
+          <option value="">사진을 고르세요</option>
+        </select>
+      </div>
+      <div id="preset-content" class="preset-content hidden"></div>
+      <div id="photo-controls" class="photo-controls">
+        <div class="sub-head">겹쳐 보는 방법</div>
+        <div class="pcb-group">
+          <button class="pcb-btn active" id="btn-mode-alpha">반투명</button>
+          <button class="pcb-btn" id="btn-mode-wipe">좌우 분할</button>
+        </div>
+        <label class="slider-row">
+          <span>사진 투명도 <strong id="val-photo-alpha">55%</strong></span>
+          <input type="range" id="rng-photo-alpha" min="0" max="1" step="0.02" value="0.55" />
+        </label>
+        <label class="slider-row hidden" id="pcb-wipe-wrap">
+          <span>나누는 위치</span>
+          <input type="range" id="rng-wipe" min="0" max="100" step="1" value="50" />
+        </label>
+        <label class="chk" title="사진 속 주요 건물에 번호표와 이름을 표시합니다"><input type="checkbox" id="chk-photo-callouts" checked /><span>사진 위에 건물 이름</span></label>
+        <label class="chk"><input type="checkbox" id="chk-lock-photo" checked /><span>움직여도 사진 유지</span></label>
+      </div>
+      <details class="more" id="preset-caption-wrap">
+        <summary>촬영 위치의 근거와 출처</summary>
+        <div id="preset-caption" class="preset-caption hidden"></div>
+      </details>
+      <div class="sub-head">가지고 있는 사진으로</div>
+      <div class="upload-bar" id="drop-zone">
+        <input type="file" id="inp-upload-photo" accept="image/*" hidden />
+        <button class="btn-secondary" id="btn-upload-photo" title="비교할 외부 사진 파일을 선택하거나 이 영역에 끌어다 놓으면 촬영 위치 찾기 창이 열립니다">외부 사진으로 촬영 위치 찾기</button>
+        <button class="btn-secondary hidden" id="btn-open-pnp" title="불러온 외부 사진의 촬영 위치 찾기 창을 여닫습니다">위치 찾기 창 닫기</button>
+        <button class="btn-ghost hidden" id="btn-clear-photo">끄기</button>
+      </div>
+
+      <!-- 계산한 촬영 위치를 이 브라우저에 저장·고치기·지우기 -->
+      <div id="pnp-save-card" class="pnp-save-card hidden">
+        <div class="pnp-save-head"><strong id="pnp-save-title">계산한 촬영 위치</strong></div>
+        <div id="pnp-result-summary" class="pnp-result-summary hidden"></div>
+        <label class="pnp-field"><span>제목</span><input type="search" id="inp-pnp-title" maxlength="80" placeholder="사진 제목" /></label>
+        <label class="pnp-field"><span>연도</span><input type="search" id="inp-pnp-year" maxlength="12" placeholder="예: 1930" /></label>
+        <div class="pnp-actions">
+          <button class="btn-secondary pnp-solve-btn" id="btn-pnp-save">이 브라우저에 저장</button>
+          <button class="chip-btn" id="btn-pnp-reedit" title="사진을 크게 띄워 기준점을 다시 고칩니다">기준점 다시 고치기</button>
+          <button class="chip-btn hidden" id="btn-pnp-delete">지우기</button>
+        </div>
+        <div class="pnp-save-note">저장한 사진과 촬영 위치는 이 컴퓨터의 이 브라우저에만 남습니다. 위 프리셋 목록의 「내가 저장한 사진」과 3D 지도의 📷 표시로 다시 엽니다.</div>
+      </div>
+
+      <details class="more">
+        <summary>카메라 값</summary>
+        <div class="sliders-grid">
+          <label class="slider-row">
+            <span>카메라 화각(FOV) <strong id="val-fov">40°</strong></span>
+            <input type="range" id="rng-fov" min="16" max="85" step="1" value="40" />
+          </label>
+          <label class="slider-row">
+            <span>땅에서 눈까지 높이 <strong id="val-eye-agl">+1.6m</strong></span>
+            <input type="range" id="rng-eye-agl" min="1.2" max="700" step="0.5" value="25" />
+          </label>
+        </div>
+        <div class="micro-actions">
+          <button class="chip-btn" id="btn-eye-walk" title="카메라를 현재 지면 사람 눈높이(GL+1.65m)로 내리기">걷는 사람 눈높이(1.65m)</button>
+          <button class="chip-btn" id="btn-toggle-grid">비례격자</button>
+        </div>
+      <div class="telemetry-box" id="telemetry-box">
+        <div class="tele-row"><span>카메라 좌표</span><strong id="tel-xz">-</strong></div>
+        <div class="tele-row"><span>해발 · 지면고</span><strong id="tel-elev">-</strong></div>
+        <div class="tele-row"><span>방위각 · 앙각</span><strong id="tel-angles">-</strong></div>
+        <div class="tele-row"><span>주시점 · 거리</span><strong id="tel-target">-</strong></div>
+      </div>
+
+      </details>
+    </section>
+
+    <section class="card drawer hidden" id="drawer-help" data-drawer-name="help">
+      <div class="card-head">
+        <h2>안내</h2>
+        <button type="button" class="panel-close" data-close-drawer aria-label="안내 닫기">✕</button>
+      </div>
+      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,318동을 실제 땅 높이 위에 세우고, 옛 사진 67장을 찍힌 자리에서 겹쳐 봅니다</p>
+      <p class="help-text" id="help-contents-summary"></p>
+      <div class="sub-head">움직이는 법</div>
+      <ul class="help-list">
+        <li>왼쪽 단추로 끌기: 돌리기</li>
+        <li>오른쪽 단추나 Shift로 끌기: 옮기기</li>
+        <li>휠: 크게·작게 보기</li>
+        <li>땅을 두 번 누르기: 그곳을 가운데로</li>
+        <li>건물이나 이름표 누르기: 상세 보기</li>
+      </ul>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.51판</div>
+    </section>
+  </aside>
+
+  <!-- 촬영 위치 찾기 작업 창: 사진을 화면 왼쪽 절반에 크게 띄우고 오른쪽 3D 지도와 짝을 짓는다 -->
+  <div id="pnp-calibrator-card" class="pnp-calibrator-card hidden" aria-label="촬영 위치 직접 찾기 작업 창">
+    <div class="pnp-head">
+      <strong>🎯 촬영 위치 직접 찾기</strong>
+      <span class="pnp-photo-meta" id="pnp-photo-meta">불러온 사진: -</span>
+      <div class="pnp-head-actions">
+        <button class="plc-mode-link" id="btn-pnp-change" title="다른 사진 파일을 불러옵니다">다른 사진</button>
+        <button class="plc-mode-link" id="btn-pnp-clear" title="불러온 외부 사진과 찍은 기준점을 비웁니다">사진 비우기</button>
+        <button class="plc-mode-link" id="btn-pnp-close">닫기</button>
+      </div>
+    </div>
+    <div class="pnp-stage-result hidden" id="pnp-stage-result"></div>
+    <div class="pnp-guide" id="pnp-step-hint">1단계: 왼쪽 사진에서 건물 모서리를 한 곳 클릭하세요. (현재 0 / 4곳)</div>
+    <div class="pnp-thumb-box" id="pnp-thumb-box">
+      <img id="pnp-pick-img" alt="기준점 선택용 외부 사진" draggable="false" />
+      <svg id="pnp-pick-svg"></svg>
+      <div id="pnp-loupe" class="pnp-loupe hidden"></div>
+      <div class="pnp-zoom-ctrl">
+        <button class="chip-btn" id="btn-pnp-zoom-in" title="사진 확대">+</button>
+        <button class="chip-btn" id="btn-pnp-zoom-out" title="사진 축소">−</button>
+        <button class="chip-btn" id="btn-pnp-zoom-fit" title="사진 전체 보기">전체</button>
+        <span class="pnp-zoom-val" id="pnp-zoom-val">1.0×</span>
+      </div>
+      <div class="pnp-view-hint">휠: 확대·축소 · 끌기: 사진 옮기기 · 클릭: 점 찍기</div>
+    </div>
+    <div class="pnp-bottom">
+      <div class="pnp-bottom-col">
+        <div class="pnp-row">
+          <select id="sel-pnp-landmark">
+            <option value="">-- 또는 목록에서 3D 기준점 선택 후 [점 연결] --</option>
+          </select>
+          <button class="chip-btn" id="btn-pnp-bind-lm">점 연결</button>
+        </div>
+        <div class="pnp-row">
+          <select id="sel-pnp-mode" title="렌즈 모델 선택">
+            <option value="shift">옛 사진 수평 렌즈 (주점 이동)</option>
+            <option value="free">조감·경사 수평보정 렌즈</option>
+            <option value="modern">현대 일반 카메라 렌즈</option>
+          </select>
+        </div>
+        <label class="chk pnp-agl-opt"><input type="checkbox" id="chk-pnp-high-agl" /><span>고고도·항공 사진 (지면+45m 높이 제한 해제)</span></label>
+        <div class="pnp-range-note">탐색 범위: X −520~1080m · Z −450~450m · 화각 16~78° (기본 지면+45m 초과 제한)</div>
+      </div>
+      <div class="pnp-bottom-col">
+        <div id="pnp-pairs-list" class="pnp-pairs-list"></div>
+        <div class="pnp-actions">
+          <button class="btn-secondary pnp-solve-btn" id="btn-pnp-solve">⚡ 촬영 위치 계산 (4쌍 이상)</button>
+          <button class="chip-btn" id="btn-pnp-undo">취소</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 아래 가운데: 방향과 시점 -->
+  <div class="hud-bottom-center">
+    <span class="compass-pill" id="hud-compass" title="지금 바라보는 방향">북</span>
+    <div class="view-pill" role="group" aria-label="시점">
+      <button type="button" id="btn-view-bird" title="창경궁에서 낙산까지 넓게 봅니다">전체</button>
+      <button type="button" id="btn-view-daehan" title="대한의원 본관 시계탑을 가까이 봅니다">본관</button>
+      <button type="button" id="btn-view-plan" title="위에서 똑바로 내려다봅니다">위에서</button>
+      <button type="button" id="btn-toggle-panels" title="메뉴를 모두 숨기고 지도만 봅니다">지도만</button>
+    </div>
+  </div>
+  <button type="button" id="page-version" class="page-version" title="이 페이지의 판 번호입니다. 누르면 안내를 엽니다"></button>
+  <div id="glb-load-warning" class="pnp-bad-fit glb-warning hidden"></div>
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="그림 크게 보기"><img id="lightbox-img" alt="" /></div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/app.js?v=1.0.51"></script>
+</body>
+</html>

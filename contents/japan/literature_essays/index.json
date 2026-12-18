@@ -1,0 +1,1746 @@
+{
+  "origin_region": "JP",
+  "category": "literature_essay",
+  "title": "일본 문학·수필·회고·가상 콘텐츠",
+  "description": "NDL OCR 확인 소설 4편(다카하마 교시·오키노 이와사부로 2편·히구치 레이요), 입원기·회춘원 수필·병문안 실화·자서전·안내기·기행문·건축답사기",
+  "count": 24,
+  "items": [
+    {
+      "record_id": "jp_lit_okino_chikyu_wa_kumoru",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "fiction",
+      "title": "地球は曇る (지구는 흐리다 — 沖野岩三郎 장편소설)",
+      "date_or_period": "1928-09 간행 (작중 배경: 1919-09~1920-01)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 본관·수술실 및 입원병동 (朝鮮総督府医院 / 総督府病院)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "목사 겸 소설가 오키노 이와사부로(沖野岩三郎)가 1919년 9월 2일 남대문역 사이토 마코토 신임 조선총독 폭탄 사건(강우규 의사 의거)에서 부상한 전 오사카마이니치신문 경성지국장 야마구치 이사오를 모델로 집필한 장편소설이다. 작중 후반부 25쪽 이상에 걸쳐 주인공 신문 특파원 야자와 료키치가 폭탄 파편에 중상을 입고 조선총독부의원(總督府醫院·總督府病院)에 5개월간 입원해 우에무라 박사의 두 차례 수술과 매일 오전 10시 시계 소리에 맞춘 붕대 교환을 겪는 병동 생활이 세밀하게 묘사된다. 같은 해 펴낸 자매작 《赦し得ぬ悩み》(용서할 수 없는 번뇌)에서도 아내 기요코의 시선으로 침대 인력거 뒤를 따라 총독부병원으로 향하는 장면이 변주된다.",
+      "key_excerpt_or_fact": "「谷澤特派員は總督府醫院に入院後も意識明瞭にして午後八時手術臺に上りて上村博士の手術を受けたる後…」(야자와 특파원은 총독부의원에 입원한 뒤에도 의식이 명료하여 오후 8시 수술대에 올라 우에무라 박사의 수술을 받은 뒤…, NDL 189코마) / 「十時の時計が鳴ると同時に、きまつたやうにドアが開いて、がたがたと交換臺を押して來る看護婦長の白い頭巾が見える。」(열 시 시계가 울림과 동시에 정해진 듯 문이 열리고 달그락거리며 붕대교환대를 밀고 들어오는 수간호사의 흰 두건이 보인다, NDL 200코마). 沖野岩三郎 著, 大阪屋号書店, 1928년 간행.",
+      "source_title": "地球は曇る (沖野岩三郎 著, 大阪屋号書店, 1928)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1190675",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원문 OCR 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원) 레이어의 대한의원 본관 시계탑(daehan_main)과 동서 병동(ward_w1, ward_e1) 구역에 배치한다. 매일 오전 10시 시계 종소리와 회진·붕대 교환이라는 감각적 병동 묘사를 3D 시계탑 뷰와 연결하고, 국내편 1919년 3·1운동·총독부의원 기록과 대조한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_okino_chikyu_wa_kumoru.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_higuchi_kazen_nichibei",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "fiction",
+      "title": "果然日米〇〇 : 小説 (과연 미일○○ : 소설 — 樋口麗陽 근미래 첩보소설)",
+      "date_or_period": "1921 간행",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 본관·해부실·시실 (総督府病院 検案)",
+      "target_building_ids": [
+        "daehan_main",
+        "autopsy_1916",
+        "morgue_1916"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "히구치 레이요(樋口麗陽)가 1921년 펴낸 근미래 미일전쟁·첩보 소설로, 제35장 「기괴한 대암살 사건이 빈발하다」에서 조선총독과 민정장관(작중 표기: 朝鮮總督及民政長官)이 정체불명의 신형 독가스에 의해 급사하는 허구적 사건이 전개된다. 작중 조선총독부의원(總督府病院)이 최초 검안(検案)을 수행한 뒤 시신을 도쿄로 이송해 제국대학에서 해부하지만, 도쿄 대학의 해부에서도 총독부병원 검안 이상의 단서를 찾지 못했다는 서술을 통해 당시 일본 대중문학 속 조선총독부의원의 최고위 법의학·검안 기관 위상을 보여준다.",
+      "key_excerpt_or_fact": "「死體は一日東京に送られ大學で解剖して見たが、結果は總督府病院の檢案以上の發見はなかつた。…而して最初の犠牲者たる朝鮮總督及民政長官を始め、其後續々斃れた人々の死狀にして見るとビタリと一致して居たことが發見された。」(시신은 한차례 도쿄로 보내져 대학에서 해부해 보았으나 결과는 총독부병원의 검안 이상의 발견이 없었다. …그리하여 첫 희생자인 조선총독과 민정장관을 비롯해 연이어 쓰러진 이들의 사상과 정확히 일치함이 밝혀졌다, 162~165쪽(NDL 92~93코마)). 樋口麗陽 著, 九十九書房, 1921년 간행.",
+      "source_title": "果然日米〇〇 : 小説 (樋口麗陽 著, 九十九書房, 1921)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/968271",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원문 OCR 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원) 레이어의 대한의원 본관(daehan_main)과 북측 해부실·시실(autopsy_1916, morgue_1916) 구역에 배치한다. 1920년대 초 일본 대중 첩보소설에서 조선총독부의원이 도쿄제대와 나란히 검안 권위를 지닌 공간으로 표상된 사례로 제시한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_higuchi_kazen_nichibei.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "autopsy_1916",
+          "building_name": "해부실 (解剖室)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -184.75,
+            -66.75
+          ],
+          "ground_y": 32.64,
+          "height": 5.8
+        },
+        {
+          "building_id": "morgue_1916",
+          "building_name": "시실 (屍室 · 영안실)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -193.0,
+            -137.25
+          ],
+          "ground_y": 37.87,
+          "height": 5.0
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_shiga_arusaikingakusha",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "或る細菌学者の回想 (어느 세균학자의 회상 — 志賀潔 자서전)",
+      "date_or_period": "1966 초판 간행 / 1997 복간 (회고 대상: 1920~1931 경성 재임기)",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "조선총독부의원·경성의학전문학교·경성제국대학 의학부 (朝鮮総督府医院・京城医専・京城帝大医学部)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "적리균 발견자인 세균학자 시가 기요시(志賀潔)의 자서전으로, 1966년 셋카샤(雪華社) '과학자 수상총서 3'으로 간행되었고 1997년 니혼토쇼센터 '인간의 기록' 시리즈로 복간되었다. 기타사토 시바사부로 및 에를리히 문하 연구 생활과 더불어 1920년 조선총독부의원장 겸 경성의학전문학교장으로 부임해 1931년 경성제국대학 총장을 퇴임하기까지 약 11년간의 경성 체류와 의학부 창설, 위생행정·결핵·한센병 연구의 회고가 담겼다.",
+      "key_excerpt_or_fact": "志賀潔 著『或る細菌学者の回想』(雪華社, 科学者随想叢書 3, 1966, 234p; NCID: BN07668424 / 복간본: 日本図書センター, 1997, NCID: BA29982726). 1920년 조선총독부의원장·경성의전 교장 부임부터 1926년 경성제국대학 초대 의학부장 및 총장 역임까지 연건동 의료·의학교육 기관의 전환기를 당사자 시선으로 서술한 대표 회고록이다.",
+      "source_title": "或る細菌学者の回想 (志賀潔 著, 雪華社, 1966)",
+      "source_institution": "CiNii Books (国立情報学研究所・NII)",
+      "source_url": "https://ci.nii.ac.jp/ncid/BN07668424",
+      "verification_method": "search_web_cross_checked",
+      "rights_and_usage": "저작권 보호·도서관 서지 참조 (서지 정보와 사실 요약만 수록)",
+      "map_alignment_notes": "2기~3기(총독부의원~경성제대 의학부) 전환 구간의 대한의원 본관(daehan_main), 경성의전 본교사(keijo_med_1916_old), 경성제대 의학부 본관(keijo_med_main) 3개 거점을 잇는 스토리 카드로 배치하고, 일본편 실재인물 시가 기요시 항목과 상호 링크한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_shiga_arusaikingakusha.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_sato_chosen_iikushi",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "朝鮮医育史 (조선의육사 — 佐藤剛蔵 회고·의육 기록)",
+      "date_or_period": "1956 간행 (회고 대상: 1907~1945)",
+      "era_ids": [
+        1,
+        2,
+        3
+      ],
+      "spatial_anchor": "대한의원 부속의학교·조선총독부의원 부속의학강습소·경성의학전문학교·경성제국대학 의학부 (大韓医院・京城医専・京城帝大医学部)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "대한의원 의무촉탁·조선총독부의원 교관 겸 의육과장, 조선총독부의원 부속의학강습소 교관, 경성의학전문학교 제7대 교장(1927~1945) 및 경성제국대학 의학부 겸임교수를 지낸 사토 고조(佐藤剛蔵)가 자신의 40년 가까운 조선 체류 경험을 자전적 회고 형식으로 정리한 의학교육사 문헌이다. 1956년 사토 선생 희수축하회에서 비매품(123쪽, 도판 4매)으로 간행되었으며, 2021년 가나자와분포카쿠 《외지 '생명'의 자료집》에도 부편으로 복각 수록되었다. 대한의원 개원기부터 총독부의원, 경성의전, 경성제대 의학부로 이어진 연건동 의육 기관의 제도 변천과 인물 교류를 현장 당사자의 회고로 전한다.",
+      "key_excerpt_or_fact": "佐藤剛蔵 著『朝鮮医育史』(佐藤先生喜寿祝賀会, 1956, 123p・図版4枚; NCID: BA42060614 / 1980년 재간 NCID: BA60499799 / 2021년 金沢文圃閣 복각 수록 NCID: BC08036655). 1907년 평양 동인의원장 도한 이후 대한의원 의무촉탁·조선총독부의원 교관 겸 의육과장과 경성의전 최장수 전임교장으로 재임하며 목격한 근대 의학교육 변천 기록이다.",
+      "source_title": "朝鮮医育史 (佐藤剛蔵 著, 佐藤先生喜寿祝賀会, 1956)",
+      "source_institution": "CiNii Books (国立情報学研究所・NII)",
+      "source_url": "https://ci.nii.ac.jp/ncid/BA42060614",
+      "verification_method": "search_web_cross_checked",
+      "rights_and_usage": "저작권 보호·도서관 서지 참조 (서지 정보와 사실 요약만 수록)",
+      "map_alignment_notes": "1~3기(대한의원~총독부의원~경성제대 의학부) 전 시기에 걸친 의학교육 축선(daehan_main, keijo_med_1916_old, keijo_med_main)에 정합한다. 국내 의학교육사 자료와 대조해 일본인 교장의 회고 시각을 분리 표기한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_sato_chosen_iikushi.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_tanaka_sokotsu_sensei",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "痩骨先生紙屑帖 (수골선생 지설첩 — 田中正四 수필·회고일기집)",
+      "date_or_period": "1961-08 간행 (일기 배경: 1940년대~1945-08 패전 직후)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관·위생학교실 (京城帝国大学医学部 衛生学教室)",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_north_west"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "경성제국대학 의학부 위생학교실 강사·조교수(후일 히로시마대학 교수)를 지낸 다나카 마사시(田中正四)가 전시 체제 말기 경성제대 의학부 일상, 남방 조사 여행, 그리고 1945년 8월 15일 패전 당일과 이튿날의 연건동 출근길을 기록한 수필·일기집이다. 1955년 사가판에 이어 1961년 곤고샤(金剛社, 253쪽)에서 간행되었다. 패전 직후 옥음방송 다음 날 아침에도 평소처럼 연건동 의학부로 출근하던 일본인 의학자의 눈에 비친 기묘할 만큼 평온한 경성 거리의 공기를 생생하게 증언해 현대 일본 역사서와 언론에서도 빈번히 인용된다.",
+      "key_excerpt_or_fact": "「歴史に特筆大書さるべき一夜は極めて平穏のうちに明けた。それは自分が想像したよりもはるかに静かなものであった。いつもの通り大学に出かける。街も極めて平穏である」(역사에 특필대서될 하룻밤은 지극히 평온한 가운데 밝았다. 그것은 자신이 상상했던 것보다 훨씬 고요한 것이었다. 평소대로 대학에 출근한다. 거리도 지극히 평온하다 — 1945년 8월 16일 일기, 田中正四 著『痩骨先生紙屑帖』金剛社, 1961, 253p; NCID: BA44001208).",
+      "source_title": "痩骨先生紙屑帖 (田中正四 著, 金剛社, 1961)",
+      "source_institution": "CiNii Books (国立情報学研究所・NII)",
+      "source_url": "https://ci.nii.ac.jp/ncid/BA44001208",
+      "verification_method": "search_web_cross_checked",
+      "rights_and_usage": "저작권 보호·도서관 서지 참조 (서지 정보와 학술·언론 공개 짧은 핵심 인용만 수록)",
+      "map_alignment_notes": "3기(경성제대 의학부기) 레이어의 의학부 본관(keijo_med_main)과 북서측 해부·위생실습동(keijo_med_north_west)에 배치한다. 1945년 8월 해방·패전 교차점의 캠퍼스 일상을 일본인 교원의 1인칭 수필로 보여주는 지점으로 활용한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_tanaka_sokotsu_sensei.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_med_north_west",
+          "building_name": "의학부 북서 해부·위생실습동",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            162.0,
+            -326.5
+          ],
+          "ground_y": 37.82,
+          "height": 8.6
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_kompeki_harukani_anniversary",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "紺碧遥かに : 京城帝国大学創立五十周年記念誌 (감벽 아득히 : 경성제국대학 창립 50주년 기념지)",
+      "date_or_period": "1974-10 간행 (회고 대상: 1924~1945)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관·부속의원·외래본관 (京城帝国大学医学部・附属医院 蓮建町)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "경성제국대학 동창회(곤페키카이)가 대학 창립 50주년을 맞아 1974년 펴낸 782쪽 분량의 대규모 회고문집이다. 1924년 제정된 예과 교가 「감벽 아득히(紺碧遙かに)」의 첫 구절을 서명으로 삼았으며, 대학 연혁과 함께 동숭정 본부·법문학부 및 연건정 의학부·부속의원(구 대한의원 본관·1924년 외래본관·1926년 의학부 본관)에서 보낸 교수·졸업생들의 학창 시절 수기, 임상 실습 기억, 1945년 해체와 인양(引揚げ) 회고를 학부·기수별로 수록했다.",
+      "key_excerpt_or_fact": "京城帝国大学創立五十周年記念誌編集委員会 編『紺碧遥かに : 京城帝国大学創立五十周年記念誌』(京城帝国大学同窓会, 1974, 782p・図版28p; NCID: BN01574204). 서명 유래가 된 1924년 예과 교가 가사「紺碧はるかに鶴舞ふ高麗野」(감벽 아득히 학이 춤추는 고려 들판)와 함께 의학부·부속의원 동창들의 연건정 시절 회고 수기를 망라한다.",
+      "source_title": "紺碧遥かに : 京城帝国大学創立五十周年記念誌 (京城帝国大学同窓会, 1974)",
+      "source_institution": "CiNii Books (国立情報学研究所・NII)",
+      "source_url": "https://ci.nii.ac.jp/ncid/BN01574204",
+      "verification_method": "search_web_cross_checked",
+      "rights_and_usage": "저작권 보호·도서관 서지 참조 (서지 정보와 사실 요약만 수록)",
+      "map_alignment_notes": "3기(1924-1977 경성제대기) 레이어의 대한의원 본관(daehan_main), 1924년 구 외래진료소(outpatient_1924), 1926년 경성제대 의학부 본관(keijo_med_main) 3개 건물군을 묶어 전후 일본인 동창회 회고 서사의 거점으로 배치한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_kompeki_harukani_anniversary.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_aoyagi_shinsen_keijo_annai",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "新撰京城案内 (신선 경성안내 — 青柳南冥 편저 1913년 경성 안내기)",
+      "date_or_period": "1913 간행",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 본관·함춘원 일대 및 총독부의원 전차 지선 (朝鮮総督府医院・含春苑・総督府医院線)",
+      "target_building_ids": [
+        "daehan_main",
+        "hamchunmun"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선연구회 주간 아오야기 난메이(青柳南冥)가 1913년 간행한 일본어 경성 안내기이다. 「경성의 전기철도」 항목에서 1910년 12월 동대문통 이현(梨峴)에서 분기해 홍화문(창경궁) 방면으로 이어지는 '총독부의원 지선(總督府醫院線)' 단선 궤도 개통과 정류장 구성을 기록했고, 「경성의 교육」과 「경성의 위생기관」 및 「경성의 관아」 항목에서 마두산(馬頭山)·함춘원(含春苑) 일대 조선총독부의원과 부속의학강습소가 당시 경성 시가지의 핵심 의료·교통 결절점이 되었음을 서술했다.",
+      "key_excerpt_or_fact": "「尙十二月に至り東大門通りより分岐する總督府醫院支線の單線軌道を新設し…總督府醫院線―梨峴……弘化門」(12월에 이르러 동대문통에서 분기하는 총독부의원 지선의 단선 궤도를 신설하고… 총독부의원선―이현~홍화문, p.73-74) / 「又朝鮮總督府醫院に附屬せる醫學講習所あり…今や總督府醫院の在るあり、開業醫亦多數に上りしを以て漸く不安の念を去るを得たり」(또한 조선총독부의원에 부속한 의학강습소가 있으며… 이제 총독부의원이 있고 개업의도 다수에 이르러 비로소 불안한 마음을 덜 수 있게 되었다, p.214). 青柳南冥 編, 朝鮮研究会, 1913.",
+      "source_title": "新撰京城案内 (青柳南冥 編, 朝鮮研究会, 1913)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/950750",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원문 OCR 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원) 레이어의 함춘문 앞 도로축(hamchunmun)과 본관(daehan_main) 진입 동선에 정합한다. 1910년 12월 개통된 '총독부의원 전차 지선'을 대학로(창경궁로) 근대 교통축 설명과 연결한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_aoyagi_shinsen_keijo_annai.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "hamchunmun",
+          "building_name": "함춘문 (경모궁지 정문)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            81.07,
+            -227.29
+          ],
+          "ground_y": 41.02,
+          "height": 4.63
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_ashizu_shinryoroku",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "津梁録「満鮮巡錫日録」 (진량록 만선순석일록 — 蘆津実全 한문 기행일기)",
+      "date_or_period": "1917-05-05~06 기행 (1923 간행)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 및 경성의학전문학교 (総督府医院・医科大学/医科専門学校)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "일본 임제종 에이겐지(永源寺) 승려 아시즈 짓센(蘆津実全)의 시문·기행집 《진량록》(1923년 간행) 속 한문 기행일기 「만선순석일록」에 수록된 1917년 5월 5~6일 경성 체류 기록이다. 저자는 5월 5일 오전 조선총독부에서 하세가와 요시미치 총독·야마가타 정무총감을 면담한 뒤 곧바로 조선총독부의원으로 이동해 하가 에이지로(芳賀栄次郎) 원장의 오찬 대접을 받았고, 식후 경성의학전문학교에서 조선인 학생이 대다수인 300여 명을 상대로 강연했다고 적었다. 이튿날 새벽 5시 강연에도 하가 원장이 수석으로 참석한 모습이 기록되어, 식민지기 병원·의전 교정에서 이루어진 일본 종교인의 순회 강연 현장을 보여준다.",
+      "key_excerpt_or_fact": "「五日。曇。…抵總督府醫院。芳賀院長。見饗午餐。飯後。於醫科專門學校。爲三百餘名學生講演、學生多是鮮人。…六日。晴。午前五時爲蔭凉會。提唱槐安國語。…芳賀總督府醫院長爲首。縉紳學士。道俗男女。參聽至容膝無地」(5일 흐림. …총독부의원에 도착하니 하가 원장이 오찬을 대접하였다. 식후 의과전문학교에서 300여 명 학생을 위해 강연하였는데 학생은 대다수가 조선인이었다. …6일 맑음. 오전 5시 음량회에서 강론하니 하가 총독부의원장을 필두로 인사·학사·남녀가 발 디딜 틈 없이 참청하였다, p.238). 蘆津実全 著・鳥居敬洲 編, 大本山永源寺, 1923.",
+      "source_title": "津梁録 (蘆津実全 著・鳥居敬洲 編, 大本山永源寺, 1923)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/971063",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원문 OCR 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원) 레이어의 본관(daehan_main)과 연건동 남동측 경성의전 본교사(keijo_med_1916_old)에 배치한다. 1916년 경성의전 승격 직후인 1917년 5월 시점의 총독부의원 원장 오찬과 300여 명 학생 강연이라는 구체적 일자·인원 기록을 타임라인과 연계한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_ashizu_shinryoroku.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_tetsudokyoku_keijo_guide",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "朝鮮総督府鉄道局 여행안내기 《京城 : 仁川・水原・開城 (昭和2年版)》 (1927)",
+      "date_or_period": "1927년 (昭和2年 판권기 · 1927.10.22 귀족원 기증인)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "총독부의원 앞(구 대한의원·외래본관 앞쪽 창경원 진입로) (総督府医院前)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선총독부 철도국이 1927년(쇼와 2년) 간행한 경성 및 인근 도시 공식 여행안내기이다. 경성제국대학 의학부 부속의원 이관(1928년 5월) 1년 전인 조선총독부의원 말기의 경성 시내 교통·관람 동선을 기록했으며, 경성역에서 「총독부의원 앞(總督府醫院前)」까지의 인력거·승합버스 요금표와 종로4정목·전매국·총독부의원 앞·창경원으로 이어지는 시내 관람 경로를 수록하고 있다.",
+      "key_excerpt_or_fact": "NDL 《京城 : 仁川・水原・開城. 昭和2年版》(1927, pid/1122588, 2코마 昭和二年十月廿二日 기증인·35코마 昭和二 판권기): 경성역 발착 인력거·자동차 안내 및 시내 관람 동선에 「總督府醫院前」 정류 지점과 창경원 연계 코스 수록.",
+      "source_title": "朝鮮総督府鉄道局, 《京城 : 仁川・水原・開城. 昭和2年版》 (1927, NDL 디지털컬렉션)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1122588",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원문 OCR 직접 확인)",
+      "map_alignment_notes": "3기 초기(1927년, 경성제대 부속의원 이관 직전) 연건동 본관(daehan_main)과 1924년 완공 외래진료소(outpatient_1924) 앞 도로·정류장 핀에 정합해 조선총독부의원 말기 경성 시내 교통 요금 및 창경원 연계 관람 동선을 보여준다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_tetsudokyoku_keijo_guide.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_nishizawa_shokuminchi_kenchiku",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "植民地建築紀行 : 満洲・朝鮮・台湾を歩く (식민지 건축기행 : 만주·조선·대만을 걷다 — 西澤泰彦 건축답사기)",
+      "date_or_period": "2011 간행 (2021 POD판)",
+      "era_ids": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "spatial_anchor": "구 대한의원 본관 (旧大韓医院本館・現ソウル大学病院医学博物館)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "근대 동아시아 식민지 건축사 연구자인 니시자와 야스히코(西澤泰彦)가 옛 만주·조선·대만에 남은 근대 건축물을 직접 답사하고 집필한 건축기행서(요시카와코분칸 역사문화라이브러리 330, 2011년)이다. 「학교·병원·도서관」 장에서 식민지 도시 경영과 근대 의료·위생 인프라의 상징으로 건립된 병원 건축을 다루며, 서울에 현존하는 구 대한의원 본관(현 서울대학교병원 의학박물관)의 붉은 벽돌·시계탑 외관과 해방 이후 문화재 보존·활용의 현재적 위상을 답사 사진과 함께 고찰한다.",
+      "key_excerpt_or_fact": "西澤泰彦 著『植民地建築紀行 : 満洲・朝鮮・台湾を歩く』(吉川弘文館, 歴史文化ライブラリー 330, 2011, 9・284p, ISBN 978-4-642-05730-1; NCID: BB06787263). 목차 「学校・病院・図書館」 및 「植民地建築のその後」 장에서 구 대한의원을 비롯한 동아시아 식민지 근대 공공건축의 건립 맥락과 현대 보존·전용 실태를 답사기 형식으로 조명한다.",
+      "source_title": "植民地建築紀行 : 満洲・朝鮮・台湾を歩く (西澤泰彦 著, 吉川弘文館, 2011)",
+      "source_institution": "CiNii Books (国立情報学研究所・NII)",
+      "source_url": "https://ci.nii.ac.jp/ncid/BB06787263",
+      "verification_method": "search_web_cross_checked",
+      "rights_and_usage": "저작권 보호·도서관 서지 참조 (서지 정보와 사실 요약만 수록)",
+      "map_alignment_notes": "1기(1908 건립)부터 5기(현대 의학박물관 보존)까지 존속하는 대한의원 본관 단일 건물(daehan_main)에 building_exact 핀으로 정합한다. 구 대한의원 본관이 현대 일본 건축사 답사기에서 동아시아 식민지 근대건축의 대표 보존 사례로 조명되는 맥락을 제시한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_nishizawa_shokuminchi_kenchiku.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_takahama_chosen_daehan",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "fiction",
+      "title": "朝鮮 (조선 — 高浜虚子 장편소설, 구 궁중 의녀 소담의 대한병원 방문 대화 장면)",
+      "date_or_period": "1911년 신문 연재 / 1912년 2월 단행본 간행 (작중 배경: 1908~1910년경 대한의원 개원 직후)",
+      "era_ids": [
+        1,
+        2
+      ],
+      "spatial_anchor": "대한의원 본관 (작중 표기 大漢病院·루비 だいかんびやうゐん; 외래·외과 진찰실 소재 본관 추정)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "일본 근대 문학·하이쿠계의 거장 다카하마 교시(高浜虚子)가 1911년 조선 체류 경험을 바탕으로 1912년 2월 펴낸 장편소설로, 작중 화자 '여(余)'와 통역자 홍 씨가 광무 6년(1902) 칙명으로 종2품 의녀(醫女) 첩문을 받은 전직 궁중 기생 소담(素淡)을 만나는 대목에서 대한병원 진료 일화가 등장한다. 소담은 고질적인 복통 때문에 최근 '대한병원(원판 인쇄 표기 大漢病院, 루비 だいかんびやうゐん)'을 찾아가 배를 갈라 고쳐 달라고 청했으나, 담당 의사가 '아랫배라면 고쳐 주겠지만 윗배는 고칠 수 없으니 음식을 조심하라'고 응수했다고 회고한다. 대한제국 궁중 전통 의녀가 개원 직후의 근대 외과 병원인 대한의원을 직접 방문해 개복 수술을 청하는 이 장면은 전통 의술과 근대 서양 외과의 교차를 압축적으로 드러내며, 초판의 '大漢病院' 표기 때문에 대한의원·한국 의료사 텍스트 검색에서 오랫동안 누락되어 온 문학 사료이다.",
+      "key_excerpt_or_fact": "「けれども此お腹を惡くしてゐる事が今は何よりも苦しみでございます。この間も大漢病院（だいかんびやうゐん）に行つてお腹を割つて直して貰ひ度いと申しましたら下のお腹なら直してあげるが上のお腹は直らない。食物を氣を附けたらよからうと申されました。」(하지만 이 배가 나쁜 것이 지금은 무엇보다 괴롭습니다. 요전에도 대한병원에 가서 배를 갈라 고쳐 달라고 말씀드렸더니, 아랫배라면 고쳐 주겠지만 윗배는 고치지 못한다, 음식을 조심하는 편이 좋겠다고 말씀하셨습니다, 본문 125쪽 / NDL 64코마). 高浜虚子 著, 実業之日本社, 明治45年(1912) 2月 刊行 (판권기 NDL 282코마 확인).",
+      "storytelling_hook": "광무 6년(1902) 황실 칙명을 받은 조선 마지막 궁중 의녀(醫女)가 1908년 세워진 최신식 서양 병원 '대한병원'을 찾아가 배를 갈라 달라고 청하는 인상적인 대비를 담아, 전통 한의와 근대 외과가 교차한 1910년 전후 연건동 병원의 시대상을 생생한 대화극으로 전달할 수 있다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "朝鮮 (高浜虚子 著, 実業之日本社, 明治45年[1912] 2月)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/766881",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원판 스캔 이미지 64코마 및 판권기 282코마 직접 확인)",
+      "map_alignment_notes": "1기(1908 대한의원 창건)~2기(1910–1923 총독부의원) 전환기의 대한의원 본관(daehan_main) 정면 외래 진료 구역에 배치한다. 대한의원 창건 직후의 공식 행정·의료 기록(jp_story_juntendo_sato_daehan, jp_news_kanpo_191009_govgen_hosp_edict)과 나란히 제시해 동시대 문학 속 환자 시선과 대조한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_takahama_chosen_daehan.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_okino_yurushienu_nayami",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "fiction",
+      "title": "赦し得ぬ悩み (용서할 수 없는 번뇌(고민) — 沖野岩三郎 장편소설, 총독부병원 침대 인력거 이송·수술 소견서 장면)",
+      "date_or_period": "1928-02-06 간행 (昭和3年2月6日, 실물 판권기 NDL 292코마 확인)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 본관 수술실 및 동·서 병실 구역 (總督府病院 寝台俥搬入·第二手術)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "목사 출신 소설가 오키노 이와사부로(沖野岩三郎)가 1928년 2월 펴낸 장편소설로, 기존 수록작 《地球は曇る》(1928)와 같은 1919년 남대문역 폭탄 사건 모티프를 부인 기요코(喜代子)의 시점에서 독립 전개한다. 욱정(旭町) 시마사키 병원에서 응급 가(假)수술을 마친 남편 료키치(良吉)가 총독부병원으로 전원되자, 기요코는 침대 인력거(寢臺俥) 뒤를 걸어 총독부병원까지 동행한 뒤 새벽까지 헌병과 순사가 오가는 창밖을 지켜보며 전화를 기다린다. 책상 위에 남겨진 총독부병원 집도의의 국소마취 절개·좌폐첨부 파편 적출 불가 수술 소견서 원문과 병실 면회, 마지막에 '병원에서 전화가 왔다'며 끝맺는 구성은 1919년 경성 총독부병원의 응급 후송과 수술실·병실의 긴장감을 아내의 내면 서사로 세밀하게 그려 낸다.",
+      "key_excerpt_or_fact": "「院長の顏色で、良吉のたゞならぬ容體である事を知つた喜代子は、心に深い覺悟をしながら、寢臺俥のあとについて總督府病院まで行つた。」(원장의 안색으로 료키치가 심상치 않은 상태임을 알아차린 기요코는 마음속으로 깊은 각오를 다지며 침대 인력거 뒤를 따라 총독부병원까지 갔다, 본문 516쪽 / NDL 262코마) 및 「局所麻痺右側鎖骨上窩に存する彈片射入口約五センチメートルを切開彈片を搜索せしに後方傷の表面より約八センチメートルの深さ左肺尖部實質中に堅き彈片樣の異物に觸れ深く肺實質內に嵌入し居れり稍多量の出血及咳嗽のため目下剔出不可能につき解放的に傷を處置したり」(국소마취 후 우측 쇄골상와에 있는 탄편 사입구 약 5센티미터를 절개해 탄편을 탐색한바 후방 상처 표면에서 약 8센티미터 깊이의 좌폐첨부 실질 속에 단단한 탄편 모양 이물이 촉지되어 폐실질 내에 깊이 박혀 있으며 다소 많은 출혈과 기침으로 목하 적출이 불가능해 개방적으로 상처를 처치하였음, 본문 525쪽 / NDL 266코마). 沖野岩三郎 著, 福永書店, 昭和3年(1928) 2月 6日 刊行 (판권기 NDL 292코마 확인).",
+      "storytelling_hook": "침대 인력거(寢臺俥) 뒤를 따라 경성 시내에서 연건동 총독부병원으로 향하는 이송 동선과 구두점 없이 휘갈겨 쓴 집도의의 실제 형식 수술 소견서가 소설 속에 그대로 삽입되어, 1919년 총독부병원 응급 외과 진료의 현장감을 실감 나게 복원하는 서사 카드 소재로 적합하다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "赦し得ぬ悩み (沖野岩三郎 著, 福永書店, 昭和3年[1928] 2月 6日)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1195106",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개 자료, 원문 OCR 262~266·291코마 및 판권기 292코마 직접 확인)",
+      "map_alignment_notes": "2기(1910–1923 총독부의원) 레이어의 대한의원 본관(daehan_main)과 서·동 제1호 병실(ward_w1, ward_e1) 구역에 배치한다. 자매작 jp_lit_okino_chikyu_wa_kumoru(피습 기자 시점) 및 실제 신문 보도 jp_news_mainichi_191909_namdaemun_bombing_hosp(1919년 9월 남대문역 사건 보도)와 삼각 대조하는 연계 스토리 노드로 활용한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_okino_yurushienu_nayami.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_honda_yoichi_daehan_opening",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "本多庸一先生遺稿 — 「韓國往復四週間」 (혼다 요이치 유고집 속 1908년 대한의원 개원식 참관 여행기)",
+      "date_or_period": "1918-11-13 발행 (현장 기록: 1908-10-24 대한의원 개원식)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 전정 개원식 천막 식장 및 원유회 원내 (大韓醫院 開院式 廣庭·園內)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "일본 메이지 기독교계 지도자이자 아오야마가쿠인 원장·일본 감리교 초대 감독을 지낸 혼다 요이치(本多庸一)가 1908년 10월 한국 순방 중 남긴 여행기 「한국 왕복 4주간」에 실린 대한의원 개원식 참관 기록이다. 저자는 1908년 10월 24일 개원식에 초대받아 동료 기하라와 함께 빌린 실크햇을 쓰고 참석했으며, 동대문 안 창덕궁 인근 양지바른 높은 터에 세워진 대한의원이 도쿄 시부야 적십자병원보다 원망이 뛰어나 경성의 명승을 이룬다고 평했다. 넓은 마당에 수천 명을 수용할 천막을 쳐 칙어 봉독과 식사를 거행하고 원내에 가무와 모의 음식점을 꾸린 원유회 정경과 더불어 기생을 대동하고 거니는 실크햇 차림의 한국 신사 모습까지 당시 개원식 현장의 풍속을 생생하게 남겼다.",
+      "key_excerpt_or_fact": "「廿四日には大韓醫院の開院式に招待せられたれば、木原氏と共に借物の絹帽にて集會せり。該院東門內昌德宮に近き邊にて高陽の地に建てられ、京城の一名勝をなせり。東京澁谷の赤十字病院よりも遠望の便ある故に、一層引立て見ゆるなり。其の廣さも設備も、劣るべくも見えざるなり。廣庭に數千人を容るべき天幕を張りて、式場兼會堂となせり。勅語の奉讀もあり式辭等中々の盛典なりけり。園內には歌舞あり、摸擬飮食店[원문 이체자]あり、園遊會の趣向具さに盡せり。中に妓生を擁して散歩する絹帽の韓紳士も見受けたり。」(24일에는 대한의원 개원식에 초대받았으므로 기하라 씨와 함께 빌린 실크햇을 쓰고 모임에 참석하였다. 그 병원은 동문 안 창덕궁에 가까운 언저리의 양지바른 높은 터에 세워져 경성의 한 명승을 이루고 있다. 도쿄 시부야의 적십자병원보다 멀리서 바라보기에 편하므로 한층 돋보인다. 그 넓이도 설비도 뒤지지 않아 보인다. 넓은 마당에 수천 명을 수용할 천막을 쳐서 식장 겸 회당으로 삼았다. 칙어 봉독도 있었고 식사 등 꽤 성대한 의식이었다. 원내에는 가무가 있고 모의 음식점이 있어 원유회의 취향을 빠짐없이 갖추었다. 그중에는 기생을 대동하고 산책하는 실크햇 차림의 한국 신사도 눈에 띄었다. 본문 553쪽, NDL 308코마).",
+      "storytelling_hook": "1908년 10월 24일 대한의원 개원 당일의 현장 공기를 '빌린 실크햇', 도쿄 시부야 적십자병원과의 조망 비교, 수천 명 천막 식장과 모의 음식점, 기생과 산책하는 실크햇 신사라는 시각적 디테일로 되살릴 수 있는 1차 목격 기록이다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "本多庸一先生遺稿 (本多庸一 著, 高木壬太郎 編, 日本基督教興文協会, 1918년 11월 13일 발행, 판권기 NDL 414코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/943689",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "1기(1908 대한의원 창건) 레이어의 대한의원 본관(daehan_main)과 앞마당 전정에 고정한다. 창덕궁 인근 언덕 위 원망 묘사를 남측·서측 원경 프리셋 카메라와 연결하고, 국내편 황성신문 1908년 10월 개원 기사(news_hwangseong_190810_opening)와 나란히 대조하는 스토리 카드로 활용한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_honda_yoichi_daehan_opening.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_watase_hizume_kaishunen",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "ひづめの跡 — 「回春園の朝食」 (말발굽의 자취 속 1913년 총독부의원 병실 탐방과 후정 회춘원 아침 식사기)",
+      "date_or_period": "1914-02-09 발행 (현장 기록: 1913-08-05)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 각 병실·본관 정문 및 후정 회춘원 일본식 다다미방 (總督府醫院 各室·後庭 回春園)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1",
+        "yonghuijeon_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "일본 조합기독교회 조선전도 책임자였던 와타세 쓰네요시(渡瀬常吉)가 1913년 8월 경성 제1회 대회 일정을 기록한 기행·보고 수필집의 한 대목이다. 1913년 8월 5일 이른 아침 지방·중앙 대표단과 함께 조선총독부의원을 찾은 일행은 의원의 설명을 들으며 거울을 깐 듯 정갈한 각 병실을 둘러본 뒤, 옛 왕실 건물 일부가 병원 부속 보양 화원으로 변모한 뒤뜰 '회춘원(回春園)'으로 안내받았다. 새소리가 울리고 아침 이슬 머금은 싸리꽃과 고고한 백합이 핀 숲을 마주한 일본식 다다미방에서 후지타 쓰구아키라(藤田嗣章) 원장이 대접한 다과와 토스트로 아침 식사를 들고 기념 그림엽서를 받아 정문으로 나온 생생한 동선이 담겼다.",
+      "key_excerpt_or_fact": "「八月五日地方代表員及中央代表者は、一同打ち連れて早朝總督府醫院を訪問した。同醫院に於て各室を見舞ひ、醫員の說明を聽き、何れも其の行き屆ける樣、其の淸潔鏡を布けるが如きに感せぬはなかつた。一覽し終つて一同は、院の後庭回春園に請ぜられ、茶菓並にトストの饗應を受けた。回春園は由緒ある王家建物の一部分であつたが、今は病院に附屬して、保養の花園と爲つて居る。林靜かにして鳥鳴き、小萩茂りて美はしき花の朝露を帶べる、百合花の氣高けきも見つ、人をして何となく氣澄み神晴るゝ心地せしむるのであつた。此の庭に面して建てられた日本家の淸楚なる座敷にて、朝食を認めたのは此の大會中の逸興で、藤田院長の大なる好意であつた。一同紀念の繪端書を受け感謝して正門を出で、更に動物園博物館等を視察した。」(8월 5일 지방 대표원 및 중앙 대표자는 일동이 함께 이른 아침 총독부의원을 방문하였다. 동 의원에서 각 실을 둘러보고 의원의 설명을 들으며 모두 그 빈틈없는 모습과 거울을 깐 듯한 청결함에 감탄하지 않는 이가 없었다. 두루 살피고 나서 일동은 의원의 뒤뜰 회춘원으로 초대받아 다과와 토스트 대접을 받았다. 회춘원은 유서 깊은 왕가 건물의 일부분이었으나 지금은 병원에 부속되어 보양의 화원이 되어 있다. 숲이 고요하고 새가 울며 작은 싸리가 우거져 아름다운 꽃에 아침 이슬이 맺히고 백합꽃의 고고함도 보면서 사람으로 하여금 왠지 모르게 마음이 맑아지고 정신이 개이는 기분이 들게 하였다. 이 정원을 향해 지어진 일본식 가옥의 청초한 다다미방에서 아침 식사를 든 것은 이번 대회 중의 각별한 흥취였고 후지타 원장의 큰 호의였다. 일동은 기념 그림엽서를 받고 감사하며 정문을 나와 이어 동물원·박물관 등을 시찰하였다. 본문 92~93쪽, NDL 52코마).",
+      "storytelling_hook": "옛 경모궁·영희전 일대 왕실 후원이 '회춘원'이라는 병원 부속 보양 화원과 일본식 다다미방으로 전용되어 원장의 토스트 아침 환대와 기념 엽서 증정 무대가 된 1913년의 생생한 감각 장면이다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "ひづめの跡 (渡瀬常吉 著, 警醒社書店, 1914년 2월 9일 발행, 판권기 NDL 55코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/980688",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원 확장) 레이어의 본관(daehan_main), 동서 병동(ward_w1, ward_e1), 그리고 북측 구 왕실 능선 일대(yonghuijeon_main)에 걸쳐 배치한다. 병원 본관과 병동을 거쳐 뒤뜰 회춘원 정원을 지나 정문에서 인근 창경원 동물원·박물관으로 이어지는 실제 1913년 시찰 동선을 3D 카메라 경로로 구현하고 후지타 쓰구아키라 원장 인물 카드(jp_fig_fujita_tsuguakira)와 연계한다. (buildings.json에 회춘원 정자·다다미방 개별 ID가 없어 인접 북측 구 왕실 구역인 yonghuijeon_main을 대리 앵커로 연계)",
+      "relative_card_path": "japan/literature_essays/jp_lit_watase_hizume_kaishunen.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "yonghuijeon_main",
+          "building_name": "영희전 정전 (永禧殿, 구 경모궁 북측 능선)",
+          "building_eras": [
+            1,
+            2
+          ],
+          "center_xz": [
+            36.0,
+            -226.0
+          ],
+          "ground_y": 42.02,
+          "height": 8.0
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_nunami_senman_kaishunen",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "鮮満風物記 — 「秋風嶺の山百合」 (선만풍물기 속 1919년 총독부의원 회춘원 달밤 하이쿠 모임)",
+      "date_or_period": "1920-11-07 발행 (현장 기록: 1919-07-11 밤)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 구내 숲속 정자 회춘원 (總督府醫院內 回春園)",
+      "target_building_ids": [
+        "daehan_main",
+        "yonghuijeon_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "도쿄제국대학 강사 겸 하이쿠 작가·수필가 누나미 게이온(沼波瓊音, 본명 누나미 다케오)이 1919년 7월 조선·만주 출장 중 경성에 머물며 쓴 기행수필의 한 장면이다. 1919년 7월 11일 저녁 인천 시찰을 마치고 남대문역으로 돌아온 저자는 여관 시라누히에 들른 뒤 농상공부장관과 학무국장이 발기한 조선총독부의원 구내 '회춘원' 야간 하이쿠 모임에 참석했다. 세속의 먼지가 끊긴 숲속 깊숙한 정자의 노송에 달이 걸린 정경 속에서 봉선화와 김장독이 놓인 조선 소정을 읊은 하이쿠와 포플러 바람 송별구를 주고받고 밤 11시가 넘어 달빛을 밟으며 귀가한 문인의 야간 감성이 담겼다.",
+      "key_excerpt_or_fact": "「午後六時廿六分南大門着。加藤氏に迎へられ、不知火に歸り、來訪の客にあひ等して後、總督府醫院内の回春園に催さるゝ句會に赴く。小原農商工部長官、關屋學務局長の發起なり。回春園は全く市塵を絕ちたる、樹林の奧にある亭にて、折柄月あり、老松に懸る。」 / 「十一時過ぐる頃、月を踏んで宿に歸る。」(오후 6시 26분 남대문 도착. 가토 씨의 마중을 받아 시라누히에 돌아가 내방객을 만나는 등 한 뒤에 총독부의원 안의 회춘원에서 열리는 하이쿠 모임에 갔다. 오하라 농상공부장관과 세키야 학무국장이 발기한 자리이다. 회춘원은 세속의 먼지를 완전히 끊은 숲속 깊숙한 곳에 있는 정자로 마침 달이 떠 노송에 걸려 있었다. / 11시가 지날 무렵 달빛을 밟으며 숙소로 돌아갔다. 본문 32~33쪽, NDL 33코마).",
+      "storytelling_hook": "1913년 와타세의 '아침 토스트 회춘원'과 짝을 이루는 1919년 여름의 '노송 아래 달밤 하이쿠 회춘원' 장면으로, 근대 종합병원 뒤편 송림이 식민지 문인·관료의 야간 풍류 공간으로 쓰인 이중적 풍경을 보여준다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "鮮満風物記 (沼波瓊音[沼波武夫] 著, 大阪屋号書店, 1920년 11월 7일 발행, 판권기 NDL 162코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/964227",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원 확장) 레이어의 본관(daehan_main) 북측 능선 및 구 영희전·회춘원 수림 구역(yonghuijeon_main)에 배치한다. 야간 조명·달빛 모드의 송림 실루엣 연출과 결합하고, 같은 공간을 낮 시간대에 묘사한 와타세 쓰네요시 항목(jp_lit_watase_hizume_kaishunen)과 주야 대비 카드로 연계한다. (buildings.json에 회춘원 정자·다다미방 개별 ID가 없어 인접 북측 구 왕실 구역인 yonghuijeon_main을 대리 앵커로 연계)",
+      "relative_card_path": "japan/literature_essays/jp_lit_nunami_senman_kaishunen.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "yonghuijeon_main",
+          "building_name": "영희전 정전 (永禧殿, 구 경모궁 북측 능선)",
+          "building_eras": [
+            1,
+            2
+          ],
+          "center_xz": [
+            36.0,
+            -226.0
+          ],
+          "ground_y": 42.02,
+          "height": 8.0
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_maruyama_zaisen_michiko",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "在鮮四年有余半 — 「病床漫語 夏の日は長くて」 (재선 4년 유여반 속 폐렴으로 총독부병원 입원한 딸 미치코와 미국 소녀의 종이인형 편지)",
+      "date_or_period": "1924-08-10 발행 (집필: 1921-07)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부병원 입원 병실 (總督府病院 病床)",
+      "target_building_ids": [
+        "ward_w1",
+        "ward_w3"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선총독부 경무국장을 지낸 마루야마 쓰루키치(丸山鶴吉)가 병상에서 적은 수필 「병상만어 긴 여름날」(1921년 7월 탈고)에 수록된 가족 입원 실화다. 저자의 장녀 미치코가 폐렴을 앓아 조선총독부병원에 입원 요양 중일 때, 경성에 체류하던 장인 호조 도키유키와 동행한 미국인 교사·선교사 스미스 씨가 초면임에도 미치코의 병실을 찾아가 다정히 위로했다. 가나자와로 돌아간 사흘 뒤 스미스 씨의 어린 딸 프랜시스가 제비꽃 그림이 그려진 작은 봉투에 영문 위문편지를 담고 자신이 아끼던 서양 종이 오려내기 인형 5~6장을 소포로 보내오자, 퇴원한 미치코가 어머니의 대필로 영문 감사 답장을 보낸 일화를 정감 있게 기록했다.",
+      "key_excerpt_or_fact": "「京城滯在中に、岳父と共に、折柄丁度肺炎を病むで、總督府病院に入院加養中であつた、私の長女美智子を其の病床に見舞つて、勿論初對面なりつれど色々と慰めて歸られたり」 / 「『美智子さん、あなたは御病氣で、病院にいらつしやるそうですが、其の後如何ですか、あなたのお父さんに私のお父さんは大邊深切になつたそうです、どうか早くよくなつて御內にお歸りになる樣に祈つて居ります、私の大事な切取人形の繪紙を送つてあげましたから、受取つて下されたい、さようなら』そして二、三日して五六枚の西洋の切取繪紙が叮重な小包郵便にて屆きたり、早速美智子は母を代筆として英文で次ぎの樣なる禮狀を出したり。」(경성 체재 중에 장인과 함께, 마침 폐렴을 앓아 총독부병원에 입원 요양 중이던 나의 장녀 미치코를 그 병상에 문병하여 물론 초면이었는데도 여러 가지로 위로하고 돌아가셨다 / '미치코 양, 당신이 병이 나 병원에 계시다고 들었는데 그 뒤 어떠신가요, 당신 아버지께 제 아버지가 매우 친절한 대접을 받았다고 합니다, 부디 빨리 나아 집으로 돌아가시길 기도하고 있습니다, 제가 소중히 여기는 종이 오려내기 인형 그림을 보내드렸으니 받아주십시오, 안녕히 계세요' 그리고 이삼일 뒤에 대여섯 장의 서양 오려내기 그림종이가 정중한 소포 우편으로 도착하여, 곧바로 미치코는 어머니의 대필로 영문으로 다음과 같은 감사 편지를 보냈다. 을편 본문 24~25쪽, NDL 223코마).",
+      "storytelling_hook": "식민지 경성의 삼엄한 정치사 이면에 자리한 총독부병원 병동의 일상과, 폐렴으로 입원한 소녀에게 가나자와의 미국 소녀가 제비꽃 봉투 편지와 종이 오려내기 인형을 보내온 국경 너머의 따뜻한 인간 일화다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "在鮮四年有余半 (丸山鶴吉 著, 松山房 발행·巌松堂京城店 발매, 1924년 8월 10일 발행, 판권기 NDL 245코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1021331",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원 확장) 레이어의 서측 입원 병동 구역(ward_w1, ward_w3)에 배치한다. 총독부 고관의 어린 딸이 입원한 상등·일반 병실 일상을 보여 주는 카드로, 같은 시기 1919~1920년 총독부병원 병동 소설 《地球は曇る》(jp_lit_okino_chikyu_wa_kumoru)의 입원 묘사와 나란히 대조한다. (원문에 병동 번호가 명시되지 않아 서측 입원 병실 구역 대표 지정으로 ward_w1·ward_w3에 연계)",
+      "relative_card_path": "japan/literature_essays/jp_lit_maruyama_zaisen_michiko.md",
+      "resolved_anchors": [
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_w3",
+          "building_name": "서 제3호 병실 (1등병실)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -29.79,
+            -92.75
+          ],
+          "ground_y": 54.56,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_chiba_chosen_dokuritsu_hosp",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "朝鮮独立運動秘話 — 「映ゆる血煙」 등 (조선독립운동비화 속 1920년 총독부의원 병상 입원기와 피범벅 응급수술·특등실 목격기)",
+      "date_or_period": "1925-09-10 초판 발행·1925-10-01 재판 발행 (현장 기록: 1920-07-09 및 1920-12-04)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 입원 병상·응급수술실 및 원내 최상 특등병실 (總督府醫院 ベツト·手術室·最上の特等室)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w3",
+        "ward_w1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "경기도 제3부장(경찰부장)을 지낸 지바 사토루(千葉了)가 1920년 경성 치안 현장을 직접 겪으며 남긴 회고 수기다. 저자는 1920년 7월 9일 자신이 병을 얻어 조선총독부의원 침대에 입원해 누워 있던 중 경남 밀양에서 의열단 곽재기 체포와 폭탄 3개 압수 보고를 접했다고 적었다. 이어 같은 해 12월 4일 무장 독립운동 단체 보합단 총격으로 중상을 입은 곤도 형사를 보러 총독부의원에 달려갔을 때 반신이 선혈에 젖은 채 긴급 수술을 받는 현장을 목격하고, 같은 고향 출신인 시가 기요시(志賀潔) 원장과 우에무라(植村) 외과 주임 박사를 찾아가 최선의 치료를 간청해 곤도 형사가 원내 최상 특등실로 옮겨져 헌신적 치료를 받은 경위를 생생하게 기록했다. 이후 헌신적인 치료에도 곤도 형사는 결국 부상을 이기지 못하고 사망했다(본서 63코마).",
+      "key_excerpt_or_fact": "「七月九日、私は偶々病を得て總督府醫院のベツトに横つて居る時、慶尙南道密陽に於て、爆彈犯人郭在驥を逮捕し、爆彈三個を押收した。」(7월 9일 내가 마침 병을 얻어 총독부의원의 침대에 누워 있을 때, 경상남도 밀양에서 폭탄 범인 곽재기를 체포하고 폭탄 3개를 압수하였다. 본문 89~90쪽, NDL 50~51코마) / 「私の駈付けた時は丁度手術の際中であつたが、鮮血淋漓として半身を掩うて居つた。」(내가 달려갔을 때는 마침 수술 중이었는데, 선혈이 낭자하게 흘러 반신을 덮고 있었다. 본문 111쪽, NDL 61코마) / 「其の足で私は私の同鄕人なる醫院長志賀醫學博士と外科主任の植村醫學博士とに會見して『朝鮮統治の爲めに肉身を犧牲に供した近藤君の銃創は、醫學最善の術を盡くして必ず治癒する樣に努力して願ひたい。之が爲めに要する費用の如きは何程でも引受けるから』と熱願した。軈て近藤君の病牀は醫院中の最上の特等室に移されて、院長始め醫員は寢食を忘れて眞に獻身的に療治に盡くして吳れた。」(그 길로 나는 내 동향 사람인 의원장 시가 의학박사와 외과 주임 우에무라 의학박사를 만나 '조선 통치를 위해 육신을 희생으로 바친 곤도 군의 총상은 의학 최선의 기술을 다하여 반드시 치유되도록 노력해 주기 바란다. 이에 드는 비용 같은 것은 얼마가 되든 떠맡겠으니까'라고 간곡히 청하였다. 이윽고 곤도 군의 병상은 의원 안에서 최상의 특등실로 옮겨져, 원장을 비롯한 의원들이 침식을 잊고 진실로 헌신적으로 치료에 힘써 주었다. 본문 111쪽, NDL 61코마).",
+      "storytelling_hook": "1920년 항일 무장투쟁의 긴박한 공기가 병원 침상과 선혈 낭자한 응급수술실로 그대로 밀려들고, 시가 기요시 원장과 우에무라 외과 주임·최상 특등병실까지 실제 공간과 실존 의사가 교차하는 현장 수기다.",
+      "korean_research_status": "rarely_cited_in_kr",
+      "source_title": "朝鮮独立運動秘話 (千葉了 著, 帝国地方行政学会, 1925년 9월 10일 초판·1925년 10월 1일 재판 발행, 판권기 NDL 130코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1018514",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "2기(1910-1923 총독부의원 확장) 레이어의 본관(daehan_main), 서 제3호 1등병실(ward_w3), 서 제1호 병실(ward_w1) 구역에 배치한다. 시가 기요시 원장(jp_fig_shiga_kiyoshi)과 오키노 이와사부로 소설 《地球は曇る》(jp_lit_okino_chikyu_wa_kumoru)에 등장하는 우에무라 박사 수술실 장면을 실존 1차 수기로 교차 연결한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_chiba_chosen_dokuritsu_hosp.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w3",
+          "building_name": "서 제3호 병실 (1등병실)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -29.79,
+            -92.75
+          ],
+          "ground_y": 54.56,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_nomura_sanei_daigaku_byoin",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "山影 : 南洋・台湾・朝鮮 — 「京城」 (산영 속 1930년대 초 남산에서 조망한 창경원 우측 언덕 위 붉은 벽돌 대학병원과 학교가)",
+      "date_or_period": "1934-10-07 발행 (조선 답사·집필: 1930년 말~1931년 초)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "창경원 우측 언덕 위 붉은 벽돌 대학병원 본관 및 동측 경성제대 학원가 (大學病院の赤煉瓦·京城帝國大學 學校街)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "keijo_univ_law_lit"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "귀족원 의원을 지낸 자작 노무라 마스조(野村益三)가 1931년 단행본 《雞林十三道》에 초출한 조선 순방 기행문을 합본 간행한 《산영》의 경성 편이다. 저자는 남산 조선신궁 경내에 서서 북악산·조선총독부·종로·파고다공원·종묘·창경원·창덕궁 순으로 도성 파노라마를 훑어 내려가다, 창경원 오른편 작은 언덕 위에 솟은 '대학병원의 붉은 벽돌(大學病院の赤煉瓦)'을 핵심 랜드마크로 포착했다. 이어 그 대학병원 언덕을 동쪽으로 넘어선 일대에 경성제국대학과 고등상업·고등공업·의학전문학교가 늘어선 신개발 '학교가(學校街)'가 형성된 지형적 배치를 입체적으로 그려냈다.",
+      "key_excerpt_or_fact": "「視線は鍾路通り、パゴダ公園の東、ならびに宗廟の上をすぎ、李王家の庭園にして且、都人優遊の地たる昌慶園附近に停まる。園につゞく、一むらこぶかき森のこなたは、李王太妃殿下の御在所・昌德宮。大學病院の赤煉瓦は昌慶園の右方、小高き丘上にたつ。さだかにそれとみわけねど、視線の窮極するところ經學院と高等商業とあり。」(본문 177쪽, NDL 99코마) / 「京城帝國大學は大學病院の丘を東にこえたる一劃を占む。この邊は新開にかゝり、高商・高工・醫專等相つらなり、かくていわゆる學校街をかたちづくる。」(시선은 종로 거리, 파고다공원 동쪽, 그리고 종묘 위를 지나 이왕가의 정원이자 도성 사람들이 노니는 곳인 창경원 부근에 머문다. 원에 이어지는 한 무리 짙은 숲 이쪽은 이왕태비 전하의 거처인 창덕궁이다. 대학병원의 붉은 벽돌은 창경원 오른편의 나지막이 솟은 언덕 위에 서 있다. 뚜렷이 분간하기는 어려우나 시선의 끝자락에는 경학원과 고등상업이 있다. / 경성제국대학은 대학병원 언덕을 동쪽으로 넘어선 한 구획을 차지한다. 이 일대는 새로 열린 곳에 해당하여 고상·고공·의전 등이 서로 이어져 이른바 학교가를 이룬다. 본문 178쪽, NDL 100코마).",
+      "storytelling_hook": "남산에서 창경원—붉은 벽돌 대학병원 언덕—동숭동 경성제대 학원가로 시선이 훑고 지나가는 1930년대 초 도시 파노라마 묘사로, 3D 지형 뷰어의 남산 원경 카메라 연출 대본으로 바로 옮길 수 있다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "山影 : 南洋・台湾・朝鮮 (野村益三 著, 成美堂書店, 1934년 10월 7일 발행, 판권기 NDL 147코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1233557",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "3기(1924-1945 경성제대·부속의원) 레이어의 대학병원 본관(daehan_main), 의학부 본관(keijo_med_main), 동숭동 경성제대 법문학부·중앙도서관(keijo_univ_law_lit) 구역에 배치한다. 남산 방면 원경 시선축을 따라 창경궁 숲과 마두산 언덕 위 붉은 벽돌 본관, 동측 동숭동 학원가의 고저차를 시각화하는 3D 뷰포인트와 정합한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_nomura_sanei_daigaku_byoin.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_univ_law_lit",
+          "building_name": "경성제국대학 법문학부 · 중앙도서관 (帝國大學, 1928~1931)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            352.0,
+            -207.17
+          ],
+          "ground_y": 36.79,
+          "height": 13.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_abe_kinikisho_byoinmae",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "reality_type": "nonfiction_essay",
+      "title": "槿域抄 — 「壺邊閑話」 (근역초 속 경성제대 교수가 기억한 '대학병원 앞' 전차 정류장 골동품점과 전직 간호부 아내)",
+      "date_or_period": "1947-03-20 초판 발행 (수필 탈고: 1937-06-01, 회고 배경: 1927~1930년대)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "창경궁로(원남정~창경원 앞) 대학병원 앞 전차 정류장 인근 골동품점 및 경성제대 부속의원 서남측 진입로 (大學病院前)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "charity_ward_1930s"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1926년 경성제국대학 법문학부 철학과 교수로 부임해 14년간 연건동·동숭동 캠퍼스를 오간 아베 요시시게(安倍能成)가 1937년 6월 집필해 전후 수필집 《근역초》에 실은 「호변한화(壺邊閑話)」의 도입부 회고다. 저자는 경성 부임 2년째 무렵 매일 이용하던 '대학병원 앞(大學病院前)' 전차 정류장 근처에 새로 생긴 허름한 골동품점에 우연히 들러, 도쿄 동양대 출신의 단정한 조선인 청년 주인 이오성(李午性)과 밝고 친절한 전직 간호부 아내와 교류하게 된 사연을 담담히 적었다. 대학 뒤 낙산(駱駝山)에서 파낸 500년 된 조선 초기 청자·백자 20여 점을 보따리에 담아오다 대부분 깨뜨려 온 소박한 일화와, 몇 해 뒤 청년이 병사하자 간호부 출신 아내가 지인의 주선으로 지방 병원에 취직해 떠난 애잔한 일상사가 연건동 병원 앞 거리의 숨결을 전한다.",
+      "key_excerpt_or_fact": "「京城へ來て二年目くらいだつたか、その頃いつも乘つてゐた大學病院前の電車停留場の近くに、いつの間にか一つの貧弱な汚い骨董屋が出來たのを見つけて、何氣なしにはひつてみた。そこの主人はまだ若くて眉目の整つた上品な朝鮮人であり、その細君も明るく愛想のいい、日本人と變りない國語を語る婦人であつた。」(경성에 온 지 2년째쯤이었을까, 그 무렵 늘 타던 대학병원 앞 전차 정류장 근처에 어느 틈엔가 초라하고 지저분한 골동품점이 하나 생긴 것을 발견하고 무심코 들어가 보았다. 그곳 주인은 아직 젊고 이목구비가 단정한 품위 있는 조선인이었고, 그 아내도 밝고 붙임성 좋으며 일본인과 다름없는 일본어를 구사하는 부인이었다. 본문 123~124쪽, NDL 70~71코마) / 「後には何か手に入ると私の官舍へかつぎこむといふ風になつたが、彼の商賣振りは、ある時大學の後の駱駝山から掘出された五百年前の李朝初期の靑磁白磁を二十數個も信玄袋に入れて、少年にかつがせて持つて來たのはいいけれども、開けて見るとその六七點を除いては皆めちやめちやに碎けてゐたといふやうな亂暴なものであつた。」(나중에는 무언가 손에 들어오면 내 관사로 짊어지고 오는 식이 되었는데, 그의 장사 솜씨는 어느 때 대학 뒤 낙타산에서 파낸 500년 전 이조 초기의 청자·백자를 20여 점이나 신겐부쿠로 주머니에 넣어 소년에게 지고 오게 한 것까지는 좋았으나, 열어 보니 그중 여섯일곱 점을 빼고는 죄다 산산조각이 나 있었다는 식의 거친 것이었다. 본문 124쪽, NDL 71코마) / 「山寺に轉地して歸つてから、近所の日當りの好い家に引越したが、間もなく彼は死んだ。以前看護婦であつた彼の妻は、私の知人の世話で地方の病院に勤めるやうになつたけれども、その後の消息は知らない。」(산사로 전지 요양을 다녀온 뒤 근처 양지바른 집으로 이사했으나 머지않아 그는 죽었다. 이전에 간호부였던 그의 아내는 내 지인의 주선으로 지방 병원에 근무하게 되었으나 그 뒤의 소식은 알지 못한다. 본문 125~126쪽, NDL 71~72코마).",
+      "storytelling_hook": "1920~30년대 경성제대 부속의원 정문 앞 '대학병원 앞' 전차 정류장의 생활 풍속과 낙산 출토 조선 도자기, 전직 간호부 부부의 소박한 인간사를 통해 거대 병원 담장 바깥 연건동 거리의 일상을 입체화한다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "槿域抄 (安倍能成 著, 斎藤書店, 1947년 3월 20일 초판 발행, 판권기 NDL 167코마 확인)",
+      "source_institution": "国立国会図書館デジタルコレクション (일본 국립국회도서관 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/2980546",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (일본 국립국회도서관 디지털컬렉션 인터넷 공개·PDM 자료, 원문 OCR 및 스캔 이미지 직접 확인)",
+      "map_alignment_notes": "3기(1924~1945) 보정 고지도(1936 지적원도·1922 지형도) 기준 실제 「大學病院前」 전차 정류장은 동측 함춘문 앞(당시 미복개 하천·무궤도)이 아니라 서측 창경궁로(창경원 맞은편·원남정 북쪽, 병원 서남측 진입로 앞)에 위치했다. 이에 본관(daehan_main)·1924년 구 외래진료소(outpatient_1924)·남서 시료병실(charity_ward_1930s) 서남측 진입 축에 정합하며, 국내편 1930년대 구보의 경성 산책(lit_park_gubo) 및 일본편 철도국 경성안내기(jp_lit_tetsudokyoku_keijo_guide)와 연계해 대학병원 앞 생활권을 보여준다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_abe_kinikisho_byoinmae.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "charity_ward_1930s",
+          "building_name": "경성제대 부속의원 남서 시료병실 · 분병실",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -128.25,
+            56.25
+          ],
+          "ground_y": 40.0,
+          "height": 7.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_yanagi_shinto_bi_sister",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "media_type": "text_primary_source",
+      "reality_type": "nonfiction_essay",
+      "title": "信と美 — 附録「妹の死」 (신과 미 — 부록 「여동생의 죽음」, 야나기 무네요시의 1921년 경성 총독부병원 구지 박사 야간 왕진·입원 권유 수필)",
+      "date_or_period": "1921-08-02/1921-08-04 사건 · 1925-12-20 단행본 발행 (초출 『白樺』 1921-11)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 (총독부병원) 산부인과 및 경성 역전 동생 지에코 자택",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선민예운동과 광화문 보존 운동으로 잘 알려진 야나기 무네요시(柳宗悦)가 1925년 펴낸 평론·수필집 『信と美』 부록 「妹の死」(초출 『白樺』 1921년 11월호)에는 경성에 거주하던 여동생 지에코(千枝子)의 1921년 8월 산욕열·복막염 투병과 임종 기록이 담겨 있다. 경성역에서 차로 5분 거리의 동생 집으로 어머니와 함께 급거 건너온 야나기는 8월 2일 밤 11시경 조선총독부병원 구지(久玆, 구지 나오타로) 박사를 자택으로 모셔 야간 진찰을 청한다. 매제 다케시(武志)가 총독부병원 즉각 입원을 설득해 달라고 간청하나, 여동생은 어린 여섯 남매와 집안일을 두고 갈 수 없다며 입원 권유를 완강히 거부한 채 8월 3일 새벽 가족과 간호부·산파에게 유언을 남긴다.",
+      "visual_description": "국립국회도서관 디지털컬렉션(PID 1021676, 영구저작권만료 PDM) 세로쓰기 활판 인쇄 단행본 본문 414~415쪽(238코마, 1600×1129 px) 및 판권기(267코마, 1600×1129 px) 직접 열람 확인. 본문 상단 주(柱)에 '信と美 / 妹の死'가 인쇄되어 있으며, 415쪽 서두에 여섯 살 난 맏아들 성화 등 가족을 남기고 떠나기 싫어 총독부병원 입원을 거절하는 대화가 대화체로 수록되어 있다. 판권기에는 '大正十四年十二月十七日印刷 / 大正十四年十二月二十日發行 / 著者 柳宗悅 / 發行所 警醒社書店 / 定價金三圓'이 날인과 함께 명기되어 있다.",
+      "key_excerpt_or_fact": "원문 발췌(414~415쪽, 238코마): 「『私はもう一度總督府病院の久玆博士に今夜診斷を願つて、出來る事なら卽刻にも入院させ、最善な手段を執らうと思ひますが、どうでしよう。只當人が先日來入院をいやがるので貴方かお母さんに云つて頂いたら、納得するかと思ふのですが』。『さうしましよう、すぐ久玆さんに来て頂きましよう』。私は異議なく賛成した。…夜十一時頃、博士は態々診斷に見えた。だが妹は何を信じてか、少しの讓歩もなく母と私とに、きつぱりと入院を拒んだ。」(한국어 직역: \"저는 다시 한번 총독부병원의 구지 박사께 오늘 밤 진단을 부탁드려, 될 수 있다면 즉각 입원시켜 최선의 수단을 취하려 합니다만 어떠실지요. 다만 본인이 요 며칠 입원을 싫어하므로 형님이나 어머님께서 말씀해 주시면 납득하지 않을까 싶습니다.\" \"그렇게 합시다, 곧 구지 선생께 와 달라고 합시다.\" 나는 이의 없이 찬성했다. … 밤 11시경 박사께서 일부러 진단을 하러 오셨다. 그러나 여동생은 무엇을 믿었는지 조금의 양보도 없이 어머니와 나에게 단호히 입원을 거절했다.)",
+      "storytelling_hook": "광화문 철거를 막아선 일본인 사상가 야나기 무네요시가 정작 자신의 여동생을 살리기 위해 1921년 한여름 밤 11시 조선총독부병원 산부인과장 구지 박사를 급히 청해왔던 숨겨진 경성 가족 비사.",
+      "cultural_content_application": "다큐멘터리·영상 내레이션에서 '야나기 무네요시와 1921년 여름 경성' 에피소드로 구성해 총독부병원 산부인과(구지 나오타로 과장)의 위상과 당시 산욕열·가정분만·입원 기피 정서를 생생한 대화극으로 재현할 수 있다. PDM 도서로 원판 본문·판권기 스캔의 전시 및 영상 인용이 자유롭다.",
+      "korean_research_status": "rarely_cited_in_kr — 국내 학계에 야나기 무네요시의 조선 민예론과 『조선과 그 예술』·「사라지려는 한 조선 건축을 위하여」 등은 널리 연구되었으나, 『信と美』 부록 「妹の死」 속 1921년 8월 경성 자택 투병과 총독부병원 구지 박사 왕진·입원 거부 장면은 대한의원·총독부의원 공간사·의료사 연구에서 거의 다루어지지 않았다.",
+      "media_format_or_resolution": "1600×1129 px (본문 238코마 300,216 bytes · 판권기 267코마 173,284 bytes, NDL PDM 단행본 전 454쪽 중 pp.403–449)",
+      "local_media_file": "../media/images/jp_lit_yanagi_shinto_bi_sister.jpg",
+      "source_title": "信と美 (柳宗悦 著, 警醒社書店, 大正14年[1925] 12月 20日 発行)",
+      "source_institution": "国立国会図書館 (NDL 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1021676/1/238",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료(PDM, 일본 국립국회도서관 인터넷 공개 — 출처 표기 시 자유 복제·영상·전시 활용 가능)",
+      "map_alignment_notes": "2기(1910–1923) 조선총독부의원 본관(daehan_main) 및 동·서 병실군(ward_w1, ward_e1)에 배치하고, 기존 구지 나오타로·총독부병원 산부인과 맥락 및 경성역~연건동 야간 왕진 동선과 연결해 스토리 핀으로 활용한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_yanagi_shinto_bi_sister.md",
+      "relative_media_path": "japan/media/images/jp_lit_yanagi_shinto_bi_sister.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_yamazaki_nosei_keijo_hosp",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "media_type": "text_primary_source",
+      "reality_type": "nonfiction_essay",
+      "title": "我農生回顧録 — 「病気静養」 (아농생회고록 — 「병기정양」, 1935년 경성에서 조선 한의사 탕약을 먹고 발진이 난 뒤 경성대학병원 이토 내과부장의 정밀검사를 받은 회고)",
+      "date_or_period": "1935-04-15/1935-05-14 사건 · 1935-11-20 발행",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 부속의원 (경성대학병원 내과)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "일본 농촌교육운동의 거두 야마자키 엔키치(山崎延吉)가 1935년 11월 펴낸 자전 회고록 『我農生回顧録』 제7절 「病気静養」(pp.342–343)에는 같은 해 4~5월 조선총독부 농촌진흥 10년 확충계획 강연을 위해 경성에 체류하던 중 겪은 입원 직전의 의료 에피소드가 상세히 실려 있다. 청력 저하와 눈물·치질·하지 강직으로 고생하던 저자에게 친절한 조선인이 유명한 조선 의사를 데려와 탕약을 처방했으나, 복용 후 땀과 함께 온몸에 발진이 돋자 가족과 동료들이 \"경성에는 경성대학병원이 있고 훌륭한 전문의가 있는데 어찌 조선 한방의를 신뢰하느냐\"고 말리며 경성대학병원에서 이토(伊藤) 내과부장을 초빙한다. 이토 부장은 이틀에 걸쳐 심장·폐·혈압·혈액·뇨 검사를 마친 뒤 \"과로 외 이상 없음, 온전한 안정 요함\"을 선고해 5월 14일 병상 요양에 들어가게 했다.",
+      "visual_description": "국립국회도서관 디지털컬렉션(PID 1232541, PDM) 세로쓰기 단행본 본문 342~343쪽(187코마, 1600×1131 px) 및 판권기(221코마, 1600×1131 px) 직접 열람 확인. 본문 중 조선 한방의의 맥진 찬사('此の人は百年の寿を保つ人である')와 대비되어 인용부호로 처리된 '京城には京城大學病院あり' 직언이 선명하게 인쇄되어 있으며, 본문 중 성씨 '伊藤內科部長' 역시 고해상도 스캔 육안 판독으로 선명하게 확인되었다. 판권기에는 '昭和十年十一月十五日印刷 / 昭和十年十一月二十日發行 / 著作者 山崎延吉 / 發行所 山崎延吉全集刊行會'가 명기되어 있다.",
+      "key_excerpt_or_fact": "원문 발췌(343쪽, 187코마): 「『京城には京城大學病院あり、其處には立派な專門醫があるのに、何を苦しんで朝鮮の漢方醫に信賴するか』と、これまた親切に大學病院より、伊藤內科部長を同伴し來り、二日間に亘り、心臟、肺、血壓、血液、尿等の檢査を終へて、『何等異狀なし過勞の爲めなれば、絕對安靜を要す』と、診斷を下され、斯くて病床に臥したのは、五月十四日であつた。」(한국어 직역: \"'경성에는 경성대학병원이 있고 그곳에는 훌륭한 전문의가 있는데, 무엇 하러 애써 조선의 한방의를 신뢰합니까'라며 이 또한 친절하게 대학병원으로부터 이토 내과부장을 동반해 와서, 이틀에 걸쳐 심장·폐·혈압·혈액·뇨 등의 검사를 마치고 '아무 이상 없고 과로 때문이므로 온전한 안정을 요함'이라고 진단을 내려, 이리하여 병상에 눕게 된 것은 5월 14일이었다.\")",
+      "storytelling_hook": "1935년 경성 한복판에서 조선 유명 한의사의 발한 처방에 반신반의하다 결국 '경성대학병원' 내과부장의 심폐·혈압·혈액·소변 이틀 정밀검사로 귀결된 한의학 대 제국대학 서양의학의 실화.",
+      "cultural_content_application": "1930년대 식민지 경성에서 전통 한의학과 경성제국대학 부속의원(연건동) 서양 근대의학이 어떻게 경쟁·공존했는지 보여주는 카드뉴스·쇼츠 씬으로 활용할 수 있다. 특히 심전도·혈압·혈액·뇨검사 같은 1935년 당시 대학병원 내과 진단 루틴을 실명과 날짜로 고증하는 자료가 된다.",
+      "korean_research_status": "unintroduced_in_kr — 야마자키 엔키치의 농촌진흥운동 강연 경력은 국내 식민지 농정사 연구에 일부 언급되나, 『我農生回顧録』 속 조선 한방의 진료와 경성대학병원 이토 내과부장 이틀 검진 일화는 국내 의료사·대한의원 아카이브에 소개된 바 없다.",
+      "media_format_or_resolution": "1600×1131 px (본문 187코마 536,649 bytes · 판권기 221코마 454,612 bytes, NDL PDM 전 410쪽 중 pp.342–343)",
+      "local_media_file": "../media/images/jp_lit_yamazaki_nosei_keijo_hosp.jpg",
+      "source_title": "我農生回顧録 (山崎延吉 著, 吉地昌一 編, 山崎延吉全集刊行会, 昭和10年[1935] 11月 20日 発行)",
+      "source_institution": "国立国会図書館 (NDL 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/1232541/1/187",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료(PDM, 일본 국립국회도서관 인터넷 공개 — 출처 표기 시 자유 복제·활용 가능)",
+      "map_alignment_notes": "3기(1924–1945) 경성제대 부속의원 본관(daehan_main)·구 외래진료소(outpatient_1924)·의학부 본관(keijo_med_main) 일대에 1935년 임상 에피소드 핀으로 정합하고, 기존 스기하라 노리유키 교수의 한약 약리 연구 항목(jp_story_sugihara_kampo_pharmacology)과 대조 배치한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_yamazaki_nosei_keijo_hosp.md",
+      "relative_media_path": "japan/media/images/jp_lit_yamazaki_nosei_keijo_hosp.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_haga_yaichi_nipponjin_hosp",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "media_type": "text_primary_source",
+      "reality_type": "nonfiction_essay",
+      "title": "日本人 — 第七章「救済」 (일본인 — 제7장 「구제」, 국문학자 하가 야이치의 1912년 경성 총독부병원 안과 수진 및 사토 스스무 설계 병동 탐방기)",
+      "date_or_period": "1912-07-21 발행 (메이지 45년 7월 21일)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 (총독부병원) 외래 진찰실 및 본관·병동 일대",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_east",
+        "annex_west"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "도쿄제국대학 문과대학 교수로 일본 근대 국문학을 정립한 하가 야이치(芳賀矢一)가 1912년 7월 간행한 에세이집 『日本人』 제7장 「救済」(pp.152–153)에 자신이 직접 경성 총독부병원에서 진료를 받은 생생한 체험을 수록했다. 조선 여행 도중 열차의 석탄 매연이 눈에 들어가 통증이 가시지 않자, 그는 경성에 도착하자마자 곧바로 총독부병원으로 달려가 진찰을 청했고, 이어 병원 내 설비를 두루 둘러보며 사토 스스무 박사의 구상으로 완성된 정교한 시설에 감탄했다. 나아가 매일 수십 명의 조선인 시료 환자들이 몰려들어 외과 수술 후 곧장 쾌유하는 모습을 보고 놀라워하는 현장 풍경을 전하는 동시에, 이를 일본 제국의 '인술 통치' 담론으로 해석한 당대 지식인의 시선을 고스란히 드러낸다.",
+      "visual_description": "국립국회도서관 디지털컬렉션(PID 759479, PDM) 세로쓰기 단행본 152~153쪽(81코마, 1600×1307 px) 및 판권기(122코마, 1600×1307 px) 직접 열람 확인. 본문 152쪽 상단에 별·하트 장식 띠와 '日本人 / 一五二' 면표시가 있으며 '佐藤進博士の設計になつたもの'와 '施療患者も毎日數十名づゝ治療を施す' 문장에 방점(권점)이 찍혀 강조되어 있다. 판권기에는 '明治四十五年七月十八日印刷 / 明治四十五年七月二十一日發行 / 著作者 芳賀矢一 / 發行所 文會堂書店'이 인쇄되어 있다.",
+      "key_excerpt_or_fact": "원문 발췌(152쪽, 81코마): 「余は朝鮮へ旅行しようとする途中、煤煙が眼に付いて痛みがやまぬ。京城に着くと直に、總督府病院へ行つて診察を請うた。同時に其の病院の設備を巡覽するの機會を得たが、これはかの佐藤進博士の設計になつたものださうで、誠に完全に行屆いて出來て居る。施療患者も毎日數十名づゝ治療を施すとの事で、多くの朝鮮人が群つて居る。」(한국어 직역: \"나는 조선으로 여행하던 도중 매연이 눈에 들어가 통증이 멎지 않았다. 경성에 도착하자마자 곧바로 총독부병원에 가서 진찰을 청했다. 동시에 그 병원의 설비를 순람할 기회를 얻었는데, 이것은 저 사토 스스무 박사의 설계로 된 것이라 하며 실로 빈틈없이 잘 지어져 있다. 시료 환자도 매일 수십 명씩 치료를 베푼다는 것으로, 많은 조선인이 모여들고 있다.\")",
+      "storytelling_hook": "기차 매연이 눈에 들어가 경성에 내리자마자 총독부병원 안과부터 찾아간 일본 국문학의 태두 하가 야이치가 목격한 1912년 외래 시료실의 풍경과 제국주의 '인술' 시선.",
+      "cultural_content_application": "총독부의원 초기(1911~1912년) 동·서 날개채 증축 직후 외래 진료 현장을 외국/본토 지식인 환자의 1인칭 경험으로 재현하는 내레이션 소재로 활용한다. 사토 스스무 창립자의 영향력이 1912년 당시 대중 저술에도 '사토 박사의 설계'로 각인되어 있었음을 보여줄 수 있다.",
+      "korean_research_status": "unintroduced_in_kr — 하가 야이치의 『국민성십론』 등은 비교문학·사상사에서 일부 논의되었으나, 1912년작 『日本人』 제7장 「救済」 속 경성 총독부병원 안과 수진 및 시료 환자 목격 대목은 국내 근대의료사·대한의원 연구에 전혀 소개되지 않았다.",
+      "media_format_or_resolution": "1600×1307 px (본문 81코마 736,968 bytes · 판권기 122코마 626,285 bytes, NDL PDM pp.152–153)",
+      "local_media_file": "../media/images/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
+      "source_title": "日本人 : 付録・国体百首 (芳賀矢一 著, 文会堂書店, 明治45年[1912] 7月 21日 発行)",
+      "source_institution": "国立国会図書館 (NDL 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/759479/1/81",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료(PDM, 일본 국립국회도서관 인터넷 공개 — 출처 표기 시 자유 복제·활용 가능)",
+      "map_alignment_notes": "2기(1910–1923) 총독부의원 본관(daehan_main)과 1911년 증축된 동·서 날개채(annex_east, annex_west) 시점에 정합해, 본토 방문객의 응급 안과 수진과 조선인 시료 외래 대기가 공존했던 초기 병원의 공간 구성을 입체화한다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_haga_yaichi_nipponjin_hosp.md",
+      "relative_media_path": "japan/media/images/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_matano_ashikui_yuki_daehan",
+      "origin_region": "JP",
+      "original_language": "ja_zh",
+      "category": "literature_essay",
+      "media_type": "text_primary_source",
+      "reality_type": "nonfiction_essay",
+      "title": "葦杭游記 — 1908년 9월 26일 오후 대한의원 시찰기 (위항유기 — 사토 스스무 원장 안내로 신축 직후 병실·정원을 순람한 한문 기행일기)",
+      "date_or_period": "1908-09-26 방문 · 1909-07-25 발행 (메이지 42년 7월 25일)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 · 신축 병실군 및 원내 정원",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "일본 제실박물관 총장 겸 추밀원 고문관을 지낸 한학자 마타노 다쿠(股野琢, 호 藍田)가 1908년 가을 조선과 청나라를 유람하고 쓴 한문 기행집 『葦杭游記』(1909년 7월 25일 자비 발행)에는 공식 개원식(1908년 10월 24일)을 약 한 달 앞둔 1908년 9월 26일 대한의원 방문 기록이 실려 있다. 오전 10시 소네 아라스케 부통감과 예복을 갖추고 창덕궁에 들어가 순종 황제를 배알하고 고미야 궁내차관의 안내로 내원(비원)을 구경한 마타노는, 오후 곧바로 대한의원을 찾아 사토 스스무(佐藤進) 원장의 영접을 받았다. 그는 사토 원장과 함께 갓 준공된 병실과 정원을 둘러보며 \"모두 근래에 신설한 것으로, 배치와 구획이 볼 만하다(是皆近時所新設 規畫可觀)\"고 현장 목격평을 남겼다.",
+      "visual_description": "국립국회도서관 디지털컬렉션(PID 766936, PDM) 목판 정각풍 한문 세로쓰기 단행본 본문 5정(12코마, 1600×1467 px) 및 판권기(44코마, 1600×1467 px) 직접 열람 확인. 본문 상단 란외(欄外)에 시게노 야스쓰구(重野安繹)·미시마 주슈(三島中洲)·시노부 조켄(信夫恕軒) 등의 한문 평점이 실려 있으며, 하단 사각형 테두리 안에 '午後過大韓病院。佐藤院長相迎。巡覽病室及庭園。是皆近時所新設。規畫可觀。' 구절이 명료하게 판각되어 있다. 판권기에는 '明治四十二年七月二十日印刷 / 明治四十二年七月廿五日發行 / 發行兼著作者 股野琢'이 확인된다.",
+      "key_excerpt_or_fact": "원문 발췌(본문 4정 뒷면~5정 앞면, 11~12코마; 전반부 '十時…觀內'는 11코마·4정 뒷면, 후반부 '苑…規畫可觀'은 12코마·5정 앞면): 「十時至統監邸與曾禰氏禮服赴昌德宮。入敦化門。謁韓帝於勤政殿…小宮宮內次官導余觀內苑。…午後過大韓病院。佐藤院長相迎。巡覽病室及庭園。是皆近時所新設。規畫可觀。」(한국어 직역: \"10시에 통감 저택에 이르러 소네 씨와 예복을 갖추고 창덕궁으로 가서 돈화문으로 들어가 근정전에서 한제(순종)를 알현하고… 고미야 궁내차관이 나를 안내하여 내원을 구경시켜 주었다. … 오후에 대한병원(대한의원)에 들르니 사토 원장이 마중 나와 병실 및 정원을 두루 관람하였다. 이것들은 모두 근래에 새로 설치한 것으로, 그 배치와 구획이 볼 만하였다.\")",
+      "storytelling_hook": "1908년 10월 순종 황제 개원식 친림 불과 한 달 전인 9월 26일, 창덕궁 비원에서 곧장 길 건너 대한의원으로 걸음을 옮겨 사토 스스무 원장과 갓 지은 병실·정원을 둘러본 초창기 실물 목격기.",
+      "cultural_content_application": "1기(1908년) 창덕궁~대한의원 공간 축선(함춘원·홍화문 인접 구역)과 신축 직후 정원·병실(ward_w1·ward_e1) 배치를 3D 뷰어에서 설명할 때, 1908년 9월 현장 방문객의 한문 육성 시점으로 나란히 낭독·자막 연출할 수 있다.",
+      "korean_research_status": "unintroduced_in_kr — 마타노 다쿠의 『葦杭游記』는 일본 한문학계 기행문 자료로만 알려져 있으며, 1908년 9월 26일 창덕궁 알현·내원 시찰에 연이은 대한의원 병실·정원 순람 기록은 국내 대한의원 건축·공간사 연구에 미소개되었다.",
+      "media_format_or_resolution": "1600×1467 px (본문 12코마 641,657 bytes · 판권기 44코마 335,187 bytes, NDL PDM 한문 사가판)",
+      "local_media_file": "../media/images/jp_lit_matano_ashikui_yuki_daehan.jpg",
+      "source_title": "葦杭游記 (股野琢 著, 股野琢 自費出版·凸版印刷株式会社分工場 印刷, 明治42年[1909] 7月 25日 発行)",
+      "source_institution": "国立国会図書館 (NDL 디지털컬렉션)",
+      "source_url": "https://dl.ndl.go.jp/pid/766936/1/12",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료(PDM, 일본 국립국회도서관 인터넷 공개 — 출처 표기 시 자유 복제·활용 가능)",
+      "map_alignment_notes": "1기(1908) 대한의원 본관(daehan_main)과 신축 직후의 서·동 제1호 병실(ward_w1, ward_e1) 및 정원 구역에 배치한다. 창덕궁 내원(비원)과 대한의원을 같은 날 오전·오후 동선으로 엮은 1908년 9월 실물 기록으로서 혼다 요이치(1908.10 개원식) 기록 직전 시점의 보완 핀이 된다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_matano_ashikui_yuki_daehan.md",
+      "relative_media_path": "japan/media/images/jp_lit_matano_ashikui_yuki_daehan.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_lit_pjmj_1939_sato_seiichiro_keijo",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "media_type": "magazine_illustration_ad",
+      "reality_type": "nonfiction_essay",
+      "title": "鮮滿支瞥見 (『순천당의학』 1939년 8월호 사토 세이이치로 기행문 — 1939년 5월 경성제대 부속의원(구 대한의원) 학회 방문기 및 담쟁이 덩굴 덮인 시계탑 사진 도판)",
+      "date_or_period": "1939년 5월 13일~15일 경성 체류 / 1939년 8월 31일(昭和14年 8月 31日) 발행",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부·부속의원 본관(구 대한의원 시계탑) 및 창경원 정문 홍화문 일대",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "outpatient_1924"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "『順天堂医学』 1939년 8월호(S14권 582호)에 실린 의사 사토 세이이치로(佐藤清一郎)의 기행문 「鮮滿支瞥見」은 1939년 5월 경성제국대학에서 열린 일본정형외과학회 참석차 경성을 찾은 준텐도 의학자의 2박 3일 현장 목격기와 직접 촬영 사진들을 수록했다. 5월 13일 아침 경성역에 도착해 조선호텔에 묵은 저자는 경성제대 교수 이와이 세이시로(岩井誠四郎)·시노자키(篠崎)의 주선으로 규슈제대 동문 만찬을 가진 뒤, 경성제대 의학부 부속의원을 찾아가 전신인 대한의원 초대 원장이 바로 '우리 순천당병원장 사토 스스무 남작'이었기에 남다른 회포를 느꼈다고 적었다. 본문 37쪽에는 담쟁이 덩굴이 벽돌 외벽을 뒤덮고 현관 포치 앞에 1930년대 검은 승용차가 서 있는 대한의원 시계탑 사진('京城帝大構内')이, 38쪽에는 '牡丹開苑' 간판이 걸린 창경원 홍화문 사진('昌慶苑の入口')이 나란히 실려 있다.",
+      "visual_description": "J-STAGE 공개 『順天堂医学』 S14권 582호(pp.582_33–582_86) PDF 원문의 33~39쪽(PDF 1~7쪽)을 직접 내려받아 렌더링·열람했다. 37쪽 좌측 중단에는 '京城帝大構内' 캡션의 흑백 사진이 배치되어 있는데, 1908년 준공 대한의원 본관 중앙 시계탑과 박공, 좌측 날개채 창호가 담쟁이 덩굴에 짙게 덮여 있으며 본관 출입구 포치 앞 진입로에 검은색 클래식 세단 승용차가 정차해 있다. 38쪽 상단에는 홍화문 앞 '牡丹開苑' 입간판과 검은 자동차·행인들을 담은 '昌慶苑の入口' 사진이 수록되어 있으며, 36쪽에는 조선신궁 언덕에서 사진을 찍으려다 순사에게 촬영 금지 제지를 당한 일화도 기록되어 있다.",
+      "key_excerpt_or_fact": "본문 37쪽(PDF 5쪽): 「京城帝大――法文學部、醫學部、工學部があり、殊に醫學部附屬醫院は前身大韓醫院であつて、日露戰役直後當時の我順天堂病院長佐藤進男爵が初代の院長であつた關係上吾々に懷しみのあるものである。今回同大學に於て日本整形外科學會が開催せられたので吾々は之れに參加の爲め渡鮮したのであつた。」(한국어 직역: 경성제대――법문학부·의학부·공학부가 있고, 특히 의학부 부속의원은 전신이 대한의원으로서, 러일전쟁 직후 당시 우리 순천당병원장 사토 스스무 남작이 초대 원장이었던 관계로 우리에게 정겨움이 있는 곳이다. 이번에 동 대학에서 일본정형외과학회가 개최되어 우리는 이에 참가하기 위해 조선으로 건너갔다.) / 사진 캡션(37쪽): 「京城帝大構内」(경성제대 구내 — 대한의원 본관 시계탑 사진).",
+      "storytelling_hook": "사토 스스무 파견 31년 뒤인 1939년 5월, 모란이 만개한 창경원 건너편 담쟁이 덮인 대한의원 시계탑을 다시 찾아와 카메라에 담은 후배 준텐도 의학자의 1차 현장 사진과 기록.",
+      "cultural_content_application": "3기(1924~1945) 타임랩스 영상에서 '1939년 5월의 연건동 캠퍼스: 담쟁이 덮인 시계탑과 홍화문 모란축제' 시퀀스를 구성할 때 당대 공간 분위기와 1908년 사토 스스무 기억의 전승을 연결하는 핵심 스토리 소스로 활용한다. 기존 jp_fig_iwai_seishiro(이와이 세이시로)와 jp_story_juntendo_sato_daehan을 1939년 현장에서 이어주는 교량 자료다.",
+      "korean_research_status": "unintroduced_in_kr — '鮮満支瞥見', '佐藤清一郎', '선만지별견'을 한국어 웹 교차검색한 결과 국내 웹 및 대한의원·서울대병원사 자료에서 1939년 『順天堂医学』 기행문과 구내 시계탑 사진을 다룬 사례는 확인되지 않았다.",
+      "media_format_or_resolution": "J-STAGE 공개 PDF 원문 (『順天堂医学』 1939년 S14권 582호 pp.582_33–582_86 중 경성 대목 pp.33–39, 본관 사진 등 도판 포함)",
+      "local_media_file": "none",
+      "source_title": "鮮滿支瞥見 (順天堂医学 第S14巻 第582号 pp.582_33-582_86)",
+      "source_institution": "順天堂医学会 / J-STAGE",
+      "source_url": "https://www.jstage.jst.go.jp/article/pjmj/S14/582/S14_582_33/_article/-char/ja/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "순천당의학회 『順天堂医学』 J-STAGE 프리 공개 자료 (1939년 간행) — 원문 링크·서지·짧은 원문 인용 및 3D·영상 기획 참조 가능",
+      "map_alignment_notes": "3기(1924~1945) daehan_main(구 대한의원·부속의원 본부 시계탑), keijo_med_main(의학부 본관), outpatient_1924(1924 구 외래진료소)와 건너편 홍화문(w380863258) 축에 배치한다. 1939년 5월 시계탑 정면 포치에 자동차가 진입한 사진 구도는 3D 뷰어의 정문 진입 카메라 각도 고증에 직접 대조할 수 있다.",
+      "relative_card_path": "japan/literature_essays/jp_lit_pjmj_1939_sato_seiichiro_keijo.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# 합친 뒤 규칙·검사 도구를 기준에 맞춘다(2026-12-18 사용자 지시). 이 파일의 원본은 scripts/git_hooks/ 이고 shared_files.py 가 여기에 둔다.
+[ -n "$SHARED_SYNC" ] && exit 0
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$root" && [ -f scripts/shared_files.py ] && python3 scripts/shared_files.py pull
+exit 0

@@ -1,0 +1,104 @@
+{
+  "target_count": 56,
+  "required_fields": [
+    "record_id",
+    "category",
+    "reality_type",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "key_excerpt_or_fact",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "summary",
+    "key_excerpt_or_fact",
+    "map_alignment_notes"
+  ],
+  "numeric_fields": [],
+  "field_specs": {
+    "record_id": {
+      "source": "의미 기반 고유 식별자",
+      "method": "<카테고리접두어>_<핵심영문슬러그> 형식 생성 (순차 숫자 금지)"
+    },
+    "category": {
+      "source": "콘텐츠 분류",
+      "method": "real_figure | historical_story | newspaper_article | literature_essay 중 선택"
+    },
+    "reality_type": {
+      "source": "실재·가상 구분",
+      "method": "real | fiction | nonfiction_essay 중 선택 (실재 체험·의례 기반 악장·한시·시집·회고록은 nonfiction_essay, 허구 서사·영화·소설은 fiction으로 구분)"
+    },
+    "title": {
+      "source": "원본 사료·기사·작품·인물 페이지 제목",
+      "method": "확인된 공식 명칭·기사 원제·작품명 그대로 기재"
+    },
+    "date_or_period": {
+      "source": "원본 출처 기록 연도·일자·활동기",
+      "method": "원문 기재 연월일 또는 시기 범위 그대로 기재"
+    },
+    "era_ids": {
+      "source": "viewer/data/archive_version.json 5개 시대 체계 (+0기 조선 함춘원·경모궁)",
+      "method": "관련 시대 정수 배열 ([0]~[5] 범위; 0:조선 함춘원·경모궁, 1:1908 대한의원, 2:1910-1923 총독부의원, 3:1924-1977 경성제대 및 해방·전후 구 건물군 존치기, 4:1978-2001 서울대병원 현대화, 5:2004-현재)"
+    },
+    "spatial_anchor": {
+      "source": "대한의원·연건동 아카이브 지명·건물명",
+      "method": "콘텐츠가 직접 지시하는 건물·구역 명칭 기록"
+    },
+    "target_building_ids": {
+      "source": "viewer/data/buildings.json 실제 건물 id 목록",
+      "method": "실존하는 building id 배열 매핑 (미존재 id 사용 금지)"
+    },
+    "anchor_precision": {
+      "source": "공간 특정 정밀도 판정",
+      "method": "building_exact(단일 건물 특정) | campus_zone(복수 건물·구역 단위) | site_wide(캠퍼스 전역·제도 행위) 중 선택"
+    },
+    "summary": {
+      "source": "직접 확인한 1차 사료·공신력 웹 문서·로컬 아카이브",
+      "method": "확인된 사실만 2~4문장 평서문으로 요약 (추정·창작 금지)"
+    },
+    "key_excerpt_or_fact": {
+      "source": "원문 발췌 또는 핵심 실증 기록",
+      "method": "확인된 원문 구절(저작권 보호 작품은 간략 인용·장면 사실 서술) 기록"
+    },
+    "source_title": {
+      "source": "원본 문헌·기사·웹페이지 제목",
+      "method": "실제 확인한 서지·문서 제목 그대로 복사"
+    },
+    "source_institution": {
+      "source": "발행·소장·제공 기관 또는 매체·출판사",
+      "method": "확인된 기관·매체명 그대로 기재"
+    },
+    "source_url": {
+      "source": "실제 검색·접속 확인한 공식·공신력 URL",
+      "method": "검증된 http/https URL 그대로 복사 (임의 생성 금지)"
+    },
+    "verification_method": {
+      "source": "수집·검증 경로",
+      "method": "web_direct_fetch | search_web_cross_checked | local_primary_archive 중 선택"
+    },
+    "rights_and_usage": {
+      "source": "저작권 및 이용조건 확인",
+      "method": "공공누리·퍼블릭도메인·저작권 보호(서지·요약만 수록) 구분 기재"
+    },
+    "map_alignment_notes": {
+      "source": "3D 지도 정합 설계 메모",
+      "method": "해당 건물·시대 레이어에 핀/스토리 카드로 정합할 위치·관점·연계 사진/건물 기록"
+    }
+  }
+}

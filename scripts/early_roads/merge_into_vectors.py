@@ -1,0 +1,175 @@
+"""시대·지도별 정합 도로 JSON을 viewer/data/vectors.json에 병합합니다.
+
+지원 파일(우선 순위):
+  - 1906_madeungsan(0기 기본): roads_1906.json -> fallback roads_era0.json  => roadsEra0 / streamsEra0 / tramsEra0 / roadLabelsEra0
+  - 1908_blueprint (1기 기본): roads_1908.json -> fallback roads_era1.json  => roadsEra1 / streamsEra1 / tramsEra1 / roadLabelsEra1
+  - 1913_cadastral          : roads_1913.json                              => roads1913 / streams1913 / trams1913 / roadLabels1913
+  - 1916_site      (2기 기본): roads_1916.json -> fallback roads_era2.json  => roadsEra2 / streamsEra2 / tramsEra2 / roadLabelsEra2
+  - 1922_topo               : roads_1922.json                              => roads1922 / streams1922 / trams1922 / roadLabels1922
+  - 1936_parcel    (3기 기본): roads_1936.json -> fallback roads_era3.json  => roadsEra3 / streamsEra3 / tramsEra3 / roadLabelsEra3
+  - 1946_ams                 : roads_1946.json                              => roads1946 / streams1946 / trams1946 / roadLabels1946
+  - 1968_seoul  (4·5기 기본): roads_1968.json (있으면 덮어씀)                => roads1968 / streams1968 / tram1968 / roadLabels1968
+
+build_catalog_and_presets.py도 vectors.json을 쓸 때 load_early_road_keys()를 마지막에 펼쳐 적용합니다.
+
+사용: python3 scripts/early_roads/merge_into_vectors.py
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+VECTORS = os.path.join(ROOT, "viewer", "data", "vectors.json")
+KINDS = {"primary", "secondary", "tertiary", "residential", "service", "path", "footway"}
+
+
+def _clean_pts(pts):
+    out = []
+    for p in pts or []:
+        x, z = float(p[0]), float(p[1])
+        if not (-480.0 <= x <= 1120.0 and -440.0 <= z <= 440.0):
+            raise ValueError(f"범위 밖 좌표: {p}")
+        out.append([round(x, 2), round(z, 2)])
+    return out
+
+
+def _load_one(path, allow_sidewalk=False):
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    roads = []
+    for r in d.get("roads", []):
+        pts = _clean_pts(r.get("pts"))
+        if len(pts) < 2:
+            continue
+        kind = r.get("kind", "residential")
+        if kind not in KINDS:
+            raise ValueError(f"{path}: 알 수 없는 kind {kind} ({r.get('id')})")
+        sw = bool(r.get("sidewalk", kind in ("primary", "secondary"))) if allow_sidewalk else False
+        roads.append({
+            "id": r["id"],
+            "name": r.get("name", ""),
+            "kind": kind,
+            "width": float(r.get("width", 4.0)),
+            "sidewalk": sw,
+            "pts": pts,
+            "source": r.get("source", ""),
+        })
+    streams = []
+    for s in d.get("streams", []):
+        if len(s.get("pts") or []) < 2:
+            continue
+        se = {"id": s["id"], "name": s.get("name", ""), "width": float(s.get("width", 6.0)), "pts": _clean_pts(s.get("pts"))}
+        if s.get("source"):
+            se["source"] = s["source"]
+        streams.append(se)
+    trams = [
+        {"id": t["id"], "pts": _clean_pts(t.get("pts")), "source": t.get("source", "")}
+        for t in d.get("trams", [])
+        if len(t.get("pts") or []) >= 2
+    ]
+    labels = []
+    for l in d.get("labels", []):
+        entry = {
+            "id": l["id"],
+            "name": l["name"],
+            "name_ko": l.get("name_ko", l["name"]),
+            "name_print": l.get("name_print", ""),
+            "pos": [round(float(l["pos"][0]), 2), round(float(l["pos"][1]), 2)],
+            "kind": l.get("kind", "major"),
+            "source": l.get("source", ""),
+        }
+        if l.get("meaning_ko"):
+            entry["meaning_ko"] = l["meaning_ko"]
+        if l.get("note"):
+            entry["note"] = l["note"]
+        labels.append(entry)
+    return roads, streams, trams, labels
+
+
+def _first_existing(*names):
+    for nm in names:
+        p = os.path.join(HERE, nm)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+ROAD_SPECS = [
+    ("1906", ("roads_1906.json", "roads_era0.json"), ("roadsEra0", "streamsEra0", "tramsEra0", "roadLabelsEra0"), False, "1906 (0기)"),
+    ("1908", ("roads_1908.json", "roads_era1.json"), ("roadsEra1", "streamsEra1", "tramsEra1", "roadLabelsEra1"), False, "1908 (1기)"),
+    ("1913", ("roads_1913.json",), ("roads1913", "streams1913", "trams1913", "roadLabels1913"), False, "1913 지적원도"),
+    ("1916", ("roads_1916.json", "roads_era2.json"), ("roadsEra2", "streamsEra2", "tramsEra2", "roadLabelsEra2"), False, "1916 (2기 기본)"),
+    ("1922", ("roads_1922.json",), ("roads1922", "streams1922", "trams1922", "roadLabels1922"), False, "1922 경성도"),
+    ("1936", ("roads_1936.json", "roads_era3.json"), ("roadsEra3", "streamsEra3", "tramsEra3", "roadLabelsEra3"), False, "1936 (3기)"),
+    ("1946", ("roads_1946.json",), ("roads1946", "streams1946", "trams1946", "roadLabels1946"), True, "1946 AMS"),
+    ("1968", ("roads_1968.json",), ("roads1968", "streams1968", "tram1968", "roadLabels1968"), True, "1968 (4·5기)"),
+]
+
+
+def load_early_road_keys(only_tags=None):
+    keys = {}
+    allowed = None
+    if only_tags:
+        allowed = {t.strip().lower() for t in only_tags if t.strip()}
+    for tag, fnames, (rk, sk, tk, lk), allow_sw, _ in ROAD_SPECS:
+        if allowed is not None and tag.lower() not in allowed and rk.lower() not in allowed:
+            continue
+        p = _first_existing(*fnames)
+        if not p:
+            if allowed is not None:
+                raise FileNotFoundError(f"Requested road source for '{tag}' not found: {fnames}")
+            continue
+        roads, streams, trams, labels = _load_one(p, allow_sidewalk=allow_sw)
+        keys[rk] = roads
+        keys[sk] = streams
+        keys[tk] = trams
+        keys[lk] = labels
+    return keys
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only-1913", action="store_true", help="Update only roads1913/streams1913/trams1913/roadLabels1913 in vectors.json")
+    ap.add_argument(
+        "--only",
+        default=None,
+        help="Comma-separated map tags to update selectively while preserving all other vectors.json keys (e.g. 1936,1946,1968; valid: 1906,1908,1913,1916,1922,1936,1946,1968)",
+    )
+    args = ap.parse_args()
+
+    with open(VECTORS, encoding="utf-8") as f:
+        vec = json.load(f)
+
+    only_tags = []
+    if args.only_1913:
+        only_tags.append("1913")
+    if args.only:
+        only_tags.extend([t.strip() for t in args.only.split(",") if t.strip()])
+
+    if only_tags:
+        keys = load_early_road_keys(only_tags=only_tags)
+        vec.update(keys)
+        with open(VECTORS, "w", encoding="utf-8") as f:
+            json.dump(vec, f, ensure_ascii=False, separators=(",", ":"))
+        for tag, _, (rk, sk, tk, lk), _, label in ROAD_SPECS:
+            if rk in keys:
+                print(f"{label:14s}: 도로 {len(keys[rk]):3d}개, 하천 {len(keys[sk])}개, 전차선 {len(keys[tk])}개, 이름표 {len(keys[lk])}개 (선택 갱신 · 타 키 보존)")
+        return
+
+    # Full early-road refresh: delete ONLY the exact keys managed by ROAD_SPECS (preserves roadsEra6, roads1951, etc.)
+    managed_keys = {k for _, _, grp, _, _ in ROAD_SPECS for k in grp}
+    for k in list(vec.keys()):
+        if k in managed_keys:
+            del vec[k]
+    keys = load_early_road_keys()
+    vec.update(keys)
+    with open(VECTORS, "w", encoding="utf-8") as f:
+        json.dump(vec, f, ensure_ascii=False, separators=(",", ":"))
+    for _, _, (rk, sk, tk, lk), _, label in ROAD_SPECS:
+        if rk in keys:
+            print(f"{label:14s}: 도로 {len(keys[rk]):3d}개, 하천 {len(keys[sk])}개, 전차선 {len(keys[tk])}개, 이름표 {len(keys[lk])}개")
+
+
+if __name__ == "__main__":
+    main()

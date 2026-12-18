@@ -1,0 +1,9 @@
+#!/bin/sh
+# 새 작업 폴더를 만들거나 브랜치를 바꾸면 규칙·검사 도구를 기준에 맞추고 뷰어 부품을 가져온다(2026-12-18 사용자 지시). 이 파일의 원본은 scripts/git_hooks/ 이고 shared_files.py 가 여기에 둔다.
+[ -n "$SHARED_SYNC" ] && exit 0
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ "$3" = "1" ] || exit 0
+git rev-parse -q --verify refs/shared/rules >/dev/null || exit 0
+# 옛 브랜치에는 이 도구가 없을 수 있어 기준에서 꺼내 쓴다
+t=$(mktemp) && git show refs/shared/rules:scripts/shared_files.py > "$t" && (cd "$root" && python3 "$t" pull && python3 "$t" setup); rm -f "$t"
+exit 0

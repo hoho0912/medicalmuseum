@@ -1,0 +1,1136 @@
+{
+  "origin_region": "JP",
+  "category": "newspaper_article",
+  "title": "일본 신문·관보 기사",
+  "description": "일본 국립국회도서관 『官報』 및 고베대학 신문기사문고·NDL 근대 일본어 신문 보도(두꺼비 모크솔·반전 삐라·강우규 의거 연루 의전생 등 포함)",
+  "count": 15,
+  "items": [
+    {
+      "record_id": "jp_news_kanpo_191009_govgen_hosp_edict",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "官報 勅令第368号「朝鮮総督府医院官制」(일본 관보 칙령 제368호 조선총독부의원 관제 공포)",
+      "date_or_period": "1910-09-30",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 본관·약국·병동 및 부속 의학강습소 일곽 (朝鮮総督府医院·附属医学講習所)",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "1910년 9월 30일 발행된 일본 『관보』에 칙령 제368호 「조선총독부의원 관제」가 공포되어 같은 해 10월 1일부터 시행되었다. 이 칙령은 대한제국의 대한의원을 조선총독 관리하의 조선총독부의원으로 개편하고, 원내에 부속 의학강습소를 두어 의사·산파·간호부 양성을 담당하도록 규정하였다. 제3조에는 칙임 원장 1명, 전임 의관 9명, 교관·사무관·약제관 각 1명, 의원 10명, 서기·교원·조제수·조수·통역생 24명의 정원 편제가 명시되어 있다.",
+      "key_excerpt_or_fact": "원문 발췌(1910년 9월 30일 『官報』 칙령 제368호): 「第一条 朝鮮総督府医院ハ朝鮮総督ノ管理ニ属シ疾病ノ診療ニ関スル事ヲ掌ル / 第二条 医院ニ附属医学講習所ヲ置キ医師、産婆及看護婦ノ養成ニ関スル事ヲ掌ル / 附則 本令ハ明治四十三年十月一日ヨリ之ヲ施行ス」(한국어 번역: 제1조 조선총독부의원은 조선총독의 관리에 속하며 질병의 진료에 관한 사무를 관장한다. 제2조 의원에 부속 의학강습소를 두고 의사·산파 및 간호부 양성에 관한 사무를 관장한다. 부칙 본령은 메이지 43년 10월 1일부터 시행한다.) — 국립국회도서관 『官報』 1910년 9월 30일자 19코마 및 일본법령색인(lawId=0000011429)·나고야대 법령DB(143i0368) 대조 확인.",
+      "source_title": "官報. 1910年09月30日（勅令第368号 朝鮮総督府医院官制）",
+      "source_institution": "대장성 인쇄국 발행 / 일본 국립국회도서관 디지털컬렉션 (国立国会図書館デジタルコレクション)",
+      "source_url": "https://dl.ndl.go.jp/pid/2951536/1/19",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인(1910년 발행 일본 정부 관보, 국립국회도서관 인터넷 공개 자료)",
+      "map_alignment_notes": "2기(1910~1923 조선총독부의원기) 개막을 규정하는 법령 기준 카드로 연건동 캠퍼스 전역(daehan_main·pharm_1908·ward_w1·ward_e1)에 정합한다. 국내 수집 항목 news_hwangseong_190703_edict(1907년 대한의원 관제) 및 jp_news_kanpo_192805_keijo_hosp_transfer_edict(1928년 폐지·이관 칙령)과 3단계 기관 변천 연표로 연결한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_kanpo_191009_govgen_hosp_edict.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_yamato_191206_fujita_hospital_tour",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "朝鮮半島見聞記（一〜十）「医者の商売気質」(야마토신문 연재기: 5만 4천 평 총독부의원 시설·시료·강습소와 초대 원장 후지타 쓰구아키 인터뷰)",
+      "date_or_period": "1912-06-21/1912-07-04",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 부지 전역 (5만 4천 평 구내·본관·병실·시료 구역·의학강습소)",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "1912년 6~7월 도쿄 『야마토신문』에 연재된 운카쿠가이시(雲客外史)의 조선 현지 기행 「조선반도견문기」 중 「의사의 장사 기질」 대목은 경성 일각 5만 4천 평 부지에 자리한 조선총독부의원의 설비가 도쿄의 제국대학병원·준텐도·자혜원에 뒤지지 않는 수준이라고 묘사하였다. 기사는 연구 중심 진료 방침과 빈민 대상 시료(施療) 제도, 그리고 원내 부속 의학강습소에서 교육받는 조선인 학생들의 학업 성적을 전하였다. 또한 초대 원장 후지타 쓰구아키(藤田嗣章) 군의감이 총독부의원의 공시 약가·진찰료 기준을 설명하며 경성 개업의들의 고액 진료비 관행을 비판한 발언을 직접 수록하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1912년 6월 21일~7월 4일 『やまと新聞』): 「規模宏麗なる総督府医院が、五万四千坪の地積を擁し、京城の一角に雄視しつつある…東京に於る一流の病院と云えば、大学、順天堂、慈恵院等を屈指するならんが、総督府医院の設備完全なる、此等医院に比し優るとも劣る処なかるべし、而して其治療方針は、研究的にして、貧民の為には施療の途を設け、朝鮮人に医学を授けんためには院内に講習所を設け…藤田軍医監は、開業医の現状を嘆じて曰く…総督府医院では、内地と同じく、一定の薬価と診察料を公表して居ります」(한국어 번역: 규모가 장려한 총독부의원이 5만 4천 평 부지를 품고 경성 일각에 자리 잡고 있으며, 도쿄 일류 병원인 대학·준텐도·자혜원에 견주어도 설비가 잘 갖추어져 있다. 빈민을 위한 시료의 길을 열고 원내에 강습소를 두었다. 후지타 군의감은 총독부의원이 내지와 마찬가지로 일정한 약가와 진찰료를 공표하고 있다고 말하였다.) — 고베대 신문기사문고 21.각국경제사정 제3권 기사번호 11.",
+      "source_title": "朝鮮半島見聞記 （一〜十）",
+      "source_institution": "やまと新聞 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100207331/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "2기 초반(1912년) 총독부의원 부지 면적(5만 4천 평)과 본관·약국·동서 병동·강습소의 운영 실태를 일본 본토 기자의 현장 시선으로 보여주는 캠퍼스 전역 카드로 배치한다. 후지타 쓰구아키 인물 기록 및 1916년 지적원도 부지 경계와 연계해 검증할 수 있다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_yamato_191206_fujita_hospital_tour.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_tainichi_191406_terauchi_med_school",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "朝鮮の教育 (上・下) : 寺内総督報告の一節 (대만일일신보: 데라우치 총독 보고 중 대한의원 부속 의학교의 총독부의원 부속 의학강습소 개편 기록)",
+      "date_or_period": "1914-06-30/1914-07-01",
+      "era_ids": [
+        1,
+        2
+      ],
+      "spatial_anchor": "대한의원 부속 의학교 및 조선총독부의원 부속 의학강습소 (大韓医院附属医学校 → 総督府医院附属医学講習所)",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "1914년 6월 30일과 7월 1일 『대만일일신보』에 상·하로 게재된 「조선의 교육: 데라우치 총독 보고의 일절」은 병합 이후 조선 내 고등·실업 교육기관 재편 경과를 전하며 의료 인력 양성 기관의 전환을 기록하였다. 기사에 따르면 데라우치 마사타케 총독 보고서는 기존의 대한의원 부속 의학교를 총독부의원 부속 의학강습소로 개편해 실용 위주의 교과를 가르쳤다고 서술하였다. 또한 졸업생들이 조수 자격으로 총독부의원 본원과 각 도 자혜의원에 봉직하거나 지방으로 나가 개업의로 활동하고 있다고 보고하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1914년 6월 30일~7월 1일 『台湾日日新報』): 「鮮人医師養成機関としては大韓医院附属医学校を総督府医院附属医学講翌所に改め其の組織を改善し、専ら実用に適する学□を授くるを主眼と為せり、其の卒業生は助手として総督府医院及び各慈恵医院に奉職する者あるも、各地方に散在して医業に従事する者亦多し」(한국어 번역: 조선인 의사 양성 기관으로는 대한의원 부속 의학교를 총독부의원 부속 의학강습소로 고쳐 조직을 개편하고 주로 실용에 적합한 학과를 가르치는 데 주안점을 두었으며, 졸업생은 조수로서 총독부의원과 각 자혜의원에 봉직하거나 각 지방에 흩어져 의업에 종사하는 이도 많다.) — 고베대 신문기사문고 26.교육 제3권 기사번호 74(원문 번각 '講翌所'는 '講習所'의 오식).",
+      "source_title": "朝鮮の教育 (上・下) : 寺内総督報告の一節",
+      "source_institution": "台湾日日新報 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100350578/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "1기(대한의원 부속 의학교)에서 2기(총독부의원 부속 의학강습소, 이후 1916년 경성의학전문학교로 독립)로 이어지는 의학교육 제도 전환을 대만 식민지 신문 보도로 교차 확인하는 자료다. 1·2기 전환 타임라인에 배치한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_tainichi_191406_terauchi_med_school.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_asahi_191905_keijo_med_school_march1",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "官立学校の授業状況 (오사카아사히신문: 3·1운동 직후 경성의학전문학교 수업 지속 및 조선인 학생 등교 동향 보도)",
+      "date_or_period": "1919-05-09",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성의학전문학교 교사 일곽 (京城医学専門学校, 연건동 28 남동교사)",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "keijo_med_1916_annex_n",
+        "keijo_med_1916_south"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1919년 5월 9일 『오사카아사히신문』은 경성발 기사를 통해 3·1운동(기사 원문 표기 '騒擾') 직후 경성부 내 관립학교들의 수업 재개 실태를 보도하였다. 경성전수학교와 고등보통학교 등이 휴교 상태에 머물며 개교를 준비하던 것과 달리, 경성의학전문학교와 경성공업전문학교는 일본인·조선인 학생을 합동 교수하는 편제였기 때문에 조선인 학생의 휴학에도 불구하고 수업을 계속 진행하였다고 전하였다. 기사는 4월 중순 무렵부터 조선인 학생들의 출석이 차츰 늘고 있다고 덧붙이며 당시 연건동 일대 의전·고공 캠퍼스의 긴장된 학사 상황을 기록하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1919년 5월 9일 『大阪朝日新聞』): 「医学工業両専門学校は内鮮人学生を合一教授せるが為め鮮人学生の休学に拘わらず授業を継続し四月中旬頃より追々鮮人生徒の出席を見るに至れり」(한국어 번역: 의학·공업 양 전문학교는 일본인과 조선인 학생을 합동 교수하고 있기 때문에 조선인 학생의 휴학에도 불구하고 수업을 계속하였으며, 4월 중순경부터 차츰 조선인 학생의 출석을 보게 되었다.) — 고베대 신문기사문고 26.교육 제36권 기사번호 10.",
+      "source_title": "官立学校の授業状況",
+      "source_institution": "大阪朝日新聞 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100356966/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "2기 연건동 남동측 경성의학전문학교 교사군(keijo_med_1916_old·keijo_med_1916_annex_n·keijo_med_1916_south)에 정합한다. 바로 인접한 동숭동 경성공업전문학교(kth_main_h_west)와 함께 1919년 봄 연건·동숭 학원가의 3·1운동 여파를 일본 언론 시각에서 대비해 보여준다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_asahi_191905_keijo_med_school_march1.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_1916_annex_n",
+          "building_name": "경성의학전문학교 북측 실습동",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            220.4,
+            85.75
+          ],
+          "ground_y": 44.58,
+          "height": 7.2
+        },
+        {
+          "building_id": "keijo_med_1916_south",
+          "building_name": "경성의학전문학교 남관 · 강의동",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            214.3,
+            172.75
+          ],
+          "ground_y": 48.14,
+          "height": 8.4
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_mainichi_191909_namdaemun_bombing_hosp",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "斎藤総督爆弾を投ぜらる : 南大門駅の椿事 : 我社特派員の重傷 (오사카마이니치신문: 강우규 남대문역 의거 중상자의 조선총독부의원 긴급 입원 속보)",
+      "date_or_period": "1919-09-03",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "조선총독부의원 본관 및 입원 병동 (朝鮮総督府医院)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1919년 9월 3일 『오사카마이니치신문』은 전날 오후 5시 20분 신임 사이토 마코토 조선총독의 남대문역 도착 직후 발생한 강우규 의사의 폭탄 의거를 경성발 지급전으로 보도하였다. 기사 본문은 부산에서부터 사이토 총독 임시열차에 동승해 마차 탑승 장면을 촬영하려던 오사카마이니치신문 경성 특파원 야마구치 이사오(山口諌男)가 폭탄 파편에 오른쪽 어깨 중상을 입고 곧바로 조선총독부의원에 입원하였다고 전하였다. 당시 총독부의원이 경성 일대 중대 사건·재난 발생 시 최우선 응급·입원 이송 거점으로 기능하였음을 보여주는 동시대 속보 기록이다.",
+      "key_excerpt_or_fact": "원문 발췌(1919년 9월 3일 『大阪毎日新聞』, 9월 2일 오후 5시 50분 경성 특전): 「我社京城特依員山口諌男氏は釜山に斎藤新任朝鮮絡督を迎え臨時列車に同車して二日午後五時京城に帰着し斎藤総督の馬車に搭乗せんとするを撮影せんとせし際爆裂弾飛び来り破片を受けて右肩に重傷を負い直に総督府医院に入院せり」(한국어 번역: 본사 경성 특파원 야마구치 이사오 씨는 부산에서 사이토 신임 조선총독을 맞이해 임시열차에 동승하여 2일 오후 5시 경성에 귀착하였고, 사이토 총독이 마차에 탑승하려는 순간을 촬영하려다 폭렬탄 파편을 맞아 오른쪽 어깨에 중상을 입고 곧바로 총독부의원에 입원하였다.) — 고베대 신문기사문고 24.정치·행정 제16권 기사번호 136.",
+      "source_title": "斎藤総督爆弾を投ぜらる : 南大門駅の椿事 : 我社特派員の重傷 : (京城特電二日午後五時五十分発至急報)",
+      "source_institution": "大阪毎日新聞 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100299083/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "2기 조선총독부의원 본관 및 동·서 입원병동 구역(daehan_main·ward_w1·ward_e1)에 배치한다. 남대문역에서 일어난 정치 사건의 부상자가 총독부의원으로 긴급 후송되는 동선을 통해 식민지 수도 내 중앙 관립병원의 위상을 보여준다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_mainichi_191909_namdaemun_bombing_hosp.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_yushin_192601_keijo_univ_med_faculty",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "陣容整った朝鮮帝大 : 総長は服部宇之吉博士 : 鮮人最初の博士尹氏も教授に (고베유신일보: 경성제국대학 의학부 개설 진용·시가 기요시 학부장·윤일선 교수 선임 보도)",
+      "date_or_period": "1926-01-24",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관 및 구 경성의학전문학교 교사 일곽 (京城帝国大学医学部·京城医専)",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1926년 1월 24일 『고베유신일보』는 같은 해 봄 첫 예과 졸업생 배출과 4월 1일 학부 개교를 앞둔 경성제국대학(기사 표기 '朝鮮帝大')의 초대 보직 및 교수진 윤곽을 보도하였다. 기사는 총장에 핫토리 우노키치(服部宇之吉) 박사, 의학부장에 현 경성의학전문학교 교장 시가 기요시(志賀潔) 박사가 내정되었음을 전하였다. 또한 의학부 교수진으로 현 경성의전 교수 이토 마사요시(伊藤正義) 박사 외에 한국인 최초의 의학박사로 소개된 윤 씨(윤일선)가 교수로 영입될 예정이라고 보도하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1926년 1월 24일 『神戸又新日報』): 「いよいよ四月一日盛大な開校式を新築の学園であげ名実ともに朝鮮帝国大学としての第一年を迎えることとなった…医学部長 志賀潔博士(現京城医専校長)…医学部教授 伊藤正義博士(現京城医専教授)その他大体決定し殊に鮮人最初の博士たる尹氏も教授として迎えられるはず」(한국어 번역: 마침내 4월 1일 신축 학원에서 개교식을 열고 명실상부한 조선제국대학으로서 첫해를 맞이하게 되었다. 의학부장 시가 기요시 박사(현 경성의전 교장), 의학부 교수 이토 마사요시 박사(현 경성의전 교수) 등이 대체로 결정되었고, 특히 조선인 최초의 박사인 윤 씨도 교수로 영입될 예정이다.) — 고베대 신문기사문고 26.교육 제44권 기사번호 24.",
+      "source_title": "陣容整った朝鮮帝大 : 総長は服部宇之吉博士 : 鮮人最初の博士尹氏も教授に",
+      "source_institution": "神戸又新日報 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100358521/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "3기(1926년 의학부 출범) 신축 의학부 본관(keijo_med_main)과 구 경성의전 교사(keijo_med_1916_old)·본관(daehan_main) 일곽에 정합한다. 경성의전 교장 시가 기요시와 교수진이 신설 의학부로 이동하는 인적 연속성과 당시 일본 언론이 윤일선(실제 부임 시에는 조교수 발령) 영입을 주목한 사실을 함께 제시할 수 있다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_yushin_192601_keijo_univ_med_faculty.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_kanpo_192805_keijo_hosp_transfer_edict",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "官報 勅令第96号「京城帝国大学官制中改正ノ件」(일본 관보: 조선총독부의원 관제 폐지 및 경성제국대학 의학부 부속의원 설치 공포)",
+      "date_or_period": "1928-05-29",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 부속의원 본관·외래진료소·약국·의학부 본관 일곽 (京城帝国大学医学部附属医院)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "pharm_1908",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "1928년 5월 29일 일본 『관보』에 공포된 칙령 제96호 「경성제국대학 관제 중 개정의 건」은 같은 해 6월 1일을 기해 1910년 이래 존속해 온 「조선총독부의원 관제」를 폐지하고 경성제국대학 의학부에 부속의원을 신설하는 법적 근거를 확정하였다. 신설된 제12조~제17조는 의학부 소속 교수 중에서 조선총독이 의원장을 보임하도록 정하고, 약국장(약제관 전임 1명), 약제수 전임 5명, 간호장 전임 3명 등의 직제를 두었다. 이에 따라 연건동 총독부의원 시설은 1928년 6월 1일 경성제국대학 의학부 부속의원으로 공식 이관되었다.",
+      "key_excerpt_or_fact": "원문 발췌(1928년 5월 29일 『官報』 칙령 제96호): 「第十二条 医学部ニ附属医院ヲ置ク 医院ニ左ノ職員ヲ置ク 医院長 薬局長 薬剤官 専任一人 奏任 薬剤手 専任五人 判任 看護長 専任三人 判任 / 第十三条 医院長ハ医学部ニ属スル教授ノ中ヨリ朝鮮総督之ヲ補ス… / 附則 本令ハ昭和三年六月一日ヨリ之ヲ施行ス 朝鮮総督府医院官制ハ之ヲ廃止ス」(한국어 번역: 제12조 의학부에 부속의원을 둔다. 의원에 의원장·약국장·약제관 전임 1명·약제수 전임 5명·간호장 전임 3명을 둔다. 제13조 의원장은 의학부 소속 교수 중에서 조선총독이 보임한다. 부칙 본령은 쇼와 3년 6월 1일부터 시행한다. 조선총독부의원 관제는 이를 폐지한다.) — 국립국회도서관 『官報』 1928년 5월 29일자 1코마 및 나고야대 법령DB(303i0096) 대조 확인.",
+      "source_title": "官報. 1928年05月29日（勅令第96号 京城帝国大学官制中改正ノ件）",
+      "source_institution": "대장성 인쇄국 발행 / 일본 국립국회도서관 디지털컬렉션 (国立国会図書館デジタルコレクション)",
+      "source_url": "https://dl.ndl.go.jp/pid/2956885/1/1",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인(1928년 발행 일본 정부 관보, 국립국회도서관 인터넷 공개 자료)",
+      "map_alignment_notes": "국내 수집 항목 news_donga_192806_transfer(1928-06-02 동아일보 「看板밧구는 總督府醫院」)와 정확히 쌍을 이루는 일본 관보 1차 법령이다. 3기 연건동 캠퍼스(daehan_main·outpatient_1924·pharm_1908·keijo_med_main)에서 총독부의원 간판이 대학 부속의원으로 교체되는 전환점 카드로 정합한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_kanpo_192805_keijo_hosp_transfer_edict.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_keijo_192903_shiga_antifreeze_faucet",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "冬期に於ける朝鮮の水道栓改良（一）: 不凍水道栓 (경성일보 기고: 시가 기요시 경성제대 의학부장의 총독병원·부속의원 및 의학부 부동 수도전 현장 시험 증언)",
+      "date_or_period": "1929-03-12/1929-03-15",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 부속의원(구 총독병원) 및 의학부 교사 구내 (大学附属医院·大学医学部)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "outpatient_1924"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1929년 3월 12일부터 15일까지 『경성일보』에 연재된 기고문에서 경성제국대학 의학부장 시가 기요시 박사는 조선의 혹한기 상수도 동결 문제와 부동(不凍) 수도전 개량 실험 경위를 직접 서술하였다. 그는 과거 사이토 총독을 안내하던 전람회에서 오사카 제작자 후쿠야마 씨의 시제품을 기증받아 당시 총독병원(기사 시점의 대학 부속의원) 구내에 설치했으나 하룻밤 만에 얼어붙었던 실패 경험을 밝혔다. 이어 공기 노출 금속부를 개선한 후쿠야마식 신형 수도전을 경성제대 의학부에 직접 설치해 고장 없이 사용 중이라며 관심 있는 시민은 언제든 의학부에 와서 확인하라고 적었다.",
+      "key_excerpt_or_fact": "원문 발췌(1929년 3월 12일~15일 『京城日報』, 필자 志賀潔:城大医学部長医学博士): 「同氏の寄贈を受けて総督病院、今の大学附属医院に据え付たのでありますが、一晩の内に凍ってしまった…それで学理的には完全にどうかと思われましたので、大学医学部に据付て使用しております。今までのところ何等故障なく使用されております。御希望の方は何時でも御覧を願います」(한국어 번역: 그분의 기증을 받아 총독병원, 지금의 대학 부속의원에 설치하였는데 하룻밤 사이에 얼어붙어 버렸다. 이후 학리적으로 온전한지 확인하고자 대학 의학부에 설치해 사용하고 있으며, 지금까지 별다른 고장 없이 사용되고 있으니 희망하시는 분은 언제든 와서 보시기를 바란다.) — 고베대 신문기사문고 21.각국경제사정 03.조선·대만·만주 제11권 기사번호 27.",
+      "source_title": "冬期に於ける朝鮮の水道栓改良 （一） : 不凍水道栓",
+      "source_institution": "京城日報 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100179559/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "3기 부속의원(daehan_main·outpatient_1924)과 의학부 본관(keijo_med_main) 사이의 실제 겨울철 설비 운용 현장을 의학부장 본인의 1인칭 기고로 확인해 주는 생활사 사료다. 건물 외관 중심 설명에 급수·동파 방지 같은 설비 실증을 덧붙이는 스토리 카드로 적합하다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_keijo_192903_shiga_antifreeze_faucet.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_tounichi_193107_shiga_president_profile",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "大学総長物語（二十）京城帝大の巻「近く学究生活へ 志賀総長の転換」(도쿄니치니치신문: 시가 기요시 경성제대 총장 퇴임·기타사토연구소 복귀 보도)",
+      "date_or_period": "1931-06-23/1931-07-13",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "조선총독부의원·경성의학전문학교 및 경성제국대학 의학부 일곽 (総督府医院·京城医専·京城帝大医学部)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1931년 6~7월 『도쿄니치니치신문』의 연재 기획 「대학 총장 이야기」 제20회 「경성제대의 권」은 제3대 경성제국대학 총장 시가 기요시 박사의 퇴임과 기타사토연구소 복귀 전망을 보도하였다. 기사는 시가 박사가 1920년(다이쇼 9년) 경성의학전문학교 교장 겸 조선총독부의원장으로 부임한 이래 11년간 조선에 머물며, 초대 총장 핫토리 우노키치와 함께 경성제대 창설 및 의학부 구축에 참여하고 제3대 총장을 지낸 경력을 정리하였다. 또한 스승 기타사토 시바사부로(北里柴三郎)의 별세 이후 시가 박사가 나균(癩菌) 인공배양 연구 등 학구 생활로 돌아갈 것이라는 일본 의학계의 주목을 전하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1931년 6월 23일~7월 13일 『東京日日新聞』 연재 제20회): 「志賀博士が京城の医専校長兼総督府医院長として赴任したのが大正九年であるから、朝鮮の土地も博士にとっては、相当なじみ深いものがある。京城帝大の創設には初代総長服部宇之吉博士が当ったが、また医学部長として志賀博士の貢献した力も大きい…三代目総長として大学の完成には縦横の手腕を発揮した」(한국어 번역: 시가 박사가 경성의전 교장 겸 총독부의원장으로 부임한 것이 다이쇼 9년(1920)이므로 조선 땅은 박사에게도 상당히 친숙하다. 경성제대 창설에는 초대 총장 핫토리 우노키치 박사가 맡았으나 의학부장으로서 시가 박사의 기여 또한 컸으며, 제3대 총장으로 대학 정비에 수완을 발휘하였다.) — 고베대 신문기사문고 27.인물전기 제4권 기사번호 19.",
+      "source_title": "大学総長物語 (一〜二十)",
+      "source_institution": "東京日日新聞 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100297420/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "2기(1920년 총독부의원장·경성의전 교장 부임)와 3기(1926년 의학부장·1929~1931년 총장)를 관통하는 시가 기요시의 연건동 11년 행적을 도쿄 중앙지 시선으로 정리한 기사다. daehan_main·keijo_med_1916_old·keijo_med_main 3개 건물군을 잇는 인물 동선 핀으로 활용한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_tounichi_193107_shiga_president_profile.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_keijo_193605_keijo_univ_10th",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "十周年を迎えた城大と歴代総長 (경성일보: 경성제국대학 개교 10주년 회고 — 마두산 총독부의원의 의학부 전환과 시가 총장기 병원 내부 갈등 보도)",
+      "date_or_period": "1936-05-01/1936-05-05",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "마두산(馬頭ヶ丘) 경성제국대학 의학부·부속의원 및 동숭동 법문학부 일곽",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "keijo_univ_law_lit"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1936년 5월 1일부터 5일까지 『경성일보』에 연재된 경성제국대학 개교 10주년 회고 기사는 낙타산(駱駝ヶ丘) 기슭에 신설된 법문학부와 대비하여, 의학부는 기존 조선총독부의원이 전환되고 그 의관들이 대거 대학 교수로 옮겨가 마두산(馬頭ヶ丘, 연건동 구릉)에 진용을 갖추었다고 서술하였다. 기사는 초대 핫토리부터 제5대 하야미 히로시까지의 역대 총장기를 평하면서, 제3대 시가 기요시 총장 재임기에는 총독부의원·경성의전 시절부터 병원 내부에 축적되어 온 '반(反)시가' 기류가 증폭되어 1931년 10월 기타사토연구소로 돌아가게 되었다는 학내 이면도 보도하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1936년 5월 1일~5일 『京城日報』): 「法文学部が駱駝ヶ丘の麓に遽しく創設され…又医学部の方は在来の総督府医院が転身し、同医院の医官達が大量的に城大教授に移住して馬頭ヶ丘に陣容を固めた…総督府医院・医専時代を経て城大になる迄の多年の間に病院内に鬱積されていた反志賀熱に一層強く拍車をかけてしまった…昭和六年の十月頃、追われるように、元の古巣の北里研究所に帰って行った」(한국어 번역: 법문학부가 낙타산 기슭에 창설되고, 의학부는 기존의 총독부의원이 변신해 동 의원의 의관들이 대거 성대 교수로 옮겨 마두산에 진용을 굳혔다. 총독부의원·의전 시대를 거쳐 성대가 되기까지 오랜 세월 병원 내에 쌓여 있던 반시가 기류에 한층 박차가 가해졌고, 쇼와 6년(1931) 10월경 원래의 기타사토연구소로 돌아갔다.) — 고베대 신문기사문고 26.교육 제56권 기사번호 63.",
+      "source_title": "十周年を迎えた城大と歴代総長",
+      "source_institution": "京城日報 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100364403/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "연건동 마두산(馬頭ヶ丘: daehan_main·keijo_med_main)의 의학부·부속의원과 동숭동 낙타산 기슭(駱駝ヶ丘: keijo_univ_law_lit)의 법문학부가 이원화된 3기 캠퍼스 지형 구조를 일본어 현지 신문이 직접 대비해 기록한 사료다. 앞선 1931년 도쿄니치니치신문 보도(jp_news_tounichi_193107_shiga_president_profile)와 시가 총장 퇴임 배경을 교차 비교하는 카드로 연결한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_keijo_193605_keijo_univ_10th.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_univ_law_lit",
+          "building_name": "경성제국대학 법문학부 · 중앙도서관 (帝國大學, 1928~1931)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            352.0,
+            -207.17
+          ],
+          "ground_y": 36.79,
+          "height": 13.2
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_keijo_193403_osawa_moxol_toad",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "ガマから不老の霊薬、城大の大澤博士発見す『モクソール』と命名 (경성일보 1934.3.28 석간: 두꺼비에서 불로의 영약 '모크솔' 발견 — 경성제대 오사와 교수와 조선인 약학자 김형익·김능기의 공동 연구)",
+      "date_or_period": "1934-03-28 (『時代文化記録集成 後編』 1935-06-20 간행 수록)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 약리학 제1강좌 연구실 및 부속의원 오가와 외과·이와이 내과·고바야시 이비인후과",
+      "target_building_ids": [
+        "keijo_med_west_basic",
+        "keijo_med_main",
+        "keijo_hosp_surg_1930"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1934년 3월 28일 『경성일보』 제9458호 석간은 경성제국대학 의학부 약리학 제1강좌 주임 오사와 마사루(大澤勝) 교수가 연구실의 안노·시마다 두 의학사, 후루타 조교수, 우에하라 및 조선인 연구자 김형익(金衡翼)·김능기(金能基) 약학사들과 함께 살아 있는 두꺼비(蟇)에서 추출한 주사 신약 '모크솔(Moxol)'을 발견하였다고 보도하였다. 연구진은 수년간 뜸(灸點) 시술 시 체내에 생성되는 히스토톡신(histotoxin)을 연구하다 살아 있는 두꺼비에 조작을 가해 무색투명 주사액을 뽑아냈으며, 경성제대 부속의원 오가와 외과·이와이 내과·고바야시 이비인후과·경성의전 소아과·전주 모르핀 환자 치료소 등에서 수백 명의 환자에게 임상 시험을 진행하였다. 기사에서는 특히 김형익 학사의 실험을 통해 동맥경화 예방 가능성이 확인되어 '불로·회춘'과 자연 수면 유도가 가능하다고 대서특필하였고, 오사와 박사 일행이 연구 자료를 가방 깊숙이 숨긴 채 도쿄 제9회 일본의학회 총회 발표를 위해 3월 27~28일 상경하는 장면을 전하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1934년 3월 28일 『京城日報』 第9458號 夕刊, 石田文四郎 編 『時代文化記録集成 後編』 時代文化研究会, 1935년 6월 20일 발행, 학술편 3월의 부 pp.39-40, NDL 코마 158~159): 「城大醫學部に初めて世界的發見が生れた——藥理學第一講座擔任の大澤博士は同敎室の安野、島田兩醫學士、古田助敎授、上原、金衡翼、金能基各藥學士を指導して去る日、來る日をグロテスクな蟇とひねもす暮し、數年來ヒストトキシンの硏究をつゞけてゐるうち灸點を行ふに際して有效に作用する物質なることを見出し、こゝに端緖を得て一藥萬能ともいふべき常識的には全く摩訶不思議な新藥を發見、灸點に因んでモクソールと名づけた」(p.39, 코마 158) / 「現在實驗用のモクソールは生きてゐる蟇に一寸した操作を加へて抽出したもので無色透明の注射液であるが、これで城大小川外科、岩井內科、小林耳鼻咽喉科、京城醫專小兒科、全州モヒ患者治療所、金澤醫大精神科及び民間では京城の武田正房、吳元錫兩博士等により旣に數百人の患者に實驗された」(p.40, 코마 159). 한국어 직역: \"경성제대 의학부에 처음으로 세계적 발견이 탄생했다. 약리학 제1강좌 담임 오사와 박사는 같은 교실의 안노·시마다 두 의학사, 후루타 조교수, 우에하라·김형익·김능기 각 약학사를 지도하며 오는 날 가는 날 그로테스크한 두꺼비와 하루 종일 함께 지내고, 수년래 히스토톡신 연구를 이어 가던 중 뜸을 뜰 때 유효하게 작용하는 물질임을 찾아내어, 여기서 실마리를 얻어 일약만능이라 할 만한 상식적으로는 실로 불가사의한 신약을 발견하고 구점(灸點)에서 따와 모크솔이라 이름 붙였다.\" / \"현재 실험용 모크솔은 살아 있는 두꺼비에 간단한 조작을 가해 추출한 무색투명한 주사액으로, 이로써 경성제대 오가와 외과, 이와이 내과, 고바야시 이비인후과, 경성의전 소아과, 전주 모르핀 환자 치료소, 가나자와 의대 정신과 및 민간에서는 경성의 다케다 마사후사·오원석 양 박사 등에 의해 이미 수백 명의 환자에게 실험되었다.\"",
+      "storytelling_hook": "1930년대 연건동 실험실에서 일본인 교수와 조선인 약학자들이 살아 있는 두꺼비와 밤낮 씨름해 전통 뜸(灸)의 원리를 현대 주사액 '불로의 영약'으로 뽑아내려 했던 괴짜 의학 소동은 대중의 호기심을 단숨에 사로잡는 스토리 카드 소재다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "『時代文化記録集成 後編』(編別昭和九年史, 石田文四郎 編, 時代文化研究会, 1935년 6월 20일 발행) 수록 「ガマから不老の霊薬、城大の大澤博士発見す」(昭和9年3月28日『京城日報』第9458号夕刊)",
+      "source_institution": "京城日報 / 일본 국립국회도서관 디지털컬렉션 (国立国会図書館デジタルコレクション, PID 1229092)",
+      "source_url": "https://dl.ndl.go.jp/pid/1229092/1/158",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "퍼블릭도메인 (NDL 디지털컬렉션 PDM · 인터넷 공개 자료, 원문 OCR 및 스캔 이미지 직접 대조 확인)",
+      "map_alignment_notes": "3기 경성제대 의학부 기초의학교실(keijo_med_west_basic)·의학부 본관(keijo_med_main)에서 임상시험 무대인 부속의원 외과 수술동(keijo_hosp_surg_1930)으로 이어지는 연구-임상 동선 구역에 배치한다. 기존 수록 항목인 약리학 제2강좌 스기하라 교수의 한약 연구(jp_story_sugihara_kampo_pharmacology)와 대비해, 같은 연건동 약리학 제1강좌의 뜸·두꺼비 신약 실험을 나란히 조명할 수 있다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_keijo_193403_osawa_moxol_toad.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_west_basic",
+          "building_name": "경성제대 의학부 기초의학교실 · 합동강의동 (병리·해부·의화학)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            140.9,
+            -236.5
+          ],
+          "ground_y": 47.44,
+          "height": 12.4
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_hosp_surg_1930",
+          "building_name": "경성제대 부속의원 수술실 · 외과처치병동 (手術室)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -57.5,
+            -21.1
+          ],
+          "ground_y": 46.9,
+          "height": 10.4
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_hochi_192001_oh_taeyeong_medstudent",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "斎藤総督襲撃の爆弾事件結審 : 元兇姜宇奎以下三人の戦慄すべき罪跡逐一判明 (호치신문 1920.1.31: 강우규 의거 예심결정서 속 연건동 의학생 — 폭탄 투척범임을 알고도 은신처를 옮겨 준 경성의학전문학교 1학년생 오태영 기소 보도)",
+      "date_or_period": "1920-01-31",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성의학전문학교 본교사 (피고 소속 학교 연계 앵커; 실제 은닉 사건은 안국동·가회동)",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "1920년 1월 31일 도쿄 『호치신문(報知新聞)』은 1919년 9월 남대문역에서 사이토 마코토 신임 조선총독에게 폭탄을 투척한 강우규 의사와 공범 3인의 경성지방법원 예심종결결정서 전문을 경성 특전으로 보도하였다. 피고 4인 가운데 함경남도 정평 출신으로 경성 안국동에 하숙하던 경성의학전문학교 1학년생 오태영(기사 번각 표기 吾泰泳, 실명 吳泰泳, 25세)이 포함되어 있었다. 예심결정서에 따르면 오태영은 의거 직후 강우규와 함께 머물며 신문에 보도된 폭탄 투척범의 인상착의·연령과 말투를 보고 범인이 강우규임을 분명히 알았음에도 경찰에 신고하지 않았을 뿐 아니라, 강우규의 간청을 받아들여 체포를 피하도록 9월 7일 가회동 82번지 장익규의 집으로 거처를 옮겨 숨겨 준 혐의로 폭발물취체벌칙 위반 공판에 회부되었다.",
+      "key_excerpt_or_fact": "원문 발췌(1920년 1월 31일 『報知新聞』, 1월 29일 경성 특전, 고베대학 신문기사문고 24.政治・行政 제17권 기사번호 88): 「咸鏡南道定平郡府南面文芳里三六一在籍京城府安国洞九六京城医学専門学校一年生 吾泰泳(二五)」 / 「被告吾泰泳も亦被告姜宇奎の犯行後同人と同宿し同人の年齢人相が新聞紙に依り伝えらるる爆弾犯人の人相通り酷似し且つ同人の態度口吻其他の事情より該爆彈投抛犯人は被告姜宇奎なる事を認知したるに拘らず警察官に告示せざるのみならず被告姜宇奎の懇請に依り同人等は官憲の為に逮捕せらるる事を免れしめんが為めに同月七日同人を京城嘉会洞八二番地張翊奎方に転宿せしめ以て同人を隠秘せしめたるものなり」(한국어 직역: \"함경남도 정평군 부남면 문방리 361 본적, 경성부 안국동 96 거주 경성의학전문학교 1학년생 오태영[원문 번각 표기 吾泰泳](25세)\" / \"피고 오태영 또한 피고 강우규의 범행 후 그와 함께 묵으며 그의 연령과 인상이 신문에 전해지는 폭탄 범인의 인상과 매우 흡사하고 또한 그의 태도와 말투 등 여러 사정으로 보아 해당 폭탄 투척 범인이 피고 강우규임을 인지하였음에도 경찰관에게 알리지 않았을 뿐 아니라, 피고 강우규의 간청에 따라 그들은 관헌에게 체포되는 것을 면하게 하려고 같은 달 7일 그를 경성 가회동 82번지 장익규의 집으로 옮겨 머물게 함으로써 그를 은닉하게 한 것이다.\")",
+      "storytelling_hook": "강우규 의거 부상자들이 연건동 조선총독부의원으로 실려 가던 바로 그 시기, 길 건너 연건동 캠퍼스의 경성의학전문학교 1학년생 오태영이 강우규 의사의 도피와 은신을 돕다 함께 공판에 넘겨졌다는 반전 서사는 연건동 캠퍼스의 이중적 공간사를 극명하게 보여준다.",
+      "korean_research_status": "rarely_cited_in_kr",
+      "source_title": "斎藤総督襲撃の爆弾事件結審 : 元兇姜宇奎以下三人の戦慄すべき罪跡逐一判明 : 二十九日本社京城特電 (『報知新聞』, 1920年1月31日)",
+      "source_institution": "報知新聞 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장, ID 0100301754)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100301754/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사 (고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "2기 경성의학전문학교 본교사(keijo_med_1916_old)에 피고 오태영의 소속 학교 연계 앵커(site_wide)로 배치한다(실제 강우규 의사 동숙·은닉 장소는 경성부 안국동 96·가회동 82). 같은 1919년 강우규 의거를 다룬 총독부의원 측 속보(jp_news_mainichi_191909_namdaemun_bombing_hosp) 및 3·1운동 경성의전 동향(story_march1_yeongeon_medical, jp_news_asahi_191905_keijo_med_school_march1)과 교차 연결한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_hochi_192001_oh_taeyeong_medstudent.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_kokumin_193111_keijo_antiwar_med",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "満州事変を機会に朝鮮で反戦陰謀 : 京城大学生七十一名検挙 : 二十一名きょう送局(記事解禁) (국민신문 1931.11.5: 만주사변 반전·반제동맹 경성제대 학생 71명 대검거 — 의과 2학년생 조규찬(曺圭瓚, 신문 원문 오기 표기 曹圭鷹·조규응) 구속과 '신문지·K/L·전봇대 O…K' 암호 연락망 폭로)",
+      "date_or_period": "1931-11-05 (원판 스크랩 날인 昭和6年11月5日; 고베대 DB 웹 색인 出版日 표기 '1920-11-25'는 오기)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관 및 동숭동 법문학부·대학 본부 일대",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_univ_law_lit",
+        "w750371347"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1931년 11월 5일 도쿄 『국민신문(国民新聞)』은 만주사변 발발 직후 경성에서 반전 삐라를 살포하다 9월 27일 밤 본정경찰서 등에 검거된 경성제국대학 학생 반제동맹 사건(총 71명 검거, 21명 신병 송국)의 보도금지 해제 속보를 실었다. 송국자 명단에는 효제동에 하숙하던 경성제대 의과 2학년 조규찬(曺圭瓚, 23세·신문 원문 표기 曹圭鷹)을 비롯해 법과·문과·예과 소속 한·일 학생들과 치과의전 학생, 총독부 급사들이 망라되었다. 기사는 조직원들이 아내에게조차 신분을 숨기고 술·담배·연애를 엄금했으며, 길거리 접선 시 신문지를 막대기처럼 말아 들고 한쪽이 'K'라 부르면 상대가 'L'로 답하고 연락이 끊어지면 전봇대에 '五…十…O…K(5일 10시)' 같은 암호를 남겼다가 위장 잠입한 순사에게 발각된 첩보극 같은 검거 경위를 상세히 보도하였다. (국가보훈부 공훈록 대조 결과 기사 속 23세 의과 학생 曹圭鷹은 독립유공자 조규찬·曺圭瓚[1909~1997, 1990년 건국훈장 애족장]의 보도 단계 한자 이표기로 확인된다.)",
+      "key_excerpt_or_fact": "원문 발췌(1931년 11월 5일 『国民新聞』, 고베대학 신문기사문고 22.社会[思想問題] 제5권 기사번호 163, 원판 스캔 하단 표기 '1931.11.05 昭和6'): 「【住所】京城府孝悌洞一文錦子方城大医科二年曹圭鷹(二三)」 / 「党員は絶対に党員であることを誰にも洩さず妻にさえ警戒し、酒煙草及び情事を厳禁した、党員は自分の所属する細胞以外のものは何ものも知らず、連絡は総て街頭主義で、党員のレポは直接街頭の連絡に当ることなくレポはレポを使い第三第四に及んでいる、レポの印は新聞紙を棒型にして手に下げ、一方はKと呼び一方はLと答えるという有様で、連絡が切れた場合には電柱などに一定の略号を用いた暗号は「O・…・K」で例えば「五日十時と云えば「五…十…・O・…・K」と記した」(한국어 직역: \"[주소] 경성부 효제동 1 문금자 방, 경성제대 의과 2년 조규응(23세)\" / \"당원은 결코 당원임을 누구에게도 누설하지 않고 아내에게조차 경계하였으며, 술·담배 및 연애를 엄금했다. 당원은 자신이 속한 세포 외의 것은 아무것도 알지 못했고 연락은 모두 가두주의로, 당원의 연락원은 직접 길거리 접선에 나서지 않고 연락원이 또 다른 연락원을 써서 제3·제4 단계에 이르렀다. 연락원의 표식은 신문지를 막대기 모양으로 말아 손에 내려뜨리고 한쪽이 'K'라 부르면 다른 쪽이 'L'이라 답하는 식이었고, 연락이 끊겼을 때는 전봇대 등에 일정한 약호를 써서 암호는 'O·…·K'로, 예컨대 '5일 10시'라면 '五…十…·O·…·K'라고 적었다.\")",
+      "storytelling_hook": "막대기처럼 말아 든 신문지, 'K'와 'L' 암구호, 전봇대에 새긴 '五…十…O…K' 암호, 그리고 의과 2학년생 조규찬(曺圭瓚, 신문 원문 오기 표기 曹圭鷹·조규응)을 포함한 한·일 경성제대 학생들의 만주사변 반전 비밀결사 대검거는 1931년 연건동·동숭동 캠퍼스를 무대로 펼쳐진 실화 첩보 드라마 그 자체다.",
+      "korean_research_status": "rarely_cited_in_kr",
+      "source_title": "満州事変を機会に朝鮮で反戦陰謀 : 京城大学生七十一名検挙 : 二十一名きょう送局(記事解禁) (『国民新聞』, 1931年11月5日)",
+      "source_institution": "国民新聞 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장, ID 0100286555)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100286555/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사 (고베대학 신문기사문고 공개 번각 텍스트 및 IIIF 원판 이미지 날짜 직접 대조; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "3기 경성제대 의학부 본관(keijo_med_main)·동숭동 법문학부(keijo_univ_law_lit)·대학 본관(w750371347) 일대 구역에 배치한다. 캠퍼스 남측 효제동 하숙촌에 거주하던 의과 2학년생이 법문학부 한·일 학생들과 연대한 동선과 1931년 완공 직후 대학 본부 주변의 긴장된 공기를 3D 지도 스토리 카드로 구현하기 적합하다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_kokumin_193111_keijo_antiwar_med.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_univ_law_lit",
+          "building_name": "경성제국대학 법문학부 · 중앙도서관 (帝國大學, 1928~1931)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            352.0,
+            -207.17
+          ],
+          "ground_y": 36.79,
+          "height": 13.2
+        },
+        {
+          "building_id": "w750371347",
+          "building_name": "예술가의 집 (구 경성제대 본관, 1931)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            351.75,
+            -166.41
+          ],
+          "ground_y": 35.43,
+          "height": 6.04
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_tainichi_193909_keijo_manchuria_flies",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "行け大陸へ\"国策医学が叫ぶ : 満洲移民の寿命は内鮮農民より長い : 貴重な資料得て城大二博士帰る (대만일일신보 1939.9.14: 대만 신문이 대서특필한 경성제대 의학부 고바야시·미즈시마 교수의 북만주 '쇠파리 연구소'·평균수명 르포와 위생학연구실 인터뷰)",
+      "date_or_period": "1939-09-14",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 북관 미생물학교실 및 북서 위생학연구실",
+      "target_building_ids": [
+        "keijo_med_north_lab",
+        "keijo_med_north_west"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1939년 9월 14일 대만 최대 일간지 『대만일일신보(台湾日日新報)』는 경성제국대학 의학부 미생물학교실 고바야시 하루지로(小林晴次郎) 교수와 위생학교실 미즈시마 하루오(水島治夫) 교수가 8월 10일경 경성을 출발해 만주 일대를 순회 연구하고 연건동 연구실로 귀환한 소식을 상세히 보도하였다. 고바야시 교수는 펑톈·신징·하얼빈·치치하얼·하이라얼 등 북만주 오지를 누비며 야부리(亜布洛泥)의 '동양 유일 쇠파리(アブ) 연구소'에서 가축 해충을 조사하고 말라리아 모기·만주 파리·벼룩·진드기·쇠파리·이 등을 채집해 돌아와 미생물학교실에서 마무리 연구에 들어갔다. 한편 미즈시마 교수는 경성제대 위생학연구실에서 기자와 직접 인터뷰하며, 과거 30여 년간 만주 거주 일본인의 평균수명(여성 50.1세)이 조선보다 오히려 길며 조선에서 평균수명이 짧은 까닭은 내지인(일본인) 출생아의 1~2세 병사와 청춘기 남녀의 결핵 사망이 많기 때문이라고 진단하며 조선 내 결핵 예방·진료기관 확충을 역설하였다.",
+      "key_excerpt_or_fact": "원문 발췌(1939년 9월 14일 『台湾日日新報』, 고베대학 신문기사문고 03.人口及植民 제2기 제3권 기사번호 91): 「亜布洛泥にある東洋唯一といわれる『アブ』(昆虫)の研究所において『アブ』の家畜(殊に馬等)に及ぼす害を研究、農業園としての満洲開拓上に大きな貢献をなす材料を土産に帰城、目下同研究室で最後の研究を続けているが、その採取された材料にはマラリヤ蚊有名な満洲蠅、蚤、だに、あぶ、しらみ等あり」 / 「城大衛生学研究室で水島教授は次のように語る 民族衛生学というのは、その国の民族の自然増加上について最も必要な国策的学問である、私の今回の満洲旅行は、この意味から行ったものです、関東庁の応援を得て過去三十数年間における満洲に活躍するわが日本民族の平均寿命を調べてみたが、むしろ半島よりもずっと良いのでした」(한국어 직역: \"야부리에 있는 동양 유일이라 일컬어지는 '쇠파리(곤충)' 연구소에서 쇠파리가 가축(특히 말 등)에 미치는 해를 연구하고, 농업지대로서의 만주 개척에 큰 공헌을 할 자료를 선물 삼아 경성으로 돌아와 현재 같은 연구실에서 마무리 연구를 이어 가고 있는데, 그 채집된 재료에는 말라리아 모기, 유명한 만주 파리, 벼룩, 진드기, 쇠파리, 이 등이 있다.\" / \"경성제대 위생학연구실에서 미즈시마 교수는 다음과 같이 말한다. '민족위생학이라는 것은 그 나라 민족의 자연 증가상 가장 필요한 국책적 학문입니다. 저의 이번 만주 여행은 이런 취지에서 다녀온 것입니다. 관동청의 지원을 받아 과거 30여 년간 만주에서 활약하는 우리 일본 민족의 평균수명을 조사해 보았는데 오히려 한반도보다 훨씬 좋았습니다.'\")",
+      "storytelling_hook": "북만주 '동양 유일 쇠파리 연구소'에서 모기·진드기·이를 한 보따리 채집해 연건동 실험실로 돌아온 기생충학자 고바야시 교수와, 위생학연구실 책상에서 만주와 조선의 평균수명·결핵 통계를 비교하던 미즈시마 교수의 인터뷰를 대만 신문이 받아 실은 장면은 경성–만주–대만을 잇던 제국 의학 네트워크의 실상을 생생히 증언한다.",
+      "korean_research_status": "unintroduced_in_kr_daehan_studies",
+      "source_title": "行け大陸へ\"国策医学が叫ぶ : 満洲移民の寿命は内鮮農民より長い : 貴重な資料得て城大二博士帰る (『台湾日日新報』, 1939年9月14日)",
+      "source_institution": "台湾日日新報 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장, ID 0100366470)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100366470/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사 (고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "3기 경성제대 의학부 북관 미생물·세균학교실(keijo_med_north_lab)과 북서 위생학실습동(keijo_med_north_west) 구역에 배치한다. 시가 기요시·이와이 세이시로 등 기존 3기 의학부 인물 기록과 연결해 1939년 전시 체제기 연건동 의학부 연구실이 '민족위생학·대륙 국책의학' 거점으로 재편되던 현장을 보여준다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_tainichi_193909_keijo_manchuria_flies.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_north_lab",
+          "building_name": "경성제대 의학부 북관 (병리·법의·세균학교실 3익동)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            209.67,
+            -335.17
+          ],
+          "ground_y": 36.0,
+          "height": 12.4
+        },
+        {
+          "building_id": "keijo_med_north_west",
+          "building_name": "의학부 북서 해부·위생실습동",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            162.0,
+            -326.5
+          ],
+          "ground_y": 37.82,
+          "height": 8.6
+        }
+      ]
+    },
+    {
+      "record_id": "jp_news_keijo_193802_keijo_univ_chosenology",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "media_type": "text_primary_source",
+      "reality_type": "real",
+      "title": "京城帝大の再出発 : 建学の本義に帰り愈よ\"朝鮮学\"を創建 (경성일보 1938.2.23: 의학부·법문학부 학도의 타성 비판과 '조선학' 의무과목화·이공학부 신설 보도)",
+      "date_or_period": "1938-02-23 (昭和13年 2月 23日)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관 · 법문학부 · 부속의원 캠퍼스",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_univ_law_lit",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1938년 2월 23일자 『경성일보』에 실린 「京城帝大の再出発」 기사는 전시체제 전환기 경성제국대학(의학부·법문학부) 학원 내 풍속과 학풍을 강하게 비판하며 총독부 학무국이 추진한 개편안을 보도한다. 기사는 당시 경성제대 학도들이 \"의학부와 법문학부를 막론하고(医学、法文学部を通じ)\" 일본 본토 제국대학과 구미 학계만 추종할 뿐 조선 현지의 고유한 사상(事象)에는 전혀 관심이나 매력을 느끼지 못하고 있다고 꼬집는다. 이에 총독부 학무국은 이공학부(장래 40강좌) 신설을 준비하는 한편, 기존 '임의과'에 머물렀던 조선 관계 강의를 의학부와 법문학부 모두의 의무 이수 과목으로 격상해 \"조선학(朝鮮学)\"을 창건하겠다는 방침을 밝혔다.",
+      "visual_description": "고베대학 부속도서관 신문기사문고(0100364645, 교육 제58권 기사번호 100) 2면 스캔 이미지를 ego-browser로 직접 열람 확인. 1면 스크랩 상단 도장에 '京城日報 / 13. 2. 23'(쇼와 13년 2월 23일)이 명확히 날인되어 있어 DB 메타데이터(1938-02-23)와 일치하며, '京城帝大の再出発' 대형 가로 제목 아래 '建學の本義に帰り 愈よ\"朝鮮學\"を創建 / 惰眠を衝く學務局の英斷' 세로 본제목과 '將來は四十講座 理工學部の準備進む' 소제목이 실려 있다. 고베대학 원문 텍스트상 누락 사진란은 '[校正註：該当写真　なし]'로 표기되어 있다.",
+      "key_excerpt_or_fact": "원문 발췌(1938년 2월 23일 『京城日報』): 「現城大學園内の精神や空気にはこれが微塵も含まれて居らず内地の帝大學園に追從或は歐米依存の域を脫せず若き學徒は醫學、法文學部を通じ半島研究熱が全くなく半島獨特の事象に魅力すら感じていない學徒もある有様で…學務局では本腰になり『朝鮮學』を城大學閥即ち醫學、法文學部の必須科目に加え朝鮮に關する限りそのエキスパートは城大學園にありの自信を確立」(한국어 직역: \"현 성대 학원 안의 정신과 공기에는 이것이 티끌만큼도 포함되어 있지 않아, 내지의 제대학원에 추종하거나 구미 의존의 영역을 벗어나지 못하고 젊은 학도들은 의학·법문학부를 통틀어 반도 연구열이 전혀 없으며 반도 독특한 사상에 매력조차 느끼지 못하는 학도도 있는 형편이어서… 학무국에서는 본격적으로 나서 '조선학'을 성대 학벌 즉 의학·법문학부의 의무 이수 과목에 더해 조선에 관한 한 그 전문가는 성대학원에 있다는 자신감을 확립하려 한다.\")",
+      "storytelling_hook": "1938년 경성제대 의학부와 법문학부 학생들이 도쿄·구미만 바라보며 정작 조선 현지의 질병과 문화를 외면하자 총독부 학무국이 '조선학 의무과목' 카드까지 꺼내 든 식민지 아카데미의 아이러니.",
+      "cultural_content_application": "3기(1924–1945) 연건동 의학부와 동숭동 법문학부 캠퍼스의 지성사·학원 풍속을 대비하는 스토리 카드로 활용한다. 기존 스기하라 노리유키 약리학(조선 한약 연구)이나 마쓰쓰키 교수의 학생생활 보고서 등 경성제대 내부 사료와 맞물려 '국책·식민지 대학의 학풍 갈등'을 입체적으로 조명할 수 있다.",
+      "korean_research_status": "unintroduced_in_kr — 경성제대 이공학부 신설 배경은 일부 교육사 연구에 다루어지나, 1938년 2월 23일 『경성일보』가 의학부 학생들까지 포함해 '도쿄·구미 추종과 반도 연구 무관심'을 신랄히 비판하며 조선학 의무과목화를 보도한 본 원문 기사는 국내 의학사·대학사 서술에 거의 인용되지 않았다.",
+      "media_format_or_resolution": "원판 신문 스크랩 2매 디지털화(고베대 IIIF Mirador 열람 전용, 1938-02-23 京城日報 교육 58-100)",
+      "local_media_file": "external_stream_only",
+      "source_title": "京城帝大の再出発 : 建学の本義に帰り愈よ\"朝鮮学\"を創建 : 惰眠を衝く学務局の英断 (『京城日報』 1938年2月23日)",
+      "source_institution": "京城日報 / 고베대학 부속도서관 디지털아카이브 신문기사문고 (神戸大学経済経営研究所 소장)",
+      "source_url": "https://da.lib.kobe-u.ac.jp/da/np/0100364645/",
+      "verification_method": "ego_browser_direct",
+      "rights_and_usage": "저작권 보호기간 만료 근대 신문기사(고베대학 신문기사문고 공개 번각 텍스트 인용·요약; 원판 스크랩 이미지 2차 이용 시 고베대학 사전 신청 필요)",
+      "map_alignment_notes": "3기 경성제국대학 의과대학행정관(keijo_med_main, 의학부 본관)·동숭동 법문학부 본관(keijo_univ_law_lit)·부속의원 본관(daehan_main)을 잇는 대학로·연건동 캠퍼스 축선에 배치한다.",
+      "relative_card_path": "japan/newspaper_articles/jp_news_keijo_193802_keijo_univ_chosenology.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_univ_law_lit",
+          "building_name": "경성제국대학 법문학부 · 중앙도서관 (帝國大學, 1928~1931)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            352.0,
+            -207.17
+          ],
+          "ground_y": 36.79,
+          "height": 13.2
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    }
+  ]
+}

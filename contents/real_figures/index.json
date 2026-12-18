@@ -1,0 +1,914 @@
+{
+  "category": "real_figure",
+  "title": "실재인물",
+  "description": "건립·설계·운영 주체, 근현대 의사·의학자, 입원·치료·활동 역사 인물",
+  "count": 14,
+  "items": [
+    {
+      "record_id": "fig_king_jeongjo",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "정조 (正祖) — 경모궁 영건과 함춘원 정비",
+      "date_or_period": "1776년 4월~8월 (경모궁 개축·어필 현판) / 1780년 외장 축조",
+      "era_ids": [
+        0
+      ],
+      "spatial_anchor": "경모궁지 · 함춘원 · 함춘문",
+      "target_building_ids": [
+        "hamchunmun",
+        "yonghuijeon_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선 제22대 국왕 정조는 즉위년인 1776년 동부 숭교방(현 종로구 연건동 서울대학교병원 내) 함춘원 일대에 있던 아버지 장헌세자(사도세자)의 사당 수은묘를 대대적으로 개축하도록 도감을 설치했다. 1776년 4월 착공해 8월에 완공한 뒤 사당 이름을 경모궁으로 격상하고 정조가 직접 현판 글씨를 썼으며, 같은 해 악기도감을 두어 제례 악기를 갖추게 하고 1780년에는 궁의 외장을 쌓았다. 1899년 장조의 위패가 종묘로 옮겨지고 일제강점기 병원·대학 시설이 들어서며 전각 대부분이 훼철되었으나, 정문 격인 함춘문이 현재 서울대학교병원 구내에 남아 있다.",
+      "key_excerpt_or_fact": "1764년(영조 40) 여름 동부 숭교방(현재 종로구 연건동 서울대학교병원 내)에 옮겨 수은묘(垂恩廟)라 하였고, 1776년(정조 즉위년) 4월 개축 공역을 시작해 8월 완공 후 경모궁이라 하고 정조가 현판 글씨를 썼다.",
+      "source_title": "경모궁 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0002406",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "0기(조선 함춘원·경모궁) 전사 레이어 및 1~2기 영희전(구 경모궁 북측 능선 yonghuijeon_main)·함춘문(hamchunmun) 축선에 배치해, 병원 건립 이전 왕실 사당·후원 공간의 층위를 설명하는 기점 핀으로 정합한다. (인물 활동 시기는 0기 조선 정조대이며, 3D 뷰어에서는 1~2기 영희전·함춘문 유구 좌표를 대리 정합 기준으로 참조)",
+      "relative_card_path": "real_figures/fig_king_jeongjo.md",
+      "resolved_anchors": [
+        {
+          "building_id": "hamchunmun",
+          "building_name": "함춘문 (경모궁지 정문)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            81.07,
+            -227.29
+          ],
+          "ground_y": 41.02,
+          "height": 4.63
+        },
+        {
+          "building_id": "yonghuijeon_main",
+          "building_name": "영희전 정전 (永禧殿, 구 경모궁 북측 능선)",
+          "building_eras": [
+            1,
+            2
+          ],
+          "center_xz": [
+            36.0,
+            -226.0
+          ],
+          "ground_y": 42.02,
+          "height": 8.0
+        }
+      ]
+    },
+    {
+      "record_id": "fig_emperor_gojong",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "고종 (高宗) — 칙령 제9호 대한의원 관제 반포",
+      "date_or_period": "1907년 3월 10일 (광무 11년 대한의원관제 반포)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 (함춘원 마두산 언덕)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "대한제국 고종 황제는 1885년 광혜원·제중원과 1899년 관립 의학교·내부병원(광제원)에 이어, 1907년(광무 11년) 3월 10일 칙령 제9호로 대한의원관제를 반포하여 광제원·의학교 부속병원·대한적십자병원을 통합한 의정부 직속 대한의원을 설립했다. 새로 조성된 부지는 창경궁 외원이던 함춘원의 마두산(마등산) 언덕 약 4만 9백여 평(134,970㎡)으로, 치료부·교육부·위생부(1907년 12월 개정 관제에서 의육부·위생시험부 등으로 개편) 3부 체제를 규정했다. 다만 을사조약 이후 통감부의 개입 아래 외국인 임용 조항이 신설되어 실제 운영과 건축 과정은 일제의 통제력이 강하게 작용했다.",
+      "key_excerpt_or_fact": "1907년 3월 10일 칙령 제9호로 광제원 및 의학교 관제를 폐지하고 의정부 직할 대한의원 관제를 반포하였으며, 함춘원 마두산 언덕 13만 4,970㎡ 부지에 본관과 병동 신축을 진행했다.",
+      "source_title": "구 대한의원 본관 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0005688",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "1기(1908 창건) 대한의원 본관(daehan_main) 정면 남측 광장 시점에 핀을 두고, 1907년 칙령 반포와 1908년 준공 본관·6개 병동 배치의 제도적 출발점을 안내한다.",
+      "relative_card_path": "real_figures/fig_emperor_gojong.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "fig_emperor_sunjong",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "순종 (純宗) — 대한의원 의료진 접견 및 개원 칙서 친림",
+      "date_or_period": "1908년 4월 29일(접견) · 1908년 10월 24일(개원 친림)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 (현 서울대학교병원 의학박물관)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "대한제국 제2대 황제 순종은 고종이 착수한 대한의원 설립 사업을 이어받아 1908년 대한의원 개원 과정을 주관했다. 《순종실록》에 따르면 1908년 4월 29일 연경당에서 대한의원장 사토 스스무(佐藤進), 대한의원 의관 스즈키 켄노스케 등을 접견하고 오찬을 하사했으며, 같은 해 10월 24일 대한의원 개원식에 친림하여 개원 칙서를 반포했다.",
+      "key_excerpt_or_fact": "《순종실록》 2권(순종 1년 4월 29일 양력 1번째 기사): \"대한의원장(大韓醫院長) 사토 스스무〔佐藤進〕... 대한의원 의관(大韓醫院醫官) 스즈키 켄노스케〔鈴木謙之助〕... 를 연경당(演慶堂)에서 접견(接見)하고, 이어 오찬(午餐)을 하사하였다.\"",
+      "source_title": "순종실록 2권, 순종 1년(1908) 4월 29일 양력 1번째기사 「대한 의원장 사토 스스무, 후지타 쓰구아키 등을 접견하다」",
+      "source_institution": "국사편찬위원회 조선왕조실록",
+      "source_url": "https://sillok.history.go.kr/popup/print.do?id=kzb_10104029_001&gubun=all",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(국사편찬위원회 조선왕조실록 DB 공개 원문·국역, 출처 표기 이용)",
+      "map_alignment_notes": "1기(1908) 대한의원 본관(daehan_main) 정면 현관 핀에 정합하며, 개원 칙서 사건 항목(story_daehan_opening_edict) 및 1908-10-25 황성신문 기사와 연계한다.",
+      "relative_card_path": "real_figures/fig_emperor_sunjong.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "fig_yabashi_kenkichi",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "야바시 겐키치 (矢橋賢吉) — 탁지부 건축소 촉탁·대한의원 본관 설계 관여",
+      "date_or_period": "1906년~1908년 (대한의원 부지 정지 및 본관·병실 건축공사)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 및 초기 병동군",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "야바시 겐키치(矢橋賢吉)는 일본 대장성 대신관방 영선과 기사 겸 대장성 임시건축부 제1과장으로 재직하면서, 대한제국 탁지부 건축소 촉탁 지위를 겸해 대한의원 건축계획과 공사 감독에 관여한 기술 관료다. 문화재청 실측조사보고서(2002)와 대한의사학회 학술논문(이규철, 2016)은 탁지부 건축소 창설 초기 그가 촉탁으로서 1906년 부지지균공사 및 1907~1908년 본관·병실·부속건물 공사에 핵심적 영향을 미쳤음을 확인한다. 붉은 벽돌 조적과 화강암 장식, 중앙 네오바로크풍 시계탑을 결합한 일본식 절충주의 관아 건축 양식이 본관 입면과 구조에 반영되었다.",
+      "key_excerpt_or_fact": "야바시 켄키치는 일본 대장성 대신관방 영선과기사 겸 대장성 임시건축부 제1과장으로서 탁지부 건축소 촉탁 지위를 갖고 1906년 부지지균공사 및 1907년 본관·병실·부속 공사의 감독관 역할을 맡은 것으로 분석된다.",
+      "source_title": "대한의원 본관의 건축 과정과 건축 계획적 특성 (Korean J Med Hist 2016; 25(1): 1-40)",
+      "source_institution": "대한의사학회 (의사학)",
+      "source_url": "https://www.medhist.or.kr/journal/view.php?doi=10.13081/kjmh.2016.25.1",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "CC BY-NC 3.0 (비영리 목적 출처 명시 후 이용 가능, 대한의사학회)",
+      "map_alignment_notes": "1기 대한의원 본관(daehan_main) 시계탑 정면 입면 및 좌우 대칭 6개 병동(ward_w1·ward_e1 등) 조감 시점에 배치해 탁지부 건축소 설계 도면과 3D 실측 모델의 건축 계획적 특징을 대조한다.",
+      "relative_card_path": "real_figures/fig_yabashi_kenkichi.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "fig_sato_susumu",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "사토 스스무 (佐藤進) — 대한의원 창설준비위원장·초대 원장",
+      "date_or_period": "1906년 6월~1909년 초 (창설위원장·고문·초대 원장)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 및 초기 캠퍼스 전역",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_w1"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "사토 스스무(佐藤進, 1845~1921)는 1874년 독일 베를린 대학에서 의학박사 학위를 받고 일본 준텐도병원장·도쿄제국대학 병원장·육군 군의총감을 지낸 일본인 외과의사다. 동인회 부회장 재임 중 이토 히로부미의 요청으로 1906년 6월 실무 총책에 임명되어 7월 부임한 뒤, 일본인으로 구성된 대한의원 창설위원회를 이끌며 부지 설정·예산 책정·관제 마련을 총괄했다. 1907년에는 고문으로서 실질적 운영을 주도했고, 1908년부터 1909년 초까지는 대한의원 원장으로 재임하며 개원 초기 조직을 구축했다.",
+      "key_excerpt_or_fact": "1906년 6월 대한의원 창설 실무 총책에 임명되어 7월 부임해 창설위원회를 이끌었고, 1907년 고문을 거쳐 1908년부터 1909년 초까지 대한의원 원장으로 재임했다.",
+      "source_title": "이토 히로부미의 병원, '대한의원'을 아십니까? [근대 의료의 풍경·53]",
+      "source_institution": "프레시안 (집필: 황상익 서울대학교 의과대학 교수)",
+      "source_url": "https://www.pressian.com/pages/articles/65358",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "저작권 보호 기사 (사실 요약 및 서지 인용만 수록)",
+      "map_alignment_notes": "1기(1908) 대한의원 본관(daehan_main)·약국(pharm_1908)·초기 병실(ward_w1)을 조망하는 개원 당시 배치도 위에 연결해, 통감부 주도 의료 기관 통폐합의 행정 책임자 맥락을 표시한다.",
+      "relative_card_path": "real_figures/fig_sato_susumu.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "fig_ji_seokyeong",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "지석영 (池錫永) — 관립의학교 교장·대한의원 의육부 학감",
+      "date_or_period": "1899년~1910년 (관립의학교 교장 및 1907~1910 대한의원 의육부 학감)",
+      "era_ids": [
+        1,
+        4,
+        5
+      ],
+      "spatial_anchor": "대한의원 본관 2층 의육부 강의실 및 본관 앞 동상 터",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "송촌 지석영(池錫永, 1855~1935)은 1879년 우두법을 배워 국내에 공개 종두를 시작하고 『우두신설』(1885)을 저술한 근대 의료·국어학 선구자다. 1899년 학부대신에게 건의해 설립된 관립 의학교의 초대 교장을 맡아 근대 의사를 양성했고, 1907년 의학교가 대한의원 의육부로 개편되자 학감에 취임해 1910년 사직할 때까지 총 11년간 의학교육에 힘썼다. 현재 대한의원 본관(시계탑) 앞 정원에는 1987년 건립된 지석영 동상이 자리하고 있다.",
+      "key_excerpt_or_fact": "1899년 관립 의학교 초대 교장으로 임명되었으며, 1907년 의학교가 폐지되고 대한의원 의육부(大韓醫院醫育部)로 개편됨과 함께 학감에 취임하여 1910년 사직할 때까지 11년간 의학교육에 헌신했다.",
+      "source_title": "지석영 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0054254",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "1기 대한의원 본관(daehan_main) 2층 강의실(당시 부속 의육부 교육 공간)과 4~5기 본관 남측 앞마당(1987년 지석영 동상 위치)을 이중 시대 핀으로 연결한다.",
+      "relative_card_path": "real_figures/fig_ji_seokyeong.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "fig_sim_hoseop",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "심호섭 (沈浩燮) — 총독부의원 조수·경성의전 교장·초대 서울의대 학장",
+      "date_or_period": "1913년~1918년 (총독부의원·경성의전) / 1945년~1947년 (경성의전 교장·서울의대 초대 학장)",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "조선총독부의원 · 경성의학전문학교 교사 · 국립서울의대 본관",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "심호섭(沈浩燮, 1890~1973)은 1913년 3월 조선총독부의원 부속의학교(의학강습소)를 제3회로 졸업한 뒤 모교 병원 조수로 근무하며 초기 한국인 임상 의학자로 활동했다. 1916년 기관이 경성의학전문학교로 개편되자 임상부 지도를 맡았으며, 이후 도쿄제국대학 의학박사(1925)와 세브란스의전 내과학교실 주임교수를 거쳤다. 해방 직후인 1945년 10월 경성의학전문학교 교장에 올랐고, 1946년 경성대학 의학부와 경성의전이 통합된 국립서울대학교 의과대학 초대 학장(1946~1947.10)으로 재임하며 해방 후 의학교육 체제를 정립했다.",
+      "key_excerpt_or_fact": "1913년 3월 조선총독부 부속의학교 제3회 졸업생으로 모교 병원 조수로 일하다 1916년 경성의학전문학교 개편 후 임상부 지도를 맡았고, 1945년 10월 경성의전 교장, 1946년 국립서울대학교 의과대학 초대 학장에 취임했다.",
+      "source_title": "심호섭 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0033972",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "2기 조선총독부의원 본관(daehan_main)과 연건동 28번지 남동측 경성의학전문학교 본교사(keijo_med_1916_old), 3~4기 의과대학 행정관(keijo_med_main)을 잇는 교육사 동선으로 정합한다.",
+      "relative_card_path": "real_figures/fig_sim_hoseop.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "fig_paik_inje",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "백인제 (白麟濟) — 조선총독부의원 외과·경성의학전문학교 외과 교수",
+      "date_or_period": "1916년~1941년 (경성의전 수학·총독부의원 외과·경성의전 교수) / 1946년 서울의대 외과 주임교수",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "조선총독부의원 외과 · 서쪽 날개채 수술실/임상강의실 · 경성의학전문학교",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "keijo_med_1916_old"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "백인제(白麟濟, 1898~1950)는 1916년 연건동 경성의학전문학교에 입학해 1919년 3·1운동 참여로 6개월 투옥·퇴학을 겪은 뒤 1921년 복교·졸업했다. 졸업 후 조선총독부의원 부수(副手)로 근무를 시작해 1923년 의사면허를 취득하고 총독부의원 외과에서 임상 수련을 쌓았으며, 1928년 도쿄제국대학 의학박사 취득과 함께 경성의학전문학교 교수로 임명되어 1941년까지 한국 외과학 교육과 연구를 이끌었다. 1941년 백외과(현 백병원)를 개원했고, 해방 후 1946년 10월 국립서울대학교 의과대학 외과 주임교수와 1947년 대한외과학회 초대 회장을 역임했다.",
+      "key_excerpt_or_fact": "1916년 경성의학전문학교에 입학해 1921년 졸업 후 총독부의원 부수 및 조선총독부의원 외과에서 근무했고, 1928년 경성의학전문학교 교수로 임명되었으며 1946년 10월 국립서울대학교 의과대학 외과 주임교수를 맡았다.",
+      "source_title": "백인제 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0022289",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "2기 조선총독부의원 본관(daehan_main)·서쪽 날개채(annex_west, 수술실·계단식 임상강의실)와 연건동 경성의학전문학교 본교사(keijo_med_1916_old)에 정합해 3·1운동 참여 학생에서 외과 교수로 이어진 궤적을 표시한다.",
+      "relative_card_path": "real_figures/fig_paik_inje.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        }
+      ]
+    },
+    {
+      "record_id": "fig_yun_ilseon",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "윤일선 (尹日善) — 경성제국대학 의학부 최초 한국인 병리학 조교수",
+      "date_or_period": "1927년~1929년 (경성제대 의학부 병리학교실 조수·조교수) / 1945년~1961년 (경성대 의학부장·서울대 총장)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관 및 북관 병리학교실",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_north_lab"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "동호 윤일선(尹日善, 1896~1987)은 일본 교토제국대학 의학부와 대학원에서 병리학을 전공한 뒤, 1927년 연건동 경성제국대학 의학부 병리학교실 조수를 거쳐 1928년 한국인 최초로 경성제국대학 의학부 조교수로 취임했다. 1929년 교토제국대학에서 면역체·호르몬·아나필락시스 관련 논문으로 병리학 박사 학위를 받고 세브란스의전으로 옮겨 기초의학 연구의 기틀을 세웠다. 광복 후에는 경성대학 교수 겸 의학부장을 거쳐 서울대학교 대학원장·부총장 및 제6대 서울대학교 총장(1956~1961)을 역임했다.",
+      "key_excerpt_or_fact": "1927년 경성제국대학 의학부 병리학 교실의 조수가 되었으며, 1928년에는 조교수로 취임하였다. 광복 후 경성대학 의학부장을 거쳐 서울대학교 제6대 총장을 지냈다.",
+      "source_title": "윤일선 전거 레코드 (AR-2015-00006) - 서울대학교 기록관",
+      "source_institution": "서울대학교 기록관",
+      "source_url": "https://archives.snu.ac.kr/DAS/H/H6/2/H6_2_02_P01.do?p_aridx=79&p_arnumber=AR-2015-00006",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "대학 아카이브 공개 전거 자료 (출처 표기 및 요약 수록)",
+      "map_alignment_notes": "3기(1924~1945) 경성제국대학 의학부 본관(keijo_med_main)과 병리·법의·세균학교실이 자리한 북관(keijo_med_north_lab)에 직접 핀을 배치한다.",
+      "relative_card_path": "real_figures/fig_yun_ilseon.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_med_north_lab",
+          "building_name": "경성제대 의학부 북관 (병리·법의·세균학교실 3익동)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            209.67,
+            -335.17
+          ],
+          "ground_y": 36.0,
+          "height": 12.4
+        }
+      ]
+    },
+    {
+      "record_id": "fig_chang_keeryo",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "장기려 (張起呂) — 경성의학전문학교 수석 졸업·외과학교실 조수 및 강사",
+      "date_or_period": "1928년~1940년 (경성의전 입학·1932년 수석 졸업·외과학교실 조수/강사) / 1953년 서울의대 교수",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성의학전문학교 교사 및 동남 외래진료동",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "outpatient_rc_1932",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "성산 장기려(張起呂, 1911~1995)는 1928년 경성의학전문학교에 입학해 1932년 수석으로 졸업한 뒤, 경성의전 외과학교실 조수로 들어가 백인제 교수의 제자로 외과 수련을 받았다. 1938년 경성의전 외과학 강사로 재직하다 1940년 평양 기휼병원 외과 과장으로 옮겼으며, 경성의전 부속병원 시절에는 척추결핵으로 입원한 이광수의 주치의를 맡았다. 1943년 간암 설상절제수술과 1959년 국내 최초 간 대량절제수술에 성공했고, 1953년 서울대학교 의과대학 외과학 교수를 역임했다.",
+      "key_excerpt_or_fact": "1928년 경성의학전문학교에 입학해 1932년 수석으로 졸업한 뒤 외과학교실 조수로 백인제 교수의 제자가 되었으며, 1938년 경성의전 외과학 강사와 1953년 서울대학교 의과대학 외과학 교수를 역임했다.",
+      "source_title": "장기려 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0048330",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "3기 연건동 경성의학전문학교 구교사(keijo_med_1916_old)와 1932년 완공 동남 외래진료동(outpatient_rc_1932)에 배치하고, 백인제(fig_paik_inje)와 사제 계보로 연결한다.",
+      "relative_card_path": "real_figures/fig_chang_keeryo.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "outpatient_rc_1932",
+          "building_name": "부속의원 동남 신관 · 경성의전 외래진료동 (1932 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            120.25,
+            45.15
+          ],
+          "ground_y": 42.21,
+          "height": 11.4
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "fig_bang_jeonghwan",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "방정환 (方定煥) — 경성제국대학 의학부 부속의원 입원 및 서거",
+      "date_or_period": "1931년 7월 17일 입원 ~ 1931년 7월 23일 오후 6시 45분 서거",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 부속의원 (연건동 병동)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "ward_w1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "소파 방정환(方定煥, 1899~1931)은 천도교소년회와 색동회를 조직해 어린이날을 제정하고 잡지 『어린이』를 창간한 아동문학가이자 소년운동가다. 1931년 7월 17일 지병인 신장염과 고혈압이 악화되어 연건동 경성제국대학 의학부 부속병원에 입원해 치료를 받았다. 입원 엿새 만인 1931년 7월 23일 오후 6시 45분 '어린이를 두고 가니 잘 부탁하오'라는 유언을 남기고 만 31세로 이곳에서 생을 마감했다.",
+      "key_excerpt_or_fact": "1931년 7월 17일 지병인 신장염과 고혈압이 악화되어 경성제국대학 부속병원에 입원하였고, 1931년 7월 23일 오후 6시 45분 '어린이를 두고 가니 잘 부탁하오'라는 유언을 남기고 만 31세로 마감했다.",
+      "source_title": "방정환 연보 - 방정환연구소",
+      "source_institution": "방정환연구소",
+      "source_url": "http://www.bjhri.org/html/sub04_01.asp",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 공개 연보 자료 (사실 요약 및 출처 명시)",
+      "map_alignment_notes": "3기(1924~1945) 경성제국대학 부속의원 본관(daehan_main)·구 외래진료소(outpatient_1924)·입원 병동 구역(ward_w1 일대)에 1931년 7월 역사 사건 핀으로 정합한다. (원사료별 임종 시각 표기 차이: 방정환연구소 연보는 오후 6시 45분, 1931-07-25 조선일보는 밤 8시 50분으로 기록)",
+      "relative_card_path": "real_figures/fig_bang_jeonghwan.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "fig_ahn_changho",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "안창호 (安昌浩) — 경성제국대학 의학부 부속의원 입원 및 순국",
+      "date_or_period": "1937년 12월 병보석 입원 ~ 1938년 3월 10일 서거",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 부속의원 (연건동 병동)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1",
+        "morgue_1916"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "독립운동가 도산 안창호(1878~1938)는 1937년 수양동우회 사건으로 체포되어 서대문형무소에 수감되었다가 같은 해 12월 병보석으로 출감해 경성제국대학 의학부 부속의원에 입원했다. 고문 후유증과 간경화·폐렴 등 합병증이 악화되어 1938년 3월 10일 경성제국대학 부속병원에서 서거했다.",
+      "key_excerpt_or_fact": "한국민족문화대백과사전 「안창호」: 서울로 압송된 뒤 두 차례 투옥 끝에 1937년 12월 병보석으로 석방되어 경성제국대학 부속병원에서 치료받던 중 1938년 3월 10일 서거.",
+      "source_title": "한국민족문화대백과사전 「안창호(安昌浩)」",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0035050",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "한국학중앙연구원 한국민족문화대백과사전 공개 항목(출처 표기·사실 요약 수록)",
+      "map_alignment_notes": "3기(1924~1945) 경성제대 부속의원 본관 및 내과 병동·시실 일곽(daehan_main, ward_w1, ward_e1, morgue_1916) 구역 핀으로 정합하며, 1938-03-11 조선일보 부고 기사(news_chosun_193803_ahnchangho)와 교차 연결한다.",
+      "relative_card_path": "real_figures/fig_ahn_changho.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "morgue_1916",
+          "building_name": "시실 (屍室 · 영안실)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -193.0,
+            -137.25
+          ],
+          "ground_y": 37.87,
+          "height": 5.0
+        }
+      ]
+    },
+    {
+      "record_id": "fig_myung_juwan",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "명주완 (明柱完) — 경성대학·국립서울의대 부속 제1병원 초대 병원장",
+      "date_or_period": "1930년~1937년 (경성제대 의학부 졸업·신경정신과 연구) / 1945년~1947년 3월 (부속병원 초대원장)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 · 국립서울대학교 의과대학 부속 제1병원 본관",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "일성 명주완(明柱完, 1905~1982)은 1930년 경성제국대학 의학부를 졸업하고 약리학과 신경정신과학교실에서 연구를 수행했다. 1945년 광복과 함께 경성대학 의학부 신경정신과학교실 초대 주임교수 겸 부속병원 초대 원장에 취임했고, 1946년 10월 국립서울대학교 개편 이후에도 연건동 제1부속병원 초대 원장으로 1947년 3월까지 병원 인수와 운영 정상화를 맡았다. 이후 1956년 서울대학교 의과대학 학장과 1959년 서울대학교 보건대학원 초대 원장을 역임하며 전후 의과대학 재건을 이끌었다.",
+      "key_excerpt_or_fact": "1930년 경성제국대학 의학부를 졸업했고, 1945년 경성대학 의학부 부속병원 초대 원장에 취임해 1946년 10월 국립서울대학교 개편 후에도 1947년 3월까지 초대 병원장 직책을 맡았다.",
+      "source_title": "명주완 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0018390",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물 (공공누리 이용 조건 준수, 출처 표기)",
+      "map_alignment_notes": "3기 말~해방기 전환 시점의 대한의원 본관(daehan_main, 구 제1부속병원 본관)과 의과대학 행정관(keijo_med_main)에 정합해 경성제대 부속의원에서 서울대학교병원으로의 계승을 보여준다.",
+      "relative_card_path": "real_figures/fig_myung_juwan.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "fig_lyuh_woonhyung",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "여운형 (呂運亨) — 혜화동 피격 후 서울대학교 의과대학 부속병원 이송·절명",
+      "date_or_period": "1947년 7월 19일 오후 1시 15분 (혜화동 로터리 피격 및 대학병원 이송·절명)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "국립서울대학교 의과대학 부속병원 외과 중앙수술실",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_hosp_surg_1930",
+        "outpatient_1924"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "몽양 여운형(呂運亨, 1886~1947)은 조선건국동맹과 조선건국준비위원회를 이끈 독립운동가이자 해방정국 정치지도자다. 1947년 7월 19일 오후 1시 15분경 서울 혜화동 우편국 앞 로터리 부근에서 자동차로 이동하던 중 괴한의 권총에 두 발을 맞았다. 당시 보도(1947년 7월 20일자 서울신문)에 따르면 피격 직후 자동차로 인근 서울대학교 의과대학 부속병원(대학병원)으로 긴급 이송되었으나 1분 만에 절명했고, 시신은 대학병원 외과 중앙수술실에 안치되었다.",
+      "key_excerpt_or_fact": "1947년 7월 20일자 서울신문 보도: '이에 자동차로 급거 대학병원으로 향하였으나 1분 후에 절명하였으며 시체는 대학병원 외과 중앙수술실에 안치하고 있다.'",
+      "source_title": "1947. 7. 20 서울신문 / 여운형 혜화로터리에서 피격 절명",
+      "source_institution": "몽양여운형기념사업회 자료실 (원출처: 서울신문 1947.7.20)",
+      "source_url": "http://www.mongyang.org/default/mp3/mp3_sub4.php?com_board_basic=read_form&&com_board_search_code=&com_board_search_value1=&com_board_search_value2=&com_board_page=&&com_board_id=7&&com_board_idx=31",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기념사업회 공개 신문 사료 전재 (서지 및 핵심 사실 인용)",
+      "map_alignment_notes": "1947년 당시 물리적 병원 배치는 3기(경성제대 부속의원) 건물군이 유지되던 시기이므로, 본관(daehan_main)·구 외래진료소(outpatient_1924)·부속의원 수술실(keijo_hosp_surg_1930) 축선에 배치하고 북측 혜화동 로터리 방향 진입 동선을 메모로 표기한다.",
+      "relative_card_path": "real_figures/fig_lyuh_woonhyung.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_hosp_surg_1930",
+          "building_name": "경성제대 부속의원 수술실 · 외과처치병동 (手術室)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -57.5,
+            -21.1
+          ],
+          "ground_y": 46.9,
+          "height": 10.4
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    }
+  ]
+}

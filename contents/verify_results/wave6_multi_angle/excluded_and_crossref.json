@@ -1,0 +1,65 @@
+{
+  "false_positives_excluded": [
+    {
+      "label": "창경원 명정전 뒤 적벽돌 탑 엽서군 (후쿠오카 53982 · 하버드 창경원 엽서 다수)",
+      "reason": "명정전 배후 붉은 벽돌 탑상 건물은 대한의원이 아니라 1911년 건립·1992년 철거된 창경궁 내 장서각(藏書閣)으로 육안·방위 판별됨",
+      "action": "배제 (대한의원 3D 정합 오용 방지)"
+    },
+    {
+      "label": "위키미디어 朝鮮総督府医院２.jpg · ３.jpg",
+      "reason": "정면 현판 고배율 판독 결과 '診療分室'(1920년 경성 시내 진료분실)로 확인되어 연건동 본원이 아님",
+      "action": "배제 (연건동 본원 건물 목록 혼입 방지)"
+    }
+  ],
+  "mirrored_prints_flagged": [
+    {
+      "label": "일문연 CHO 39-4-6 (390109, Wave 5 기수록) · 39-7-9 (390196)",
+      "reason": "제판 과정에서 좌우가 반전 인쇄된 판본 (시계탑·날개채 좌우 반전)",
+      "action": "3D 카메라 역산 시 좌우 반전 주의 주석 유지"
+    },
+    {
+      "label": "NDL pid/1448068 코마 21 · 국가유산포털 1624760.jpg",
+      "reason": "좌우 반전 인쇄·스캔본으로 확인됨",
+      "action": "Wave 6 신규 확정 목록에서 배제하고 정위치 원본만 수록"
+    },
+    {
+      "label": "기존 로컬 수집 서울역사아카이브 78604 (반전본) → 일문연 47-O-147 정위치 교정",
+      "reason": "국내 유통 반전본 78604의 좌우 정위치 원본이 일문연 47-O-147임을 확인",
+      "action": "Wave 6 jp_media_postcard_nichibun_470147_frontal_scaffold로 정위치 원본 등재"
+    }
+  ],
+  "cross_referenced_existing_urls": [
+    {
+      "label": "준텐도대학 일본의학교육역사관 1908.10.24 대한의원 개원식 본관 현관 대규모 단체사진 (abm00024032.jpg)",
+      "existing_record_id": "jp_story_juntendo_sato_daehan",
+      "source_url": "https://www.juntendo.ac.jp/about/corp/history_ayumi/time/story4.html",
+      "reason": "고유 URL 1:1 원칙 준수를 위해 중복 ID 생성 대신 Wave 2 기존 항목과 교차 참조 연동"
+    }
+  ],
+  "non_public_and_auction_tracking": [
+    {
+      "label": "일본 야후옥션 낙찰 기록 『大韓病院ノ正面』 (aucfree c899974248)",
+      "relation": "연세대 동은의학박물관 『大韓病院ノ背面』과 동일 1908.10.24 낙성식 3매 연작의 정면 짝 엽서",
+      "reference_url": "https://aucfree.com/items/c899974248",
+      "status": "상업 경매 종료 참고 기록 (공공 아카이브 외 자료로 별도 관리)"
+    },
+    {
+      "label": "일본 야후옥션 낙찰 기록 『大韓病院の側面』 (aucfree 212285082)",
+      "relation": "1908.10.24 낙성식 연작의 동측면 짝 엽서",
+      "reference_url": "https://aucfree.com/items/212285082",
+      "status": "상업 경매 종료 참고 기록 (공공 아카이브 외 자료로 별도 관리)"
+    },
+    {
+      "label": "일본 국립역사민속박물관(레키하쿠) H-1181-42-34 (2매) · H-1181-42-108 (3매)",
+      "relation": "Wave 5 미공개 후보 중 H-1181-42-34는 대한민국역사박물관 한박 18906과, H-1181-42-108은 동은의학박물관 배면+야후옥션 정면·측면 3매 연작과 대응함을 확인",
+      "reference_url": "https://khirin-a.rekihaku.ac.jp/rekihaku_photo/H-1181-42-108",
+      "status": "이미지 미공개·복제신청 대상 (Wave 5 추적 유지)"
+    },
+    {
+      "label": "개인 소장 1908년 대한의원 개원식 기념엽서 (박윤호 소장)",
+      "relation": "국내 언론 기사 언급 실물",
+      "reference_url": "미공개 개인 소장",
+      "status": "공개 디지털 원판 URL 미확보"
+    }
+  ]
+}

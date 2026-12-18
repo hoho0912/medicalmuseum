@@ -1,0 +1,31 @@
+{
+  "about": "용량이 커서 저장소에 넣지 않은 원본 파일의 구글 드라이브 링크입니다(계정 unrealmuseum1909, 공유: 링크가 있는 모든 사용자 · 뷰어). files의 열쇠는 viewer/data/excavation_zones.json의 pdfFiles 값과 같고, 뷰어의 발굴조사 상세 창 「보고서 원문」 줄이 url을 읽습니다. url이 비어 있으면 파일 이름과 크기만 보입니다.",
+  "folders": {
+    "대한의원_원본자료": "https://drive.google.com/drive/folders/1TsdAuDgbz_JODt3RDDnqcIsBz2EbF-RE?usp=sharing",
+    "발굴보고서_원문": "https://drive.google.com/drive/folders/1YfpgU_WcewUwzNMLI1XUDiyI8J7L9ooh?usp=sharing",
+    "지도_원본_확정": "https://drive.google.com/drive/folders/19OheG7f4Ba4QDfGhS2iZMNm8Wij2PVkJ?usp=sharing",
+    "지도_원본_검증기록없음": "https://drive.google.com/drive/folders/1_WbaB6lXwytMZ2TtUJaqGEFmx9M3Yp1G?usp=sharing"
+  },
+  "files": {
+    "원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf": {
+      "url": "https://drive.google.com/file/d/1-P6W-riF4KMidMVsPTCQSqy4KJGRi7H1/view?usp=sharing",
+      "bytes": 18393126,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf"
+    },
+    "원문/pdfs/2017_한강_서울대한의원부속병동유적_1.pdf": {
+      "url": "https://drive.google.com/file/d/1tnRSHHy-CsymR_qmFuLEW21SWzjmyHqU/view?usp=sharing",
+      "bytes": 86789462,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2017_한강_서울대한의원부속병동유적_1.pdf"
+    },
+    "원문/pdfs/2017_한강_서울대한의원부속병동유적_2.pdf": {
+      "url": "https://drive.google.com/file/d/1YfP5R5JhpiViPuWSa_JTgiQk4R8jlRj4/view?usp=sharing",
+      "bytes": 53968511,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2017_한강_서울대한의원부속병동유적_2.pdf"
+    },
+    "원문/pdfs/2023_수도문물_서울연건동28-2번지유적.pdf": {
+      "url": "https://drive.google.com/file/d/1m0aS5qeVQUuDUKh5haucpv-TCCC1XO-i/view?usp=sharing",
+      "bytes": 152532931,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2023_수도문물_서울연건동28-2번지유적.pdf"
+    }
+  }
+}

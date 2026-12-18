@@ -1,0 +1,183 @@
+{
+  "audit_metadata": {
+    "auditor_role": "Independent Cultural Archive Auditor (Wave 5)",
+    "audit_date": "2026-12-11",
+    "target_file": "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon/contents_staging_jp_cultural/staged_data.json",
+    "spec_file": "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon/contents_staging_jp_cultural/spec.json",
+    "total_records_audited": 23,
+    "downloads_files_inspected": 17,
+    "ego_browser_taskspace": "audit-wave5",
+    "summary_counts": {
+      "FAIL": 3,
+      "MINOR_FIX": 12,
+      "PASS": 8
+    },
+    "global_checks": {
+      "schema_required_fields_and_enums": "PASS (23/23 conform to spec.json required_fields and enum constraints)",
+      "http_status_and_live_verification": "PASS (23/23 source_url returned HTTP 200 without redirect; 7 dynamic/viewer pages verified in ego-browser; 3 J-STAGE PDFs and 12 NDL IIIF manifests/frames verified directly)",
+      "duplicate_check_vs_combined_126": "PASS_WITH_NOTE (0 duplicate record_id or source_url vs manifest_combined.json 126 items; jp_media_artifact_juntendo_sato_uniform_portrait shares juntendo.ac.jp domain with jp_story_juntendo_sato_daehan but uses distinct URL/portrait; jp_media_map_ggc_hospital_plan_1923 is genuinely distinct pre-1924 state from jp_media_map_ggc_hospital_plan_1924; jp_media_postcard_fukuoka_keijo_120views_14893 bottom-right panel shares a cropped view of the same photo source as seoul_museum_postcard_hosp.jpg but is a distinct 5-panel composite postcard)",
+      "duplicate_check_vs_local_images": "PASS_WITH_NOTE (MD5 and dhash comparisons against contents/japan/media/images/, 자료정리_20261210/01_옛사진_엽서/, and 03_지도_항공사진/ yielded 0 identical image files in downloads/; however nichibun_390109 is a horizontally mirror-reversed 1913 print from the same SE viewpoint as nlk_CNTS-00048003071_vol2_p2.jpg prior to tree staking)",
+      "pil_resolution_and_bytes": "PASS (all 17 JPEG files in downloads/ match PIL.Image exact dimensions and byte sizes)",
+      "buildings_json_integrity": "PASS_WITH_NOTE (all target_building_ids exist in viewer/data/buildings.json and have non-empty intersection with era_ids; minor era/site precision notes flagged on jp_story_jjhp_2018_roche_keijo_pharmacy, jp_media_video_nfaj_keijo_dayori_1932, jp_media_postcard_fukuoka_keijo_120views_14884)",
+      "rights_and_local_storage_boundary": "PASS (all 17 files in downloads/ are NDL PDM; all 6 restricted museum/archive/newspaper items use external_stream_only; 3 J-STAGE items use none)",
+      "downloads_housekeeping": "5 auxiliary NDL PDM files in downloads/ (axis_c_haga_1912_colophon.jpg, axis_c_matano_1909_colophon.jpg, axis_c_yamashita_1916_p56.jpg, axis_c_yamazaki_1935_colophon.jpg, axis_c_yanagi_1925_colophon.jpg) are documented in media_format_or_resolution but not listed individually in single-string local_media_file",
+      "prohibited_exaggerated_words_detected": [
+        {
+          "record_id": "jp_lit_yamazaki_nosei_keijo_hosp",
+          "matched_word": "절대",
+          "fields": ["summary", "key_excerpt_or_fact"],
+          "note": "Literal translation of 1935 Japanese medical quote 「絕對安靜を要す」"
+        },
+        {
+          "record_id": "jp_news_keijo_193802_keijo_univ_chosenology",
+          "matched_word": "필수",
+          "fields": ["title", "summary", "key_excerpt_or_fact", "storytelling_hook", "korean_research_status"],
+          "note": "Literal translation of 1938 Japanese academic term 「必須科目」"
+        },
+        {
+          "record_id": "jp_story_yakushi_1913_ggc_med_institute",
+          "matched_word": "전면",
+          "fields": ["summary", "storytelling_hook"],
+          "note": "Editorial phrasing translating 「全く日本語を以てする」"
+        }
+      ]
+    }
+  },
+  "FAIL": [
+    {
+      "record_id": "jp_media_plate_nichibun_fuzoku_hosp_1913_390109",
+      "violated_criteria": [
+        "3_visual_reading_verification",
+        "4_spatial_orientation_consistency"
+      ],
+      "evidence": "Nichibun detail & postcard zoom viewer (03901_004-006_o.jpg) shows the octagonal oculus dome turret (annex_east) and stepped-gable connector on the LEFT foreground, the south front arch portico of daehan_main angled toward front-right, and annex_west mansard dome on the RIGHT background, while the bottom printed caption ('Central Government Hospital. / 京城 總督府醫院') is unreversed. Direct side-by-side flip comparison against unflipped nlk_CNTS-00048003071_vol2_p2.jpg and commons_gov_hosp_main.jpg confirms that the 1913 album photographic plate was printed horizontally mirror-reversed (좌우 반전 인쇄). Viewing the south front facade from the southeast corner in real 3D space places annex_east on the RIGHT and annex_west on the LEFT; seeing annex_east on the left of the south facade is geometrically impossible without mirroring. The record's summary and map_alignment_notes misread the mirror-flipped plate as an opposite camera angle ('좌측에 동쪽 날개채, 우측에 서쪽 날개채') and propose using it directly for 3D modeling.",
+      "recommendation": "수정 권고: summary, visual_description, map_alignment_notes에 1913년 사진첩 수록 시 원판 필름이 좌우 반전 인쇄된 도판임을 명시하고, 3D 정합 시 수평 반전 보정 후 동남→서북 시점(우측 annex_east·좌측 annex_west)으로 정렬해야 함을 수정 기재할 것."
+    },
+    {
+      "record_id": "jp_media_postcard_nichibun_ggc_panorama_40105",
+      "violated_criteria": [
+        "3_visual_reading_verification",
+        "4_spatial_orientation_consistency"
+      ],
+      "evidence": "Nichibun zoom viewer (00401_089-003_o.jpg) shows keijo_med_1916_old (verified against snuh_org_history02_pop10.jpg) on the LEFT and daehan_main facing straight south (with annex_west dome to its left, annex_east gable to its far right, and Bukhansan behind daehan_main) on the RIGHT. However, on the 1922 1:10,000 map (commons_1922_keijo_10k.jpg) and in viewer/data/buildings.json, keijo_med_1916_old sits at [216.0, 134.33] (216m east and 134m south of daehan_main [0.0, 0.0]), and Changgyeonggung occupies the area west of daehan_main. Looking north (azimuth 340-360 deg) from southern hills, daehan_main must appear on the LEFT and keijo_med_1916_old on the RIGHT, the exact opposite of 40105 (indicating a darkroom two-plate composite/montage postcard or synthetic panorama). Claiming in map_alignment_notes that 40105 looks north at azimuth 340-360 deg to verify relative elevation and horizontal spacing of left keijo_med_1916_old and right daehan_main is geometrically impossible.",
+      "recommendation": "수정 권고 (또는 3D 검증 제외): 40105 엽서가 실제 단일 시점 파노라마가 아닌 합성·배치 변형 도판(남측에서 북향 시 동남쪽인 경성의전 교사가 좌측에 배치됨)임을 spatial_anchor, summary, map_alignment_notes에 명시하고, 3D 수평 간격·방위각(340~360도) 검증 용도에서는 제외할 것."
+    },
+    {
+      "record_id": "jp_media_postcard_fukuoka_keijo_120views_14893",
+      "violated_criteria": [
+        "1_source_caption_accuracy",
+        "3_visual_reading_verification"
+      ],
+      "evidence": "Inspection of the full 1600x1023 px front image on Fukuoka City Museum (pict_size=l&data_id=71148) shows the right-to-left text inside the top-center double-line box is '朝鮮京城' (城京鮮朝), NOT '京城百廿景' as stated in visual_description ('상단 중앙 이중선 박스 안에 우→좌 횡서 「京城百廿景」이 놓이고') and key_excerpt_or_fact ('「PROFIL OF KOREA / 京城百廿景 / ...」'). Additionally, the bottom-right '大學病院' panel reuses a cropped frame of the same/nearly identical photograph found in local seoul_museum_postcard_hosp.jpg (서울역사050599), though the 5-panel card itself is a distinct composite artifact.",
+      "recommendation": "수정 권고: visual_description과 key_excerpt_or_fact의 「京城百廿景」을 실제 인쇄 원문인 「朝鮮京城」으로 정정하고, 우하단 도판과 기존 seoul_museum_postcard_hosp.jpg의 원사진 연관성을 map_alignment_notes에 병기할 것."
+    }
+  ],
+  "MINOR_FIX": [
+    {
+      "record_id": "jp_media_postcard_nichibun_yoshida_daigakudori_20067",
+      "criteria": ["1_date_verification"],
+      "evidence": "Nichibun database record (2-7-8) and postcard margins carry no printed publication year ('消印日時 -'); '1928년~1930년대' is inferred from Dongsung-dong Law/Lit construction (1928-1931).",
+      "recommendation": "date_or_period에 '(추정, 엽서 실물 발행연도 미기재)'를 명시할 것."
+    },
+    {
+      "record_id": "jp_media_postcard_fukuoka_keijo_120views_14884",
+      "criteria": ["1_resolution_detail", "4_spatial_anchor_and_building_id"],
+      "evidence": "Actual museum web image dimension is 1600x1019 px (data_id=71130). Spatial anchor/summary refers to '연건동 동측 경성고등공업학교·조선총독부 중앙시험소', whereas the site lies in Dongsung-dong (당시 동숭정 199, 대학로 동측). Also, the wooden spire building depicted in the lower-left frame matches gongup_1908.jpg, which corresponds to 'w776794476' (구 공업전습소 본관, 1908) in buildings.json alongside central_lab_e/central_lab_w/kth_main_h_west.",
+      "recommendation": "spatial_anchor를 '동숭동(동숭정 199) 대학로 동측 경성고등공업학교·중앙시험소'로 보완하고, target_building_ids에 'w776794476' 추가 및 해상도를 '1600×1019 px'로 구체화할 것."
+    },
+    {
+      "record_id": "jp_media_artifact_juntendo_sato_uniform_portrait",
+      "criteria": ["1_date_consistency"],
+      "evidence": "Juntendo Virtual Museum page (sato_susumu.html) displays '佐藤進【1845～1918】', whereas Sato Susumu's actual death year is 1921 (as correctly stated in jp_media_plate_sato_susumu_bust_biography_1935 and manifest_combined.json jp_media_artifact_ndl_portrait_sato_susumu).",
+      "recommendation": "date_or_period 및 key_excerpt_or_fact에 '전시 페이지 원문 표기는 1845~1918이나 실제 생몰년은 1845~1921'임을 주석으로 보완할 것."
+    },
+    {
+      "record_id": "jp_media_song_keijo_univ_prep_1930",
+      "criteria": ["1_quote_furigana_accuracy", "3_visual_reading_verification"],
+      "evidence": "Zoomed visual inspection of axis_b_keijo_prep_song_1930.jpg (p.87) shows key_excerpt_or_fact replaced actual printed ruby furigana with standard Sino-Japanese readings in several words and introduced one typo: '新生拓(しんせいいひら)く' (printed 'しんせいひらく'), '廣野(くわうや)' (printed 'ひろの'), '氣節(きせつ)' (printed 'みさを'), '理想(りさう)' (printed 'おもひ'), '責(せめ)' (printed 'ゆめ'), '至誠(しせい)' (printed 'まこと'), '綱領(かうりやう)' (printed 'おしへ').",
+      "recommendation": "key_excerpt_or_fact의 루비 후리가나 표기를 p.87 인쇄 원판대로 교정할 것."
+    },
+    {
+      "record_id": "jp_media_video_nfaj_keijo_dayori_1932",
+      "criteria": ["1_yeongen_relevance", "4_building_id_precision"],
+      "evidence": "NFAJ ST000240 (1932) depicts Seoul Station, Namdaemun, Namsan, Changdeokgung, Gyeongbokgung, etc., and does not directly film Daehan Uiwon / Keijo Univ. Hospital or Hamchunmun. Assigning target_building_ids ['daehan_main', 'hamchunmun'] over-links specific buildings absent from the film.",
+      "recommendation": "연건동 직접 촬영분이 아닌 인접 창덕궁·경성 도심 맥락 참고 자료임을 title/target_building_ids 주석에 더 분명히 구분하고(기획 참고용), daehan_main·hamchunmun 직접 앵커 핀으로 쓰지 않도록 권고함."
+    },
+    {
+      "record_id": "jp_lit_yamazaki_nosei_keijo_hosp",
+      "criteria": ["5_prohibited_words", "5_downloads_housekeeping"],
+      "evidence": "Contains prohibited word '절대' in summary and key_excerpt_or_fact ('절대안정 요함' / '절대안정을 요함', translating '絕對安靜を要す'). Auxiliary colophon image axis_c_yamazaki_1935_colophon.jpg exists in downloads/ outside single-string local_media_file.",
+      "recommendation": "한국어 요약 및 직역의 '절대안정'을 '엄격한 안정' 등으로 순화(일본어 원문 '絕對安靜'은 보존)하고, colophon 파일 경로 정리 여부를 결정할 것."
+    },
+    {
+      "record_id": "jp_story_yamashita_okagebanashi_daehan",
+      "criteria": ["1_colophon_date_precision", "5_downloads_housekeeping"],
+      "evidence": "NDL PID 912453 colophon (frame 77) explicitly prints '大正五年十月十五日印刷 / 大正五年十月二十日發行' (1916-10-20) and publisher 宗徳書院, whereas date_or_period only lists '1916-09 서문 탈고·1916 발행'. Auxiliary axis_c_yamashita_1916_p56.jpg exists in downloads/ outside single-string local_media_file.",
+      "recommendation": "date_or_period에 판권기 발행일 '1916-10-20 발행'을 명시할 것."
+    },
+    {
+      "record_id": "jp_lit_matano_ashikui_yuki_daehan",
+      "criteria": ["1_frame_folio_citation", "5_downloads_housekeeping"],
+      "evidence": "key_excerpt_or_fact attributes the entire combined quote to '본문 5정 앞면, 12코마'. Direct check of NDL PID 766936 frames 11 and 12 confirms '十時至統監邸...小宮宮內次官導余觀內' is on frame 11 (4정 뒷면), while '苑...午後過大韓病院...規畫可觀' is on frame 12 (5정 앞면). Auxiliary axis_c_matano_1909_colophon.jpg exists in downloads/.",
+      "recommendation": "key_excerpt_or_fact의 출처 표기를 '본문 4정 뒷면~5정 앞면, 11~12코마'로 정정할 것."
+    },
+    {
+      "record_id": "jp_news_keijo_193802_keijo_univ_chosenology",
+      "criteria": ["5_prohibited_words", "3_visual_reading_minor"],
+      "evidence": "Contains prohibited word '필수' in 5 fields (title, summary, key_excerpt_or_fact, storytelling_hook, korean_research_status) translating '必須科目'. In visual_description, the actual date stamp on the clipping reads '京城日報 / 13. 2. 23' (not '昭和13年 2月 23日') and the Kobe archive transcript reads '[校正註：該当写真　なし]' (not '[写真あり 省略]').",
+      "recommendation": "'필수' 표현을 '의무과목'·'정규 필수' 대신 '의무과목화'·'지정과목' 등으로 순화하고, visual_description의 도장 표기('13. 2. 23') 및 주석 원문('[校正註：該当写真　なし]')을 정확히 맞출 것."
+    },
+    {
+      "record_id": "jp_story_kankoku_boeki_daehan_1908",
+      "criteria": ["3_visual_reading_minor"],
+      "evidence": "Zoomed visual inspection of axis_d_1908_kankoku_boeki_seoul_map.jpg (5112x3287 px) shows the numbered patient dots east of 王城/景慕宮 are '35·14·28·10·6' (not '25·14·28·10·6'; '25●' is in downtown 中), and the map labels '景慕宮' (at the Yeongeon-dong site), '敦化門', '東化門', '大廟', '長生殿', without a separate '宗廟' label.",
+      "recommendation": "visual_description의 '25·14·28·10·6'을 '35·14·28·10·6'으로, '宗廟' 병기를 '景慕宮·敦化門'으로 정정할 것."
+    },
+    {
+      "record_id": "jp_story_yakushi_1913_ggc_med_institute",
+      "criteria": ["5_prohibited_words"],
+      "evidence": "Contains prohibited word '전면' in summary ('전면 일본어 교수') and storytelling_hook ('일본어 전면 수업'), translating '全く日本語を以てする'.",
+      "recommendation": "'전면'을 '모두' 또는 '온전히' 등으로 순화할 것."
+    },
+    {
+      "record_id": "jp_story_jjhp_2018_roche_keijo_pharmacy",
+      "criteria": ["1_factual_date_accuracy", "4_era_building_alignment"],
+      "evidence": "J-STAGE PDF (p.16) states Yi Jeong-jae completed the 1-year course at 조선약학강습소 (after 1916) and ENTERED ('入学し') the 2-year 조선약학교 founded in 1918, graduating in its 1st class (~1920), whereas summary states '1918년 조선약학교 1회 졸업 후'. Also target_building_ids outpatient_1924 and keijo_res_e1_1929 belong only to era 3 ([3,4,5]), intersecting era_ids [2,3] at era 3.",
+      "recommendation": "summary의 '1918년 조선약학교 1회 졸업 후'를 '1918년 개교한 2년제 조선약학교에 입학해 1회로 졸업한 뒤'로 수정하고, 1924년 입사 시점은 '1924년 경성출장소 개설 무렵'으로 추정 표기할 것."
+    }
+  ],
+  "PASS": [
+    {
+      "record_id": "jp_media_catalog_ggc_cinema_1936",
+      "notes": "NDL PID 3458277 (PDM) frame 29 and colophon frame 32 verified; axis_b_ggc_cinema_1936.jpg 5275x3898 px (2,656,880 bytes) exact; quotes, building IDs, and rights all verified."
+    },
+    {
+      "record_id": "jp_media_map_ggc_hospital_plan_1923",
+      "notes": "NDL PID 1881308 (PDM) frames 76, 81, 82 verified; axis_b_ggc_hosp_plan_1923.jpg 6306x4444 px (4,635,447 bytes) exact; confirmed pre-1924 state distinct from 1924 plan."
+    },
+    {
+      "record_id": "jp_media_plate_sato_susumu_bust_biography_1935",
+      "notes": "NDL PID 1026931 (PDM) frames 4, 27 (pp.32-33), 31 verified; axis_b_sato_susumu_bust_1935.jpg 3438x2618 px (1,237,415 bytes) exact; quotes, colophon, and building IDs verified."
+    },
+    {
+      "record_id": "jp_lit_yanagi_shinto_bi_sister",
+      "notes": "NDL PID 1021676 (PDM) frame 238 (pp.414-415) and colophon verified; axis_c_yanagi_1925_p238.jpg 1600x1129 px (300,216 bytes) exact; auxiliary colophon file present in downloads/."
+    },
+    {
+      "record_id": "jp_lit_haga_yaichi_nipponjin_hosp",
+      "notes": "NDL PID 759479 (PDM) frame 81 (p.152) and colophon verified; axis_c_haga_1912_p81.jpg 1600x1307 px (736,968 bytes) exact; auxiliary colophon file present in downloads/."
+    },
+    {
+      "record_id": "jp_story_kashida_ggc_psychiatry_1913",
+      "notes": "NDL PID 1050693 (PDM) frames 32-33 (pp.58-60) verified; axis_d_1928_psychiatry_chronicle_p60.jpg 3792x2560 px (1,280,001 bytes) exact; numbers, quotes, and building IDs verified."
+    },
+    {
+      "record_id": "jp_story_cholera_1919_ggc_quarantine",
+      "notes": "NDL PID 985151 (PDM) frames 15 and 120 (p.110) verified; axis_d_1920_cholera_mapo_stool_plate10.jpg 4144x2694 px (1,323,102 bytes) exact; quotes, visual reading, and building IDs verified."
+    },
+    {
+      "record_id": "jp_lit_pjmj_1939_sato_seiichiro_keijo",
+      "notes": "J-STAGE PDF (1939-08-31, Free access) pp.33-39 verified; p.37 '京城帝大構内' clocktower photo, p.38 '昌慶苑の入口', exact quote, and building IDs verified."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "target_count": 22,
+  "required_fields": [
+    "record_id",
+    "origin_region",
+    "original_language",
+    "category",
+    "media_type",
+    "reality_type",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "visual_description",
+    "key_excerpt_or_fact",
+    "storytelling_hook",
+    "cultural_content_application",
+    "korean_research_status",
+    "media_format_or_resolution",
+    "local_media_file",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "summary",
+    "visual_description",
+    "key_excerpt_or_fact",
+    "storytelling_hook",
+    "map_alignment_notes"
+  ],
+  "numeric_fields": [],
+  "field_specs": {
+    "record_id": {
+      "source": "의미 기반 고유 식별자",
+      "method": "jp_cult_* | jp_media_* | jp_lit_* | jp_story_* | jp_news_* 형식 (기존 126건과 중복 금지)"
+    },
+    "origin_region": {
+      "source": "수집 권역",
+      "method": "JP 고정"
+    },
+    "original_language": {
+      "source": "원자료 언어",
+      "method": "ja | ja_en | ja_zh 중 선택"
+    },
+    "category": {
+      "source": "통합 아카이브 대분류",
+      "method": "media_visual_audio | literature_essay | historical_story | newspaper_article | real_figure 중 선택"
+    },
+    "media_type": {
+      "source": "매체 세부 유형",
+      "method": "historic_postcard | photo_album_plate | archival_film_catalog | birdseye_map_illustration | magazine_illustration_ad | sheet_music_song | historical_audio | archival_film_video | museum_artifact_photo | text_primary_source 중 선택"
+    },
+    "reality_type": {
+      "source": "실재·가상 구분",
+      "method": "real | nonfiction_essay | fiction 중 선택"
+    },
+    "title": {
+      "source": "원본 일본어 표제 + 한국어 설명 병기",
+      "method": "실물 표지·판권기·아카이브 표제 확인 후 기재"
+    },
+    "date_or_period": {
+      "source": "판권기·발행일·촬영일 1차 실물 확인값",
+      "method": "원판·판권기·공식 메타데이터 직접 확인값"
+    },
+    "era_ids": {
+      "source": "contents/manifest_combined.json 시대 체계 (0~5기)",
+      "method": "관련 시대 정수 배열 (0~5)"
+    },
+    "spatial_anchor": {
+      "source": "연건동·대한의원·총독부의원·경성제대 의학부/부속의원 구체 공간",
+      "method": "원문·도판이 지시하는 구체적 건물·시점·구역"
+    },
+    "target_building_ids": {
+      "source": "viewer/data/buildings.json 실존 ID 배열",
+      "method": "실존 ID 배열 (각 건물의 eras와 era_ids 교집합 필수)"
+    },
+    "anchor_precision": {
+      "source": "공간 정밀도",
+      "method": "building_exact | campus_zone | site_wide 중 선택"
+    },
+    "summary": {
+      "source": "원자료 직접 열람 내용",
+      "method": "직접 확인한 사실 기반 2~4문장 평서문"
+    },
+    "visual_description": {
+      "source": "실물 이미지·영상·원본 지면 직접 열람 묘사",
+      "method": "시각자료는 구도·피사체·인쇄 캡션 실측 묘사(불확실 시 (??)), 텍스트는 원문 매체 형태·삽화/레이아웃·장면 묘사"
+    },
+    "key_excerpt_or_fact": {
+      "source": "직접 추출한 일본어 원문 인용·인쇄 캡션 + 한국어 번역",
+      "method": "원문 구절/캡션과 정확한 직역 및 쪽수/코마번호 병기"
+    },
+    "storytelling_hook": {
+      "source": "문화콘텐츠 서사·시각적 매력 포인트",
+      "method": "영상·전시·스토리핀에서 주목할 핵심 장면/매력 1~2문장"
+    },
+    "cultural_content_application": {
+      "source": "구체적 문화콘텐츠 활용 방안 및 2차 저작 가능 여부",
+      "method": "유튜브 영상 씬/3D 카메라 연출/전시 실물 비교/스토리보드/오디오·다큐 소재 및 저작권 조건 반영"
+    },
+    "korean_research_status": {
+      "source": "국내 학술·대중 공개 현황 교차검색 결과",
+      "method": "unintroduced_in_kr | rarely_cited_in_kr 및 한국어 웹 교차검색 근거 기술"
+    },
+    "media_format_or_resolution": {
+      "source": "로컬 파일 실측 픽셀·용량 또는 매체 규격·쪽수",
+      "method": "실제 다운로드 파일 실측값(가로×세로 px) 또는 원매체 규격/쪽수/external_stream_only"
+    },
+    "local_media_file": {
+      "source": "로컬 저장 상대경로 또는 상태 표기",
+      "method": "downloads/<파일명> (PDM/CC0 저장 시) 또는 external_stream_only 또는 none"
+    },
+    "source_title": {
+      "source": "원본 도서·잡지·엽서·영상·아카이브 서지 원제",
+      "method": "실물 표지·판권기·공식 아카이브 제목 그대로 기재"
+    },
+    "source_institution": {
+      "source": "소장·제공 일본 기관명",
+      "method": "확인된 공식 일본 기관명 기재"
+    },
+    "source_url": {
+      "source": "직접 접속 HTTP 200 확인된 고유 URL",
+      "method": "리다이렉트 없는 최종 URL (기존 126건 URL과 중복 금지)"
+    },
+    "verification_method": {
+      "source": "검증 방법",
+      "method": "web_direct_fetch | ego_browser_direct 중 선택"
+    },
+    "rights_and_usage": {
+      "source": "저작권 및 이용조건",
+      "method": "PDM/CC0/오픈액세스 vs 기관 복제 신청 필요 여부 명시"
+    },
+    "map_alignment_notes": {
+      "source": "3D 지도 정합 설계 메모",
+      "method": "해당 건물·시점·카메라 각도 및 기존 126건 항목과의 연계 활용 방안"
+    }
+  }
+}

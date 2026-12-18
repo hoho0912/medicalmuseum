@@ -1,0 +1,786 @@
+{
+  "version": "1.0",
+  "createdAt": "2026-12-17",
+  "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
+  "modelCount": 105,
+  "models": {
+    "annex_east": {
+      "blend": "blender/annex_east.blend",
+      "glb": "viewer/assets/models/annex_east.glb",
+      "originScript": "blender/build_annexes.py",
+      "protectedInBatch": true,
+      "glbSha256": "c450dcf9bd81b84792dd6c4310da029861cbb64bf24c53241fe2356822b98bee"
+    },
+    "annex_west": {
+      "blend": "blender/annex_west.blend",
+      "glb": "viewer/assets/models/annex_west.glb",
+      "originScript": "blender/build_annexes.py",
+      "protectedInBatch": false,
+      "glbSha256": "8468825071be71decadc07b0c166d3168596c16822c820ff12afc5af5adbcc3b"
+    },
+    "central_lab_e": {
+      "blend": "blender/central_lab_e.blend",
+      "glb": "viewer/assets/models/central_lab_e.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "f2f664a9f25e08aadacb9f019870ad42a84e63484a79a132feb51f5579244bb2"
+    },
+    "central_lab_w": {
+      "blend": "blender/central_lab_w.blend",
+      "glb": "viewer/assets/models/central_lab_w.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "b75443ff240af44e71f4e63662f21a49af21b215a88e4b7ab0abd87ef63c12bc"
+    },
+    "charity_ward_sw": {
+      "blend": "blender/charity_ward_sw.blend",
+      "glb": "viewer/assets/models/charity_ward_sw.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "dfa2bbe14e51a2478663092bb4514e1511cb44cdc2c2efee1e90d7cd14c1d5ff"
+    },
+    "colonial_residence": {
+      "blend": "blender/colonial_residence.blend",
+      "glb": "viewer/assets/models/colonial_residence.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "c0d80750928d2d68f7d5acbd007e09c9402686c1ae4584a652ad5417e6b7d261"
+    },
+    "corridor_e": {
+      "blend": "blender/corridor_e.blend",
+      "glb": "viewer/assets/models/corridor_e.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "645b0445c88f7465845a04fba5eeff694deb260d84e313bc6493c9421c746d64",
+      "legacyOriginScripts": [
+        "blender/build_era12_remaining.py"
+      ]
+    },
+    "corridor_e_1908": {
+      "blend": "blender/corridor_e_1908.blend",
+      "glb": "viewer/assets/models/corridor_e_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "e96e719bad87c8e361d0a2bfcea2d480ef5c67b28904dfd8bbae23606ce3cdfa"
+    },
+    "corridor_kitchen_1908": {
+      "blend": "blender/corridor_kitchen_1908.blend",
+      "glb": "viewer/assets/models/corridor_kitchen_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "2e2669fbf2a5202b412a7a8933f2f0182a7292d982fc728ce598d6fe03bbecc3"
+    },
+    "corridor_rc_center_n_1936": {
+      "blend": "blender/corridor_rc_center_n_1936.blend",
+      "glb": "viewer/assets/models/corridor_rc_center_n_1936.glb",
+      "originScript": "blender/build_era45_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "178025d7af6319b6833f83b92ee0a18c83adfa8410ed9b2c3525c5fd98900581"
+    },
+    "corridor_rc_center_s_1940": {
+      "blend": "blender/corridor_rc_center_s_1940.blend",
+      "glb": "viewer/assets/models/corridor_rc_center_s_1940.glb",
+      "originScript": "blender/build_era45_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "2cb04a4fa40949536697bcbe399bc893cafcbe4f87be8634e668171590d28003"
+    },
+    "corridor_w": {
+      "blend": "blender/corridor_w.blend",
+      "glb": "viewer/assets/models/corridor_w.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "f8f68fb97cc1009a58a78ccac01e2f9524cd9bad7d8fbdc254f254657e95e028",
+      "legacyOriginScripts": [
+        "blender/build_era12_remaining.py"
+      ]
+    },
+    "corridor_w_1908": {
+      "blend": "blender/corridor_w_1908.blend",
+      "glb": "viewer/assets/models/corridor_w_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "1894164eef2e7a0b7d952e00c899c660e65f31fc91e205030d61d191f7e0bb49"
+    },
+    "corridor_x_mid_1908": {
+      "blend": "blender/corridor_x_mid_1908.blend",
+      "glb": "viewer/assets/models/corridor_x_mid_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "0b948b401bb124942dcd1906fff0aba3d556d1ab3215a6b85172131100feb5fb"
+    },
+    "daehan_front_plaza": {
+      "blend": "blender/daehan_front_plaza.blend",
+      "glb": "viewer/assets/models/daehan_front_plaza.glb",
+      "originScript": "blender/build_daehan_landscape.py",
+      "protectedInBatch": false,
+      "glbSha256": "a132a3f598047f5a5a7e233d5140874f160de30987465528fd7562dfd9e3bf10"
+    },
+    "daehan_front_plaza_early": {
+      "blend": "blender/daehan_front_plaza_early.blend",
+      "glb": "viewer/assets/models/daehan_front_plaza_early.glb",
+      "originScript": "blender/build_daehan_landscape.py",
+      "protectedInBatch": false,
+      "glbSha256": "dcede9b178ba0636d0be3921228d5ab1c7a46ea02ca486a61a7512a59ac81354"
+    },
+    "daehan_front_plaza_now": {
+      "blend": "blender/daehan_front_plaza_now.blend",
+      "glb": "viewer/assets/models/daehan_front_plaza_now.glb",
+      "originScript": "blender/build_daehan_landscape.py",
+      "protectedInBatch": false,
+      "glbSha256": "2631e54c5f6bc2a1085401b0af39f9ee6bd2776eb145c8408d6458a8a91a93e7"
+    },
+    "daehan_main": {
+      "blend": "blender/daehan_main.blend",
+      "glb": "viewer/assets/models/daehan_main.glb",
+      "originScript": "blender/build_daehan_main.py",
+      "protectedInBatch": true,
+      "glbSha256": "7982b9bb15a2d210493784c8581bf9b25b59792e7f990acdda1e22acf4104728"
+    },
+    "daehan_main_side_ramps_1908": {
+      "blend": "blender/daehan_main_side_ramps_1908.blend",
+      "glb": "viewer/assets/models/daehan_main_side_ramps_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "7bd033a4648a0c0dccf1e9420f67434a9c27e8a978885694aebea515c6a9cf24"
+    },
+    "dental_college_1970": {
+      "blend": "blender/dental_college_1970.blend",
+      "glb": "viewer/assets/models/dental_college_1970.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "5b8f75cf1641b618cba63e7bad41edaa477d751b16b2889a7e013621781c1eda"
+    },
+    "dongsung_south_u": {
+      "blend": "blender/dongsung_south_u.blend",
+      "glb": "viewer/assets/models/dongsung_south_u.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "e1668aefa151f27dc7014c02d2ebb0c305739a7f8c0d1aae017b45b086948f07"
+    },
+    "hamchunmun": {
+      "blend": "blender/hamchunmun.blend",
+      "glb": "viewer/assets/models/hamchunmun.glb",
+      "originScript": "blender/build_landmarks.py",
+      "protectedInBatch": true,
+      "glbSha256": "91c989bc8fb003a265c1136ed0453d45d6c693d1c14189e8d82f07d1e7734bb9"
+    },
+    "hosp_autopsy_lab": {
+      "blend": "blender/hosp_autopsy_lab.blend",
+      "glb": "viewer/assets/models/hosp_autopsy_lab.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "6472334e99195e74425ef6bc8242e3f4427098113ebaf5d2dbed505badfa7b4d"
+    },
+    "hosp_boiler_chimney": {
+      "blend": "blender/hosp_boiler_chimney.blend",
+      "glb": "viewer/assets/models/hosp_boiler_chimney.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "63c42c1ab322bdca52cd36f659f7e5b5fc14a5d2949d106a173218073e86d63f"
+    },
+    "hosp_branch_ward": {
+      "blend": "blender/hosp_branch_ward.blend",
+      "glb": "viewer/assets/models/hosp_branch_ward.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "1dfba9f9ab0d5d36da69d5eb43bb29b06c87704935e2eb52ec4c0a9c6739d560"
+    },
+    "iso_1908": {
+      "blend": "blender/iso_1908.blend",
+      "glb": "viewer/assets/models/iso_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "bc4a09091810649fa3885976dc3b82eb9d8b2e2ecbcffd5feec0603c5f1a39f5",
+      "legacyOriginScripts": [
+        "blender/build_hospital_and_univ.py"
+      ]
+    },
+    "iso_1908_orig": {
+      "blend": "blender/iso_1908_orig.blend",
+      "glb": "viewer/assets/models/iso_1908_orig.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "42d5b8f9da6e9f6466c0f6fbdcafc8b92af62f184091cbc790ef2e3bbc771e3f"
+    },
+    "keijo_hosp_surg_1930": {
+      "blend": "blender/keijo_hosp_surg_1930.blend",
+      "glb": "viewer/assets/models/keijo_hosp_surg_1930.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "1d1f05bd91abb34d0131e231f82f76356ac46b8db2553dc47c2cbe741e0a8bba"
+    },
+    "keijo_med_1916_old": {
+      "blend": "blender/keijo_med_1916_old.blend",
+      "glb": "viewer/assets/models/keijo_med_1916_old.glb",
+      "originScript": "blender/build_era12_remaining.py",
+      "protectedInBatch": false,
+      "glbSha256": "31b57c492a24bd61571e84bdf1c10af45acb4ae5c35bd93fb9ae17992851498c"
+    },
+    "keijo_med_east_quad": {
+      "blend": "blender/keijo_med_east_quad.blend",
+      "glb": "viewer/assets/models/keijo_med_east_quad.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "4d31b66e48385f47aa64f8517e435e145f2e32fc1f6e89a4915a29afec6fc695"
+    },
+    "keijo_med_main": {
+      "blend": "blender/keijo_med_main.blend",
+      "glb": "viewer/assets/models/keijo_med_main.glb",
+      "originScript": "blender/build_landmarks.py",
+      "protectedInBatch": true,
+      "glbSha256": "13a68c5f24a0966972a48c4f83b71b9f35104b11310b3f7c9e0bb09b5f4f4a45"
+    },
+    "keijo_med_main_1926": {
+      "blend": "blender/keijo_med_main_1926.blend",
+      "glb": "viewer/assets/models/keijo_med_main_1926.glb",
+      "originScript": "blender/build_landmarks.py",
+      "protectedInBatch": false,
+      "glbSha256": "8e038628a17440ce635a16688c1fca1039ae50589eb37426fec05504e1125a02"
+    },
+    "keijo_med_north_lab": {
+      "blend": "blender/keijo_med_north_lab.blend",
+      "glb": "viewer/assets/models/keijo_med_north_lab.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "9df8aa08b7772904d8d7c4ea8a724708e37ee91b674adbca1234affe9457946c"
+    },
+    "keijo_med_west_basic": {
+      "blend": "blender/keijo_med_west_basic.blend",
+      "glb": "viewer/assets/models/keijo_med_west_basic.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "fe7754e8a1f73ba303cbfe6ae9233ee17d6f5cbadc0457fdfe8d3cb2f0c0468a"
+    },
+    "keijo_psych_1927": {
+      "blend": "blender/keijo_psych_1927.blend",
+      "glb": "viewer/assets/models/keijo_psych_1927.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "4f1611306b28b55837cbcf21724f24e25baff14fe35883429896a735729f8eb1"
+    },
+    "keijo_research_2f": {
+      "blend": "blender/keijo_research_2f.blend",
+      "glb": "viewer/assets/models/keijo_research_2f.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "d2d8c6e5c30db3ba74df822075905c2a25357448d98cb840224de960ea29d6e6"
+    },
+    "keijo_univ_east_lib": {
+      "blend": "blender/keijo_univ_east_lib.blend",
+      "glb": "viewer/assets/models/keijo_univ_east_lib.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "89f565d15dce4cc46e809c90e2de23a310d8dc8173663e6102773c1208c8cf80"
+    },
+    "keijo_univ_law_lit": {
+      "blend": "blender/keijo_univ_law_lit.blend",
+      "glb": "viewer/assets/models/keijo_univ_law_lit.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "7d9f7190692b217942d92e5a678001671d793792e4c634822c0c1313081ff788"
+    },
+    "keijo_univ_science_hall": {
+      "blend": "blender/keijo_univ_science_hall.blend",
+      "glb": "viewer/assets/models/keijo_univ_science_hall.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "e4056c16c5f519805b1df765d11a3299cc624d9f0ce46693caf2aab4666460cb"
+    },
+    "keijo_univ_south_hall": {
+      "blend": "blender/keijo_univ_south_hall.blend",
+      "glb": "viewer/assets/models/keijo_univ_south_hall.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "923cd48efbd75a8910801eb5be709358475326d47a765d8aac145f9d8caec633"
+    },
+    "kitchen_1908": {
+      "blend": "blender/kitchen_1908.blend",
+      "glb": "viewer/assets/models/kitchen_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "6ee75675aacbcdc20c10e83d30c89fb8b2b767cb15859a00e37393af1bb4ceba",
+      "legacyOriginScripts": [
+        "blender/build_hospital_and_univ.py"
+      ]
+    },
+    "kth_main_h_west": {
+      "blend": "blender/kth_main_h_west.blend",
+      "glb": "viewer/assets/models/kth_main_h_west.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "b05103751bcceef6c54a7262b293d7b97838ff96fa576e9c6b76534b20272f72"
+    },
+    "kth_north_east_wing": {
+      "blend": "blender/kth_north_east_wing.blend",
+      "glb": "viewer/assets/models/kth_north_east_wing.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "6803f5c2d2d26ff0a40d0572cf6a11f1ff29746f2ea1d188e35a0d7ee8927afc"
+    },
+    "kth_workshop_hall": {
+      "blend": "blender/kth_workshop_hall.blend",
+      "glb": "viewer/assets/models/kth_workshop_hall.glb",
+      "originScript": "blender/build_era23_complete.py",
+      "protectedInBatch": false,
+      "glbSha256": "6d9831d59b52f2dca0efeb3974d0a4f9ca2784da085509bfab80d6567b588280"
+    },
+    "ne_aux_1908": {
+      "blend": "blender/ne_aux_1908.blend",
+      "glb": "viewer/assets/models/ne_aux_1908.glb",
+      "originScript": "blender/build_era1_1908_support.py",
+      "protectedInBatch": false,
+      "glbSha256": "f71a90e46be11246b1ca11998f398f00ee8266b5616b11bd1a0d0facc97fddcc"
+    },
+    "new_changgyeong_elem_n_1960s": {
+      "blend": "blender/new_changgyeong_elem_n_1960s.blend",
+      "glb": "viewer/assets/models/new_changgyeong_elem_n_1960s.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "96a84c998f90a24f5a59f440c66bf4630888c620fd6d7fcba359af9c7df46e02"
+    },
+    "new_med_se_wing_1960s": {
+      "blend": "blender/new_med_se_wing_1960s.blend",
+      "glb": "viewer/assets/models/new_med_se_wing_1960s.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "29ab40644b165be442f9d1689fded867937f28763950fc258db5d7a6c8e2199b",
+      "lastInstalledAt": "2026-12-17 22:14:52"
+    },
+    "new_med_south_wing_1960s": {
+      "blend": "blender/new_med_south_wing_1960s.blend",
+      "glb": "viewer/assets/models/new_med_south_wing_1960s.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "a7d54104eba0cb6390eb0db084025e02b5fee8fbf85b4e29d52d4be577f26b85",
+      "lastInstalledAt": "2026-12-17 22:14:52"
+    },
+    "new_pharm_col_u_1958": {
+      "blend": "blender/new_pharm_col_u_1958.blend",
+      "glb": "viewer/assets/models/new_pharm_col_u_1958.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "4faee63ab24378a3fcb623516b60cbe39e6346c916b877e3dddd9d207b538a03",
+      "lastInstalledAt": "2026-12-17 22:26:09"
+    },
+    "new_pharm_south_annex_1968": {
+      "blend": "blender/new_pharm_south_annex_1968.blend",
+      "glb": "viewer/assets/models/new_pharm_south_annex_1968.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "9e69750235102a8174ac0f6eef82e17df7719fbddfcf7052f15ff2cb590b2ca6",
+      "lastInstalledAt": "2026-12-17 22:26:09"
+    },
+    "nurses_dorm_1911": {
+      "blend": "blender/nurses_dorm_1911.blend",
+      "glb": "viewer/assets/models/nurses_dorm_1911.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "edb80e4d68766a427bcb5624026868765c64de779b062ad51505abfaa851eb45"
+    },
+    "old_dental": {
+      "blend": "blender/old_dental.blend",
+      "glb": "viewer/assets/models/old_dental.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "8bdaffa4cd306db550330015ab3a21354af265ae1d976f6a2857544bf0b65e26"
+    },
+    "outpatient_1924": {
+      "blend": "blender/outpatient_1924.blend",
+      "glb": "viewer/assets/models/outpatient_1924.glb",
+      "originScript": "blender/build_hospital_and_univ.py",
+      "protectedInBatch": false,
+      "glbSha256": "81850c50c52ef69b56a1d2d5c9a296407ec25af6a064a092e26d4692db421c62"
+    },
+    "outpatient_rc_1932": {
+      "blend": "blender/outpatient_rc_1932.blend",
+      "glb": "viewer/assets/models/outpatient_rc_1932.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "35e8398336d2903fcadba269701ba9265ef7675de906ce3c8dfffac6440ad467"
+    },
+    "pharm_1908": {
+      "blend": "blender/pharm_1908.blend",
+      "glb": "viewer/assets/models/pharm_1908.glb",
+      "originScript": "blender/build_era12_remaining.py",
+      "protectedInBatch": false,
+      "glbSha256": "83bfb74e289f743fc9c596db0ffef6c6b841c4b5691eca5298b7f2a306f23b26"
+    },
+    "psych_ward_1913": {
+      "blend": "blender/psych_ward_1913.blend",
+      "glb": "viewer/assets/models/psych_ward_1913.glb",
+      "originScript": "blender/build_era23_split.py",
+      "protectedInBatch": false,
+      "glbSha256": "7f8d676c3d33cf86595ed84a837c41a1a484f6949c7f4e506500ee9119ed76c1"
+    },
+    "r19282599": {
+      "blend": "blender/r19282599.blend",
+      "glb": "viewer/assets/models/r19282599.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "1c339640e9845e1b1d8e2fd05bc1754f1d36db2c991bde5c7e976d1eeb77f169"
+    },
+    "r19282599_1977_const": {
+      "blend": "blender/r19282599_1977_const.blend",
+      "glb": "viewer/assets/models/r19282599_1977_const.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "c0e1b2cb20975a9bf0fa7401cde54f00fbe6d0351dbcda3d8eede11578d010df"
+    },
+    "r19282599_1978": {
+      "blend": "blender/r19282599_1978.blend",
+      "glb": "viewer/assets/models/r19282599_1978.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "82fd11be74444325a53a2a80bde4f841e9cb945dc346af8a7ae1e690dad1597c"
+    },
+    "snu_med_basic_w_1960s": {
+      "blend": "blender/snu_med_basic_w_1960s.blend",
+      "glb": "viewer/assets/models/snu_med_basic_w_1960s.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "4c86f3ac3cca5fe2d5e79e5323e52ec7d527edc1a600f97b9316ef6fcdca10bd",
+      "lastInstalledAt": "2026-12-17 22:14:52"
+    },
+    "snu_med_main_1960s": {
+      "blend": "blender/snu_med_main_1960s.blend",
+      "glb": "viewer/assets/models/snu_med_main_1960s.glb",
+      "originScript": "blender/build_p2_new5.py",
+      "protectedInBatch": true,
+      "glbSha256": "e875fc265abe842a0ff4ded8e94a37c4f5c5260123399dd5d024a731ef0737e1",
+      "lastInstalledAt": "2026-12-17 22:14:52"
+    },
+    "w1027666925": {
+      "blend": "blender/w1027666925.blend",
+      "glb": "viewer/assets/models/w1027666925.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "c3fc8f466f99aaabb3a5b9ba6890cdb56eff4a62402f2a03d507c64c8ee1b1eb"
+    },
+    "w1027666926": {
+      "blend": "blender/w1027666926.blend",
+      "glb": "viewer/assets/models/w1027666926.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "da41605a1371f227693059ff3619dbdf165a2fceb3b9dbf8aa961e8711a57d73"
+    },
+    "w1214916500": {
+      "blend": "blender/w1214916500.blend",
+      "glb": "viewer/assets/models/w1214916500.glb",
+      "originScript": "블렌더 앱에서 뷰어 GLB를 불러와 동서로 뒤집어 만든 원본(2026-12-17)",
+      "protectedInBatch": false,
+      "glbSha256": "16f3a5536fbbb447eddd6d0f4167d2467e3664923c1e3842db4c5c0bddb31e04",
+      "lastInstalledAt": "2026-12-17 22:27:04"
+    },
+    "w1409124974": {
+      "blend": "blender/w1409124974.blend",
+      "glb": "viewer/assets/models/w1409124974.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "c4488f7123f1e1b0affc7f9736b5134dedfaa4d39c4873ee3dad90041fae8d5b"
+    },
+    "w1556492614": {
+      "blend": "blender/w1556492614.blend",
+      "glb": "viewer/assets/models/w1556492614.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "dbcb3dd32e95c5d08116d756a1c9cb0c663ca7942265db091cd8aa4571bc2ab1"
+    },
+    "w304259111": {
+      "blend": "blender/w304259111.blend",
+      "glb": "viewer/assets/models/w304259111.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "45eacffbcf23556f3ef6b44784233882e6c96770f1d4e290a085341bda1fb816"
+    },
+    "w380863258": {
+      "blend": "blender/w380863258.blend",
+      "glb": "viewer/assets/models/w380863258.glb",
+      "originScript": "blender/build_palaces.py",
+      "protectedInBatch": true,
+      "glbSha256": "194d6f8dd7936fb6ac33de5d556601c0a9efd38d331931d3b5c01f030ef9f37c"
+    },
+    "w380863263": {
+      "blend": "blender/w380863263.blend",
+      "glb": "viewer/assets/models/w380863263.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "93c07f1d9787e6615c1ca10a97f16cb00c7aa145adc6aaa4e6429e16cbe35a88"
+    },
+    "w415939728": {
+      "blend": "blender/w415939728.blend",
+      "glb": "viewer/assets/models/w415939728.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "bc5dc266fe510e01f0e67011993ad3f4bd433618a87c2c0dd856f913565a9c1a"
+    },
+    "w613332355": {
+      "blend": "blender/w613332355.blend",
+      "glb": "viewer/assets/models/w613332355.glb",
+      "originScript": "blender/build_modern_hospital.py",
+      "protectedInBatch": true,
+      "glbSha256": "43ff3c58554a091ad383dcd3854b0795fbf4e7a3dc679d958782345c2a8ce0be"
+    },
+    "w613371838": {
+      "blend": "blender/w613371838.blend",
+      "glb": "viewer/assets/models/w613371838.glb",
+      "originScript": "blender/build_palaces.py",
+      "protectedInBatch": true,
+      "glbSha256": "930597d44fa1f1d9831840fb7278630105f6a7e83d92ff1154b92d8a6ec8a7a4"
+    },
+    "w613392454": {
+      "blend": "blender/w613392454.blend",
+      "glb": "viewer/assets/models/w613392454.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "498cb1eb3c6979a9357b30559c0e739e4cb8c29439d1be5fd821d57ef3033651"
+    },
+    "w613392455": {
+      "blend": "blender/w613392455.blend",
+      "glb": "viewer/assets/models/w613392455.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "3c6b8685a7b18e698eaf8ad6240cec15ed1b254e20cdd48b70fd124d48fbfce1"
+    },
+    "w750371347": {
+      "blend": "blender/w750371347.blend",
+      "glb": "viewer/assets/models/w750371347.glb",
+      "originScript": "blender/build_hospital_and_univ.py",
+      "protectedInBatch": true,
+      "glbSha256": "c43d61c01aa0ea42fe155f7eb2341e7cff64fac6e6fad5d7978ae959b18708fb"
+    },
+    "w776794476": {
+      "blend": "blender/w776794476.blend",
+      "glb": "viewer/assets/models/w776794476.glb",
+      "originScript": "blender/build_landmarks.py",
+      "protectedInBatch": true,
+      "glbSha256": "45e78e4048bc7f8b220875628b3c452c8ad8c6ac1c54c194976ee38b49b2052b"
+    },
+    "w788188054": {
+      "blend": "blender/w788188054.blend",
+      "glb": "viewer/assets/models/w788188054.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "ff34d1c0e46879454a79443183ad1e5c24315a9ccbe53f4149ebc2dc42537809"
+    },
+    "w788188055": {
+      "blend": "blender/w788188055.blend",
+      "glb": "viewer/assets/models/w788188055.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "1abe65e1d5738278c435192c9ece02ed03a1f4b496f0cdf10e1213db5d819d80"
+    },
+    "w788189946": {
+      "blend": "blender/w788189946.blend",
+      "glb": "viewer/assets/models/w788189946.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "8ea4fdf947cc4d52a7388e2d5a4b76db98c4fe8d367aa91bdc160f20e142993b"
+    },
+    "w788189947": {
+      "blend": "blender/w788189947.blend",
+      "glb": "viewer/assets/models/w788189947.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "a1258f5b55d03d88e70190be5d134dae2a60fea96a87d23e5c499882ac927f37"
+    },
+    "w788189948": {
+      "blend": "blender/w788189948.blend",
+      "glb": "viewer/assets/models/w788189948.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "d16402b6aff902f3a17ddc1603990b8de97c8459ee2d4f1779f38452f0147f25"
+    },
+    "w788189949": {
+      "blend": "blender/w788189949.blend",
+      "glb": "viewer/assets/models/w788189949.glb",
+      "originScript": "blender/build_palaces_extra.py",
+      "protectedInBatch": true,
+      "glbSha256": "77d72c49dc7346c80122fda078215fa5404ef71cc1f9e7387ec6dca75e322dbc"
+    },
+    "ward1_site": {
+      "blend": "blender/ward1_site.blend",
+      "glb": "viewer/assets/models/ward1_site.glb",
+      "originScript": "blender/build_era12_remaining.py",
+      "protectedInBatch": true,
+      "glbSha256": "6d11e588c5dd457714efe11ffb2fa4a082dab5254ebe4561cbf70bb64526e565"
+    },
+    "ward_1908": {
+      "blend": "blender/ward_1908.blend",
+      "glb": "viewer/assets/models/ward_1908.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "238eb4cb9931d3c449031672818d12266b8fca25a2a4967b24214501b68dba40",
+      "legacyOriginScripts": [
+        "blender/build_hospital_and_univ.py"
+      ]
+    },
+    "ward_1908_t1_e": {
+      "blend": "blender/ward_1908_t1_e.blend",
+      "glb": "viewer/assets/models/ward_1908_t1_e.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "a52492674f35388733e6569a374303c6d78c92650bbd6a1c82c03338272808fa"
+    },
+    "ward_1908_t1_w": {
+      "blend": "blender/ward_1908_t1_w.blend",
+      "glb": "viewer/assets/models/ward_1908_t1_w.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "b9f87ab5998cee45e64c412c392a6765d56b779415a6720eb7cb975cc0783f1f"
+    },
+    "ward_1908_t2_e": {
+      "blend": "blender/ward_1908_t2_e.blend",
+      "glb": "viewer/assets/models/ward_1908_t2_e.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "570c80c1acd4b579588b8d55af52101f3cb804965ec8499b685c9b8f169dd9a3"
+    },
+    "ward_1908_t2_w": {
+      "blend": "blender/ward_1908_t2_w.blend",
+      "glb": "viewer/assets/models/ward_1908_t2_w.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "6340a853c6cea4efbf193f78b52be77c0c7778c4e0c7b8ee04061e9091c617b9"
+    },
+    "ward_1908_t3_e": {
+      "blend": "blender/ward_1908_t3_e.blend",
+      "glb": "viewer/assets/models/ward_1908_t3_e.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "c3053818a155c251de0d92a4d11295d4f1d1cb48476db8b93bbdff7356c31400"
+    },
+    "ward_1908_t3_w": {
+      "blend": "blender/ward_1908_t3_w.blend",
+      "glb": "viewer/assets/models/ward_1908_t3_w.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "4e5835066b6faa99806d6d92e70f2990a38263e9e05a2bc704d31adb25963070"
+    },
+    "ward_1908_w": {
+      "blend": "blender/ward_1908_w.blend",
+      "glb": "viewer/assets/models/ward_1908_w.glb",
+      "originScript": "blender/build_era1_1908_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "fcaf5ed903164d501d3c55cbb86ce7ca019a992485623262f4c57e86ca630685",
+      "legacyOriginScripts": [
+        "blender/build_hospital_and_univ.py"
+      ]
+    },
+    "ward_rc_r1_1940": {
+      "blend": "blender/ward_rc_r1_1940.blend",
+      "glb": "viewer/assets/models/ward_rc_r1_1940.glb",
+      "originScript": "blender/build_era45_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "57459fd950e739fc7d924cdba0846e5766acc2bc11947bbc1c3ade0a6e43272b"
+    },
+    "ward_rc_r2_1939": {
+      "blend": "blender/ward_rc_r2_1939.blend",
+      "glb": "viewer/assets/models/ward_rc_r2_1939.glb",
+      "originScript": "blender/build_era45_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "4160bc145428b32536e56155a97bede5530fbc32db08d0840ac319003de00f4c"
+    },
+    "ward_rc_r3_1936": {
+      "blend": "blender/ward_rc_r3_1936.blend",
+      "glb": "viewer/assets/models/ward_rc_r3_1936.glb",
+      "originScript": "blender/build_era45_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "0c1d17cb270b806871eb480a35710197d2b5dbc473390f24f79c031f28487aec"
+    },
+    "ward_rc_r4_1935": {
+      "blend": "blender/ward_rc_r4_1935.blend",
+      "glb": "viewer/assets/models/ward_rc_r4_1935.glb",
+      "originScript": "blender/build_era45_wards.py",
+      "protectedInBatch": false,
+      "glbSha256": "3b7b8b67efa50efb2ba1b3a43c5fe83528dde14f30c08d64edfcd4660d39ca6d"
+    },
+    "yonghuijeon_annex_n1": {
+      "blend": "blender/yonghuijeon_annex_n1.blend",
+      "glb": "viewer/assets/models/yonghuijeon_annex_n1.glb",
+      "originScript": "blender/build_eojaesil_1925.py",
+      "protectedInBatch": false,
+      "glbSha256": "36d3d8da03f69582ff348b8d576223dc6c25bb448a9693069243308d7c9555e3",
+      "legacyOriginScripts": [
+        "blender/build_yeonghuijeon_precinct.py"
+      ]
+    },
+    "yonghuijeon_annex_n2": {
+      "blend": "blender/yonghuijeon_annex_n2.blend",
+      "glb": "viewer/assets/models/yonghuijeon_annex_n2.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "f7500cac8bbcba2e01170608434d247363117282cd7f56b39b5eea3cc20ab49d",
+      "legacyOriginScripts": [
+        "blender/finish_yeonghuijeon_1925.py"
+      ]
+    },
+    "yonghuijeon_east_gate": {
+      "blend": "blender/yonghuijeon_east_gate.blend",
+      "glb": "viewer/assets/models/yonghuijeon_east_gate.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "d97e74bf1e484199bf4b5c57eade1764fbb3d909aa95882de62766da2952a75a",
+      "legacyOriginScripts": [
+        "blender/finish_yeonghuijeon_1925.py"
+      ]
+    },
+    "yonghuijeon_eoro_1908": {
+      "blend": "blender/yonghuijeon_eoro_1908.blend",
+      "glb": "viewer/assets/models/yonghuijeon_eoro_1908.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "f16c6e9688b8cba71abdce04a5eeac91b81689be9e5364bb75cd674e05c009fb"
+    },
+    "yonghuijeon_eoro_1925": {
+      "blend": "blender/yonghuijeon_eoro_1925.blend",
+      "glb": "viewer/assets/models/yonghuijeon_eoro_1925.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "3f0dd014603cc8c5602eda21a34a2f3fdeb7dfb011ef40bde3cf5855c8d686dc"
+    },
+    "yonghuijeon_guard_ne": {
+      "blend": "blender/yonghuijeon_guard_ne.blend",
+      "glb": "viewer/assets/models/yonghuijeon_guard_ne.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "efb3a21ce6a007a305ec319d63b99903161035bb521ee5c0820ad4565f09082e",
+      "legacyOriginScripts": [
+        "blender/finish_yeonghuijeon_1925.py"
+      ]
+    },
+    "yonghuijeon_guard_s": {
+      "blend": "blender/yonghuijeon_guard_s.blend",
+      "glb": "viewer/assets/models/yonghuijeon_guard_s.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "a939cf5bd876ded4ab6dc4a3a088e48460c4a2bf711adf1fc8714061d9dca54a"
+    },
+    "yonghuijeon_jungsammun": {
+      "blend": "blender/yonghuijeon_jungsammun.blend",
+      "glb": "viewer/assets/models/yonghuijeon_jungsammun.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "124f0cd86a69f782aeda798d535e627dd3884925d86e5aae08eed97919608a46",
+      "legacyOriginScripts": [
+        "blender/finish_yeonghuijeon_1925.py"
+      ]
+    },
+    "yonghuijeon_main": {
+      "blend": "blender/yonghuijeon_main.blend",
+      "glb": "viewer/assets/models/yonghuijeon_main.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "bbb20ef576c1f20cd07183d193492963b4109534ce23616d02bd0c48f53955f0",
+      "legacyOriginScripts": [
+        "blender/build_palaces.py"
+      ]
+    },
+    "yonghuijeon_wing_glass_1925": {
+      "blend": "blender/yonghuijeon_wing_glass_1925.blend",
+      "glb": "viewer/assets/models/yonghuijeon_wing_glass_1925.glb",
+      "originScript": "blender/build_yeonghuijeon_precinct.py",
+      "protectedInBatch": false,
+      "glbSha256": "685fab6967497dc6724bda5420c0a4d7eed3820d4e8c1501f50d2ed05ebb4164"
+    }
+  }
+}

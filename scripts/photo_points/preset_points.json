@@ -1,0 +1,7974 @@
+{
+ "version": 1,
+ "note": "사진 프리셋 59종의 정합점. 점마다 사진 위 좌표(uv, 0～1)와 3D 점(landmark=landmarks_3d.json 의 이름 / pos=좌표 / ground=그 평면 위치의 땅). yFollow 는 높이가 건물이나 땅을 따라 움직이는 점. scripts/realign_presets.py 가 읽는다.",
+ "presets": {
+  "preset_1908_front_saplings": {
+   "source": "out/terrain_truth_20261214/S/specs/1908_front_saplings_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": [
+     1.1,
+     3.05,
+     80.0
+    ]
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.5484,
+      0.1441
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5484,
+      0.1986
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.5553,
+      0.2645
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.6031,
+      0.3271
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.3,
+      0.418
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "west_pav_NW_eave",
+     "uv": [
+      0.2724,
+      0.4387
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_NW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.797,
+      0.437
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.5813,
+      0.4908
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_SE_ground",
+     "uv": [
+      0.617,
+      0.588
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_ground"
+    },
+    {
+     "name": "ward_w1_front_W_eave(ray)",
+     "uv": [
+      0.104,
+      0.528
+     ],
+     "weight": 1.0,
+     "pos": [
+      -35.95,
+      55.55,
+      -29.25
+     ]
+    },
+    {
+     "name": "road_bend_w32_78",
+     "uv": [
+      0.38,
+      0.84
+     ],
+     "weight": 0.8,
+     "constraint": "xz",
+     "pos": [
+      -32.0,
+      49.75,
+      78.0
+     ]
+    },
+    {
+     "name": "road_bend_w20_70",
+     "uv": [
+      0.69,
+      0.72
+     ],
+     "weight": 0.8,
+     "constraint": "xz",
+     "pos": [
+      -20.0,
+      50.05,
+      70.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 9.99,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1908_rear_wards": {
+   "source": "out/fix_20261215/t4_integrate/apply_preset_realign.py (corrs08)",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.1,
+    "aglBand": [
+     1.6,
+     3.25,
+     150.0
+    ]
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.572,
+      0.358
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "east_pav_NE_eave",
+     "uv": [
+      0.461,
+      0.454
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_eave"
+    },
+    {
+     "name": "west_pav_NW_eave",
+     "uv": [
+      0.663,
+      0.454
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_NW_eave"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.498,
+      0.421
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.638,
+      0.418
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "w3_NW_eave",
+     "uv": [
+      0.778,
+      0.581
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.14,
+      54.923,
+      -102.51
+     ]
+    },
+    {
+     "name": "w3_NE_eave",
+     "uv": [
+      0.411,
+      0.556
+     ],
+     "weight": 1.0,
+     "pos": [
+      -12.1,
+      55.013,
+      -100.32
+     ]
+    },
+    {
+     "name": "w3_NW_plinth",
+     "uv": [
+      0.778,
+      0.636
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.16,
+      51.473,
+      -102.53
+     ]
+    },
+    {
+     "name": "w3_NE_plinth",
+     "uv": [
+      0.414,
+      0.602
+     ],
+     "weight": 1.0,
+     "pos": [
+      -12.15,
+      51.653,
+      -99.89
+     ]
+    },
+    {
+     "name": "w3_chimney_top",
+     "uv": [
+      0.478,
+      0.505
+     ],
+     "weight": 1.0,
+     "pos": [
+      -17.288,
+      58.673,
+      -94.765
+     ]
+    },
+    {
+     "name": "iso_annex_NW_eave",
+     "uv": [
+      0.184,
+      0.718
+     ],
+     "weight": 1.0,
+     "pos": [
+      -25.35,
+      54.578,
+      -143.7
+     ]
+    },
+    {
+     "name": "iso_annex_NE_eave",
+     "uv": [
+      0.088,
+      0.701
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.07,
+      54.578,
+      -143.7
+     ]
+    },
+    {
+     "name": "iso_annex_SW_eave",
+     "uv": [
+      0.334,
+      0.656
+     ],
+     "weight": 1.0,
+     "pos": [
+      -25.35,
+      54.578,
+      -133.66
+     ]
+    },
+    {
+     "name": "iso_annex_S_hip",
+     "uv": [
+      0.245,
+      0.628
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.701,
+      55.871,
+      -136.55
+     ]
+    },
+    {
+     "name": "iso_annex_N_hip",
+     "uv": [
+      0.194,
+      0.648
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.701,
+      55.871,
+      -140.81
+     ]
+    },
+    {
+     "name": "kit_NW_eave",
+     "uv": [
+      0.941,
+      0.537
+     ],
+     "weight": 1.0,
+     "pos": [
+      -63.38,
+      55.788,
+      -71.79
+     ],
+     "yFollow": {
+      "bldgGround": "kitchen_1908",
+      "y0": 51.988
+     }
+    },
+    {
+     "name": "kit_NE_eave",
+     "uv": [
+      0.831,
+      0.542
+     ],
+     "weight": 1.0,
+     "pos": [
+      -52.17,
+      54.998,
+      -71.91
+     ],
+     "yFollow": {
+      "bldgGround": "kitchen_1908",
+      "y0": 51.988
+     }
+    },
+    {
+     "name": "e3_NE_eave",
+     "uv": [
+      0.118,
+      0.52
+     ],
+     "weight": 1.0,
+     "pos": [
+      48.55,
+      55.331,
+      -82.2
+     ]
+    }
+   ],
+   "baselineRmsPx": 3.02,
+   "reproduces": false,
+   "selftestMoveM": 1.51
+  },
+  "preset_1908_rutgers": {
+   "source": "out/terrain_truth_20261214/S/specs/1908_rutgers_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.398,
+      0.2
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.382,
+      0.37
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.69,
+      0.365
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.579,
+      0.405
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_SW_eave",
+     "uv": [
+      0.515,
+      0.505
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.642,
+      0.472
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "east_pav_NE_eave",
+     "uv": [
+      0.928,
+      0.505
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_eave"
+    },
+    {
+     "name": "east_pav_SE_ground",
+     "uv": [
+      0.645,
+      0.818
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_ground"
+    },
+    {
+     "name": "east_pav_NE_plinth",
+     "uv": [
+      0.928,
+      0.785
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_plinth"
+    }
+   ],
+   "baselineRmsPx": 26.94,
+   "reproduces": false,
+   "selftestMoveM": 7.95
+  },
+  "preset_1910_daehan": {
+   "source": "out/fix_20261215/t5_remediate/apply_t5_preset_realign.py (corrs10)",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.1,
+    "aglBand": [
+     1.4,
+     3.8,
+     150.0
+    ]
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.4837,
+      0.118
+     ],
+     "weight": 2.5,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.4845,
+      0.15
+     ],
+     "weight": 3.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.532,
+      0.2787
+     ],
+     "weight": 2.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.263,
+      0.3704
+     ],
+     "weight": 2.5,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "west_pav_NW_eave",
+     "uv": [
+      0.234,
+      0.3976
+     ],
+     "weight": 2.0,
+     "landmark": "west_pav_NW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.709,
+      0.388
+     ],
+     "weight": 2.5,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "west_pav_SW_ground",
+     "uv": [
+      0.263,
+      0.556
+     ],
+     "weight": 2.5,
+     "landmark": "west_pav_SW_ground"
+    },
+    {
+     "name": "ward_w1_front_W_eave",
+     "uv": [
+      0.078,
+      0.486
+     ],
+     "weight": 1.8,
+     "pos": [
+      -35.95,
+      56.9,
+      -29.25
+     ]
+    },
+    {
+     "name": "road_w48_90",
+     "uv": [
+      0.115,
+      0.858
+     ],
+     "weight": 1.4,
+     "ground": [
+      -48.0,
+      90.0
+     ]
+    },
+    {
+     "name": "road_w32_78",
+     "uv": [
+      0.445,
+      0.728
+     ],
+     "weight": 1.4,
+     "ground": [
+      -32.0,
+      78.0
+     ]
+    },
+    {
+     "name": "road_w18_64",
+     "uv": [
+      0.595,
+      0.655
+     ],
+     "weight": 1.4,
+     "ground": [
+      -18.0,
+      64.0
+     ]
+    },
+    {
+     "name": "road_w8_48",
+     "uv": [
+      0.625,
+      0.608
+     ],
+     "weight": 1.2,
+     "ground": [
+      -8.0,
+      48.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 19.63,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_1910_field_front": {
+   "source": "out/photo_align_20261212b/A/A4_1910_field/seoularchive_H-TRNS-78604-860_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5188,
+      0.0958
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.4772,
+      0.2384
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.5568,
+      0.2384
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.2594,
+      0.3495
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.7887,
+      0.3528
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "porte_SW_ground",
+     "uv": [
+      0.4875,
+      0.5375
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_ground"
+    },
+    {
+     "name": "porte_SE_ground",
+     "uv": [
+      0.553,
+      0.5375
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_ground"
+    },
+    {
+     "name": "ward_w1_front_W_eave(ray)",
+     "uv": [
+      0.183,
+      0.4818
+     ],
+     "weight": 1.0,
+     "pos": [
+      -35.95,
+      55.55,
+      -29.25
+     ]
+    }
+   ],
+   "baselineRmsPx": 10.4,
+   "reproduces": false,
+   "selftestMoveM": 6.92
+  },
+  "preset_1911_annual1_wide": {
+   "source": "out/terrain_truth_20261213/P/l_solve_test/preset_1911_annual1_wide_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.1,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.524,
+      0.34
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.491,
+      0.496
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.556,
+      0.496
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.376,
+      0.556
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.668,
+      0.561
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.308,
+      0.625
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.739,
+      0.625
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "porte_SW_ground",
+     "uv": [
+      0.494,
+      0.818
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_ground"
+    },
+    {
+     "name": "porte_SE_ground",
+     "uv": [
+      0.556,
+      0.818
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_ground"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.958,
+      0.575
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.922,
+      0.661
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.048,
+      0.55
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    }
+   ],
+   "baselineRmsPx": 15.88,
+   "reproduces": true,
+   "selftestMoveM": 0.07
+  },
+  "preset_1912_ggh_south": {
+   "source": "out/photo_align_20261212b/D/D6_extra/jp_media_plate_jacar_kyuryo_1912_courtyard_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.50183,
+      0.17778
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.48168,
+      0.37949
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.56777,
+      0.37949
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.32967,
+      0.43077
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.6978,
+      0.44786
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    }
+   ],
+   "baselineRmsPx": 8.75,
+   "reproduces": false,
+   "selftestMoveM": 8.51
+  },
+  "preset_1913_annual_honkan_3071_vol2": {
+   "source": "out/photo_align_20261212b/A/A3_honkan_zenmen/nlk_CNTS-00048003071_vol2_p2_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.15,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.32,
+      0.184
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.32,
+      0.234
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.253,
+      0.416
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.386,
+      0.416
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.5125,
+      0.409
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.181,
+      0.557
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "porte_SW_top",
+     "uv": [
+      0.199,
+      0.664
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_top"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.7175,
+      0.395
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    }
+   ],
+   "baselineRmsPx": 9.34,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1913_panorama": {
+   "source": "out/terrain_truth_20261214/S/specs/1913_panorama_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.46578,
+      0.35269
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.52072,
+      0.35269
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.34601,
+      0.40888
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.64043,
+      0.41076
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.83904,
+      0.38461
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "annex_east_gable_top",
+     "uv": [
+      0.7294,
+      0.44636
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_top"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.50152,
+      0.49481
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_center_ground",
+     "uv": [
+      0.50152,
+      0.56091
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_ground"
+    },
+    {
+     "name": "porte_SW_top",
+     "uv": [
+      0.4744,
+      0.49669
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_top"
+    },
+    {
+     "name": "porte_SE_top",
+     "uv": [
+      0.52852,
+      0.49669
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_top"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.125,
+      0.43
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "flowerbed_W",
+     "uv": [
+      0.415,
+      0.585
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      -12.0,
+      51.2,
+      29.6
+     ]
+    },
+    {
+     "name": "flowerbed_S",
+     "uv": [
+      0.515,
+      0.6
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      -0.2,
+      50.8,
+      41.4
+     ]
+    },
+    {
+     "name": "flowerbed_E",
+     "uv": [
+      0.625,
+      0.578
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      11.6,
+      51.2,
+      29.6
+     ]
+    },
+    {
+     "name": "road_bend_w8_53",
+     "uv": [
+      0.44,
+      0.628
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      -8.0,
+      50.55,
+      53.0
+     ]
+    },
+    {
+     "name": "road_bend_w32_78",
+     "uv": [
+      0.1,
+      0.805
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      -32.0,
+      49.75,
+      78.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 11.59,
+   "reproduces": true,
+   "selftestMoveM": 0.16
+  },
+  "preset_1915_gov_hosp": {
+   "source": "out/photo_align_20261212b/F/tur/v15_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.15,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.32438,
+      0.19767
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.26375,
+      0.37112
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.38562,
+      0.36919
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.5025,
+      0.35853
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.42188,
+      0.37597
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "tur_SW",
+     "uv": [
+      0.72437,
+      0.33818
+     ],
+     "weight": 1.0,
+     "pos": [
+      43.17,
+      61.2,
+      5.52
+     ]
+    },
+    {
+     "name": "tur_cup",
+     "uv": [
+      0.85125,
+      0.13566
+     ],
+     "weight": 1.0,
+     "pos": [
+      46.89,
+      65.53,
+      3.11
+     ]
+    },
+    {
+     "name": "tur_fin",
+     "uv": [
+      0.84937,
+      0.0562
+     ],
+     "weight": 1.0,
+     "pos": [
+      46.89,
+      68.0,
+      3.11
+     ]
+    }
+   ],
+   "baselineRmsPx": 9.0,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1916_annual_honkan_3071_vol3": {
+   "source": "out/photo_align_20261212b/A/A3_honkan_zenmen/nlk_CNTS-00048003071_vol3_p2_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "modern",
+    "aglFloor": 1.15,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.3075,
+      0.161
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.3075,
+      0.1955
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.2456,
+      0.3614
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.3688,
+      0.3577
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.489,
+      0.364
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.175,
+      0.481
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "porte_SW_top",
+     "uv": [
+      0.199,
+      0.5716
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_top"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.7156,
+      0.353
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    }
+   ],
+   "baselineRmsPx": 10.21,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1920s_gov_hosp_south": {
+   "source": "out/photo_align_20261212b/C/C2_103533/seoularchive_H-TRNS-103533-816_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.45363,
+      0.08833
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.43508,
+      0.23659
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.47723,
+      0.23659
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.37369,
+      0.35752
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.45194,
+      0.31861
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.71771,
+      0.33754
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.11636,
+      0.61094
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.35312,
+      0.51945
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    }
+   ],
+   "baselineRmsPx": 16.27,
+   "reproduces": false,
+   "selftestMoveM": 0.97
+  },
+  "preset_1920s_hinode": {
+   "source": "out/terrain_truth_20261214/S/specs/1920s_hinode_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.1,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.464,
+      0.068
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.455,
+      0.165
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.483,
+      0.165
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.375,
+      0.285
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.485,
+      0.278
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.742,
+      0.305
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.638,
+      0.34
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.405,
+      0.565
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.16,
+      0.558
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    }
+   ],
+   "baselineRmsPx": 15.56,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1921_panorama": {
+   "source": "out/terrain_truth_20261214/S/specs/1921_panorama_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.654,
+      0.242
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.656,
+      0.302
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.622,
+      0.368
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.684,
+      0.368
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.506,
+      0.415
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.818,
+      0.415
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.474,
+      0.47
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.848,
+      0.47
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.663,
+      0.54
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_center_ground",
+     "uv": [
+      0.664,
+      0.64
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_ground"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.265,
+      0.432
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "annex_east_gable_top",
+     "uv": [
+      0.905,
+      0.5
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_top"
+    },
+    {
+     "name": "flowerbed_W",
+     "uv": [
+      0.57,
+      0.668
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      -12.0,
+      51.2,
+      29.6
+     ]
+    },
+    {
+     "name": "flowerbed_S",
+     "uv": [
+      0.67,
+      0.69
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      -0.2,
+      50.8,
+      41.4
+     ]
+    },
+    {
+     "name": "flowerbed_E",
+     "uv": [
+      0.785,
+      0.665
+     ],
+     "weight": 0.9,
+     "constraint": "xz",
+     "pos": [
+      11.6,
+      51.2,
+      29.6
+     ]
+    },
+    {
+     "name": "road_bend_w8_53",
+     "uv": [
+      0.595,
+      0.725
+     ],
+     "weight": 0.8,
+     "constraint": "xz",
+     "pos": [
+      -8.0,
+      50.55,
+      53.0
+     ]
+    },
+    {
+     "name": "road_bend_w32_78",
+     "uv": [
+      0.285,
+      0.9
+     ],
+     "weight": 0.8,
+     "constraint": "xz",
+     "pos": [
+      -32.0,
+      49.75,
+      78.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 9.21,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_1923_annual8_sw": {
+   "source": "out/terrain_truth_20261214/S/specs/1923_annual8_sw_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.1,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.614,
+      0.258
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.625,
+      0.39
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.672,
+      0.397
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NW_cornice",
+     "uv": [
+      0.563,
+      0.402
+     ],
+     "weight": 1.0,
+     "pos": [
+      -2.79,
+      70.27,
+      -4.2
+     ]
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.45,
+      0.419
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.684,
+      0.464
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.511,
+      0.453
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.763,
+      0.498
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.684,
+      0.568
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.128,
+      0.345
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "main_NW_cornice_top",
+     "uv": [
+      0.342,
+      0.495
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.18,
+      63.77,
+      -12.03
+     ]
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.878,
+      0.529
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.887,
+      0.602
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    }
+   ],
+   "baselineRmsPx": 15.04,
+   "reproduces": false,
+   "selftestMoveM": 1.53
+  },
+  "preset_1924_outpatient_glass": {
+   "source": "out/terrain_truth_20261214/S/specs/1924_outpatient_glass_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "pav_apex",
+     "uv": [
+      0.60688,
+      0.19759
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.31,
+      54.02
+     ]
+    },
+    {
+     "name": "dormer_top",
+     "uv": [
+      0.56125,
+      0.28273
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.79,
+      61.89,
+      60.42
+     ]
+    },
+    {
+     "name": "arch_L",
+     "uv": [
+      0.51313,
+      0.41847
+     ],
+     "weight": 1.0,
+     "pos": [
+      -49.67,
+      57.66,
+      61.14
+     ]
+    },
+    {
+     "name": "arch_M",
+     "uv": [
+      0.5575,
+      0.41847
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.77,
+      57.66,
+      61.09
+     ]
+    },
+    {
+     "name": "arch_R",
+     "uv": [
+      0.60437,
+      0.41847
+     ],
+     "weight": 1.0,
+     "pos": [
+      -45.87,
+      57.66,
+      61.04
+     ]
+    },
+    {
+     "name": "pav_eave_L",
+     "uv": [
+      0.39813,
+      0.36466
+     ],
+     "weight": 1.0,
+     "pos": [
+      -54.09,
+      58.85,
+      61.31
+     ]
+    },
+    {
+     "name": "eave_L_end",
+     "uv": [
+      0.02312,
+      0.41606
+     ],
+     "weight": 1.0,
+     "pos": [
+      -75.1,
+      58.22,
+      59.66
+     ]
+    },
+    {
+     "name": "dormerL2",
+     "uv": [
+      0.34875,
+      0.35341
+     ],
+     "weight": 1.0,
+     "pos": [
+      -58.25,
+      60.34,
+      57.95
+     ]
+    },
+    {
+     "name": "op_Porte_SW",
+     "uv": [
+      0.415,
+      0.542
+     ],
+     "weight": 1.0,
+     "pos": [
+      -52.62,
+      54.28,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SE",
+     "uv": [
+      0.642,
+      0.545
+     ],
+     "weight": 1.0,
+     "pos": [
+      -43.78,
+      54.28,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SW_base",
+     "uv": [
+      0.415,
+      0.703
+     ],
+     "weight": 1.0,
+     "pos": [
+      -52.62,
+      49.4,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SE_base",
+     "uv": [
+      0.642,
+      0.708
+     ],
+     "weight": 1.0,
+     "pos": [
+      -43.78,
+      49.4,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    }
+   ],
+   "baselineRmsPx": 9.75,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1924_outpatient_shisei": {
+   "source": "out/photo_align_20261212b/F/op/shisei_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "pav_apex",
+     "uv": [
+      0.33627,
+      0.04773
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.31,
+      54.02
+     ]
+    },
+    {
+     "name": "dormer_top",
+     "uv": [
+      0.31729,
+      0.17273
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.79,
+      61.89,
+      60.42
+     ]
+    },
+    {
+     "name": "arch_L",
+     "uv": [
+      0.28746,
+      0.39091
+     ],
+     "weight": 1.0,
+     "pos": [
+      -49.67,
+      57.66,
+      61.14
+     ]
+    },
+    {
+     "name": "arch_M",
+     "uv": [
+      0.31322,
+      0.39091
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.77,
+      57.66,
+      61.09
+     ]
+    },
+    {
+     "name": "arch_R",
+     "uv": [
+      0.34034,
+      0.39091
+     ],
+     "weight": 1.0,
+     "pos": [
+      -45.87,
+      57.66,
+      61.04
+     ]
+    },
+    {
+     "name": "eave_L_end",
+     "uv": [
+      0.01356,
+      0.34545
+     ],
+     "weight": 1.0,
+     "pos": [
+      -75.1,
+      58.22,
+      59.66
+     ]
+    },
+    {
+     "name": "dormerL1",
+     "uv": [
+      0.12475,
+      0.26818
+     ],
+     "weight": 1.0,
+     "pos": [
+      -65.05,
+      60.34,
+      58.32
+     ]
+    },
+    {
+     "name": "dormerL2",
+     "uv": [
+      0.19525,
+      0.26364
+     ],
+     "weight": 1.0,
+     "pos": [
+      -58.25,
+      60.34,
+      57.95
+     ]
+    },
+    {
+     "name": "dormerR1",
+     "uv": [
+      0.48814,
+      0.23636
+     ],
+     "weight": 1.0,
+     "pos": [
+      -37.7,
+      60.3,
+      57.64
+     ]
+    },
+    {
+     "name": "dormerR2",
+     "uv": [
+      0.58576,
+      0.25455
+     ],
+     "weight": 1.0,
+     "pos": [
+      -30.66,
+      60.34,
+      57.26
+     ]
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.79322,
+      0.13182
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    }
+   ],
+   "baselineRmsPx": 18.21,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1924_zenmen_s": {
+   "source": "out/terrain_truth_20261214/S/specs/1924_zenmen_s_spec.json",
+   "solve": {
+    "strategy": "s_global",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.44438,
+      0.31915
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.41456,
+      0.41697
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.47606,
+      0.41697
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.31,
+      0.45554
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.28544,
+      0.46915
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.56669,
+      0.46279
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.60044,
+      0.48185
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.80519,
+      0.47341
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.446,
+      0.562
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.785,
+      0.536
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.631,
+      0.506
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.252,
+      0.506
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "op_E_ridge_S",
+     "uv": [
+      0.015,
+      0.37
+     ],
+     "weight": 1.0,
+     "pos": [
+      -26.81,
+      62.91,
+      52.39
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SE",
+     "uv": [
+      0.088,
+      0.436
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.83,
+      58.52,
+      58.54
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_NE",
+     "uv": [
+      0.18,
+      0.51
+     ],
+     "weight": 1.0,
+     "pos": [
+      -21.58,
+      58.52,
+      28.33
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "road_bend_w8_53",
+     "uv": [
+      0.275,
+      0.658
+     ],
+     "weight": 0.8,
+     "constraint": "xz",
+     "pos": [
+      -8.0,
+      50.55,
+      53.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 12.5,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1920s_tower_top_snuh": {
+   "source": "out/photo_align_20261212b/C/C6_tower_top/snuh_org_history02_cont03_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.48919,
+      0.03433
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.51081,
+      0.18026
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.44324,
+      0.17167
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.38108,
+      0.36052
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.60541,
+      0.36052
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.87568,
+      0.32189
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.73514,
+      0.37768
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.10541,
+      0.70815
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    }
+   ],
+   "baselineRmsPx": 4.11,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_1925_pines_side": {
+   "source": "out/photo_align_20261212b/C/C3_1925_pines/seoularchive_H-TRNS-75589-816_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.3729,
+      0.07018
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.35985,
+      0.2101
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.40305,
+      0.19133
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.28838,
+      0.31203
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.34431,
+      0.27895
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.45121,
+      0.30532
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.63704,
+      0.29504
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.5115,
+      0.32275
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.9596,
+      0.34332
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    }
+   ],
+   "baselineRmsPx": 15.58,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1926_zenmen_se": {
+   "source": "out/terrain_truth_20261214/S/specs/1926_zenmen_se_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.67937,
+      0.29913
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.64625,
+      0.394
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.68031,
+      0.39206
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.715,
+      0.394
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.9555,
+      0.394
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "annexW_lantern_roof",
+     "uv": [
+      0.47156,
+      0.46757
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.3,
+      63.96,
+      -2.62
+     ]
+    },
+    {
+     "name": "op_pav_apex",
+     "uv": [
+      0.148,
+      0.425
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.61,
+      54.02
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_E_ridge_S",
+     "uv": [
+      0.222,
+      0.44
+     ],
+     "weight": 1.0,
+     "pos": [
+      -26.81,
+      62.91,
+      52.39
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SE",
+     "uv": [
+      0.19,
+      0.502
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.83,
+      58.52,
+      58.54
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_SE_ground",
+     "uv": [
+      0.19,
+      0.625
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.83,
+      49.4,
+      58.54
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    }
+   ],
+   "baselineRmsPx": 9.59,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1928_20yr_hist": {
+   "source": "out/terrain_truth_20261214/S/specs/1928_20yr_hist_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.15,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.455,
+      0.236
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.425,
+      0.326
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.476,
+      0.326
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.342,
+      0.416
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.432,
+      0.402
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.568,
+      0.413
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.64,
+      0.46
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.318,
+      0.62
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.198,
+      0.535
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    }
+   ],
+   "baselineRmsPx": 4.2,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_1928_yoran_se": {
+   "source": "out/terrain_truth_20261214/S/specs/1928_yoran_se_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.80963,
+      0.17916
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.76875,
+      0.29898
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.80963,
+      0.2952
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.8505,
+      0.29898
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "annexW_lantern_roof",
+     "uv": [
+      0.56044,
+      0.39428
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.3,
+      63.96,
+      -2.62
+     ]
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.7325,
+      0.33769
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.94725,
+      0.31665
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "op_pav_apex",
+     "uv": [
+      0.195,
+      0.355
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.61,
+      54.02
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_E_ridge_S",
+     "uv": [
+      0.278,
+      0.372
+     ],
+     "weight": 1.0,
+     "pos": [
+      -26.81,
+      62.91,
+      52.39
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SE",
+     "uv": [
+      0.245,
+      0.442
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.83,
+      58.52,
+      58.54
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    }
+   ],
+   "baselineRmsPx": 8.09,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1930s_imperial_univ_hosp_se": {
+   "source": "out/terrain_truth_20261214/S/specs/1930s_imperial_univ_hosp_se_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.39646,
+      0.12222
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.41623,
+      0.24188
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.31842,
+      0.36581
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.47711,
+      0.35726
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.62695,
+      0.36581
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.51249,
+      0.37778
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "turret_SW_cornice",
+     "uv": [
+      0.89074,
+      0.41709
+     ],
+     "weight": 1.0,
+     "landmark": "turret_SW_cornice"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.226,
+      0.606
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.273,
+      0.632
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    }
+   ],
+   "baselineRmsPx": 8.06,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1930s_outpatient_cars": {
+   "source": "out/photo_align_20261212b/F/op/cars_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "pav_apex",
+     "uv": [
+      0.50132,
+      0.06061
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.31,
+      54.02
+     ]
+    },
+    {
+     "name": "dormer_top",
+     "uv": [
+      0.54211,
+      0.14242
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.79,
+      61.89,
+      60.42
+     ]
+    },
+    {
+     "name": "arch_L",
+     "uv": [
+      0.52895,
+      0.31212
+     ],
+     "weight": 1.0,
+     "pos": [
+      -49.67,
+      57.66,
+      61.14
+     ]
+    },
+    {
+     "name": "arch_M",
+     "uv": [
+      0.56447,
+      0.31212
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.77,
+      57.66,
+      61.09
+     ]
+    },
+    {
+     "name": "arch_R",
+     "uv": [
+      0.59737,
+      0.31818
+     ],
+     "weight": 1.0,
+     "pos": [
+      -45.87,
+      57.66,
+      61.04
+     ]
+    },
+    {
+     "name": "dormerL1",
+     "uv": [
+      0.17632,
+      0.16061
+     ],
+     "weight": 1.0,
+     "pos": [
+      -65.05,
+      60.34,
+      58.32
+     ]
+    },
+    {
+     "name": "dormerL2",
+     "uv": [
+      0.32632,
+      0.18788
+     ],
+     "weight": 1.0,
+     "pos": [
+      -58.25,
+      60.34,
+      57.95
+     ]
+    },
+    {
+     "name": "dormerR1",
+     "uv": [
+      0.70263,
+      0.26364
+     ],
+     "weight": 1.0,
+     "pos": [
+      -37.7,
+      60.3,
+      57.64
+     ]
+    },
+    {
+     "name": "dormerR2",
+     "uv": [
+      0.79474,
+      0.27879
+     ],
+     "weight": 1.0,
+     "pos": [
+      -30.66,
+      60.34,
+      57.26
+     ]
+    }
+   ],
+   "baselineRmsPx": 4.47,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1930s_hosp_postcard": {
+   "source": "out/terrain_truth_20261214/S/specs/1930s_hosp_postcard_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.418,
+      0.13
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.406,
+      0.226
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.436,
+      0.228
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.354,
+      0.32
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.42,
+      0.298
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.635,
+      0.335
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.598,
+      0.35
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "annex_east_gable_top",
+     "uv": [
+      0.782,
+      0.458
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_top"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.165,
+      0.502
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.252,
+      0.452
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    }
+   ],
+   "baselineRmsPx": 63.96,
+   "reproduces": false,
+   "selftestMoveM": 38.78
+  },
+  "preset_1930s_rc_annex_1932": {
+   "source": "out/terrain_truth_20261213/P/l_solve_test/preset_1930s_rc_annex_1932_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.08,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "C_roof",
+     "uv": [
+      0.91316,
+      0.05909
+     ],
+     "weight": 1.0,
+     "pos": [
+      148.44,
+      53.66,
+      32.74
+     ]
+    },
+    {
+     "name": "C_f3",
+     "uv": [
+      0.91316,
+      0.35758
+     ],
+     "weight": 1.0,
+     "pos": [
+      148.44,
+      50.0,
+      32.74
+     ]
+    },
+    {
+     "name": "C_f2",
+     "uv": [
+      0.91316,
+      0.60758
+     ],
+     "weight": 1.0,
+     "pos": [
+      148.44,
+      46.5,
+      32.74
+     ]
+    },
+    {
+     "name": "D_roof",
+     "uv": [
+      0.25789,
+      0.47879
+     ],
+     "weight": 1.0,
+     "pos": [
+      100.44,
+      53.66,
+      68.74
+     ]
+    },
+    {
+     "name": "D_f3",
+     "uv": [
+      0.25789,
+      0.59697
+     ],
+     "weight": 1.0,
+     "pos": [
+      100.44,
+      50.0,
+      68.74
+     ]
+    },
+    {
+     "name": "D_f2",
+     "uv": [
+      0.25789,
+      0.70909
+     ],
+     "weight": 1.0,
+     "pos": [
+      100.44,
+      46.5,
+      68.74
+     ]
+    },
+    {
+     "name": "L_mid_roof",
+     "uv": [
+      0.71711,
+      0.19242
+     ],
+     "weight": 1.0,
+     "pos": [
+      141.14,
+      53.66,
+      38.21
+     ]
+    },
+    {
+     "name": "R_740_roof",
+     "uv": [
+      0.97368,
+      0.09242
+     ],
+     "weight": 1.0,
+     "pos": [
+      146.79,
+      53.66,
+      30.54
+     ]
+    },
+    {
+     "name": "R_740_f3",
+     "uv": [
+      0.97368,
+      0.37273
+     ],
+     "weight": 1.0,
+     "pos": [
+      146.79,
+      50.0,
+      30.54
+     ]
+    },
+    {
+     "name": "R_740_f2",
+     "uv": [
+      0.97368,
+      0.61212
+     ],
+     "weight": 1.0,
+     "pos": [
+      146.79,
+      46.5,
+      30.54
+     ]
+    }
+   ],
+   "baselineRmsPx": 10.6,
+   "reproduces": false,
+   "selftestMoveM": 8.56,
+   "note": "모은 점으로 계산한 오차(10.6px)가 2026-12-14 정합 기록(8.2px)과 다르다. 점이나 높이 따라가기 설정을 확인한 뒤에 쓴다."
+  },
+  "preset_1930s_med_main": {
+   "source": "out/terrain_truth_20261214/S/specs/1930s_med_main_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "med_east_chimney_top",
+     "uv": [
+      0.53,
+      0.172
+     ],
+     "weight": 1.0,
+     "landmark": "med_east_chimney_top"
+    },
+    {
+     "name": "lec_east_gable_peak",
+     "uv": [
+      0.382,
+      0.405
+     ],
+     "weight": 1.0,
+     "landmark": "lec_east_gable_peak"
+    },
+    {
+     "name": "lec_SE_eave",
+     "uv": [
+      0.264,
+      0.545
+     ],
+     "weight": 1.0,
+     "landmark": "lec_SE_eave"
+    },
+    {
+     "name": "lec_SE_ground",
+     "uv": [
+      0.264,
+      0.742
+     ],
+     "weight": 1.0,
+     "landmark": "lec_SE_ground"
+    },
+    {
+     "name": "lec_SW_eave",
+     "uv": [
+      0.095,
+      0.578
+     ],
+     "weight": 1.0,
+     "landmark": "lec_SW_eave"
+    },
+    {
+     "name": "lec_SW_ground",
+     "uv": [
+      0.095,
+      0.735
+     ],
+     "weight": 1.0,
+     "landmark": "lec_SW_ground"
+    },
+    {
+     "name": "wing2F_S_gable_peak",
+     "uv": [
+      0.483,
+      0.408
+     ],
+     "weight": 1.0,
+     "landmark": "wing2F_S_gable_peak"
+    },
+    {
+     "name": "wing2F_N_gable_peak",
+     "uv": [
+      0.935,
+      0.46
+     ],
+     "weight": 1.0,
+     "landmark": "wing2F_N_gable_peak"
+    }
+   ],
+   "baselineRmsPx": 19.49,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1934_keijo_univ": {
+   "source": "out/photo_align_20261212b/F/k34/spec1.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "S_roof",
+     "uv": [
+      0.11341,
+      0.41168
+     ],
+     "weight": 1.0,
+     "pos": [
+      184.74,
+      64.03,
+      -195.27
+     ]
+    },
+    {
+     "name": "N_roof",
+     "uv": [
+      0.91188,
+      0.42735
+     ],
+     "weight": 1.0,
+     "pos": [
+      184.74,
+      64.03,
+      -273.99
+     ]
+    },
+    {
+     "name": "S_base",
+     "uv": [
+      0.11341,
+      0.66382
+     ],
+     "weight": 1.0,
+     "pos": [
+      184.74,
+      49.3,
+      -195.27
+     ]
+    },
+    {
+     "name": "N_base",
+     "uv": [
+      0.91188,
+      0.65242
+     ],
+     "weight": 1.0,
+     "pos": [
+      184.74,
+      49.3,
+      -273.99
+     ]
+    },
+    {
+     "name": "entrance_c",
+     "uv": [
+      0.56322,
+      0.66239
+     ],
+     "weight": 1.0,
+     "pos": [
+      189.2,
+      49.3,
+      -234.63
+     ]
+    },
+    {
+     "name": "chimney_top",
+     "uv": [
+      0.33946,
+      0.27778
+     ],
+     "weight": 1.0,
+     "pos": [
+      186.88,
+      76.43,
+      -219.5
+     ]
+    },
+    {
+     "name": "inwangsan",
+     "uv": [
+      0.49042,
+      0.14672
+     ],
+     "weight": 1.0,
+     "pos": [
+      -3632.0,
+      338.0,
+      -717.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 99.84,
+   "reproduces": false,
+   "selftestMoveM": 26.6
+  },
+  "preset_1930s_univ_aerial": {
+   "source": "out/terrain_truth_20261214/S/specs/1930s_univ_aerial_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "bugaksan_peak",
+     "uv": [
+      0.452,
+      0.16
+     ],
+     "weight": 0.8,
+     "landmark": "bugaksan_peak"
+    },
+    {
+     "name": "med_east_chimney_top",
+     "uv": [
+      0.378,
+      0.382
+     ],
+     "weight": 1.0,
+     "landmark": "med_east_chimney_top"
+    },
+    {
+     "name": "south_hall_W_peak",
+     "uv": [
+      0.365,
+      0.508
+     ],
+     "weight": 1.0,
+     "landmark": "south_hall_W_peak"
+    },
+    {
+     "name": "south_hall_E_peak",
+     "uv": [
+      0.395,
+      0.545
+     ],
+     "weight": 1.0,
+     "landmark": "south_hall_E_peak"
+    },
+    {
+     "name": "sci_hall_SE_top",
+     "uv": [
+      0.47,
+      0.59
+     ],
+     "weight": 1.0,
+     "landmark": "sci_hall_SE_top"
+    },
+    {
+     "name": "east_lib_top",
+     "uv": [
+      0.595,
+      0.515
+     ],
+     "weight": 1.0,
+     "landmark": "east_lib_top"
+    },
+    {
+     "name": "kth_main_SE_top",
+     "uv": [
+      0.115,
+      0.655
+     ],
+     "weight": 1.0,
+     "landmark": "kth_main_SE_top"
+    }
+   ],
+   "baselineRmsPx": 27.83,
+   "reproduces": false,
+   "selftestMoveM": 268.22,
+   "note": "모은 점으로 계산한 오차(27.83px)가 2026-12-14 정합 기록(103.34px)과 다르다. 점이나 높이 따라가기 설정을 확인한 뒤에 쓴다."
+  },
+  "preset_1936_keijo_yiran": {
+   "source": "out/fix_20261215/t5_remediate/fix_1936_preset.py (corrs36)",
+   "solve": {
+    "strategy": "custom_t5_terrace",
+    "mode": "general",
+    "aglFloor": null,
+    "aglBand": [
+     1.5,
+     3.6,
+     140.0
+    ],
+    "camBounds": {
+     "x": [
+      -520.0,
+      74.0
+     ]
+    }
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.533,
+      0.054
+     ],
+     "weight": 3.5,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.502,
+      0.172
+     ],
+     "weight": 3.5,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.552,
+      0.167
+     ],
+     "weight": 3.5,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.442,
+      0.312
+     ],
+     "weight": 2.5,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.511,
+      0.278
+     ],
+     "weight": 2.5,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.848,
+      0.258
+     ],
+     "weight": 3.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.706,
+      0.302
+     ],
+     "weight": 2.5,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.335,
+      0.497
+     ],
+     "weight": 2.2,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.224,
+      0.56
+     ],
+     "weight": 1.8,
+     "landmark": "annex_west_cupola"
+    }
+   ],
+   "baselineRmsPx": 15.98,
+   "reproduces": false,
+   "selftestMoveM": 0.6,
+   "note": "풀이 설정(mode general · aglBand 1.5～3.6 · camBounds x≤74)은 out/fix_20261215/t5_remediate/fix_1936_preset.py 의 전용 풀이를 일부만 읽고 옮긴 근사다. 다시 풀면 x가 경계 74.0에 붙는다(이동 0.60m)."
+  },
+  "preset_1939_keijo_hosp_chimney": {
+   "source": "out/photo_align_20261212b/C/C5_1939_chimney/jp_media_plate_ndl_keijou_1939_chimney_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.42404,
+      0.34108
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.37565,
+      0.40855
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.48127,
+      0.41754
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NW_cornice_calc",
+     "uv": [
+      0.359,
+      0.42729
+     ],
+     "weight": 1.0,
+     "pos": [
+      -2.79,
+      70.27,
+      -4.2
+     ]
+    },
+    {
+     "name": "kitchen_boiler_chimney_top",
+     "uv": [
+      0.12747,
+      0.48576
+     ],
+     "weight": 1.0,
+     "pos": [
+      -40.0,
+      78.05,
+      -55.7
+     ]
+    }
+   ],
+   "baselineRmsPx": 10.36,
+   "reproduces": true,
+   "selftestMoveM": 0.28
+  },
+  "preset_1960_campus_aerial": {
+   "source": "out/terrain_truth_20261214/S/specs/1960_campus_aerial_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "medSE_eave",
+     "uv": [
+      0.37215,
+      0.66796
+     ],
+     "weight": 1.0,
+     "pos": [
+      222.7,
+      61.1,
+      -195.1
+     ]
+    },
+    {
+     "name": "medNE_eave",
+     "uv": [
+      0.72464,
+      0.71725
+     ],
+     "weight": 1.0,
+     "pos": [
+      222.7,
+      61.1,
+      -273.8
+     ]
+    },
+    {
+     "name": "medSW_eave",
+     "uv": [
+      0.45859,
+      0.49805
+     ],
+     "weight": 1.0,
+     "pos": [
+      165.2,
+      61.1,
+      -195.1
+     ]
+    },
+    {
+     "name": "medNW_eave",
+     "uv": [
+      0.77536,
+      0.53048
+     ],
+     "weight": 1.0,
+     "pos": [
+      165.2,
+      61.1,
+      -273.8
+     ]
+    },
+    {
+     "name": "hamchunmun_ridge_S",
+     "uv": [
+      0.64596,
+      0.37743
+     ],
+     "weight": 1.0,
+     "pos": [
+      81.0,
+      46.7,
+      -222.0
+     ]
+    },
+    {
+     "name": "hamchunmun_ridge_N",
+     "uv": [
+      0.68012,
+      0.37743
+     ],
+     "weight": 1.0,
+     "pos": [
+      81.0,
+      46.7,
+      -232.6
+     ]
+    },
+    {
+     "name": "med_east_chimney_top",
+     "uv": [
+      0.527,
+      0.496
+     ],
+     "weight": 1.0,
+     "landmark": "med_east_chimney_top"
+    },
+    {
+     "name": "ward_rc_r4_NE",
+     "uv": [
+      0.433,
+      0.14
+     ],
+     "weight": 1.0,
+     "pos": [
+      15.0,
+      63.7,
+      -142.5
+     ]
+    },
+    {
+     "name": "ward_rc_r3_SE",
+     "uv": [
+      0.311,
+      0.123
+     ],
+     "weight": 1.0,
+     "pos": [
+      15.0,
+      63.7,
+      -104.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 13.3,
+   "reproduces": false,
+   "selftestMoveM": 288.13
+  },
+  "preset_1960_campus_aerial_south": {
+   "source": "out/terrain_truth_20261214/S/specs/1960_campus_aerial_south_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.53553,
+      0.39697
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.52368,
+      0.47879
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.55132,
+      0.47879
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.46053,
+      0.53939
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.61184,
+      0.51212
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.53684,
+      0.58182
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.34079,
+      0.54848
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "medSW_eave",
+     "uv": [
+      0.81711,
+      0.12424
+     ],
+     "weight": 1.0,
+     "pos": [
+      165.2,
+      61.1,
+      -195.1
+     ]
+    },
+    {
+     "name": "medSE_eave",
+     "uv": [
+      0.97105,
+      0.11818
+     ],
+     "weight": 1.0,
+     "pos": [
+      222.7,
+      61.1,
+      -195.1
+     ]
+    },
+    {
+     "name": "medNW_eave",
+     "uv": [
+      0.76842,
+      0.03333
+     ],
+     "weight": 1.0,
+     "pos": [
+      165.2,
+      61.1,
+      -273.8
+     ]
+    },
+    {
+     "name": "op_pav_apex",
+     "uv": [
+      0.365,
+      0.736
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.61,
+      54.02
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SE",
+     "uv": [
+      0.494,
+      0.803
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.83,
+      58.52,
+      58.54
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SW",
+     "uv": [
+      0.238,
+      0.856
+     ],
+     "weight": 1.0,
+     "pos": [
+      -75.1,
+      58.52,
+      59.66
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    }
+   ],
+   "baselineRmsPx": 4.24,
+   "reproduces": false,
+   "selftestMoveM": 11.31
+  },
+  "preset_1960_old_wards_aerial": {
+   "source": "out/terrain_truth_20261214/S/specs/1960_old_wards_aerial_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5125,
+      0.22645
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.51875,
+      0.31062
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.5425,
+      0.29158
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NW_cornice",
+     "uv": [
+      0.4875,
+      0.2986
+     ],
+     "weight": 1.0,
+     "pos": [
+      -2.79,
+      70.27,
+      -4.32
+     ]
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.67937,
+      0.23347
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.54375,
+      0.39679
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.32312,
+      0.47395
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "op_pav_apex",
+     "uv": [
+      0.574,
+      0.608
+     ],
+     "weight": 1.0,
+     "pos": [
+      -47.91,
+      65.61,
+      54.02
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SE",
+     "uv": [
+      0.706,
+      0.59
+     ],
+     "weight": 1.0,
+     "pos": [
+      -20.83,
+      58.52,
+      58.54
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_eave_SW",
+     "uv": [
+      0.476,
+      0.82
+     ],
+     "weight": 1.0,
+     "pos": [
+      -75.1,
+      58.52,
+      59.66
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "ward_rc_r2_NW",
+     "uv": [
+      0.14,
+      0.298
+     ],
+     "weight": 1.0,
+     "pos": [
+      -28.0,
+      63.7,
+      -76.4
+     ]
+    }
+   ],
+   "baselineRmsPx": 5.96,
+   "reproduces": true,
+   "selftestMoveM": 0.03
+  },
+  "preset_1968_main_gate": {
+   "source": "out/terrain_truth_20261214/S/specs/1968_main_gate_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": [
+     1.6,
+     2.2,
+     120.0
+    ]
+   },
+   "points": [
+    {
+     "name": "op_W_ridge_S",
+     "uv": [
+      0.19,
+      0.273
+     ],
+     "weight": 1.0,
+     "pos": [
+      -67.85,
+      64.2,
+      51.05
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_C_pav_top",
+     "uv": [
+      0.355,
+      0.289
+     ],
+     "weight": 1.0,
+     "pos": [
+      -48.2,
+      66.4,
+      53.98
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_C_pav_eaveSW",
+     "uv": [
+      0.356,
+      0.34
+     ],
+     "weight": 1.0,
+     "pos": [
+      -53.95,
+      61.25,
+      60.45
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_C_pav_eaveSE",
+     "uv": [
+      0.448,
+      0.365
+     ],
+     "weight": 1.0,
+     "pos": [
+      -42.45,
+      61.25,
+      60.45
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SW",
+     "uv": [
+      0.385,
+      0.443
+     ],
+     "weight": 1.0,
+     "pos": [
+      -52.62,
+      54.28,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SE",
+     "uv": [
+      0.45,
+      0.453
+     ],
+     "weight": 1.0,
+     "pos": [
+      -43.78,
+      54.28,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SW_base",
+     "uv": [
+      0.385,
+      0.522
+     ],
+     "weight": 1.0,
+     "pos": [
+      -52.62,
+      49.1,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_Porte_SE_base",
+     "uv": [
+      0.45,
+      0.526
+     ],
+     "weight": 1.0,
+     "pos": [
+      -43.78,
+      49.1,
+      63.65
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "op_E_ridge_S",
+     "uv": [
+      0.498,
+      0.365
+     ],
+     "weight": 1.0,
+     "pos": [
+      -26.81,
+      62.91,
+      52.39
+     ],
+     "yFollow": {
+      "bldgBase": "outpatient_1924",
+      "y0": 49.1
+     }
+    },
+    {
+     "name": "gate_pillar_L_1968",
+     "uv": [
+      0.175,
+      0.6
+     ],
+     "weight": 1.0,
+     "constraint": "xz",
+     "pos": [
+      -116.5,
+      42.5,
+      130.5
+     ]
+    },
+    {
+     "name": "gate_pillar_R_1968",
+     "uv": [
+      0.695,
+      0.6
+     ],
+     "weight": 1.0,
+     "constraint": "xz",
+     "pos": [
+      -111.5,
+      42.5,
+      138.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 6.54,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_1973_main_front": {
+   "source": "out/terrain_truth_20261214/S/specs/1973_main_front_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.5584,
+      0.0501
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.558,
+      0.1144
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.5568,
+      0.2046
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.485,
+      0.2961
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.6294,
+      0.2961
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.1871,
+      0.4263
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.114,
+      0.506
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "west_pav_SE_eave",
+     "uv": [
+      0.256,
+      0.505
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SE_eave"
+    },
+    {
+     "name": "east_pav_SW_eave",
+     "uv": [
+      0.862,
+      0.5
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SW_eave"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.556,
+      0.576
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_SW_top",
+     "uv": [
+      0.494,
+      0.59
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_top"
+    },
+    {
+     "name": "porte_SE_top",
+     "uv": [
+      0.618,
+      0.588
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_top"
+    },
+    {
+     "name": "west_pav_SW_plinth",
+     "uv": [
+      0.105,
+      0.758
+     ],
+     "weight": 1.0,
+     "pos": [
+      -21.94,
+      53.23,
+      3.08
+     ]
+    },
+    {
+     "name": "porte_center_ground",
+     "uv": [
+      0.556,
+      0.785
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_ground"
+    },
+    {
+     "name": "snuh_SW_shaft_L",
+     "uv": [
+      0.233,
+      0.308
+     ],
+     "weight": 1.0,
+     "pos": [
+      -49.19,
+      100.25,
+      -89.37
+     ]
+    },
+    {
+     "name": "snuh_SW_shaft_R",
+     "uv": [
+      0.268,
+      0.305
+     ],
+     "weight": 1.0,
+     "pos": [
+      -44.77,
+      100.25,
+      -87.03
+     ]
+    },
+    {
+     "name": "snuh_SE_shaft_L",
+     "uv": [
+      0.927,
+      0.296
+     ],
+     "weight": 1.0,
+     "pos": [
+      50.12,
+      100.25,
+      -87.22
+     ]
+    },
+    {
+     "name": "flowerbed_W_curb",
+     "uv": [
+      0.042,
+      0.838
+     ],
+     "weight": 0.6,
+     "constraint": "xz",
+     "pos": [
+      -10.6,
+      51.0,
+      27.0
+     ]
+    },
+    {
+     "name": "flowerbed_E_curb",
+     "uv": [
+      0.985,
+      0.84
+     ],
+     "weight": 0.6,
+     "constraint": "xz",
+     "pos": [
+      12.4,
+      51.25,
+      27.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 6.69,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_1973_ward3": {
+   "source": "out/photo_align_20261212b/D/D4_1973_ward3/webzine201709_menu6-29_spec.json",
+   "solve": {
+    "strategy": "ward3_line_shift",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "wardE3_SW_eave",
+     "uv": [
+      0.01242,
+      0.11457
+     ],
+     "weight": 1.0,
+     "pos": [
+      13.7,
+      56.0,
+      -70.0
+     ]
+    },
+    {
+     "name": "wardE3_SW_ground",
+     "uv": [
+      0.01242,
+      0.91326
+     ],
+     "weight": 1.0,
+     "pos": [
+      13.7,
+      52.0,
+      -70.0
+     ]
+    },
+    {
+     "name": "wardE3_SE_eave",
+     "uv": [
+      0.95238,
+      0.34697
+     ],
+     "weight": 1.0,
+     "pos": [
+      37.4,
+      56.0,
+      -70.0
+     ]
+    },
+    {
+     "name": "wardE3_SE_ground",
+     "uv": [
+      0.95238,
+      0.63011
+     ],
+     "weight": 1.0,
+     "pos": [
+      37.4,
+      52.0,
+      -70.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 318.96,
+   "reproduces": false,
+   "selftestMoveM": 9.68,
+   "note": "모은 점으로 계산한 오차(318.96px)가 2026-12-14 정합 기록(3.38px)과 다르다. 점이나 높이 따라가기 설정을 확인한 뒤에 쓴다."
+  },
+  "preset_1983_main_front": {
+   "source": "out/terrain_truth_20261214/S/specs/1983_main_front_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.4558,
+      0.2279
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.4,
+      0.3151
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.5094,
+      0.3151
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.1648,
+      0.4207
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.7464,
+      0.4183
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.1065,
+      0.495
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "west_pav_SE_eave",
+     "uv": [
+      0.222,
+      0.495
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SE_eave"
+    },
+    {
+     "name": "east_pav_SW_eave",
+     "uv": [
+      0.688,
+      0.493
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.805,
+      0.493
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.451,
+      0.562
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_SW_top",
+     "uv": [
+      0.405,
+      0.583
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_top"
+    },
+    {
+     "name": "porte_SE_top",
+     "uv": [
+      0.494,
+      0.583
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_top"
+    },
+    {
+     "name": "porte_SW_ground",
+     "uv": [
+      0.401,
+      0.744
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_ground"
+    },
+    {
+     "name": "porte_SE_ground",
+     "uv": [
+      0.497,
+      0.744
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_ground"
+    },
+    {
+     "name": "west_pav_SW_plinth",
+     "uv": [
+      0.1065,
+      0.72
+     ],
+     "weight": 1.0,
+     "pos": [
+      -21.94,
+      53.23,
+      3.08
+     ]
+    },
+    {
+     "name": "east_pav_SE_plinth",
+     "uv": [
+      0.806,
+      0.718
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_plinth"
+    },
+    {
+     "name": "snuh_SW_shaft_L",
+     "uv": [
+      0.178,
+      0.22
+     ],
+     "weight": 1.0,
+     "pos": [
+      -49.19,
+      101.8,
+      -89.37
+     ]
+    },
+    {
+     "name": "snuh_SW_shaft_R",
+     "uv": [
+      0.207,
+      0.22
+     ],
+     "weight": 1.0,
+     "pos": [
+      -44.77,
+      101.8,
+      -87.03
+     ]
+    },
+    {
+     "name": "snuh_SW_brick_R",
+     "uv": [
+      0.244,
+      0.233
+     ],
+     "weight": 1.0,
+     "pos": [
+      -39.24,
+      100.95,
+      -87.43
+     ]
+    },
+    {
+     "name": "snuh_SE_brick_L",
+     "uv": [
+      0.816,
+      0.227
+     ],
+     "weight": 1.0,
+     "pos": [
+      44.5,
+      100.95,
+      -87.49
+     ]
+    },
+    {
+     "name": "snuh_SE_shaft_L",
+     "uv": [
+      0.848,
+      0.214
+     ],
+     "weight": 1.0,
+     "pos": [
+      50.12,
+      101.8,
+      -87.22
+     ]
+    },
+    {
+     "name": "snuh_SE_shaft_R",
+     "uv": [
+      0.876,
+      0.214
+     ],
+     "weight": 1.0,
+     "pos": [
+      54.51,
+      101.8,
+      -89.62
+     ]
+    }
+   ],
+   "baselineRmsPx": 4.68,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2002_main_aerial": {
+   "source": "out/terrain_truth_20261214/S/specs/2002_main_aerial_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.33471,
+      0.27994
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "west_pav_NW_eave",
+     "uv": [
+      0.16272,
+      0.24572
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_NW_eave"
+    },
+    {
+     "name": "east_pav_NE_eave",
+     "uv": [
+      0.56437,
+      0.24106
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_eave"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.16478,
+      0.46345
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.56437,
+      0.46034
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.76416,
+      0.43546
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial"
+    },
+    {
+     "name": "fountain_center",
+     "uv": [
+      0.373,
+      0.772
+     ],
+     "weight": 1.0,
+     "pos": [
+      0.9,
+      51.3,
+      26.0
+     ]
+    },
+    {
+     "name": "fountain_W",
+     "uv": [
+      0.33,
+      0.772
+     ],
+     "weight": 1.0,
+     "pos": [
+      -4.7,
+      51.3,
+      26.0
+     ]
+    },
+    {
+     "name": "fountain_E",
+     "uv": [
+      0.417,
+      0.773
+     ],
+     "weight": 1.0,
+     "pos": [
+      6.5,
+      51.3,
+      26.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 6.12,
+   "reproduces": false,
+   "selftestMoveM": 35.09
+  },
+  "preset_2002_report_high_se": {
+   "source": "out/photo_align_20261212b/E/E7_report_p011/p011_A_jeongyeong_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.39623,
+      0.25843
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.38091,
+      0.37556
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.42163,
+      0.37556
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "annex_east_gable_top",
+     "uv": [
+      0.84256,
+      0.79255
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_top"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.09229,
+      0.62026
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.71944,
+      0.70065
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "Wwing_win1_lintel_NWtop",
+     "uv": [
+      0.20394,
+      0.65477
+     ],
+     "weight": 1.0,
+     "pos": [
+      -13.46,
+      61.38,
+      1.18
+     ]
+    },
+    {
+     "name": "Wwing_win4_lintel_NEtop",
+     "uv": [
+      0.28625,
+      0.66052
+     ],
+     "weight": 1.0,
+     "pos": [
+      -6.18,
+      61.46,
+      1.29
+     ]
+    },
+    {
+     "name": "tower_window_lintel_NW",
+     "uv": [
+      0.3563,
+      0.53072
+     ],
+     "weight": 1.0,
+     "pos": [
+      -0.28,
+      68.03,
+      2.41
+     ]
+    },
+    {
+     "name": "Ewing_win1_lintel_NWtop",
+     "uv": [
+      0.48091,
+      0.70065
+     ],
+     "weight": 1.0,
+     "pos": [
+      8.08,
+      61.46,
+      1.17
+     ]
+    },
+    {
+     "name": "Ewing_win4_lintel_NEtop",
+     "uv": [
+      0.58476,
+      0.71451
+     ],
+     "weight": 1.0,
+     "pos": [
+      15.16,
+      61.36,
+      1.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 5.59,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_2002_report_night_sw": {
+   "source": "out/terrain_truth_20261214/S/specs/2002_report_night_sw_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.601,
+      0.119
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "west_clock_dial",
+     "uv": [
+      0.553,
+      0.13
+     ],
+     "weight": 1.0,
+     "landmark": "west_clock_dial"
+    },
+    {
+     "name": "tier1_SW_balustrade",
+     "uv": [
+      0.57,
+      0.2
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_balustrade"
+    },
+    {
+     "name": "tier1_SE_balustrade",
+     "uv": [
+      0.674,
+      0.21
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_balustrade"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.569,
+      0.236
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.684,
+      0.236
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.262,
+      0.335
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.168,
+      0.432
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "west_pav_SE_eave",
+     "uv": [
+      0.348,
+      0.44
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SE_eave"
+    },
+    {
+     "name": "east_pav_SW_eave",
+     "uv": [
+      0.888,
+      0.47
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SW_eave"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.706,
+      0.545
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_SW_top",
+     "uv": [
+      0.652,
+      0.575
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SW_top"
+    }
+   ],
+   "baselineRmsPx": 39.74,
+   "reproduces": false,
+   "selftestMoveM": 6.83
+  },
+  "preset_2007_high_se": {
+   "source": "out/terrain_truth_20261214/S/specs/2007_high_se_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.3825,
+      0.36951
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.3775,
+      0.43049
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.3966,
+      0.43229
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "annex_east_gable_top",
+     "uv": [
+      0.6272,
+      0.62392
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_top"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.221,
+      0.57025
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.5532,
+      0.57773
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "Wwing_win1_lintel_NWtop",
+     "uv": [
+      0.2816,
+      0.58027
+     ],
+     "weight": 1.0,
+     "pos": [
+      -13.46,
+      61.38,
+      1.18
+     ]
+    },
+    {
+     "name": "Wwing_win4_lintel_NEtop",
+     "uv": [
+      0.3312,
+      0.58176
+     ],
+     "weight": 1.0,
+     "pos": [
+      -6.18,
+      61.46,
+      1.29
+     ]
+    },
+    {
+     "name": "tower_window_lintel_NW",
+     "uv": [
+      0.3664,
+      0.51241
+     ],
+     "weight": 1.0,
+     "pos": [
+      -0.28,
+      68.03,
+      2.41
+     ]
+    },
+    {
+     "name": "Ewing_win1_lintel_NWtop",
+     "uv": [
+      0.4352,
+      0.59133
+     ],
+     "weight": 1.0,
+     "pos": [
+      8.08,
+      61.46,
+      1.17
+     ]
+    },
+    {
+     "name": "Ewing_win4_lintel_NEtop",
+     "uv": [
+      0.4944,
+      0.5994
+     ],
+     "weight": 1.0,
+     "pos": [
+      15.16,
+      61.36,
+      1.0
+     ]
+    },
+    {
+     "name": "snuh_SW_shaft_R",
+     "uv": [
+      0.371,
+      0.208
+     ],
+     "weight": 1.0,
+     "pos": [
+      -44.77,
+      101.8,
+      -87.03
+     ]
+    },
+    {
+     "name": "snuh_SE_shaft_L",
+     "uv": [
+      0.784,
+      0.187
+     ],
+     "weight": 1.0,
+     "pos": [
+      50.12,
+      101.8,
+      -87.22
+     ]
+    },
+    {
+     "name": "snuh_core_SW",
+     "uv": [
+      0.533,
+      0.237
+     ],
+     "weight": 1.0,
+     "pos": [
+      -12.0,
+      98.45,
+      -117.6
+     ]
+    },
+    {
+     "name": "snuh_core_SE",
+     "uv": [
+      0.637,
+      0.234
+     ],
+     "weight": 1.0,
+     "pos": [
+      16.1,
+      98.45,
+      -117.4
+     ]
+    },
+    {
+     "name": "fountain_center",
+     "uv": [
+      0.269,
+      0.824
+     ],
+     "weight": 1.0,
+     "pos": [
+      0.9,
+      51.3,
+      26.0
+     ]
+    }
+   ],
+   "baselineRmsPx": 6.33,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2009_front_axis": {
+   "source": "out/terrain_truth_20261214/S/specs/2009_front_axis_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.50654,
+      0.17318
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.50654,
+      0.21224
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.50918,
+      0.28828
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.19609,
+      0.44727
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.80957,
+      0.45964
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "porch_cornice_W",
+     "uv": [
+      0.45713,
+      0.6069
+     ],
+     "weight": 1.0,
+     "pos": [
+      -2.46,
+      57.99,
+      7.44
+     ]
+    },
+    {
+     "name": "porch_cornice_E",
+     "uv": [
+      0.58516,
+      0.6069
+     ],
+     "weight": 1.0,
+     "pos": [
+      4.46,
+      57.99,
+      7.38
+     ]
+    },
+    {
+     "name": "lintel_Wwing_1",
+     "uv": [
+      0.27324,
+      0.5444
+     ],
+     "weight": 1.0,
+     "pos": [
+      -13.49,
+      61.61,
+      1.26
+     ]
+    },
+    {
+     "name": "lintel_Wwing_4",
+     "uv": [
+      0.39219,
+      0.5444
+     ],
+     "weight": 1.0,
+     "pos": [
+      -6.3,
+      61.77,
+      1.13
+     ]
+    },
+    {
+     "name": "lintel_Ewing_1",
+     "uv": [
+      0.62354,
+      0.54792
+     ],
+     "weight": 1.0,
+     "pos": [
+      8.03,
+      61.73,
+      1.02
+     ]
+    },
+    {
+     "name": "snuh_SW_shaft_L",
+     "uv": [
+      0.186,
+      0.355
+     ],
+     "weight": 1.0,
+     "pos": [
+      -49.19,
+      101.8,
+      -89.37
+     ]
+    },
+    {
+     "name": "snuh_SW_shaft_R",
+     "uv": [
+      0.208,
+      0.35
+     ],
+     "weight": 1.0,
+     "pos": [
+      -44.77,
+      101.8,
+      -87.03
+     ]
+    },
+    {
+     "name": "snuh_SE_shaft_L",
+     "uv": [
+      0.737,
+      0.367
+     ],
+     "weight": 1.0,
+     "pos": [
+      50.12,
+      101.8,
+      -87.22
+     ]
+    },
+    {
+     "name": "snuh_SE_shaft_R",
+     "uv": [
+      0.756,
+      0.373
+     ],
+     "weight": 1.0,
+     "pos": [
+      54.51,
+      101.8,
+      -89.62
+     ]
+    }
+   ],
+   "baselineRmsPx": 3.44,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2020_front_se": {
+   "source": "out/terrain_truth_20261214/S/specs/2020_front_se_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.4725,
+      0.08411
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.4728,
+      0.14704
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.4583,
+      0.2704
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.5056,
+      0.28131
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.1158,
+      0.57103
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.2426,
+      0.54595
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.8614,
+      0.46807
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.8205,
+      0.46651
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "Wwing_win1_lintel_NWtop",
+     "uv": [
+      0.2075,
+      0.68645
+     ],
+     "weight": 1.0,
+     "pos": [
+      -13.49,
+      61.73,
+      1.26
+     ]
+    },
+    {
+     "name": "Wwing_win4_lintel_NEtop",
+     "uv": [
+      0.3276,
+      0.68645
+     ],
+     "weight": 1.0,
+     "pos": [
+      -6.12,
+      61.46,
+      1.36
+     ]
+    },
+    {
+     "name": "Wwing_win1_sill_W",
+     "uv": [
+      0.2063,
+      0.7648
+     ],
+     "weight": 1.0,
+     "pos": [
+      -13.37,
+      58.83,
+      1.28
+     ]
+    },
+    {
+     "name": "tower_base_win_top_W",
+     "uv": [
+      0.3596,
+      0.66106
+     ],
+     "weight": 1.0,
+     "pos": [
+      -3.93,
+      61.85,
+      2.14
+     ]
+    },
+    {
+     "name": "porch_cornice_W",
+     "uv": [
+      0.3351,
+      0.76293
+     ],
+     "weight": 1.0,
+     "pos": [
+      -2.46,
+      57.99,
+      7.44
+     ]
+    },
+    {
+     "name": "Ewing_win1_lintel_NWtop",
+     "uv": [
+      0.6044,
+      0.64657
+     ],
+     "weight": 1.0,
+     "pos": [
+      8.03,
+      61.73,
+      1.09
+     ]
+    },
+    {
+     "name": "Epav_pairwin_cornice_W",
+     "uv": [
+      0.8707,
+      0.61511
+     ],
+     "weight": 1.0,
+     "pos": [
+      20.15,
+      61.64,
+      3.06
+     ]
+    },
+    {
+     "name": "snuh_core_SW",
+     "uv": [
+      0.709,
+      0.421
+     ],
+     "weight": 1.0,
+     "pos": [
+      -12.0,
+      98.45,
+      -117.6
+     ]
+    },
+    {
+     "name": "snuh_core_SE",
+     "uv": [
+      0.918,
+      0.391
+     ],
+     "weight": 1.0,
+     "pos": [
+      16.1,
+      98.45,
+      -117.4
+     ]
+    }
+   ],
+   "baselineRmsPx": 8.54,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2020_rear_north": {
+   "source": "out/photo_align_20261212b/E/E3_mediahub_rear/mediahub_seoul_1502727_daehan_rear_DSC03442_spec.json",
+   "solve": {
+    "strategy": "seeded_custom",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": [
+     1.2,
+     2.48,
+     80.0
+    ]
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.5,
+      0.15817
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5,
+      0.21334
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "north_clock_dial(남측 시계판 대칭)",
+     "uv": [
+      0.5008,
+      0.31499
+     ],
+     "weight": 1.0,
+     "pos": [
+      0.93,
+      74.35,
+      -2.29
+     ]
+    },
+    {
+     "name": "rear_2F_win_c1_TL",
+     "uv": [
+      0.55,
+      0.64243
+     ],
+     "weight": 1.0,
+     "pos": [
+      -0.6,
+      61.04,
+      -12.31
+     ]
+    },
+    {
+     "name": "rear_2F_win_c2_TL",
+     "uv": [
+      0.6615,
+      0.64243
+     ],
+     "weight": 1.0,
+     "pos": [
+      -4.05,
+      61.1,
+      -12.24
+     ]
+    },
+    {
+     "name": "rear_2F_win_c3_TL",
+     "uv": [
+      0.7423,
+      0.64243
+     ],
+     "weight": 1.0,
+     "pos": [
+      -6.53,
+      61.1,
+      -12.22
+     ]
+    },
+    {
+     "name": "rear_2F_win_c5_TL",
+     "uv": [
+      0.942,
+      0.64243
+     ],
+     "weight": 1.0,
+     "pos": [
+      -12.69,
+      61.06,
+      -12.17
+     ]
+    },
+    {
+     "name": "rear_1F_win_c3_arch_top",
+     "uv": [
+      0.773,
+      0.88456
+     ],
+     "weight": 1.0,
+     "pos": [
+      -6.82,
+      56.14,
+      -12.22
+     ]
+    }
+   ],
+   "baselineRmsPx": 3.21,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2020_side_entrance": {
+   "source": "out/photo_align_20261212b/E/E4_mediahub_side/mediahub_seoul_1502727_daehan_side_entrance_DSC03283_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "Wdoor_arch_top",
+     "uv": [
+      0.585,
+      0.14993
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.03,
+      55.98,
+      -5.83
+     ]
+    },
+    {
+     "name": "Wdoor_Ljamb_bottom",
+     "uv": [
+      0.512,
+      0.98951
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.06,
+      53.13,
+      -6.65
+     ]
+    },
+    {
+     "name": "Wdoor_Rjamb_bottom",
+     "uv": [
+      0.668,
+      0.98951
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.04,
+      53.18,
+      -5.09
+     ]
+    },
+    {
+     "name": "Wwin_S_arch_top",
+     "uv": [
+      0.868,
+      0.26687
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.17,
+      56.16,
+      -2.68
+     ]
+    },
+    {
+     "name": "Wwin_N_sill_S",
+     "uv": [
+      0.262,
+      0.75712
+     ],
+     "weight": 1.0,
+     "pos": [
+      -22.22,
+      53.59,
+      -8.9
+     ]
+    }
+   ],
+   "baselineRmsPx": 155.14,
+   "reproduces": false,
+   "selftestMoveM": 8.92
+  },
+  "preset_2025_front": {
+   "source": "out/terrain_truth_20261214/S/specs/2025_front_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.435,
+      0.135
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.422,
+      0.205
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.462,
+      0.22
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.362,
+      0.292
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.468,
+      0.278
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.145,
+      0.475
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.835,
+      0.34
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "east_pav_SW_eave",
+     "uv": [
+      0.745,
+      0.44
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_SE_eave",
+     "uv": [
+      0.935,
+      0.405
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_SE_eave"
+    },
+    {
+     "name": "porte_center_top",
+     "uv": [
+      0.352,
+      0.562
+     ],
+     "weight": 1.0,
+     "landmark": "porte_center_top"
+    },
+    {
+     "name": "porte_SE_ground",
+     "uv": [
+      0.398,
+      0.795
+     ],
+     "weight": 1.0,
+     "landmark": "porte_SE_ground"
+    }
+   ],
+   "baselineRmsPx": 29.79,
+   "reproduces": false,
+   "selftestMoveM": 2.17
+  },
+  "preset_2026_tower_close": {
+   "source": "out/photo_align_20261212b/E/E5_user_tower/user_tower_photo_20261210_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.498,
+      0.14933
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.432,
+      0.43867
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.658,
+      0.43867
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.666,
+      0.73067
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.06,
+      0.67867
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.93,
+      0.66667
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "tier1_SE_balustrade",
+     "uv": [
+      0.63,
+      0.62667
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_balustrade"
+    }
+   ],
+   "baselineRmsPx": 9.18,
+   "reproduces": false,
+   "selftestMoveM": 3.26
+  },
+  "preset_2002_report_p012_a": {
+   "source": "out/terrain_truth_20261214/S/specs/2002_report_p012_a_spec.json",
+   "solve": {
+    "strategy": "keep_pose",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.58862,
+      0.14353
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.59019,
+      0.2068
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.61559,
+      0.32967
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "west_clock_dial",
+     "uv": [
+      0.56322,
+      0.34118
+     ],
+     "weight": 1.0,
+     "landmark": "west_clock_dial"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.70403,
+      0.47098
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.25394,
+      0.52288
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "tower_base_pediment_apex",
+     "uv": [
+      0.64623,
+      0.66627
+     ],
+     "weight": 1.0,
+     "pos": [
+      1.51,
+      63.84,
+      2.46
+     ]
+    },
+    {
+     "name": "Epav_gable_apex",
+     "uv": [
+      0.94256,
+      0.71765
+     ],
+     "weight": 1.0,
+     "pos": [
+      19.97,
+      64.25,
+      2.96
+     ]
+    },
+    {
+     "name": "snuh_core_SE",
+     "uv": [
+      0.041,
+      0.45
+     ],
+     "weight": 1.0,
+     "pos": [
+      16.1,
+      98.45,
+      -117.4
+     ]
+    },
+    {
+     "name": "snuh_SE_knuckle_L",
+     "uv": [
+      0.067,
+      0.487
+     ],
+     "weight": 1.0,
+     "pos": [
+      22.52,
+      98.45,
+      -126.43
+     ]
+    }
+   ],
+   "baselineRmsPx": 5.97,
+   "reproduces": true,
+   "selftestMoveM": 0.03
+  },
+  "preset_2002_report_p012_b": {
+   "source": "out/fix_20261215/t5_remediate/apply_t5_preset_realign.py (corrs02)",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "modern",
+    "aglFloor": null,
+    "aglBand": [
+     15.0,
+     35.0,
+     40.0
+    ]
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5175,
+      0.142
+     ],
+     "weight": 3.5,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.493,
+      0.264
+     ],
+     "weight": 3.5,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "north_clock_dial",
+     "uv": [
+      0.538,
+      0.264
+     ],
+     "weight": 3.5,
+     "pos": [
+      0.91,
+      74.35,
+      -2.29
+     ]
+    },
+    {
+     "name": "tier1_NE_balustrade",
+     "uv": [
+      0.514,
+      0.343
+     ],
+     "weight": 2.0,
+     "landmark": "tier1_NE_balustrade"
+    },
+    {
+     "name": "tier1_NW_balustrade",
+     "uv": [
+      0.588,
+      0.343
+     ],
+     "weight": 2.0,
+     "landmark": "tier1_NW_balustrade"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.366,
+      0.431
+     ],
+     "weight": 2.5,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.745,
+      0.415
+     ],
+     "weight": 2.5,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_pav_NE_eave",
+     "uv": [
+      0.368,
+      0.605
+     ],
+     "weight": 2.0,
+     "landmark": "east_pav_NE_eave"
+    },
+    {
+     "name": "west_pav_NW_eave",
+     "uv": [
+      0.897,
+      0.548
+     ],
+     "weight": 2.0,
+     "landmark": "west_pav_NW_eave"
+    }
+   ],
+   "baselineRmsPx": 6.1,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2002_report_p012_c": {
+   "source": "out/terrain_truth_20261213/L/solve/p012c_r2_modern_spec.json",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "free",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.5005,
+      0.068
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5,
+      0.141
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "west_clock_dial",
+     "uv": [
+      0.5145,
+      0.276
+     ],
+     "weight": 1.0,
+     "landmark": "west_clock_dial"
+    },
+    {
+     "name": "tier1_SW_balustrade",
+     "uv": [
+      0.588,
+      0.368
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_balustrade"
+    },
+    {
+     "name": "tier1_NW_balustrade",
+     "uv": [
+      0.454,
+      0.352
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NW_balustrade"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.606,
+      0.408
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "west_pav_NW_eave",
+     "uv": [
+      0.356,
+      0.491
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_NW_eave"
+    },
+    {
+     "name": "west_pav_SW_eave",
+     "uv": [
+      0.903,
+      0.556
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_SW_eave"
+    },
+    {
+     "name": "east_pav_NE_eave",
+     "uv": [
+      0.168,
+      0.715
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_eave"
+    }
+   ],
+   "baselineRmsPx": 4.38,
+   "reproduces": true,
+   "selftestMoveM": 0.0
+  },
+  "preset_2002_report_p012_d": {
+   "source": "out/terrain_truth_20261214/S/specs/2002_report_p012_d_spec.json",
+   "solve": {
+    "strategy": "p012_d_parking",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.597,
+      0.042
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.597,
+      0.105
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "north_clock_dial",
+     "uv": [
+      0.585,
+      0.22
+     ],
+     "weight": 1.0,
+     "pos": [
+      0.91,
+      74.35,
+      -2.29
+     ]
+    },
+    {
+     "name": "west_clock_dial",
+     "uv": [
+      0.629,
+      0.225
+     ],
+     "weight": 1.0,
+     "landmark": "west_clock_dial"
+    },
+    {
+     "name": "tier1_NE_balustrade",
+     "uv": [
+      0.532,
+      0.295
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_balustrade"
+    },
+    {
+     "name": "tier1_NW_balustrade",
+     "uv": [
+      0.648,
+      0.29
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NW_balustrade"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.289,
+      0.405
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "west_vent_top",
+     "uv": [
+      0.88,
+      0.352
+     ],
+     "weight": 1.0,
+     "landmark": "west_vent_top"
+    },
+    {
+     "name": "east_pav_NE_eave",
+     "uv": [
+      0.122,
+      0.535
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_eave"
+    },
+    {
+     "name": "east_pav_NE_plinth",
+     "uv": [
+      0.12,
+      0.785
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_NE_plinth"
+    }
+   ],
+   "baselineRmsPx": 11.99,
+   "reproduces": false,
+   "selftestMoveM": 36.36
+  },
+  "preset_1925_nmk_gp7352": {
+   "source": "f1_yeonghuijeon_glassplate_spec",
+   "solve": {
+    "strategy": "f1_gp",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "spire_tip",
+     "uv": [
+      0.112,
+      0.398
+     ],
+     "weight": 1.0,
+     "landmark": "spire_tip"
+    },
+    {
+     "name": "east_vent_top",
+     "uv": [
+      0.145,
+      0.443
+     ],
+     "weight": 1.0,
+     "landmark": "east_vent_top"
+    },
+    {
+     "name": "yhj_oesammun_N_ridge",
+     "uv": [
+      0.298,
+      0.511
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_N_ridge"
+    },
+    {
+     "name": "yhj_oesammun_S_ridge",
+     "uv": [
+      0.253,
+      0.511
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_S_ridge"
+    },
+    {
+     "name": "yhj_oesammun_NE_eave",
+     "uv": [
+      0.312,
+      0.53
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_NE_eave"
+    },
+    {
+     "name": "yhj_oesammun_NE_base",
+     "uv": [
+      0.305,
+      0.562
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_NE_base"
+    },
+    {
+     "name": "yhj_main_N_ridge",
+     "uv": [
+      0.533,
+      0.478
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_N_ridge"
+    },
+    {
+     "name": "yhj_main_S_ridge",
+     "uv": [
+      0.478,
+      0.48
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_S_ridge"
+    },
+    {
+     "name": "yhj_main_NE_eave",
+     "uv": [
+      0.547,
+      0.502
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_NE_eave"
+    },
+    {
+     "name": "yhj_main_bay9_top",
+     "uv": [
+      0.528,
+      0.506
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_bay9_top"
+    },
+    {
+     "name": "yhj_main_bay7_top",
+     "uv": [
+      0.507,
+      0.506
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_bay7_top"
+    },
+    {
+     "name": "yhj_eastwall_mid_top",
+     "uv": [
+      0.487,
+      0.551
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eastwall_mid_top"
+    },
+    {
+     "name": "yhj_eastwall_N_top",
+     "uv": [
+      0.672,
+      0.558
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eastwall_N_top"
+    }
+   ],
+   "baselineRmsPx": 50.99,
+   "reproduces": true,
+   "selftestMoveM": 0.03,
+   "frame": "full"
+  },
+  "preset_1925_nmk_gp7353": {
+   "source": "f1_yeonghuijeon_glassplate_spec",
+   "solve": {
+    "strategy": "f1_gp",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "yhj_oesammun_N_ridge",
+     "uv": [
+      0.193,
+      0.553
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_N_ridge"
+    },
+    {
+     "name": "yhj_oesammun_S_ridge",
+     "uv": [
+      0.115,
+      0.554
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_S_ridge"
+    },
+    {
+     "name": "yhj_oesammun_NE_eave",
+     "uv": [
+      0.223,
+      0.587
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_NE_eave"
+    },
+    {
+     "name": "yhj_oesammun_NE_base",
+     "uv": [
+      0.21,
+      0.642
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_oesammun_NE_base"
+    },
+    {
+     "name": "yhj_main_N_ridge",
+     "uv": [
+      0.635,
+      0.484
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_N_ridge"
+    },
+    {
+     "name": "yhj_main_S_ridge",
+     "uv": [
+      0.53,
+      0.487
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_S_ridge"
+    },
+    {
+     "name": "yhj_main_NE_eave",
+     "uv": [
+      0.66,
+      0.525
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_NE_eave"
+    },
+    {
+     "name": "yhj_main_bay9_top",
+     "uv": [
+      0.625,
+      0.535
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_bay9_top"
+    },
+    {
+     "name": "yhj_main_bay7_top",
+     "uv": [
+      0.585,
+      0.536
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_main_bay7_top"
+    },
+    {
+     "name": "yhj_eastwall_mid_top",
+     "uv": [
+      0.55,
+      0.618
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eastwall_mid_top"
+    },
+    {
+     "name": "yhj_eastwall_N_top",
+     "uv": [
+      0.903,
+      0.62
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eastwall_N_top"
+    }
+   ],
+   "baselineRmsPx": 58.66,
+   "reproduces": true,
+   "selftestMoveM": 0.09,
+   "frame": "full"
+  },
+  "preset_1925_nmk_gp7359": {
+   "source": "중삼문 모델(사진에서 만든 것)의 점 7개 — 추정",
+   "solve": {
+    "strategy": "anchor-focal",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "중삼문 용마루 남끝",
+     "uv": [
+      0.4,
+      0.375
+     ],
+     "weight": 1.0,
+     "pos": [
+      112.7,
+      49.864,
+      -231.064
+     ]
+    },
+    {
+     "name": "중삼문 용마루 북끝",
+     "uv": [
+      0.7067,
+      0.3679
+     ],
+     "weight": 1.0,
+     "pos": [
+      111.1,
+      49.864,
+      -240.936
+     ]
+    },
+    {
+     "name": "중삼문 용마루 가운데",
+     "uv": [
+      0.5533,
+      0.3786
+     ],
+     "weight": 1.0,
+     "pos": [
+      111.9,
+      49.614,
+      -236.0
+     ]
+    },
+    {
+     "name": "중삼문 처마 남동끝",
+     "uv": [
+      0.3493,
+      0.4518
+     ],
+     "weight": 1.0,
+     "pos": [
+      116.253,
+      46.964,
+      -231.64
+     ]
+    },
+    {
+     "name": "중삼문 처마 북동끝",
+     "uv": [
+      0.6827,
+      0.4607
+     ],
+     "weight": 1.0,
+     "pos": [
+      114.654,
+      46.964,
+      -241.511
+     ]
+    },
+    {
+     "name": "중삼문 남쪽 기둥 밑",
+     "uv": [
+      0.3827,
+      0.6179
+     ],
+     "weight": 1.0,
+     "pos": [
+      114.89,
+      43.364,
+      -231.926
+     ]
+    },
+    {
+     "name": "중삼문 북쪽 기둥 밑",
+     "uv": [
+      0.6627,
+      0.625
+     ],
+     "weight": 1.0,
+     "pos": [
+      113.451,
+      43.364,
+      -240.81
+     ]
+    }
+   ],
+   "baselineRmsPx": 33.6,
+   "reproduces": false,
+   "frame": "full",
+   "note": "초점 거리를 앵커 값으로 정하고 푼 추정이다. 「정합이 맞다」로 쓰지 않는다."
+  },
+  "preset_1925_nmk_gp7362": {
+   "source": "f1_yeonghuijeon_glassplate_spec",
+   "solve": {
+    "strategy": "f1_gp",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "yhj_eojaesil_W_ridge",
+     "uv": [
+      0.525,
+      0.312
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eojaesil_W_ridge"
+    },
+    {
+     "name": "yhj_eojaesil_E_ridge",
+     "uv": [
+      0.78,
+      0.332
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eojaesil_E_ridge"
+    },
+    {
+     "name": "yhj_eojaesil_SW_eave",
+     "uv": [
+      0.435,
+      0.436
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eojaesil_SW_eave"
+    },
+    {
+     "name": "yhj_ngate_ridge_W",
+     "uv": [
+      0.71,
+      0.448
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_ngate_ridge_W"
+    },
+    {
+     "name": "yhj_ngate_ridge_E",
+     "uv": [
+      0.785,
+      0.445
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_ngate_ridge_E"
+    },
+    {
+     "name": "yhj_ngate_W_base",
+     "uv": [
+      0.713,
+      0.692
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_ngate_W_base"
+    },
+    {
+     "name": "yhj_ngate_E_base",
+     "uv": [
+      0.793,
+      0.672
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_ngate_E_base"
+    }
+   ],
+   "baselineRmsPx": 106.09,
+   "reproduces": false,
+   "selftestMoveM": 20.1,
+   "note": "모은 점으로 계산한 오차(106.09px)가 2026-12-14 정합 기록(87.33px)과 다르다. 점이나 높이 따라가기 설정을 확인한 뒤에 쓴다.",
+   "frame": "full"
+  },
+  "preset_1925_nmk_gp7363": {
+   "source": "2023·2024 KHIS 실측도면의 점과 선(2026-12-15 W1)",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null,
+    "camBounds": {
+     "x": [
+      43.6,
+      47.0
+     ]
+    }
+   },
+   "points": [
+    {
+     "name": "yhj_sinmun_N_ridge_cad",
+     "uv": [
+      0.8707,
+      0.3958
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_N_ridge_cad",
+     "source": "2023 KHIS p.40 도면 실측"
+    },
+    {
+     "name": "yhj_sinmun_NW_eave_cad",
+     "uv": [
+      0.865,
+      0.5036
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_NW_eave_cad",
+     "source": "2023 KHIS p.38·41 도면 실측"
+    },
+    {
+     "name": "yhj_sinmun_NW_base_cad",
+     "uv": [
+      0.876,
+      0.6592
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_NW_base_cad",
+     "source": "2023 KHIS p.40·2024 p.80 도면 실측"
+    },
+    {
+     "name": "sinmun_W_X1_stylo",
+     "uv": [
+      0.9047,
+      0.6583
+     ],
+     "weight": 1.0,
+     "pos": [
+      78.8131,
+      44.66,
+      -231.3412
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    },
+    {
+     "name": "sinmun_W_X1_cb",
+     "uv": [
+      0.9047,
+      0.5277
+     ],
+     "weight": 1.0,
+     "pos": [
+      78.8131,
+      47.615,
+      -231.3412
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    },
+    {
+     "name": "yhj_eodo_N_gate_cad",
+     "uv": [
+      0.93,
+      0.6637
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eodo_N_gate_cad",
+     "source": "2024 KHIS p.74·80 도면 실측"
+    },
+    {
+     "name": "yhj_eodo_N_curb1_cad",
+     "uv": [
+      0.9583,
+      0.691
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_eodo_N_curb1_cad",
+     "source": "2024 KHIS p.74·80 도면 실측"
+    },
+    {
+     "name": "woldae_edge_1",
+     "uv": [
+      0.2,
+      0.7657
+     ],
+     "weight": 1.0,
+     "line": [
+      [
+       47.4412,
+       46.75,
+       -236.8947
+      ],
+      [
+       49.805,
+       46.75,
+       -222.303
+      ]
+     ],
+     "source": "2024 KHIS p.70·78 월대 동단 실측"
+    },
+    {
+     "name": "woldae_edge_2",
+     "uv": [
+      0.4667,
+      0.788
+     ],
+     "weight": 1.0,
+     "line": [
+      [
+       47.4412,
+       46.75,
+       -236.8947
+      ],
+      [
+       49.805,
+       46.75,
+       -222.303
+      ]
+     ],
+     "source": "2024 KHIS p.70·78 월대 동단 실측"
+    },
+    {
+     "name": "woldae_edge_3",
+     "uv": [
+      0.7333,
+      0.8086
+     ],
+     "weight": 1.0,
+     "line": [
+      [
+       47.4412,
+       46.75,
+       -236.8947
+      ],
+      [
+       49.805,
+       46.75,
+       -222.303
+      ]
+     ],
+     "source": "2024 KHIS p.70·78 월대 동단 실측"
+    },
+    {
+     "name": "woldae_edge_4",
+     "uv": [
+      0.8667,
+      0.8184
+     ],
+     "weight": 1.0,
+     "line": [
+      [
+       47.4412,
+       46.75,
+       -236.8947
+      ],
+      [
+       49.805,
+       46.75,
+       -222.303
+      ]
+     ],
+     "source": "2024 KHIS p.70·78 월대 동단 실측"
+    }
+   ],
+   "baselineRmsPx": 8.51,
+   "reproduces": true,
+   "frame": "full",
+   "note": "정전 앞기둥이 사진에 없으므로 카메라를 기둥 앞(x 43.6 이상)으로 두었다. 범위 없이 풀면 x 41.3이고 기둥이 화면을 가린다(2026-12-15)."
+  },
+  "preset_1925_nmk_gp7364": {
+   "source": "2023·2024 KHIS 실측도면의 신문 점 8개 + 월대 앞끝 선 + 어도·신도 선(높이는 1925년 추정값, 2026-12-15)",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "yhj_sinmun_N_ridge_cad",
+     "uv": [
+      0.114,
+      0.398
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_N_ridge_cad"
+    },
+    {
+     "name": "yhj_sinmun_S_ridge_cad",
+     "uv": [
+      0.422,
+      0.409
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_S_ridge_cad"
+    },
+    {
+     "name": "yhj_sinmun_NW_eave_cad",
+     "uv": [
+      0.106,
+      0.506
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_NW_eave_cad"
+    },
+    {
+     "name": "yhj_sinmun_SW_eave_cad",
+     "uv": [
+      0.464,
+      0.509
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_SW_eave_cad"
+    },
+    {
+     "name": "yhj_sinmun_NW_base_cad",
+     "uv": [
+      0.125,
+      0.66
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_NW_base_cad"
+    },
+    {
+     "name": "yhj_sinmun_SW_base_cad",
+     "uv": [
+      0.448,
+      0.642
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_SW_base_cad"
+    },
+    {
+     "name": "yhj_sinmun_W_X2_base_cad",
+     "uv": [
+      0.239,
+      0.648
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_W_X2_base_cad"
+    },
+    {
+     "name": "yhj_sinmun_W_X4_base_cad",
+     "uv": [
+      0.418,
+      0.64
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_W_X4_base_cad"
+    },
+    {
+     "name": "월대 앞끝 선 1 (2024 보고서 p.70·78, EL 33.25)",
+     "line": [
+      [
+       48.526,
+       46.75,
+       -230.2
+      ],
+      [
+       51.084,
+       46.75,
+       -214.406
+      ]
+     ],
+     "uv": [
+      0.6267,
+      0.9436
+     ]
+    },
+    {
+     "name": "월대 앞끝 선 2 (2024 보고서 p.70·78, EL 33.25)",
+     "line": [
+      [
+       48.526,
+       46.75,
+       -230.2
+      ],
+      [
+       51.084,
+       46.75,
+       -214.406
+      ]
+     ],
+     "uv": [
+      0.7333,
+      0.9271
+     ]
+    },
+    {
+     "name": "월대 앞끝 선 3 (2024 보고서 p.70·78, EL 33.25)",
+     "line": [
+      [
+       48.526,
+       46.75,
+       -230.2
+      ],
+      [
+       51.084,
+       46.75,
+       -214.406
+      ]
+     ],
+     "uv": [
+      0.8367,
+      0.9101
+     ]
+    },
+    {
+     "name": "월대 앞끝 선 4 (2024 보고서 p.70·78, EL 33.25)",
+     "line": [
+      [
+       48.526,
+       46.75,
+       -230.2
+      ],
+      [
+       51.084,
+       46.75,
+       -214.406
+      ]
+     ],
+     "uv": [
+      0.975,
+      0.8864
+     ]
+    },
+    {
+     "name": "어도 북쪽 경계선 1 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       72.528,
+       44.88,
+       -229.469
+      ],
+      [
+       61.077,
+       45.076,
+       -227.614
+      ]
+     ],
+     "uv": [
+      0.24,
+      0.7
+     ]
+    },
+    {
+     "name": "어도 북쪽 경계선 2 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       72.528,
+       44.88,
+       -229.469
+      ],
+      [
+       61.077,
+       45.076,
+       -227.614
+      ]
+     ],
+     "uv": [
+      0.36,
+      0.8
+     ]
+    },
+    {
+     "name": "어도 북쪽 경계선 3 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       72.528,
+       44.88,
+       -229.469
+      ],
+      [
+       61.077,
+       45.076,
+       -227.614
+      ]
+     ],
+     "uv": [
+      0.48,
+      0.915
+     ]
+    },
+    {
+     "name": "어도 북쪽 경계선 4 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       72.528,
+       44.88,
+       -229.469
+      ],
+      [
+       61.077,
+       45.076,
+       -227.614
+      ]
+     ],
+     "uv": [
+      0.52,
+      0.95
+     ]
+    },
+    {
+     "name": "신도 북쪽 경계선 1 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       73.015,
+       44.88,
+       -226.458
+      ],
+      [
+       61.565,
+       45.076,
+       -224.603
+      ]
+     ],
+     "uv": [
+      0.36,
+      0.685
+     ]
+    },
+    {
+     "name": "신도 북쪽 경계선 2 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       73.015,
+       44.88,
+       -226.458
+      ],
+      [
+       61.565,
+       45.076,
+       -224.603
+      ]
+     ],
+     "uv": [
+      0.44,
+      0.73
+     ]
+    },
+    {
+     "name": "신도 북쪽 경계선 3 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       73.015,
+       44.88,
+       -226.458
+      ],
+      [
+       61.565,
+       45.076,
+       -224.603
+      ]
+     ],
+     "uv": [
+      0.54,
+      0.785
+     ]
+    },
+    {
+     "name": "신도 북쪽 경계선 4 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       73.015,
+       44.88,
+       -226.458
+      ],
+      [
+       61.565,
+       45.076,
+       -224.603
+      ]
+     ],
+     "uv": [
+      0.68,
+      0.855
+     ]
+    },
+    {
+     "name": "신도 북쪽 경계선 5 (자리 2024 보고서 p.74, 높이 1925년 추정 45.25→44.88)",
+     "line": [
+      [
+       73.015,
+       44.88,
+       -226.458
+      ],
+      [
+       61.565,
+       45.076,
+       -224.603
+      ]
+     ],
+     "uv": [
+      0.78,
+      0.9
+     ]
+    }
+   ],
+   "baselineRmsPx": 6.87,
+   "reproduces": true,
+   "selftestMoveM": 0.0,
+   "frame": "full"
+  },
+  "preset_1925_nmk_gp7366": {
+   "source": "2023·2024 KHIS 실측도면의 점과 선(2026-12-15 W1)",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "yhj_sinmun_N_ridge_cad",
+     "uv": [
+      0.625,
+      0.322
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_N_ridge_cad",
+     "source": "2023 KHIS p.40 도면 실측"
+    },
+    {
+     "name": "yhj_sinmun_S_ridge_cad",
+     "uv": [
+      0.2517,
+      0.3256
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_S_ridge_cad",
+     "source": "2023 KHIS p.40 도면 실측"
+    },
+    {
+     "name": "yhj_sinmun_NE_eave_cad",
+     "uv": [
+      0.6573,
+      0.4356
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_NE_eave_cad",
+     "source": "2023 KHIS p.38·41 도면 실측"
+    },
+    {
+     "name": "yhj_sinmun_SE_eave_cad",
+     "uv": [
+      0.2087,
+      0.4356
+     ],
+     "weight": 1.0,
+     "landmark": "yhj_sinmun_SE_eave_cad",
+     "source": "2023 KHIS p.38·41 도면 실측"
+    },
+    {
+     "name": "sinmun_NE_base_cad",
+     "uv": [
+      0.6373,
+      0.6181
+     ],
+     "weight": 1.0,
+     "pos": [
+      82.7805,
+      44.66,
+      -232.8653
+     ],
+     "source": "2023 KHIS p.40·2024 p.80 도면 실측"
+    },
+    {
+     "name": "sinmun_E_X1_stylo",
+     "uv": [
+      0.602,
+      0.6181
+     ],
+     "weight": 1.0,
+     "pos": [
+      81.9325,
+      44.66,
+      -231.8466
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    },
+    {
+     "name": "sinmun_E_X2_stylo",
+     "uv": [
+      0.496,
+      0.6181
+     ],
+     "weight": 1.0,
+     "pos": [
+      82.3802,
+      44.66,
+      -229.0826
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    },
+    {
+     "name": "sinmun_E_X3_stylo",
+     "uv": [
+      0.3787,
+      0.6185
+     ],
+     "weight": 1.0,
+     "pos": [
+      82.8791,
+      44.66,
+      -226.0027
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    },
+    {
+     "name": "sinmun_E_X2_cb",
+     "uv": [
+      0.496,
+      0.466
+     ],
+     "weight": 1.0,
+     "pos": [
+      82.3802,
+      47.615,
+      -229.0826
+     ],
+     "source": "2023 KHIS p.40 도면 실측"
+    },
+    {
+     "name": "sinmun_E_X3_cb",
+     "uv": [
+      0.3787,
+      0.466
+     ],
+     "weight": 1.0,
+     "pos": [
+      82.8791,
+      47.615,
+      -226.0027
+     ],
+     "source": "2023 KHIS p.40 도면 실측"
+    },
+    {
+     "name": "sinmun_M_X1_sill",
+     "uv": [
+      0.594,
+      0.6172
+     ],
+     "weight": 1.0,
+     "pos": [
+      80.3728,
+      44.66,
+      -231.5939
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    },
+    {
+     "name": "sinmun_M_X2_sill",
+     "uv": [
+      0.494,
+      0.6172
+     ],
+     "weight": 1.0,
+     "pos": [
+      80.8205,
+      44.66,
+      -228.8299
+     ],
+     "source": "2023 KHIS p.40·41 도면 실측"
+    }
+   ],
+   "baselineRmsPx": 5.83,
+   "reproduces": true,
+   "frame": "full"
+  },
+  "preset_1925_nmk_gp7360": {
+   "source": "중삼문 모델(사진에서 만든 것)의 점 7개 — 추정",
+   "solve": {
+    "strategy": "anchor-focal",
+    "mode": "shift",
+    "aglFloor": null,
+    "aglBand": null
+   },
+   "points": [
+    {
+     "name": "중삼문 1",
+     "uv": [
+      0.2233,
+      0.2381
+     ],
+     "weight": 1.0,
+     "pos": [
+      111.1,
+      49.864,
+      -240.936
+     ]
+    },
+    {
+     "name": "중삼문 2",
+     "uv": [
+      0.7467,
+      0.2381
+     ],
+     "weight": 1.0,
+     "pos": [
+      112.7,
+      49.864,
+      -231.064
+     ]
+    },
+    {
+     "name": "중삼문 3",
+     "uv": [
+      0.49,
+      0.256
+     ],
+     "weight": 1.0,
+     "pos": [
+      111.9,
+      49.614,
+      -236.0
+     ]
+    },
+    {
+     "name": "중삼문 4",
+     "uv": [
+      0.1433,
+      0.3902
+     ],
+     "weight": 1.0,
+     "pos": [
+      107.531,
+      46.964,
+      -240.459
+     ]
+    },
+    {
+     "name": "중삼문 5",
+     "uv": [
+      0.8333,
+      0.4036
+     ],
+     "weight": 1.0,
+     "pos": [
+      109.162,
+      46.964,
+      -230.39
+     ]
+    },
+    {
+     "name": "중삼문 6",
+     "uv": [
+      0.398,
+      0.6675
+     ],
+     "weight": 1.0,
+     "pos": [
+      109.382,
+      43.364,
+      -237.162
+     ]
+    },
+    {
+     "name": "중삼문 7",
+     "uv": [
+      0.592,
+      0.6675
+     ],
+     "weight": 1.0,
+     "pos": [
+      109.877,
+      43.364,
+      -234.102
+     ]
+    }
+   ],
+   "baselineRmsPx": 57.5,
+   "reproduces": false,
+   "frame": "full",
+   "note": "초점 거리를 앵커 값으로 정하고 푼 추정이다."
+  }
+ }
+}

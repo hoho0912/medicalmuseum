@@ -1,0 +1,1590 @@
+{
+  "category": "historical_story",
+  "title": "역사 이야기·사건",
+  "description": "함춘원·경모궁 전사, 대한의원 창건·개원식, 시계탑, 3·1운동, 한국전쟁, 현대화·보존 이야기",
+  "count": 19,
+  "items": [
+    {
+      "record_id": "story_hamchunwon_gyeongmogung",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "함춘원지 (서울 경모궁지) — 조선 왕실 후원·사도세자 사당에서 근대병원 부지로",
+      "date_or_period": "1484년~1907년 (조선 성종 15년~대한제국 광무 11년)",
+      "era_ids": [
+        0,
+        1
+      ],
+      "spatial_anchor": "서울 경모궁지(구 함춘원지)·함춘문·영희전 터",
+      "target_building_ids": [
+        "hamchunmun",
+        "yonghuijeon_main",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "함춘원은 1484년(성종 15) 창경궁 창건 뒤 풍수지리설에 따라 궁궐 동쪽 언덕에 나무를 심고 담장을 둘러 조성한 왕실 후원으로 1493년 정식 명칭이 붙었다. 인조대 절반이 태복사 방마장으로 쓰인 뒤, 1764년(영조 40) 사도세자의 사당 수은묘가 옮겨 왔고 정조 즉위 후 경모궁으로 격상되어 1785년 일대가 크게 정비되었다. 1899년 장조(사도세자)의 신위가 종묘로 옮겨지며 경모궁이 경모전으로 바뀐 뒤 1900년에는 6성조 어진을 모시던 영희전이 이안되었으나, 1906~1907년 함춘원 언덕에 대한의원이 건립되고 일제강점기 경성제국대학이 들어서면서 왕실 후원·사당 터는 근대 의료·대학 공간으로 전환되었다.",
+      "key_excerpt_or_fact": "1484년 창경궁 동쪽 외원 함춘원 조성 → 1764년 사도세자 사당 수은묘 이안 및 정조대 경모궁 격상 → 1899년 장조 신위 종묘 이안 → 1900년 영희전 이안 → 1973년 8월 14일 사적 제237호 지정(지정면적 4,142㎡, 2011년 7월 28일 '함춘원지→서울 경모궁지' 명칭 변경). 현재 함춘문과 경모궁 석단이 잔존한다.",
+      "source_title": "함춘원지 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원 (국가유산청 사적 제237호 기록 교차확인)",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0062249",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(한국민족문화대백과사전 공공누리 이용 가능, 출처 표기)",
+      "map_alignment_notes": "0기(조선 함춘원·경모궁) 및 1기(1908) 레이어의 hamchunmun·yonghuijeon_main과 남측 마등산 능선의 daehan_main을 연결하는 공간 전환 스토리 카드로 배치한다.",
+      "relative_card_path": "historical_stories/story_hamchunwon_gyeongmogung.md",
+      "resolved_anchors": [
+        {
+          "building_id": "hamchunmun",
+          "building_name": "함춘문 (경모궁지 정문)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            81.07,
+            -227.29
+          ],
+          "ground_y": 41.02,
+          "height": 4.63
+        },
+        {
+          "building_id": "yonghuijeon_main",
+          "building_name": "영희전 정전 (永禧殿, 구 경모궁 북측 능선)",
+          "building_eras": [
+            1,
+            2
+          ],
+          "center_xz": [
+            36.0,
+            -226.0
+          ],
+          "ground_y": 42.02,
+          "height": 8.0
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "story_daehan_opening_edict",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "대한의원 개원 칙서 — 1907년 관제 제정과 1908년 10월 24일 순종 황제 개원 선포",
+      "date_or_period": "1907년 3월 10일~1908년 10월 24일",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 (현 서울대학교병원 의학박물관)",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "대한제국 정부는 1907년 3월 10일 칙령 제9호 「대한의원관제」를 공포해 광제원·관립의학교 및 부속병원·대한국적십자병원을 통합하고 의정부 직속 중앙병원인 대한의원을 설립했다. 1906년 8월 함춘원 마등산 터에서 기공해 탁지부 건축소 설계로 본관과 벽돌조 병동을 세웠으며, 주요 건물이 완공된 1908년 10월 24일 개원식을 열었다. 이날 순종 황제는 선왕 고종대부터 추진한 일을 매듭짓고 전국 백성이 의료 혜택을 받도록 정부 당국과 관리의 분발을 명하는 「대한의원 개원 칙서」를 내렸다.",
+      "key_excerpt_or_fact": "한지(세로 43.0cm, 가로 59.5cm)에 국한문 혼용 해서체 14행으로 작성되었으며 상단 중앙에 대한제국 이화 문양, 말미에 가로·세로 11cm 국새 '칙명지보(勅命之寶)'와 '융희 2년 10월 24일' 날짜가 기록되어 있다. 2009년 10월 12일 국가등록문화유산(제449호)으로 등록되었으며 서울대학교병원 의학박물관에 소장되어 있다.",
+      "source_title": "대한의원 개원 칙서 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원 (국가유산청 등록문화유산 제449호 및 서울대학교병원 의학박물관 자료 교차확인)",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0076727",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(한국민족문화대백과사전 공공누리 이용 가능, 출처 표기)",
+      "map_alignment_notes": "1기(1908) 레이어 daehan_main 정면 현관 포치 및 어필 현판 위치에 핀을 두고, 개원 당시 배면 약국(pharm_1908)과 동·서 병실(ward_w1·ward_e1) 배치를 연계 안내한다.",
+      "relative_card_path": "historical_stories/story_daehan_opening_edict.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "story_clocktower_restoration",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "대한의원 시계탑과 기계식 탑시계의 2014년 원형 복원",
+      "date_or_period": "1908년 설치 / 1981년 교체 / 2013년~2014년 5월 복원",
+      "era_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spatial_anchor": "대한의원 본관 시계탑 (3층 시계탑 전시실)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "1908년 대한의원 본관 꼭대기에 세워진 시계탑은 1880년대 말 관문각과 1901년 한성전기회사 사옥에 이은 국내 세 번째 시계탑이자 앞선 두 건물이 사라진 현재 가장 오래된 시계탑이다. 시계실 내부의 기계식 대형 탑시계는 19세기 후반 유행한 평판(flatbed) 프레임 구조로, 철제 프레임의 영국 철강사 도르만 롱(Dorman Long) 명판과 인치 규격 부품 등을 근거로 영국에서 주문 제작한 것으로 추정된다. 1981년 전자식 시계로 교체된 뒤 보관되던 이 시계는 서쪽 날개채 복원 가능성 정밀조사 과정에서 가치가 재발견되어 2013~2014년 시계 명장 정윤호의 수리를 거쳐 1908년 최초 설치 당시의 기계식으로 복원되었고 2014년 5월 8일 공개 전시되었다.",
+      "key_excerpt_or_fact": "현존 유일의 기계식 대형 탑시계로 2014년 2월부터 3개월간 사라진 부품을 원형에 맞게 재제작해 복원하고 기념 특별전 '병원과 시간'을 개최했다. 현재 대한의원 본관 시계탑 전시실은 사전 신청을 받아 평일 오전 11시·오후 4시, 토요일 오전 11시에 개방된다.",
+      "source_title": "대한의원 시계탑 시계 1908년 최초 설치 당시의 기계식으로 복원 성공",
+      "source_institution": "서울대학교병원 (서울대학교병원 의학박물관 시계탑 전시실 안내 교차확인)",
+      "source_url": "https://cancer.snuh.org/m/board/B003/view.do?bbs_no=2311&searchKey=&searchWord=&pageIndex=1",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 보도자료 및 공식 안내(사실 요약·출처 표기 이용)",
+      "map_alignment_notes": "1~5기 전 시대 daehan_main 시계탑 전망대 및 3면 시계판(남·동·서) 특징점에 정합하고, 1908년·2025년 시계탑 근접 고사진 프리셋과 연결한다.",
+      "relative_card_path": "historical_stories/story_clocktower_restoration.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "story_ggc_hospital_expansion",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1910년 조선총독부의원 개편과 날개채·간호부기숙사·정신병실 확장",
+      "date_or_period": "1910년 9월~1913년 4월",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "대한의원 본관 동·서쪽 날개채, 간호부기숙사, 제생원 정신병실(동 제8호 병실)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_east",
+        "annex_west",
+        "nurses_dorm_1911",
+        "psych_ward_1913",
+        "yonghuijeon_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "대한의원은 1910년 9월 2일 중앙의원으로 잠시 개칭된 뒤 같은 해 9월 29~30일 조선총독부의원으로 개편되어 일본인 중심의 식민지 중앙의료기관으로 재편되었다. 1911년에는 이왕가로부터 영희전 부지 약 4천 평을 교부받아 병원 대지를 5만 4천여 평으로 넓히고, 1911년 3월 본관 좌우에 동쪽 날개채(안과·이비인후과·치과·연구실)와 서쪽 날개채(임상강의실·수술실·X선실·전기치료실)를 증축했다. 이어 1911년 12월 본관 동남쪽에 단층 목조 간호부기숙사를 신축하고, 1913년 4월 정신병과를 신설하며 제생원 정신병동(동 제8호 병실)을 부설해 종합병원 시설을 크게 확장했다.",
+      "key_excerpt_or_fact": "국가기록원에는 대한의원(1907.03~1910.09) 107매와 조선총독부의원(1910.09~1928.05) 235매 등 총 342매의 건축도면이 소장되어 있다. 1911년 본관 양측 증축과 병동·간호부기숙사 신축, 1913년 정신병과 개설을 거쳐 1926년 말에는 부지 55,400평·건평 6,120평 규모에 이르렀다.",
+      "source_title": "대한의원, 총독부의원 - 일제시기 건축도면 컬렉션 주제별 해제",
+      "source_institution": "국가기록원 (문화재청 《대한의원본관 실측조사보고서》 2002 교차확인)",
+      "source_url": "https://theme.archives.go.kr/next/place/medical.do?flag=2",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(국가기록원 주제별 해제, 출처 표기 이용)",
+      "map_alignment_notes": "2기(1910~1923) 레이어에서 1기 대비 새로 추가되는 annex_east·annex_west, nurses_dorm_1911, psych_ward_1913 및 yonghuijeon_main 경계 확장 구역을 함께 강조 표시한다.",
+      "relative_card_path": "historical_stories/story_ggc_hospital_expansion.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "nurses_dorm_1911",
+          "building_name": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            107.0,
+            28.65
+          ],
+          "ground_y": 43.76,
+          "height": 7.8
+        },
+        {
+          "building_id": "psych_ward_1913",
+          "building_name": "제생원 정신병실 · 동 제8호 병실 (精神病室, 1913~1926)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            195.0,
+            -219.0
+          ],
+          "ground_y": 48.92,
+          "height": 7.2
+        },
+        {
+          "building_id": "yonghuijeon_main",
+          "building_name": "영희전 정전 (永禧殿, 구 경모궁 북측 능선)",
+          "building_eras": [
+            1,
+            2
+          ],
+          "center_xz": [
+            36.0,
+            -226.0
+          ],
+          "ground_y": 42.02,
+          "height": 8.0
+        }
+      ]
+    },
+    {
+      "record_id": "story_march1_yeongeon_medical",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1919년 3·1운동과 연건동 경성의학전문학교 학생들의 항일 만세시위",
+      "date_or_period": "1919년 2월~8월",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성의학전문학교 본교사(연건동 28 남동교사) 및 조선총독부의원 임상실습 현장",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main",
+        "annex_west"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1916년 조선총독부의원 부속 의학강습소에서 승격한 경성의학전문학교는 연건동(이화동 네거리 인접)에 교사를 두고 바로 옆 조선총독부의원에서 임상강의와 실습을 받았다. 1919년 2월 김형기와 한위건이 경의전 학생대표로 3·1운동 준비에 참여했고, 3월 1일에는 백인제·김탁원·길영희·나창헌·유상규·이의경(소설가 이미륵) 등 다수의 의학생이 만세시위에 나섰으며 3월 5일 서울 제2차 만세시위도 주도했다. 총독부 문건에 따르면 서울에서 3·1운동으로 구금된 학생 가운데 경의전 학생이 31명(한국인 재학생 141명의 약 22%)으로 전문학교와 중등학교를 통틀어 가장 많았으며, 30명이 유죄 판결을 받아 복역하거나 상하이로 건너가 항일운동을 이어갔다.",
+      "key_excerpt_or_fact": "“총독부에서 작성한 문건에 의하면, 당시 서울에서 3.1운동과 관련해 구금된 학생들 중에 경의전 학생이 31명으로 가장 많았다. 당시 경의전의 한국인 학생 수가 141명이었음을 감안하면, 22%의 학생이 구금된 것이다.” (경성지방법원 1919년 8월 30일 예심 종결 기준 회부 인원 32명 기록 병존)",
+      "source_title": "5. 경성의학전문학교 학생들의 3.1운동 적극 참여(1919) - 병원 역사 35장면",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "https://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003015&&cid=10589",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 공개 아카이브(서울대학교병원 의학역사문화원, 사실 요약 및 간략 인용)",
+      "map_alignment_notes": "2기(1910~1923) 레이어에서 남동측 keijo_med_1916_old 교사와 임상강의실이 있던 annex_west·daehan_main을 연결해 연건동 의학생 동선으로 시각화한다.",
+      "relative_card_path": "historical_stories/story_march1_yeongeon_medical.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        }
+      ]
+    },
+    {
+      "record_id": "story_keijo_imperial_med_transfer",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1924~1928년 경성제국대학 의학부 설립과 조선총독부의원의 부속의원 이관",
+      "date_or_period": "1924년 5월~1928년 11월",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관(현 의과대학 행정관)·부속의원(연건동)",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_north_lab",
+        "daehan_main",
+        "outpatient_1924",
+        "keijo_psych_1927",
+        "keijo_hosp_surg_1930",
+        "keijo_res_e1_1929",
+        "keijo_inf_ne_1931"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1924년 5월 2일 경성제국대학이 설립되고 1926년 연건동 옛 함춘원·경모궁 일대에 의학부가 개교하면서 캠퍼스가 대대적으로 재편되었다. 1928년 5월 28일 조선총독부의원이 경성제국대학 의학부 부속의원으로 공식 이관·개편되었고(6월 21일 개원식), 기존에 총독부의원을 실습장으로 쓰던 경성의학전문학교는 소격동에 별도 부속의원을 신축해 같은 해 11월 개원했다. 연건동 부속의원에는 1927년 신축 정신병동과 1929년 임상연구동, 1931년 전염병실 등이 차례로 들어섰고, 일반 외래와 서민 환자용 시료외래로 구분 운영되었으며 도산 안창호도 이곳에서 생을 마쳤다.",
+      "key_excerpt_or_fact": "1926년 경성제국대학 의학부 개교·본관 착공 → 1928년 5월 28일 조선총독부의원의 부속의원 이관 → 국가기록원 경성제대 부속의원 건축도면 363매(1928.05~1945.08) 현존. 경성제대 의학부 한국인 졸업생 314명은 해방 후 한국 의학 교육·연구·진료의 기반을 이루었다.",
+      "source_title": "6. 경성제대 의학부 개교(1926), 경성제대 의학부 부속의원 개원(1928) - 병원 역사 35장면",
+      "source_institution": "서울대학교병원 의학역사문화원 (국가기록원 경성제대 부속의원 해제 교차확인)",
+      "source_url": "https://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003015&&cid=10588",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 공개 아카이브(서울대학교병원 의학역사문화원, 사실 요약·출처 표기)",
+      "map_alignment_notes": "3기(1924~1945) 레이어에서 keijo_med_main·keijo_med_north_lab 의학부 블록과 daehan_main·outpatient_1924·keijo_psych_1927 부속의원 블록의 연건동 캠퍼스 재편을 조망한다.",
+      "relative_card_path": "historical_stories/story_keijo_imperial_med_transfer.md",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_med_north_lab",
+          "building_name": "경성제대 의학부 북관 (병리·법의·세균학교실 3익동)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            209.67,
+            -335.17
+          ],
+          "ground_y": 36.0,
+          "height": 12.4
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "keijo_psych_1927",
+          "building_name": "경성제대 부속의원 신축 정신병동 (1927.4 준공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -90.17,
+            -154.75
+          ],
+          "ground_y": 61.53,
+          "height": 8.4
+        },
+        {
+          "building_id": "keijo_hosp_surg_1930",
+          "building_name": "경성제대 부속의원 수술실 · 외과처치병동 (手術室)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            -57.5,
+            -21.1
+          ],
+          "ground_y": 46.9,
+          "height": 10.4
+        },
+        {
+          "building_id": "keijo_res_e1_1929",
+          "building_name": "부속의원 동측 임상연구동 (研究室, 1929 준공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            93.75,
+            -64.75
+          ],
+          "ground_y": 45.05,
+          "height": 8.6
+        },
+        {
+          "building_id": "keijo_inf_ne_1931",
+          "building_name": "부속의원 북동 전염병실 (1931.12 준공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            75.4,
+            -161.5
+          ],
+          "ground_y": 49.65,
+          "height": 6.4
+        }
+      ]
+    },
+    {
+      "record_id": "story_1945_taegeuk_clocktower",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1945년 8월 15일 광복의 날, 대한의원 시계탑 일장기 아래 드러난 태극 문양",
+      "date_or_period": "1945년 8월 15일 정오",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 시계탑 탑신 하부 4면",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "1945년 8월 15일 정오, 당시 경성제국대학 의학부 부속의원 외과의사로 근무하던 주근원(1918~2011)은 오전 11시 40분경 수술실을 나와 한 연구실에서 동료들과 일본 국왕의 무조건 항복 라디오 방송을 들었다. 동료들과 '대한독립 만세'를 외치며 시계탑 앞으로 뛰어나갔을 때, 갓을 쓴 노인이 시계탑 아래를 올려다보며 소리쳤고 누군가 내부 계단을 타고 올라가 탑신 아래 4면의 일장기를 닦아냈다. 그 순간 일제가 가려 놓았던 태극 문양이 모습을 드러내며 대한의원 창건 당시의 상징을 해방과 함께 되찾은 일화로 전해진다.",
+      "key_excerpt_or_fact": "주근원 회고록 「함춘원의 회상」 발췌: “누군가 노인의 말을 알아듣고는 건물 안의 계단을 타고 올라가 시계탑 아래 4면의 일장기를 닦아냈다. 그 순간 놀라운 일이 벌어졌다. 거기에서 태극 문양이 모습을 드러낸 것이다.”",
+      "source_title": "의사·의학생의 8.15 해방 맞이 (김상태 교수, 함춘인사이드 VOL.105)",
+      "source_institution": "서울대학교 의과대학 (서울대학교병원 의학사연구실)",
+      "source_url": "https://webzine.medicine.snu.ac.kr/201707/menu6.html",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "대학 공식 웹진 공개 기사(저작권 보호, 짧은 인용·사실 요약만 수록)",
+      "map_alignment_notes": "3기(1924~1945) 레이어 daehan_main 시계탑 남측 정면 탑신 하부 원형 문양 위치에 핀을 두고, 해방 직후 시계탑 정면 뷰 프리셋과 연계한다.",
+      "relative_card_path": "historical_stories/story_1945_taegeuk_clocktower.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "story_liberation_snuh_founding",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "해방·미군정기 경성대학 개편과 1946년 국립서울대학교 의과대학 부속병원 출범",
+      "date_or_period": "1945년 10월 17일~1947년 10월",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "연건동 국립서울대학교 의과대학 제1부속병원 (구 경성제대 의학부 및 부속의원)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "annex_east",
+        "annex_west",
+        "outpatient_rc_1932"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "광복 두 달 뒤인 1945년 10월 17일 미군정은 경성제국대학과 부속의원을 경성대학 의학부 및 부속의원으로 개칭했고, 1946년 8월 22일 「국립서울대학교 설립에 관한 법령」에 따라 경성대학 의학부와 경성의학전문학교를 통합해 국립서울대학교 의과대학을 출범시켰다. 이에 따라 연건동의 경성대학 의학부 부속의원은 제1부속병원으로, 소격동의 경의전 부속의원은 제2부속병원으로 재편되었으며 1946년 10월 22일 초대 제1병원장에 명주완, 제2병원장에 윤치왕 교수가 취임했다. 1947년 2월~10월 '국대안' 반대 파동이라는 큰 갈등을 겪었으나, 통합 부속병원은 4개 병동 249개 병실과 36개 연구실, 외래진료소(787평), 전염병실(169평), 정신과 병실(544평)을 갖춘 국내 최대 단일 병원으로 자리 잡았다.",
+      "key_excerpt_or_fact": "1945.10.17 경성대학 의학부 부속의원 개칭 → 1946.08.22 국립서울대학교 설치령에 따라 연건동 제1부속병원·소격동 제2부속병원 개편 → 1946.10.22 초대 제1병원장 명주완 취임 → 1949.12.31 교육법 공포로 서울대학교 개칭.",
+      "source_title": "7. 국립서울대학교 의과대학 및 부속병원 출범(1946) - 병원 역사 35장면",
+      "source_institution": "서울대학교병원 의학역사문화원 (병원 연표 및 《대한의원본관 실측조사보고서》 교차확인)",
+      "source_url": "https://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003015&cid=10587",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 공개 아카이브(서울대학교병원 의학역사문화원, 사실 요약·출처 표기)",
+      "map_alignment_notes": "3기(1924~1945) 및 1946년 지도 레이어 위 연건동 daehan_main·keijo_med_main·outpatient_rc_1932 권역에 '제1부속병원 출범' 스토리 카드를 정합한다.",
+      "relative_card_path": "historical_stories/story_liberation_snuh_founding.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "outpatient_rc_1932",
+          "building_name": "부속의원 동남 신관 · 경성의전 외래진료동 (1932 완공)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            120.25,
+            45.15
+          ],
+          "ground_y": 42.21,
+          "height": 11.4
+        }
+      ]
+    },
+    {
+      "record_id": "story_korean_war_snuh_massacre",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1950년 6월 28일 한국전쟁 서울대학교병원 학살 사건과 '이름 모를 자유전사비'",
+      "date_or_period": "1950년 6월 28일~29일 (1963년 추모비 건립, 2025년 4월 8일 진실규명 의결)",
+      "era_ids": [
+        3,
+        4,
+        5
+      ],
+      "spatial_anchor": "연건동 서울대학교 의과대학 제1부속병원 경내 및 구 영안실 부근 현충탑(이름 모를 자유전사비)",
+      "target_building_ids": [
+        "daehan_main",
+        "morgue_1916",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "한국전쟁 발발 사흘 만인 1950년 6월 28일 서울을 점령한 북한 인민군이 종로구 연건동 서울대학교 의과대학 부속병원에 침입해 이틀간 입원 치료 중이던 국군 부상병과 민간인 환자, 병원 직원, 경비병들을 영안실 부근 등에서 불법적으로 집단 살해했다. 1963년 희생자들이 묻힌 병원 내 장소에 '이름 모를 자유전사비'(현충탑)가 건립되었으며, 1999년부터 서울대학교병원이 매년 현충일 전후 추모제를 거행하고 있다. 2025년 4월 8일 2기 진실·화해를위한과거사정리위원회 제104차 전체위원회는 '북한 인민군에 의한 서울대병원 집단 학살사건'을 진실규명으로 의결하고 유해 발굴 등을 권고했으나, 희생자 규모 산정(초기 1천 명 추산에서 미8군 한국전쟁범죄조사단 포로 심문 기록 기반 330명 수정 의결)의 근거를 둘러싼 검증 논의도 함께 제기되었다.",
+      "key_excerpt_or_fact": "진실화해위 제104차 전체위원회(2025.04.08) 진실규명 의결 및 서울의대 웹진(2017.05) 기록: “6월 28일, 북한군이 서울을 점령하면서 공포의 나날이 시작되었다. … 북한군은 입원 중이던 국군 부상환자들을 끌어내 영안실 부근에서 학살했다.” 병원 경내 현충탑은 1963년 한국일보사가 건립했다.",
+      "source_title": "‘인민군 서울대병원 학살’ 보고서 진화위 통과 …사망자수 330명 근거 부족 지적",
+      "source_institution": "한겨레 (서울대학교병원 병원뉴스 및 서울대학교 의과대학 웹진 2017.05 교차확인)",
+      "source_url": "https://www.hani.co.kr/arti/society/society_general/1191602.html",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "언론 보도 기사(저작권 보호, 사실 요약 및 출처 표기만 수록)",
+      "map_alignment_notes": "3기 레이어의 morgue_1916(구 시실·영안실) 및 daehan_main 일대와 4·5기 캠퍼스 동북측 현충탑 추모 공간을 연계해 1950년 6월의 역사적 기억 지점으로 표기한다.",
+      "relative_card_path": "historical_stories/story_korean_war_snuh_massacre.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "morgue_1916",
+          "building_name": "시실 (屍室 · 영안실)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -193.0,
+            -137.25
+          ],
+          "ground_y": 37.87,
+          "height": 5.0
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "story_wartime_refuge_minnesota_project",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "한국전쟁 피난병원(제주 한림·부산) 운영과 미네소타 프로젝트(1954~1961) 재건",
+      "date_or_period": "1951년 2월~1961년",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "연건동 서울대학교 의과대학 및 부속병원 (1954년 복귀 후 재건)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "keijo_med_north_lab"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1·4후퇴 이후 서울의대 부속병원은 제36육군병원으로 개편되어 전선을 지원했고, 합류하지 않은 교직원들은 1951년 2월 제주도 한림에 구호병원을, 같은 해 7월 부산 신창동에 피난병원을 개설해 전시 진료와 의학교육의 명맥을 이었다. 1954년 3월 30일 미군으로부터 연건동 병원을 인계받아 정식 재개원하고 같은 해 9월 시계탑을 수리했으나, 전쟁 피해와 국가 재정 고갈로 자력 복구가 어려운 상황이었다. 1954년 9월부터 1961년까지 시행된 미국의 교육원조 사업 '미네소타 프로젝트'를 통해 시설을 복구하고 서울의대 교수진과 조교 77명이 미네소타대학에 연수·유학하면서, 과거 일본식 이론 중심 의학교육에서 미국식 임상·실험 중심 현대의학 체계로 전환하는 전기를 마련했다.",
+      "key_excerpt_or_fact": "1951.02 제주 한림 구호병원 개원·1951.05 부산 전시연합대학 개강 → 1954.03.30 연건동 병원 인계·재개원 → 1954.09~1961 미네소타 프로젝트로 서울의대 교수·조교 77명 미국 연수 및 의대·부속병원 시설 복구.",
+      "source_title": "8. ‘미네소타 프로젝트’ 시행(1954~1961) - 병원 역사 35장면",
+      "source_institution": "서울대학교병원 의학역사문화원 (서울대학교 기록 및 서울의대 웹진 2017.05 교차확인)",
+      "source_url": "https://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003015&&cid=10586",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 공개 아카이브(서울대학교병원 의학역사문화원, 사실 요약·출처 표기)",
+      "map_alignment_notes": "3기 레이어의 keijo_med_main·keijo_med_north_lab과 daehan_main을 중심으로 전후 복구와 임상교육 현대화 전환기를 서술하는 스토리 카드로 정합한다.",
+      "relative_card_path": "historical_stories/story_wartime_refuge_minnesota_project.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_med_north_lab",
+          "building_name": "경성제대 의학부 북관 (병리·법의·세균학교실 3익동)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            209.67,
+            -335.17
+          ],
+          "ground_y": 36.0,
+          "height": 12.4
+        }
+      ]
+    },
+    {
+      "record_id": "story_1978_main_hospital_modernization",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1978년 특수법인 서울대학교병원 출범과 13층 신축 본관 준공, 서쪽 날개채 해체",
+      "date_or_period": "1978년 7월 법인 출범 / 1978년 12월 신축 본관 준공 (1979~1980년 서쪽 날개채 해체)",
+      "era_ids": [
+        3,
+        4
+      ],
+      "spatial_anchor": "서울대학교병원 신축 본관(13층) 및 구 대한의원 본관 동·서쪽 날개채",
+      "target_building_ids": [
+        "r19282599",
+        "daehan_main",
+        "annex_west",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1978년 7월 15일 서울대학교병원 설치법에 따라 특수법인 서울대학교병원이 공식 출범했으며, 같은 해 12월 연건동 캠퍼스에 지상 13층·1,056병상 규모의 신축 본관이 준공되어 1979년 2월 5일 외래진료를 개시했다. 신관 중심의 캠퍼스 재편 과정에서 구 대한의원 본관(시계탑)과 동쪽 날개채는 보존되었고, 1911년 증축된 서쪽 날개채는 1979~1980년 사이 해체되었다.",
+      "key_excerpt_or_fact": "신축 본관은 지하 1층·지상 13층, 1,056병상, 외래환자 2천여 명 수용 규모로 1978년 완공(연건평 25,287평)되었으며, 1978년 7월 15일 특수법인 출범(초대 원장 김홍기). 서쪽 날개채 철거는 문화재 현상변경(1979.08.24 허가, 1980.05.08~28 시공)으로 진행되었다.",
+      "source_title": "14. 신축 병원 준공(1978) - 병원 역사 35장면",
+      "source_institution": "서울대학교병원 의학역사문화원 (13번 특수법인 출범 및 《대한의원본관 실측조사보고서》 교차확인)",
+      "source_url": "https://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003015&&cid=10580",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "기관 공개 아카이브(서울대학교병원 의학역사문화원, 사실 요약·출처 표기)",
+      "map_alignment_notes": "4기(1978~2001) 레이어에서 거대한 13층 r19282599 본관의 등장과 앞쪽 2층 daehan_main·annex_east 존치 및 annex_west 소멸 대비를 직접 보여준다.",
+      "relative_card_path": "historical_stories/story_1978_main_hospital_modernization.md",
+      "resolved_anchors": [
+        {
+          "building_id": "r19282599",
+          "building_name": "서울대학교병원 본관 (1978, 13층)",
+          "building_eras": [
+            4,
+            5
+          ],
+          "center_xz": [
+            11.93,
+            -130.54
+          ],
+          "ground_y": 61.91,
+          "height": 42.9
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "story_historic_site_248_medical_museum",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "사적 제248호 '서울 대한의원' 지정과 1992년 의학박물관 개관·원형 복원",
+      "date_or_period": "1976년 11월 16일~2012년 10월 15일",
+      "era_ids": [
+        3,
+        4,
+        5
+      ],
+      "spatial_anchor": "서울 대한의원 본관 (서울대학교병원 의학박물관)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "대한의원 본관은 개화기 서양식 건축양식의 전래와 한국 근대의학의 요람으로서의 가치를 인정받아 1976년 11월 16일 사적 제248호로 지정되었다(2012년 10월 15일 '서울 대한의원'으로 명칭 변경). 1981년 정밀실측과 보수공사를 거친 뒤, 1992년 4월 본관 2층에 서울대학교병원 의학박물관이 개관해 「대한의원 개원 칙서」, 의료기기 1,000여 점, 기창덕 기증 한국 근대의학 사료 9,000여 권 등을 수집·보존·전시하고 있다. 이어 2000~2001년 주식회사 풍산의 기증으로 일제기 함석으로 바뀌었던 지붕을 두께 0.5mm 동판으로 복원하고, 2002년 문화재청 정밀실측조사 및 2008년 '大韓醫院' 현판 복원을 마쳤다.",
+      "key_excerpt_or_fact": "1976.11.16 사적 제248호 지정(지정면적 5,091㎡) → 1981.07~12 보수공사 및 실측보고서 발간 → 1992.04 의학박물관 개관 → 2000.10~2001.05 동판 지붕 복원 → 2007.07 병원역사문화센터 신설 → 2008년 어필 현판 복원.",
+      "source_title": "서울대학교병원 의학박물관 - 한국민족문화대백과사전",
+      "source_institution": "한국학중앙연구원 (국가유산청 사적 제248호 및 의학박물관 소개 페이지 교차확인)",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0069424",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(한국민족문화대백과사전 공공누리 이용 가능, 출처 표기)",
+      "map_alignment_notes": "4·5기 레이어 daehan_main 2층 전시실 및 동판 지붕·현판 부위에 정합하고, 2002년 정밀실측도면과 2025년 현존 실물 사진 프리셋을 연결한다.",
+      "relative_card_path": "historical_stories/story_historic_site_248_medical_museum.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "story_ward1_archaeological_site",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "1908년 대한의원 파빌리온 병동 배치와 '제1병동 터' 보존 유구",
+      "date_or_period": "1908년 건립 / 1978년 이후 기초 유구 보존",
+      "era_ids": [
+        1,
+        4,
+        5
+      ],
+      "spatial_anchor": "대한의원 제1병동 터 (대한의원 본관 북서측 보존 유구)",
+      "target_building_ids": [
+        "ward1_site",
+        "ward_w1",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "1908년 준공 당시 대한의원은 2층 본관 뒤편에 좌우 2열로 3동씩 총 6동의 단층 벽돌조 병실(서·동 제1~3호 병실)과 북측 격리병실 1동 등 7개 병동을 두었다. 각 병동은 감염 예방과 채광·통풍을 고려해 본관과 긴 복도(장랑하)로 연결된 독립 파빌리온 형태로 계획되었으며, 병실 몸체에 욕실과 변소를 부속 배치했다. 1978년 현대식 서울대학교병원 본관 신축으로 옛 병동 건물은 모두 철거되었으나, 대한의원 본관과 신축 본관 사이에 위치했던 옛 제1병동 구역의 하부 기초 유구가 보존되어 연건동 캠퍼스 안에서 1908년 창건 병동의 흔적을 전하고 있다.",
+      "key_excerpt_or_fact": "국가유산청 사적 제248호 해제: “처음에는 병동과 부검실, 의학교가 지어졌으나 현재는 본관건물만 남아 있다.” 국가기록원 1906년 배치도 해제: 본관 뒤로 좌우 두 줄로 세 동씩 6동의 병동이 늘어서고 그 뒤로 격리병동 1동이 배치된 파빌리온 구조를 확인한다.",
+      "source_title": "서울 대한의원 (사적 제248호) - 국가유산 디지털 서비스",
+      "source_institution": "국가유산청 (국가기록원 대한의원 배치도 해제 및 서울대학교병원 3D 유구 실측 교차확인)",
+      "source_url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859675978300866&ctptNo=1331102480000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(국가유산청 국가유산 디지털 서비스, 출처 표기 이용)",
+      "map_alignment_notes": "1기 레이어의 ward_w1(서 제1호 병실)과 4·5기 레이어의 ward1_site(보존 유구) 좌표를 시대 전환 비교 포인트로 연결해 파빌리온 병동 소멸과 유구 보존을 대비시킨다.",
+      "relative_card_path": "historical_stories/story_ward1_archaeological_site.md",
+      "resolved_anchors": [
+        {
+          "building_id": "ward1_site",
+          "building_name": "대한의원 제1병동 터 (보존 유구)",
+          "building_eras": [
+            4,
+            5
+          ],
+          "center_xz": [
+            -30.0,
+            -53.0
+          ],
+          "ground_y": 53.77,
+          "height": 0.4
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "story_hamchunmun_place_memory_nursing",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "함춘문·지석영 동상·간호학박물관 — 연건동 함춘원 터의 다층적 장소 기억",
+      "date_or_period": "1973년~2020년 (사적 정비·동상 건립·박물관 개관)",
+      "era_ids": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "spatial_anchor": "함춘문(서울 경모궁지)·대한의원 앞 지석영 동상·서울대학교 간호학박물관",
+      "target_building_ids": [
+        "hamchunmun",
+        "daehan_main",
+        "nurses_dorm_1911",
+        "w415940188"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "조선 성종대 창경궁 동쪽 언덕에 나무를 심어 조성한 함춘원과 정조대 경모궁은 일제강점기 경성제국대학 건립과 한국전쟁을 거치며 옛 전각 대부분이 소실되었으나, 사적 제237호 서울 경모궁지 안에 정문인 함춘문과 석단이 유일한 조선시대 유적으로 남아 1982~2020년 정비와 2011년 추가발굴을 거치며 보존되었다. 이 함춘원 옛 터 위 연건동 캠퍼스에는 1987년 대한의원 시계탑 앞에 세워진 종두법 선구자이자 대한의원 부속 의학교 학생감 지석영 선생의 동상이 자리한다. 또한 대한의원·총독부의원 시기 간호부 양성소와 1911년 간호부기숙사의 맥을 이어 2007년 10월 16일 간호교육 100주년을 기념해 서울대학교 간호학박물관(역사자료 1,000여 점 소장)이 개관하며, 왕실 정원에서 근현대 의학·간호교육 공간으로 이어진 장소 기억을 전하고 있다.",
+      "key_excerpt_or_fact": "국가유산청 사적 제237호 연혁: 1973년 사적 지정 → 1982년 월대 상부 정비 → 1984년·1997년 함춘문 보수 → 2011년 추가발굴 및 명칭 변경('서울 경모궁지') → 2017·2020년 기단석·주변 정비. 서울대 의대 웹진(2018.01): 1987년 시계탑 앞 지석영 동상 건립. 서울대 간호학박물관: 2007년 10월 16일 개관.",
+      "source_title": "서울 경모궁지 (사적 제237호) - 국가유산 디지털 서비스",
+      "source_institution": "국가유산청 (서울대학교 간호학박물관 및 서울대학교 의과대학 웹진 2018.01 교차확인)",
+      "source_url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859675849300855&ctptNo=1331102370000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공저작물(국가유산청 국가유산 디지털 서비스, 출처 표기 이용)",
+      "map_alignment_notes": "5기(현재) 레이어에서 hamchunmun(사적 제237호), daehan_main 앞쪽 광장(지석영 동상 지점), w415940188(간호학박물관)과 2기의 nurses_dorm_1911을 잇는 연건동 장소 기억 투어 루트로 배치한다.",
+      "relative_card_path": "historical_stories/story_hamchunmun_place_memory_nursing.md",
+      "resolved_anchors": [
+        {
+          "building_id": "hamchunmun",
+          "building_name": "함춘문 (경모궁지 정문)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            81.07,
+            -227.29
+          ],
+          "ground_y": 41.02,
+          "height": 4.63
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "nurses_dorm_1911",
+          "building_name": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "building_eras": [
+            2,
+            3
+          ],
+          "center_xz": [
+            107.0,
+            28.65
+          ],
+          "ground_y": 43.76,
+          "height": 7.8
+        },
+        {
+          "building_id": "w415940188",
+          "building_name": "간호학박물관",
+          "building_eras": [
+            4,
+            5
+          ],
+          "center_xz": [
+            -7.44,
+            -281.81
+          ],
+          "ground_y": 48.68,
+          "height": 12.86
+        }
+      ]
+    },
+    {
+      "record_id": "story_kee1992_keijo_univ_med_314_graduates",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "media_type": "text_primary_source",
+      "reality_type": "real",
+      "title": "기창덕(1992) 「경성제국대학 의학부」 — 17회 졸업생 1,067명 중 조선인 314명(29%)·의학박사 140명 명단·조교수 2명·강사촉탁 12명 실증 기록",
+      "date_or_period": "1992년 발행 (대상 기간: 1926~1945년, 『의사학』 제1권 제1호 pp.64-82)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "경성제국대학 의학부 본관·기초의학교실 및 부속의원 (연건동)",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_west_basic",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "대한의사학회 학술지 『의사학』 창간호에 실린 기창덕의 실증 연구이다. 『경성제국대학일람』(1927~1943)과 1990년 『경성제국대학 동창회 회원명부』를 종합해 1930년부터 1945년까지 총 17회(1941년 전시 단축으로 연 2회) 졸업한 1,067명 중 조선인이 314명(29%), 일본인이 753명임을 집계했다. 또한 20년간 조선인 정교수는 0명, 조교수는 윤일선(13개월)·고영순(3일) 단 2명, 1940년까지 강사 촉탁은 12명에 불과했음을 밝히고, 조선인 의학박사 140명(1933~1944년 65명·1945년 패전 직후 75명)의 수여 통계와 출신 박사 명단·논문 제목을 수록했다.",
+      "visual_description": "대한의사학회 공개 PDF(756,696 bytes, 19쪽 스캔본) 중 74~80쪽을 이미지로 렌더링해 직접 육안 판독했다. 74쪽 각주 126에 1940년까지 조선인 강사 촉탁 12명 발령·해임일 표가, 76쪽 표 5·표 6에 연도별 졸업생 314명과 박사 140명 통계표가, 77~80쪽에 의학박사 명단과 논문명이 정리되어 있다.",
+      "key_excerpt_or_fact": "74쪽·76쪽 실측 판독: 경성제대 의학부 1930~1945년 총졸업생 1,067명 = 일본인 753명 + 조선인 314명(29%). 의학박사 447명 = 일본인 307명 + 조선인 140명(1933~1944년 비율 22%, 1945년 75명 급증). 조선인 조교수 2명(윤일선 1928.3.30~1929.4.18, 고영순 1928.12.24~26), 1940년까지 강사 촉탁 12명(고영순·박창훈·이갑수·이종륜·박병래·최의영·박종영·윤태권·허규·이정복·오진섭·최재위).",
+      "storytelling_hook": "조교수 재임 3일(고영순), 강사 촉탁 하루 만의 해임(박병래) 등 숫자 뒤에 숨은 식민지 최고 학부의 유리천장과 314명 조선인 졸업생의 궤적을 증언하는 기준 사료다.",
+      "cultural_content_application": "NDL 1939년 취직상황표 원판(jp_media_plate_ndl_keijou_1939_med_career_table)과 결합해 1930~1945년 경성제대 의학부 조선인 졸업생 전체 타임라인 인포그래픽을 제작한다.",
+      "korean_research_status": "rarely_cited_in_kr — 총 314명 숫자는 자주 인용되나, 1940년까지 강사 촉탁 12명의 발령·해임일 세부표와 1945년 패전 직후 박사학위 75명 급증 배경은 대중 콘텐츠에서 드물게 다뤄진다.",
+      "media_format_or_resolution": "오픈액세스 PDF (19쪽 스캔본, 756,696 bytes, 74~80쪽 육안 판독)",
+      "local_media_file": "none",
+      "source_title": "경성제국대학 의학부 (의사학 제1권 제1호 pp.64-82)",
+      "source_institution": "대한의사학회 (Korean Society for the History of Medicine)",
+      "source_url": "https://www.medhist.or.kr/upload/pdf/kjmh-1-1-64.pdf",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "대한의사학회 오픈액세스 학술지 원문 — 출처 표기 후 서지·수치 인용 가능",
+      "map_alignment_notes": "3기 경성제대 의학부 본관(keijo_med_main), 기초의학교실(keijo_med_west_basic), 부속의원 본관(daehan_main)에 정합한다.",
+      "relative_card_path": "historical_stories/story_kee1992_keijo_univ_med_314_graduates.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "keijo_med_west_basic",
+          "building_name": "경성제대 의학부 기초의학교실 · 합동강의동 (병리·해부·의화학)",
+          "building_eras": [
+            3
+          ],
+          "center_xz": [
+            140.9,
+            -236.5
+          ],
+          "ground_y": 47.44,
+          "height": 12.4
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "story_kee1994_modern_medical_education_lineage",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "media_type": "text_primary_source",
+      "reality_type": "real",
+      "title": "기창덕(1994) 「한국 근대의학교육의 전개과정」 — 관립의학교·대한의원 부속의학교(의학·약학·산파·간호과)·의학강습소·경성의전·경성제대 제도 변천과 교수진 표",
+      "date_or_period": "1994년 발행 (대상 기간: 1885~1945년, 『의사학』 제3권 제1호 pp.72-129)",
+      "era_ids": [
+        1,
+        2,
+        3
+      ],
+      "spatial_anchor": "대한의원 본관·부속의학교·경성의전 본교사·경성제대 의학부 (연건동 전역)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old",
+        "keijo_med_main"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "대한제국기 관립 의학교(1899)에서 대한의원 교육부·의육부·부속의학교(1907~1910), 조선총독부의원 부속의학강습소(1910~1916), 경성의학전문학교(1916~1945), 경성제국대학 의학부(1926~1945)로 이어지는 연건동 의학교육 계보를 37개 표(교과표·교수진·입학생 비율)와 관보 원문으로 집대성한 논문이다. 1910년 2월 「대한의원 부속의학교 규칙」의 의학과(4년)·약학과(3년)·산파과(2년)·간호과(2년) 편제, 1916년 경성의전 승격, 1926년 경성제대 의학부 개설 시 첫 입학생 80명 중 한국인 18명(23%) 구성을 정리했다.",
+      "visual_description": "대한의사학회 공개 PDF(353,823 bytes, 98,759자 추출) 전문과 표 1~37 목록을 직접 추출·판독했다.",
+      "key_excerpt_or_fact": "본문 요약 발췌: 관립의학교 1회(1902) 19명·2회(1903) 13명 배출; 1910년 2월 1일 「대한의원 부속의학교 규칙」은 의학과 4년(정원 50명)·약학과 3년·산파과 2년·간호과 2년 규정; 1926년 경성제대 의학부 첫 입학생 80명 중 한국인 18명(23%)·일본인 62명(표 15).",
+      "storytelling_hook": "1899년 지석영의 관립의학교에서 1945년까지 연건동 캠퍼스에서 바뀐 다섯 차례 학교 간판과 교과표·교수진을 한눈에 대조할 수 있는 계보 기준표다.",
+      "cultural_content_application": "1기→2기→3기 연건동 의학교육 제도 변천 타임라인의 기초 고증 데이터로 활용한다.",
+      "korean_research_status": "rarely_cited_in_kr — 학계 기본 문헌이나 37개 표에 담긴 1910년 대한의원 부속의학교 교과표와 경성의전→경성제대 교수진 이동 계보는 대중 지도 콘텐츠에 처음 통합된다.",
+      "media_format_or_resolution": "오픈액세스 PDF (58쪽, 353,823 bytes, 98,759자 추출)",
+      "local_media_file": "none",
+      "source_title": "한국 근대의학교육의 전개과정 (의사학 제3권 제1호 pp.72-129)",
+      "source_institution": "대한의사학회 (Korean Society for the History of Medicine)",
+      "source_url": "https://www.medhist.or.kr/upload/pdf/kjmh-3-1-72.pdf",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "대한의사학회 오픈액세스 학술지 원문 — 출처 표기 후 서지·수치 인용 가능",
+      "map_alignment_notes": "1기 대한의원 본관(daehan_main), 2~3기 경성의전 본교사(keijo_med_1916_old), 3기 경성제대 의학부 본관(keijo_med_main)을 잇는 교육사 동선에 정합한다.",
+      "relative_card_path": "historical_stories/story_kee1994_modern_medical_education_lineage.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        }
+      ]
+    },
+    {
+      "record_id": "story_park2004_ggc_med_institute_careers",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "media_type": "text_primary_source",
+      "reality_type": "real",
+      "title": "박윤재(2004) 「일제 초 의학교육기관의 정비와 임상의사의 양성」 — 1915년 『조선총독부월보』 1902~1915년 졸업생 196명 취업 통계표와 일본어 전환·관비 폐지 분석",
+      "date_or_period": "2004년 6월 발행 (대상 기간: 1902~1926년, 『의사학』 제13권 제1호 pp.20-36)",
+      "era_ids": [
+        1,
+        2,
+        3
+      ],
+      "spatial_anchor": "대한의원 부속의학교 → 조선총독부의원 부속의학강습소 → 경성의학전문학교",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "박윤재가 2004년 『의사학』에 발표한 논문으로, 1915년 10월 『조선총독부월보』(77~78쪽)의 「총독부의원 부속 의학강습소 교육사무 상황」 원표(표 1)를 근거로 1902~1915년 졸업생 196명의 취업 현황을 실증 분석했다. 대한의원 부속의학교 시절 1907년 13명·1908년 5명 배출 뒤 병합과 함께 일본어 직접 교수와 관비 축소·폐지(1915년 자비생 전용)가 시행되어 중도 퇴학이 잇따랐다. 1902~1910년 졸업생(59명)은 개업 39명(66.1%)·공사립병원 17명·군의 3명이었으나, 1911~1915년 졸업생(137명)은 군의가 0명으로 끊기고 자혜의원 36명·총독부의원 13명·공사립병원 21명 등 병원 진출 70명(51.1%)과 개업 46명(33.6%)·조산부과 편입 11명·일본유학 5명으로 재편되었다.",
+      "visual_description": "대한의사학회 공개 PDF(123,845 bytes, 30,426자 추출) 전문과 24쪽 <표 1> 레이아웃 텍스트를 직접 추출·검산했다.",
+      "key_excerpt_or_fact": "23~24쪽 발췌 및 <표 1> 검산: 『조선총독부의원 제1회 연보』(1911, pp.183-184)는 '일본어가 교육용어로 채택됨에 따라 학생 중 열등한 자는 자연 퇴학하고 우등한 자는 더욱 생각이 굳어져 자연도태가 행해졌다'고 기록했다. 1902~1915년 합계 196명 = 총독부의원 11 + 견습 2 + 자혜의원 36 + 공사립병원 38 + 군의 3(1902~1910 한정) + 일본유학 5 + 개업 85 + 생명보험회사 1 + 조산부과 편입 11 + 자택 4.",
+      "storytelling_hook": "대한의원 시절 조선어·전원 관비에서 일본어·자비제로 바뀐 직후 조선인 군의 진출이 0명으로 끊기고 자혜의원 통역 겸 조수 채용이 급증한 전환점을 1915년 공식 통계로 입증한다.",
+      "cultural_content_application": "1913년 약학잡지(jp_story_yakushi_1913_ggc_med_institute)와 1911년 오카야마의학회잡지(jp_story_joma_1911_ggc_med_institute_rules)를 통계표로 마무리하는 1기→2기 핵심 서사 카드로 활용한다.",
+      "korean_research_status": "rarely_cited_in_kr — 학계 주요 논문이나 1915년 『조선총독부월보』 196명 취업 통계표와 1911년 연보의 '일본어 전환 자연도태' 인용은 대중 역사 콘텐츠에 드물게 활용되었다.",
+      "media_format_or_resolution": "오픈액세스 PDF (17쪽, 123,845 bytes, 30,426자 추출)",
+      "local_media_file": "none",
+      "source_title": "일제 초 의학교육기관의 정비와 임상의사의 양성 (의사학 제13권 제1호 pp.20-36)",
+      "source_institution": "대한의사학회 (Korean Society for the History of Medicine)",
+      "source_url": "https://www.medhist.or.kr/upload/pdf/kjmh-13-1-20.pdf",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "대한의사학회 오픈액세스 학술지 원문 — 출처 표기 후 서지·수치 인용 가능",
+      "map_alignment_notes": "1~2기 전환기 대한의원 본관(daehan_main)과 경성의전 본교사(keijo_med_1916_old)에 정합한다.",
+      "relative_card_path": "historical_stories/story_park2004_ggc_med_institute_careers.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        }
+      ]
+    },
+    {
+      "record_id": "story_kim2014_colonial_doctors_phd_careers",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "media_type": "text_primary_source",
+      "reality_type": "real",
+      "title": "김근배(2014) 「식민지 조선에서 의사 되기」 — 전문학교 출신 조선인 의사의 박사학위 취득(평균 6.5년·35.5세)·일본 유학 및 3대 진로 분화 분석",
+      "date_or_period": "2014년 12월 발행 (대상 기간: 1910~1948년, 『의사학』 제23권 제3호 pp.429-468)",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "경성의학전문학교·경성제국대학 의학부 및 일본 제국대학 유학 경로",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "keijo_med_main",
+        "daehan_main"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "김근배가 2014년 『의사학』에 발표한 논문으로, 초기 북한 의과대학 교원들의 자서전 등 1차 이력 자료를 바탕으로 식민지 시기 평범한 조선인 의학도들이 의사가 되어 박사학위를 받고 진로를 개척한 전 생애 경로를 분석했다. 전문학교 출신들은 대학 출신과의 학력 차별을 극복하기 위해 졸업 후 무보수 연구생·월 20~50원 조수(야간 가정교사·타인 진료소·생명보험 촉탁 겸직)로 평균 6.5년을 연구해 평균 35.5세에 의학박사를 취득했으며, 특히 교토제대 조선인 의학박사 59명 중 52명이 경성의전·세브란스의전 등 국내 전문학교 출신이었다. 이후 진로는 전문학교 교원, 대형 병원 취업, 개업의 세 갈래로 분화되었다.",
+      "visual_description": "대한의사학회 공개 PDF(637,424 bytes, 49,822자 추출) 전문과 표 1~5(부모 직업·가족 서열·진학 학교 유형·박사 취득 이력·세부 전공 분포)를 직접 판독했다.",
+      "key_excerpt_or_fact": "447~455쪽 발췌: 박사학위 취득 소요기간 평균 6.5년·평균 나이 35.5세(표 4). 일본 대학 중 조선인 학위자가 가장 많았던 교토제대의 경우 전체 59명 중 52명이 국내 전문학교 출신. 연구 경비 마련을 위해 야간 가정교사·타인 진료소·생명보험회사 촉탁을 겸임한 자서전 증언 수록.",
+      "storytelling_hook": "야간 가정교사와 보험회사 촉탁을 뛰며 무보수 연구실 생활 6년 반 끝에 서른다섯 넘어 의학박사를 땄던 식민지 조선 의학도들의 생생한 생활사 기록이다.",
+      "cultural_content_application": "1939년 경성제대 의학부 전공생 명단(jp_media_plate_ndl_keijou_1939_med_specialists)의 배경 서사로 연결해 '식민지 조선 의학박사 도전기' 스토리텔링에 활용한다.",
+      "korean_research_status": "rarely_cited_in_kr — 의학사 학계 논문이나 '야간 진료·보험 촉탁 겸직 연구생'과 '교토제대 조선인 박사 59명 중 52명 전문학교 출신' 데이터는 대중 콘텐츠에 드물게 소개되었다.",
+      "media_format_or_resolution": "오픈액세스 PDF (40쪽, 637,424 bytes, 49,822자 추출)",
+      "local_media_file": "none",
+      "source_title": "식민지 조선에서 의사 되기: 해방 직후 북한의 의과대학 교원들을 중심으로 (의사학 제23권 제3호 pp.429-468)",
+      "source_institution": "대한의사학회 (Korean Society for the History of Medicine)",
+      "source_url": "https://www.medhist.or.kr/upload/pdf/kjmh-23-3-429.pdf",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "대한의사학회 오픈액세스 학술지 원문 — 출처 표기 후 서지·수치 인용 가능",
+      "map_alignment_notes": "2~3기 경성의전 본교사(keijo_med_1916_old), 경성제대 의학부 본관(keijo_med_main), 대한의원 본관(daehan_main)에 정합한다.",
+      "relative_card_path": "historical_stories/story_kim2014_colonial_doctors_phd_careers.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "story_lee2021_first_domestic_women_doctors",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "media_type": "text_primary_source",
+      "reality_type": "real",
+      "title": "이연아(2021) 「최초의 ‘국내파’ 여성의사 안수경, 김영흥, 김해지 연구」 — 1914년 의학강습소 청강생 입학·1918년 관보 47명 등재 vs 1924년 일람 44명 누락 대조",
+      "date_or_period": "2021년 4월 발행 (대상 기간: 1914~1942년, 『의사학』 제30권 제1호, PMC10556486)",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "조선총독부의원 부속의학강습소 → 경성의학전문학교 교사 (연건동)",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "이연아가 2021년 『의사학』에 발표한 연구(미국 국립의학도서관 PMC10556486 공개)로, 1914년 로제타 홀의 주선으로 조선총독부의원 부속의학강습소 청강생으로 입학해 1918년 경성의학전문학교를 졸업하고 무시험 의사면허를 취득한 최초 국내 정규 교육 여의사 3인 안수경(安壽敬)·김영흥(金英興)·김해지(金海志)의 생애와 진로를 밝혔다. 특히 세 사람은 1918년 『조선총독부관보』에 경성의전 졸업자 47명(31·46·34번째)으로 공식 등재되었으나 1924년 『경성의학전문학교일람』에서는 누락되어 44명으로만 기재된 사료 차이를 실증했다. 졸업 후 안수경은 동대문부인병원에 20년 재직 후 1942년 서울 관훈정에 안산부인과를 개업했고, 김해지는 평양 기홀병원, 김영흥은 동대문·인천부인병원과 평양 개업(1938년 면허 반납)을 거쳤다.",
+      "visual_description": "미국 국립의학도서관 PubMed Central 공개 원문 XML(PMC10556486)을 직접 파싱해 본문·각주(관보 47명 vs 1924년 일람 44명 대조, 1942년 매일신보 개업 기사, 1938년 면허 반납 관보)를 판독했다.",
+      "key_excerpt_or_fact": "PMC10556486 본문 발췌: 「이들은 총독부 관보에도 경성의전의 졸업생으로 이름이 올라 있었으며(총 47명 중 안수경 31번째·김해지 34번째·김영흥 46번째), 이에 따라 의사면허도 자동취득되었다. 그런데 1924년에 발간된 『경성의학전문학교일람』에서는 이들 세 명의 명단이 누락되어 있으며 총 졸업생도 총독부관보의 47인과 달리 44인으로 기재되어 있다.」",
+      "storytelling_hook": "1918년 조선총독부 관보에는 47명 졸업자로 찍혀 있는데 6년 뒤 학교 일람에서 지워진 최초 국내파 여의사 3인의 숨은 졸업 기록과 20년 병원·개업 인생사다.",
+      "cultural_content_application": "'학교 명부에서 지워진 첫 여의사 3인' 사료 교차검증 스토리 및 연건동 여성 의료인 서사로 활용한다.",
+      "korean_research_status": "rarely_cited_in_kr — 2021년 『의사학』에 발표된 최신 실증 연구로, 관보 47명과 1924년 일람 44명 사이의 누락 대조 및 3인의 해방 전 개업·진료 궤적은 대중 콘텐츠에 아직 널리 알려지지 않았다.",
+      "media_format_or_resolution": "PubMed Central 오픈액세스 XML/HTML 원문 (PMC10556486)",
+      "local_media_file": "none",
+      "source_title": "최초의 ‘국내파’ 여성의사 안수경(安壽敬), 김영흥(金英興), 김해지(金海志) 연구 (의사학 제30권 제1호, 2021)",
+      "source_institution": "대한의사학회 / 미국 국립의학도서관 PubMed Central (PMC)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10556486/",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "PMC 오픈액세스 학술논문(CC BY-NC) — 출처 표기 후 비상업적 인용·요약 가능",
+      "map_alignment_notes": "2~3기 경성의학전문학교 본교사(keijo_med_1916_old)와 조선총독부의원 본관(daehan_main)에 정합한다.",
+      "relative_card_path": "historical_stories/story_lee2021_first_domestic_women_doctors.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    }
+  ]
+}

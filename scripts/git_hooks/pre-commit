@@ -1,0 +1,29 @@
+#!/bin/sh
+# 사진 정합 기록이 옛것이거나 통과하던 사진이 불통과가 된 채로 커밋하는 것을 막는다(2026-12-18).
+# 클로드·안티그래비티 어느 쪽이 커밋해도 같다. 못 막는가: 정합점을 잘못 짚은 것, --no-verify.
+# 전부터 검사에 불통과인 사진은 막지 않는다. 설치: cp scripts/git_hooks/pre-commit "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+root=$(git rev-parse --show-toplevel) || exit 0
+[ -n "$SHARED_SYNC" ] && exit 0
+# 다른 폴더에서 먼저 바뀐 규칙의 옛 판 위에서 고친 커밋을 막는다
+[ -f "$root/scripts/shared_files.py" ] && { (cd "$root" && python3 scripts/shared_files.py precommit) || exit 1; }
+# 안티그래비티는 지침 파일 1개에서 24,000바이트 뒤를 잘라 읽는다. 넘으면 뒤쪽 규칙이 빠지므로 막는다(2026-12-18, GEMINI.md가 29,578바이트였다).
+over=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=AM | grep -E '(^|/)(GEMINI|AGENTS)\.md$|^\.agents/rules/[^/]+\.md$' | while read -r f; do n=$(git show ":$f" | wc -c); [ "$n" -gt 24000 ] && echo "  - $f ${n} 바이트"; done)
+if [ -n "$over" ]; then
+  echo "[지침 크기] 커밋하지 않았습니다. 24,000바이트를 넘은 지침은 안티그래비티에서 뒤가 잘립니다. 일부에만 쓰는 줄을 .agents/rules/ 로 옮깁니다."
+  echo "$over"; exit 1
+fi
+[ -f "$root/scripts/photo_points/gate_record.json" ] || exit 0
+git -c core.quotepath=off diff --cached --name-only | grep -qE '^(viewer/data/(photo_presets|landmarks_3d|terrain_periods|buildings)\.json|viewer/assets/models/manifest\.json|scripts/photo_points/|scripts/realign_presets\.py)' || exit 0
+cd "$root" || exit 0
+/usr/bin/python3 -B - <<'PY'
+import sys
+sys.path.insert(0, "scripts")
+import realign_presets as r
+d = r.check_record()
+if not d["ok"]:
+    print("[정합 기록] 커밋하지 않았습니다. 정합 입력이 바뀌었는데 검사 기록이 옛것이거나, 통과하던 사진이 불통과가 됐습니다.")
+    for i in d["issues"][:12]:
+        print("  -", i["id"], i["reason"], i.get("detail") or "")
+    print("  할 일:", d["fix"], "→ 걸린 사진을 고치고 gate_record.json 도 함께 커밋합니다.")
+    sys.exit(1)
+PY

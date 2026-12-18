@@ -1,0 +1,1474 @@
+{
+  "metricTerminology": "gcpResidualRmsM은 변환식을 맞춘 기준점 재대입 잔차이고, checkPointRmsM은 맞춤에 쓰지 않은 별도 독립 검증점 실측 오차이며, interiorLooRmsM은 볼록껍질 외곽 외삽점을 제외한 내부 기준점 1개 제외 교차검증(Leave-One-Out) 오차입니다.",
+  "layerCount": 15,
+  "orderedLayers": [
+    "1906_madeungsan",
+    "1908_blueprint",
+    "1913_cadastral",
+    "1916_site",
+    "1922_topo",
+    "1936_parcel",
+    "1946_ams",
+    "1951_ams_l952",
+    "1968_seoul",
+    "1970_ams_l952",
+    "1989_era6_map",
+    "1989_ortho",
+    "1996_ortho",
+    "present_osm",
+    "2020_ortho"
+  ],
+  "eraDefaultMap": {
+    "0": "1906_madeungsan",
+    "1": "1908_blueprint",
+    "2": "1913_cadastral",
+    "3": "1936_parcel",
+    "4": "1951_ams_l952",
+    "5": "1970_ams_l952",
+    "6": "1989_era6_map",
+    "7": "present_osm"
+  },
+  "methodsSummary": {
+    "similarity": 8,
+    "perspective": 1,
+    "tps": 1,
+    "vector_direct": 1,
+    "geodetic_direct": 3,
+    "osm_direct": 1
+  },
+  "gcpResidualRmsRangeM": [
+    0.16,
+    6.81
+  ],
+  "checkPointRmsRangeM": [
+    0.27,
+    5.96
+  ],
+  "interiorLooRmsRangeM": [
+    0.22,
+    24.07
+  ],
+  "layers": {
+    "1906_madeungsan": {
+      "layerKey": "1906_madeungsan",
+      "mode": "similarity",
+      "gcpCount": 7,
+      "gcpResidualRmsM": 5.11,
+      "gcpResidualMaxM": 8.88,
+      "interiorLooCount": 7,
+      "interiorLooRmsM": 7.41,
+      "interiorLooMaxM": 12.02,
+      "interiorLooPoints": [
+        {
+          "label": "홍화문 광장 남쪽 궁장 꺾임",
+          "errM": 5.5
+        },
+        {
+          "label": "창경궁 동남각 궁장 모서리",
+          "errM": 2.18
+        },
+        {
+          "label": "서북 측량시점(창경궁로 동변)",
+          "errM": 3.15
+        },
+        {
+          "label": "서남 측량종점(창경궁로 동변)",
+          "errM": 4.33
+        },
+        {
+          "label": "영희전 동남 도로 진입 꼭짓점",
+          "errM": 12.02
+        },
+        {
+          "label": "연건동 112번지 서단(동북 능선 남서목)",
+          "errM": 7.53
+        },
+        {
+          "label": "동북 능선 동단(연건동 28번지 동끝·대학천변)",
+          "errM": 10.91
+        }
+      ],
+      "allLooRmsM": 7.41,
+      "checkPointCount": 3,
+      "checkPointRmsM": 5.96,
+      "checkPoints": [
+        {
+          "label": "책응소 서변 창경궁로 동변 중부",
+          "errM": 9.39
+        },
+        {
+          "label": "동북 능선 남변 110번지 집터 북서각",
+          "errM": 3.57
+        },
+        {
+          "label": "동북 능선 남사면 중부 33·108번지 접경",
+          "errM": 2.39
+        }
+      ],
+      "assignedEra": 0,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": false,
+      "hospitalCheckPointCount": 0,
+      "hospitalCheckPointRmsM": null,
+      "hospitalCheckPoints": [],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 3,
+      "roadOrOtherCheckPointRmsM": 5.96,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "책응소 서변 창경궁로 동변 중부",
+          "errM": 9.39
+        },
+        {
+          "label": "동북 능선 남변 110번지 집터 북서각",
+          "errM": 3.57
+        },
+        {
+          "label": "동북 능선 남사면 중부 33·108번지 접경",
+          "errM": 2.39
+        }
+      ],
+      "nativePxPerM": 3.9739,
+      "outputPxPerM": 4.0,
+      "outputSizePx": [
+        6400,
+        3520
+      ],
+      "upscaleRatio": 1.0066,
+      "resolutionTier": "T2",
+      "outputTier": "High",
+      "outerBackdrop": "1907_keijo_10k_affine_outer",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 8.48,
+      "coreCoveragePct": 34.78,
+      "fileBytes": 3248567,
+      "sha256": "b227bf870d59fa1d55675a42aeb0c2a8b85e33108e2838c91ac1fe9dc483f238"
+    },
+    "1908_blueprint": {
+      "layerKey": "1908_blueprint",
+      "mode": "perspective",
+      "gcpCount": 8,
+      "gcpResidualRmsM": 0.27,
+      "gcpResidualMaxM": 0.52,
+      "interiorLooCount": 8,
+      "interiorLooRmsM": 0.52,
+      "interiorLooMaxM": 1.01,
+      "interiorLooPoints": [
+        {
+          "label": "본관 좌후각",
+          "errM": 0.31
+        },
+        {
+          "label": "본관 우후각",
+          "errM": 0.79
+        },
+        {
+          "label": "본관 우전각",
+          "errM": 1.01
+        },
+        {
+          "label": "본관 좌전각",
+          "errM": 0.39
+        },
+        {
+          "label": "북측 전염병실 북서각",
+          "errM": 0.18
+        },
+        {
+          "label": "북측 전염병실 북동각",
+          "errM": 0.14
+        },
+        {
+          "label": "취사장 북서각",
+          "errM": 0.21
+        },
+        {
+          "label": "취사장 남동각",
+          "errM": 0.42
+        }
+      ],
+      "allLooRmsM": 0.52,
+      "checkPointCount": 4,
+      "checkPointRmsM": 0.27,
+      "checkPoints": [
+        {
+          "label": "대한의원 약국",
+          "errM": 0.4
+        },
+        {
+          "label": "동 제1호 병실",
+          "errM": 0.13
+        },
+        {
+          "label": "서 제1호 병실",
+          "errM": 0.32
+        },
+        {
+          "label": "동 제3호 병실",
+          "errM": 0.05
+        }
+      ],
+      "assignedEra": 1,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 4,
+      "hospitalCheckPointRmsM": 0.27,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 약국",
+          "errM": 0.4
+        },
+        {
+          "label": "동 제1호 병실",
+          "errM": 0.13
+        },
+        {
+          "label": "서 제1호 병실",
+          "errM": 0.32
+        },
+        {
+          "label": "동 제3호 병실",
+          "errM": 0.05
+        }
+      ],
+      "hospitalInteriorLooCount": 8,
+      "hospitalInteriorLooRmsM": 0.52,
+      "roadOrOtherCheckPointCount": 0,
+      "roadOrOtherCheckPointRmsM": null,
+      "roadOrOtherCheckPoints": [],
+      "nativePxPerM": 7.8861,
+      "outputPxPerM": 4.0,
+      "outputSizePx": [
+        6400,
+        3520
+      ],
+      "upscaleRatio": 0.5072,
+      "resolutionTier": "T1",
+      "outputTier": "High",
+      "outerBackdrop": "1907_keijo_10k_affine_outer",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 1.85,
+      "coreCoveragePct": 7.58,
+      "fileBytes": 3081913,
+      "sha256": "dc3d91f972b22fd2ae13288de5d746d712e9ade973c2deb8ba4ecac79157441c"
+    },
+    "1913_cadastral": {
+      "layerKey": "1913_cadastral",
+      "mode": "similarity",
+      "gcpCount": 8,
+      "gcpResidualRmsM": 0.16,
+      "gcpResidualMaxM": 0.2,
+      "interiorLooCount": 8,
+      "interiorLooRmsM": 0.22,
+      "interiorLooMaxM": 0.29,
+      "interiorLooPoints": [
+        {
+          "label": "13호 북서 도곽점(E199500·N453400)",
+          "errM": 0.25
+        },
+        {
+          "label": "02호 북동 도곽점(E200250·N453400)",
+          "errM": 0.29
+        },
+        {
+          "label": "14호 북서 도곽점(E199500·N453200)",
+          "errM": 0.16
+        },
+        {
+          "label": "03호 북동 도곽점(E200250·N453200)",
+          "errM": 0.19
+        },
+        {
+          "label": "15호 남서 도곽점(E199500·N452800)",
+          "errM": 0.26
+        },
+        {
+          "label": "04호 남동 도곽점(E200250·N452800)",
+          "errM": 0.22
+        },
+        {
+          "label": "09·10·14·15호 중앙 교차 도곽점(E199750·N453000)",
+          "errM": 0.05
+        },
+        {
+          "label": "11호 남동 도곽점(E200000·N452600)",
+          "errM": 0.27
+        }
+      ],
+      "allLooRmsM": 0.22,
+      "checkPointCount": 4,
+      "checkPointRmsM": 1.75,
+      "checkPoints": [
+        {
+          "label": "홍화문 동면 궁장",
+          "errM": 1.17
+        },
+        {
+          "label": "선인문 중심 궁장",
+          "errM": 0.99
+        },
+        {
+          "label": "대학로5길×대학로7길 골목 분기",
+          "errM": 1.63
+        },
+        {
+          "label": "대학로5가길 동단 골목 접속부",
+          "errM": 2.69
+        }
+      ],
+      "assignedEra": 2,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": false,
+      "hospitalCheckPointCount": 0,
+      "hospitalCheckPointRmsM": null,
+      "hospitalCheckPoints": [],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 4,
+      "roadOrOtherCheckPointRmsM": 1.75,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "홍화문 동면 궁장",
+          "errM": 1.17
+        },
+        {
+          "label": "선인문 중심 궁장",
+          "errM": 0.99
+        },
+        {
+          "label": "대학로5길×대학로7길 골목 분기",
+          "errM": 1.63
+        },
+        {
+          "label": "대학로5가길 동단 골목 접속부",
+          "errM": 2.69
+        }
+      ],
+      "nativePxPerM": 16.3,
+      "outputPxPerM": 4.0,
+      "outputSizePx": [
+        6400,
+        3520
+      ],
+      "upscaleRatio": 0.2454,
+      "resolutionTier": "T1",
+      "outputTier": "High",
+      "outerBackdrop": "map_1922_topo_outer",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 26.22,
+      "coreCoveragePct": 74.0,
+      "fileBytes": 5793758,
+      "sha256": "9c182a8ce619596e8580482808849db4a3bb0033dc63be0f2b87962cfc29073b"
+    },
+    "1916_site": {
+      "layerKey": "1916_site",
+      "mode": "similarity",
+      "gcpCount": 10,
+      "gcpResidualRmsM": 1.26,
+      "gcpResidualMaxM": 2.38,
+      "interiorLooCount": 10,
+      "interiorLooRmsM": 1.58,
+      "interiorLooMaxM": 3.26,
+      "interiorLooPoints": [
+        {
+          "label": "동쪽 날개채",
+          "errM": 3.26
+        },
+        {
+          "label": "서 제1호 병실",
+          "errM": 1.66
+        },
+        {
+          "label": "서 제2호 병실",
+          "errM": 2.47
+        },
+        {
+          "label": "서 제3호 병실",
+          "errM": 1.53
+        },
+        {
+          "label": "취사장",
+          "errM": 0.67
+        },
+        {
+          "label": "병동 중앙 횡단복도",
+          "errM": 1.61
+        },
+        {
+          "label": "영희전 정전 일곽 남서각",
+          "errM": 0.17
+        },
+        {
+          "label": "영희전 정전 일곽 남동각",
+          "errM": 0.2
+        },
+        {
+          "label": "영희전 정전 일곽 북동각",
+          "errM": 0.26
+        },
+        {
+          "label": "영희전 정전 일곽 북서각",
+          "errM": 0.23
+        }
+      ],
+      "allLooRmsM": 1.58,
+      "checkPointCount": 5,
+      "checkPointRmsM": 1.35,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 1.21
+        },
+        {
+          "label": "영희전 신문·함춘문",
+          "errM": 1.48
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 1.43
+        },
+        {
+          "label": "북측 전염병실",
+          "errM": 1.07
+        },
+        {
+          "label": "간호부기숙사",
+          "errM": 1.5
+        }
+      ],
+      "assignedEra": 2,
+      "eraRole": "secondary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 4,
+      "hospitalCheckPointRmsM": 1.31,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 1.21
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 1.43
+        },
+        {
+          "label": "북측 전염병실",
+          "errM": 1.07
+        },
+        {
+          "label": "간호부기숙사",
+          "errM": 1.5
+        }
+      ],
+      "hospitalInteriorLooCount": 6,
+      "hospitalInteriorLooRmsM": 2.04,
+      "roadOrOtherCheckPointCount": 1,
+      "roadOrOtherCheckPointRmsM": 1.48,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "영희전 신문·함춘문",
+          "errM": 1.48
+        }
+      ],
+      "nativePxPerM": 1.3822,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 1.447,
+      "resolutionTier": "T3",
+      "outputTier": "Standard",
+      "outerBackdrop": "map_1922_topo_outer",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 26.83,
+      "coreCoveragePct": 80.64,
+      "fileBytes": 1773853,
+      "sha256": "cd5c59459a44256299ceb404d5b47660f168edc35b2b8111ca001c51106e2e3e"
+    },
+    "1922_topo": {
+      "layerKey": "1922_topo",
+      "mode": "similarity",
+      "gcpCount": 5,
+      "gcpResidualRmsM": 1.94,
+      "gcpResidualMaxM": 2.91,
+      "interiorLooCount": 5,
+      "interiorLooRmsM": 2.94,
+      "interiorLooMaxM": 4.51,
+      "interiorLooPoints": [
+        {
+          "label": "동쪽 날개채",
+          "errM": 4.51
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 1.91
+        },
+        {
+          "label": "병동 중앙 횡단복도",
+          "errM": 3.81
+        },
+        {
+          "label": "영희전 어재실",
+          "errM": 0.92
+        },
+        {
+          "label": "영희전 예재실",
+          "errM": 1.98
+        }
+      ],
+      "allLooRmsM": 2.94,
+      "checkPointCount": 3,
+      "checkPointRmsM": 1.72,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 1.99
+        },
+        {
+          "label": "영희전 신문·함춘문",
+          "errM": 0.28
+        },
+        {
+          "label": "북측 전염병실",
+          "errM": 2.21
+        }
+      ],
+      "assignedEra": 2,
+      "eraRole": "sub_primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 2,
+      "hospitalCheckPointRmsM": 2.1,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 1.99
+        },
+        {
+          "label": "북측 전염병실",
+          "errM": 2.21
+        }
+      ],
+      "hospitalInteriorLooCount": 3,
+      "hospitalInteriorLooRmsM": 3.58,
+      "roadOrOtherCheckPointCount": 1,
+      "roadOrOtherCheckPointRmsM": 0.28,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "영희전 신문·함춘문",
+          "errM": 0.28
+        }
+      ],
+      "nativePxPerM": 1.1846,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 1.6883,
+      "resolutionTier": "T3",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1903902,
+      "sha256": "013e964e613e27fd91972a5ca1cd803d84d3940762ef345a9c730eb8bb484818"
+    },
+    "1936_parcel": {
+      "layerKey": "1936_parcel",
+      "mode": "tps",
+      "gcpCount": 11,
+      "gcpResidualRmsM": 0.4,
+      "gcpResidualMaxM": 0.81,
+      "interiorLooCount": 6,
+      "interiorLooRmsM": 24.07,
+      "interiorLooMaxM": 33.79,
+      "interiorLooPoints": [
+        {
+          "label": "선인문",
+          "errM": 28.75
+        },
+        {
+          "label": "대한의원 본관",
+          "errM": 1.69
+        },
+        {
+          "label": "동쪽 날개채",
+          "errM": 3.81
+        },
+        {
+          "label": "예술가의 집",
+          "errM": 33.79
+        },
+        {
+          "label": "구 공업전습소 본관",
+          "errM": 31.79
+        },
+        {
+          "label": "이화사거리",
+          "errM": 21.9
+        }
+      ],
+      "allLooRmsM": 29.41,
+      "checkPointCount": 4,
+      "checkPointRmsM": 2.27,
+      "checkPoints": [
+        {
+          "label": "서쪽 날개채",
+          "errM": 1.38
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 4.29
+        },
+        {
+          "label": "경성의학전문학교 본교사",
+          "errM": 0.24
+        },
+        {
+          "label": "중앙시험소 본관",
+          "errM": 0.56
+        }
+      ],
+      "assignedEra": 3,
+      "eraRole": "primary",
+      "status": "fallback",
+      "fallbackReason": "커밋 37e40ce 판 유지(2026-12-16 사용자 지시로 되돌림): 병원·길이 모델과 겹침. 길 기준으로 다시 맞춘 새 판은 병원이 27.7～39.3m 어긋나 쓰지 않음. 덮는 범위·내부 오차는 기준 미달(수치는 실측표)",
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 2,
+      "hospitalCheckPointRmsM": 3.19,
+      "hospitalCheckPoints": [
+        {
+          "label": "서쪽 날개채",
+          "errM": 1.38
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 4.29
+        }
+      ],
+      "hospitalInteriorLooCount": 2,
+      "hospitalInteriorLooRmsM": 2.95,
+      "roadOrOtherCheckPointCount": 2,
+      "roadOrOtherCheckPointRmsM": 0.43,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "경성의학전문학교 본교사",
+          "errM": 0.24
+        },
+        {
+          "label": "중앙시험소 본관",
+          "errM": 0.56
+        }
+      ],
+      "nativePxPerM": 3.1286,
+      "outputPxPerM": 4.0,
+      "outputSizePx": [
+        6400,
+        3520
+      ],
+      "upscaleRatio": 1.2785,
+      "resolutionTier": "T2",
+      "outputTier": "High",
+      "outerBackdrop": "1927_daehakro_7500_similarity_outer_6400x3520",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 69.46,
+      "coreCoveragePct": 99.89,
+      "fileBytes": 3885658,
+      "sha256": "19549212fe589d5fe48dd1541a0c11643bbdb987a9775b594486da7dedc1f2db"
+    },
+    "1946_ams": {
+      "layerKey": "1946_ams",
+      "mode": "similarity",
+      "gcpCount": 7,
+      "gcpResidualRmsM": 5.64,
+      "gcpResidualMaxM": 8.03,
+      "interiorLooCount": 7,
+      "interiorLooRmsM": 8.27,
+      "interiorLooMaxM": 11.68,
+      "interiorLooPoints": [
+        {
+          "label": "동쪽 날개채",
+          "errM": 2.88
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 6.48
+        },
+        {
+          "label": "의과대학행정관",
+          "errM": 5.79
+        },
+        {
+          "label": "구 경성의전 본교사",
+          "errM": 8.3
+        },
+        {
+          "label": "구 공업전습소 본관",
+          "errM": 8.1
+        },
+        {
+          "label": "구 중앙시험소 본관",
+          "errM": 11.13
+        },
+        {
+          "label": "원남동사거리",
+          "errM": 11.68
+        }
+      ],
+      "allLooRmsM": 8.27,
+      "checkPointCount": 4,
+      "checkPointRmsM": 2.55,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 0.86
+        },
+        {
+          "label": "영희전 신문·함춘문",
+          "errM": 3.31
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 2.79
+        },
+        {
+          "label": "의학부 본관 동측",
+          "errM": 2.55
+        }
+      ],
+      "assignedEra": 4,
+      "eraRole": "secondary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 2,
+      "hospitalCheckPointRmsM": 2.06,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 0.86
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 2.79
+        }
+      ],
+      "hospitalInteriorLooCount": 2,
+      "hospitalInteriorLooRmsM": 5.01,
+      "roadOrOtherCheckPointCount": 2,
+      "roadOrOtherCheckPointRmsM": 2.95,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "영희전 신문·함춘문",
+          "errM": 3.31
+        },
+        {
+          "label": "의학부 본관 동측",
+          "errM": 2.55
+        }
+      ],
+      "nativePxPerM": 1.2816,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 1.5605,
+      "resolutionTier": "T3",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1202464,
+      "sha256": "9885c23ceecad404311524247d6fed1aa2580a9e438c981a50d71ab3dbdebf5b"
+    },
+    "1951_ams_l952": {
+      "layerKey": "1951_ams_l952",
+      "mode": "similarity",
+      "gcpCount": 9,
+      "gcpResidualRmsM": 6.81,
+      "gcpResidualMaxM": 10.67,
+      "interiorLooCount": 9,
+      "interiorLooRmsM": 8.96,
+      "interiorLooMaxM": 14.8,
+      "interiorLooPoints": [
+        {
+          "label": "홍화문",
+          "errM": 3.5
+        },
+        {
+          "label": "선인문",
+          "errM": 5.77
+        },
+        {
+          "label": "원남동사거리",
+          "errM": 8.54
+        },
+        {
+          "label": "대한의원 본관",
+          "errM": 7.96
+        },
+        {
+          "label": "동쪽 날개채",
+          "errM": 7.17
+        },
+        {
+          "label": "의과대학행정관",
+          "errM": 7.92
+        },
+        {
+          "label": "예술가의 집",
+          "errM": 14.8
+        },
+        {
+          "label": "구 공업전습소 본관",
+          "errM": 2.34
+        },
+        {
+          "label": "이화사거리",
+          "errM": 14.23
+        }
+      ],
+      "allLooRmsM": 8.96,
+      "checkPointCount": 4,
+      "checkPointRmsM": 4.72,
+      "checkPoints": [
+        {
+          "label": "서쪽 날개채",
+          "errM": 4.38
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 6.23
+        },
+        {
+          "label": "구 경성의전 본교사",
+          "errM": 4.51
+        },
+        {
+          "label": "구 중앙시험소 본관",
+          "errM": 3.31
+        }
+      ],
+      "assignedEra": 4,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 2,
+      "hospitalCheckPointRmsM": 5.39,
+      "hospitalCheckPoints": [
+        {
+          "label": "서쪽 날개채",
+          "errM": 4.38
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 6.23
+        }
+      ],
+      "hospitalInteriorLooCount": 2,
+      "hospitalInteriorLooRmsM": 7.58,
+      "roadOrOtherCheckPointCount": 2,
+      "roadOrOtherCheckPointRmsM": 3.96,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "구 경성의전 본교사",
+          "errM": 4.51
+        },
+        {
+          "label": "구 중앙시험소 본관",
+          "errM": 3.31
+        }
+      ],
+      "nativePxPerM": 1.2486,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 1.6018,
+      "resolutionTier": "T3",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1036731,
+      "sha256": "7b9f084d1e6470fc850312f11f6fb27b149258ed4e09b9989c8a8c9972653a7c"
+    },
+    "1968_seoul": {
+      "layerKey": "1968_seoul",
+      "mode": "similarity",
+      "gcpCount": 6,
+      "gcpResidualRmsM": 0.88,
+      "gcpResidualMaxM": 1.47,
+      "interiorLooCount": 6,
+      "interiorLooRmsM": 1.31,
+      "interiorLooMaxM": 2.23,
+      "interiorLooPoints": [
+        {
+          "label": "동쪽 날개채",
+          "errM": 0.82
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 1.46
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 0.6
+        },
+        {
+          "label": "부속의원 수술실",
+          "errM": 2.23
+        },
+        {
+          "label": "창경국민학교 본관",
+          "errM": 1.11
+        },
+        {
+          "label": "구 제1병동",
+          "errM": 0.98
+        }
+      ],
+      "allLooRmsM": 1.31,
+      "checkPointCount": 2,
+      "checkPointRmsM": 0.61,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 0.26
+        },
+        {
+          "label": "구 제2병동",
+          "errM": 0.82
+        }
+      ],
+      "assignedEra": 5,
+      "eraRole": "secondary",
+      "status": "fallback",
+      "fallbackReason": "원도 연건동 밀도 0.573 px/m < 1.0 px/m (upscaleRatio=3.49 > 2.0); 1968년 상업 시가도의 대학로·대학천 폭 과장으로 구 경성의전 본교사 블록이 서측 편위되어 checkPointRmsM 5.75 m (개선 전 7.79 m -> 5.75 m, interiorLooRmsM 12.79 m -> 9.88 m); 5기(1968-1977) 외부 1차 고해상도 지도 미확보(국토정보플랫폼 로그인 차단·서울시 1978 연건동 빈 화면·LOC Cloudflare 차단)",
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 2,
+      "hospitalCheckPointRmsM": 0.61,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 0.26
+        },
+        {
+          "label": "구 제2병동",
+          "errM": 0.82
+        }
+      ],
+      "hospitalInteriorLooCount": 5,
+      "hospitalInteriorLooRmsM": 1.35,
+      "roadOrOtherCheckPointCount": 0,
+      "roadOrOtherCheckPointRmsM": null,
+      "roadOrOtherCheckPoints": [],
+      "nativePxPerM": 0.5471,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 3.6556,
+      "resolutionTier": "BELOW_MIN",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1000880,
+      "sha256": "702cfdd62e79d7d9d3a666334e1d263b2cde9971225a771ba1029490cc6f2596"
+    },
+    "1970_ams_l952": {
+      "layerKey": "1970_ams_l952",
+      "mode": "similarity",
+      "gcpCount": 6,
+      "gcpResidualRmsM": 3.7,
+      "gcpResidualMaxM": 4.86,
+      "interiorLooCount": 6,
+      "interiorLooRmsM": 5.92,
+      "interiorLooMaxM": 7.68,
+      "interiorLooPoints": [
+        {
+          "label": "동쪽 날개채",
+          "errM": 6.92
+        },
+        {
+          "label": "구 제1병동",
+          "errM": 3.13
+        },
+        {
+          "label": "구 제2병동",
+          "errM": 7.68
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 5.55
+        },
+        {
+          "label": "부속의원 수술실",
+          "errM": 2.71
+        },
+        {
+          "label": "치과대학 본관",
+          "errM": 7.45
+        }
+      ],
+      "allLooRmsM": 5.92,
+      "checkPointCount": 2,
+      "checkPointRmsM": 2.32,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 2.12
+        },
+        {
+          "label": "병동 중앙 연결복도",
+          "errM": 2.51
+        }
+      ],
+      "assignedEra": 5,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 2,
+      "hospitalCheckPointRmsM": 2.32,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관",
+          "errM": 2.12
+        },
+        {
+          "label": "병동 중앙 연결복도",
+          "errM": 2.51
+        }
+      ],
+      "hospitalInteriorLooCount": 5,
+      "hospitalInteriorLooRmsM": 5.56,
+      "roadOrOtherCheckPointCount": 0,
+      "roadOrOtherCheckPointRmsM": null,
+      "roadOrOtherCheckPoints": [],
+      "nativePxPerM": 1.1485,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 1.7414,
+      "resolutionTier": "T3",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1521923,
+      "sha256": "eee65ec5dfe24c4df5e39a9d1af2ecfaf5894eedcc2ea9bdfc73caaffeeee1a6"
+    },
+    "1989_era6_map": {
+      "layerKey": "1989_era6_map",
+      "mode": "vector_direct",
+      "gcpCount": 0,
+      "gcpResidualRmsM": null,
+      "gcpResidualMaxM": null,
+      "interiorLooCount": 0,
+      "interiorLooRmsM": null,
+      "interiorLooMaxM": null,
+      "interiorLooPoints": [],
+      "allLooRmsM": null,
+      "checkPointCount": 0,
+      "checkPointRmsM": null,
+      "checkPoints": [],
+      "note": "1990년 지형·6기(1978~2001) 건물·도로 벡터 6400x3520 직접 렌더링 (등고선 분리)",
+      "assignedEra": 6,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": false,
+      "hospitalCheckPointCount": 0,
+      "hospitalCheckPointRmsM": null,
+      "hospitalCheckPoints": [],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 0,
+      "roadOrOtherCheckPointRmsM": null,
+      "roadOrOtherCheckPoints": [],
+      "nativePxPerM": 4.0,
+      "outputPxPerM": 4.0,
+      "outputSizePx": [
+        6400,
+        3520
+      ],
+      "upscaleRatio": 1.0,
+      "resolutionTier": "T1",
+      "outputTier": "High",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 3959701,
+      "sha256": "f54180257073083c41ae08a11892666daa5324a1a94c952bd6fe16ac8fdb3018"
+    },
+    "1989_ortho": {
+      "layerKey": "1989_ortho",
+      "mode": "geodetic_direct",
+      "gcpCount": 0,
+      "gcpResidualRmsM": null,
+      "gcpResidualMaxM": null,
+      "interiorLooCount": 0,
+      "interiorLooRmsM": null,
+      "interiorLooMaxM": null,
+      "interiorLooPoints": [],
+      "allLooRmsM": null,
+      "checkPointCount": 6,
+      "checkPointRmsM": 0.74,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관 시계탑 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "홍화문 용마루 중심",
+          "errM": 0.71
+        },
+        {
+          "label": "창경궁 선인문 용마루 중심",
+          "errM": 1.12
+        },
+        {
+          "label": "함춘문 용마루 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "예술가의 집 본채 중심",
+          "errM": 0.71
+        },
+        {
+          "label": "이화사거리 교차로 중심",
+          "errM": 0.71
+        }
+      ],
+      "note": "서울시 1989 정사영상 EPSG:5179 측지 직투영(아핀 선형화 최대 오차 0.048 m)",
+      "assignedEra": 6,
+      "eraRole": "secondary_ortho",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 1,
+      "hospitalCheckPointRmsM": 0.5,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관 시계탑 중심",
+          "errM": 0.5
+        }
+      ],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 5,
+      "roadOrOtherCheckPointRmsM": 0.78,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "홍화문 용마루 중심",
+          "errM": 0.71
+        },
+        {
+          "label": "창경궁 선인문 용마루 중심",
+          "errM": 1.12
+        },
+        {
+          "label": "함춘문 용마루 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "예술가의 집 본채 중심",
+          "errM": 0.71
+        },
+        {
+          "label": "이화사거리 교차로 중심",
+          "errM": 0.71
+        }
+      ],
+      "nativePxPerM": 2.113,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 0.9465,
+      "resolutionTier": "T2",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1983911,
+      "sha256": "529120167c847369059f48ba990588b6580e83e292f58d7a609e11ce326acb0e"
+    },
+    "1996_ortho": {
+      "layerKey": "1996_ortho",
+      "mode": "geodetic_direct",
+      "gcpCount": 0,
+      "gcpResidualRmsM": null,
+      "gcpResidualMaxM": null,
+      "interiorLooCount": 0,
+      "interiorLooRmsM": null,
+      "interiorLooMaxM": null,
+      "interiorLooPoints": [],
+      "allLooRmsM": null,
+      "checkPointCount": 6,
+      "checkPointRmsM": 1.72,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관 시계탑 중심",
+          "errM": 2.5
+        },
+        {
+          "label": "홍화문 용마루 중심",
+          "errM": 2.06
+        },
+        {
+          "label": "창경궁 선인문 용마루 중심",
+          "errM": 2.12
+        },
+        {
+          "label": "함춘문 용마루 중심",
+          "errM": 1.12
+        },
+        {
+          "label": "예술가의 집 본채 중심",
+          "errM": 1.12
+        },
+        {
+          "label": "이화사거리 교차로 중심",
+          "errM": 0.5
+        }
+      ],
+      "note": "서울시 1996 정사영상 EPSG:5179 측지 직투영(아핀 선형화 최대 오차 0.048 m) · TOC L18 실측 밀도 2.113 px/m(WMS 요청 2.50 px/m) · 지붕 3곳 기복 변위 2.06~2.50 m 포함",
+      "assignedEra": 6,
+      "eraRole": "secondary_ortho",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 1,
+      "hospitalCheckPointRmsM": 2.5,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관 시계탑 중심",
+          "errM": 2.5
+        }
+      ],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 5,
+      "roadOrOtherCheckPointRmsM": 1.52,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "홍화문 용마루 중심",
+          "errM": 2.06
+        },
+        {
+          "label": "창경궁 선인문 용마루 중심",
+          "errM": 2.12
+        },
+        {
+          "label": "함춘문 용마루 중심",
+          "errM": 1.12
+        },
+        {
+          "label": "예술가의 집 본채 중심",
+          "errM": 1.12
+        },
+        {
+          "label": "이화사거리 교차로 중심",
+          "errM": 0.5
+        }
+      ],
+      "nativePxPerM": 2.113,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 0.9465,
+      "resolutionTier": "T2",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1679157,
+      "sha256": "7bd0b42b9257c0f2c62a4b04b6773775c0459770ba59ed15c77a5fa67a4243c3"
+    },
+    "present_osm": {
+      "layerKey": "present_osm",
+      "mode": "osm_direct",
+      "gcpCount": 0,
+      "gcpResidualRmsM": null,
+      "gcpResidualMaxM": null,
+      "interiorLooCount": 0,
+      "interiorLooRmsM": null,
+      "interiorLooMaxM": null,
+      "interiorLooPoints": [],
+      "allLooRmsM": null,
+      "checkPointCount": 0,
+      "checkPointRmsM": null,
+      "checkPoints": [],
+      "note": "2023년 국토지리정보원 1:5,000 수치지형도·OSM 도로·7기 건물 벡터 6400x3520 직접 렌더링 (등고선 분리)",
+      "assignedEra": 7,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": false,
+      "hospitalCheckPointCount": 0,
+      "hospitalCheckPointRmsM": null,
+      "hospitalCheckPoints": [],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 0,
+      "roadOrOtherCheckPointRmsM": null,
+      "roadOrOtherCheckPoints": [],
+      "nativePxPerM": 4.0,
+      "outputPxPerM": 4.0,
+      "outputSizePx": [
+        6400,
+        3520
+      ],
+      "upscaleRatio": 1.0,
+      "resolutionTier": "T1",
+      "outputTier": "High",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 4077855,
+      "sha256": "36830007a96cca51a5af63d2f5ba89a5b2aafc5b79f11bba0f559858154aac86"
+    },
+    "2020_ortho": {
+      "layerKey": "2020_ortho",
+      "mode": "geodetic_direct",
+      "gcpCount": 0,
+      "gcpResidualRmsM": null,
+      "gcpResidualMaxM": null,
+      "interiorLooCount": 0,
+      "interiorLooRmsM": null,
+      "interiorLooMaxM": null,
+      "interiorLooPoints": [],
+      "allLooRmsM": null,
+      "checkPointCount": 6,
+      "checkPointRmsM": 0.68,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관 시계탑 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "홍화문 용마루 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "창경궁 선인문 용마루 중심",
+          "errM": 1.0
+        },
+        {
+          "label": "함춘문 용마루 중심",
+          "errM": 0.71
+        },
+        {
+          "label": "예술가의 집 본채 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "이화사거리 교차로 중심",
+          "errM": 0.71
+        }
+      ],
+      "note": "서울시 2020 정사영상 EPSG:5179 측지 직투영(아핀 선형화 최대 오차 0.048 m)",
+      "assignedEra": 7,
+      "eraRole": "secondary_ortho",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "A",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 1,
+      "hospitalCheckPointRmsM": 0.5,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관 시계탑 중심",
+          "errM": 0.5
+        }
+      ],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 5,
+      "roadOrOtherCheckPointRmsM": 0.71,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "홍화문 용마루 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "창경궁 선인문 용마루 중심",
+          "errM": 1.0
+        },
+        {
+          "label": "함춘문 용마루 중심",
+          "errM": 0.71
+        },
+        {
+          "label": "예술가의 집 본채 중심",
+          "errM": 0.5
+        },
+        {
+          "label": "이화사거리 교차로 중심",
+          "errM": 0.71
+        }
+      ],
+      "nativePxPerM": 4.226,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 0.4733,
+      "resolutionTier": "T1",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1911451,
+      "sha256": "071eb8883b2f7f0b058d8c11e55acf55632218bbe9576ee17d959426f8118be4"
+    }
+  }
+}

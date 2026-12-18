@@ -1,0 +1,3704 @@
+{
+  "origin_region": "KR",
+  "category": "media_visual_audio",
+  "title": "국내 비텍스트·시각·기념사진 아카이브",
+  "count": 41,
+  "localImageCount": 4,
+  "localImageFileCount": 6,
+  "items": [
+    {
+      "record_id": "kr_media_snuh_1908_rear_wards_original",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "rear_courtyard",
+      "camera_azimuth_note": "NE→SW 배면 고지대 부감 (본관 북면·시계탑 후면 + 동·서 목조 병동군 + 우측 철골 급수탑; 1908 엽서 스탬프 없는 광폭 원본)",
+      "title": "[1908] 대한의원 병동 — 서울대병원 의학역사문화원 cid=11001 (『大韓病院ノ背面』 엽서의 스탬프 없는 광폭 원본 네거티브)",
+      "date_or_period": "1908년 10월 개원 무렵 (등록일 2021-02-02)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 북측 배면(daehan_main) · 동·서 목조 병동군(ward_e1~e3, ward_w1~w3) · 장랑하",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_e1",
+        "ward_e2",
+        "ward_e3",
+        "ward_w1",
+        "ward_w2",
+        "corridor_e",
+        "corridor_w"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 디지털 아카이브(cid=11001) 소장 1908년 대한의원 배면 광폭 사진입니다. 연세대 동은의학박물관 소장 1908년 10월 24일 낙성식 기념엽서 『大韓病院ノ背面』과 동일한 원판에서 인화된 스탬프 없는 원본으로, 엽서에서 잘려나간 좌우 목조 병동과 본관 배면 전체를 더 넓게 담고 있습니다.",
+      "visual_description": "웹 열람 해상도 800×400 px(가로 2:1 파노라마 비율)의 흑백 사진입니다. 동북측(NE) 높은 언덕에서 남서(SW)를 내려다본 구도로, 전경에 기와지붕과 환기 뾰족탑(벤틸레이터)을 얹은 1층 목조 병동과 연결 회랑, 출입 경사로가 펼쳐지고 그 너머로 대한의원 본관의 북면(배면) 2층 창열과 시계탑 후면, 우측 소나무 숲 사이의 철골 급수탑이 스탬프 가림 없이 온전히 보입니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1908] 대한의원 병동」 (menuId=003014027&cid=11001) — 동은의학박물관 『大韓病院ノ背面』 엽서와 동일 원판의 무스탬프 광폭본",
+      "storytelling_hook": "보라색 낙성 기념인에 가려졌던 본관 배면과 좌우 확장 영역을 온전히 복원해 보여 주는 1908년 개원 당시의 희귀 배면 원본 사진입니다.",
+      "cultural_content_application": "3D 지형복원 1기(1908) 본관 북면 창호·목조 병동 환기탑·우측 철골 급수탑 고증 및 '정면 대 배면' 비교 영상에 기관 자료이용 신청 후 활용.",
+      "korean_research_status": "rarely_cited_in_kr (동은의학박물관 스탬프 엽서와 동일 원판임을 교차 대조로 최초 특정)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×400 px (서울대병원 의학역사문화원 포털 제공; 기관 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1908] 대한의원 병동 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014027&cid=11001",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 소장·열람 전용 (로컬 미저장; 2차 활용 시 의학역사문화원 자료이용 승인 필요)",
+      "map_alignment_notes": "1기(1908) NE→SW 배면 카메라 역산의 핵심 기준본으로, daehan_main 북면 입면과 ward_e1~e3·ward_w1~w2 지붕 환기탑 높이를 직접 대조합니다.",
+      "relative_card_path": "media/kr_media_snuh_1908_rear_wards_original.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e2",
+          "building_name": "동 제2호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.07,
+            -54.54
+          ],
+          "ground_y": 51.27,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e3",
+          "building_name": "동 제3호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            27.49,
+            -75.23
+          ],
+          "ground_y": 52.12,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_w2",
+          "building_name": "서 제2호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.29,
+            -54.09
+          ],
+          "ground_y": 54.0,
+          "height": 6.2
+        },
+        {
+          "building_id": "corridor_e",
+          "building_name": "동측 장랑하 (연결 회랑)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            11.3,
+            -46.06
+          ],
+          "ground_y": 52.42,
+          "height": 4.2
+        },
+        {
+          "building_id": "corridor_w",
+          "building_name": "서측 장랑하 (연결 회랑)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -11.17,
+            -55.45
+          ],
+          "ground_y": 54.78,
+          "height": 4.2
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_dongeun_1908_rear_postcard",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "rear_courtyard",
+      "camera_azimuth_note": "NE→SW 배면 부감 + 1908.10.24 낙성식 보라색 기념 소인 (연세대 동은의학박물관 소장 실물)",
+      "title": "大韓病院ノ背面 (대한병원 배면) — 1908.10.24 낙성식 기념인 날인 그림엽서 (연세대 동은의학박물관 소장)",
+      "date_or_period": "1908년 10월 24일 낙성·개원식 기념 (明治 41.10.24. 京城 스탬프)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 북측 배면(daehan_main) · 목조 병동군 · 철골 급수탑",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_e1",
+        "ward_e2",
+        "ward_w1",
+        "corridor_e"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "연세대학교 의과대학 동은의학박물관이 소장하고 프레시안 의료사 연재 기사(34241)를 통해 공개된 1908년 10월 24일 대한의원 낙성식 기념엽서 실물입니다. 하단에 '大韓病院ノ背面'이 인쇄되어 있으며, 우상단에 이화문(오얏꽃) 안에 십자가를 결합하고 태극 문양과 '大韓醫院落成式紀念 41.10.24. 京城' 문구를 새긴 보라색 기념 소인이 선명하게 찍혀 있습니다.",
+      "visual_description": "공개 도판(550×359 px) 기준, 서울대병원 의학역사문화원 원본 사진(cid=11001)의 중앙부를 엽서 비율로 트리밍해 인쇄한 뒤 우상단에 보라색 원형 낙성 기념인을 날인했습니다. 전경의 1층 목조 병동 지붕 환기탑, 연결 회랑, 배후 대한의원 본관 배면과 시계탑, 우측 언덕 위 철골 급수탑이 뚜렷합니다.",
+      "key_excerpt_or_fact": "엽서 하단 인쇄: 「大韓病院ノ背面」 / 보라색 기념인: 「大韓醫院落成式紀念 41.10.24. 京城」(이화문+십자가+태극 문양)",
+      "storytelling_hook": "대한제국 황실 문장(이화문)과 적십자·의료 상징(십자가), 태극이 결합된 1908년 10월 24일 개원 당일 기념 소인이 배면 사진 위에 함께 남아 있는 상징적 실물 유물입니다.",
+      "cultural_content_application": "개원식 에피소드 및 '스탬프 속 숨은 상징과 배면 원본 대조' 콘텐츠 기획 참고(실물 도판 게재 시 연세대 동은의학박물관 이용 허가 필요).",
+      "korean_research_status": "rarely_cited_in_kr (일본 레키하쿠 미공개 3매 세트 H-1181-42-108 및 야후옥션 정면·측면 짝 엽서와의 연작 관계를 이번 조사에서 교차 확인)",
+      "media_format_or_resolution": "인쇄 그림엽서 1매 (기사 공개 도판 550×359 px 확인; 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "프레시안 연재 기사(34241) — 연세대 동은의학박물관 소장 1908년 대한의원 낙성식 기념엽서",
+      "source_institution": "연세대학교 동은의학박물관 (프레시안 공개)",
+      "source_url": "https://www.pressian.com/pages/articles/34241",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "연세대 동은의학박물관 소장·언론 게재 자료 (로컬 미저장; 2차 게재 시 소장처 허가 필요)",
+      "map_alignment_notes": "cid=11001 원본과 동일 촬영지점(NE→SW)을 공유하며, 1908년 10월 24일이라는 확정 연대 상한을 1기 배면 모델 고증에 제공합니다.",
+      "relative_card_path": "media/kr_media_dongeun_1908_rear_postcard.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e2",
+          "building_name": "동 제2호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.07,
+            -54.54
+          ],
+          "ground_y": 51.27,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "corridor_e",
+          "building_name": "동측 장랑하 (연결 회랑)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            11.3,
+            -46.06
+          ],
+          "ground_y": 52.42,
+          "height": 4.2
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_mm2015_1908_rear_wards_low",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "exhibition_leaflet_plate",
+      "reality_type": "real",
+      "camera_angle_category": "rear_courtyard",
+      "camera_azimuth_note": "NE→SW 저각 배면·동측벽 별도 촬영본 (cid=11001과 다른 구도) + 공사 직전 함춘원",
+      "title": "대한의원 병동(1908) 저각 배면 별도 촬영본 및 공사 직전 함춘원 — 서울대병원 의학박물관 2015 특별전 도판 5쪽",
+      "date_or_period": "1908년 촬영 (2015년 의학박물관 특별전 『사진으로 보는 한국 근현대 의료』 도판 5쪽)",
+      "era_ids": [
+        0,
+        1
+      ],
+      "spatial_anchor": "대한의원 본관 북동측 배면·동측벽(daehan_main) · 동측 목조 병동(ward_e1~e3) · 함춘원 부지",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_e1",
+        "ward_e2",
+        "hamchunmun"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학박물관 2015년 특별전 리플릿 5쪽 수록 도판입니다. 하단 사진 '대한의원 병동 / 1908'은 동은의학박물관 배면 엽서(cid=11001)보다 카메라 고도가 낮고 더 가까이 접근한 별도의 1908년 NE→SW 배면 촬영본으로, 본관 북면과 동측벽, 배후 목조 병동 처마 구조를 다르게 비추며 상단에는 '공사 직전의 함춘원 / 1908' 사진이 함께 실려 있습니다.",
+      "visual_description": "리플릿 5쪽(971×1431 px) 상단에 대한의원 기공 직전 텅 빈 구릉지 함춘원 전경이, 하단에 목조 병동 뒤편에서 본관 북동면과 시계탑을 올려다본 저각 흑백 사진이 실려 있습니다. 동측 목조 병동의 긴 박공·모임지붕과 본관 북면 2층 창호 배열이 cid=11001과 다른 원근으로 확인됩니다.",
+      "key_excerpt_or_fact": "리플릿 5쪽 수록 캡션: 「공사 직전의 함춘원 / 1908」, 「대한의원 병동 / 1908」 (서울대병원 의학박물관 2015 특별전)",
+      "storytelling_hook": "1908년 배면 사진이 단 한 장만 존재한 것이 아니라, 고도와 거리를 달리해 촬영한 두 번째 배면 컷과 공사 직전 함춘원 맨땅 전경이 한 페이지에 나란히 남아 있습니다.",
+      "cultural_content_application": "1기(1908) 본관 북동 배면 다각도 3D 검증 및 '함춘원 구릉 → 대한의원 준공' 전후 전환 스토리보드 참고(게재 시 의학박물관 허가 필요).",
+      "korean_research_status": "rarely_cited_in_kr (특별전 리플릿 내부 소형 도판으로 개별 검색이 어려워 육안 전수 확인으로 발굴)",
+      "media_format_or_resolution": "전시 리플릿 디지털 지면 971×1431 px (의학박물관 웹 공개; 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "2015년 특별전 리플릿 5쪽 — 서울대학교병원 의학박물관",
+      "source_institution": "서울대학교병원 의학박물관",
+      "source_url": "https://www.medicalmuseum.org/images/past/2015-photographs/05.jpg",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학박물관 웹 열람 전용 (로컬 미저장; 2차 게재 시 기관 허가 필요)",
+      "map_alignment_notes": "cid=11001 고각 배면과 나란히 대조해 1908년 본관 북면 및 동측 병동(ward_e1, ward_e2) 지반 단차와 창호 구성을 교차 검증합니다.",
+      "relative_card_path": "media/kr_media_mm2015_1908_rear_wards_low.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e2",
+          "building_name": "동 제2호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.07,
+            -54.54
+          ],
+          "ground_y": 51.27,
+          "height": 6.2
+        },
+        {
+          "building_id": "hamchunmun",
+          "building_name": "함춘문 (경모궁지 정문)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            81.07,
+            -227.29
+          ],
+          "ground_y": 41.02,
+          "height": 4.63
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_mm2014_1963_west_rooftop",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "exhibition_leaflet_plate",
+      "reality_type": "real",
+      "camera_angle_category": "west_to_east",
+      "camera_azimuth_note": "W→E 순수 서→동 옥상 수평 화각 (1963년 철거된 서편 건물 옥상에서 본관 서측면·시계탑 직시) + 1961 시계탑 비계 보수공사",
+      "title": "1963년 서편 건물 옥상 W→E 5인 기념사진·1961년 시계탑 비계 보수공사 — 서울대병원 의학박물관 2014 특별전 도판 6쪽",
+      "date_or_period": "1961년·1963년 촬영 (2014년 의학박물관 특별전 『병원의 시간』 리플릿 6쪽)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "철거된 서편 건물 옥상(outpatient_1924/annex_west 측) → 본관 서측면·시계탑(daehan_main)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "outpatient_1924"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학박물관 2014년 특별전 『병원의 시간』 리플릿 6쪽(1400×1960 px) 수록 사진군입니다. 특히 1963년 철거된 서편 건물 옥상에서 정동쪽(W→E)을 향해 촬영한 졸업생 5인 기념사진은 본관 서측 벽면과 시계탑 측면을 옥상 눈높이에서 정면으로 포착한 유일한 순수 서→동 역사 사진이며, 같은 면에 1961년 시계탑 전체에 목재 비계를 두른 보수공사 사진과 1963년 간호학과 단체사진이 함께 실려 있습니다.",
+      "visual_description": "리플릿 6쪽(1400×1960 px)에 시계탑 관련 희귀 사진들이 모여 있습니다. 상단·중단 컷은 1963년 서편 건물 옥상 난간에 기댄 인물 5명 너머로 대한의원 본관 서측 지붕·박공벽·시계탑 서면이 수평 구도(W→E)로 잡혀 있고, 인접 컷에는 1961년 시계탑 외벽에 촘촘한 목재 비계를 세운 수리 공사 현장이 담겨 있습니다.",
+      "key_excerpt_or_fact": "2014 특별전 『병원의 시간』 리플릿 6쪽 수록: 1963년 서편 건물 옥상 W→E 시계탑 배경 기념사진, 1961년 시계탑 비계 보수공사 사진, 1963년 간호학과 단체사진",
+      "storytelling_hook": "지금은 사라진 서편 건물 옥상에서 시계탑과 눈높이를 맞춰 바라본 순수 서→동(W→E) 역사 사진이자, 1961년 시계탑 대수선 비계 현장을 함께 증언하는 핵심 도판입니다.",
+      "cultural_content_application": "서→동(W→E) 화각 보완 및 '1960년대 의학도들의 옥상 시점' 3D 카메라 재현 콘텐츠 기획 자료(게재 시 의학박물관 이용 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (전시 리플릿 6쪽 내부에 수록된 희귀 옥상 W→E 컷)",
+      "media_format_or_resolution": "전시 리플릿 디지털 지면 1400×1960 px (의학박물관 웹 공개 06.jpg; 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "2014년 특별전 『병원의 시간』 — 서울대학교병원 의학박물관",
+      "source_institution": "서울대학교병원 의학박물관",
+      "source_url": "https://www.medicalmuseum.org/past/2014-hospital-time.html",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학박물관 웹 열람 전용 (로컬 미저장; 2차 활용 시 기관 허가 필요)",
+      "map_alignment_notes": "4기(1946~1967, 통합 3기) 철거 전 서편 건물(annex_west / outpatient_1924) 옥상 표고에서 daehan_main 서측 박공과 시계탑 서면을 정동향(W→E)으로 대조합니다.",
+      "relative_card_path": "media/kr_media_mm2014_1963_west_rooftop.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_2000s_west_elevated",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "aerial_elevated_photo",
+      "reality_type": "real",
+      "camera_angle_category": "west_to_east",
+      "camera_azimuth_note": "W→E 서→동 고지대 부감 (본관 서측 입면·지붕·동측 별관 일직선 정렬)",
+      "title": "시계탑 화보 [2000년대] — 서울대병원 의학역사문화원 cid=10717 (W→E 서→동 고지대 본관 서측면·동측 별관 일직선)",
+      "date_or_period": "2000년대 촬영 (등록일 2020-12-31)",
+      "era_ids": [
+        5
+      ],
+      "spatial_anchor": "서측 고지대 → 대한의원 본관 서측 입면(daehan_main) · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_east"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 시계탑 화보(cid=10717)에 수록된 2000년대 컬러 고지대 사진입니다. 서쪽 높은 건물에서 정동쪽(W→E)을 향해 촬영해 대한의원 본관의 서측 박공벽, 중앙 시계탑 서면, 지붕 능선, 그리고 그 뒤로 일직선상에 놓인 동쪽 날개채(현 의학박물관 별관)까지 깔끔하게 담아냈습니다.",
+      "visual_description": "웹 열람 컬러 사진(800×536 px)입니다. 화면 중앙에 본관 서측 붉은 벽돌 박공벽과 화강석 띠돌림, 지붕 천창·굴뚝, 시계탑 서측 면이 선명하게 잡혀 있으며, 본관 뒤편 우측으로 동쪽 날개채(annex_east) 지붕과 팔각 돔 상부가 일직선 축으로 이어집니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 시계탑 화보 「2000년대」 (menuId=003021&cid=10717): 현대 고지대 W→E 순수 서→동 축선 컬러 기록",
+      "storytelling_hook": "1963년 옥상 흑백 사진(W→E)과 정확히 같은 서→동 시점에서 40년 뒤 컬러로 기록된 대비 컷으로, 서측 입면과 동측 별관의 일직선 배치를 한눈에 확인할 수 있습니다.",
+      "cultural_content_application": "1963년 옥상 사진과 2000년대 W→E 컬러 사진의 시대 전환 오버레이 연출 및 7기(현재 캠퍼스) 서측면 3D 모델 대조 참고.",
+      "korean_research_status": "rarely_cited_in_kr (시계탑 화보 게시판 내 현대 W→E 축선 컷)",
+      "media_format_or_resolution": "웹 열람 컬러 사진 800×536 px (서울대병원 의학역사문화원 제공; 기관 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "시계탑 화보 2000년대 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003021&cid=10717",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "현행 7기(통합 5기) 서→동 축선에서 daehan_main 서측 벽면·지붕 부속물과 annex_east 정렬 상태를 검증하는 컬러 기준 사진입니다.",
+      "relative_card_path": "media/kr_media_snuh_2000s_west_elevated.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_heritage_1624754_west_side",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "west_to_east",
+      "camera_azimuth_note": "NW/W→SE 단독 서측 박공벽 근접 입면 (창호·화강석 띠·굴뚝 세부)",
+      "title": "사적 서울 대한의원 서측 박공벽 단독 입면 — 국가유산청 국가유산포털 기록사진 (1624754)",
+      "date_or_period": "현대 사적 기록사진 (2000년대~2010년대 국가유산청 공식 기록)",
+      "era_ids": [
+        5
+      ],
+      "spatial_anchor": "대한의원 본관 서측 외벽·서북 모서리(daehan_main)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "국가유산청 국가유산포털의 사적 제248호 '서울 대한의원' 공식 기록사진(1624754.jpg)입니다. 정면 사진에서 거의 보이지 않는 본관 서측 박공벽과 서북 모서리 입면을 근거리에서 단독 촬영해, 1·2층 결원 아치 창호와 화강석 코너스톤, 벽돌 굴뚝 구조를 상세히 확인할 수 있습니다.",
+      "visual_description": "국가유산포털 공개 컬러 사진(602×399 px)입니다. 서북측(NW/W)에서 동남쪽을 향해 본관 서측 단변 박공벽과 북서측 외벽 접합부를 담았으며, 붉은 벽돌 조적과 회색 화강석 기초·띠돌림, 1·2층 창호 배열, 경사 지붕과 처마 디테일이 정밀하게 나타납니다.",
+      "key_excerpt_or_fact": "국가유산청 사적 제248호 서울 대한의원 공식 기록사진 파일 1624754.jpg (서측 박공벽 근접 입면)",
+      "storytelling_hook": "1980년 서쪽 날개채 연결부 철거 이후 비로소 온전히 드러난 본관 서측 박공벽의 조적·창호 구성을 근접 기록한 국가 공식 사진입니다.",
+      "cultural_content_application": "본관 서측면 3D 텍스처·창호·코너스톤 검증 기준 자료(공공누리 이용조건 확인 후 출처 표기 활용).",
+      "korean_research_status": "rarely_cited_in_kr (국가유산포털 복수 첨부 이미지 중 서측면 단독 컷으로 정면 대표사진에 가려 덜 알려짐)",
+      "media_format_or_resolution": "웹 열람 컬러 사진 602×399 px (국가유산포털 제공; 개별 공공누리 유형 미표기로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "서울 대한의원 기록사진 (1624754) — 국가유산청 국가유산포털",
+      "source_institution": "국가유산청 (국가유산포털)",
+      "source_url": "https://www.heritage.go.kr/unisearch/images/history_site/1624754.jpg",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "국가유산청 국가유산포털 공개 이미지 (개별 공공누리 유형 확인 전 로컬 미저장, 원처 링크 참조)",
+      "map_alignment_notes": "daehan_main 서측 단변 박공벽 창호 간격 및 코너스톤 높이를 3D 본관 모델과 직접 대조합니다.",
+      "relative_card_path": "media/kr_media_heritage_1624754_west_side.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_heritage_1624757_rear_elevated",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "aerial_elevated_photo",
+      "reality_type": "real",
+      "camera_angle_category": "rear_courtyard",
+      "camera_azimuth_note": "NE→SW 배면 고각 부감 (현대 본관 북면 2층 창열·후면 출입구·지붕 전체 윤곽)",
+      "title": "사적 서울 대한의원 북동→남서 배면 고각 부감 — 국가유산청 국가유산포털 기록사진 (1624757)",
+      "date_or_period": "현대 사적 기록사진 (2000년대~2010년대 국가유산청 공식 기록)",
+      "era_ids": [
+        5
+      ],
+      "spatial_anchor": "대한의원 본관 북면(배면) 전체 및 후면 광장(daehan_main)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward1_site"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "국가유산청 국가유산포털의 사적 제248호 '서울 대한의원' 배면 고각 부감 사진(1624757.jpg)입니다. 1908년 동은의학박물관 배면 엽서(cid=11001)와 같은 북동→남서(NE→SW) 방위에서 현대의 대한의원 본관 북면과 지붕 전체, 목조 병동 철거 후 정비된 배면 공간을 내려다본 공식 비교 자료입니다.",
+      "visual_description": "국가유산포털 공개 컬러 사진(602×403 px)입니다. 북동측 고지대에서 남서쪽을 내려다보아 본관 북면 중앙 돌출부, 좌우 익랑의 1·2층 창호 배열, 우진각·박공 지붕면과 시계탑 뒷면, 후면 통로가 또렷하게 포착되어 있습니다.",
+      "key_excerpt_or_fact": "국가유산청 사적 제248호 서울 대한의원 공식 기록사진 파일 1624757.jpg (NE→SW 배면 고각 부감)",
+      "storytelling_hook": "1908년 『大韓病院ノ背面』과 같은 북동→남서 시점에서 100년 뒤 본관 뒷모습을 나란히 겹쳐 볼 수 있는 공식 배면 부감 컷입니다.",
+      "cultural_content_application": "1908년 배면 엽서 대 현대 배면 부감 100년 전후 비교 그래픽 및 본관 북면 3D 모델 검증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (국가유산포털 첨부 이미지 중 배면 고각 컷)",
+      "media_format_or_resolution": "웹 열람 컬러 사진 602×403 px (국가유산포털 제공; 개별 공공누리 유형 미표기로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "서울 대한의원 기록사진 (1624757) — 국가유산청 국가유산포털",
+      "source_institution": "국가유산청 (국가유산포털)",
+      "source_url": "https://www.heritage.go.kr/unisearch/images/history_site/1624757.jpg",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "국가유산청 국가유산포털 공개 이미지 (개별 공공누리 유형 확인 전 로컬 미저장, 원처 링크 참조)",
+      "map_alignment_notes": "1908년 배면 사진(cid=11001)과 동일 방위(NE→SW)에서 daehan_main 북면 창호·지붕선 및 ward1_site 유구 배치 변화를 비교합니다.",
+      "relative_card_path": "media/kr_media_heritage_1624757_rear_elevated.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward1_site",
+          "building_name": "대한의원 제1병동 터 (보존 유구)",
+          "building_eras": [
+            6,
+            7
+          ],
+          "center_xz": [
+            -30.0,
+            -53.0
+          ],
+          "ground_y": 53.77,
+          "height": 0.4
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_busan_4047_sw_ne_oblique",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "SW→NE 근접 사선 (수목 성장 이전 1910년대 서측 별관·본관 서측면·전면 완비 초고해상도 엽서)",
+      "title": "사진엽서 [조선총독부의원] — 부산광역시립박물관 구입 4047 (1910년대 수목 성장 전 SW→NE 서측면 완비 엽서)",
+      "date_or_period": "1910년대 (동서 날개채 준공 이후·가로수 생장 이전 촬영)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "서측 별관(annex_west) · 본관 서측면 및 남면(daehan_main) · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "annex_west",
+        "daehan_main",
+        "annex_east"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "부산광역시립박물관 소장 사진엽서(구입 4047, e뮤지엄 PS0100300500100404700000)입니다. 전면 가로수가 아직 낮아 가림이 거의 없는 1910년대에 서남→동북(SW→NE) 근접 사선으로 촬영해, 서쪽 날개채(망사르드 지붕)와 본관 서측면·정면 포치·시계탑의 건축 세부와 석축 사면을 3000×2000 px 고해상도로 담아낸 핵심 엽서입니다.",
+      "visual_description": "e뮤지엄 공개 고해상도 스캔(3000×2000 px)을 직접 확인한 결과, 화면 좌측 전경에 서쪽 날개채의 2층 망사르드 지붕과 벽돌 외벽이 가림 없이 드러나고, 중앙에 본관 서측 박공벽과 남측 정면·시계탑이, 우측에 동쪽 날개채가 연속 배치되어 있습니다. 하단 사면 석축과 어린 묘목이 또렷합니다.",
+      "key_excerpt_or_fact": "부산광역시립박물관 소장번호 구입 4047 (e뮤지엄 PS0100300500100404700000, 공공누리 제2유형): 수목 가림 없는 1910년대 SW→NE 근접 기준 엽서",
+      "storytelling_hook": "나무에 가려지기 전인 1910년대에 서남쪽에서 가까이 찍어, 본관 서측 벽면과 서쪽 날개채의 기단·창호를 가장 선명하게 보여 주는 국내 소장 SW→NE 엽서입니다.",
+      "cultural_content_application": "공공누리 제2유형(출처표시·비상업적 이용 가능). 학술·비영리 전시 연구 및 2기 SW→NE 3D 정합 검증 참고(상업 영상 활용 시 부산시립박물관 별도 협의 필요).",
+      "korean_research_status": "rarely_cited_in_kr (e뮤지엄 대량 '조선총독부의원' 엽서 중 화각 선별로 추출한 비표준 SW→NE 원판)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 3000×2000 px (공공누리 제2유형 비상업 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "사진엽서 [조선총독부의원] (구입 4047) — e뮤지엄",
+      "source_institution": "부산광역시립박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100300500100404700000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제2유형 (출처표시·비상업적 이용만 가능 — 상업 유튜브 제작 혼선 방지를 위해 로컬 미저장)",
+      "map_alignment_notes": "NDL 1881308/1/3(1920년대 초 SW→NE)보다 이른 시기의 무수목 SW→NE 기준 컷으로, annex_west 기단과 daehan_main 서면 실측 대조에 활용합니다.",
+      "relative_card_path": "media/kr_media_busan_4047_sw_ne_oblique.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_busan_1632_sw_ne_tennis",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "SW→NE 하부 테니스장 선수 6명 + 병원 5동 일렬 전경 파노라마",
+      "title": "사진엽서 [조선총독부의원] — 부산광역시립박물관 구입 1632 (하부 테니스장 선수 6명 + SW→NE 5동 일렬 전경)",
+      "date_or_period": "1910년대 후반~1920년대 초 (서측 외래진료소 신축 이전)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "남서측 하부 테니스장·운동장 · 서측 별관(annex_west) · 본관(daehan_main) · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "annex_east",
+        "charity_ward_sw_1916"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "부산광역시립박물관 소장 사진엽서(구입 1632, e뮤지엄 PS0100300500100163200000)입니다. 병원 남서측 하부 평탄지에 조성된 테니스 코트에서 라켓을 들고 경기하는 인물 6명을 전경에 두고, 언덕 위 서쪽 날개채부터 본관 시계탑, 동쪽 날개채까지 5개 건물이 일렬로 늘어선 SW→NE 생활사 파노라마를 담았습니다.",
+      "visual_description": "e뮤지엄 공개 고해상도 스캔(3000×2000 px)을 확인한 결과, 전경 마당에 그물망과 흰 경기복 차림 테니스 선수 6명이 뚜렷하게 포착되어 있고, 그 뒤 석축 언덕 위로 서측 건물군·서쪽 날개채·대한의원 본관·동쪽 날개채가 SW→NE 사선으로 일렬 배치되어 있습니다.",
+      "key_excerpt_or_fact": "부산광역시립박물관 소장번호 구입 1632 (e뮤지엄 PS0100300500100163200000, 공공누리 제2유형): 하부 운동장 테니스 경기 실사 + SW→NE 5동 일렬 전경",
+      "storytelling_hook": "딱딱한 건축 외관 사진에 그치지 않고, 병원 앞마당 테니스장에서 경기하던 1910~20년대 의사·의학생들의 여가 풍경을 SW→NE 구도 속에 생생하게 포착한 생활사 엽서입니다.",
+      "cultural_content_application": "공공누리 제2유형(비상업 이용 가능). '대한의원 앞마당의 테니스와 축구' 생활사 스토리텔링 및 남서 하부 평지 공간 고증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (인물 활동과 SW→NE 5동 전경이 결합된 희귀 생활사 엽서)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 3000×2000 px (공공누리 제2유형 비상업 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "사진엽서, [조선총독부의원] (구입 1632) — e뮤지엄",
+      "source_institution": "부산광역시립박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100300500100163200000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제2유형 (출처표시·비상업적 이용만 가능 — 로컬 미저장)",
+      "map_alignment_notes": "남서측 하부 광장(현 서울대병원 주차장·진입부 하단)의 테니스장 활용과 언덕 위 2기 건물군(annex_west~daehan_main~annex_east) 고저차를 대조합니다.",
+      "relative_card_path": "media/kr_media_busan_1632_sw_ne_tennis.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "charity_ward_sw_1916",
+          "building_name": "남서측 시료병실 · 분병실 본동 (病室)",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -132.5,
+            90.0
+          ],
+          "ground_y": 40.27,
+          "height": 6.8
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_donghak_2617_sw_ne_5bldg",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "SW→NE 5동 일렬 파노라마 (하부 공터·서측 부속·망사르드 별관·본관·동측 별관)",
+      "title": "조선총독부의원 사진 엽서 — 동학농민혁명기념관 구입 2617 (SW→NE 5동 일렬 파노라마)",
+      "date_or_period": "1910년대 후반~1920년대 초 추정",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "남서측 광장 → 서측 부속·서측 별관(annex_west)·본관(daehan_main)·동측 별관(annex_east)",
+      "target_building_ids": [
+        "annex_west",
+        "daehan_main",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "동학농민혁명기념관 소장 조선총독부의원 사진 엽서(구입 2617, e뮤지엄 PS0100390700100261700000)입니다. 부산시립박물관 구입 1632와 유사한 남서측 원경 축선에서 하부 공터 너머 언덕 위 병원 5동이 일렬로 늘어선 구도를 선명하게 담아낸 별도 판본입니다.",
+      "visual_description": "e뮤지엄 공개 스캔(3000×2000 px)을 확인한 결과, 넓은 하부 운동장 너머로 서쪽에서 동쪽을 향해 서측 부속동, 2층 망사르드 서쪽 날개채, 소형 돔, 대한의원 본관 시계탑, 동쪽 날개채가 일렬 파노라마로 펼쳐져 있습니다.",
+      "key_excerpt_or_fact": "동학농민혁명기념관 소장번호 구입 2617 (e뮤지엄 PS0100390700100261700000, 공공누리 제4유형): SW→NE 5동 일렬 파노라마 엽서",
+      "storytelling_hook": "1910~20년대 서남측에서 본 연건동 병원 캠퍼스의 전체 수평 전개 구성을 또렷한 명암으로 보존한 SW→NE 파노라마입니다.",
+      "cultural_content_application": "공공누리 제4유형(비상업·변경금지). SW→NE 파노라마 판본 비교 및 2기 캠퍼스 스카이라인 검증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (동학농민혁명기념관 소장 근대 엽서군에서 화각 대조로 발굴)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 3000×2000 px (공공누리 제4유형 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "조선총독부의원 사진 엽서 (구입 2617) — e뮤지엄",
+      "source_institution": "동학농민혁명기념관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100390700100261700000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제4유형 (출처표시·비상업적 이용·변형 등 2차적 저작물 작성 금지 — 로컬 미저장)",
+      "map_alignment_notes": "구입 1632 및 NDL 1881308/1/3과 교차 대조해 SW→NE 축선상 5개 건물군의 수평 간격을 검증합니다.",
+      "relative_card_path": "media/kr_media_donghak_2617_sw_ne_5bldg.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_busan_4139_ssw_elevated_poplar",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "SSW→NNE 고지대 부감 (포플러 가로수 곡선 진입로·남서측 원경)",
+      "title": "사진엽서 [조선총독부의원] — 부산광역시립박물관 구입 4139 (SSW→NNE 포플러 곡선 진입로 고지대 부감)",
+      "date_or_period": "1910년대 후반~1920년대 초 추정",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "남남서측 포플러 곡선 진입로 · 서측 별관(annex_west) · 본관(daehan_main) · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "부산광역시립박물관 소장 사진엽서(구입 4139, e뮤지엄 PS0100300500100413900000)입니다. 남남서(SSW) 높은 시점에서 본관으로 굽이쳐 오르는 포플러 가로수 곡선 진입로와 좌우 날개채·본관을 내려다본 고지대 부감 화각입니다.",
+      "visual_description": "e뮤지엄 공개 스캔(3000×2000 px)을 확인한 결과, 전경 아래쪽에 곧게 자란 포플러 가로수가 줄지어 선 곡선 경사 진입로가 대각선으로 뻗어 오르고, 그 상단 중앙에 대한의원 본관과 좌우 날개채, 배후 소나무 숲과 산릉이 시원한 고각 시야로 담겨 있습니다.",
+      "key_excerpt_or_fact": "부산광역시립박물관 소장번호 구입 4139 (e뮤지엄 PS0100300500100413900000, 공공누리 제2유형): SSW→NNE 포플러 곡선 진입로 고지대 부감",
+      "storytelling_hook": "병원 정문에서 본관 언덕까지 이어지던 포플러 가로수 곡선 진입로의 선형과 지형 경사를 한눈에 보여 주는 SSW 고각 엽서입니다.",
+      "cultural_content_application": "공공누리 제2유형(비상업 이용 가능). 3D 지형복원 뷰어 남측 곡선 진입로·포플러 식재 배치 검증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (일반 지상 저각 엽서와 구별되는 SSW 고지대 부감 컷)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 3000×2000 px (공공누리 제2유형 비상업 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "사진엽서 [조선총독부의원] (구입 4139) — e뮤지엄",
+      "source_institution": "부산광역시립박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100300500100413900000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제2유형 (출처표시·비상업적 이용만 가능 — 로컬 미저장)",
+      "map_alignment_notes": "남측 곡선 진입로(daehan_front_plaza 하단 도로)의 곡률과 포플러 열식 간격을 SSW 고각에서 검증하는 기준 자료입니다.",
+      "relative_card_path": "media/kr_media_busan_4139_ssw_elevated_poplar.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_nmk_16518_changgyeong_east_glass",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "glass_plate_negative",
+      "reality_type": "real",
+      "camera_angle_category": "west_to_east",
+      "camera_azimuth_note": "창경궁 명정문 내측 정동향(W→E) 역배경 — 명정문 지붕 너머 연건동 대한의원 서측 대형 보일러 굴뚝 포착",
+      "title": "서울종로 창경궁 명정문 내측 전경 — 국립중앙박물관 유리건판 건판 16518 (창경궁→연건동 정동향 W→E 대한의원 보일러 굴뚝 포착)",
+      "date_or_period": "일제강점기 (1910년대 후반~1930년대 초, 조선총독부 박물관 유리건판)",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "창경궁 명정문·명정전 일곽(w788188054) → 정동향 연건동 병원 서측 보일러 굴뚝(west_boiler_main_1916 / west_boiler_1936)",
+      "target_building_ids": [
+        "w788188054",
+        "west_boiler_main_1916",
+        "west_boiler_1936",
+        "daehan_main"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "국립중앙박물관 소장 일제강점기 유리건판(건판 16518, e뮤지엄 PS0100100102001651800000, 공공누리 제1유형)입니다. 창경궁 명정전 앞에서 정동쪽(W→E) 명정문을 향해 촬영한 궁궐 유리건판이지만, 명정문 처마 너머 동쪽 언덕 위로 연건동 조선총독부의원(경성제대 부속의원)의 높은 서측 보일러 굴뚝이 선명하게 포착된 희귀 역배경 사료입니다.",
+      "visual_description": "국립중앙박물관 공개 고해상도 스캔(3000×2584 px, 공공누리 제1유형 로컬 저장)입니다. 전경에 창경궁 명정전 앞 조정과 품계석·답도가 펼쳐지고 중앙에 정동향 명정문이 자리하며, 명정문 지붕 좌측 상단 배경의 동쪽 구릉 위로 연건동 병원 서측 보일러 굴뚝이 직립해 있는 모습이 고해상도 유리건판 원판에 또렷하게 남아 있습니다.",
+      "key_excerpt_or_fact": "국립중앙박물관 유리건판 건판 16518 (공공누리 제1유형): 창경궁 명정문 정동향(W→E) 시야선 너머 연건동 병원 서측 보일러 굴뚝 실측 확인",
+      "storytelling_hook": "왕실 궁궐 창경궁의 정전 마당에서 동쪽을 바라볼 때 바로 담장 너머로 솟아 있던 근대 병원의 보일러 굴뚝을 유리건판 원판으로 증명하는 상징적 공간 대비 컷입니다.",
+      "cultural_content_application": "공공누리 제1유형(상업·변경 자유이용) 원본 로컬 보관. '창경궁과 대한의원 — 담장 하나 사이의 두 세계' 영상 씬 및 W→E 3D 시야선(LOS) 검증에 즉시 활용 가능.",
+      "korean_research_status": "unintroduced_in_kr (창경궁 궁궐 유리건판 배경에서 연건동 병원 굴뚝을 시야선 교차로 최초 식별)",
+      "media_format_or_resolution": "JPEG 이미지 3000×2584 px, 874,778 bytes (국립중앙박물관 유리건판 건판 16518, 공공누리 제1유형)",
+      "local_media_file": "images/kr_media_nmk_16518_changgyeong_east_glass.jpg",
+      "source_title": "서울종로 창경궁 명정문 내측 전경 (건판 16518) — e뮤지엄",
+      "source_institution": "국립중앙박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100100102001651800000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제1유형 (출처표시 · 상업적 이용 및 변경 가능, 로컬 고해상도 저장)",
+      "map_alignment_notes": "w788188054(창경궁 명정전·명정문)에서 정동향(W→E)으로 시선을 연장해 west_boiler_main_1916 / west_boiler_1936 굴뚝의 가시성과 표고 비례를 3D 뷰어에서 검증합니다.",
+      "relative_card_path": "media/kr_media_nmk_16518_changgyeong_east_glass.md",
+      "relative_media_path": "media/images/kr_media_nmk_16518_changgyeong_east_glass.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "w788188054",
+          "building_name": "창경궁 명정전 · 문정전 일곽",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            -302.34,
+            -75.43
+          ],
+          "ground_y": 35.73,
+          "height": 9.18
+        },
+        {
+          "building_id": "west_boiler_main_1916",
+          "building_name": "서측 기관실 · 보일러동",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -151.25,
+            -7.25
+          ],
+          "ground_y": 38.17,
+          "height": 6.4
+        },
+        {
+          "building_id": "west_boiler_1936",
+          "building_name": "부속의원 서측 기관실 · 보일러동",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -111.0,
+            9.5
+          ],
+          "ground_y": 42.1,
+          "height": 6.8
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_nmk_20012_outpatient_glass",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "glass_plate_negative",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "1924년 서측 외래진료소 정면 사선 유리건판 원판 (기관 목록 '본관' 오기 교정)",
+      "title": "조선총독부 의원 외래진료소 (기관 목록명: 조선총독부 의원 본관) — 국립중앙박물관 유리건판 건판 20012",
+      "date_or_period": "1924년~1928년경 (1924년 서측 외래진료소 준공 이후 유리건판 촬영)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "서측 구 외래진료소(outpatient_1924) 정면 및 서측 입면",
+      "target_building_ids": [
+        "outpatient_1924"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "국립중앙박물관 소장 유리건판(건판 20012, e뮤지엄 PS0100100102002001200000, 공공누리 제1유형)입니다. 박물관 원목록에는 '조선총독부 의원 본관'으로 등록되어 있으나, 육안 건축 대조 결과 중앙 3연 아치 출입구와 지붕 도머 창, 2층 붉은 벽돌 창열을 갖춘 1924년 신축 서측 외래진료소(外來本館)의 유리건판 원판임을 확인·교정했습니다.",
+      "visual_description": "국립중앙박물관 공개 고해상도 스캔(3000×2309 px, 공공누리 제1유형 로컬 저장)입니다. 2층 붉은 벽돌 외래진료소의 남서측 모서리와 정면 3연 아치 포치, 화강석 기초 및 처마 도머 창, 앞마당 식재와 가로등이 유리건판 특유의 높은 계조로 선명하게 기록되어 있습니다.",
+      "key_excerpt_or_fact": "국립중앙박물관 유리건판 건판 20012 (공공누리 제1유형) — 기관 등록명 '조선총독부 의원 본관'은 오류이며 실제 피사체는 1924년 준공 구 외래진료소(outpatient_1924)",
+      "storytelling_hook": "박물관 유리건판 목록에 '본관'으로 잘못 분류되어 묻혀 있던 1924년 서측 외래진료소의 최고 해상도 유리건판 원판을 바로잡아 발굴한 고증 성과입니다.",
+      "cultural_content_application": "공공누리 제1유형(상업·변경 자유이용) 원본 로컬 보관. 3기 outpatient_1924 3D 모델 외관·도머창·3아치 포치 정밀 텍스처 고증 및 유튜브 '목록 오기 바로잡기' 에피소드에 즉시 활용.",
+      "korean_research_status": "rarely_cited_in_kr (국립중앙박물관 유리건판 목록 오기 교정 및 1924년 외래진료소 실체 특정)",
+      "media_format_or_resolution": "JPEG 이미지 3000×2309 px, 1,118,415 bytes (국립중앙박물관 유리건판 건판 20012, 공공누리 제1유형)",
+      "local_media_file": "images/kr_media_nmk_20012_outpatient_glass.jpg",
+      "source_title": "조선총독부 의원 본관 (실제: 1924 구 외래진료소, 건판 20012) — e뮤지엄",
+      "source_institution": "국립중앙박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100100102002001200000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제1유형 (출처표시 · 상업적 이용 및 변경 가능, 로컬 고해상도 저장)",
+      "map_alignment_notes": "outpatient_1924 정면·서측면 입면과 NDL 시정연보 975054/1/97 도판을 1:1 교차 대조하는 핵심 유리건판 기준본입니다.",
+      "relative_card_path": "media/kr_media_nmk_20012_outpatient_glass.md",
+      "relative_media_path": "media/images/kr_media_nmk_20012_outpatient_glass.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1916_soccer_sw_ne",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "SW→NE 하부 운동장 축구 경기 + 언덕 위 서측 별관·본관·동측 별관 3동 일렬",
+      "title": "[1916] 조선총독부의원 본관 및 운동장 — 서울대병원 의학역사문화원 cid=11049 (SW→NE 축구 경기·3동 전경)",
+      "date_or_period": "1916년 촬영 (등록일 2021-02-08)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "남서측 하부 운동장(축구장) · 서측 별관(annex_west) · 본관(daehan_main) · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "서울대학교병원 의학역사문화원 소장 1916년 흑백 사진(cid=11049)입니다. 병원 남서측 하부 운동장에서 흰 유니폼을 입은 학생들이 축구 경기를 벌이고 관중이 둘러선 모습을 전경에 담고, 그 뒤 석축 언덕 위로 서측 별관과 본관 시계탑, 동측 별관이 나란히 서 있는 SW→NE 생활사 구도를 기록했습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×482 px)입니다. 하단 평탄 운동장에서 축구 경기를 하는 다수의 선수들과 가장자리 관람객들이 포착되어 있고, 중경 석축과 어린 수목 위로 좌측 서쪽 날개채 망사르드 지붕, 중앙 본관 시계탑, 우측 동쪽 날개채가 SW→NE 사선으로 이어집니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1916] 조선총독부의원 본관 및 운동장」 (menuId=003014028&cid=11049)",
+      "storytelling_hook": "1916년 경성의학전문학교 개교 해에 병원 앞 운동장에서 펼쳐진 축구 경기와 언덕 위 3동 전경을 SW→NE 구도로 생동감 있게 전합니다.",
+      "cultural_content_application": "부산시립박물관 구입 1632(테니스장)와 함께 '1910년대 병원 앞마당 스포츠 풍경' 서사 콘텐츠 기획 참고(게재 시 의학역사문화원 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (1916년 확정 연대가 붙은 SW→NE 운동장 생활사 실사)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×482 px (서울대병원 의학역사문화원 제공; 기관 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1916] 조선총독부의원 본관 및 운동장 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014028&cid=11049",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "1916년 확정 연대 기준으로 남서 하부 운동장 표고와 언덕 위 annex_west·daehan_main·annex_east 상대 위치를 검증합니다.",
+      "relative_card_path": "media/kr_media_snuh_1916_soccer_sw_ne.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1927_wide_panorama",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "SW→NE 초광각 파노라마 (1924 서측 외래진료소~서측 별관~본관~동측 별관 일괄 수평 전개)",
+      "title": "[1927] 조선총독부의원 본관 및 외래진료소 — 서울대병원 의학역사문화원 cid=11046 (초광각 파노라마)",
+      "date_or_period": "1927년 촬영 (등록일 2021-02-08)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "서측 외래진료소(outpatient_1924) · 서측 별관(annex_west) · 본관(daehan_main) · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "outpatient_1924",
+        "annex_west",
+        "daehan_main",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "서울대학교병원 의학역사문화원 소장 1927년 초광각 파노라마 사진(cid=11046)입니다. 가로 비율이 약 3.4:1에 달하는 파노라마 포맷으로 좌측 1924년 신축 외래진료소부터 중앙 서쪽 날개채와 본관 시계탑, 우측 동쪽 날개채까지 1927년 시점의 남측 전경 전체를 끊김 없이 연결했습니다.",
+      "visual_description": "웹 열람 초광각 흑백 사진(800×234 px)입니다. 좌측 끝 2층 외래진료소 전체 입면에서 시작해 중앙 진입로와 수목 너머 본관·시계탑, 우측 동측 별관에 이르기까지 연건동 병원 남면 건축군 4동이 하나의 수평 파노라마로 이어집니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1927] 조선총독부의원 본관 및 외래진료소」 (menuId=003014028&cid=11046, 3.4:1 초광각)",
+      "storytelling_hook": "1928년 경성제대 부속의원 이관 직전 해의 전체 남면 파노라마를 3.4:1 초광각으로 기록해 외래진료소와 본관의 가로 스케일 대비를 한눈에 보여 줍니다.",
+      "cultural_content_application": "와이드 3D 카메라 패닝 비교 및 3기 초기 캠퍼스 수평 구성 검증 참고(게재 시 의학역사문화원 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (초광각 파노라마 비율로 외래진료소와 본관을 동시 수록한 1927년 기록)",
+      "media_format_or_resolution": "웹 열람 초광각 흑백 사진 800×234 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1927] 조선총독부의원 본관 및 외래진료소 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014028&cid=11046",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "1927년 시점 outpatient_1924, annex_west, daehan_main, annex_east의 수평 축선 간격과 스카이라인을 3D 뷰어와 교차 대조합니다.",
+      "relative_card_path": "media/kr_media_snuh_1927_wide_panorama.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1959_outpatient_jeep",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "서측 구 외래진료소 정면 사선 (1959년 전후 풍경 · 미군식 지프 구급차·환자 동선)",
+      "title": "[1959] 서울대학교 의과대학 부속병원 외래진료소 — 서울대병원 의학역사문화원 cid=10663 (전후 외래진료소·지프 구급차)",
+      "date_or_period": "1959년 촬영 (등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "서측 구 외래진료소(outpatient_1924) 정면 진입 마당",
+      "target_building_ids": [
+        "outpatient_1924"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1959년 흑백 사진(cid=10663)입니다. 1924년 지어진 서측 외래진료소가 해방과 한국전쟁 이후 서울대학교 의과대학 부속병원 외래동으로 계속 사용되던 1959년의 현장 모습을 미군식 지프 구급차와 내원객·수목과 함께 기록했습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×595 px)입니다. 1924년 건립된 2층 붉은 벽돌 외래진료소의 3연 아치 중앙 출입구와 한글 현판, 지붕 도머 창이 그대로 유지된 가운데, 건물 앞마당에 1950년대 미군식 지프 구급차가 정차해 있고 외래 방문객들이 오가는 장면이 담겼습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1959] 외래진료소」 (menuId=003014005&cid=10663) — 1924년 외래진료소의 1959년 전후 존치·운영 실증",
+      "storytelling_hook": "1924년 유리건판(건판 20012) 속 외래진료소가 35년 뒤 미군식 지프 구급차가 드나드는 1959년 서울대병원 외래 현관으로 이어진 연속성을 보여 줍니다.",
+      "cultural_content_application": "1924년 건판 20012 대 1959년 cid=10663 외래진료소 변천 대비 및 4기(1946~1967) 생활사 스토리텔링 참고.",
+      "korean_research_status": "rarely_cited_in_kr (전후 1950년대 구 외래진료소 외부 근접 실사)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×595 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1959] 외래진료소 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10663",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "outpatient_1924가 4기(1946~1967, 통합 3기)에도 원형을 유지하며 현판·진입부 조경만 변화했음을 확인하는 대조 사료입니다.",
+      "relative_card_path": "media/kr_media_snuh_1959_outpatient_jeep.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_hangeul_18933_1908_album",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "photo_album_plate",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "1908 SE→NW 동측면 급사각(4+3창·경사로) + 1908.6 낙산 대한의원 운동회 + 1909.11 부속의학교 제2회 졸업 단체사진 (3개 펼침면)",
+      "title": "1904~1925년 대한의원 사진이 포함된 사진첩 — 국립한글박물관 한구 18933 (1908 동측면 급사각·낙산 운동회·1909 제2회 졸업 단체사진)",
+      "date_or_period": "1908년~1909년 촬영 포함 (사진첩 전체 1904~1925년, 국립한글박물관 한구 18933)",
+      "era_ids": [
+        1,
+        2
+      ],
+      "spatial_anchor": "대한의원 본관 동측면 및 현관(daehan_main) · 낙산 운동회 부지",
+      "target_building_ids": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_e1"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "국립한글박물관 소장 실물 사진첩(한구 18933, e뮤지엄 PS0100203400601893300000, 공공누리 제1유형) 중 대한의원 관련 핵심 3개 펼침면입니다. 2번 펼침면에는 1908년 동쪽 날개채 건립 이전 본관 동측 박공벽(4+3창)과 경사로를 예각으로 담은 SE→NW 급사각 사진이, 3번 펼침면에는 1908년 6월 낙산 대한의원 운동회 사진이, 4번 펼침면에는 1909년 11월 대한의원 부속의학교 제2회 졸업식 28명 현관 단체사진이 원본 화질로 수록되어 있습니다.",
+      "visual_description": "공공누리 제1유형 고해상도 스캔 3개 펼침면(각 3000×2100 px)을 모두 로컬 저장했습니다. 대표 파일(2번 펼침면)에는 본관 동측벽 전체가 가림 없이 노출된 1908년 급사각 사진이, 추가 파일 p3(3번 펼침면)에는 1908년 6월 낙산 사면에서 열린 대한의원 운동회 현장이, p4(4번 펼침면)에는 1909년 11월 대한의원 본관 현관 계단에 도열한 부속의학교 제2회 졸업생·교직원 28명의 기념사진이 담겨 있습니다.",
+      "key_excerpt_or_fact": "국립한글박물관 한구 18933 (공공누리 제1유형): ① 2번 펼침면 1908 본관 동측면 급사각, ② 3번 펼침면 1908.6 낙산 대한의원 운동회, ③ 4번 펼침면 1909.11 대한의원 부속의학교 제2회 졸업식 28명 현관 단체사진",
+      "storytelling_hook": "1908~1909년 대한의원 개원 직후의 동측면 건축 원형, 낙산 운동회, 부속의학교 제2회 졸업식 현관 단체사진을 공공누리 제1유형 3000 px 원본으로 한꺼번에 확보한 보물급 사진첩입니다.",
+      "cultural_content_application": "공공누리 제1유형(상업·변경 자유이용) 3개 펼침면 전체 로컬 저장. 1기 본관 동측면(날개채 증축 전) 3D 검증 및 유튜브 '1908~1909 대한의원 첫 졸업생과 운동회' 씬에 즉시 2차 가공 가능.",
+      "korean_research_status": "rarely_cited_in_kr (국립한글박물관 소장 개인 사진첩 내부 펼침면 3건을 직접 판독·확보)",
+      "media_format_or_resolution": "JPEG 이미지 3000×2100 px, 743,522 bytes (대표 2번 펼침면; 추가 3·4번 펼침면 각 3000×2100 px 병행 저장, 공공누리 제1유형)",
+      "local_media_file": "images/kr_media_hangeul_18933_1908_album.jpg",
+      "additional_local_files": [
+        "images/kr_media_hangeul_18933_1908_album_p3_sports.jpg",
+        "images/kr_media_hangeul_18933_1908_album_p4_grad.jpg"
+      ],
+      "source_title": "1904~1925년 대한의원 사진이 포함된 사진첩 (한구 18933) — e뮤지엄",
+      "source_institution": "국립한글박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100203400601893300000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제1유형 (출처표시 · 상업적 이용 및 변경 가능, 3개 펼침면 로컬 고해상도 저장)",
+      "map_alignment_notes": "1기(1908) annex_east 건립 이전에 노출되어 있던 daehan_main 동측 단변 벽면(4+3창)과 정면 현관 계단 치수·인물 스케일 검증에 직접 활용합니다.",
+      "relative_card_path": "media/kr_media_hangeul_18933_1908_album.md",
+      "relative_media_path": "media/images/kr_media_hangeul_18933_1908_album.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "pharm_1908",
+          "building_name": "대한의원 약국 (28×35척)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            0.54,
+            -16.51
+          ],
+          "ground_y": 54.09,
+          "height": 5.6
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_much_18906_1908_opening_set",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "interior_and_ephemera",
+      "camera_azimuth_note": "1908.10.24 대한의원 개원식 기념엽서 2매(건물 전경+입원실 내부) 및 원본 봉투 완편",
+      "title": "대한의원 개원식기념엽서 — 대한민국역사박물관 한박 18906 (엽서 2매·원본 봉투 완편 세트)",
+      "date_or_period": "1908년 10월 24일 개원식 기념 발행 (융희 2년 10월)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관(daehan_main) · 1기 목조 입원실 내부(ward_w1 / ward_e1)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "대한민국역사박물관 근현대사아카이브 소장 실물 유물(한박 18906, idnbr=PS01002025001-018906-00000, 공공누리 제4유형)입니다. 일본 국립역사민속박물관(레키하쿠) 이미지 미공개 소장품(H-1181-42-34 2매 세트)에 대응하는 국내 최고 화질 실물 완편으로, '大韓醫院開院式紀念會葉書' 원본 봉투와 대한의원 전경·입원실 내부 엽서 2매가 온전히 보존되어 있습니다.",
+      "visual_description": "아카이브 공개 초고해상도 이미지(6349×4233 px)를 확인한 결과, 황실 이화문 장식이 인쇄된 개원식 기념엽서 봉투와 함께 건물 외관 엽서 및 철제 침대와 간호사가 배치된 입원실 내부 엽서가 선명하게 촬영되어 있습니다.",
+      "key_excerpt_or_fact": "대한민국역사박물관 한박 18906 (6349×4233 px, 공공누리 제4유형): 봉투 인쇄 「大韓醫院開院式紀念會葉書」 + 엽서 2매 완편 — 레키하쿠 H-1181-42-34 2매 세트와 동일 계열 실물",
+      "storytelling_hook": "일본 국립역사민속박물관에 이미지가 미공개로 묶여 있던 1908년 대한의원 개원식 2매 기념엽서 세트의 실물 완편(봉투 포함)을 국내 박물관에서 6349 px 화질로 확인한 핵심 성과입니다.",
+      "cultural_content_application": "공공누리 제4유형(비상업·변경금지). 1908년 개원식 기념품 실물 연구 및 레키하쿠 미공개 목록 교차 대조 기준 자료(상업·변형 활용 시 대한민국역사박물관 별도 협의 필요).",
+      "korean_research_status": "rarely_cited_in_kr (레키하쿠 미공개 H-1181-42-34 실물 2매 세트와의 대응 관계를 이번 조사에서 입증)",
+      "media_format_or_resolution": "실물 유물 사진 6349×4233 px (대한민국역사박물관 공공누리 제4유형 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "대한의원 개원식기념엽서 (한박 18906) — 대한민국역사박물관 근현대사아카이브",
+      "source_institution": "대한민국역사박물관",
+      "source_url": "https://archive.much.go.kr/archive/nrms/view.do?idnbr=PS01002025001-018906-00000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제4유형 (출처표시·비상업적 이용·변형 금지 — 로컬 미저장)",
+      "map_alignment_notes": "1기(1908) 개원 당시 daehan_main 외관과 ward_w1/ward_e1 입원실 내부 집기 구성을 실물 기념품과 함께 교차 정합합니다.",
+      "relative_card_path": "media/kr_media_much_18906_1908_opening_set.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1908_opening_postcard_set",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "interior_and_ephemera",
+      "camera_azimuth_note": "1908.10.24 대한의원 개원식 기념엽서 세트 (서울대병원 자체 소장본 — 전경·병동 내부)",
+      "title": "[1908] 대한의원 개원식 기념 엽서 — 서울대병원 의학역사문화원 cid=10990 (병원 소장 실물 세트)",
+      "date_or_period": "1908년 10월 24일 개원식 기념 (등록일 2021-02-02)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관(daehan_main) · 1기 목조 병동 내부(ward_w1 / ward_e1)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원이 직접 소장·공개한 1908년 대한의원 개원식 기념엽서(cid=10990)입니다. 대한민국역사박물관 한박 18906, WAKS 동아대 신동규 컬렉션(P-SDK-04053)과 같은 1908년 개원식 기념엽서 군의 병원 측 직계 소장본으로, 국내외 소장처 분포 지도를 완성하는 핵심 항목입니다.",
+      "visual_description": "웹 열람 이미지(800×1273 px 세로 편집)에 1908년 대한의원 개원식 기념엽서 실물이 상하로 배치되어 있으며, 장식 테두리와 대한의원 건물·병실 내부 인쇄 상태 및 기념 소인을 확인할 수 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1908] 대한의원 개원식 기념 엽서」 (menuId=003014027&cid=10990)",
+      "storytelling_hook": "대한의원의 직계 후신인 서울대학교병원이 자체 보존해 온 1908년 개원식 기념엽서 실물로, 대한민국역사박물관·동은의학박물관·레키하쿠 소장본과 4대 소장처 비교를 가능하게 합니다.",
+      "cultural_content_application": "1908년 개원식 기념엽서 국내외 소장처 총정리 및 전시 큐레이션 참고(게재 시 의학역사문화원 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (국내외 1908년 개원·낙성 엽서 5개 소장처 교차 비교로 체계화)",
+      "media_format_or_resolution": "웹 열람 컬러 이미지 800×1273 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1908] 대한의원 개원식 기념 엽서 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014027&cid=10990",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "한박 18906 및 WAKS 04053과 함께 1기(1908) 개원 당시 건물 외관·내부 기념 시각물 군으로 정합합니다.",
+      "relative_card_path": "media/kr_media_snuh_1908_opening_postcard_set.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_waks_04053_1908_ward_interior",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "interior_and_ephemera",
+      "camera_azimuth_note": "1908.10.24 대한의원 개원식 기념 병동 내부 엽서 (해바라기 도안·개원 기념인 날인)",
+      "title": "대한 의원 개원식 기념 (병동 내부) — WAKS 동아대 신동규 교수 컬렉션 P-SDK-04053-P-M-01-01",
+      "date_or_period": "1908년 10월 24일 개원식 기념 (개원 기념 스탬프 날인)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 1기 목조 병동 입원실 내부(ward_w1 / ward_e1)",
+      "target_building_ids": [
+        "ward_w1",
+        "ward_e1",
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "한국학중앙연구원 세계한민족문화대전/해외한국학자료센터(WAKS)에 등재된 동아대학교 신동규 교수 소장 1908년 대한의원 개원식 기념엽서(P-SDK-04053-P-M-01-01)입니다. 해바라기 장식 프레임 속에 개원 당시 깨끗하게 정돈된 병실 내부를 담고 개원 기념 소인을 날인한 실물 자료입니다.",
+      "visual_description": "WAKS 공개 이미지(1000×691 px)를 확인한 결과, 세피아 톤 그림엽서 지면에 해바라기 문양 장식 프레임과 함께 침대·창문·마루가 정돈된 1908년 병실 내부 사진이 배치되어 있으며, 개원 기념 원형 소인이 선명하게 남아 있습니다.",
+      "key_excerpt_or_fact": "WAKS 자료번호 AKS-2017-KFR-1230003_TEXT@4053 (소장번호 P-SDK-04053-P-M-01-01): 1908년 개원식 기념 해바라기 프레임 병동 내부 엽서",
+      "storytelling_hook": "1908년 대한의원 개원 당시 병실 내부 침구·채광창·바닥 마감을 선명한 컬러 스캔과 기념 소인으로 확인할 수 있는 대학 컬렉션 실물입니다.",
+      "cultural_content_application": "1기(1908) 목조 병동 내부 고증 및 개원 기념엽서 도안(해바라기·이화문) 비교 연구 참고(2차 게재 시 소장처·WAKS 허가 필요).",
+      "korean_research_status": "rarely_cited_in_kr (WAKS 동아대 신동규 교수 근대 엽서 아카이브에서 1908년 개원 엽서 계보 추적 중 발굴)",
+      "media_format_or_resolution": "실물 그림엽서 스캔 1000×691 px (WAKS 웹 열람; 소장처 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "대한 의원 개원식 기념 (P-SDK-04053-P-M-01-01) — 한국학중앙연구원 WAKS",
+      "source_institution": "한국학중앙연구원 WAKS (동아대 신동규 교수 소장)",
+      "source_url": "https://waks.aks.ac.kr/rsh/dir/rview.aspx?rshID=AKS-2017-KFR-1230003&dataID=AKS-2017-KFR-1230003_TEXT@4053",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "WAKS 및 원소장자 저작권 보호 (로컬 미저장; 2차 활용 시 소장처 이용 승인 필요)",
+      "map_alignment_notes": "1기 목조 병동(ward_w1, ward_e1)의 실내 천장고·창호 비례와 침상 배치를 JACAR 1912년 병실 도판과 시계열 대조합니다.",
+      "relative_card_path": "media/kr_media_waks_04053_1908_ward_interior.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_busan_4049_se_sharp_driveway",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "SE→NW 급사각 진입로 (동측 연결관·본관 남면·서측 별관·서측 굴뚝까지 예각 관통)",
+      "title": "사진엽서 [조선총독부의원] — 부산광역시립박물관 구입 4049 (동남→서북 급사각 진입로·동측 연결관~서측 굴뚝 관통)",
+      "date_or_period": "1910년대 후반~1920년대 초 추정",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "동남 진입로 → 동측 별관·연결관(annex_east) · 본관(daehan_main) · 서측 별관(annex_west) · 서측 굴뚝",
+      "target_building_ids": [
+        "annex_east",
+        "daehan_main",
+        "annex_west",
+        "west_boiler_main_1916"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "부산광역시립박물관 소장 사진엽서(구입 4049, e뮤지엄 PS0100300500100404900000)입니다. 일반적인 SE→NW 엽서보다 훨씬 예각인 동남 진입로 측면에 카메라를 바짝 붙여 촬영해, 우측 전경의 동쪽 날개채와 본관 사이 연결관부터 본관 남면, 좌측 서쪽 날개채와 서측 굴뚝까지 한 사선으로 깊게 투시했습니다.",
+      "visual_description": "e뮤지엄 공개 고해상도 스캔(3000×2000 px)을 확인한 결과, 화면 우측 전경에 동쪽 날개채와 연결 회랑이 크게 잡히고, 급격한 투시선으로 본관 현관 포치와 시계탑, 원경의 서쪽 날개채와 보일러 굴뚝이 직선 정렬되어 보입니다.",
+      "key_excerpt_or_fact": "부산광역시립박물관 소장번호 구입 4049 (e뮤지엄 PS0100300500100404900000, 공공누리 제2유형): 동측 연결관~서측 굴뚝 예각 관통 구도",
+      "storytelling_hook": "동쪽 날개채와 본관을 잇는 연결관의 입체 구조와 진입로 종단 투시를 극적인 예각 원근으로 보여 주는 건축 시점 엽서입니다.",
+      "cultural_content_application": "공공누리 제2유형(비상업 이용 가능). 동쪽 날개채 연결부 및 본관 전면 돌출 깊이 3D 투시 검증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (표준 중거리 SE→NW와 다른 초예각 동측 진입로 시점)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 3000×2000 px (공공누리 제2유형 비상업 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "사진엽서 [조선총독부의원] (구입 4049) — e뮤지엄",
+      "source_institution": "부산광역시립박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100300500100404900000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제2유형 (출처표시·비상업적 이용만 가능 — 로컬 미저장)",
+      "map_alignment_notes": "annex_east와 daehan_main 사이 연결 회랑의 높이·처마선과 서측 west_boiler_main_1916 굴뚝 축선을 급사각 투시로 검증합니다.",
+      "relative_card_path": "media/kr_media_busan_4049_se_sharp_driveway.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "west_boiler_main_1916",
+          "building_name": "서측 기관실 · 보일러동",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -151.25,
+            -7.25
+          ],
+          "ground_y": 38.17,
+          "height": 6.4
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_waks_04484_east_dome_foreground",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "동측 팔각 돔 별관(annex_east) 초근접 전경 강조 + 배후 본관 시계탑",
+      "title": "동측 팔각 돔 별관 초근접 전경 엽서 — WAKS 동아대 신동규 교수 컬렉션 P-SDK-04484",
+      "date_or_period": "1910년대~1920년대 추정",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "동쪽 날개채·팔각 돔(annex_east) 초근접 전경 · 대한의원 본관(daehan_main)",
+      "target_building_ids": [
+        "annex_east",
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "한국학중앙연구원 WAKS(동아대 신동규 교수 소장, P-SDK-04484) 수록 그림엽서입니다. 대부분의 엽서에서 화면 우측 가장자리에 작게 밀려나던 동쪽 날개채(현 의학박물관 별관)와 팔각 돔(병리연구실)을 화면 전경의 주인공으로 크게 담아낸 희귀 근접 엽서입니다.",
+      "visual_description": "WAKS 공개 스캔(1000×680 px)을 확인한 결과, 화면 전경 우측~중앙에 동쪽 날개채의 특징적인 팔각 돔 지붕과 원형 천창, 붉은 벽돌 창호, 화강석 장식이 근거리에서 뚜렷하게 포착되어 있고 그 뒤로 본관 시계탑이 중첩되어 보입니다.",
+      "key_excerpt_or_fact": "WAKS 자료번호 AKS-2017-KFR-1230003_TEXT@4484 (P-SDK-04484): 동측 팔각 돔 별관 초근접 전경 구도",
+      "storytelling_hook": "현재까지 남아 있는 사적 부속건물인 동쪽 날개채 팔각 돔의 1910~20년대 원형 디테일을 가장 가까이서 보여 주는 희귀 엽서입니다.",
+      "cultural_content_application": "동쪽 날개채(annex_east) 3D 모델 팔각 돔·창호·지붕선 고증 및 별관 특화 스토리핀 참고.",
+      "korean_research_status": "rarely_cited_in_kr (동측 팔각 돔 별관을 주 피사체로 전면에 내세운 드문 엽서)",
+      "media_format_or_resolution": "실물 그림엽서 스캔 1000×680 px (WAKS 웹 열람; 소장처 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "조선총독부의원 엽서 (P-SDK-04484) — 한국학중앙연구원 WAKS",
+      "source_institution": "한국학중앙연구원 WAKS (동아대 신동규 교수 소장)",
+      "source_url": "https://waks.aks.ac.kr/rsh/dir/rview.aspx?rshID=AKS-2017-KFR-1230003&dataID=AKS-2017-KFR-1230003_TEXT@4484",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "WAKS 및 원소장자 저작권 보호 (로컬 미저장; 2차 활용 시 소장처 이용 승인 필요)",
+      "map_alignment_notes": "annex_east 팔각 돔의 원형 채광창·지붕 곡률·화강석 처마 장식을 근접 고증하는 1차 참조 이미지입니다.",
+      "relative_card_path": "media/kr_media_waks_04484_east_dome_foreground.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_suwon_51086_athletic_field",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "1920년대 중반 남동측 운동장 축구 골대 너머 SE→NW 원경 (외래진료소·서측 별관·본관 동시 포착)",
+      "title": "조선총독부의원 — 수원광교박물관 사운 51086 (남동측 운동장 축구 골대 너머 SE→NW 원경)",
+      "date_or_period": "1924년~1928년경 (1924년 외래진료소 준공 이후 촬영)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "남동측 운동장(축구 골대) → 본관(daehan_main) · 서측 별관(annex_west) · 서측 외래진료소(outpatient_1924)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "outpatient_1924",
+        "annex_east"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "수원광교박물관(사운 이종학 컬렉션) 소장 조선총독부의원 그림엽서(사운 51086, e뮤지엄 PS0100332330105108600000)입니다. 남동측 하부 운동장의 목조 축구 골대를 전경에 두고, 북서쪽 언덕 위의 1924년 신축 외래진료소와 서쪽 날개채, 대한의원 본관 시계탑, 동쪽 날개채를 먼 거리에서 넓게 담아낸 희귀 원경 엽서입니다.",
+      "visual_description": "e뮤지엄 공개 스캔(1150×745 px)을 확인한 결과, 전경 넓은 흙 운동장에 설치된 축구 골대 기둥 너머로 언덕 위 우측에서 좌측으로 동쪽 날개채, 본관 시계탑, 서쪽 날개채, 그리고 1924년 신축 서측 외래진료소까지 캠퍼스 전면 전체가 원경으로 들어와 있습니다.",
+      "key_excerpt_or_fact": "수원광교박물관 소장번호 사운 51086 (e뮤지엄 PS0100332330105108600000, 공공누리 제4유형): 축구 골대 전경 + 1924년 외래진료소 포함 SE→NW 원경",
+      "storytelling_hook": "1924년 외래진료소 준공 직후, 운동장 축구 골대 너머로 올려다본 연건동 병원 캠퍼스의 전모를 담고 있어 1916년 축구 사진(SW→NE)과 반대편 방위 짝을 이룹니다.",
+      "cultural_content_application": "공공누리 제4유형(비상업·변경금지). 1920년대 중반 남동 하부 운동장 위치·경계와 캠퍼스 원경 검증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (사운 이종학 컬렉션 엽서 중 축구 골대 전경 원경 컷)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 1150×745 px (공공누리 제4유형 제한으로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "조선총독부의원 (사운 51086) — e뮤지엄",
+      "source_institution": "수원광교박물관 (e뮤지엄)",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100332330105108600000",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제4유형 (출처표시·비상업적 이용·변형 금지 — 로컬 미저장)",
+      "map_alignment_notes": "남동측 하부 운동장 시점에서 outpatient_1924와 daehan_main의 수평 시야 폭을 3기 캠퍼스 모델과 대조합니다.",
+      "relative_card_path": "media/kr_media_suwon_51086_athletic_field.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_sha_80582_1921_wide_panorama",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "photo_album_plate",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "SE→NNW 광각 원경 (경모궁 외장 석축·동측 팔각 돔·본관·서측 별관·철제 굴뚝 완편, 3545 px 초고해상도)",
+      "title": "『寫眞帖 朝鮮』 1921년 조선총독부의원 전경 — 서울역사아카이브 H-TRNS-80582-816 (공공누리 1유형 초고해상도 원판)",
+      "date_or_period": "1921년 발행 (『寫眞帖 朝鮮』 수록, 서울역사아카이브 H-TRNS-80582-816)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "옛 경모궁 남측 석축 · 동측 팔각 돔(annex_east) · 본관(daehan_main) · 서측 별관(annex_west) · 서측 철제 굴뚝",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_east",
+        "annex_west",
+        "west_boiler_main_1916"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울역사박물관 서울역사아카이브(H-TRNS-80582-816, 공공누리 제1유형)에 수록된 1921년 『寫眞帖 朝鮮』 원본 고해상도 도판입니다. 기존 로컬 폴더에 수집되지 않았던 3545×2418 px 초고해상도 원판으로, 전경 옛 경모궁 석축과 진입로부터 양측 날개채, 본관 시계탑, 서측 철제 보일러 굴뚝과 북악산 능선까지 왜곡 없이 선명하게 기록되어 있습니다.",
+      "visual_description": "공공누리 제1유형 원본 스캔(3545×2418 px, 6.1 MB 로컬 저장)입니다. 전경 좌하단에 옛 경모궁 외장 흔적이 남은 석축과 가로수가 보이고, 중앙 언덕 위로 동측 팔각 돔 별관, 대한의원 본관 정면과 시계탑, 서측 망사르드 별관, 그리고 좌측 뒤편의 가느다란 철제 굴뚝이 유리판급 선명도로 포착되어 있습니다.",
+      "key_excerpt_or_fact": "서울역사아카이브 파일번호 H-TRNS-80582-816 (『寫眞帖 朝鮮』, 1921, 공공누리 제1유형, 3545×2418 px)",
+      "storytelling_hook": "기존 1921년 엽서들과 비교할 수 없는 3545×2418 px 6MB 원판 화질에 공공누리 제1유형이 적용되어, 4K 영상 확대 팬·줌 소스로 즉시 활용할 수 있는 최상급 기준 도판입니다.",
+      "cultural_content_application": "공공누리 제1유형(상업·변경 자유이용) 초고해상도 로컬 저장. 4K 유튜브 다큐멘터리 켄번즈 줌인, 석축·철제 굴뚝·양측 돔 세부 확대 해설에 즉시 활용 가능.",
+      "korean_research_status": "rarely_cited_in_kr (기존 로컬 수집목록에 누락되어 있던 1921년 6MB 초고해상도 원판)",
+      "media_format_or_resolution": "JPEG 이미지 3545×2418 px, 6,098,245 bytes (서울역사아카이브 H-TRNS-80582-816 원본, 공공누리 제1유형)",
+      "local_media_file": "images/kr_media_sha_80582_1921_wide_panorama.jpg",
+      "source_title": "『寫眞帖 朝鮮』 조선총독부의원 전경 (H-TRNS-80582-816) — 서울역사아카이브",
+      "source_institution": "서울역사박물관 (서울역사아카이브)",
+      "source_url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY816&type=D&upperNodeId=CTGRY816&fileSn=300&fileId=H-TRNS-80582-816",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "공공누리 제1유형 (출처표시 · 상업적 이용 및 변경 가능, 로컬 초고해상도 저장)",
+      "map_alignment_notes": "2기(1910~1923) 남동→북북서 광각 기준판으로 경모궁 석축 단차, annex_east, daehan_main, annex_west, west_boiler_main_1916 굴뚝을 고배율 검증합니다.",
+      "relative_card_path": "media/kr_media_sha_80582_1921_wide_panorama.md",
+      "relative_media_path": "media/images/kr_media_sha_80582_1921_wide_panorama.jpg",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "west_boiler_main_1916",
+          "building_name": "서측 기관실 · 보일러동",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -151.25,
+            -7.25
+          ],
+          "ground_y": 38.17,
+          "height": 6.4
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_ppa_124266_1925_stamp_wide",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "historic_postcard",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "ESE→WNW 광각 (1925.10.1 우편 소인, 서측 저층 벽돌 회랑·굴뚝·망사르드 별관 완편)",
+      "title": "조선총독부의원 전경 (1925.10.1 소인) — 사진그림엽서 아카이브 PPA 124266 (ESE→WNW 서측 저층 회랑·굴뚝 포함)",
+      "date_or_period": "1925년 10월 1일 이전 발행 (실물 우편 소인 1925.10.1 확인)",
+      "era_ids": [
+        2,
+        3
+      ],
+      "spatial_anchor": "본관(daehan_main) · 서측 별관(annex_west) · 서측 저층 벽돌 회랑·굴뚝 · 동측 별관(annex_east)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west",
+        "annex_east",
+        "west_boiler_main_1916"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "사진그림엽서 아카이브(PPA, i_id=124266) 소장 실물 그림엽서입니다. 1925년 10월 1일 우편 소인이 찍혀 사용 연대 하한이 확실하며, 동남동→서북서(ESE→WNW) 넓은 화각으로 본관과 양측 날개채는 물론 서쪽 날개채 왼편의 저층 벽돌 연결 회랑과 굴뚝까지 잘리지 않고 담아냈습니다.",
+      "visual_description": "PPA 공개 스캔(2000×1285 px)을 확인한 결과, 좌측 끝 서측 저층 벽돌 회랑과 굴뚝, 서쪽 날개채(망사르드 지붕), 중앙 대한의원 본관과 시계탑, 우측 동쪽 날개채가 여유로운 여백으로 배치되어 있으며 1925년 10월 1일 소인이 실물 연대를 뒷받침합니다.",
+      "key_excerpt_or_fact": "사진그림엽서 아카이브 i_id=124266 (2000×1285 px): 1925.10.1 소인 확인 + 서측 저층 벽돌 회랑·굴뚝 비절단 수록",
+      "storytelling_hook": "1925년 10월 1일 우편 소인이 남아 있는 고해상도 엽서로, 보통 잘려나가는 서측 날개채 바깥쪽 저층 벽돌 회랑과 굴뚝의 연결 관계를 선명하게 보여 줍니다.",
+      "cultural_content_application": "2기 말~3기 초 서측 저층 회랑·굴뚝 연결부 건축 고증 및 우편 소인 기반 연대 교차 검증 참고(2차 게재 시 아카이브 이용 허가 필요).",
+      "korean_research_status": "rarely_cited_in_kr (PPA 아카이브 소장 엽서 중 서측 회랑 비절단 광각본)",
+      "media_format_or_resolution": "인쇄 그림엽서 디지털 스캔 2000×1285 px (아카이브 웹 열람; 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "조선총독부의원 사진그림엽서 (i_id=124266) — 사진그림엽서 아카이브",
+      "source_institution": "사진그림엽서 아카이브 (archivecenter.net)",
+      "source_url": "https://archivecenter.net/pparchive/archive/srch/ArchiveNewSrchView.do?i_id=124266",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "아카이브 웹 열람 전용 (로컬 미저장; 2차 활용 시 소장처 이용 승인 필요)",
+      "map_alignment_notes": "annex_west 좌측 저층 벽돌 회랑 및 west_boiler_main_1916 방향 연결 구조의 실측 위치 확인에 활용합니다.",
+      "relative_card_path": "media/kr_media_ppa_124266_1925_stamp_wide.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "west_boiler_main_1916",
+          "building_name": "서측 기관실 · 보일러동",
+          "building_eras": [
+            2
+          ],
+          "center_xz": [
+            -151.25,
+            -7.25
+          ],
+          "ground_y": 38.17,
+          "height": 6.4
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_waks_1274_naksan_overview",
+      "origin_region": "KR",
+      "original_language": "ko_ja",
+      "category": "media_visual_audio",
+      "media_type": "aerial_elevated_photo",
+      "reality_type": "real",
+      "camera_angle_category": "elevated_and_aerial",
+      "camera_azimuth_note": "E→W 낙산 사면 고지대 부감 (경성제대 의학부·부속의원 캠퍼스·쌍굴뚝·배후 창경원/북악산)",
+      "title": "낙산 사면에서 내려다본 경성제대 부속의원·캠퍼스 전경 — WAKS 동아대 신동규 교수 컬렉션 P-SDK-01274",
+      "date_or_period": "1920년대 후반~1930년대 추정",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "낙산 동측 사면 → 연건동 의학부·부속의원 캠퍼스 전체(daehan_main, keijo_med_main, west_boiler_1936) → 서측 창경원",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_main",
+        "west_boiler_1936",
+        "outpatient_1924",
+        "keijo_res_e1_1929"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "한국학중앙연구원 WAKS(동아대 신동규 교수 소장, P-SDK-01274) 수록 세로형 고지대 부감 그림엽서입니다. 병원 동쪽 낙산 사면에서 정서쪽(E→W)을 향해 연건동 의학부·부속의원 캠퍼스 전체와 쌍굴뚝, 서쪽 너머 창경원 숲과 인왕산·북악산까지 내려다본 드문 동→서(E→W) 부감 컷입니다.",
+      "visual_description": "WAKS 공개 스캔(1000×1496 px 세로 구도)을 확인한 결과, 동쪽 낙산 고지대 시점에서 내려다본 연건동 병원 건물군과 붉은 벽돌 지붕 배열, 치솟은 쌍굴뚝 2기, 그리고 그 너머 창경원 숲과 도심 전경이 넓은 조감 시야로 담겨 있습니다.",
+      "key_excerpt_or_fact": "WAKS 자료번호 AKS-2017-KFR-1230003_TEXT@1274 (P-SDK-01274, 1000×1496 px): 낙산 사면 E→W 연건동 캠퍼스·쌍굴뚝 부감",
+      "storytelling_hook": "남측 지상 엽서로는 결코 볼 수 없는 동쪽 낙산 능선에서의 서향(E→W) 부감으로, 연건동 의학 단지와 창경원의 지형적 연계를 한눈에 조망합니다.",
+      "cultural_content_application": "3기(1924~1945) 3D 지형복원 낙산 E→W 조감 카메라 검증 및 도시 지형 맥락 해설 참고(2차 게재 시 소장처 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (낙산 동측 사면에서 연건동 캠퍼스를 정서향 부감한 희귀 엽서)",
+      "media_format_or_resolution": "실물 그림엽서 스캔 1000×1496 px (WAKS 웹 열람; 소장처 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "경성제국대학·연건동 일대 부감 엽서 (P-SDK-01274) — 한국학중앙연구원 WAKS",
+      "source_institution": "한국학중앙연구원 WAKS (동아대 신동규 교수 소장)",
+      "source_url": "https://waks.aks.ac.kr/rsh/dir/rview.aspx?rshID=AKS-2017-KFR-1230003&dataID=AKS-2017-KFR-1230003_TEXT@1274",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "WAKS 및 원소장자 저작권 보호 (로컬 미저장; 2차 활용 시 소장처 이용 승인 필요)",
+      "map_alignment_notes": "낙산 동측 고지대(E→W)에서 daehan_main, keijo_med_main, keijo_res_e1_1929, west_boiler_1936 쌍굴뚝의 배치와 지형 표고를 일괄 검증합니다.",
+      "relative_card_path": "media/kr_media_waks_1274_naksan_overview.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_main",
+          "building_name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "building_eras": [
+            3,
+            6,
+            7
+          ],
+          "center_xz": [
+            178.02,
+            -234.78
+          ],
+          "ground_y": 49.15,
+          "height": 14.09
+        },
+        {
+          "building_id": "west_boiler_1936",
+          "building_name": "부속의원 서측 기관실 · 보일러동",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -111.0,
+            9.5
+          ],
+          "ground_y": 42.1,
+          "height": 6.8
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "keijo_res_e1_1929",
+          "building_name": "부속의원 동측 임상연구동 (研究室, 1929 준공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            93.75,
+            -64.75
+          ],
+          "ground_y": 45.05,
+          "height": 8.6
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_mm2015_1930_wonnam_panorama",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "exhibition_leaflet_plate",
+      "reality_type": "real",
+      "camera_angle_category": "elevated_and_aerial",
+      "camera_azimuth_note": "1930년 원남동 한옥 지붕 너머 S→N 병원 전경 원경 + 1927년 임상강의실 외관",
+      "title": "1930년 원남동 한옥 너머 경성제대 부속의원 전경·1927년 임상강의실 — 서울대병원 의학박물관 2015 특별전 도판 6쪽",
+      "date_or_period": "1927년·1930년 촬영 (2015년 의학박물관 특별전 리플릿 6쪽)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "원남동 남측 한옥가 → 연건동 부속의원 전경(daehan_main, outpatient_1924, keijo_med_1916_old) · 임상강의실",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "annex_west",
+        "keijo_med_1916_old"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "서울대학교병원 의학박물관 2015년 특별전 리플릿 6쪽 수록 도판입니다. 1930년 원남동 한옥 기와지붕 바다 너머로 북쪽 언덕 위의 경성제대 부속의원 본관 시계탑과 외래진료소·주변 병동군을 바라본 남→북(S→N) 원경 파노라마와, 1927년 임상강의실 외관 사진이 함께 실려 있습니다.",
+      "visual_description": "리플릿 6쪽(973×1429 px)에 배치된 1930년 병원 전경 사진은 전경에 빼곡한 원남동 전통 한옥 기와지붕과 골목이 펼쳐지고, 그 위 언덕 능선에 외래진료소와 대한의원 본관 시계탑이 우뚝 솟은 극적인 도시 대비를 보여 줍니다. 같은 면에 1927년 임상강의실 사진도 수록되어 있습니다.",
+      "key_excerpt_or_fact": "2015 특별전 리플릿 6쪽 수록: 1930년 원남동 한옥 너머 병원 전경(S→N 원경), 1927년 임상강의실 외관",
+      "storytelling_hook": "1930년 전통 한옥 기와지붕 바다 위로 솟아오른 붉은 벽돌 병원 단지의 도시 경관 대비를 생생하게 증언하는 남→북 원경 자료입니다.",
+      "cultural_content_application": "3기(1924~1945) 연건동·원남동 주변 한옥 마을 밀도 및 스카이라인 대비 검증 참고(게재 시 의학박물관 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (Wave 5 일문연 40105 엽서[1916~23]의 1930년 후속 시대판 원남동 한옥 너머 전경)",
+      "media_format_or_resolution": "전시 리플릿 디지털 지면 973×1429 px (의학박물관 웹 공개; 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "2015년 특별전 리플릿 6쪽 — 서울대학교병원 의학박물관",
+      "source_institution": "서울대학교병원 의학박물관",
+      "source_url": "https://www.medicalmuseum.org/images/past/2015-photographs/06.jpg",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학박물관 웹 열람 전용 (로컬 미저장; 2차 활용 시 기관 허가 필요)",
+      "map_alignment_notes": "Wave 5 일문연 40105(2기 한옥 너머 전경)와 시계열 비교해 1930년 3기 시점 outpatient_1924 신축 후 원남동 측 스카이라인 변화를 검증합니다.",
+      "relative_card_path": "media/kr_media_mm2015_1930_wonnam_panorama.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_mm2015_1950s_aerial_and_1979_demo",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "aerial_elevated_photo",
+      "reality_type": "real",
+      "camera_angle_category": "elevated_and_aerial",
+      "camera_azimuth_note": "1950년대 후반 서울대병원 캠퍼스 항공 부감 + 1979년 구 정신과 병동 철거 현장",
+      "title": "1950년대 후반 캠퍼스 항공 부감 및 1979년 정신과 병동 철거 — 서울대병원 의학박물관 2015 특별전 도판 7쪽",
+      "date_or_period": "1950년대 후반 / 1979년 촬영 (2015년 의학박물관 특별전 리플릿 7쪽)",
+      "era_ids": [
+        3,
+        4
+      ],
+      "spatial_anchor": "서울대병원 연건동 캠퍼스 전역 항공 부감(daehan_main, outpatient_1924, snu_med_main_1960s) · 1979 구 정신과 병동(keijo_psych_1927)",
+      "target_building_ids": [
+        "daehan_main",
+        "outpatient_1924",
+        "keijo_psych_1927",
+        "snu_med_main_1960s",
+        "r19282599_1978"
+      ],
+      "anchor_precision": "site_wide",
+      "summary": "서울대학교병원 의학박물관 2015년 특별전 리플릿 7쪽 수록 도판입니다. 1950년대 후반 신관 착공 이전의 연건동 캠퍼스 전체를 공중에서 부감한 희귀 항공사진(기존 1960년대 report3 항공사진과 다른 1950년대 후반 촬영본)과, 1978년 13층 신관 준공 이듬해인 1979년 구 정신과 병동이 철거되는 현장 사진이 함께 실려 있습니다.",
+      "visual_description": "리플릿 7쪽(972×1432 px) 상·중단에 1950년대 후반 연건동 캠퍼스 항공 부감 사진이 실려 본관과 배후 목조 병동군, 서측 외래진료소, 동측 의과대학 본관의 전체 지붕 배치가 또렷하며, 하단에는 1979년 굴삭기·인부가 구 정신과 병동 벽체를 허무는 철거 기록 사진이 수록되어 있습니다.",
+      "key_excerpt_or_fact": "2015 특별전 리플릿 7쪽 수록: 1950년대 후반 연건동 캠퍼스 항공 부감, 1979년 구 정신과 병동(1927 준공) 철거 현장",
+      "storytelling_hook": "구 병동군이 온전하던 1950년대 후반 항공 전경과, 현대화 물결 속에 사라지던 1979년 구 병동 철거 순간을 한 페이지에서 대비해 보여 줍니다.",
+      "cultural_content_application": "4기(1946~1967) 캠퍼스 항공 배치 검증 및 5기→6기 구 병동 철거·현대화 전환기 스토리텔링 참고(게재 시 의학박물관 허가 필요).",
+      "korean_research_status": "rarely_cited_in_kr (1950년대 후반 항공 부감과 1979년 정신과 병동 철거 실사 동시 수록)",
+      "media_format_or_resolution": "전시 리플릿 디지털 지면 972×1432 px (의학박물관 웹 공개; 저작권 보호로 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "2015년 특별전 리플릿 7쪽 — 서울대학교병원 의학박물관",
+      "source_institution": "서울대학교병원 의학박물관",
+      "source_url": "https://www.medicalmuseum.org/images/past/2015-photographs/07.jpg",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학박물관 웹 열람 전용 (로컬 미저장; 2차 활용 시 기관 허가 필요)",
+      "map_alignment_notes": "1950년대 후반(4기) 전체 배치와 1979년(6기 초) keijo_psych_1927 철거 시점을 3D 시대 전환 타임라인에 정합합니다.",
+      "relative_card_path": "media/kr_media_mm2015_1950s_aerial_and_1979_demo.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        },
+        {
+          "building_id": "keijo_psych_1927",
+          "building_name": "경성제대 부속의원 신축 정신병동 (1927.4 준공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -90.17,
+            -154.75
+          ],
+          "ground_y": 61.53,
+          "height": 8.4
+        },
+        {
+          "building_id": "snu_med_main_1960s",
+          "building_name": "서울대학교 의과대학 본관 (1946–1977, 현 의과대학 행정관 옥상 증축 전)",
+          "building_eras": [
+            4,
+            5
+          ],
+          "center_xz": [
+            193.88,
+            -234.45
+          ],
+          "ground_y": 47.35,
+          "height": 14.2
+        },
+        {
+          "building_id": "r19282599_1978",
+          "building_name": "서울대학교병원 본관 (1978 준공 모습, 13층)",
+          "building_eras": [
+            6
+          ],
+          "center_xz": [
+            11.93,
+            -130.54
+          ],
+          "ground_y": 61.91,
+          "height": 42.9
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1927_east_dome_group",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "동쪽 날개채·팔각 돔 앞마당 근접 배경 + 1927년 의학생·교직원 약 70명 단체사진",
+      "title": "시계탑 화보 [1927] 동측 별관·팔각 돔 앞 의학생 70명 단체사진 — 서울대병원 의학역사문화원 cid=10714",
+      "date_or_period": "1927년 촬영 (등록일 2020-12-31)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "동쪽 날개채·팔각 돔(annex_east) 앞마당 · 대한의원 본관 동익(daehan_main)",
+      "target_building_ids": [
+        "annex_east",
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 시계탑 화보(cid=10714) 수록 1927년 대규모 단체사진입니다. 제복·교모를 착용한 의학생과 교직원 약 70명이 본관 정면이 아니라 동쪽 날개채(현 의학박물관 별관)와 팔각 돔 앞마당에 도열해 촬영한 희귀 기념사진으로, 동측 별관의 1927년 외관과 인간 척도(스케일)를 동시에 증언합니다.",
+      "visual_description": "웹 열람 흑백 사진(800×531 px)입니다. 전경 계단·마당에 검정 제복과 사각모·학모를 쓴 약 70명의 의학생·교직원이 여러 줄로 도열했고, 바로 뒤편으로 동쪽 날개채의 벽돌 입면, 팔각 돔 지붕, 본관 시계탑 동측 면이 가깝게 서 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 시계탑 화보 「1927」 (menuId=003021&cid=10714): 동측 별관·팔각 돔 배경 약 70명 의학생 단체사진",
+      "storytelling_hook": "항상 텅 빈 건물로만 찍히던 동쪽 날개채 팔각 돔 앞에 70명의 1927년 의학생들이 들어선 장면을 통해 건축물의 실제 체감 크기를 생생하게 전달합니다.",
+      "cultural_content_application": "동측 별관 인체 스케일 검증 및 '1927년 의학도들의 일상과 기념사진' 스토리핀 참고(게재 시 의학역사문화원 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (동측 팔각 돔을 직접 배경으로 삼은 희귀 대규모 단체사진)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×531 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "시계탑 화보 1927 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003021&cid=10714",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "annex_east 전면 창호 높이와 바닥 단차를 도열 인물(성인 신장 약 1.65~1.7m) 척도와 비교해 3D 모델 비례를 교차 확인합니다.",
+      "relative_card_path": "media/kr_media_snuh_1927_east_dome_group.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_mmspec_1929_keijo_grad_group",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "frontal_wide_and_group",
+      "camera_azimuth_note": "1929년 경성의학전문학교 졸업생 단체사진 (특별전 도판 7번)",
+      "title": "1929년 경성의학전문학교 졸업생 기념사진 — 서울대병원 의학박물관 특별전 도판",
+      "date_or_period": "1929년 촬영 (서울대병원 의학박물관 특별전 안내 도판)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 현관·경성의학전문학교 교사 일대(daehan_main, keijo_med_1916_old)",
+      "target_building_ids": [
+        "daehan_main",
+        "keijo_med_1916_old"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "서울대학교병원 의학박물관 특별전 페이지(special.html, 도판 7번)에 공개된 1929년 경성의학전문학교 졸업생 기념 단체사진 수록 지면입니다. 경성제국대학 의학부와 병존하던 1929년 경성의전 졸업생들의 복장과 연건동 병원 건축 배경을 함께 기록한 의학교육사 인물 자료입니다.",
+      "visual_description": "특별전 고해상도 패널 이미지(1400×2054 px) 내에 1929년 경성의학전문학교 졸업생들과 교수진이 제복·정장 차림으로 도열한 흑백 기념사진과 전시 해설이 함께 편집되어 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학박물관 특별전 도판(special.html, slide7): 1929년 경성의학전문학교 졸업생 단체 기념사진",
+      "storytelling_hook": "1909년 대한의원 부속의학교 제2회 졸업사진(한구 18933)에서 20년 뒤인 1929년 경성의전 졸업사진으로 이어지는 연건동 의학교육 계보를 인물 사진으로 연결합니다.",
+      "cultural_content_application": "1909년→1927년→1929년→1930년 연건동 의학교육 졸업 기념사진 타임라인 구성 참고(게재 시 의학박물관 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (의학박물관 특별전 패널 이미지 중 1929년 졸업 단체사진 확인)",
+      "media_format_or_resolution": "전시 패널 디지털 이미지 1400×2054 px (의학박물관 웹 공개; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "특별전 안내 — 서울대학교병원 의학박물관",
+      "source_institution": "서울대학교병원 의학박물관",
+      "source_url": "https://www.medicalmuseum.org/special.html",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학박물관 웹 열람 전용 (로컬 미저장; 2차 활용 시 기관 허가 필요)",
+      "map_alignment_notes": "3기 초기 연건동 의학 캠퍼스(daehan_main, keijo_med_1916_old)의 의학교육·졸업 기념 문화와 인물사를 연결합니다.",
+      "relative_card_path": "media/kr_media_mmspec_1929_keijo_grad_group.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "keijo_med_1916_old",
+          "building_name": "경성의학전문학교 본교사 (연건동 28 남동교사)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            216.0,
+            134.33
+          ],
+          "ground_y": 51.69,
+          "height": 10.8
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1930_med1_outpatient_steps",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "frontal_wide_and_group",
+      "camera_azimuth_note": "1924년 서측 외래진료소 3아치 정면 현관 계단 근접 배경 + 1930년 경성제대 의학부 제1회 졸업생 단체사진",
+      "title": "[1930] 경성제국대학 의학부 제1회 졸업생 — 서울대병원 의학역사문화원 cid=11041 (서측 외래진료소 3아치 계단 단체사진)",
+      "date_or_period": "1930년 3월 촬영 (경성제국대학 의학부 제1회 졸업, 등록일 2021-02-08)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "서측 구 외래진료소(outpatient_1924) 중앙 3연 아치 현관 계단",
+      "target_building_ids": [
+        "outpatient_1924"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1930년 경성제국대학 의학부 제1회 졸업생 기념사진(cid=11041)입니다. 대한의원 구 본관이 아니라 1924년 준공된 서측 외래진료소 중앙 3연 아치 출입구 앞 계단에서 촬영해, 외래진료소 정면 아치·창호·석조 계단의 근접 디테일을 고스란히 보여 줍니다.",
+      "visual_description": "웹 열람 흑백 사진(800×584 px)입니다. 중앙 3연 아치 출입구와 2층 세로 창열이 뚜렷한 1924년 서측 외래진료소 정면 계단에 경성제대 의학부 제1회 졸업생과 교수진이 정복·예복 차림으로 다단 도열해 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1930] 경성제국대학 의학부 제1회 졸업생」 (menuId=003014028&cid=11041)",
+      "storytelling_hook": "1926년 개설된 경성제대 의학부가 첫 졸업생을 배출한 1930년의 역사적 순간을 1924년 서측 외래진료소 3아치 현관 근접 배경과 함께 전하는 사료입니다.",
+      "cultural_content_application": "outpatient_1924 중앙 3아치 포치·계단 인체 척도 검증 및 경성제대 의학부 제1회 졸업 스토리핀 참고.",
+      "korean_research_status": "rarely_cited_in_kr (배경 건물이 구 본관이 아닌 1924년 서측 외래진료소임을 건축 대조로 특정)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×584 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1930] 경성제국대학 의학부 제1회 졸업생 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014028&cid=11041",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "outpatient_1924 정면 3아치 개구부 높이·계단 단수를 인물 신장 기준으로 교차 검증합니다.",
+      "relative_card_path": "media/kr_media_snuh_1930_med1_outpatient_steps.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "outpatient_1924",
+          "building_name": "구 외래진료소 (外來本館, 1924 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -46.33,
+            35.0
+          ],
+          "ground_y": 40.96,
+          "height": 11.0
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1932_psych_ward",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "1927년 신축 신경정신과 병동(keijo_psych_1927) 남향 발코니·테라스 사선 입면",
+      "title": "[1932] 경성제국대학 의학부 부속의원 신경정신과 병동 — 서울대병원 의학역사문화원 cid=11038 (발코니·테라스 입면)",
+      "date_or_period": "1932년 촬영 (1927년 4월 신축 준공 건물, 등록일 2021-02-08)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "부속의원 신축 정신병동(keijo_psych_1927) 남측 외관 및 2층 발코니",
+      "target_building_ids": [
+        "keijo_psych_1927"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1932년 신경정신과 병동 외관 사진(cid=11038)입니다. 1913년 제생원 구 정신병실(Wave 5 수록)의 뒤를 이어 1927년 4월 새로 준공된 경성제대 부속의원 신경정신과 병동의 남향 2층 발코니와 넓은 일광욕 테라스·창호 구조를 단독 사선 입면으로 기록했습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×565 px)입니다. 철근콘크리트·조적 혼용 근대식 2층 건물에 개방형 2층 발코니 난간과 규칙적인 세로 창호, 넓은 정원 식재가 어우러진 신경정신과 병동 외관을 사선으로 선명하게 촬영했습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1932] 경성제국대학 의학부 부속의원 신경정신과 병동」 (menuId=003014028&cid=11038)",
+      "storytelling_hook": "1913년 초기 정신병실(Wave 5) → 1927년 신축 신경정신과 병동(1932 실사) → 1979년 철거 현장(mm2015 7쪽)으로 이어지는 한국 근대 정신의학 병동의 3단계 변천을 완성하는 핵심 입면 사진입니다.",
+      "cultural_content_application": "keijo_psych_1927 3D 모델 발코니·창호 고증 및 '정신병동의 66년 변천사' 스토리텔링 연계 참고.",
+      "korean_research_status": "rarely_cited_in_kr (1979년 철거된 신축 신경정신과 병동의 단독 외관 기준 실사)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×565 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1932] 경성제국대학 의학부 부속의원 신경정신과 병동 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014028&cid=11038",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "3기~5기(통합 3기) keijo_psych_1927 건물의 실제 층고·발코니 돌출 및 1979년 철거 사진(mm2015_07)과의 동일 건물 대조에 활용합니다.",
+      "relative_card_path": "media/kr_media_snuh_1932_psych_ward.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_psych_1927",
+          "building_name": "경성제대 부속의원 신축 정신병동 (1927.4 준공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -90.17,
+            -154.75
+          ],
+          "ground_y": 61.53,
+          "height": 8.4
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1935_charity_clinic",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "1935년 시료(施療)외래진료소 단독 사선 입면 (남서측 시료병실·외래동 구역)",
+      "title": "[1935] 경성제국대학 의학부 부속의원 시료(施療)외래진료소 — 서울대병원 의학역사문화원 cid=11035",
+      "date_or_period": "1935년 촬영 (등록일 2021-02-08)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "남서측 시료외래진료소·시료병실 구역(charity_ward_1930s / outpatient_rc_1932)",
+      "target_building_ids": [
+        "charity_ward_1930s",
+        "outpatient_rc_1932"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1935년 시료(施療)외래진료소 단독 사진(cid=11035)입니다. 무료·감면 진료를 담당하던 시료 외래 건물의 소박한 입면과 출입구, 지붕 형태를 사선 각도로 기록해 본관·유료 외래동과 대비되는 공공의료 공간을 증언합니다.",
+      "visual_description": "웹 열람 흑백 사진(800×556 px)입니다. 경사 지붕과 넓은 채광창, 단정한 현관 캐노피를 갖춘 시료외래진료소 건물을 사선 구도로 포착해 본관의 권위적 적벽돌 장식과 대비되는 실용적 외관을 뚜렷하게 보여 줍니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1935] 경성제국대학 의학부 부속의원 시료(施療)외래진료소」 (menuId=003014028&cid=11035)",
+      "storytelling_hook": "대한의원 본관 시계탑의 화려함 뒤에 가려져 있던 서민 무료 진료 공간(시료외래진료소)의 1935년 실제 건축 모습을 보여 주는 희귀 부속동 기록입니다.",
+      "cultural_content_application": "charity_ward_1930s 부속동 외관 검증 및 '유료 본관과 시료 진료소의 두 얼굴' 비교 스토리텔링 참고.",
+      "korean_research_status": "rarely_cited_in_kr (일반 엽서에 거의 등장하지 않는 시료외래진료소 단독 외관 실사)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×556 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1935] 경성제국대학 의학부 부속의원 시료(施療)외래진료소 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photo2View.do?menuId=003014028&cid=11035",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "3기 부속의원 시료 구역(charity_ward_1930s)의 건축 유형·창호 비례 검증 자료로 정합합니다.",
+      "relative_card_path": "media/kr_media_snuh_1935_charity_clinic.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "charity_ward_1930s",
+          "building_name": "경성제대 부속의원 남서 시료병실 · 분병실",
+          "building_eras": [
+            3,
+            4
+          ],
+          "center_xz": [
+            -128.25,
+            56.25
+          ],
+          "ground_y": 40.0,
+          "height": 7.2
+        },
+        {
+          "building_id": "outpatient_rc_1932",
+          "building_name": "부속의원 동남 신관 · 경성의전 외래진료동 (1932 완공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            120.25,
+            45.15
+          ],
+          "ground_y": 42.21,
+          "height": 11.4
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1946_urology_portico",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "frontal_wide_and_group",
+      "camera_azimuth_note": "1946년 해방 직후 본관 남측 포치 근접 정면 + 국내 최초 비뇨기과학교실 의사·간호사 단체사진",
+      "title": "[1946] 국내 최초 비뇨기과학교실 출범 기념사진 — 서울대병원 의학역사문화원 cid=10655 (본관 포치 단체사진)",
+      "date_or_period": "1946년 촬영 (해방 이듬해 서울대 의대 출범기, 등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 남측 중앙 현관 포치(daehan_main)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1946년 기념사진(cid=10655)입니다. 해방 직후 서울대학교 의과대학 부속병원 체제로 재편되며 국내 최초로 비뇨기과학교실이 출범할 때 의사·간호사들이 본관 현관 포치 앞에 모여 찍은 사진으로, 해방 직후 본관 현관의 원형과 의료진 복식을 생생하게 전합니다.",
+      "visual_description": "웹 열람 흑백 사진(800×531 px)입니다. 본관 남측 중앙 석조 아치 포치와 화강석 기둥을 바로 뒤에 두고 흰 가운과 간호사 모자를 착용한 교실원·간호사들이 도열해 있어, 1946년 시점 포치 석재 마감과 아치 상부 발코니 난간 상태가 가까이 확인됩니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1946] 국내 최초 비뇨기과학교실 출범」 (menuId=003014005&cid=10655)",
+      "storytelling_hook": "식민지 시기를 막 벗어난 1946년, 한국인 의료진이 대한의원 본관 포치 앞에서 새 임상교실의 출발을 기념한 상징적 해방기 인물 기록입니다.",
+      "cultural_content_application": "4기(1946~1967) 개막 장면 및 본관 포치 앞 시대별 의료진 단체사진(1946·1958·1959·1973) 몽타주 기획 참고.",
+      "korean_research_status": "rarely_cited_in_kr (해방 직후 1946년 본관 현관 근접 실사)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×531 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1946] 국내 최초 비뇨기과학교실 출범 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10655",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "4기(통합 3기) 초 daehan_main 남측 포치 아치·석조 기둥 보존 상태를 근접 확인합니다.",
+      "relative_card_path": "media/kr_media_snuh_1946_urology_portico.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1947_nurses_forecourt",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "sw_to_ne",
+      "camera_azimuth_note": "1947년경 SW→NE 본관 앞마당 자연 스냅 (걸어가는 간호사 4명 + 본관 서남면·시계탑)",
+      "title": "[1947년경] 서울의대부속병원 본관 앞 간호사 4명 — 서울대병원 의학역사문화원 cid=10657 (SW→NE 앞마당 일상 스냅)",
+      "date_or_period": "1947년경 촬영 (등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 남서측 앞마당·원형 진입로(daehan_main)",
+      "target_building_ids": [
+        "daehan_main",
+        "annex_west"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1947년경 흑백 사진(cid=10657)입니다. 경직된 도열 단체사진이 아니라 흰 간호복과 캡을 쓴 간호사 4명이 본관 앞마당을 걷는 자연스러운 순간을 SW→NE 화각으로 포착해, 한국전쟁 직전 본관 서남 입면과 구내 일상을 함께 담았습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×445 px)입니다. 화면 전경 좌우로 간호사 4명이 앞마당 도로를 따라 이동하는 모습이 포착되어 있고, 뒤편으로 대한의원 본관 남면·서측 익랑·시계탑이 SW→NE 사선 구도로 선명하게 서 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1947년경] 서울의대부속병원 본관」 (menuId=003014005&cid=10657)",
+      "storytelling_hook": "한국전쟁 발발 3년 전, 평온한 본관 앞마당을 걷던 간호사 4명의 일상 걸음을 SW→NE 시점으로 담아낸 드문 비연출 스냅 사진입니다.",
+      "cultural_content_application": "전쟁 전후 생활사 대비 및 SW→NE 구도 내 보행자 동선·식재 높이 비교 참고(게재 시 의학역사문화원 승인 필요).",
+      "korean_research_status": "rarely_cited_in_kr (포즈 없는 해방기 간호사 일상 스냅과 SW→NE 본관 배경 결합)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×445 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1947년경] 서울의대부속병원 본관 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10657",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "1947년 한국전쟁 직전 daehan_main 남서 광장 포장·수목 및 시계탑 원형 보존 상태를 확인합니다.",
+      "relative_card_path": "media/kr_media_snuh_1947_nurses_forecourt.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "annex_west",
+          "building_name": "서쪽 날개채 (1911~1980 철거)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -40.3,
+            -3.25
+          ],
+          "ground_y": 46.68,
+          "height": 7.3
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1958_surgery_portico",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "frontal_wide_and_group",
+      "camera_azimuth_note": "1958년 본관 중앙 포치 아치 초근접 정면 + 외과 의국원 약 40명 단체사진",
+      "title": "[1958] 외과 의국원 — 서울대병원 의학역사문화원 cid=10661 (본관 포치 아치 근접 40명 단체사진)",
+      "date_or_period": "1958년 촬영 (한국전쟁 이후 재건기, 등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 남측 중앙 현관 포치 및 계단(daehan_main)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1958년 외과 의국원 기념사진(cid=10661)입니다. 한국전쟁 복구 이후 서울의대 부속병원 외과 의국원 약 40명이 본관 중앙 현관 포치 계단에 촘촘히 모여 촬영해, 1950년대 후반 본관 현관의 아치 석재·출입문·명판 디테일이 근접 포착되었습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×555 px)입니다. 중앙 아치 포치 바로 앞 계단에 의사 가운과 양복 차림의 외과 의국원 약 40명이 4열로 도열해 있으며, 배경의 아치형 석조 현관과 2층 발코니 석재 난간, 좌우 창호가 가까이 드러납니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1958] 외과 의국원」 (menuId=003014005&cid=10661)",
+      "storytelling_hook": "전후 미네소타 프로젝트 등 한국 현대 외과학 도약기의 주역 40명이 시계탑 본관 현관 계단에 모인 1958년 군상 기록입니다.",
+      "cultural_content_application": "본관 포치 정면 시대별 단체사진 시계열(1909→1946→1958→1959→1973) 핵심 장면 구성 참고.",
+      "korean_research_status": "rarely_cited_in_kr (전후 1958년 본관 포치 근접 단체사진)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×555 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1958] 외과 의국원 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10661",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "daehan_main 중앙 포치 개구부와 발코니 석재 난간의 1958년 보존 상태를 근접 대조합니다.",
+      "relative_card_path": "media/kr_media_snuh_1958_surgery_portico.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1959_intern1_portico",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "frontal_wide_and_group",
+      "camera_azimuth_note": "1959년 본관 현관 계단 근접 정면 + 제1회 인턴 수료 기념 23명 단체사진",
+      "title": "[1959] 제1회 인턴 수료 기념 — 서울대병원 의학역사문화원 cid=10664 (본관 현관 계단 23명 단체사진)",
+      "date_or_period": "1959년 촬영 (국내 대학병원 인턴제 제1회 수료, 등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 남측 현관 포치 계단(daehan_main)",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1959년 제1회 인턴 수료 기념사진(cid=10664)입니다. 미국식 수련의(인턴) 제도가 도입된 뒤 첫 수료를 마친 23명의 젊은 의사들이 본관 현관 계단에서 촬영한 기념사진으로, 현대 한국 의료 수련 제도의 기점을 본관 포치 공간에 고정합니다.",
+      "visual_description": "웹 열람 흑백 사진(800×547 px)입니다. 대한의원 본관 현관 포치 아치 앞에서 제1회 인턴 수료자 23명과 지도 교수진이 나란히 포즈를 취하고 있으며, 포치 하부 계단과 벽면 기둥, 유리 출입문 구조가 뚜렷하게 보입니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1959] 제1회 인턴 수료 기념」 (menuId=003014005&cid=10664)",
+      "storytelling_hook": "대한의원 본관 현관이 1909년 부속의학교 졸업식에서 50년 뒤 1959년 대한민국 제1회 인턴 수료식으로 이어진 의학교육의 무대였음을 보여 줍니다.",
+      "cultural_content_application": "1909년 한구 18933(제2회 졸업) 대 1959년 cid=10664(제1회 인턴 수료) 50년 간격 본관 현관 기념사진 대비 콘텐츠 참고.",
+      "korean_research_status": "rarely_cited_in_kr (1909년 부속의학교 졸업사진과 정확히 50년 간격을 이루는 본관 현관 수료 기념사진)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×547 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1959] 제1회 인턴 수료 기념 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10664",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "daehan_main 현관 계단과 포치 내측 유리문 구성을 1909년·1946년 사진과 시계열 비교합니다.",
+      "relative_card_path": "media/kr_media_snuh_1959_intern1_portico.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1973_obgyn_newbldg",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "commemorative_group_photo",
+      "reality_type": "real",
+      "camera_angle_category": "frontal_wide_and_group",
+      "camera_azimuth_note": "1973년 본관 현관 단체사진 + 배후 13층 새 본관 골조·타워크레인 동시 포착 (구→신 전환기)",
+      "title": "[1973] 산부인과 의국원 — 서울대병원 의학역사문화원 cid=10676 (본관 앞 단체사진 + 배후 13층 신관 골조·타워크레인)",
+      "date_or_period": "1973년 촬영 (새 본관 1968~1977 공사 중, 등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 본관 남측 앞마당(daehan_main) · 배후 공사 중 13층 새 본관(r19282599_1977_const)",
+      "target_building_ids": [
+        "daehan_main",
+        "r19282599_1977_const"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1973년 산부인과 의국원 기념사진(cid=10676)입니다. 본관 앞마당에 선 산부인과 의국원들 뒤로 1908년 대한의원 본관과 시계탑이 서 있고, 그 바로 배후 하늘 위로 13층 서울대학교병원 새 본관 철근콘크리트 골조와 대형 타워크레인이 솟아오르는 극적인 신구 교체 순간을 담았습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×492 px)입니다. 전경의 산부인과 의국원 단체 도열 너머로 대한의원 본관 2층 몸체와 시계탑이 자리하며, 본관 지붕 뒤편에 1973년 당시 골조 공사가 진행 중인 대형 새 본관(현 13층 본관) 구조체와 타워크레인이 겹쳐 찍혀 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1973] 산부인과 의국원」 (menuId=003014005&cid=10676) — 5기(1968~1977) 본관+13층 신관 골조 동시 공존 실사",
+      "storytelling_hook": "1908년 적벽돌 대한의원 시계탑 바로 등 뒤에서 1973년 13층 현대식 신관의 거대한 골조와 타워크레인이 솟아오르는 세대교체 순간을 한 프레임에 포착했습니다.",
+      "cultural_content_application": "5기(1968~1977 새 본관 공사기) 3D 뷰어 r19282599_1977_const 공정 검증 및 다큐멘터리 신구 전환 클라이맥스 장면 참고.",
+      "korean_research_status": "rarely_cited_in_kr (인물 단체사진 배경으로 1973년 13층 신관 골조 높이를 실증하는 5기 핵심 사진)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×492 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1973] 산부인과 의국원 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10676",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "5기(통합 3기) daehan_main 뒤편 r19282599_1977_const 신관 공사 골조의 1973년 시점 층고와 타워크레인 방위를 대조합니다.",
+      "relative_card_path": "media/kr_media_snuh_1973_obgyn_newbldg.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "r19282599_1977_const",
+          "building_name": "서울대학교병원 새 본관 (1968–1977 공사 중, 공정 70%)",
+          "building_eras": [
+            5
+          ],
+          "center_xz": [
+            11.93,
+            -130.54
+          ],
+          "ground_y": 61.91,
+          "height": 42.9
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1973_clinical_skybridge",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "archival_photo",
+      "reality_type": "real",
+      "camera_angle_category": "east_side_and_annex",
+      "camera_azimuth_note": "1973년 동측 임상연구동 및 공중 연결 구름다리(스카이브리지) 측면 입면",
+      "title": "[1973] 임상연구동 — 서울대병원 의학역사문화원 cid=10677 (동측 임상연구동·연결 구름다리 입면)",
+      "date_or_period": "1973년 촬영 (등록일 2020-12-29)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "부속의원 동측 임상연구동(keijo_res_e1_1929) 및 2층 공중 연결통로(구름다리)",
+      "target_building_ids": [
+        "keijo_res_e1_1929",
+        "annex_east"
+      ],
+      "anchor_precision": "building_exact",
+      "summary": "서울대학교병원 의학역사문화원 소장 1973년 임상연구동 사진(cid=10677)입니다. 1929년 준공된 동측 임상연구동 외벽과 인접 건물을 2층 높이에서 연결하던 공중 구름다리(스카이브리지) 구조를 측면에서 근접 촬영해, 1970년대 말 철거 이전 구 연구동 구역의 입체 연결 방식을 기록했습니다.",
+      "visual_description": "웹 열람 흑백 사진(800×493 px)입니다. 2층 높이로 도로·통로 위를 가로지르는 폐쇄형 공중 연결통로(구름다리)와 창호가 줄지어 선 구 임상연구동 측벽, 지상 통행로가 선명하게 찍혀 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1973] 임상연구동」 (menuId=003014005&cid=10677) — 구 임상연구동 및 2층 공중 구름다리 실사",
+      "storytelling_hook": "1978년 신관 개원 뒤 사라진 구 임상연구동과 2층 공중 연결통로(구름다리)의 실제 구조와 골목 풍경을 보존한 1973년 기록입니다.",
+      "cultural_content_application": "keijo_res_e1_1929 동측 연구동 외관·연결통로 3D 검증 및 구 캠퍼스 내부 동선 해설 참고.",
+      "korean_research_status": "rarely_cited_in_kr (철거된 동측 임상연구동 구름다리 실사)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×493 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1973] 임상연구동 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014005&cid=10677",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "5기(통합 3기) keijo_res_e1_1929 동측 임상연구동 및 인접 동선 연결 구조 고증에 활용합니다.",
+      "relative_card_path": "media/kr_media_snuh_1973_clinical_skybridge.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "keijo_res_e1_1929",
+          "building_name": "부속의원 동측 임상연구동 (研究室, 1929 준공)",
+          "building_eras": [
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            93.75,
+            -64.75
+          ],
+          "ground_y": 45.05,
+          "height": 8.6
+        },
+        {
+          "building_id": "annex_east",
+          "building_name": "동쪽 날개채 (현 의학박물관 별관)",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            39.65,
+            -1.71
+          ],
+          "ground_y": 50.8,
+          "height": 7.32
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1970s_old_ward_rooftops",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "aerial_elevated_photo",
+      "reality_type": "real",
+      "camera_angle_category": "rear_courtyard",
+      "camera_azimuth_note": "1970년경 본관 뒤 구 목조·기와 병동 지붕 군집 너머로 솟아오른 새 본관 골조 고각 시점",
+      "title": "[1970년경] 신축병원 건립 공사중 — 서울대병원 의학역사문화원 cid=10615 (구 병동 지붕 너머 신관 골조 배면 고각)",
+      "date_or_period": "1970년경 촬영 (1968~1977 새 본관 공사 초기~중기, 등록일 2020-12-24)",
+      "era_ids": [
+        3
+      ],
+      "spatial_anchor": "대한의원 배후 구 목조·기와 병동군 지붕(ward_w1, ward_e1, corridor_x_mid_1916) · 공사 중 새 본관(r19282599_1977_const)",
+      "target_building_ids": [
+        "ward_w1",
+        "ward_e1",
+        "corridor_x_mid_1916",
+        "r19282599_1977_const"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "서울대학교병원 의학역사문화원 소장 1970년경 공사 기록 사진(cid=10615)입니다. 본관 뒤쪽 고각 시점에서 1908~1910년대에 지어져 60년 넘게 유지되던 1층 기와지붕 구 병동군과 연결 회랑 지붕 너머로 신축 13층 본관 공사 현장이 올라오는 모습을 포착해, 철거 직전 구 병동 지붕 경관을 생생하게 전합니다.",
+      "visual_description": "웹 열람 흑백 사진(800×413 px)입니다. 전경·중경에 평행하게 늘어선 구 1층 기와지붕 병동들과 환기 솟을지붕·연결 회랑이 펼쳐져 있고, 그 너머 공사 구역에 대형 신축 본관 철근 골조와 크레인이 우뚝 서 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1970년경] 신축병원 건립 공사중」 (menuId=003014006&cid=10615)",
+      "storytelling_hook": "1908년 대한의원 창건 목조 병동들이 1970년대 신관 공사장 바로 발밑까지 60년 넘게 살아남아 공존했던 경이로운 층위를 보여 주는 배면 고각 기록입니다.",
+      "cultural_content_application": "5기(1968~1977) 배면 구 병동 지붕군 존치 범위 및 신관 공사 경계선 3D 검증 참고.",
+      "korean_research_status": "rarely_cited_in_kr (1970년대 구 병동 지붕군과 신관 공사 현장이 한 컷에 담긴 희귀 배면 고각 사진)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×413 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1970년경] 신축병원 건립 공사중 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014006&cid=10615",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "5기(통합 3기) ward_w1, ward_e1, corridor_x_mid_1916 구 병동 지붕선과 r19282599_1977_const 신관 공사 위치의 공간 관계를 검증합니다.",
+      "relative_card_path": "media/kr_media_snuh_1970s_old_ward_rooftops.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "corridor_x_mid_1916",
+          "building_name": "병동 중앙 동서 횡단회랑",
+          "building_eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -0.3,
+            -77.7
+          ],
+          "ground_y": 54.75,
+          "height": 4.2
+        },
+        {
+          "building_id": "r19282599_1977_const",
+          "building_name": "서울대학교병원 새 본관 (1968–1977 공사 중, 공정 70%)",
+          "building_eras": [
+            5
+          ],
+          "center_xz": [
+            11.93,
+            -130.54
+          ],
+          "ground_y": 61.91,
+          "height": 42.9
+        }
+      ]
+    },
+    {
+      "record_id": "kr_media_snuh_1979_snowy_courtyard",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "media_visual_audio",
+      "media_type": "aerial_elevated_photo",
+      "reality_type": "real",
+      "camera_angle_category": "rear_courtyard",
+      "camera_azimuth_note": "1979년 신축 13층 본관 고층에서 내려다본 겨울 중정·구 목조 병동군 철거 직전 부감",
+      "title": "[1979] 신축병원으로 이전 — 서울대병원 의학역사문화원 cid=10627 (13층 신관 고층에서 내려다본 겨울 중정·구 병동 마지막 모습)",
+      "date_or_period": "1979년 겨울 촬영 (1978.10 신관 개원 직후 구 병동 이전·철거 직전, 등록일 2020-12-24)",
+      "era_ids": [
+        3,
+        4
+      ],
+      "spatial_anchor": "신축 13층 본관(r19282599_1978) 고층 → 구 목조 병동 중정(ward_w1, ward_e1, ward1_site) · 대한의원 본관 배면(daehan_main)",
+      "target_building_ids": [
+        "r19282599_1978",
+        "daehan_main",
+        "ward_w1",
+        "ward_e1",
+        "ward1_site"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "서울대학교병원 의학역사문화원 소장 1979년 겨울 부감 사진(cid=10627)입니다. 1978년 말 개원한 13층 신축 본관의 고층 창가에서 눈 덮인 구 병원 중정과 철거 직전의 구 목조 병동 지붕, 그리고 그 너머 대한의원 구 본관 배면 방향을 내려다본 역사적 작별 장면입니다.",
+      "visual_description": "웹 열람 흑백 사진(800×567 px)입니다. 신축 병원 고층에서 급격한 부감 각도로 내려다보아 눈이 소복이 쌓인 구 1층 병동 기와지붕과 연결 회랑, 빈 중정 마당의 마지막 겨울 풍경이 또렷하게 담겨 있습니다.",
+      "key_excerpt_or_fact": "서울대병원 의학역사문화원 제목: 「[1979] 신축병원으로 이전」 (menuId=003014006&cid=10627) — 구 목조 병동 철거 직전 1979년 겨울 고층 부감",
+      "storytelling_hook": "1908년 배면 엽서에서 처음 모습을 드러냈던 목조 병동군이 71년 뒤 1979년 겨울, 새로 선 13층 신관의 눈높이 아래에서 마지막 눈을 맞는 서사적 대미를 장식합니다.",
+      "cultural_content_application": "1908년 배면(cid=11001) → 1970년 공사(cid=10615) → 1979년 마지막 겨울(cid=10627) → 현대 배면(1624757) 4단 배면 변천 시퀀스 기획 참고.",
+      "korean_research_status": "rarely_cited_in_kr (13층 신관 고층에서 촬영한 구 병동 중정의 마지막 겨울 부감)",
+      "media_format_or_resolution": "웹 열람 흑백 사진 800×567 px (서울대병원 의학역사문화원 제공; 로컬 미저장)",
+      "local_media_file": "external_stream_only",
+      "source_title": "[1979] 신축병원으로 이전 — 서울대학교병원 의학역사문화원",
+      "source_institution": "서울대학교병원 의학역사문화원",
+      "source_url": "http://dept.snuh.org/dept/HHCC/bbs/photoView.do?menuId=003014006&cid=10627",
+      "verification_method": "web_direct_fetch",
+      "rights_and_usage": "서울대학교병원 의학역사문화원 열람 전용 (로컬 미저장; 2차 활용 시 기관 승인 필요)",
+      "map_alignment_notes": "5기→6기 전환 시점(1979) r19282599_1978에서 남측 ward_w1/ward_e1(현 ward1_site)·daehan_main 배면 중정을 내려다본 시야선 고증에 정합합니다.",
+      "relative_card_path": "media/kr_media_snuh_1979_snowy_courtyard.md",
+      "relative_media_path": "",
+      "resolved_anchors": [
+        {
+          "building_id": "r19282599_1978",
+          "building_name": "서울대학교병원 본관 (1978 준공 모습, 13층)",
+          "building_eras": [
+            6
+          ],
+          "center_xz": [
+            11.93,
+            -130.54
+          ],
+          "ground_y": 61.91,
+          "height": 42.9
+        },
+        {
+          "building_id": "daehan_main",
+          "building_name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "center_xz": [
+            0.0,
+            -0.0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13
+        },
+        {
+          "building_id": "ward_w1",
+          "building_name": "서 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            -28.14,
+            -34.98
+          ],
+          "ground_y": 53.21,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward_e1",
+          "building_name": "동 제1호 병실",
+          "building_eras": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "center_xz": [
+            28.22,
+            -35.42
+          ],
+          "ground_y": 52.1,
+          "height": 6.2
+        },
+        {
+          "building_id": "ward1_site",
+          "building_name": "대한의원 제1병동 터 (보존 유구)",
+          "building_eras": [
+            6,
+            7
+          ],
+          "center_xz": [
+            -30.0,
+            -53.0
+          ],
+          "ground_y": 53.77,
+          "height": 0.4
+        }
+      ]
+    }
+  ]
+}

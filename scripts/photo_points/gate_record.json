@@ -1,0 +1,1346 @@
+{
+ "rows": {
+  "preset_1908_front_saplings": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 81px(5.03%, road_bend_w32_78)"
+   ],
+   "key": "01f212fcd946e695",
+   "pass": false,
+   "rmsPctW": 0.62,
+   "rmsPx": 9.99,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1908_front_saplings.png",
+    "key": "01f212fcd946e695",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "ce15aeb5768b348410ee69ca2610fd4b27c16548154d430ffed127f254a9feb2"
+   },
+   "warns": [
+    "땅 위 +3.06m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1908_rear_wards": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "d7d35b3e25ca7abd",
+   "pass": true,
+   "rmsPctW": 0.54,
+   "rmsPx": 3.02,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1908_rear_wards.png",
+    "key": "d7d35b3e25ca7abd",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "a99e2ee0fc13b5744fa9b263a0918e6be230a2e0785f0453b173b495f43b97ab"
+   },
+   "warns": [
+    "땅 위 +3.14m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1908_rutgers": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 27px(1.82%)",
+    "다시 풀면 카메라가 4.9m 옮겨 감"
+   ],
+   "key": "c028d724704bf604",
+   "pass": false,
+   "rmsPctW": 1.82,
+   "rmsPx": 26.94,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1908_rutgers.png",
+    "key": "c028d724704bf604",
+    "note": "오른쪽 지붕선이 사진보다 낮다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "320ba2b00b2c1ad2266a2b6d425f0ed7d54334b772dc96f7d5c4cda70f7cd724"
+   },
+   "warns": []
+  },
+  "preset_1910_daehan": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 20px(1.23%)",
+    "뺀 점 어긋남 최대 105px(6.59%, road_w48_90)"
+   ],
+   "key": "327b612608cb3ba2",
+   "pass": false,
+   "rmsPctW": 1.23,
+   "rmsPx": 19.63,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1910_daehan.png",
+    "key": "327b612608cb3ba2",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "e8f07609b54f150a6af328061b9ca7febe15ffc344f32dfffd4a58dc531ef08c"
+   },
+   "warns": [
+    "주점 가로 0.378",
+    "땅 위 +3.87m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1910_field_front": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 75px(4.66%, ward_w1_front_W_eave(ray))",
+    "다시 풀면 카메라가 15.0m 옮겨 감"
+   ],
+   "key": "824d120625aa4db4",
+   "pass": false,
+   "rmsPctW": 0.65,
+   "rmsPx": 10.4,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1910_field_front.png",
+    "key": "824d120625aa4db4",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "280a747bae200871df72a1fc26c1233290071274ea00015685935695131a163e"
+   },
+   "warns": [
+    "주점 가로 0.238",
+    "땅 위 +7.33m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1911_annual1_wide": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 16px(0.99%)",
+    "뺀 점 어긋남 최대 83px(5.21%, annex_west_cupola)",
+    "다시 풀면 카메라가 32.2m 옮겨 감"
+   ],
+   "key": "7d8dbb41bf4d21df",
+   "pass": false,
+   "rmsPctW": 0.99,
+   "rmsPx": 15.88,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1911_annual1_wide.png",
+    "key": "7d8dbb41bf4d21df",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "6f41946b45bea53ff79f9858eb9375aa74e9fd05683b2ef11aaf516358f2da25"
+   },
+   "warns": [
+    "주점 가로 0.820",
+    "주점 세로 0.920"
+   ]
+  },
+  "preset_1912_ggh_south": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "점 5개(최소 6)",
+    "뺀 점 어긋남 가운데 값 23px(2.1%)",
+    "뺀 점 어긋남 최대 35px(3.21%, east_vent_top)",
+    "다시 풀면 카메라가 8.5m 옮겨 감"
+   ],
+   "key": "7b7be45b9cf09142",
+   "pass": false,
+   "rmsPctW": 0.8,
+   "rmsPx": 8.75,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1912_ggh_south.png",
+    "key": "7b7be45b9cf09142",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "77c6109c3aa589390663f68086f2401e8d621729a7e893a040c9d083a3a0cadd"
+   },
+   "warns": [
+    "주점 가로 0.403",
+    "땅 위 +14.88m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1913_annual_honkan_3071_vol2": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 155px(9.69%, turret_SW_cornice)"
+   ],
+   "key": "8825a0574798b122",
+   "pass": false,
+   "rmsPctW": 0.58,
+   "rmsPx": 9.34,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1913_annual_honkan_3071_vol2.png",
+    "key": "8825a0574798b122",
+    "note": "오른쪽 팔각탑의 돔이 사진보다 크고 높다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "9fae1afa270bfad956d02571505c2824259d058195e9ba08d6f3dfc077a673c3"
+   },
+   "warns": [
+    "주점 가로 0.581"
+   ]
+  },
+  "preset_1913_panorama": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "다시 풀면 카메라가 2.7m 옮겨 감"
+   ],
+   "key": "f6ab8cfc5b458ed6",
+   "pass": false,
+   "rmsPctW": 0.73,
+   "rmsPx": 11.59,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1913_panorama.png",
+    "key": "f6ab8cfc5b458ed6",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "c6e9bd0737af9fcae722720abd58d81d657fd3b1b54a929fd4508ecf54951dfd"
+   },
+   "warns": [
+    "주점 가로 0.626",
+    "주점 세로 0.220",
+    "땅 위 +41.35m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1915_gov_hosp": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "48175f6e4b8c63ee",
+   "pass": true,
+   "rmsPctW": 0.56,
+   "rmsPx": 9.0,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1915_gov_hosp.png",
+    "key": "48175f6e4b8c63ee",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "b28edd0838d043e530a11abb3376308d93d3579203a01706ac87735c60039a94"
+   },
+   "warns": []
+  },
+  "preset_1916_annual_honkan_3071_vol3": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 152px(9.49%, turret_SW_cornice)"
+   ],
+   "key": "1c474ddd5189244c",
+   "pass": false,
+   "rmsPctW": 0.64,
+   "rmsPx": 10.21,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1916_annual_honkan_3071_vol3.png",
+    "key": "1c474ddd5189244c",
+    "note": "오른쪽 팔각탑의 돔이 사진보다 크다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "c4d9f31643c96c2a34b5ef4ba8c8b23cd23f55c78cd2f764fecabab043ff9d1e"
+   },
+   "warns": []
+  },
+  "preset_1920s_gov_hosp_south": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 16px(1.02%)",
+    "뺀 점 어긋남 가운데 값 32px(2.0%)",
+    "뺀 점 어긋남 최대 55px(3.47%, annex_west_cupola)"
+   ],
+   "key": "7019efbb1051c9e9",
+   "pass": false,
+   "rmsPctW": 1.02,
+   "rmsPx": 16.27,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1920s_gov_hosp_south.png",
+    "key": "7019efbb1051c9e9",
+    "note": "오른쪽 익랑의 지붕선이 사진보다 낮다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "898df03be63d8cec313286eddd7f33bc52ad4b04dde1e8c73b964353d3f5a32c"
+   },
+   "warns": [
+    "주점 세로 0.901",
+    "땅 위 +2.68m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1920s_hinode": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 16px(1.73%)",
+    "뺀 점 어긋남 가운데 값 21px(2.33%)",
+    "뺀 점 어긋남 최대 69px(7.68%, annex_west_cupola)"
+   ],
+   "key": "a2a391904f38e7c1",
+   "pass": false,
+   "rmsPctW": 1.73,
+   "rmsPx": 15.56,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1920s_hinode.png",
+    "key": "a2a391904f38e7c1",
+    "note": "시계탑과 오른쪽 지붕이 사진에서 조금 벗어난다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "ac56ab3257d8ea0d0499bf7d1dd6e185d4232d9bebc2bc0282f2dc5a235d2aae"
+   },
+   "warns": [
+    "주점 세로 0.875"
+   ]
+  },
+  "preset_1920s_tower_top_snuh": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 4px(1.11%)",
+    "뺀 점 어긋남 가운데 값 6px(1.57%)",
+    "다시 풀면 카메라가 3.2m 옮겨 감"
+   ],
+   "key": "54657d68698560c1",
+   "pass": false,
+   "rmsPctW": 1.11,
+   "rmsPx": 4.11,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1920s_tower_top_snuh.png",
+    "key": "54657d68698560c1",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "04c55aa6df47ebe6edc70ebff9427d69e3e843fd66d25eb863e0ca4bdead99e5"
+   },
+   "warns": [
+    "주점 가로 0.394",
+    "주점 세로 0.920",
+    "땅 위 +5.75m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1921_panorama": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 39px(3.15%, road_bend_w32_78)",
+    "다시 풀면 카메라가 6.2m 옮겨 감"
+   ],
+   "key": "06749b5054e7d877",
+   "pass": false,
+   "rmsPctW": 0.74,
+   "rmsPx": 9.21,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1921_panorama.png",
+    "key": "06749b5054e7d877",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "4ba0693cb3df75b90ab6d207cd358b92f84a05998effc10fdfaa653d18aef911"
+   },
+   "warns": [
+    "주점 가로 0.733",
+    "땅 위 +12.80m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1923_annual8_sw": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 15px(0.94%)",
+    "뺀 점 어긋남 최대 67px(4.18%, annex_west_cupola)",
+    "다시 풀면 카메라가 4.1m 옮겨 감"
+   ],
+   "key": "b77514cd81e40ae3",
+   "pass": false,
+   "rmsPctW": 0.94,
+   "rmsPx": 15.04,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1923_annual8_sw.png",
+    "key": "b77514cd81e40ae3",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "2d68dd747782e0eeace3745d868806bff0fc8e2488ef3c5c7a50930368522f24"
+   },
+   "warns": []
+  },
+  "preset_1924_outpatient_glass": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 55px(3.42%, eave_L_end)"
+   ],
+   "key": "2d400718f3c1a28e",
+   "pass": false,
+   "rmsPctW": 0.61,
+   "rmsPx": 9.75,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1924_outpatient_glass.png",
+    "key": "2d400718f3c1a28e",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "a0a98459c80744907d83eaa3414eefeefe081bcd3fe84def6648fcecb7984428"
+   },
+   "warns": [
+    "땅 위 +5.98m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1924_outpatient_shisei": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 18px(1.23%)",
+    "뺀 점 어긋남 최대 108px(7.35%, dome_crown)"
+   ],
+   "key": "930fa24954cc4284",
+   "pass": false,
+   "rmsPctW": 1.23,
+   "rmsPx": 18.21,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1924_outpatient_shisei.png",
+    "key": "930fa24954cc4284",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "d5e58df4c581c3789fb4cceec1a71c4122fe9294f4af77c2d9672a4384302774"
+   },
+   "warns": [
+    "가로화각 86.0°",
+    "땅 위 +3.75m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1924_zenmen_s": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 57px(3.55%, road_bend_w8_53)"
+   ],
+   "key": "cea68ff14b4579e7",
+   "pass": false,
+   "rmsPctW": 0.78,
+   "rmsPx": 12.5,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1924_zenmen_s.png",
+    "key": "cea68ff14b4579e7",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "3f3ffcdac47d5f4b4207c26f7e8378291cd90528ae6e40173278ec53beceeb74"
+   },
+   "warns": [
+    "주점 가로 0.596"
+   ]
+  },
+  "preset_1925_nmk_gp7352": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점이 가리키는 특징점이 사전에 없음: yhj_oesammun_N_ridge, yhj_oesammun_S_ridge, yhj_oesammun_NE_eave, yhj_oesammun_NE_base, yhj_eastwall_mid_top, yhj_eastwall_N_top"
+   ],
+   "key": "a368038669878025",
+   "missingRefs": [
+    "yhj_oesammun_N_ridge",
+    "yhj_oesammun_S_ridge",
+    "yhj_oesammun_NE_eave",
+    "yhj_oesammun_NE_base",
+    "yhj_eastwall_mid_top",
+    "yhj_eastwall_N_top"
+   ],
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "warns": []
+  },
+  "preset_1925_nmk_gp7353": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점이 가리키는 특징점이 사전에 없음: yhj_oesammun_N_ridge, yhj_oesammun_S_ridge, yhj_oesammun_NE_eave, yhj_oesammun_NE_base, yhj_eastwall_mid_top, yhj_eastwall_N_top"
+   ],
+   "key": "aad658a47a3ce39e",
+   "missingRefs": [
+    "yhj_oesammun_N_ridge",
+    "yhj_oesammun_S_ridge",
+    "yhj_oesammun_NE_eave",
+    "yhj_oesammun_NE_base",
+    "yhj_eastwall_mid_top",
+    "yhj_eastwall_N_top"
+   ],
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "warns": []
+  },
+  "preset_1925_nmk_gp7354": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7354.png",
+    "key": "no-points",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "508edea0a943b8a2a94565b9e6d11121cc0da42c1687f760072792965c5afc0e"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7355": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7355.png",
+    "key": "no-points",
+    "note": "문 지붕의 오른쪽 끝이 사진보다 짧다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "f72f29443c48c4d952057828d54e377127f18b85eb175604ff6f0ce390fbf7ed"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7356": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7356.png",
+    "key": "no-points",
+    "note": "문 지붕이 사진보다 작다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "c6f15a7c0082b1f7b74966ae7f1713a19bc6d42211ceb4b66ed19fe60a62949b"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7357": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7357.png",
+    "key": "no-points",
+    "note": "문 지붕이 사진보다 낮고 오른쪽으로 밀린다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "faa24da27063ba274d036459c962256996195485201292af497391ac72e822a8"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7359": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 47px(1.57%)",
+    "다시 풀면 카메라가 5.0m 옮겨 감"
+   ],
+   "key": "11fb7a3dace2a4b0",
+   "pass": false,
+   "rmsPctW": 1.57,
+   "rmsPx": 47.14,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7359.png",
+    "key": "11fb7a3dace2a4b0",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "b8431f53bc0c934564b96f611f41ba9ba4aca23eaf586aaec3354b1447b812de"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7360": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 57px(1.92%)",
+    "뺀 점 어긋남 가운데 값 103px(3.42%)",
+    "뺀 점 어긋남 최대 136px(4.53%, 중삼문 4)",
+    "다시 풀면 카메라가 6.4m 옮겨 감"
+   ],
+   "key": "ab56728b6ebc242b",
+   "pass": false,
+   "rmsPctW": 1.92,
+   "rmsPx": 57.46,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7360.png",
+    "key": "ab56728b6ebc242b",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "588a81959d92857d425be234ded3a1d863c9c8d26d9e7d9d767ece1246278047"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7362": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점이 가리키는 특징점이 사전에 없음: yhj_eojaesil_W_ridge, yhj_eojaesil_E_ridge, yhj_eojaesil_SW_eave"
+   ],
+   "key": "6de6eacac6d1144c",
+   "missingRefs": [
+    "yhj_eojaesil_W_ridge",
+    "yhj_eojaesil_E_ridge",
+    "yhj_eojaesil_SW_eave"
+   ],
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7362.png",
+    "key": "6de6eacac6d1144c",
+    "note": "지붕이 사진과 다른 곳에 놓인다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "93fc67303fe3755b3a88ef12db909e211079d2264b86c6c4bbab3cc00088c5f1"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7363": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "15773fa868ad2377",
+   "pass": true,
+   "rmsPctW": 0.29,
+   "rmsPx": 8.71,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7363.png",
+    "key": "15773fa868ad2377",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "e12a80c5cf4c326ddbfdb40d69911a13e7ab7f838e939d092bb45c3c6870e2d9"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7364": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "2fd6b617318cb42c",
+   "pass": true,
+   "rmsPctW": 0.23,
+   "rmsPx": 6.99,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7364.png",
+    "key": "2fd6b617318cb42c",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "1495c4dc0de148dd503c4341e4ca936261eea2240e560e7f641624f280023bca"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7366": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "c907172c47a34ee1",
+   "pass": true,
+   "rmsPctW": 0.19,
+   "rmsPx": 5.73,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7366.png",
+    "key": "c907172c47a34ee1",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "d67ef8566486e10b0bd9c44333758325643149b2d44a4d1715cc797cadb4a1cd"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7367": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7367.png",
+    "key": "no-points",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "0608c2717aa3c23347b6fa4051eecfd41c20a46568279a6ef4b08763a8bcf7c2"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7370": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_nmk_gp7370.png",
+    "key": "no-points",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "1594f181debecd4cb1f6a3914698388c8445059bb1f20444e5939ba07d222256"
+   },
+   "warns": []
+  },
+  "preset_1925_pines_side": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 16px(0.97%)",
+    "뺀 점 어긋남 가운데 값 24px(1.53%)",
+    "뺀 점 어긋남 최대 127px(7.95%, turret_SW_cornice)"
+   ],
+   "key": "caa13b1e440c75f8",
+   "pass": false,
+   "rmsPctW": 0.97,
+   "rmsPx": 15.58,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1925_pines_side.png",
+    "key": "caa13b1e440c75f8",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "3547af341cd6307a60da4f9886e3d5b831d5dd075780d80b9d210eb56e552de0"
+   },
+   "warns": [
+    "주점 가로 0.582",
+    "땅 위 +3.84m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1926_zenmen_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 115px(7.18%, turret_finial)",
+    "다시 풀면 카메라가 5.7m 옮겨 감"
+   ],
+   "key": "cce7e78acba59e13",
+   "pass": false,
+   "rmsPctW": 0.6,
+   "rmsPx": 9.59,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1926_zenmen_se.png",
+    "key": "cce7e78acba59e13",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "0c790bb024abc21f711b7f2423374538f257ddc62247b9f44057ad273b6986df"
+   },
+   "warns": [
+    "주점 가로 0.719",
+    "땅 위 +8.11m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1928_20yr_hist": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "다시 풀면 카메라가 4.1m 옮겨 감"
+   ],
+   "key": "67af90bb23fdcdff",
+   "pass": false,
+   "rmsPctW": 0.44,
+   "rmsPx": 4.2,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1928_20yr_hist.png",
+    "key": "67af90bb23fdcdff",
+    "note": "시계탑이 어긋나고 사진에 없는 건물이 앞을 가린다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "d1909062300bc2e3ff74b1186a8bd81c00a318e81ae2c5594f87440258e16a9b"
+   },
+   "warns": [
+    "주점 세로 0.855",
+    "가로화각 16.0°"
+   ]
+  },
+  "preset_1928_yoran_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "다시 풀면 카메라가 6.0m 옮겨 감"
+   ],
+   "key": "a6ec7130d21794a0",
+   "pass": false,
+   "rmsPctW": 0.51,
+   "rmsPx": 8.09,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1928_yoran_se.png",
+    "key": "a6ec7130d21794a0",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "50abee7968a9cfb2d60b0c94c684f768b1dca354b6ad825348448d41e6d6ac56"
+   },
+   "warns": [
+    "주점 가로 0.680",
+    "땅 위 +10.83m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1930s_hosp_postcard": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 64px(4.0%)",
+    "다시 풀면 카메라가 38.8m 옮겨 감"
+   ],
+   "key": "10f64fa04a3de53e",
+   "pass": false,
+   "rmsPctW": 4.0,
+   "rmsPx": 63.96,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1930s_hosp_postcard.png",
+    "key": "10f64fa04a3de53e",
+    "note": "오른쪽 익랑이 사진보다 낮다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "040b9cb64ed4d1820f785e71e77f03290a6012703eada4eb2f4a2f22fb4ec5d1"
+   },
+   "warns": [
+    "주점 가로 0.286"
+   ]
+  },
+  "preset_1930s_imperial_univ_hosp_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 139px(8.69%, turret_SW_cornice)",
+    "다시 풀면 카메라가 3.5m 옮겨 감"
+   ],
+   "key": "60530e22bab3d063",
+   "pass": false,
+   "rmsPctW": 0.5,
+   "rmsPx": 8.06,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1930s_imperial_univ_hosp_se.png",
+    "key": "60530e22bab3d063",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "df9ebb6d00bcd769923e00694a8ec42451e782004672ec65a209e467140cebfa"
+   },
+   "warns": [
+    "주점 가로 0.764",
+    "땅 위 +3.96m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1930s_med_main": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 19px(1.52%)",
+    "뺀 점 어긋남 가운데 값 30px(2.31%)",
+    "뺀 점 어긋남 최대 79px(6.15%, wing2F_N_gable_peak)",
+    "다시 풀면 카메라가 9.7m 옮겨 감"
+   ],
+   "key": "a3c11bf2a4f9b1af",
+   "pass": false,
+   "rmsPctW": 1.52,
+   "rmsPx": 19.49,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1930s_med_main.png",
+    "key": "a3c11bf2a4f9b1af",
+    "note": "사진은 2층인데 모델은 3층 건물이다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "465192113daa14086b8dd15c37f072bd3f2ee76e6ee7b5cc5a52e78f3f90dd2f"
+   },
+   "warns": [
+    "주점 가로 0.796",
+    "땅 위 +4.84m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1930s_outpatient_cars": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "685b0c0fbbe667fc",
+   "pass": true,
+   "rmsPctW": 0.59,
+   "rmsPx": 4.47,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1930s_outpatient_cars.png",
+    "key": "685b0c0fbbe667fc",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "18ba75d3416f3f4b87d6e2f419aaf63d98de21e55d0e998275528495436e67d2"
+   },
+   "warns": [
+    "땅 위 +3.56m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1930s_rc_annex_1932": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 11px(1.39%)",
+    "다시 풀면 카메라가 8.6m 옮겨 감"
+   ],
+   "key": "dcbccf1c4694279f",
+   "pass": false,
+   "rmsPctW": 1.39,
+   "rmsPx": 10.6,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1930s_rc_annex_1932.png",
+    "key": "dcbccf1c4694279f",
+    "note": "건물의 앞쪽 지붕선이 사진보다 높다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "5a703be97759db082f5e1a22aba719fa1a636dcbd3172e2b1e086bb8de17d530"
+   },
+   "warns": [
+    "주점 가로 0.711"
+   ]
+  },
+  "preset_1930s_univ_aerial": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 28px(2.05%)",
+    "뺀 점 어긋남 최대 68px(4.97%, bugaksan_peak)",
+    "다시 풀면 카메라가 268.3m 옮겨 감"
+   ],
+   "key": "42c9a55396609c7d",
+   "pass": false,
+   "rmsPctW": 2.05,
+   "rmsPx": 27.83,
+   "warns": []
+  },
+  "preset_1934_keijo_univ": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 100px(7.65%)",
+    "뺀 점 어긋남 가운데 값 37px(2.84%)",
+    "뺀 점 어긋남 최대 177px(13.59%, inwangsan)",
+    "다시 풀면 카메라가 38.5m 옮겨 감"
+   ],
+   "key": "6e64a131d0997c7f",
+   "pass": false,
+   "rmsPctW": 7.65,
+   "rmsPx": 99.84,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1934_keijo_univ.png",
+    "key": "6e64a131d0997c7f",
+    "note": "굴뚝과 건물 왼쪽 끝이 사진과 다르다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "6fe7b13d24c805b638610328bf5000454fbd0a3ae35cca1d40b19e20721b4db0"
+   },
+   "warns": [
+    "땅 위 +17.94m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1936_keijo_yiran": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 16px(1.22%)",
+    "뺀 점 어긋남 최대 78px(5.97%, annex_west_cupola)"
+   ],
+   "key": "e515d52c607e759c",
+   "pass": false,
+   "rmsPctW": 1.22,
+   "rmsPx": 15.98,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1936_keijo_yiran.png",
+    "key": "e515d52c607e759c",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "47a78c54f85ee8f36c895fe25968d0c9693031f9d6f2154f334d5a397423aea5"
+   },
+   "warns": [
+    "주점 가로 0.350",
+    "땅 위 +3.61m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1939_keijo_hosp_chimney": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "점 5개(최소 6)",
+    "뺀 점 어긋남 최대 181px(11.3%, kitchen_boiler_chimney_top)",
+    "다시 풀면 카메라가 3.5m 옮겨 감"
+   ],
+   "key": "d82f68eeeb2f3b17",
+   "pass": false,
+   "rmsPctW": 0.65,
+   "rmsPx": 10.36,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1939_keijo_hosp_chimney.png",
+    "key": "d82f68eeeb2f3b17",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "350c3cc4bfc5451cd0b527a3a6baa51593ad43b011e4d79f5435b201e6248b39"
+   },
+   "warns": [
+    "주점 가로 0.311",
+    "가로화각 92.3°",
+    "땅 위 +9.66m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1960_campus_aerial": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 13px(1.38%)",
+    "뺀 점 어긋남 가운데 값 28px(2.92%)",
+    "뺀 점 어긋남 최대 57px(5.93%, medSE_eave)",
+    "다시 풀면 카메라가 288.3m 옮겨 감"
+   ],
+   "key": "8583dfc7a6e0bbce",
+   "pass": false,
+   "rmsPctW": 1.38,
+   "rmsPx": 13.3,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1960_campus_aerial.png",
+    "key": "8583dfc7a6e0bbce",
+    "note": "의대 본관 둘레의 건물이 사진과 어긋난다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "42e7e6b20254c8d8995d4750b11eabc5851745fb73556bcd47221f026e472ed2"
+   },
+   "warns": []
+  },
+  "preset_1960_campus_aerial_south": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "다시 풀면 카메라가 11.3m 옮겨 감"
+   ],
+   "key": "4a5eb80104839d26",
+   "pass": false,
+   "rmsPctW": 0.56,
+   "rmsPx": 4.24,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1960_campus_aerial_south.png",
+    "key": "4a5eb80104839d26",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "b913d92ed86d406ba4ab77946119e3d46336f9bab9552f9328596aec903091dc"
+   },
+   "warns": []
+  },
+  "preset_1960_old_wards_aerial": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "다시 풀면 카메라가 3.1m 옮겨 감"
+   ],
+   "key": "fdbc98cc83805b29",
+   "pass": false,
+   "rmsPctW": 0.37,
+   "rmsPx": 5.96,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1960_old_wards_aerial.png",
+    "key": "fdbc98cc83805b29",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "eba971fbf5c4fe9025f474092a9aac0089ab9ebf4f4633260a95a68778a0e2fa"
+   },
+   "warns": [
+    "주점 가로 0.728",
+    "주점 세로 0.220"
+   ]
+  },
+  "preset_1968_main_gate": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 117px(12.07%, gate_pillar_R_1968)"
+   ],
+   "key": "bf7ad99e1c0126fe",
+   "pass": false,
+   "rmsPctW": 0.68,
+   "rmsPx": 6.54,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1968_main_gate.png",
+    "key": "bf7ad99e1c0126fe",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "1b995ae95669243b2abae239e31d4f9fb546d2b13b98179c5f217c0c73c4886e"
+   },
+   "warns": []
+  },
+  "preset_1973_main_front": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 42px(4.37%, flowerbed_W_curb)"
+   ],
+   "key": "433266b0afc66985",
+   "pass": false,
+   "rmsPctW": 0.69,
+   "rmsPx": 6.69,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1973_main_front.png",
+    "key": "433266b0afc66985",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "57182accdbf2db8e529c5aa531c82d94578066294250b6832b0c3ac198cf16d4"
+   },
+   "warns": [
+    "땅 위 +6.26m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1973_ward3": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "점 4개(최소 6)",
+    "풀이 오차 319px(33.02%)",
+    "다시 풀면 카메라가 9.7m 옮겨 감"
+   ],
+   "key": "15e947ae4f2b9529",
+   "pass": false,
+   "rmsPctW": 33.02,
+   "rmsPx": 318.96,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1973_ward3.png",
+    "key": "15e947ae4f2b9529",
+    "note": "오른쪽으로 갈수록 창이 사진에서 벗어난다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "a48d8b74d131cc3ff42f0ff2ae0155e646f0ebe054a6a92515ecf816c73e9db1"
+   },
+   "warns": [
+    "가로화각 87.5°",
+    "땅 위 +5.94m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_1983_main_front": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "40e7ea7f1016bf6a",
+   "pass": true,
+   "rmsPctW": 0.29,
+   "rmsPx": 4.68,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1983_main_front.png",
+    "key": "40e7ea7f1016bf6a",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "209d990036b816728a6a04810a49a26e16f12ac98327f3201288940b927a57af"
+   },
+   "warns": [
+    "땅 위 +3.77m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2002_main_aerial": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 가운데 값 34px(3.49%)",
+    "뺀 점 어긋남 최대 74px(7.6%, west_pav_NW_eave)",
+    "다시 풀면 카메라가 35.3m 옮겨 감"
+   ],
+   "key": "ab8b6a224283f94c",
+   "pass": false,
+   "rmsPctW": 0.63,
+   "rmsPx": 6.12,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_main_aerial.png",
+    "key": "ab8b6a224283f94c",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "1199c636b9a7850bc1651fa58a854166c82049d065b46ff3c25c1e87c17f9b64"
+   },
+   "warns": [
+    "주점 세로 0.900"
+   ]
+  },
+  "preset_2002_report_high_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "276d230d2f712ec3",
+   "pass": true,
+   "rmsPctW": 0.35,
+   "rmsPx": 5.59,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_high_se.png",
+    "key": "276d230d2f712ec3",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "30317df9fc4d72f8bf29f9d8fb43b8f34a787ec7ab5dc47edf1e409d17f85ee9"
+   },
+   "warns": [
+    "땅 위 +31.87m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_2002_report_night_sw": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 40px(2.48%)",
+    "뺀 점 어긋남 최대 97px(6.06%, east_pav_SW_eave)",
+    "다시 풀면 카메라가 9.3m 옮겨 감"
+   ],
+   "key": "4b74df86ed070f92",
+   "pass": false,
+   "rmsPctW": 2.48,
+   "rmsPx": 39.74,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_night_sw.png",
+    "key": "4b74df86ed070f92",
+    "note": "본관 지붕과 환기탑이 사진에서 벗어난다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "6c440417dc5bf6a441895b53c175b0a4d372360603fee3209bedd0955c7a9c98"
+   },
+   "warns": [
+    "땅 위 +11.97m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2002_report_p012_a": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "4f00412fb26cb036",
+   "pass": true,
+   "rmsPctW": 0.37,
+   "rmsPx": 5.97,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_a.png",
+    "key": "4f00412fb26cb036",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "9cb0743e50a9c766aac364db8e9102b374f5023447092ffb716ef2e42114597c"
+   },
+   "warns": []
+  },
+  "preset_2002_report_p012_b": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "9d4d4f95b318dd80",
+   "pass": true,
+   "rmsPctW": 0.38,
+   "rmsPx": 6.1,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_b.png",
+    "key": "9d4d4f95b318dd80",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "ea3f0957c3dc2d9ec3392f0043aaed2e999448297fc81088c8257ffac5598fee"
+   },
+   "warns": [
+    "땅 위 +18.60m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_2002_report_p012_c": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 115px(7.21%, west_pav_SW_eave)"
+   ],
+   "key": "11bc3af9903c19aa",
+   "pass": false,
+   "rmsPctW": 0.27,
+   "rmsPx": 4.38,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_c.png",
+    "key": "11bc3af9903c19aa",
+    "note": "본관 지붕이 사진보다 높다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "48470e6231c785f2369d967b4d139ef42ac290682562c61a39b12ba9767df530"
+   },
+   "warns": [
+    "땅 위 +5.54m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2002_report_p012_d": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 53px(3.3%, west_vent_top)",
+    "다시 풀면 카메라가 9.9m 옮겨 감"
+   ],
+   "key": "4ea7440309e545ff",
+   "pass": false,
+   "rmsPctW": 0.75,
+   "rmsPx": 11.99,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_d.png",
+    "key": "4ea7440309e545ff",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "e5fbb617a7d07d3aa40760ed0c332e2befd52cbf3cfc2197c9fb5c71abb5c3aa"
+   },
+   "warns": [
+    "주점 가로 0.622"
+   ]
+  },
+  "preset_2007_high_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "27f18dc374cd1c9a",
+   "pass": true,
+   "rmsPctW": 0.4,
+   "rmsPx": 6.33,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2007_high_se.png",
+    "key": "27f18dc374cd1c9a",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "0b3c658f2dd6c03598043ecc4efa1475b72882197cccbdc49df2942a62cdc91a"
+   },
+   "warns": [
+    "땅 위 +35.69m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_2009_front_axis": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "810c2ba19e816f50",
+   "pass": true,
+   "rmsPctW": 0.21,
+   "rmsPx": 3.44,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2009_front_axis.png",
+    "key": "810c2ba19e816f50",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "02b72d914b6ca59d63d1193cb7bc3b8514ddeb4d019c5d43a6dcd63e007382a4"
+   },
+   "warns": [
+    "땅 위 +3.56m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2020_front_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "a67b2b1cffcf4bcc",
+   "pass": true,
+   "rmsPctW": 0.53,
+   "rmsPx": 8.54,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2020_front_se.png",
+    "key": "a67b2b1cffcf4bcc",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "449b2c0b995c5b707b4a67446740643728bc298e4e8f299b24d5abc1fdb4f770"
+   },
+   "warns": [
+    "땅 위 +4.39m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2020_rear_north": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "b36d11b281aa22a9",
+   "pass": true,
+   "rmsPctW": 0.2,
+   "rmsPx": 3.21,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2020_rear_north.png",
+    "key": "b36d11b281aa22a9",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "9d0e29716cac0e2c13688220369046df6e53d45ccd01de89fa6f6738885cf778"
+   },
+   "warns": [
+    "땅 위 +2.48m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+   ]
+  },
+  "preset_2020_side_entrance": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "점 5개(최소 6)",
+    "풀이 오차 155px(9.7%)",
+    "다시 풀면 카메라가 8.9m 옮겨 감"
+   ],
+   "key": "6095e7f3f21cfe55",
+   "pass": false,
+   "rmsPctW": 9.7,
+   "rmsPx": 155.14,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2020_side_entrance.png",
+    "key": "6095e7f3f21cfe55",
+    "note": "문과 창이 사진과 다른 곳에 놓인다(약 900px로 줄인 그림에서 봄)",
+    "result": "어긋남",
+    "sha256": "e98629fa526dbf74b9a3cd2c6a35e03cbcc2f84bf528faad0de63f27636ba328"
+   },
+   "warns": []
+  },
+  "preset_2025_front": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 30px(2.33%)",
+    "뺀 점 어긋남 가운데 값 22px(1.76%)",
+    "뺀 점 어긋남 최대 112px(8.74%, west_pav_finial_tip)",
+    "다시 풀면 카메라가 2.2m 옮겨 감"
+   ],
+   "key": "28a61f70a30d4e15",
+   "pass": false,
+   "rmsPctW": 2.33,
+   "rmsPx": 29.79,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2025_front.png",
+    "key": "28a61f70a30d4e15",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "ef4f1eff8d952473270387278f7f34e9357d9c44fa9c9946a8a8ce025e188d77"
+   },
+   "warns": []
+  },
+  "preset_2026_tower_close": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 9px(0.86%)",
+    "뺀 점 어긋남 가운데 값 17px(1.62%)",
+    "뺀 점 어긋남 최대 44px(4.12%, dome_crown)",
+    "다시 풀면 카메라가 3.3m 옮겨 감"
+   ],
+   "key": "642c6d10b1f54d65",
+   "pass": false,
+   "rmsPctW": 0.86,
+   "rmsPx": 9.18,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2026_tower_close.png",
+    "key": "642c6d10b1f54d65",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "3b95e9faf59305c17935ff8568440a3de5e4b89fcc2c4e65f36e93fd653f138d"
+   },
+   "warns": [
+    "땅 위 +22.84m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  }
+ },
+ "schemaVersion": 1
+}

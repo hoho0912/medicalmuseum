@@ -1,0 +1,1922 @@
+{
+ "generatedBy": "scripts/check_map_overlay.py",
+ "layers": {
+  "1908_blueprint": {
+   "mapSha256": "2ada228df2fb1eafa27fe8b1eb09d1006743c15aee523a5fcc71d564d887778c",
+   "year": 1908,
+   "grade": "A",
+   "limitM": 2.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "pharm_1908",
+    "ward_w1",
+    "ward_w2",
+    "ward_w3",
+    "ward_e1",
+    "ward_e2",
+    "ward_e3",
+    "kitchen_1908",
+    "iso_1908"
+   ],
+   "groupShiftM": {
+    "dxM": -0.5,
+    "dzM": 0.5,
+    "offsetM": 0.71,
+    "lowConfidence": false
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 0.71,
+     "dxM": 0.5,
+     "dzM": -0.5,
+     "note": "원도에 본관 평면이 그려져 있으며 스크립트 값(+0.5, -0.5m)이 본관 외벽과 일치"
+    },
+    {
+     "id": "pharm_1908",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.5,
+     "dzM": 0.0,
+     "note": "원도에 약국(藥局)이 그려져 있으나 스크립트 값(-6.0, +5.5m, 8.14m)은 남서쪽 본관 북측 벽·실내(회계실·서기실)에 잘못 붙은 값; 약국 위치 반경 3m 탐색으로 (+0.5, 0.0m, 0.50m)로 수정"
+    },
+    {
+     "id": "ward_w1",
+     "drawn": true,
+     "offsetM": 1.41,
+     "dxM": -1.0,
+     "dzM": -1.0,
+     "note": "원도에 서 제1호 병실이 그려져 있으며 스크립트 값(-1.0, -1.0m)이 해당 병동 범위 안에 있음"
+    },
+    {
+     "id": "ward_w2",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": 0.5,
+     "dzM": -1.0,
+     "note": "원도에 서 제2호 병실이 그려져 있으며 스크립트 값(+0.5, -1.0m)이 해당 병동 범위 안에 있음"
+    },
+    {
+     "id": "ward_w3",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.0,
+     "dzM": -0.5,
+     "note": "원도에 서 제3호 병실이 그려져 있으며 스크립트 값(0.0, -0.5m)이 해당 병동 외벽과 일치"
+    },
+    {
+     "id": "ward_e1",
+     "drawn": true,
+     "offsetM": 1.41,
+     "dxM": -1.0,
+     "dzM": -1.0,
+     "note": "원도에 동 제1호 병실이 그려져 있으며 스크립트 값(-1.0, -1.0m)이 해당 병동 범위 안에 있음"
+    },
+    {
+     "id": "ward_e2",
+     "drawn": true,
+     "offsetM": 0.71,
+     "dxM": -0.5,
+     "dzM": 0.5,
+     "note": "원도에 동 제2호 병실이 그려져 있으며 스크립트 값(-0.5, +0.5m)이 해당 병동 외벽과 일치"
+    },
+    {
+     "id": "ward_e3",
+     "drawn": true,
+     "offsetM": 0.71,
+     "dxM": -0.5,
+     "dzM": 0.5,
+     "note": "원도에 동 제3호 병실이 그려져 있으며 스크립트 값(-0.5, +0.5m)이 해당 병동 외벽과 일치"
+    },
+    {
+     "id": "kitchen_1908",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": -0.5,
+     "dzM": -1.0,
+     "note": "원도에 취사장·회실이 그려져 있으며 스크립트 값(-0.5, -1.0m)이 해당 건물 범위 안에 있음"
+    },
+    {
+     "id": "iso_1908",
+     "drawn": true,
+     "offsetM": 2.06,
+     "dxM": -2.0,
+     "dzM": -0.5,
+     "note": "원도에 북측 전염병실이 그려져 있음; 스크립트 값(-2.0, -0.5m, 2.06m)은 옆 건물은 아니나 서측 치수선·내부 칸막이 선에 끌린 편향 포함(실제 외벽은 원위치에 밀착)"
+    }
+   ],
+   "hospitalRmsM": 1.13,
+   "hospitalMaxM": 2.06,
+   "roadDxM": -7.0,
+   "roadDzM": -40.0,
+   "roadOffsetM": 0.71,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1908_blueprint.png",
+   "verifiedBy": "out/map_overlay/verify/1908_blueprint.json",
+   "verifyJudgement": "건물 10동 모두 원도에 그려져 있으며 pharm_1908 오정합(8.14m->0.50m) 수정 후 병원 RMS 1.13m(A급 2.0m 이내), 도로는 원도 바깥 미기재·정면 회차로만 4.12m(A급 2.0m 초과)",
+   "roadFix": "out/road_fix/1908_porch.json (4.12m -> 0.71m)"
+  },
+  "1916_site": {
+   "mapSha256": "c2bff7853f70bf70b2848ed0249e30314ec00a9b1fadc292814762649fb6dcca",
+   "year": 1916,
+   "grade": "A",
+   "limitM": 2.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "pharm_1908",
+    "ward_w1",
+    "ward_w2",
+    "ward_w3",
+    "ward_e1",
+    "ward_e2",
+    "ward_e3",
+    "kitchen_1908",
+    "iso_1908",
+    "annex_west",
+    "ward_w_1911_3",
+    "ward_w_1911_5",
+    "ward_e_1911_4",
+    "ward_e_1912_5",
+    "ward_aux_ne_1916",
+    "kitchen_coal_1916",
+    "nurses_dorm_1911",
+    "inf_ward_ne_1911",
+    "psych_ward_1913",
+    "psych_aux_e1_1913",
+    "psych_aux_e2_1913",
+    "psych_aux_e3_1913",
+    "autopsy_1916",
+    "west_ward_aux2_1916",
+    "west_clinic_w1_1916",
+    "west_clinic_w2_1916",
+    "west_clinic_w3_1916",
+    "west_clinic_s1_1916",
+    "charity_ward_sw_1916"
+   ],
+   "groupShiftM": {
+    "dxM": -2.0,
+    "dzM": 1.0,
+    "offsetM": 2.24,
+    "lowConfidence": true
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 2.92,
+     "dxM": -1.5,
+     "dzM": 2.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 4.3,
+     "dxM": -3.5,
+     "dzM": 2.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "pharm_1908",
+     "drawn": true,
+     "offsetM": 2.5,
+     "dxM": -2.5,
+     "dzM": 0.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_w1",
+     "drawn": true,
+     "offsetM": 2.55,
+     "dxM": -0.5,
+     "dzM": 2.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_w2",
+     "drawn": true,
+     "offsetM": 1.58,
+     "dxM": -0.5,
+     "dzM": 1.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_w3",
+     "drawn": true,
+     "offsetM": 2.0,
+     "dxM": -2.0,
+     "dzM": 0.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_e1",
+     "drawn": true,
+     "offsetM": 3.2,
+     "dxM": -2.5,
+     "dzM": 2.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_e2",
+     "drawn": true,
+     "offsetM": 4.61,
+     "dxM": -4.5,
+     "dzM": 1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_e3",
+     "drawn": true,
+     "offsetM": 5.02,
+     "dxM": -5.0,
+     "dzM": -0.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "kitchen_1908",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": -0.5,
+     "dzM": 1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "iso_1908",
+     "drawn": true,
+     "offsetM": 3.64,
+     "dxM": -3.5,
+     "dzM": -1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "annex_west",
+     "drawn": true,
+     "offsetM": 7.16,
+     "dxM": -1.5,
+     "dzM": 7.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_w_1911_3",
+     "drawn": true,
+     "offsetM": 2.0,
+     "dxM": 2.0,
+     "dzM": 0.0,
+     "note": "기존값(-7.5,+4.5, 8.75m)이 병동 남서쪽 빈 공간과 취사장 동벽에 걸림; 원위치 중심 ±5m 탐색으로 해당 병동 위 후보(+2.0,+0.0) 채택"
+    },
+    {
+     "id": "ward_w_1911_5",
+     "drawn": true,
+     "offsetM": 2.0,
+     "dxM": 2.0,
+     "dzM": 0.0,
+     "note": "지도에 그려짐; 기존 스크립트가 lowConfidence로 RMS에서 뺐으나 이동 윤곽(+2.0,+0.0)이 도면 병동 위에 맞음"
+    },
+    {
+     "id": "ward_e_1911_4",
+     "drawn": true,
+     "offsetM": 4.12,
+     "dxM": -4.0,
+     "dzM": -1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_e_1912_5",
+     "drawn": true,
+     "offsetM": 4.12,
+     "dxM": -4.0,
+     "dzM": 1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "ward_aux_ne_1916",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": 0.5,
+     "dzM": -1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "kitchen_coal_1916",
+     "drawn": true,
+     "offsetM": 1.5,
+     "dxM": 0.0,
+     "dzM": -1.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "nurses_dorm_1911",
+     "drawn": true,
+     "offsetM": 2.06,
+     "dxM": 0.5,
+     "dzM": 2.0,
+     "note": "기존값(+4.0,+7.0, 8.06m)이 남동쪽 비탈면 빗금에 걸림; 도면상 '看護婦寄宿舎' 외곽선 위 국소최소(+0.5,+2.0) 채택"
+    },
+    {
+     "id": "inf_ward_ne_1911",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.0,
+     "dzM": 0.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "psych_ward_1913",
+     "drawn": true,
+     "offsetM": 17.12,
+     "dxM": -2.0,
+     "dzM": -17.0,
+     "note": "기존값(-4.0,+2.5, 4.72m)은 탐색창(G±6m)이 북쪽 도면 '精神病室' 본체에 닿지 못해 남쪽 담장 밖에 걸림; 북측 탐색으로 '精神病室' 전체 외곽에 정합(-2.0,-17.0)"
+    },
+    {
+     "id": "psych_aux_e1_1913",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": 0.5,
+     "dzM": 1.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "psych_aux_e2_1913",
+     "drawn": true,
+     "offsetM": 3.35,
+     "dxM": 1.5,
+     "dzM": 3.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "psych_aux_e3_1913",
+     "drawn": true,
+     "offsetM": 4.61,
+     "dxM": 1.0,
+     "dzM": 4.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "autopsy_1916",
+     "drawn": true,
+     "offsetM": 3.61,
+     "dxM": -2.0,
+     "dzM": 3.0,
+     "note": "기존값(-5.0,+3.5, 6.10m)이 서쪽 외곽 담장 선에 끌려감; 원위치 중심 ±3m 탐색으로 '解剖室' 건물 위 후보(-2.0,+3.0) 채택"
+    },
+    {
+     "id": "west_ward_aux2_1916",
+     "drawn": true,
+     "offsetM": 3.54,
+     "dxM": -0.5,
+     "dzM": 3.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "west_clinic_w1_1916",
+     "drawn": true,
+     "offsetM": 6.73,
+     "dxM": 4.5,
+     "dzM": -5.0,
+     "note": "기존값(+4.0,-5.0, 6.40m)이 탐색창 동쪽 경계(G_x+6=+4.0)에서 잘림; 경계 해제 탐색으로 건물 위 최적 후보(+4.5,-5.0) 채택"
+    },
+    {
+     "id": "west_clinic_w2_1916",
+     "drawn": true,
+     "offsetM": 1.5,
+     "dxM": 1.5,
+     "dzM": 0.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "west_clinic_w3_1916",
+     "drawn": true,
+     "offsetM": 3.35,
+     "dxM": 3.0,
+     "dzM": -1.5,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "west_clinic_s1_1916",
+     "drawn": true,
+     "offsetM": 4.92,
+     "dxM": -4.5,
+     "dzM": -2.0,
+     "note": "지도에 그려짐; 기존 스크립트 이동 윤곽이 해당 건물 그림 위에 일치"
+    },
+    {
+     "id": "charity_ward_sw_1916",
+     "drawn": true,
+     "offsetM": 3.04,
+     "dxM": 3.0,
+     "dzM": -0.5,
+     "note": "기존값(+4.0,+7.0, 8.06m)이 남쪽 진입도로와 옹벽 선으로 밀려남; 원위치 중심 ±3m 탐색으로 '病室' 대지·건물 중심 후보(+3.0,-0.5) 채택"
+    }
+   ],
+   "hospitalRmsM": 4.63,
+   "hospitalMaxM": 17.12,
+   "roadDxM": 1.5,
+   "roadDzM": 1.5,
+   "roadOffsetM": 2.55,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1916_site.png",
+   "verifiedBy": "out/map_overlay/verify/1916_site.json",
+   "verifyJudgement": "31동 모두 1916 부지평면도에 그려져 있으며 오정합 6동 보정 후 병원 RMS 4.63m(최대 17.12m, 정신병실 북측 편차 17.12m 및 동측 병동열 서측 편차 3~5m), 병원 둘레 길 2.55m로 A급 한도(2.0m)를 초과함"
+  },
+  "1922_topo": {
+   "mapSha256": "baba1f2b2a52d5ff7ad3b605ca109e0dd73adb8bf098e2602bc521835fc88746",
+   "year": 1922,
+   "grade": "B",
+   "limitM": 5.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "pharm_1908",
+    "ward_w1",
+    "ward_w2",
+    "ward_w3",
+    "ward_e1",
+    "ward_e2",
+    "ward_e3",
+    "kitchen_1908",
+    "iso_1908",
+    "annex_west",
+    "ward_w_1911_3",
+    "ward_w_1911_5",
+    "ward_e_1911_4",
+    "ward_e_1912_5",
+    "ward_aux_ne_1916",
+    "kitchen_coal_1916",
+    "nurses_dorm_1911",
+    "inf_ward_ne_1911",
+    "psych_ward_1913",
+    "psych_aux_e1_1913",
+    "psych_aux_e2_1913",
+    "psych_aux_e3_1913",
+    "autopsy_1916",
+    "west_ward_aux2_1916",
+    "west_clinic_w1_1916",
+    "west_clinic_w2_1916",
+    "west_clinic_w3_1916",
+    "west_clinic_s1_1916",
+    "charity_ward_sw_1916",
+    "psych_ward_north_1919",
+    "psych_clinic_east_1919"
+   ],
+   "groupShiftM": {
+    "dxM": -1.0,
+    "dzM": -4.5,
+    "offsetM": 4.61,
+    "lowConfidence": true
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 6.08,
+     "dxM": 1.0,
+     "dzM": 6.0,
+     "note": "기존 스크립트(G±6m 한계로 북쪽 +3.0,-0.5) 대신 남쪽 실제 본관 외벽·현관 위치로 재탐색"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 3.04,
+     "dxM": 0.5,
+     "dzM": 3.0,
+     "note": "기존 스크립트(북쪽 빈틈 +0.5,-5.5) 대신 실제 동쪽 날개채 건물 위로 재탐색"
+    },
+    {
+     "id": "pharm_1908",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1:10,000 지형도에 본관 북측 소형 약국이 별도 건물로 그려져 있지 않음(빈 중정 및 문자 院 자리)"
+    },
+    {
+     "id": "ward_w1",
+     "drawn": true,
+     "offsetM": 4.95,
+     "dxM": 3.5,
+     "dzM": -3.5,
+     "note": "서1열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "ward_w2",
+     "drawn": true,
+     "offsetM": 4.72,
+     "dxM": 2.5,
+     "dzM": -4.0,
+     "note": "서2열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "ward_w3",
+     "drawn": true,
+     "offsetM": 4.61,
+     "dxM": 1.0,
+     "dzM": -4.5,
+     "note": "서4열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "ward_e1",
+     "drawn": true,
+     "offsetM": 6.5,
+     "dxM": 0.0,
+     "dzM": -6.5,
+     "note": "기존 스크립트(-4.5,-6.5)가 서쪽 문자 醫 획에 끌려 동1열 실제 병동 동단 기준 후보로 보정"
+    },
+    {
+     "id": "ward_e2",
+     "drawn": true,
+     "offsetM": 10.2,
+     "dxM": 2.0,
+     "dzM": -10.0,
+     "note": "동2열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "ward_e3",
+     "drawn": true,
+     "offsetM": 7.02,
+     "dxM": -0.5,
+     "dzM": -7.0,
+     "note": "동3열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "kitchen_1908",
+     "drawn": true,
+     "offsetM": 1.41,
+     "dxM": -1.0,
+     "dzM": -1.0,
+     "note": "취사장·회실 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "iso_1908",
+     "drawn": true,
+     "offsetM": 8.06,
+     "dxM": -1.0,
+     "dzM": -8.0,
+     "note": "북측 격리병실 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "annex_west",
+     "drawn": true,
+     "offsetM": 6.32,
+     "dxM": 2.0,
+     "dzM": 6.0,
+     "note": "기존 스크립트(G±6m 한계로 북쪽 진입로 +1.0,-9.0에 붙음) 대신 남쪽 실제 서쪽 날개채 위로 재탐색"
+    },
+    {
+     "id": "ward_w_1911_3",
+     "drawn": true,
+     "offsetM": 6.73,
+     "dxM": 4.5,
+     "dzM": -5.0,
+     "note": "서3열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "ward_w_1911_5",
+     "drawn": true,
+     "offsetM": 7.52,
+     "dxM": 0.5,
+     "dzM": -7.5,
+     "note": "서5열 실제 병동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "ward_e_1911_4",
+     "drawn": true,
+     "offsetM": 12.09,
+     "dxM": 6.0,
+     "dzM": -10.5,
+     "note": "기존 스크립트(-3.0,-10.5)가 서쪽 문자 督·總에 끌려 동4열 실제 병동 및 동단 T자 돌출부 기준으로 보정"
+    },
+    {
+     "id": "ward_e_1912_5",
+     "drawn": true,
+     "offsetM": 12.02,
+     "dxM": 3.5,
+     "dzM": -11.5,
+     "note": "기존 스크립트(-0.5,+1.0)가 바로 남쪽 이웃 동4열 병동에 잘못 붙어 북쪽 실제 동5열 병동 위치로 교정"
+    },
+    {
+     "id": "ward_aux_ne_1916",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1:10,000 지형도에 북측 격리병실 동편 소독실이 별도 건물로 그려져 있지 않음(동5열 북동단과 경사면 기호만 존재)"
+    },
+    {
+     "id": "kitchen_coal_1916",
+     "drawn": true,
+     "offsetM": 2.69,
+     "dxM": -1.0,
+     "dzM": -2.5,
+     "note": "석탄·보일러고 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "nurses_dorm_1911",
+     "drawn": true,
+     "offsetM": 9.3,
+     "dxM": 5.5,
+     "dzM": 7.5,
+     "note": "기존 스크립트(G±6m 한계로 북동쪽 +5.0,-6.5 반대 방향 이동) 대신 남동쪽 실제 간호부기숙사 본동으로 교정"
+    },
+    {
+     "id": "inf_ward_ne_1911",
+     "drawn": true,
+     "offsetM": 6.67,
+     "dxM": -1.5,
+     "dzM": -6.5,
+     "note": "동북측 제7호 전염병동 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "psych_ward_1913",
+     "drawn": true,
+     "offsetM": 4.74,
+     "dxM": -1.5,
+     "dzM": 4.5,
+     "note": "기존 스크립트(G±6m 한계로 북쪽 -0.5,-5.5 이동) 대신 남쪽 실제 ㅁ자 정신병실 본동으로 교정"
+    },
+    {
+     "id": "psych_aux_e1_1913",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "동측 도엽 접합선(x≈235) 바깥에 걸쳐 있으며 도로변 소형 부속사가 그려져 있지 않음"
+    },
+    {
+     "id": "psych_aux_e2_1913",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "동측 도엽 접합선 바깥 점선 도로 교차부 위이며 건물 그림이 없음"
+    },
+    {
+     "id": "psych_aux_e3_1913",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "동측 도엽 접합선 바깥이며 해당 자리의 사선 해칭 건물은 방향·규모가 다른 도로 건너편 인접 블록임"
+    },
+    {
+     "id": "autopsy_1916",
+     "drawn": true,
+     "offsetM": 13.09,
+     "dxM": -9.5,
+     "dzM": -9.0,
+     "note": "기존 스크립트(G±6m 서쪽 한계 -7.0에 걸림)를 확장해 서측 담장 안쪽 실제 H자 해부실 건물에 일치"
+    },
+    {
+     "id": "west_ward_aux2_1916",
+     "drawn": true,
+     "offsetM": 7.65,
+     "dxM": -7.5,
+     "dzM": 1.5,
+     "note": "기존 스크립트(G±6m 서쪽 한계 -7.0에 걸림)를 확장해 실제 서측 사면 격리처치실 건물에 일치"
+    },
+    {
+     "id": "west_clinic_w1_1916",
+     "drawn": true,
+     "offsetM": 10.97,
+     "dxM": -4.5,
+     "dzM": -10.0,
+     "note": "서측 분병실 1호 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "west_clinic_w2_1916",
+     "drawn": true,
+     "offsetM": 3.61,
+     "dxM": -2.0,
+     "dzM": -3.0,
+     "note": "서측 분병실 2호 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "west_clinic_w3_1916",
+     "drawn": true,
+     "offsetM": 2.06,
+     "dxM": -0.5,
+     "dzM": -2.0,
+     "note": "서측 분병실 3호 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "west_clinic_s1_1916",
+     "drawn": true,
+     "offsetM": 1.0,
+     "dxM": -1.0,
+     "dzM": 0.0,
+     "note": "서측 남단 부속병실 실제 건물에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "charity_ward_sw_1916",
+     "drawn": true,
+     "offsetM": 2.06,
+     "dxM": 0.5,
+     "dzM": -2.0,
+     "note": "남서측 시료병실 본동에 일치(기존 스크립트 값 유지)"
+    },
+    {
+     "id": "psych_ward_north_1919",
+     "drawn": true,
+     "offsetM": 2.06,
+     "dxM": -0.5,
+     "dzM": 2.0,
+     "note": "기존 스크립트(G±6m 남쪽 상한 +1.5에 걸림)를 확장해 정신병실 북측 증축병동에 일치"
+    },
+    {
+     "id": "psych_clinic_east_1919",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "정신병실 동벽과 도엽 접합선 사이 빈 지면으로 1:10,000 지형도에 그려져 있지 않음"
+    }
+   ],
+   "hospitalRmsM": 7.06,
+   "hospitalMaxM": 13.09,
+   "roadDxM": 2.5,
+   "roadDzM": 2.5,
+   "roadOffsetM": 3.54,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1922_topo.png",
+   "verifiedBy": "out/map_overlay/verify/1922_topo.json",
+   "verifyJudgement": "그려진 병원 건물 27동(미기재 6동 제외) 기준 hospitalRmsM=7.06m(최대 13.09m)로 B급 한도(5.0m)를 초과하며(1:10,000 원도에서 본관은 남쪽 +6m·북측 병동군은 북쪽 -4~-11.5m로 남북 과장, 해부실·간호부기숙사·서측 분병실 1호도 9~13m 어긋남), 병원 둘레 도로 8선은 roadOffsetM=3.54m(dx=+2.5m, dz=+2.5m)로 B급 한도(5.0m) 안에 듦."
+  },
+  "1936_parcel": {
+   "mapSha256": "5dbd42951435b897ddd0cd3f97815af44555e480ab4e9e04cd3f99eaf8f9d040",
+   "year": 1936,
+   "grade": "B",
+   "limitM": 5.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "pharm_1908",
+    "ward_w1",
+    "ward_w2",
+    "ward_e1",
+    "ward_e2",
+    "ward_e3",
+    "annex_west",
+    "ward_w_1911_3",
+    "ward_e_1911_4",
+    "nurses_dorm_1911",
+    "west_ward_aux2_1916",
+    "outpatient_1924",
+    "keijo_hosp_surg_1930",
+    "keijo_kitchen_1930",
+    "outpatient_rc_1932",
+    "keijo_psych_1927",
+    "charity_ward_1930s",
+    "keijo_res_e1_1929",
+    "keijo_animal_1930",
+    "keijo_inf_ne_1931",
+    "keijo_inf_w_1931",
+    "west_aux1_1936",
+    "west_aux2_1936",
+    "west_aux3_1936",
+    "west_boiler_1936",
+    "ward_rc_r3_1936",
+    "ward_rc_r4_1935"
+   ],
+   "groupShiftM": {
+    "dxM": 0.5,
+    "dzM": 1.0,
+    "offsetM": 1.12,
+    "lowConfidence": false
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 4.47,
+     "dxM": -4.0,
+     "dzM": 2.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.5,
+     "dzM": 0.0,
+     "note": "기존 값(-5.0,0.0)은 연속 전면 막대에서 서쪽 본관 쪽으로 밀렸고, 거의 같은 점수(1.693 대 1.692)로 동쪽 별관 자리에 놓이는 후보(+0.5,0.0) 선택"
+    },
+    {
+     "id": "pharm_1908",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 중앙 쌍복도 사이 중정이 공백으로 그려져 약국 별동 미기재"
+    },
+    {
+     "id": "ward_w1",
+     "drawn": true,
+     "offsetM": 4.5,
+     "dxM": 4.5,
+     "dzM": 0.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "ward_w2",
+     "drawn": true,
+     "offsetM": 6.71,
+     "dxM": 3.0,
+     "dzM": -6.0,
+     "note": "기존 값(-4.0,+7.0)은 1·2열 사이 빈 중정에 붙었고, 서쪽 취사장(keijo_kitchen_1930)으로 밀리는 후보 대신 서2열 병동 본체 위 후보(+3.0,-6.0) 선택"
+    },
+    {
+     "id": "ward_e1",
+     "drawn": true,
+     "offsetM": 6.52,
+     "dxM": -6.5,
+     "dzM": -0.5,
+     "note": "기존 값(-5.5,-0.5)이 G±6m 탐색 경계(-5.5m)에 걸려 경계를 풀어 동1열 병동 동단 그림 위 후보(-6.5,-0.5) 선택"
+    },
+    {
+     "id": "ward_e2",
+     "drawn": true,
+     "offsetM": 7.83,
+     "dxM": -7.0,
+     "dzM": -3.5,
+     "note": "기존 값(-5.0,-3.5)이 G±6m 탐색 경계 부근에서 멈춰 경계를 풀어 동2열 병동 그림 위 후보(-7.0,-3.5) 선택"
+    },
+    {
+     "id": "ward_e3",
+     "drawn": true,
+     "offsetM": 13.12,
+     "dxM": -10.0,
+     "dzM": -8.5,
+     "note": "기존 값(-1.0,+2.5)은 2·3열 사이 빈 중정에 붙어 북쪽 동3열 병동 그림 위 후보(-10.0,-8.5) 선택"
+    },
+    {
+     "id": "annex_west",
+     "drawn": true,
+     "offsetM": 3.04,
+     "dxM": 0.5,
+     "dzM": 3.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "ward_w_1911_3",
+     "drawn": true,
+     "offsetM": 12.75,
+     "dxM": 9.5,
+     "dzM": -8.5,
+     "note": "기존 값(-5.0,+2.5)은 2·3열 사이 빈 중정에 붙어 북쪽 서3열 병동 그림 위 후보(+9.5,-8.5) 선택"
+    },
+    {
+     "id": "ward_e_1911_4",
+     "drawn": true,
+     "offsetM": 14.92,
+     "dxM": -9.5,
+     "dzM": -11.5,
+     "note": "기존 값(0.0,+0.5)은 3·4열 사이 빈 중정에 붙어 북쪽 동4열 병동 그림 위 후보(-9.5,-11.5) 선택"
+    },
+    {
+     "id": "nurses_dorm_1911",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 동남측 필지가 공백으로 미기재"
+    },
+    {
+     "id": "west_ward_aux2_1916",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 서측 사면 해당 위치가 공백으로 미기재"
+    },
+    {
+     "id": "outpatient_1924",
+     "drawn": true,
+     "offsetM": 1.8,
+     "dxM": 1.0,
+     "dzM": -1.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "keijo_hosp_surg_1930",
+     "drawn": true,
+     "offsetM": 5.7,
+     "dxM": 1.5,
+     "dzM": 5.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "keijo_kitchen_1930",
+     "drawn": true,
+     "offsetM": 1.41,
+     "dxM": 1.0,
+     "dzM": 1.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "outpatient_rc_1932",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 동남측 필지가 공백으로 미기재"
+    },
+    {
+     "id": "keijo_psych_1927",
+     "drawn": true,
+     "offsetM": 2.0,
+     "dxM": 0.0,
+     "dzM": -2.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "charity_ward_1930s",
+     "drawn": true,
+     "offsetM": 6.08,
+     "dxM": 1.0,
+     "dzM": 6.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "keijo_res_e1_1929",
+     "drawn": true,
+     "offsetM": 0.71,
+     "dxM": -0.5,
+     "dzM": 0.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "keijo_animal_1930",
+     "drawn": true,
+     "offsetM": 6.04,
+     "dxM": 5.5,
+     "dzM": -2.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "keijo_inf_ne_1931",
+     "drawn": true,
+     "offsetM": 2.5,
+     "dxM": 0.0,
+     "dzM": -2.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "keijo_inf_w_1931",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 서북측 해당 위치가 공백으로 미기재"
+    },
+    {
+     "id": "west_aux1_1936",
+     "drawn": true,
+     "offsetM": 0.71,
+     "dxM": 0.5,
+     "dzM": -0.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "west_aux2_1936",
+     "drawn": true,
+     "offsetM": 5.0,
+     "dxM": 0.0,
+     "dzM": 5.0,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "west_aux3_1936",
+     "drawn": true,
+     "offsetM": 4.61,
+     "dxM": -1.0,
+     "dzM": 4.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "west_boiler_1936",
+     "drawn": true,
+     "offsetM": 0.71,
+     "dxM": -0.5,
+     "dzM": -0.5,
+     "note": "기존 스크립트 후보가 지도 위 해당 건물 그림과 일치"
+    },
+    {
+     "id": "ward_rc_r3_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 북측은 개축 전 목조 병동(동서 4·5열과 쌍복도)으로 그려져 1936년 신축 RC 제3병동 미반영"
+    },
+    {
+     "id": "ward_rc_r4_1935",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936 지도 북측은 개축 전 목조 병동과 북측 격리병실로 그려져 1935년 신축 RC 제4병동 미반영"
+    }
+   ],
+   "hospitalRmsM": 6.48,
+   "hospitalMaxM": 14.92,
+   "roadDxM": 0.5,
+   "roadDzM": 1.5,
+   "roadOffsetM": 0.71,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1936_parcel.png",
+   "verifiedBy": "out/map_overlay/verify/1936_parcel.json",
+   "verifyJudgement": "그려진 22동(미기재·미반영 7동 제외) 재계산 결과 hospitalRmsM 6.48m(B급 한도 5.0m 초과, 북측 목조 2~4열 병동이 북으로 6~15m 밀림), 병원 둘레 도로 roadOffsetM 0.71m(B급 한도 안)로 건물 외곽과 도로는 대체로 맞으나 북측 병동군 내부 왜곡이 큼",
+   "note6400": "37e40ce 판과 같은 기준점·TPS로 6400×3520 출력(기준점·검증·LOO 값 동일), 겹침 값 그대로 씀"
+  },
+  "1946_ams": {
+   "mapSha256": "e811a6330f553cf2cbe855c8109179c20e7990dd516e34c8976fd9fa7918f83b",
+   "year": 1946,
+   "grade": "B",
+   "limitM": 5.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "annex_west",
+    "nurses_dorm_1911",
+    "west_ward_aux2_1916",
+    "outpatient_1924",
+    "keijo_hosp_surg_1930",
+    "keijo_kitchen_1930",
+    "outpatient_rc_1932",
+    "keijo_psych_1927",
+    "charity_ward_1930s",
+    "keijo_res_e1_1929",
+    "keijo_animal_1930",
+    "keijo_inf_ne_1931",
+    "keijo_inf_w_1931",
+    "west_aux1_1936",
+    "west_aux2_1936",
+    "west_aux3_1936",
+    "west_boiler_1936",
+    "ward_rc_r1_1940",
+    "ward_rc_r2_1939",
+    "ward_rc_r3_1936",
+    "ward_rc_r4_1935"
+   ],
+   "groupShiftM": {
+    "dxM": -30.5,
+    "dzM": -29.5,
+    "offsetM": 42.43,
+    "lowConfidence": true
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 9.01,
+     "dxM": -3.0,
+     "dzM": 8.5,
+     "note": "기존값(-26.5,-29.5 / 39.65m)은 미표시 건물 17동 영향으로 북서측 문자·격자선에 붙은 그룹 옮김 G(-30.5,-29.5)에 갇힘. 본관 남측 포티코·몸체 그림 위 후보(-3.0,+8.5)로 정정"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 1.5,
+     "dxM": 1.5,
+     "dzM": 0.0,
+     "note": "기존값(-30.5,-30.0 / 42.78m)은 그룹 옮김 G에 갇힘. 동쪽 인접 다른 건물로 미끄러지지 않는 동쪽 날개채 그림 위 후보(+1.5,0.0)로 정정"
+    },
+    {
+     "id": "annex_west",
+     "drawn": true,
+     "offsetM": 11.42,
+     "dxM": -4.5,
+     "dzM": 10.5,
+     "note": "기존값(-36.5,-29.0 / 46.62m)은 그룹 옮김 G에 갇힘. 서쪽 날개채 그림 위 후보(-4.5,+10.5)로 정정"
+    },
+    {
+     "id": "nurses_dorm_1911",
+     "drawn": true,
+     "offsetM": 7.38,
+     "dxM": 3.5,
+     "dzM": 6.5,
+     "note": "기존값(-26.0,-27.5 / 37.85m)은 그룹 옮김 G에 갇힘. 남동측 대각선 간호부기숙사 그림 위 후보(+3.5,+6.5)로 정정"
+    },
+    {
+     "id": "west_ward_aux2_1916",
+     "drawn": true,
+     "offsetM": 5.0,
+     "dxM": 0.0,
+     "dzM": 5.0,
+     "note": "기존값(-34.0,-32.5 / 47.03m)은 그룹 옮김 G에 갇힘. 경사 해칭·남측 다른 부속동에 붙지 않는 해당 소형 건물 그림 위 후보(0.0,+5.0)로 정정"
+    },
+    {
+     "id": "outpatient_1924",
+     "drawn": true,
+     "offsetM": 6.8,
+     "dxM": -2.0,
+     "dzM": 6.5,
+     "note": "기존값(-28.5,-29.0 / 40.66m)은 그룹 옮김 G에 갇힘. E자형 구 외래진료소 그림 위 후보(-2.0,+6.5)로 정정"
+    },
+    {
+     "id": "keijo_hosp_surg_1930",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1946 AMS L951 원도 측도 시점(1924~1926년경) 이후 1929년 준공 건물로 지도에 그려져 있지 않음(구 취사장·목조 병동 서단 자리)"
+    },
+    {
+     "id": "keijo_kitchen_1930",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1930년 준공 건물로 지도에 그려져 있지 않음(구 목조 병동 서단과 굴뚝 기호 자리)"
+    },
+    {
+     "id": "outpatient_rc_1932",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1932년 준공 건물로 지도에 그려져 있지 않음(간호부기숙사 남동측 빈 땅)"
+    },
+    {
+     "id": "keijo_psych_1927",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1927년 준공 건물로 지도에 그려져 있지 않음(녹색 수목 기호와 RENKENCHO 주기만 표시)"
+    },
+    {
+     "id": "charity_ward_1930s",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1930년대 개축 윤곽은 지도에 그려져 있지 않음(지도에는 이전 시기인 1916~1924년 H형 시료병실·분병실 배치가 표시됨)"
+    },
+    {
+     "id": "keijo_res_e1_1929",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1929년 준공 건물로 지도에 그려져 있지 않음(University 주기 아래 빈 땅)"
+    },
+    {
+     "id": "keijo_animal_1930",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1930년 준공 건물(10.8x11.6m)로 지도에 그려져 있지 않음(동편 사각형은 1920년대 기존 대형 건물)"
+    },
+    {
+     "id": "keijo_inf_ne_1931",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1931년 준공 건물로 지도에 그려져 있지 않음(Isolation hospital 표기는 이전 시기 1911~1931년 동북측 제7호 전염병동)"
+    },
+    {
+     "id": "keijo_inf_w_1931",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1931년 준공 건물로 지도에 그려져 있지 않음(녹색 수목 기호와 REN 주기만 표시)"
+    },
+    {
+     "id": "west_aux1_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936년 배치 기준 건물로 지도에 그려져 있지 않음(격자선·경사 기호 위 빈 땅)"
+    },
+    {
+     "id": "west_aux2_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936년 배치 기준 건물로 지도에 그려져 있지 않음(지도에는 1920년대 서측 소형 부속건물군이 다른 배치로 표시됨)"
+    },
+    {
+     "id": "west_aux3_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936년 배치 기준 건물로 지도에 그려져 있지 않음(경사 해칭 위 빈 땅)"
+    },
+    {
+     "id": "west_boiler_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1936년 배치 기준 건물로 지도에 그려져 있지 않음(격자선 좌측 빈 땅)"
+    },
+    {
+     "id": "ward_rc_r1_1940",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1940년 개축 RC 제1병동으로 지도에 그려져 있지 않음(개축 전 1908~1922년 5열 목조 병동 배치가 남아 있음)"
+    },
+    {
+     "id": "ward_rc_r2_1939",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1939년 개축 RC 제2병동으로 지도에 그려져 있지 않음(개축 전 1908~1922년 5열 목조 병동 배치가 남아 있음)"
+    },
+    {
+     "id": "ward_rc_r3_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1936년 신축 RC 제3병동으로 지도에 그려져 있지 않음(개축 전 1908~1922년 5열 목조 병동 배치가 남아 있음)"
+    },
+    {
+     "id": "ward_rc_r4_1935",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "원도 측도 시점 이후 1935년 신축 RC 제4병동으로 지도에 그려져 있지 않음(경사 해칭과 구 1908년 북측 전염병실만 표시)"
+    }
+   ],
+   "hospitalRmsM": 7.52,
+   "hospitalMaxM": 11.42,
+   "roadDxM": 1.0,
+   "roadDzM": 12.0,
+   "roadOffsetM": 14.5,
+   "roadLowConfidence": false,
+   "overlayImage": "out/map_overlay/verify/1946_ams.png",
+   "verifiedBy": "out/map_overlay/verify/1946_ams.json",
+   "verifyJudgement": "1946 AMS L951 원도는 1924~1926년경 측도본 기반이라 1927~1940년 신축·개축 17동이 그려져 있지 않으며, 지도에 그려진 6동 기준 hospitalRmsM 7.52m(최대 11.42m)와 병원 둘레 도로 roadOffsetM 14.50m 모두 B급 한도 5.0m를 넘는다."
+  },
+  "1951_ams_l952": {
+   "mapSha256": "7b9f084d1e6470fc850312f11f6fb27b149258ed4e09b9989c8a8c9972653a7c",
+   "year": 1951,
+   "grade": "B",
+   "limitM": 5.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "annex_west",
+    "nurses_dorm_1911",
+    "west_ward_aux2_1916",
+    "outpatient_1924",
+    "keijo_hosp_surg_1930",
+    "keijo_kitchen_1930",
+    "outpatient_rc_1932",
+    "keijo_psych_1927",
+    "charity_ward_1930s",
+    "keijo_res_e1_1929",
+    "keijo_animal_1930",
+    "keijo_inf_ne_1931",
+    "keijo_inf_w_1931",
+    "west_aux1_1936",
+    "west_aux2_1936",
+    "west_aux3_1936",
+    "west_boiler_1936",
+    "ward_rc_r1_1940",
+    "ward_rc_r2_1939",
+    "ward_rc_r3_1936",
+    "ward_rc_r4_1935"
+   ],
+   "groupShiftM": {
+    "dxM": 11.0,
+    "dzM": 21.0,
+    "offsetM": 23.71,
+    "lowConfidence": true
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 4.03,
+     "dxM": -3.5,
+     "dzM": -2.0,
+     "note": "남측 가로 검은 막대 서반부에 해당. 기존 값(+17.0,+18.0)은 군집 이동 G(+11,+21)에 끌려 남쪽 로터리·공백으로 밀린 오정합"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 3.0,
+     "dxM": -3.0,
+     "dzM": 0.0,
+     "note": "본관·동물사와 한 검은 막대로 합쳐져 그려져 내부 세로 경계 없음. 본인 자리 반경 3m로 제한해 인접 본관/동물사 흡수 방지(기존 +9.0,+18.5는 G 오정합)"
+    },
+    {
+     "id": "annex_west",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에 서쪽 날개채 그림이 없음(본관과 수술실 사이 공백). 1911~1980 존속 건물이나 1:12,500 지도가 생략"
+    },
+    {
+     "id": "nurses_dorm_1911",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에서 시가지 분홍 채색(built-up tint) 안으로 개별 건물 그림이 없음(기존 값은 동남쪽 인접 건물 선에 붙음)"
+    },
+    {
+     "id": "west_ward_aux2_1916",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도 해당 위치가 공백임(1936 대경성정도에도 없음. 기존 값은 남서쪽 인접 소형 건물에 붙음)"
+    },
+    {
+     "id": "outpatient_1924",
+     "drawn": true,
+     "offsetM": 3.0,
+     "dxM": 0.0,
+     "dzM": 3.0,
+     "note": "로터리 남서쪽 山자(E자)형 검은 건물에 정확히 대응. 기존 값(+8.5,+16.5)은 G 오정합"
+    },
+    {
+     "id": "keijo_hosp_surg_1930",
+     "drawn": true,
+     "offsetM": 4.5,
+     "dxM": 0.0,
+     "dzM": -4.5,
+     "note": "본관 서쪽 F자형 검은 건물에 대응(지도상 F자 서측·남측이 모델보다 두껍게 과장됨). 기존 값(+11.5,+15.0)은 G 오정합"
+    },
+    {
+     "id": "keijo_kitchen_1930",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에 취사장·식당 그림이 없음(제2병동 서단 남쪽 공백)"
+    },
+    {
+     "id": "outpatient_rc_1932",
+     "drawn": true,
+     "offsetM": 4.3,
+     "dxM": 2.5,
+     "dzM": 3.5,
+     "note": "분홍 채색 남동 경계의 같은 각도 검은 직사각형에 대응(남동쪽 18m 떨어진 평행 막대는 왕룡기숙사). 기존 값(+10.0,+15.0)은 왕룡기숙사 쪽에 붙음"
+    },
+    {
+     "id": "keijo_psych_1927",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에 H자형 정신병동이 그려져 있지 않음(Hospital 주기와 형태가 다른 작은 점 2개만 표시)"
+    },
+    {
+     "id": "charity_ward_1930s",
+     "drawn": true,
+     "offsetM": 11.67,
+     "dxM": 8.0,
+     "dzM": 8.5,
+     "note": "서남쪽 H자형 검은 건물에 대응(지도상 남쪽으로 약 9m, 동쪽으로 편위; 모델은 외접 사각형). 기존 값(+9.0,+16.0)은 남쪽 끝단으로 과도 이동"
+    },
+    {
+     "id": "keijo_res_e1_1929",
+     "drawn": true,
+     "offsetM": 12.08,
+     "dxM": 11.0,
+     "dzM": -5.0,
+     "note": "동측 곡선도로 건너 사선 검은 직사각형에 대응(지도상 동북쪽으로 약 12m 편위). 기존 값(+9.0,+18.5)은 분홍 경계·남쪽 선에 붙음"
+    },
+    {
+     "id": "keijo_animal_1930",
+     "drawn": true,
+     "offsetM": 3.5,
+     "dxM": 0.0,
+     "dzM": -3.5,
+     "note": "남측 검은 막대 동쪽 끝에 합쳐져 그려짐. 기존 값(+7.0,+24.0)은 G 오정합"
+    },
+    {
+     "id": "keijo_inf_ne_1931",
+     "drawn": true,
+     "offsetM": 23.35,
+     "dxM": 23.0,
+     "dzM": 4.0,
+     "note": "Isolation Hospital 주기 아래 가로 검은 직사각형에 대응(지도상 동쪽으로 약 23m 편위). 기존 값(+9.5,+17.0)은 남쪽 공백·도로에 붙음"
+    },
+    {
+     "id": "keijo_inf_w_1931",
+     "drawn": true,
+     "offsetM": 12.0,
+     "dxM": 0.0,
+     "dzM": 12.0,
+     "note": "Hospital 주기 아래 서북 가로 검은 건물에 대응(지도상 남쪽으로 약 12m 편위). 기존 값(+5.5,+20.5)은 건물 남쪽 공백으로 과도 이동"
+    },
+    {
+     "id": "west_aux1_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에 서측 부속처치실 1 그림이 없음(공백)"
+    },
+    {
+     "id": "west_aux2_1936",
+     "drawn": true,
+     "offsetM": 5.22,
+     "dxM": -1.5,
+     "dzM": -5.0,
+     "note": "서측 사면 위쪽 소형 검은 사각형에 대응. 기존 값(+5.0,+22.0)은 G 오정합"
+    },
+    {
+     "id": "west_aux3_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에 서측 부속병실 3 그림이 없음(공백)"
+    },
+    {
+     "id": "west_boiler_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1951 AMS L952 지도에서 서측 내부도로 옆 보일러동 자리가 공백임(서남쪽 세로 검은 사각형은 남서 시료병실 북측 부속동 축선)"
+    },
+    {
+     "id": "ward_rc_r1_1940",
+     "drawn": true,
+     "offsetM": 5.59,
+     "dxM": 5.5,
+     "dzM": -1.0,
+     "note": "본관 북쪽 1열 가로 검은 병동 막대에 대응. 기존 값(+16.5,+21.5)은 남쪽 본관 막대로 한 줄 내려붙은 주기 오정합"
+    },
+    {
+     "id": "ward_rc_r2_1939",
+     "drawn": true,
+     "offsetM": 1.58,
+     "dxM": -1.5,
+     "dzM": -0.5,
+     "note": "2열 가로 검은 병동 막대에 거의 일치(-1.5,-0.5). 기존 값(+5.5,+20.0)은 남쪽 제1병동 막대로 한 줄 내려붙은 주기 오정합"
+    },
+    {
+     "id": "ward_rc_r3_1936",
+     "drawn": true,
+     "offsetM": 3.35,
+     "dxM": 3.0,
+     "dzM": 1.5,
+     "note": "3열 가로 검은 병동 막대에 대응(+3.0,+1.5). 기존 값(+10.5,+21.0)은 남쪽 제2병동 막대로 한 줄 내려붙은 주기 오정합"
+    },
+    {
+     "id": "ward_rc_r4_1935",
+     "drawn": true,
+     "offsetM": 6.8,
+     "dxM": -2.0,
+     "dzM": -6.5,
+     "note": "최북단 깃발 달린 4열 가로 검은 병동 막대에 대응(지도상 북쪽으로 더 두껍게 그려져 북변 기준 -6.5m). 기존 값(+5.0,+20.5)은 제3병동 막대로 한 줄 내려붙은 주기 오정합"
+    }
+   ],
+   "hospitalRmsM": 8.85,
+   "hospitalMaxM": 23.35,
+   "roadDxM": 0.5,
+   "roadDzM": 0.0,
+   "roadOffsetM": 0.5,
+   "roadLowConfidence": false,
+   "overlayImage": "out/map_overlay/verify/1951_ams_l952.png",
+   "verifiedBy": "out/map_overlay/verify/1951_ams_l952.json",
+   "verifyJudgement": "중앙 병원 본관·4개 병동·외래·수술실(9동, RMS 4.19m)과 둘레 도로(0.50m)는 잘 맞으나 외곽 4동(북동·서북 전염병실, 동측 연구동, 남서 시료병실)의 11.7~23.4m 도면 편위로 그려진 15동 전체 hospitalRmsM 8.85m가 B급 한도 5.0m를 넘음(기존 23.27m는 G=+11,+21m 병동 한 줄 밀림 오정합)"
+  },
+  "1968_seoul": {
+   "mapSha256": "3860ea5fc51b9b1db6c3cc4734d96c75ec8d29f14f303df7329567007462d2f6",
+   "year": 1968,
+   "grade": "B",
+   "limitM": 5.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "annex_west",
+    "outpatient_1924",
+    "keijo_hosp_surg_1930",
+    "keijo_kitchen_1930",
+    "outpatient_rc_1932",
+    "keijo_psych_1927",
+    "keijo_res_e1_1929",
+    "keijo_animal_1930",
+    "keijo_inf_w_1931",
+    "west_aux2_1936",
+    "west_boiler_1936",
+    "r19282599_1977_const",
+    "ward_rc_r1_1940",
+    "ward_rc_r2_1939"
+   ],
+   "groupShiftM": {
+    "dxM": 10.0,
+    "dzM": 26.0,
+    "offsetM": 27.86,
+    "lowConfidence": true
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 9.39,
+     "dxM": 4.0,
+     "dzM": 8.5,
+     "note": "남측 동서 주건물 띠 중앙에 그려짐; 기존값(+16,+26)은 오탐 groupShift에 끌려 도로·마당으로 벗어남; 남측 띠에 맞춰 재산출"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 10.31,
+     "dxM": 2.5,
+     "dzM": 10.0,
+     "note": "남측 동서 주건물 띠 동단에 그려짐; 기존값(+13,+28)은 남쪽 도로 밖으로 벗어남; 동단 빗금 위에 맞춰 재산출"
+    },
+    {
+     "id": "annex_west",
+     "drawn": true,
+     "offsetM": 4.95,
+     "dxM": 3.5,
+     "dzM": 3.5,
+     "note": "서측 수술실동과 본관 사이 남측 연결 띠로 그려짐; 기존값(+6.5,+20)은 남쪽 빈터로 밀림; 연결 띠 위에 맞춰 재산출"
+    },
+    {
+     "id": "outpatient_1924",
+     "drawn": true,
+     "offsetM": 8.32,
+     "dxM": -4.5,
+     "dzM": -7.0,
+     "note": "서남측 ㄷ자형(중정 포함) 빗금 건물로 뚜렷이 그려짐; 기존값(+16,+20)은 동남쪽 빈터로 벗어남; ㄷ자 중정 정합 후보 채택"
+    },
+    {
+     "id": "keijo_hosp_surg_1930",
+     "drawn": true,
+     "offsetM": 2.24,
+     "dxM": -2.0,
+     "dzM": -1.0,
+     "note": "서측 F자형 세로 본동으로 뚜렷이 그려짐; 기존값(+16,+20.5)은 오탐 groupShift에 끌려 벗어남; 원위치 인근 정합"
+    },
+    {
+     "id": "keijo_kitchen_1930",
+     "drawn": true,
+     "offsetM": 2.5,
+     "dxM": 0.0,
+     "dzM": -2.5,
+     "note": "수술실동 북측 돌출 사각형으로 그려짐; 기존값(+16,+20.5)은 동남쪽 다른 동으로 벗어남; 원위치 인근 정합"
+    },
+    {
+     "id": "outpatient_rc_1932",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1968 시가도에서 미기재(연건동 116·121 지번 주택지·골목으로만 표시)"
+    },
+    {
+     "id": "keijo_psych_1927",
+     "drawn": true,
+     "offsetM": 15.63,
+     "dxM": 15.5,
+     "dzM": -2.0,
+     "note": "大學病院 글자 북측의 독립 H자형 빗금 건물로 뚜렷이 그려짐; 기존값(+11,+24)은 글자 위치로 끌림; 동쪽 빗금 건물에 재정합"
+    },
+    {
+     "id": "keijo_res_e1_1929",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1968 시가도에서 미기재(蓮 글자 남측 공백)"
+    },
+    {
+     "id": "keijo_animal_1930",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1968 1:9,000 시가도에서 소형 단독 부속동 생략(동쪽 날개채 동단과 도로 사이 공백)"
+    },
+    {
+     "id": "keijo_inf_w_1931",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1968 시가도에서 미기재(정신병동 서측 공백)"
+    },
+    {
+     "id": "west_aux2_1936",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1968 시가도에서 미기재(서측 소형 띠와 土자 건물 사이 공백)"
+    },
+    {
+     "id": "west_boiler_1936",
+     "drawn": true,
+     "offsetM": 7.38,
+     "dxM": -6.5,
+     "dzM": 3.5,
+     "note": "서측 土자형 복합건물 동측 세로 날개로 그려짐; 기존값(+8.5,+26)은 남쪽 도로로 벗어남; 도로선 오흡착(+6.5,0)을 피해 건물 빗금에 재정합"
+    },
+    {
+     "id": "r19282599_1977_const",
+     "drawn": false,
+     "offsetM": null,
+     "dxM": null,
+     "dzM": null,
+     "note": "1968년 착공 초기라 시가도 미반영(지도에는 착공 전 구 북측 병동과 도로가 그대로 그려짐)"
+    },
+    {
+     "id": "ward_rc_r1_1940",
+     "drawn": true,
+     "offsetM": 7.16,
+     "dxM": -1.5,
+     "dzM": -7.0,
+     "note": "중앙 빗살형 병동군 중간 가로축(동단 약식 축소)으로 그려짐; 기존값(+6.5,+31)은 남쪽 본관열에 붙음; 제1병동 축에 재정합"
+    },
+    {
+     "id": "ward_rc_r2_1939",
+     "drawn": true,
+     "offsetM": 3.35,
+     "dxM": -1.5,
+     "dzM": 3.0,
+     "note": "중앙 빗살형 병동군 상단 가로축(동단 약식 축소)으로 그려짐; 기존값(+5,+28.5)은 남쪽 제1병동에 붙음; 제2병동 축에 재정합"
+    }
+   ],
+   "hospitalRmsM": 8.13,
+   "hospitalMaxM": 15.63,
+   "roadDxM": -3.5,
+   "roadDzM": 2.5,
+   "roadOffsetM": 3.91,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1968_seoul.png",
+   "verifiedBy": "out/map_overlay/verify/1968_seoul.json",
+   "verifyJudgement": "그려진 병원 건물 10동의 개별 재정합 RMS는 8.13m(최대 15.63m)로 B급 한도(5.0m) 초과(상업 1:9,000 시가도의 약식 도식·본관 남측 편위·정신병동 동측 편위), 병원 둘레길 어긋남은 3.91m(dx=-3.0m, dz=+2.5m)로 B급 한도(5.0m) 안; 기존 자동값(27.07m)은 미기재 6동과 병동 반복에 의한 groupShift(+10,+26) 오탐 때문임"
+  },
+  "1989_ortho": {
+   "mapSha256": "529120167c847369059f48ba990588b6580e83e292f58d7a609e11ce326acb0e",
+   "year": 1989,
+   "grade": "A",
+   "limitM": 2.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "r19282599_1978",
+    "w415939728"
+   ],
+   "groupShiftM": {
+    "dxM": 0.0,
+    "dzM": -0.5,
+    "offsetM": 0.5,
+    "lowConfidence": false
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": -0.5,
+     "dzM": -1.0,
+     "note": "1989 정사영상에 촬영됨. 스크립트 값(-0.5, -1.0)=1.12m가 건물 지붕 윤곽 위에 정확히 겹침(유지)."
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.0,
+     "dzM": -0.5,
+     "note": "1989 정사영상에 촬영됨. 스크립트 값(+0.0, -0.5)=0.50m가 별관 윤곽 위에 정확히 겹침(유지)."
+    },
+    {
+     "id": "r19282599_1978",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.0,
+     "dzM": -0.5,
+     "note": "1989 정사영상에 촬영됨. 스크립트 값(-6.0, -6.5)=8.85m(lowConfidence)는 비진정정사 항공사진의 13층(42.9m) 지붕 기복변위(-7.0, -11.0)=13.04m와 1989년 이후 동·서 포디움 증축분 영향으로 탐색 경계에 걸린 값. 남측 곡면 현관 포디움·서측 저층 기단·남서/남동 익동 기저부를 겹침 그림으로 대조하면 지면 기저부는 그룹 옮김(+0.0, -0.5)=0.50m에 겹침."
+    },
+    {
+     "id": "w415939728",
+     "drawn": true,
+     "offsetM": 1.12,
+     "dxM": -0.5,
+     "dzM": -1.0,
+     "note": "1989 정사영상에 촬영됨. 스크립트 값(+6.0, 0.0)=6.00m(lowConfidence)는 8층(26.4m) 지붕 북서 기복변위(약 -3.5, -6.5m; 12m 탐색 -1.0, -11.5)와 1989년 당시 미존재 북동 별관 윤곽 영향으로 동측 경계에 걸려 건물 밖 숲 쪽으로 벗어난 값. 남동 외벽·남서 곡면 기저부를 겹침 그림으로 대조하면 (-0.5, -1.0)=1.12m에 겹침."
+    }
+   ],
+   "hospitalRmsM": 0.87,
+   "hospitalMaxM": 1.12,
+   "roadDxM": 11.0,
+   "roadDzM": 0.0,
+   "roadOffsetM": 1.0,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1989_ortho.png",
+   "verifiedBy": "out/map_overlay/verify/1989_ortho.json",
+   "verifyJudgement": "1989 정사영상은 지면 기준 병원 4동 RMS 0.87m(최대 1.12m)·병원 둘레 길 1.00m로 A급 한도(2.0m) 이내이며, 고층 2동(본관 13층·어린이병원 8층)의 스크립트 오차는 지붕 기복변위와 주차차량 에지 간섭 때문."
+  },
+  "1996_ortho": {
+   "mapSha256": "7bd0b42b9257c0f2c62a4b04b6773775c0459770ba59ed15c77a5fa67a4243c3",
+   "year": 1996,
+   "grade": "A",
+   "limitM": 2.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "old_dental",
+    "r19282599_1978",
+    "w415939728"
+   ],
+   "groupShiftM": {
+    "dxM": -1.5,
+    "dzM": 1.5,
+    "offsetM": 2.12,
+    "lowConfidence": false
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 3.35,
+     "dxM": -3.0,
+     "dzM": 1.5,
+     "note": "1908년 준공 2층 본관으로 영상에 존재. (-3.0,+1.5, 3.35m)가 서측 지붕 단부(-2.7m)·남북 중심(+1.6m)·중앙 현관 포치와 겹침(스크립트 값 유지)"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 1.8,
+     "dxM": -1.5,
+     "dzM": 1.0,
+     "note": "1911년 준공 2층 동쪽 날개채로 영상에 존재. (-1.5,+1.0, 1.80m)가 네 벽면과 남동 돌출부 지붕에 밀착(스크립트 값 유지)"
+    },
+    {
+     "id": "old_dental",
+     "drawn": true,
+     "offsetM": 5.1,
+     "dxM": -5.0,
+     "dzM": -1.0,
+     "note": "1993.5 준공 8층 치과병원으로 영상에 존재. (-5.0,-1.0, 5.10m)가 8층 지붕 윤곽에 정확히 겹침(동·남측 지표면 기단부는 (-1.5,+1.5) 부근이며 8층 지붕 서북향 기복 변위 포함, 스크립트 값 유지)"
+    },
+    {
+     "id": "r19282599_1978",
+     "drawn": true,
+     "offsetM": 3.61,
+     "dxM": -3.0,
+     "dzM": -2.0,
+     "note": "1978년 준공 13층 신본관으로 영상에 존재. 스크립트 값(-3.0,-2.0, 3.61m)은 13층 X자 상층 지붕과 겹치며(2층 저층 기단부는 (-1.5,+1.5) 부근), 스크립트에서 저신뢰로 제외됐으나 영상에 그려진 건물이므로 RMS에 포함"
+    },
+    {
+     "id": "w415939728",
+     "drawn": true,
+     "offsetM": 4.53,
+     "dxM": -4.5,
+     "dzM": -0.5,
+     "note": "1985년 준공 어린이병원(8층)으로 영상에 존재. 스크립트 값(+1.0,-4.5, 4.61m, 저신뢰 제외)은 대각선 장변을 따라 북동쪽으로 미끄러져 서측 곡면 단부 안쪽을 파고들고 동측 사각 별동을 도로 쪽으로 4.5m 벗어나게 함. 실제 건물 서측 곡면과 동측 별동·중앙 요철 위에 놓이는 국소 최소 후보(-4.5,-0.5, 4.53m; 8층 지붕 서북향 기복 변위 포함)로 수정하고 RMS에 포함"
+    }
+   ],
+   "hospitalRmsM": 3.85,
+   "hospitalMaxM": 5.1,
+   "roadDxM": 0.5,
+   "roadDzM": -4.5,
+   "roadOffsetM": 2.12,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/1996_ortho.png",
+   "verifiedBy": "out/map_overlay/verify/1996_ortho.json",
+   "verifyJudgement": "5동 모두 1996 정사영상에 촬영되어 있으며, 지표면 기준 이동(-1.5,+1.5, 2.12m)에 더해 8~13층 고층 건물 지붕의 서북향 기복 변위가 반영되어 hospitalRmsM=3.85m(최대 5.10m), 병원 둘레 도로 roadOffsetM=2.12m로 모두 A급 한도(2.0m)를 초과함"
+  },
+  "2020_ortho": {
+   "mapSha256": "071eb8883b2f7f0b058d8c11e55acf55632218bbe9576ee17d959426f8118be4",
+   "year": 2020,
+   "grade": "A",
+   "limitM": 2.0,
+   "selectedBuildingIds": [
+    "daehan_main",
+    "annex_east",
+    "r19282599",
+    "w415939728",
+    "w304259111",
+    "w380863263",
+    "w1027666925",
+    "w613332355",
+    "w1027666926",
+    "w1409124974",
+    "w1556492545"
+   ],
+   "groupShiftM": {
+    "dxM": 2.0,
+    "dzM": -0.5,
+    "offsetM": 2.06,
+    "lowConfidence": false
+   },
+   "buildings": [
+    {
+     "id": "daehan_main",
+     "drawn": true,
+     "offsetM": 2.0,
+     "dxM": 2.0,
+     "dzM": 0.0,
+     "note": "스크립트 값(+2.0,+5.5, 5.85m)이 남쪽 광장 단차·그림자 경계로 이탈해 건물 지붕 위의 국소 최소(+2.0,0.0) 선택"
+    },
+    {
+     "id": "annex_east",
+     "drawn": true,
+     "offsetM": 1.58,
+     "dxM": 1.5,
+     "dzM": -0.5,
+     "note": "스크립트 값(-4.0,+5.5, 6.80m, lowConfidence)이 남서쪽 마당으로 이탈해 건물 지붕 위의 국소 최소(+1.5,-0.5) 선택"
+    },
+    {
+     "id": "r19282599",
+     "drawn": true,
+     "offsetM": 2.69,
+     "dxM": 2.5,
+     "dzM": -1.0,
+     "note": "정사영상에 13층 본관 촬영됨. 스크립트 값(+2.5,-1.0)이 X자 지붕 윤곽과 일치(고층 기복 변위 포함)"
+    },
+    {
+     "id": "w415939728",
+     "drawn": true,
+     "offsetM": 0.5,
+     "dxM": 0.0,
+     "dzM": -0.5,
+     "note": "정사영상에 어린이병원 촬영됨. 스크립트 값(0.0,-0.5)이 지붕 윤곽과 일치"
+    },
+    {
+     "id": "w304259111",
+     "drawn": true,
+     "offsetM": 2.83,
+     "dxM": 2.0,
+     "dzM": 2.0,
+     "note": "정사영상에 의생명연구원 촬영됨. 스크립트 값(+2.0,+2.0)이 11층 지붕 윤곽과 일치"
+    },
+    {
+     "id": "w380863263",
+     "drawn": true,
+     "offsetM": 2.0,
+     "dxM": 2.0,
+     "dzM": 0.0,
+     "note": "정사영상에 암병원 촬영됨. 스크립트 값(+2.0,0.0)이 동·서 지붕 외벽과 일치(기존 lowConfidence는 원위치 점수가 낮아 발생)"
+    },
+    {
+     "id": "w1027666925",
+     "drawn": true,
+     "offsetM": 1.0,
+     "dxM": 0.0,
+     "dzM": 1.0,
+     "note": "정사영상에 치과병원 촬영됨. 스크립트 값(0.0,+1.0)이 지붕 윤곽과 일치"
+    },
+    {
+     "id": "w613332355",
+     "drawn": true,
+     "offsetM": 3.0,
+     "dxM": -3.0,
+     "dzM": 0.0,
+     "note": "정사영상에 의학연구혁신센터 촬영됨. 동측 그림자 영향으로 (-3.0,0.0) 단일 최소값 산출, 동일 건물 범위 내 유지"
+    },
+    {
+     "id": "w1027666926",
+     "drawn": true,
+     "offsetM": 2.12,
+     "dxM": 1.5,
+     "dzM": -1.5,
+     "note": "정사영상에 중앙장애인구강진료센터 촬영됨. 스크립트 값(+1.5,-1.5)이 지붕 윤곽과 일치"
+    },
+    {
+     "id": "w1409124974",
+     "drawn": true,
+     "offsetM": 1.0,
+     "dxM": -1.0,
+     "dzM": 0.0,
+     "note": "스크립트 값(-4.0,0.0, 4.00m)이 서쪽 도로 차선 경계로 이탈해 건물 지붕 위의 국소 최소(-1.0,0.0) 선택"
+    },
+    {
+     "id": "w1556492545",
+     "drawn": true,
+     "offsetM": 3.16,
+     "dxM": -3.0,
+     "dzM": -1.0,
+     "note": "정사영상에 치과병원 증축동 촬영됨. 내부 중정·태양광 열 영향으로 (-3.0,-1.0) 최소값 산출, 동일 건물 범위 내 유지"
+    }
+   ],
+   "hospitalRmsM": 2.16,
+   "hospitalMaxM": 3.16,
+   "roadDxM": 1.5,
+   "roadDzM": 19.5,
+   "roadOffsetM": 2.06,
+   "roadLowConfidence": true,
+   "overlayImage": "out/map_overlay/verify/2020_ortho.png",
+   "verifiedBy": "out/map_overlay/verify/2020_ortho.json",
+   "verifyJudgement": "11동 모두 2020 정사영상에 촬영되어 있으며 건물 윤곽·병원 둘레 길이 실물과 대체로 일치하나, 고층 건물 지붕 기복 변위와 그림자 영향으로 hospitalRmsM 2.16m·roadOffsetM 2.06m가 A급 한도(2.0m)를 소폭 초과함"
+  }
+ }
+}

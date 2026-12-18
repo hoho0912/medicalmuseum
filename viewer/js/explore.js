@@ -1,0 +1,545 @@
+// 통합 검색·목록·상세·오른쪽 창(지도 설정/사진 비교/안내)을 다룬다.
+// 화면 단계: 첫 화면(3D) → 목록 → 상세 → 상세 안의 접힌 칸(근거·수치).
+// 3D 장면은 app.js 가 맡고, 여기서는 api 로 받은 함수만 부른다.
+
+const CATEGORY_KO = {
+  real_figure: '인물',
+  historical_story: '역사 이야기·사건',
+  newspaper_article: '신문기사',
+  literature_essay: '문학·수필',
+  media_visual_audio: '사진·그림·영상·음원',
+};
+const REGION_KO = { KR: '한국', JP: '일본', EN: '영어권' };
+const PRECISION_KO = {
+  building_exact: '건물이 확인된 자료',
+  campus_zone: '구역까지만 확인된 자료(이어진 건물은 그 구역의 건물)',
+  site_wide: '병원 터 전체에 걸친 자료',
+};
+const TABS = ['all', 'buildings', 'contents', 'photos', 'excavation'];
+const MAX_ROWS = 200;
+
+// 일본 자료의 약자를 정자로 바꿔, 「総督府」와 「總督府」 어느 쪽으로 찾아도 나오게 한다
+const HAN_FOLD = {
+  総: '總', 医: '醫', 国: '國', 学: '學', 図: '圖', 会: '會', 薬: '藥', 広: '廣', 区: '區', 旧: '舊',
+  楽: '樂', 伝: '傳', 写: '寫', 真: '眞', 実: '實', 検: '檢', 鉄: '鐵', 竜: '龍', 沢: '澤', 経: '經', 済: '濟',
+};
+const HAN_RE = new RegExp(`[${Object.keys(HAN_FOLD).join('')}]`, 'g');
+
+export function foldText(s) {
+  return String(s || '').normalize('NFC').toLowerCase()
+    .replace(HAN_RE, (c) => HAN_FOLD[c])
+    .replace(/[\s·・‧,.'’‘"“”()（）「」『』《》〈〉[\]]/g, '');
+}
+
+export function queryTokens(q) {
+  return String(q || '').trim().split(/\s+/).map(foldText).filter(Boolean);
+}
+
+// 모든 낱말이 들어 있어야 찾은 것으로 본다. 제목에 있으면 앞에 놓는다.
+export function scoreEntry(entry, tokens) {
+  let score = 0;
+  for (const t of tokens) {
+    if (entry.head.includes(t)) score += 3;
+    else if (entry.body.includes(t)) score += 1;
+    else return 0;
+  }
+  return score;
+}
+
+const yearsIn = (date) => (String(date || '').match(/(?<!\d)(?:1[89]|20)\d\d(?!\d)/g) || []).map(Number);
+
+// 이야기·기록을 열 때 갈 시대: 지금 시대가 들어 있으면 그대로, 아니면 자료의 시기에 적힌 해가 드는 시대, 그것도 없으면 첫 시대
+export function contentEraFor(item, currentEra, hasBuildingInEra, eraOfYear = () => null) {
+  const all = item.eras || [];
+  if (!all.length) return null;
+  // 이어진 건물이 서 있는 시대가 있으면 그 가운데서 고른다
+  const withBuilding = all.filter((e) => hasBuildingInEra(item, e));
+  const eras = withBuilding.length ? withBuilding : all;
+  if (eras.includes(currentEra)) return currentEra;
+  const dated = yearsIn(item.date).map(eraOfYear).find((e) => eras.includes(e));
+  return dated ?? eras[0];
+}
+
+// 2기·3기는 세부 시기가 둘이다. 자료의 시기에 적힌 해 가운데 그 시대에 드는 첫 해로 어느 쪽인지 고른다.
+export function contentSubYear(item, era) {
+  const range = { 2: [1910, 1923, 1920, 1916, 1922], 3: [1924, 1945, 1934, 1928, 1936] }[era];
+  if (!range) return null;
+  const [from, to, split, early, late] = range;
+  const year = yearsIn(item.date).find((y) => y >= from && y <= to);
+  if (!year) return null;
+  return year <= split ? early : late;
+}
+
+export function createExplorer(api) {
+  const { state, escapeHtml: esc } = api;
+  const $ = (id) => document.getElementById(id);
+  const contents = api.contents?.items || [];
+  const contentById = new Map(contents.map((c) => [c.id, c]));
+  const listed = contents.filter((c) => !c.presetId);
+  const mergedByPreset = new Map(contents.filter((c) => c.presetId).map((c) => [c.presetId, c]));
+  const contentsByBuilding = new Map();
+  for (const c of listed) {
+    for (const b of c.buildings) {
+      if (!contentsByBuilding.has(b)) contentsByBuilding.set(b, []);
+      contentsByBuilding.get(b).push(c);
+    }
+  }
+
+  const contentIndex = listed.map((c) => ({
+    item: c,
+    head: foldText(`${c.title} ${c.original || ''}`),
+    body: foldText(`${c.date} ${c.place} ${c.summary} ${c.excerpt} ${c.source} ${c.institution} ${CATEGORY_KO[c.category]} ${REGION_KO[c.region]}`),
+  }));
+  const buildingIndex = api.buildings.map((b) => ({
+    item: b,
+    head: foldText(`${b.name} ${Object.values(b.eraNames || {}).join(' ')}`),
+    body: foldText(`${b.note || ''} ${b.builtText || ''}`),
+  }));
+  const photoIndex = new Map();
+  function photoEntry(p) {
+    if (!photoIndex.has(p.id)) {
+      const m = mergedByPreset.get(p.id);
+      photoIndex.set(p.id, {
+        item: p,
+        head: foldText(p.title),
+        body: foldText(`${p.year} ${p.source || ''} ${(p.visibleLandmarks || []).join(' ')} ${p.spotName || ''} 옛 사진 ${m ? `${m.title} ${m.original || ''} ${m.summary} ${m.excerpt} ${m.institution}` : ''}`),
+      });
+    }
+    return photoIndex.get(p.id);
+  }
+  const excavationIndex = (api.excavationZones || []).map((z) => ({
+    item: z,
+    head: foldText(z.title),
+    body: foldText(`${z.yearLabel} ${z.period} ${z.org} ${z.report} ${z.loc} ${z.findings} 발굴조사`),
+  }));
+
+  // ---------- 찾기 ----------
+  const hasQuery = () => queryTokens(state.searchQuery).length > 0;
+  function find(index, inEra) {
+    const tokens = queryTokens(state.searchQuery);
+    const rows = [];
+    for (const entry of index) {
+      if (state.searchScope === 'era' && !inEra(entry.item)) continue;
+      const score = tokens.length ? scoreEntry(entry, tokens) : 1;
+      if (score) rows.push({ item: entry.item, score });
+    }
+    if (tokens.length) rows.sort((a, b) => b.score - a.score);
+    return rows.map((r) => r.item);
+  }
+  function findContents(filtered = true) {
+    const cat = filtered ? $('sel-content-cat').value : 'all';
+    const region = filtered ? $('sel-content-region').value : 'all';
+    return find(contentIndex, (c) => c.eras.includes(state.era))
+      .filter((c) => (cat === 'all' || c.category === cat) && (region === 'all' || c.region === region));
+  }
+  function findBuildings(cat = 'all') {
+    const prio = { heritage: 0, palace: 1, hospital: 2, demolished: 3, campus: 4, context: 5 };
+    const rows = find(buildingIndex, api.isBuildingListed)
+      .filter((b) => (cat === 'all' || b.category === cat) && (b.category !== 'context' || (hasQuery() && state.showContext)));
+    if (hasQuery()) rows.sort((a, b) => Number(a.category === 'context') - Number(b.category === 'context'));
+    else rows.sort((a, b) => (prio[a.category] ?? 9) - (prio[b.category] ?? 9) || b.area - a.area);
+    return rows;
+  }
+  const findPhotos = () => find(api.presets().map(photoEntry), (p) => api.presetEra(p) === state.era);
+  const findZones = () => find(excavationIndex, () => true);
+
+  // ---------- 시대별로 쓴 지도 ----------
+  const OUTER_KO = {
+    '1907_keijo_10k_affine_outer': '1907 최신경성전도 (1:10,000)',
+    map_1922_topo_outer: '1922 조선총독부 경성도 (1:10,000)',
+    '1927_daehakro_7500_similarity_outer_6400x3520': '1927 지형도 (1:7,500)',
+    none_full_coverage: '없음 (기본 지도가 전체를 덮음)',
+  };
+  function renderMapUsage() {
+    const el = $('map-usage');
+    const layers = api.mapMetrics()?.layers;
+    if (!el || !layers) return;
+    const name = (key) => document.querySelector(`#sel-map-layer option[value="${key}"]`)?.textContent.replace(/ — .*$/, '') || key;
+    const rows = [];
+    for (let era = 0; era <= 7; era++) {
+      const mine = Object.values(layers).filter((l) => l.assignedEra === era);
+      const order = { primary: 0, sub_primary: 1, secondary: 2 };
+      mine.sort((a, b) => (order[a.eraRole] ?? 9) - (order[b.eraRole] ?? 9));
+      mine.forEach((l, i) => {
+        const role = { primary: '기본', sub_primary: era === 2 ? '후기(1921–23) 기본' : '기본', secondary: '비교' }[l.eraRole] || '비교';
+        rows.push(`<tr data-map="${esc(l.layerKey)}" class="${l.layerKey === state.mapLayer ? 'on' : ''}">
+          ${i === 0 ? `<th rowspan="${mine.length}">${era}기</th>` : ''}
+          <td><button type="button" class="link-btn">${esc(name(l.layerKey))}</button><span class="map-role">${role}${era === 2 && l.eraRole === 'primary' ? ' · 전기(1910–20)' : ''}</span></td>
+          <td>${typeof l.canvasCoveragePct === 'number' ? `${Math.round(l.canvasCoveragePct)}%` : '-'}</td>
+          <td>${esc(OUTER_KO[l.outerBackdrop] || l.outerBackdrop || '-')}</td></tr>`);
+      });
+    }
+    el.innerHTML = `<table><thead><tr><th>시대</th><th>지도</th><th>덮는 범위</th><th>바깥에 깐 지도</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  }
+
+  // ---------- 첫 화면의 자료 안내 ----------
+  function renderSummary() {
+    const el = $('era-summary');
+    if (!el || !api.ready()) return;
+    const busy = isListOpen() || state.photoOverlayActive || state.activePresetId || state.pnpActive;
+    el.classList.toggle('hidden', Boolean(busy));
+    if (busy) return;
+    const era = state.era;
+    const counts = [
+      ['buildings', '건물', api.buildings.filter((b) => b.category !== 'context' && api.isBuildingListed(b)).length, '동'],
+      ['contents', '이야기·기록', listed.filter((c) => c.eras.includes(era)).length, '건'],
+      ['photos', '옛 사진', api.presets().filter((p) => api.presetEra(p) === era).length, '장'],
+      ['excavation', '발굴조사', (api.excavationZones || []).length, '곳'],
+    ];
+    el.innerHTML = `<span class="era-summary-title">${era}기에 있는 자료</span>`
+      + counts.map(([tab, name, n, unit]) => `<button type="button" data-go-tab="${tab}"${n ? '' : ' disabled'}>${name} <strong>${n}${unit}</strong></button>`).join('');
+  }
+
+  // ---------- 지나온 화면: 뒤로 가기와 처음 화면 ----------
+  let trail = [];
+  let replaying = false;
+  function visit(kind, id) {
+    if (replaying) return;
+    const last = trail[trail.length - 1];
+    if (!last || last.kind !== kind || last.id !== id) trail.push({ kind, id });
+    syncBack();
+  }
+  function syncBack() {
+    $('btn-detail-back').classList.toggle('hidden', trail.length < 2);
+  }
+  function reopen(step) {
+    replaying = true;
+    try {
+      if (step.kind === 'building') api.goToBuilding(step.id);
+      else if (step.kind === 'content') openContent(step.id);
+      else if (step.kind === 'zone') api.selectZone(step.id);
+      else openPhoto(step.id);
+    } finally {
+      replaying = false;
+    }
+    syncBack();
+  }
+  // 바로 앞에 보던 것으로 돌아간다. 앞에 본 것이 없으면 열어 둔 창만 닫는다.
+  function back() {
+    const leaving = trail.pop();
+    const prev = trail[trail.length - 1];
+    if (leaving?.kind === 'photo') api.leavePhoto();
+    if (prev) reopen(prev);
+    else {
+      api.clearSelection();
+      openDrawer(null);
+    }
+    syncBack();
+    render();
+    renderSummary();
+  }
+  function home() {
+    trail = [];
+    api.leavePhoto();
+    api.clearSelection();
+    openDrawer(null);
+    if (isListOpen()) closeList();
+    $('inp-bldg-search').value = '';
+    state.searchQuery = '';
+    state.searchScope = 'era';
+    api.flyHome();
+    syncBack();
+    renderSummary();
+  }
+
+  // ---------- 목록 ----------
+  const eraText = (eras) => (eras.length ? eras.map((e) => `${e}기`).join('·') : '시대 없음');
+  function isSelected(kind, id) {
+    if (kind === 'content') return state.selectedContentId === id;
+    if (kind === 'building') return !state.selectedContentId && state.selectedId === id;
+    if (kind === 'photo') return state.activePresetId === id;
+    return state.selectedExcavationId === id;
+  }
+  function row(kind, id, title, meta, extra = '') {
+    return `<button type="button" class="res-item${isSelected(kind, id) ? ' selected' : ''}" data-kind="${kind}" data-id="${esc(id)}">${extra}<span class="res-body"><span class="res-title">${esc(title)}</span><span class="res-meta">${esc(meta)}</span></span></button>`;
+  }
+  const thumb = (url) => `<img class="res-thumb" src="${esc(url)}" alt="" loading="lazy" />`;
+  const contentRow = (c) => row('content', c.id, c.title,
+    `${CATEGORY_KO[c.category]}${c.reality === 'fiction' ? ' · 소설·영화(지어낸 이야기)' : ''} · ${c.date}`,
+    c.images ? thumb(c.images[0]) : '');
+  function buildingRow(b) {
+    const inEra = state.searchScope === 'era';
+    const name = inEra ? (b.eraNames?.[`era${state.era}`] || b.name) : b.name;
+    const n = contentsByBuilding.get(b.id)?.length || 0;
+    const when = inEra ? `높이 ${b.height}m${api.isBuildingActive(b) ? '' : ' · 소실'}` : eraText(b.eras);
+    return row('building', b.id, name, `${api.categoryName(b.category)} · ${when}${n ? ` · 이야기 ${n}건` : ''}`);
+  }
+  const photoRow = (p) => row('photo', p.id, p.title, `${api.presetPrefix(p)} 지도에 겹쳐 보기`, thumb(p.photoUrl));
+  const zoneRow = (z) => row('zone', z.id, `${z.yearLabel} · ${z.title}`, z.org,
+    `<span class="exc-num-dot" style="background:${esc(z.color)}">${esc(z.num)}</span>`);
+  function emptyRow() {
+    const hint = state.searchScope === 'era' ? '위의 「모든 시대」를 누르면 다른 시대까지 찾습니다.' : '낱말을 줄이거나 바꿔 보세요.';
+    return `<p class="empty-hint">찾은 것이 없습니다. ${hint}</p>`;
+  }
+  function fill(id, rows, toHtml) {
+    const more = rows.length > MAX_ROWS
+      ? `<p class="empty-hint">${rows.length.toLocaleString('ko-KR')}건 가운데 ${MAX_ROWS}건을 보였습니다. 낱말을 더 넣으면 줄어듭니다.</p>` : '';
+    $(id).innerHTML = rows.length ? rows.slice(0, MAX_ROWS).map(toHtml).join('') + more : emptyRow();
+  }
+
+  function render() {
+    if (!api.ready() || !isListOpen()) return;
+    $('btn-scope-era').classList.toggle('active', state.searchScope === 'era');
+    $('btn-scope-all').classList.toggle('active', state.searchScope !== 'era');
+    $('btn-scope-era').textContent = `지금 시대(${state.era}기)`;
+    const pill = $('bldg-count-pill');
+    const tab = state.leftIndexTab;
+    if (tab === 'all') {
+      const groups = [
+        ['contents', '이야기·기록', findContents(false), contentRow],
+        ['buildings', '건물', findBuildings(), buildingRow],
+        ['photos', '옛 사진', findPhotos(), photoRow],
+        ['excavation', '발굴조사', findZones(), zoneRow],
+      ].filter((g) => g[2].length);
+      $('all-list').innerHTML = groups.map(([key, name, rows, toHtml]) => `
+        <div class="group-head"><span>${name} <strong>${rows.length.toLocaleString('ko-KR')}</strong></span>${rows.length > 4 ? `<button type="button" class="link-btn" data-go-tab="${key}">모두 보기</button>` : ''}</div>
+        ${rows.slice(0, 4).map(toHtml).join('')}`).join('') || emptyRow();
+      pill.textContent = `${groups.reduce((n, g) => n + g[2].length, 0).toLocaleString('ko-KR')}건`;
+    } else if (tab === 'buildings') {
+      const rows = findBuildings(state.catFilter);
+      fill('bldg-list', rows, buildingRow);
+      pill.textContent = `${rows.length.toLocaleString('ko-KR')}동`;
+    } else if (tab === 'contents') {
+      const rows = findContents();
+      fill('content-list', rows, contentRow);
+      pill.textContent = `${rows.length}건`;
+    } else if (tab === 'photos') {
+      const rows = findPhotos();
+      fill('photo-list', rows, photoRow);
+      $('chk-photos-onmap').checked = state.showFrustums;
+      pill.textContent = `${rows.length}장`;
+    } else {
+      api.renderExcavationList();
+    }
+  }
+
+  function isListOpen() { return !$('panel-left').classList.contains('collapsed'); }
+  function openList(tab = null) {
+    const wasOpen = isListOpen();
+    $('panel-left').classList.remove('collapsed');
+    document.body.classList.add('list-open');
+    $('btn-open-list').setAttribute('aria-expanded', 'true');
+    $('btn-open-list').classList.add('active');
+    if (window.innerWidth < 1000 && state.drawer) openDrawer(null);
+    if (tab || !wasOpen) api.setTab(tab || state.leftIndexTab);
+    else render();
+    if (!wasOpen) api.onLayout();
+    renderSummary();
+  }
+  function closeList() {
+    $('panel-left').classList.add('collapsed');
+    document.body.classList.remove('list-open');
+    $('btn-open-list').setAttribute('aria-expanded', 'false');
+    $('btn-open-list').classList.remove('active');
+    releaseAutoLayer(null);
+    api.onLayout();
+    renderSummary();
+  }
+
+  // 옛 사진·발굴조사 목록을 여는 동안만 지도에 위치를 켜고, 나가면 끈다. 사용자가 직접 켠 것은 그대로 둔다.
+  let autoLayer = null;
+  function releaseAutoLayer(nextTab) {
+    if (!autoLayer || autoLayer === nextTab) return;
+    const was = autoLayer;
+    autoLayer = null;
+    if (was === 'photos') api.setPhotoMarkers(false);
+    else if (!state.selectedExcavationId) api.setExcavationVisible(false);
+  }
+  const keepLayer = () => { autoLayer = null; };
+  function onTab(tab) {
+    releaseAutoLayer(tab);
+    for (const t of TABS) {
+      const on = t === tab;
+      $(`tab-idx-${t}`).classList.toggle('active', on);
+      $(`tab-idx-${t}`).setAttribute('aria-selected', String(on));
+      $(`pane-idx-${t}`).classList.toggle('hidden', !on);
+    }
+    if (tab === 'photos' && !state.showFrustums) { autoLayer = 'photos'; api.setPhotoMarkers(true); }
+    if (tab === 'excavation' && !state.showExcavation) { autoLayer = 'excavation'; api.setExcavationVisible(true); }
+    render();
+  }
+
+  // ---------- 오른쪽 창 ----------
+  function openDrawer(name) {
+    state.drawer = name || null;
+    document.querySelectorAll('.drawer').forEach((el) => el.classList.toggle('hidden', el.dataset.drawerName !== name));
+    document.querySelectorAll('[data-drawer]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.drawer === name);
+      el.setAttribute('aria-expanded', String(el.dataset.drawer === name));
+    });
+    $('panel-right').classList.toggle('collapsed', !name);
+    document.body.classList.toggle('drawer-open', Boolean(name));
+    if (name && window.innerWidth < 1000 && isListOpen()) closeList();
+    if (name) $('panel-right').scrollTop = 0;
+    api.onLayout();
+  }
+
+  // ---------- 상세 ----------
+  function relatedHtml(bid) {
+    const all = contentsByBuilding.get(bid) || [];
+    const photos = api.presets().filter((p) => (p.landmarks || []).some((l) => l.id === bid));
+    const here = all.filter((c) => c.precision === 'building_exact');
+    const around = all.filter((c) => c.precision !== 'building_exact');
+    const nowFirst = (a, b) => Number(b.eras.includes(state.era)) - Number(a.eras.includes(state.era));
+    const block = (title, rows, toHtml, first, unit) => {
+      if (!rows.length) return '';
+      const rest = rows.slice(first);
+      return `<div class="sub-head">${title} <strong>${rows.length}</strong></div>${rows.slice(0, first).map(toHtml).join('')}`
+        + (rest.length ? `<details class="more"><summary>${rest.length}${unit} 더 보기</summary>${rest.map(toHtml).join('')}</details>` : '');
+    };
+    return block('이 건물의 이야기·기록', [...here].sort(nowFirst), contentRow, 3, '건')
+      + block('이 건물이 나온 옛 사진', photos, photoRow, 2, '장')
+      + block('둘레 구역의 이야기·기록', [...around].sort(nowFirst), contentRow, 2, '건');
+  }
+
+  let backToBuilding = null;
+  const shortName = (b) => b.name.split(' (')[0];
+  const linkHtml = (url) => (/^https?:\/\//.test(url || '')
+    ? `<a class="btn-secondary detail-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">원문 열기</a>` : '');
+  const folded = (title, html) => (html ? `<details class="more"><summary>${title}</summary>${html}</details>` : '');
+  const para = (text) => (text ? `<p class="detail-text">${esc(text)}</p>` : '');
+
+  function contentHtml(c) {
+    const linked = c.buildings.map(api.buildingById).filter(Boolean);
+    const from = backToBuilding ? api.buildingById(backToBuilding) : null;
+    const imgs = (c.images || []).map((u) => `<button type="button" class="detail-img" data-zoom="${esc(u)}" title="크게 보기"><img src="${esc(u)}" alt="${esc(c.title)}" /></button>`).join('');
+    const facts = [
+      ['출처', c.source], ['제공', c.institution], ['원문 확인', c.check],
+      ['위치', [c.place, PRECISION_KO[c.precision]].filter(Boolean).join(' — ')],
+      ['시대', eraText(c.eras)], ['이용 조건', c.rights],
+    ].filter((f) => f[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+    return `${from ? `<button type="button" class="link-btn" data-kind="building" data-id="${esc(from.id)}">← ${esc(shortName(from))}</button>` : ''}
+      <div class="insp-title">${esc(c.title)}</div>
+      ${c.original ? `<div class="detail-original">${esc(c.original)}</div>` : ''}
+      <div class="detail-date">${esc(c.date)}</div>
+      ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 지어낸 이야기입니다.</div>' : ''}
+      ${imgs}
+      ${para(c.summary)}
+      ${linked.length
+    ? `<div class="sub-head">이어진 건물</div><div class="chip-row">${linked.map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</div>`
+    : '<div class="detail-original">지도에 이어진 건물이 없는 자료입니다.</div>'}
+      ${folded('원문에서 옮긴 글', para(c.excerpt))}
+      ${folded('그림·사진에 보이는 것', para(c.look))}
+      ${folded('출처와 원문 확인', `<dl class="exc-insp-kv">${facts}</dl>`)}
+      ${(c.texts || []).map((t, i) => `<a class="btn-secondary detail-link" href="${esc(t)}" target="_blank" rel="noopener">저장해 둔 원문 글 열기${c.texts.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}
+      ${linkHtml(c.url)}`;
+  }
+
+  function openContent(id, opts = {}) {
+    const c = contentById.get(id);
+    if (!c) return;
+    if (c.presetId) { openPhoto(c.presetId); return; }
+    backToBuilding = opts.from || null;
+    api.leavePhoto();
+    const era = contentEraFor(c, state.era, (item, e) => item.buildings.some((b) => api.buildingById(b)?.eras.includes(e)), api.eraOfYear);
+    if (era !== null && era !== state.era) api.setEra(era);
+    const sub = contentSubYear(c, state.era);
+    if (sub && sub !== state.subYear) api.setSubYear(sub);
+    api.focusContent(c);
+    visit('content', c.id);
+    $('insp-title-heading').textContent = CATEGORY_KO[c.category];
+    $('insp-badge').textContent = REGION_KO[c.region];
+    $('inspector-body').innerHTML = contentHtml(c);
+    openDrawer('detail');
+    render();
+  }
+  function openPhoto(id) {
+    if (state.drawer === 'detail' || (state.drawer && window.innerWidth < 1300)) openDrawer(null);
+    if (window.innerWidth < 1300 && isListOpen()) closeList();
+    api.activatePhoto(id);
+    render();
+  }
+  function presetContentHtml(p) {
+    const m = mergedByPreset.get(p.id);
+    return `<div class="insp-title">${esc(p.title)}</div>
+      <div class="detail-date">${esc(api.presetYearFull(p))}</div>
+      ${para(m?.summary)}
+      ${para((p.visibleLandmarks || []).length ? `보이는 것: ${p.visibleLandmarks.join(' · ')}` : '')}
+      ${linkHtml(m?.url)}`;
+  }
+
+  function onPick(e) {
+    const zoom = e.target.closest('[data-zoom]');
+    if (zoom) {
+      $('lightbox-img').src = zoom.dataset.zoom;
+      $('lightbox').classList.remove('hidden');
+      return;
+    }
+    const go = e.target.closest('[data-go-tab]');
+    if (go) { api.setTab(go.dataset.goTab); return; }
+    const el = e.target.closest('[data-kind]');
+    if (!el) return;
+    const { kind, id } = el.dataset;
+    if (kind === 'content') openContent(id, { from: el.closest('#inspector-body') ? state.selectedId : null });
+    else if (kind === 'building') api.goToBuilding(id);
+    else if (kind === 'photo') openPhoto(id);
+    else { keepLayer(); api.selectZone(id); }
+  }
+
+  function closeDetail() {
+    if (state.drawer === 'detail') {
+      trail = [];
+      syncBack();
+      api.clearSelection();
+    }
+    openDrawer(null);
+  }
+
+  function wire() {
+    const inp = $('inp-bldg-search');
+    let scopeChosen = false;
+    const setScope = (scope) => { state.searchScope = scope; scopeChosen = true; render(); };
+    inp.addEventListener('input', () => {
+      state.searchQuery = inp.value;
+      // 낱말을 넣으면 모든 시대에서 찾고, 지우면 지금 시대 목록으로 돌아간다. 사용자가 고른 범위는 바꾸지 않는다.
+      if (!scopeChosen) state.searchScope = hasQuery() ? 'all' : 'era';
+      if (hasQuery() && !isListOpen()) openList('all');
+      else render();
+    });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') openList(); });
+    $('btn-open-list').addEventListener('click', () => (isListOpen() ? closeList() : openList()));
+    $('btn-close-list').addEventListener('click', closeList);
+    for (const t of TABS) $(`tab-idx-${t}`).addEventListener('click', () => api.setTab(t));
+    $('btn-scope-era').addEventListener('click', () => setScope('era'));
+    $('btn-scope-all').addEventListener('click', () => setScope('all'));
+    $('sel-content-cat').addEventListener('change', render);
+    $('sel-content-region').addEventListener('change', render);
+    $('chk-photos-onmap').addEventListener('change', (e) => { keepLayer(); api.setPhotoMarkers(e.target.checked); });
+    $('btn-toggle-excavation').addEventListener('click', keepLayer);
+    $('panel-left').addEventListener('click', onPick);
+    $('era-summary').addEventListener('click', (e) => { const b = e.target.closest('[data-go-tab]'); if (b) openList(b.dataset.goTab); });
+    $('btn-home').addEventListener('click', home);
+    $('map-usage').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-map]'); if (tr) api.setMapLayer(tr.dataset.map); });
+    $('page-version').addEventListener('click', () => openDrawer('help'));
+    renderMapUsage();
+    $('btn-detail-back').addEventListener('click', back);
+    // 사진을 닫으면 사진을 열기 전에 보던 건물·이야기로 돌아간다
+    $('btn-pcb-close').addEventListener('click', () => { if (trail[trail.length - 1]?.kind === 'photo') back(); });
+    $('inspector-body').addEventListener('click', onPick);
+    document.querySelectorAll('[data-drawer]').forEach((b) => {
+      b.addEventListener('click', () => openDrawer(state.drawer === b.dataset.drawer ? null : b.dataset.drawer));
+    });
+    document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', closeDetail));
+    $('btn-pcb-info').addEventListener('click', () => openDrawer(state.drawer === 'photo' ? null : 'photo'));
+    $('lightbox').addEventListener('click', () => $('lightbox').classList.add('hidden'));
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!$('lightbox').classList.contains('hidden')) {
+        $('lightbox').classList.add('hidden');
+        e.stopImmediatePropagation();
+      } else if (state.photoOverlayActive || state.activePresetId) {
+        if (trail[trail.length - 1]?.kind === 'photo') { e.stopImmediatePropagation(); back(); }
+      } else if (state.drawer === 'detail' && trail.length > 1) back();
+      else if (state.drawer) closeDetail();
+      else if (isListOpen()) closeList();
+    }, true);
+    if (contents.length) {
+      $('help-contents-summary').textContent = `인물·사건·신문·문학·그림 등 수집한 이야기와 기록 ${contents.length}건을 함께 찾습니다. 그 가운데 ${mergedByPreset.size}건은 같은 사진이 이미 있어 옛 사진 항목에 합쳤습니다.`;
+    }
+  }
+
+  return {
+    wire, render, renderSummary, renderMapUsage, visit, back, home, onTab, openList, closeList, openDrawer, openContent, openPhoto, relatedHtml, presetContentHtml,
+    findContents, findBuildings, findPhotos, findZones,
+  };
+}

@@ -7969,6 +7969,218 @@
    "reproduces": false,
    "frame": "full",
    "note": "초점 거리를 앵커 값으로 정하고 푼 추정이다."
+  },
+  "preset_1908_main_gate": {
+   "source": "2026-12-19 북쪽 갈림길 정합 — 사진 report3 p185-000 1:1 격자 재판독 + 원본 블렌더 모델(daehan_main_gate_1908.blend) 문주 꼭짓점 + landmarks_3d 시계탑 3점",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 1.1,
+    "aglBand": [
+     1.6,
+     3.25,
+     150.0
+    ]
+   },
+   "frame": "book",
+   "points": [
+    {
+     "name": "TL_corniceNW",
+     "uv": [
+      0.3509,
+      0.3792
+     ],
+     "weight": 1.0,
+     "pos": [
+      -158.028,
+      46.419,
+      97.381
+     ],
+     "note": "원본 모델 TallPost_L_Cornice NW + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 393,314)"
+    },
+    {
+     "name": "TL_corniceSE",
+     "uv": [
+      0.4107,
+      0.378
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.123,
+      46.419,
+      98.035
+     ],
+     "note": "원본 모델 TallPost_L_Cornice SE + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 460,313)"
+    },
+    {
+     "name": "TR_corniceNW",
+     "uv": [
+      0.5875,
+      0.3502
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.452,
+      46.419,
+      100.97
+     ],
+     "note": "원본 모델 TallPost_R_Cornice NW + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 658,290)"
+    },
+    {
+     "name": "TR_corniceSE",
+     "uv": [
+      0.6598,
+      0.3527
+     ],
+     "weight": 1.0,
+     "pos": [
+      -156.546,
+      46.419,
+      101.625
+     ],
+     "note": "원본 모델 TallPost_R_Cornice SE + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 739,292)"
+    },
+    {
+     "name": "TL_plinthCapNW",
+     "uv": [
+      0.3705,
+      0.3539
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.759,
+      46.828,
+      97.575
+     ],
+     "note": "원본 모델 TallPost_L_PlinthCap NW + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 415,293)"
+    },
+    {
+     "name": "TL_plinthCapSE",
+     "uv": [
+      0.3929,
+      0.3539
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.392,
+      46.828,
+      97.84
+     ],
+     "note": "원본 모델 TallPost_L_PlinthCap SE + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 440,293)"
+    },
+    {
+     "name": "TR_plinthCapNW",
+     "uv": [
+      0.608,
+      0.3225
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.182,
+      46.828,
+      101.165
+     ],
+     "note": "원본 모델 TallPost_R_PlinthCap NW + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 681,267)"
+    },
+    {
+     "name": "TR_plinthCapSE",
+     "uv": [
+      0.6375,
+      0.3225
+     ],
+     "weight": 1.0,
+     "pos": [
+      -156.816,
+      46.828,
+      101.43
+     ],
+     "note": "원본 모델 TallPost_R_PlinthCap SE + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 714,267)"
+    },
+    {
+     "name": "TR_baseNW",
+     "uv": [
+      0.5955,
+      0.6896
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.346,
+      43.16,
+      101.047
+     ],
+     "note": "원본 모델 TallPost_R_Base NW + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 667,571)"
+    },
+    {
+     "name": "TR_baseSE",
+     "uv": [
+      0.6518,
+      0.6896
+     ],
+     "weight": 1.0,
+     "pos": [
+      -156.652,
+      43.16,
+      101.549
+     ],
+     "note": "원본 모델 TallPost_R_Base SE + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 730,571)"
+    },
+    {
+     "name": "TL_baseNW",
+     "uv": [
+      0.3554,
+      0.6848
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.923,
+      43.16,
+      97.457
+     ],
+     "note": "원본 모델 TallPost_L_Base NW + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 398,567)"
+    },
+    {
+     "name": "TL_baseSE",
+     "uv": [
+      0.4036,
+      0.6848
+     ],
+     "weight": 1.0,
+     "pos": [
+      -157.229,
+      43.16,
+      97.959
+     ],
+     "note": "원본 모델 TallPost_L_Base SE + 북쪽 갈림길(r07_sangsadong_loop_n, -157.29, 99.50)·큰길 방향 9.1° + 1908 땅 43.16 (1:1 452,567)"
+    },
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.5661,
+      0.3454
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "tier1_NW_balustrade",
+     "uv": [
+      0.5482,
+      0.3792
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NW_balustrade"
+    },
+    {
+     "name": "tier1_SE_balustrade",
+     "uv": [
+      0.5804,
+      0.3804
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_balustrade"
+    }
+   ],
+   "baselineRmsPx": 8.77
   }
  }
 }

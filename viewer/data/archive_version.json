@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.52판 (Edition 1.0.52 · Build 2026.12.19)",
-  "version": "1.0.52",
-  "editionCode": "DAU-3D-v1.0.52",
-  "releasedAt": "2026-12-19T05:40:15+09:00",
+  "edition": "제1.0.53판 (Edition 1.0.53 · Build 2026.12.19)",
+  "version": "1.0.53",
+  "editionCode": "DAU-3D-v1.0.53",
+  "releasedAt": "2026-12-19T14:27:30+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -41,15 +41,26 @@
       0.22,
       24.07
     ],
-    "totalBuildings3D": 5669,
-    "blenderGlbModelsMapped": 5669,
-    "uniqueBlenderGlbFiles": 224,
-    "calibratedPhotoPresets": 67,
+    "totalBuildings3D": 5670,
+    "blenderGlbModelsMapped": 5670,
+    "uniqueBlenderGlbFiles": 225,
+    "calibratedPhotoPresets": 68,
     "landmarks3dPoints": 127,
     "excavationSurveyZones": 16,
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.53",
+      "edition": "제1.0.53판",
+      "date": "2026-12-19",
+      "highlights": [
+        "1기(1908) 대한의원 정문·대칭 곡선 벽돌담·세로 大韓醫院 문패·문위소(수위실) 블렌더 원본 모델(blender/daehan_main_gate_1908.blend · daehan_main_gate_1908.glb · 외부 텍스처 5종)과 1908 개관식 기념 사진첩 「정문」 프리셋(preset_1908_main_gate)을 추가함(건물 5,670동 · 고유 GLB 225종 · 공용 외부 텍스처 62종 · 프리셋 68종)",
+        "정문을 1기 창경궁 앞 큰길 동쪽 북쪽 갈림길(-157.29, 99.50 · 큰길 평행 9.1° · 땅 43.16m)에 확정 배치하고(남쪽 갈림길은 본관 시계탑과 40.6° 각도 충돌로 11갈래 전수 불통과), 1:1 격자 재판독 12점과 시계탑 실측 3점으로 카메라를 정합함(RMS 8.77px · 가로폭 0.78% · 대각선 0.63%, realign_presets.py gate 통과 · 48% 중첩 확인 맞음)",
+        "문위소(수위실)를 1908 사진의 반박공 함석지붕·철제 용마루 장식·노출 목골 형태로 복원해 확정 카메라에 맞춰 위치·크기 보정(외벽 3.44×4.75m · 용마루 4.77m · 첨탑 5.46m · 북측 벽돌담 최단 평면 거리 0.692m)하고, 위치·크기·정합 기록 문서(대한의원_1908_정문_문위소_복원정합기록.md)와 검증 이미지·평면 기하 도식 9건(docs/gate_1908_realign_20261219/)을 함께 수록함",
+        "scripts/check_after_change.py에 건물의 해당 시대 3D 도로 겹침 검사(buildingOnRoad)와 기존 기준선(viewer/data/road_overlap_baseline.json)을 추가함"
+      ]
+    },
     {
       "version": "1.0.52",
       "edition": "제1.0.52판",
@@ -576,5 +587,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.52.json"
+  "fileManifest": "data/archive_files_v1.0.53.json"
 }

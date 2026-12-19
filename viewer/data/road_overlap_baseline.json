@@ -1,0 +1,423 @@
+{
+ "about": "2026-12-19 기준으로 평면의 20% 넘게 그 시대 3D 길 위에 놓여 있던 건물. scripts/check_after_change.py 의 buildingOnRoad 검사는 여기 적힌 것을 실패로 세지 않는다. 이 파일은 사용자 말씀으로만 고친다. status: 확인 전 = 뷰어 화면을 열어 자리가 맞는지 아직 보지 않음.",
+ "failFraction": 0.5,
+ "listFraction": 0.2,
+ "items": [
+  {
+   "id": "w613392455",
+   "era": 0,
+   "fraction": 0.97,
+   "road": "r06_tongnaedaero",
+   "name": "월근문",
+   "status": "확인 전"
+  },
+  {
+   "id": "official_res_2",
+   "era": 5,
+   "fraction": 0.88,
+   "road": "r68_changgyeongro",
+   "name": "총독부의원 관사 2호",
+   "status": "확인 전"
+  },
+  {
+   "id": "official_res_3",
+   "era": 5,
+   "fraction": 0.8,
+   "road": "r68_changgyeongro",
+   "name": "총독부의원 관사 3호",
+   "status": "확인 전"
+  },
+  {
+   "id": "w382428479",
+   "era": 6,
+   "fraction": 0.66,
+   "road": "w382428487",
+   "name": "종묘 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "w382428479",
+   "era": 7,
+   "fraction": 0.66,
+   "road": "w382428487",
+   "name": "종묘 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "central_lab_w",
+   "era": 4,
+   "fraction": 0.6,
+   "road": "r51_daehak",
+   "name": "총독부 중앙시험소 서관 (中央試驗所)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1488534054",
+   "era": 7,
+   "fraction": 0.57,
+   "road": "w1488534056",
+   "name": "창경궁 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788189948",
+   "era": 0,
+   "fraction": 0.54,
+   "road": "r06_tongnaedaero",
+   "name": "창경궁 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613392455",
+   "era": 1,
+   "fraction": 0.52,
+   "road": "r07_cg_nw_connector",
+   "name": "월근문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788188056",
+   "era": 6,
+   "fraction": 0.52,
+   "road": "w380863270",
+   "name": "창경궁 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788188056",
+   "era": 7,
+   "fraction": 0.52,
+   "road": "w380863270",
+   "name": "창경궁 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613371838",
+   "era": 5,
+   "fraction": 0.39,
+   "road": "r68_cgw_south_loop",
+   "name": "창경궁 선인문",
+   "status": "확인 전"
+  },
+  {
+   "id": "dongsung_south_1",
+   "era": 4,
+   "fraction": 0.35,
+   "road": "r51_daehak",
+   "name": "동숭정 남측 관사·부속동 1",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492598",
+   "era": 6,
+   "fraction": 0.33,
+   "road": "sprd_7522_0_0",
+   "name": "주변 건물 (w1556492598)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492598",
+   "era": 7,
+   "fraction": 0.33,
+   "road": "sprd_7522_0_0",
+   "name": "주변 건물 (w1556492598)",
+   "status": "확인 전"
+  },
+  {
+   "id": "keijo_res_e1_1929",
+   "era": 4,
+   "fraction": 0.32,
+   "road": "r51_hosp_entry_loop",
+   "name": "부속의원 동측 임상연구동 (研究室, 1929 준공)",
+   "status": "확인 전"
+  },
+  {
+   "id": "kth_main_h_west",
+   "era": 4,
+   "fraction": 0.31,
+   "road": "r51_daehak",
+   "name": "경성고등공업학교 서측 H자 본교사",
+   "status": "확인 전"
+  },
+  {
+   "id": "official_res_1",
+   "era": 5,
+   "fraction": 0.3,
+   "road": "r68_hosp_south_entry",
+   "name": "총독부의원 원장·의관 관사 1호",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492569",
+   "era": 6,
+   "fraction": 0.29,
+   "road": "sprd_20922_0_0",
+   "name": "주변 건물 (w1556492569)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492569",
+   "era": 7,
+   "fraction": 0.29,
+   "road": "sprd_20922_0_0",
+   "name": "주변 건물 (w1556492569)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613392450",
+   "era": 6,
+   "fraction": 0.26,
+   "road": "w1445743608",
+   "name": "빈양문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613392450",
+   "era": 7,
+   "fraction": 0.26,
+   "road": "w1445743608",
+   "name": "빈양문",
+   "status": "확인 전"
+  },
+  {
+   "id": "kth_north_hall",
+   "era": 4,
+   "fraction": 0.25,
+   "road": "r51_daehak",
+   "name": "경성고등공업학교 북측 강의동",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613371838",
+   "era": 6,
+   "fraction": 0.25,
+   "road": "w613371842",
+   "name": "창경궁 선인문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613392455",
+   "era": 6,
+   "fraction": 0.25,
+   "road": "w613392472",
+   "name": "월근문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788188055",
+   "era": 6,
+   "fraction": 0.25,
+   "road": "w380863270",
+   "name": "창경궁 명정전 · 문정전 일곽",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492604",
+   "era": 6,
+   "fraction": 0.25,
+   "road": "w1455534415",
+   "name": "주변 건물 (w1556492604)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613371838",
+   "era": 7,
+   "fraction": 0.25,
+   "road": "w613371842",
+   "name": "창경궁 선인문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w613392455",
+   "era": 7,
+   "fraction": 0.25,
+   "road": "w613392472",
+   "name": "월근문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788188055",
+   "era": 7,
+   "fraction": 0.25,
+   "road": "w380863270",
+   "name": "창경궁 명정전 · 문정전 일곽",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492604",
+   "era": 7,
+   "fraction": 0.25,
+   "road": "w1455534415",
+   "name": "주변 건물 (w1556492604)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w170403781",
+   "era": 6,
+   "fraction": 0.24,
+   "road": "w382428485",
+   "name": "종묘 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "w170403781",
+   "era": 7,
+   "fraction": 0.24,
+   "road": "w382428485",
+   "name": "종묘 전각",
+   "status": "확인 전"
+  },
+  {
+   "id": "official_res_3",
+   "era": 4,
+   "fraction": 0.23,
+   "road": "r51_changgyeong",
+   "name": "총독부의원 관사 3호",
+   "status": "확인 전"
+  },
+  {
+   "id": "w380863258",
+   "era": 6,
+   "fraction": 0.23,
+   "road": "w1239764659",
+   "name": "홍화문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1409125004",
+   "era": 6,
+   "fraction": 0.23,
+   "road": "sprd_34090_0_0",
+   "name": "주변 건물 (w1409125004)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w380863258",
+   "era": 7,
+   "fraction": 0.23,
+   "road": "w1239764659",
+   "name": "홍화문",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1409125004",
+   "era": 7,
+   "fraction": 0.23,
+   "road": "sprd_34090_0_0",
+   "name": "주변 건물 (w1409125004)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w170403802",
+   "era": 2,
+   "fraction": 0.22,
+   "road": "r22_jm_south_wall_out",
+   "name": "정전",
+   "status": "확인 전"
+  },
+  {
+   "id": "w750371347",
+   "era": 4,
+   "fraction": 0.22,
+   "road": "r51_dongsung_campus_loop",
+   "name": "예술가의 집 (구 경성제대 본관, 1931)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w170403802",
+   "era": 6,
+   "fraction": 0.22,
+   "road": "w382428487",
+   "name": "정전",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788188054",
+   "era": 6,
+   "fraction": 0.22,
+   "road": "w380863270",
+   "name": "창경궁 명정전 · 문정전 일곽",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492607",
+   "era": 6,
+   "fraction": 0.22,
+   "road": "w381208119",
+   "name": "주변 건물 (w1556492607)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w170403802",
+   "era": 7,
+   "fraction": 0.22,
+   "road": "w382428487",
+   "name": "정전",
+   "status": "확인 전"
+  },
+  {
+   "id": "w788188054",
+   "era": 7,
+   "fraction": 0.22,
+   "road": "w380863270",
+   "name": "창경궁 명정전 · 문정전 일곽",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492607",
+   "era": 7,
+   "fraction": 0.22,
+   "road": "w381208119",
+   "name": "주변 건물 (w1556492607)",
+   "status": "확인 전"
+  },
+  {
+   "id": "official_res_2",
+   "era": 4,
+   "fraction": 0.21,
+   "road": "r51_changgyeong",
+   "name": "총독부의원 관사 2호",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492602",
+   "era": 6,
+   "fraction": 0.21,
+   "road": "w1455534415",
+   "name": "주변 건물 (w1556492602)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1556492602",
+   "era": 7,
+   "fraction": 0.21,
+   "road": "w1455534415",
+   "name": "주변 건물 (w1556492602)",
+   "status": "확인 전"
+  },
+  {
+   "id": "kth_west_long",
+   "era": 4,
+   "fraction": 0.2,
+   "road": "r51_daehak",
+   "name": "경성고등공업학교 서측 본실습동",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1409124998",
+   "era": 6,
+   "fraction": 0.2,
+   "road": "sprd_66604_0_0",
+   "name": "주변 건물 (w1409124998)",
+   "status": "확인 전"
+  },
+  {
+   "id": "w1409124998",
+   "era": 7,
+   "fraction": 0.2,
+   "road": "sprd_66604_0_0",
+   "name": "주변 건물 (w1409124998)",
+   "status": "확인 전"
+  }
+ ]
+}

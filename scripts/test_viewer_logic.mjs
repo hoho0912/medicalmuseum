@@ -197,7 +197,7 @@ function testHeightBasisAndGhostInvariants() {
     if (!eras.length) return false;
     return (b.category === 'demolished' || eras.some((e) => e <= 5)) && Math.max(...eras) < 7;
   });
-  assert.equal(ghostEligible.length, 111, `Expected 111 ghost-eligible buildings, got ${ghostEligible.length}`);
+  assert.equal(ghostEligible.length, 112, `Expected 112 ghost-eligible buildings, got ${ghostEligible.length}`);
 
   const buildingsSrc = fs.readFileSync(path.join(VIEWER, 'js', 'buildings.js'), 'utf8');
   assert.ok(!buildingsSrc.includes('buildDaehanMainHall') && !buildingsSrc.includes('CLOCK_MAT'), 'Dead procedural fallback still in buildings.js');

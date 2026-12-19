@@ -20,6 +20,25 @@
     "땅 위 +3.06m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
    ]
   },
+  "preset_1908_main_gate": {
+   "checkedAt": "2026-12-19 13:35",
+   "fails": [],
+   "key": "0464fb1f269d65a1",
+   "pass": true,
+   "rmsPctW": 0.78,
+   "rmsPx": 8.77,
+   "seen": {
+    "image": "out/gate_1908/realign_1219/overlay_gate1908_guardhouse_aligned.png",
+    "key": "0464fb1f269d65a1",
+    "note": "북쪽 갈림길(-157.29, 99.50) 확정 카메라 48% 겹침 화면에서 문위소 용마루 장식·반박공 지붕·처마·문주 4개·세로 大韓醫院 문패·철문·양측 곡선 담·본관 시계탑이 사진 위에 함께 겹침",
+    "result": "맞음",
+    "sha256": "d3c48149c6434416f90343c68fba85046d9f366a7f9457dbf523d81e0227734f"
+   },
+   "warns": [
+    "주점 가로 0.410",
+    "땅 위 +2.45m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+   ]
+  },
   "preset_1908_rear_wards": {
    "checkedAt": "2026-12-18 05:56",
    "fails": [],

@@ -4025,5 +4025,62 @@
     },
     "positionStatus": "촬영 자리 추정",
     "positionNote": "같은 때 찍은 사진의 초점 거리와 찍힌 건물의 자리로 추정했습니다. 땅 높이나 건물 치수의 근거로 쓰지 않습니다."
+  },
+  {
+    "id": "preset_1908_main_gate",
+    "title": "1908 대한의원 정문 (개원 기념 사진첩)",
+    "year": "1908",
+    "yearKind": "수록",
+    "yearPublished": 1908,
+    "shotFrom": null,
+    "shotTo": null,
+    "shotBasis": "촬영 시기 확인하지 못함 — 2002 실측조사보고서 2205～2218행 「대한의원개관식 기념 사진첩」 화보 목록에 「-정문」이 있어 수록 연도 1908을 끝으로 삼음. 찾아본 곳: report3_text.txt 「정문」 13건",
+    "era": 1,
+    "mapLayer": "1908_blueprint",
+    "photoUrl": "assets/photos/photo_1908_main_gate.jpg",
+    "camPos": [
+      -168.29,
+      44.4,
+      107.67
+    ],
+    "target": [
+      -129.99,
+      44.52,
+      73.83
+    ],
+    "fov": 41.02,
+    "hfov": 53.68,
+    "principalPoint": [
+      0.4099,
+      0.5655
+    ],
+    "aspect": 1.3527,
+    "spotName": "정문 앞 큰길 (북쪽 갈림길)",
+    "direction": "NE 48.5° (수평화각 53.7°)",
+    "source": "문화재청 2002 《대한의원본관 실측조사보고서》 부록 208쪽(PDF 185쪽) 「정문」 — 대한의원 개관식 기념 사진첩 수록",
+    "visibleLandmarks": [
+      "대한의원 정문·벽돌담",
+      "대한의원 본관 시계탑"
+    ],
+    "heightBasis": {
+      "kind": "사람 높이",
+      "aglM": 2.45,
+      "note": "앵커 없이 풀었음 — 정문 12점은 원본 블렌더 모델 문주 꼭짓점을 북쪽 갈림길 자리(-157.29, 99.50)·큰길 평행 9.1°에 놓고 사진 1:1 재판독 좌표로 대응, 시계탑 3점은 landmarks_3d 실측. scripts/photo_style_solve.py 「수평·렌즈 올림」 답(0.79%, 초점 158mm)에서 시작해 realign_presets.py solve로 구함. 땅 높이의 근거로 쓰지 않음",
+      "groundM": 41.95
+    },
+    "landmarks": [
+      {
+        "id": "daehan_main_gate_1908",
+        "label": "① 대한의원 정문·벽돌담"
+      },
+      {
+        "label": "② 대한의원 본관 시계탑",
+        "worldPos": [
+          0.93,
+          75.0,
+          -0.54
+        ]
+      }
+    ]
   }
 ]

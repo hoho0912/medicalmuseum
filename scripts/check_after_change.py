@@ -2634,6 +2634,94 @@ def check_master_blend(master_file=None, root_dir=None, gitignore_file=None):
     }
 
 
+# 시대 번호 → 뷰어가 그 시대 화면에 그리는 3D 길(viewer/js/app.js 의 시대별 기본 길과 같다)
+ROAD_KEY_BY_ERA = {0: "roadsEra0", 1: "roadsEra1", 2: "roadsEra2", 3: "roadsEra3", 4: "roads1951", 5: "roads1968", 6: "roadsEra6", 7: "roads"}
+ROAD_OVERLAP_FAIL = 0.5   # 평면의 절반 넘게 길 위면 실패
+ROAD_OVERLAP_LIST = 0.2   # 이 값부터 목록에 적는다
+
+
+def _plan_on_road_fraction(plan, roads, step=0.5):
+    """건물 평면 안의 점(0.5 m 격자) 가운데 길 띠(가운데 선에서 폭의 절반) 안에 든 점의 비율."""
+    import math
+    xs = [q[0] for q in plan]; zs = [q[1] for q in plan]
+    x0, x1, z0, z1 = min(xs), max(xs), min(zs), max(zs)
+    near = []
+    for r in roads or []:
+        pts = r.get("pts") or []
+        hw = max(float(r.get("width") or 3.0), 0.5) / 2.0
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            if max(a[0], b[0]) < x0 - hw or min(a[0], b[0]) > x1 + hw or max(a[1], b[1]) < z0 - hw or min(a[1], b[1]) > z1 + hw:
+                continue
+            near.append((a, b, hw, r.get("id")))
+    if not near:
+        return 0.0, 0, None
+    n = hit = 0
+    who = {}
+    x = x0 + step / 2
+    while x < x1:
+        z = z0 + step / 2
+        while z < z1:
+            inside = False
+            m = len(plan)
+            for i in range(m):
+                ax, az = plan[i]; bx, bz = plan[(i + 1) % m]
+                if (az > z) != (bz > z) and x < (bx - ax) * (z - az) / (bz - az) + ax:
+                    inside = not inside
+            if inside:
+                n += 1
+                for a, b, hw, rid in near:
+                    dx, dz = b[0] - a[0], b[1] - a[1]
+                    L = dx * dx + dz * dz
+                    t = 0.0 if L == 0 else max(0.0, min(1.0, ((x - a[0]) * dx + (z - a[1]) * dz) / L))
+                    if math.hypot(x - a[0] - t * dx, z - a[1] - t * dz) <= hw:
+                        hit += 1
+                        who[rid] = who.get(rid, 0) + 1
+                        break
+            z += step
+        x += step
+    return (hit / n if n else 0.0), n, (max(who, key=who.get) if who else None)
+
+
+def check_building_on_road(buildings_file=None, vectors_file=None, baseline_file=None):
+    """배경(context)이 아닌 건물의 평면이 그 시대 3D 길 위에 놓였는지 본다
+    (2026-12-19 사용자 말씀 — 1908 정문이 큰길 한가운데에 놓인 채 판정까지 간 일).
+    지금 있는 겹침은 viewer/data/road_overlap_baseline.json 에 적혀 있고, 거기 없는 건물이
+    평면의 절반 넘게 길 위에 놓이거나 적힌 값보다 0.1 넘게 늘면 실패다. 기준선은 사용자 말씀으로만 고친다."""
+    b_file = buildings_file or os.path.join(BASE, "viewer/data/buildings.json")
+    v_file = vectors_file or os.path.join(os.path.dirname(os.path.abspath(b_file)), "vectors.json")
+    bl_file = baseline_file or os.path.join(os.path.dirname(os.path.abspath(b_file)), "road_overlap_baseline.json")
+    try:
+        with open(b_file, encoding="utf-8") as f:
+            bs = json.load(f)
+        with open(v_file, encoding="utf-8") as f:
+            vec = json.load(f)
+    except (OSError, ValueError):
+        return {"count": 0, "skipped": "건물 자료나 길 자료를 읽지 못함", "items": [], "listed": []}
+    try:
+        with open(bl_file, encoding="utf-8") as f:
+            base = {(r["id"], int(r["era"])): float(r["fraction"]) for r in json.load(f).get("items", [])}
+    except (OSError, ValueError, KeyError):
+        base = {}
+    listed, items = [], []
+    for b in bs:
+        plan = b.get("plan") or []
+        if b.get("category") == "context" or len(plan) < 3:
+            continue
+        for e in b.get("eras") or []:
+            frac, n, rid = _plan_on_road_fraction(plan, vec.get(ROAD_KEY_BY_ERA.get(e, ""), []))
+            if n < 8 or frac < ROAD_OVERLAP_LIST:
+                continue
+            row = {"id": b["id"], "era": e, "fraction": round(frac, 2), "road": rid}
+            listed.append(row)
+            was = base.get((b["id"], e))
+            if (was is None and frac >= ROAD_OVERLAP_FAIL) or (was is not None and frac > was + 0.1 and frac >= ROAD_OVERLAP_FAIL):
+                items.append(dict(row, reason="plan_on_road", was=was,
+                                  detail=f"평면의 {frac:.0%}가 {e}기 길({rid}) 위에 놓임"))
+    return {"count": len(items), "items": items, "listed": listed, "baselineFile": os.path.relpath(bl_file, BASE) if os.path.exists(bl_file) else None}
+
+
+
 def run(
     extra_glbs=(),
     terrain_file=None,
@@ -2747,6 +2835,11 @@ def run(
     )
     if bg["count"] > 0:
         out["buildingGrounding"] = bg
+        out["ok"] = False
+
+    br = check_building_on_road(buildings_file=b_file)
+    if br["count"] > 0:
+        out["buildingOnRoad"] = {"count": br["count"], "items": br["items"]}
         out["ok"] = False
 
     tc = check_terrain_criteria(terrain_file)

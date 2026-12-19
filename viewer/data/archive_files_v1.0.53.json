@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.52",
-  "version": "1.0.52",
-  "generatedAt": "2026-12-19T05:40:15+09:00",
+  "editionCode": "DAU-3D-v1.0.53",
+  "version": "1.0.53",
+  "generatedAt": "2026-12-19T14:27:30+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 570,
-  "totalBytes": 173942676,
+  "fileCount": 578,
+  "totalBytes": 176607982,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -188,13 +188,13 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 73496,
-      "sha256": "ca5d58b8264ca8668cdeeb2d02caaf17b36b29442e69d7c455b88dca4f21c43a"
+      "bytes": 75058,
+      "sha256": "2ec16f4eb4f81c93601961e0ae89e85269216ee7e1d4ec080f8e792016b0992d"
     },
     {
       "path": "scripts/check_after_change.py",
-      "bytes": 152923,
-      "sha256": "5ce1a500e04952f76e2f858ebb2eb67844f9f94645c91224885f43fc7cb2d3dd"
+      "bytes": 157649,
+      "sha256": "a2269f7d7a5b81e17df923e49cda3c72bcc7416bab22e6eaa3c63e38649a5c9c"
     },
     {
       "path": "scripts/check_era_consistency.py",
@@ -334,7 +334,7 @@
     {
       "path": "scripts/test_viewer_logic.mjs",
       "bytes": 132419,
-      "sha256": "65d36112fc9ab7b67e40c11cdffce7db6b26547b0968b416414a1f7482a2e790"
+      "sha256": "708d21d390df870733376cb97ccd582c651e6e70664e37edb05409ce7a6ec1f2"
     },
     {
       "path": "viewer/assets/contents/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
@@ -1022,6 +1022,11 @@
       "sha256": "7982b9bb15a2d210493784c8581bf9b25b59792e7f990acdda1e22acf4104728"
     },
     {
+      "path": "viewer/assets/models/daehan_main_gate_1908.glb",
+      "bytes": 1311416,
+      "sha256": "0dac81eb34529dda71ec649eb0e5828b4f4bc423275814639c4b5bbc103da66c"
+    },
+    {
       "path": "viewer/assets/models/daehan_main_side_ramps_1908.glb",
       "bytes": 4164,
       "sha256": "7bd033a4648a0c0dccf1e9420f67434a9c27e8a978885694aebea515c6a9cf24"
@@ -1163,8 +1168,8 @@
     },
     {
       "path": "viewer/assets/models/manifest.json",
-      "bytes": 3331857,
-      "sha256": "fe486fe7f84a24777bcbb1383639826729be114bf6c330f3a526c168c9b892cf"
+      "bytes": 3332688,
+      "sha256": "8832295c9d01f7872e69d59998c057c775c1c9b8bd730d79a77b35047b5f980f"
     },
     {
       "path": "viewer/assets/models/med_dorm.glb",
@@ -1982,6 +1987,11 @@
       "sha256": "0b7b5b1b475d6238f5493815935e0f2e6275b5ba7085258a667f4008a1f86a50"
     },
     {
+      "path": "viewer/assets/photos/photo_1908_main_gate.jpg",
+      "bytes": 53450,
+      "sha256": "41141b5f756ada098468e73b0bb102ce122b5f4ed2bd0e15f10269c5e9bead85"
+    },
+    {
       "path": "viewer/assets/photos/photo_1908_rear_wards_p188.jpg",
       "bytes": 60974,
       "sha256": "a1e9bb902a3f996275e9ea81259ab25b92c0f17ccdc8c3931e6602f7b4932fb1"
@@ -2427,6 +2437,21 @@
       "sha256": "4d3e4f5ac2744af7b1b27938b8386f3564b7239666cdad40b74bfff9574b1f8e"
     },
     {
+      "path": "viewer/assets/textures/guardhouse_zinc_roof_albedo_6f0dd75f.png",
+      "bytes": 141701,
+      "sha256": "6f0dd75f259c0a37f155db9393061a9aaaa2073a9cd6b672c2f2bfc5090ef72b"
+    },
+    {
+      "path": "viewer/assets/textures/guardhouse_zinc_roof_normal_77f28e35.png",
+      "bytes": 47022,
+      "sha256": "77f28e35aa3cb73c1d0a6fbfc472435e839ff2d58e57a73bd450215797729a04"
+    },
+    {
+      "path": "viewer/assets/textures/guardhouse_zinc_roof_roughness_e99fbfe3.png",
+      "bytes": 108470,
+      "sha256": "e99fbfe3b2dae4af4649b16356b87bfadb2a8687585b5a97831837b389a0bc61"
+    },
+    {
       "path": "viewer/assets/textures/hanok_plaster_albedo_50eb5fb5.png",
       "bytes": 82005,
       "sha256": "50eb5fb5f3b39f821b87a1367a63bb7f0a3cbfd56634bebdfece5a580d7a89ac"
@@ -2485,6 +2510,16 @@
       "path": "viewer/assets/textures/plaque_daehan_da8f2933.png",
       "bytes": 84455,
       "sha256": "da8f293386d9524782a41a943707c6dd6a225ee67550459c8959910eaca90968"
+    },
+    {
+      "path": "viewer/assets/textures/plaque_gate_1908_albedo_6e60f712.png",
+      "bytes": 771089,
+      "sha256": "6e60f7125ffa0cd0a6b8401358e494e877dab9451e795ce24daebed69b0e9bcf"
+    },
+    {
+      "path": "viewer/assets/textures/plaque_gate_1908_normal_fd0c5df8.png",
+      "bytes": 209587,
+      "sha256": "fd0c5df811128f2600adb9703327ba1bc8f7d658ecc1dab38f9147f5e0aaa44d"
     },
     {
       "path": "viewer/assets/textures/plaza_paver_albedo_7e0e7c2e.png",
@@ -2603,13 +2638,13 @@
     },
     {
       "path": "viewer/data/building_years.csv",
-      "bytes": 78701,
-      "sha256": "c2f86d5dd14e5fc511a551a1f96ca128425b51aa21a5af705c271252b10ee02f"
+      "bytes": 79201,
+      "sha256": "f86a95ba2335cfe89dd54bb5d6d25bdd7d5bebb912cadd20e2ac736e4d0c2bf7"
     },
     {
       "path": "viewer/data/buildings.json",
-      "bytes": 5566068,
-      "sha256": "90242438de7c38f48c737f282822664590180dbcb93acf05c670ce94b75090a4"
+      "bytes": 5568379,
+      "sha256": "2f93a042d24cb4630c0167e0a7be83088475ab233493d15bdcb1777edf1dbd58"
     },
     {
       "path": "viewer/data/contents.json",
@@ -2638,8 +2673,8 @@
     },
     {
       "path": "viewer/data/glb_plinth_baselines.json",
-      "bytes": 341160,
-      "sha256": "92d15b11c953488dd815e99d034c764eebf1e45f5c0772b965ee8a8883ce4743"
+      "bytes": 343004,
+      "sha256": "df49d21a4baf4527c8cb268f56d0d7a06e38422ec9646a99343e46cf3d0f2498"
     },
     {
       "path": "viewer/data/houses_1913.json",
@@ -2683,8 +2718,13 @@
     },
     {
       "path": "viewer/data/photo_presets.json",
-      "bytes": 181488,
-      "sha256": "f8605a3cff1adddc0c957f295c2778402cdff5d29cc5e7954e8ec33984ff7f25"
+      "bytes": 183544,
+      "sha256": "5df03e2577ddd821593d3c936c9010921d4ede5a70ec7e439c119d4224d494da"
+    },
+    {
+      "path": "viewer/data/road_overlap_baseline.json",
+      "bytes": 8741,
+      "sha256": "5a90e6281ba2abdcb0c90c7edd6c5a599695cb40d5f6f5f06120ddc6fc8e4a57"
     },
     {
       "path": "viewer/data/terrain_now_2023.json",
@@ -2709,7 +2749,7 @@
     {
       "path": "viewer/index.html",
       "bytes": 34589,
-      "sha256": "8cb4ad9dc4fab9e71f44b3d206e0593bb919fdd33145cc77b928025adfe55580"
+      "sha256": "fc601930bfd501c39d3b4159b717deffb9bef4cdb8de03b53fb214cabd9b1ae7"
     },
     {
       "path": "viewer/js/app.js",

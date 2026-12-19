@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 840 500" width="840" height="500" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- 1:1 equal-scale plan (1 m = 2 px; sx = 60 + (x + 205)*2, sy = 20 + (z + 25)*2) -->
+  <rect x="0" y="0" width="840" height="500" fill="#fbfbfa"/>
+  <rect x="20" y="16" width="520" height="468" rx="6" fill="#f8f6ef" stroke="#d6d3c8" stroke-width="1"/>
+
+  <!-- 50 m coordinate grid -->
+  <g stroke="#e7e3d4" stroke-width="1">
+    <line x1="170" y1="16" x2="170" y2="484"/>
+    <line x1="270" y1="16" x2="270" y2="484"/>
+    <line x1="370" y1="16" x2="370" y2="484"/>
+    <line x1="470" y1="16" x2="470" y2="484"/>
+    <line x1="20" y1="70" x2="540" y2="70"/>
+    <line x1="20" y1="170" x2="540" y2="170"/>
+    <line x1="20" y1="270" x2="540" y2="270"/>
+    <line x1="20" y1="370" x2="540" y2="370"/>
+    <line x1="20" y1="470" x2="540" y2="470"/>
+  </g>
+
+  <!-- North compass -->
+  <g transform="translate(505, 42)">
+    <circle cx="0" cy="0" r="14" fill="#fff" stroke="#94a3b8" stroke-width="1"/>
+    <path d="M 0 -9 L 4 6 L 0 3 L -4 6 Z" fill="#1e293b"/>
+    <text x="0" y="-16" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">N</text>
+  </g>
+
+  <!-- Changgyeonggung-ro Main Road (rot 9.1 deg) -->
+  <line x1="107" y1="20" x2="181" y2="480" stroke="#a68a64" stroke-width="22" opacity="0.55"/>
+  <line x1="107" y1="20" x2="181" y2="480" stroke="#7c6343" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="86" y="458" font-size="11" font-weight="700" fill="#6b5335" transform="rotate(80.9 86 458)">창경궁 앞 큰길 (9.1°)</text>
+
+  <!-- North fork side road (r07_sangsadong_loop_n) and South fork side road (r07_sangsadong_n) -->
+  <line x1="145" y1="271" x2="225" y2="257" stroke="#c2a985" stroke-width="7"/>
+  <line x1="168" y1="415" x2="255" y2="410" stroke="#c2a985" stroke-width="7"/>
+
+  <!-- Daehan Main Building and Clocktower -->
+  <rect x="426" y="46" width="90" height="30" rx="2" fill="#b91c1c" opacity="0.22" stroke="#991b1b" stroke-width="1.5"/>
+  <circle cx="471.6" cy="69" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+  <text x="472" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">대한의원 본관 시계탑</text>
+  <text x="472" y="92" text-anchor="middle" font-size="10" fill="#7f1d1d">(0.8, -0.5 m · 고정 실측)</text>
+
+  <!-- North Fork Gate (-157.3, 99.5) -->
+  <line x1="155.4" y1="269.0" x2="293.6" y2="246.9" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-gray)"/>
+  <text x="298" y="246" font-size="10.5" fill="#475569">정문 정면 (80.9°)</text>
+
+  <line x1="133.4" y1="285.4" x2="463" y2="74.5" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <path d="M 224 258 A 70 70 0 0 0 214 231" fill="none" stroke="#15803d" stroke-width="2"/>
+  <rect x="220" y="210" width="96" height="22" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="268" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">사선각 22.9° (적합)</text>
+
+  <line x1="152" y1="255" x2="159" y2="283" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="155.4" cy="269.0" r="6" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+  <circle cx="133.4" cy="285.4" r="4" fill="#15803d"/>
+  <text x="32" y="264" font-size="11.5" font-weight="700" fill="#15803d">북쪽 갈림길</text>
+  <text x="32" y="279" font-size="10" fill="#166534">(-157.3, 99.5)</text>
+  <text x="32" y="294" font-size="10" fill="#166534">시계탑 190m · 58.0°</text>
+
+  <!-- South Fork Gate (-145.6, 172.0) -->
+  <line x1="178.8" y1="414.0" x2="317.0" y2="391.9" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-gray)"/>
+  <text x="322" y="395" font-size="10.5" fill="#475569">정문 정면 (80.9°)</text>
+
+  <line x1="164.0" y1="434.0" x2="465" y2="77" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 248 403 A 70 70 0 0 0 224 360" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <rect x="234" y="346" width="114" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="291" y="362" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">사선각 40.6° 충돌</text>
+
+  <line x1="175" y1="400" x2="182" y2="428" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="178.8" cy="414.0" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+  <circle cx="164.0" cy="434.0" r="4" fill="#dc2626"/>
+  <text x="32" y="408" font-size="11.5" font-weight="700" fill="#b91c1c">남쪽 갈림길</text>
+  <text x="32" y="423" font-size="10" fill="#991b1b">(-145.6, 172.0)</text>
+  <text x="32" y="438" font-size="10" fill="#991b1b">시계탑 226m · 40.3°</text>
+
+  <!-- 72 m shift -->
+  <line x1="120" y1="274" x2="120" y2="408" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="115" y="344" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">남쪽 72 m</text>
+
+  <!-- Right side summary panel -->
+  <g transform="translate(556, 16)">
+    <rect x="0" y="0" width="268" height="468" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="16" y="28" font-size="13" font-weight="700" fill="#0f172a">왜 40.6° 각도 충돌이 안 맞는가?</text>
+    <line x1="16" y1="38" x2="252" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+
+    <rect x="14" y="50" width="240" height="84" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="24" y="70" font-size="11.5" font-weight="700" fill="#1e293b">① 1908 사진의 광학 조건</text>
+    <text x="24" y="89" font-size="11" fill="#475569">• 문주 4개 간격 비율 → 정면에 가까운</text>
+    <text x="32" y="105" font-size="11" fill="#475569">시선(약 20~26° 사선)을 요구</text>
+    <text x="24" y="123" font-size="11" fill="#475569">• 중앙 문주 사이에 시계탑이 들어옴</text>
+
+    <rect x="14" y="146" width="240" height="148" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="24" y="166" font-size="11.5" font-weight="700" fill="#b91c1c">② 남쪽 갈림길(-145.6, 172.0)의 모순</text>
+    <text x="24" y="186" font-size="11" fill="#7f1d1d">• 시계탑을 문 사이에 맞추려면</text>
+    <text x="32" y="202" font-size="11" fill="#7f1d1d">카메라가 정문을 38~41° 옆에서 봄</text>
+    <text x="24" y="220" font-size="11" fill="#7f1d1d">• 투시 압축(cos 40° = 0.77)으로</text>
+    <text x="32" y="236" font-size="11" fill="#7f1d1d">문주 간격이 73px 좁아지고 문패·담·</text>
+    <text x="32" y="252" font-size="11" fill="#7f1d1d">문위소가 사진에서 전부 밀림</text>
+    <text x="24" y="274" font-size="11" font-weight="700" fill="#b91c1c">→ 11갈래 풀이 전부 2.11~2.75% 실패</text>
+
+    <rect x="14" y="306" width="240" height="146" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="24" y="326" font-size="11.5" font-weight="700" fill="#15803d">③ 북쪽 갈림길(-157.3, 99.5)의 일치</text>
+    <text x="24" y="346" font-size="11" fill="#166534">• 1908 부지평면도 배치 구간과 부합</text>
+    <text x="24" y="364" font-size="11" fill="#166534">• 정문 정면(80.9°)과 시계탑(58.0°)</text>
+    <text x="32" y="380" font-size="11" fill="#166534">차이가 22.9°로 사진 광학 조건과 일치</text>
+    <text x="24" y="398" font-size="11" fill="#166534">• 문주 4개·세로 문패·양측 담·문위소·</text>
+    <text x="32" y="414" font-size="11" fill="#166534">본관 시계탑이 한 화면에서 동시 겹침</text>
+    <text x="24" y="436" font-size="11" font-weight="700" fill="#15803d">→ RMS 8.77px (0.63%) 검사 통과</text>
+  </g>
+</svg>

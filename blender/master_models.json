@@ -2,7 +2,7 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 106,
+  "modelCount": 107,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
@@ -143,6 +143,13 @@
       "originScript": "blender/build_daehan_main.py",
       "protectedInBatch": true,
       "glbSha256": "7982b9bb15a2d210493784c8581bf9b25b59792e7f990acdda1e22acf4104728"
+    },
+    "daehan_main_gate_1908": {
+      "blend": "blender/daehan_main_gate_1908.blend",
+      "glb": "viewer/assets/models/daehan_main_gate_1908.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "0dac81eb34529dda71ec649eb0e5828b4f4bc423275814639c4b5bbc103da66c"
     },
     "daehan_main_side_ramps_1908": {
       "blend": "blender/daehan_main_side_ramps_1908.blend",

@@ -18,6 +18,7 @@ import {
 import { solveShiftLensPnP } from './pnp_solver.js';
 import { buildExcavationSystem, matchesExcavationFilter } from './excavation.js';
 import { buildMadeungsanOverlay } from './madeungsan_overlay.js';
+import { buildClockVisibilitySystem } from './clock_visibility.js';
 import { createExplorer } from './explore.js';
 import { buildingViewpoint } from './viewpoint.js';
 
@@ -76,6 +77,10 @@ const state = {
   selectedExcavationId: null,
   showMadeungsanLegend: true,
   madeungsanHiddenCats: new Set(),
+  showClockVisibility: false,
+  clockVisOpacity: 0.82,
+  showClockVisRings: true,
+  clockVisHiddenZones: new Set(),
   leftIndexTab: 'all', // 'all' | 'buildings' | 'contents' | 'photos' | 'excavation'
   searchScope: 'era', // 'era' (지금 시대) | 'all' (모든 시대)
   drawer: null, // 오른쪽 창: 'detail' | 'map' | 'photo' | 'help' | null
@@ -121,6 +126,8 @@ let contentsData = null;
 let explorer = null;
 let madeungsanData = null;
 let madeungsanSys = null;
+let clockVisData = null;
+let clockVisSys = null;
 let landmarks3dData = null;
 let archiveVersionData = null;
 let mapCalibMetrics = null;
@@ -2467,10 +2474,12 @@ function updateEraVisibility() {
   syncFrustumVisibility();
   syncExcavationVisibility();
   syncMadeungsanOverlayVisibility();
+  syncClockVisibility();
   if (labelRenderer) {
     const showExcBadges = Boolean(state.showExcavation && state.showExcavationBadges && !inPhoto1P && !state.pnpActive);
     const showMadTags = Boolean(isMadeungsanOverlayActive() && state.showLabels && !inPhoto1P && !state.pnpActive && !hasPreset);
-    const wantDom = showNormalPins || showExcBadges || showMadTags || state.pnpActive || (hasPreset && (state.showPhotoCallouts || state.photoViewMode === 'third_person')) || (state.showFrustums && !inPhoto1P);
+    const showClockRingTags = Boolean(isClockVisibilityActive() && state.showClockVisRings && !inPhoto1P && !state.pnpActive && !hasPreset);
+    const wantDom = showNormalPins || showExcBadges || showMadTags || showClockRingTags || state.pnpActive || (hasPreset && (state.showPhotoCallouts || state.photoViewMode === 'third_person')) || (state.showFrustums && !inPhoto1P);
     labelRenderer.domElement.style.display = wantDom ? 'block' : 'none';
   }
   renderBuildingList();
@@ -2604,11 +2613,18 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   const offY = modelMeta?.offset?.[1] || 0;
   const placedBaseY = curTerrainY + offY;
   const offTag = Math.abs(offY) >= 0.05 ? ` · 오프셋 ${offY >= 0 ? '+' : ''}${offY.toFixed(2)}m` : '';
+  const clockVisActionHtml = (b.id === 'daehan_main' && isClockVisibilityContext() && clockVisData)
+    ? `<div class="clock-vis-insp-bar">
+        <button type="button" class="chip-btn chip-btn-clock-vis${state.showClockVisibility ? ' active' : ''}" id="btn-insp-clock-vis">${state.showClockVisibility ? '시계탑 가시범위 끄기' : '시계탑 3면 가시범위 지도에 표시'}</button>
+        <button type="button" class="chip-btn" id="btn-insp-clock-vis-plan">위에서 전체 보기</button>
+      </div>`
+    : '';
   const terrainYr = getTerrainYear(state.era);
   document.getElementById('inspector-body').innerHTML = `
     <div class="insp-title">${escapeHtml(b.name)}</div>
     <div class="detail-date">${yearParts.length ? `${yearParts.join(' · ')} · ` : ''}높이 ${b.height}m${b.levels ? ` · ${escapeHtml(b.levels)}층` : ''}</div>
     ${glbFailHtml}
+    ${clockVisActionHtml}
     <div class="insp-eras">${eraLines}</div>
     ${explorer ? explorer.relatedHtml(b.id) : ''}
     ${demolishQuoteHtml ? `<details class="more"><summary>구병동 철거 경위</summary>${demolishQuoteHtml}</details>` : ''}
@@ -2628,6 +2644,14 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
       </div>
     </details>
   `;
+  if (b.id === 'daehan_main' && isClockVisibilityContext() && clockVisData) {
+    document.getElementById('btn-insp-clock-vis')?.addEventListener('click', () => {
+      setClockVisibilityVisible(!state.showClockVisibility);
+    });
+    document.getElementById('btn-insp-clock-vis-plan')?.addEventListener('click', () => {
+      flyToClockVisibilityOverview();
+    });
+  }
 
   if (fly) {
     // 그 건물이 나온 옛 사진이 있으면 사진을 찍은 쪽에서, 없으면 앞이 트인 긴 변 쪽에서 본다
@@ -2797,6 +2821,175 @@ function syncMadeungsanOverlayVisibility() {
   if (era0Grp?.userData?.streamSubGroup) {
     era0Grp.userData.streamSubGroup.visible = !showOverlay;
   }
+}
+
+function isClockVisibilityContext() {
+  return Number(state.era) === 1 || state.mapLayer === '1908_blueprint';
+}
+
+function isClockVisibilityActive() {
+  return Boolean(clockVisData && isClockVisibilityContext() && state.showClockVisibility);
+}
+
+function renderClockVisibilityCard() {
+  if (!clockVisData) return;
+  const titleEl = document.getElementById('clock-vis-title');
+  const subEl = document.getElementById('clock-vis-sub');
+  if (titleEl) titleEl.textContent = clockVisData.title || '1기(1908) 시계탑 3면 가시범위';
+  if (subEl) subEl.textContent = clockVisData.subtitle || '';
+
+  const listEl = document.getElementById('clock-vis-zones');
+  if (listEl) {
+    listEl.innerHTML = '';
+    for (const z of (clockVisData.zones || [])) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'clock-vis-zone-btn';
+      btn.dataset.clockZone = z.key;
+      const isOff = state.clockVisHiddenZones.has(z.key);
+      btn.classList.toggle('off', isOff);
+      btn.setAttribute('aria-pressed', String(!isOff));
+      btn.title = `${z.label} — ${z.note} (클릭 시 개별 켜기/끄기)`;
+
+      let swatchClass = 'clock-vis-swatch';
+      let swatchStyle = `background:${z.color};`;
+      if (z.key === 'read') {
+        swatchClass += ' split-read';
+        swatchStyle = '';
+      } else if (z.key === 'north') {
+        swatchClass += ' hatch-north';
+        swatchStyle = '';
+      } else if (z.key === 'occ') {
+        swatchClass += ' hatch-occ';
+        swatchStyle = '';
+      } else if (z.key === 'theo') {
+        swatchStyle = 'background:rgba(115, 152, 192, 0.36);border-color:rgba(148, 178, 212, 0.72);';
+      }
+
+      btn.innerHTML = `
+        <span class="${swatchClass}"${swatchStyle ? ` style="${swatchStyle}"` : ''} aria-hidden="true"></span>
+        <span class="clock-vis-zone-body">
+          <span class="clock-vis-zone-top">
+            <span class="clock-vis-zone-name">${escapeHtml(z.label)}</span>
+            <span class="clock-vis-zone-stat">${Number(z.ha).toFixed(2)} ha (${Number(z.pct).toFixed(1)}%)</span>
+          </span>
+          <span class="clock-vis-zone-meta">
+            <span>${escapeHtml(z.range)}</span>
+            <span class="clock-vis-basis">${escapeHtml(z.basis)}</span>
+          </span>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        if (state.clockVisHiddenZones.has(z.key)) state.clockVisHiddenZones.delete(z.key);
+        else state.clockVisHiddenZones.add(z.key);
+        clockVisSys?.updateZones(state.clockVisHiddenZones);
+        renderClockVisibilityCard();
+      });
+      listEl.appendChild(btn);
+    }
+  }
+
+  const notesEl = document.getElementById('clock-vis-notes');
+  if (notesEl) {
+    const aItems = (clockVisData.assumptions || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+    const sItems = (clockVisData.sources || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+    notesEl.innerHTML = `<h4>계산 조건 및 한계</h4><ul>${aItems}</ul><h4>원자료 출처</h4><ul>${sItems}</ul>`;
+  }
+
+  const sensEl = document.getElementById('clock-vis-sens');
+  if (sensEl && Array.isArray(clockVisData.sensitivity)) {
+    const rows = clockVisData.sensitivity.map((r) => `
+      <tr>
+        <td>${escapeHtml(r.label)}<div style="color:var(--ivory-dim);font-size:9.5px;">${escapeHtml(r.note)}</div></td>
+        <td class="num">${Number(r.readHa).toFixed(2)} ha</td>
+        <td class="num">${Number(r.cum10Ha).toFixed(2)} ha</td>
+      </tr>
+    `).join('');
+    sensEl.innerHTML = `
+      <table>
+        <thead><tr><th>조건</th><th style="text-align:right">시각 판독</th><th style="text-align:right">10′ 누적</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+}
+
+function rebuildClockVisibilityOverlay() {
+  if (!clockVisData || !scene || !terrainGeom) return;
+  if (clockVisSys) {
+    scene.remove(clockVisSys.root);
+    clockVisSys.dispose();
+    clockVisSys = null;
+  }
+  clockVisSys = buildClockVisibilitySystem(clockVisData, terrainGeom, getWorldY);
+  if (!clockVisSys) return;
+  clockVisSys.setOpacity(state.clockVisOpacity);
+  if (state.clockVisHiddenZones.size > 0) {
+    clockVisSys.updateZones(state.clockVisHiddenZones);
+  }
+  scene.add(clockVisSys.root);
+  renderClockVisibilityCard();
+  syncClockVisibility();
+}
+
+function syncClockVisibility() {
+  const inCtx = isClockVisibilityContext() && Boolean(clockVisData);
+  const wrap = document.getElementById('chk-clock-vis-wrap');
+  const chk = document.getElementById('chk-clock-vis');
+  const card = document.getElementById('clock-vis-card');
+  const rng = document.getElementById('rng-clock-vis-alpha');
+  const val = document.getElementById('val-clock-vis-alpha');
+  const chkRings = document.getElementById('chk-clock-vis-rings');
+  if (wrap) wrap.classList.toggle('hidden', !inCtx);
+  if (chk) chk.checked = Boolean(state.showClockVisibility);
+  if (rng) rng.value = String(state.clockVisOpacity);
+  if (val) val.textContent = `${Math.round(state.clockVisOpacity * 100)}%`;
+  if (chkRings) chkRings.checked = Boolean(state.showClockVisRings);
+
+  const hasPreset = Boolean(state.activePresetId);
+  const inPhoto1P = state.photoOverlayActive && state.photoViewMode === 'first_person';
+  const showLayer = Boolean(inCtx && state.showClockVisibility && !inPhoto1P);
+  const showCard = Boolean(showLayer && !state.photoOverlayActive && !hasPreset && !state.pnpActive);
+  const showRingLabels = Boolean(showLayer && state.showClockVisRings && !state.photoOverlayActive && !hasPreset && !state.pnpActive);
+  if (card) card.classList.toggle('hidden', !showCard);
+
+  if (clockVisSys) {
+    clockVisSys.setVisibility(showLayer, state.showClockVisRings, showRingLabels);
+  }
+
+  const inspBtn = document.getElementById('btn-insp-clock-vis');
+  if (inspBtn) {
+    inspBtn.classList.toggle('active', Boolean(state.showClockVisibility));
+    inspBtn.textContent = state.showClockVisibility ? '시계탑 가시범위 끄기' : '시계탑 3면 가시범위 지도에 표시';
+  }
+}
+
+function setClockVisibilityVisible(on) {
+  state.showClockVisibility = Boolean(on);
+  if (state.showClockVisibility && !isClockVisibilityContext()) {
+    setEra(1);
+  }
+  syncClockVisibility();
+  updateEraVisibility();
+}
+
+function flyToClockVisibilityOverview() {
+  clearPhotoOverlay(true);
+  if (!isClockVisibilityContext()) {
+    setEra(1);
+  }
+  if (!state.showClockVisibility) {
+    setClockVisibilityVisible(true);
+  }
+  const cx = 100;
+  const cz = 0;
+  const gy = getWorldY(cx, cz);
+  flyCamera(
+    new THREE.Vector3(cx, gy + 1500, cz + 48),
+    new THREE.Vector3(cx, gy + 2, cz),
+    42,
+    700
+  );
 }
 
 function rebuildExcavation() {
@@ -3359,6 +3552,7 @@ function setMapLayer(layerKey) {
   syncMapEraHint();
   syncRoadsVisibility();
   syncMadeungsanOverlayVisibility();
+  syncClockVisibility();
   explorer?.renderMapUsage();
   if (state.activePresetId) drawLocatorMinimap();
 }
@@ -5207,6 +5401,10 @@ function rebuildSceneForExaggeration(mats = currentBuildingMats) {
   buildFrustums();
   rebuildExcavation();
   rebuildMadeungsanOverlay();
+  if (clockVisSys) {
+    clockVisSys.rebuildRings(getWorldY);
+    syncClockVisibility();
+  }
   if (state.pnpActive) buildPnp3DAnchors();
   if (state.activePresetId) {
     const ap = presetsData.find((x) => x.id === state.activePresetId);
@@ -5310,6 +5508,26 @@ function wireUI(mats) {
   document.getElementById('chk-madeungsan-legend')?.addEventListener('change', (e) => {
     state.showMadeungsanLegend = e.target.checked;
     syncMadeungsanOverlayVisibility();
+  });
+  document.getElementById('chk-clock-vis')?.addEventListener('change', (e) => {
+    setClockVisibilityVisible(e.target.checked);
+  });
+  document.getElementById('btn-clock-vis-close')?.addEventListener('click', () => {
+    setClockVisibilityVisible(false);
+  });
+  document.getElementById('btn-clock-vis-plan')?.addEventListener('click', () => {
+    flyToClockVisibilityOverview();
+  });
+  document.getElementById('rng-clock-vis-alpha')?.addEventListener('input', (e) => {
+    state.clockVisOpacity = parseFloat(e.target.value);
+    const vEl = document.getElementById('val-clock-vis-alpha');
+    if (vEl) vEl.textContent = `${Math.round(state.clockVisOpacity * 100)}%`;
+    clockVisSys?.setOpacity(state.clockVisOpacity);
+  });
+  document.getElementById('chk-clock-vis-rings')?.addEventListener('change', (e) => {
+    state.showClockVisRings = e.target.checked;
+    syncClockVisibility();
+    updateEraVisibility();
   });
   document.getElementById('btn-toggle-excavation')?.addEventListener('click', () => setExcavationVisible(!state.showExcavation));
   document.querySelectorAll('.exc-filter-btn').forEach((btn) => {
@@ -5627,7 +5845,7 @@ async function fetchCoreJson(url) {
 
 async function init() {
   setLoadingStatus('지형 · 건물 · 고사진 메타데이터 불러오는 중...');
-  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, dlRes] = await Promise.all([
+  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, dlRes, clkRes] = await Promise.all([
     fetchCoreJson('./data/dem_grid.json'),
     fetchCoreJson('./data/buildings.json'),
     fetchCoreJson('./data/vectors.json'),
@@ -5640,6 +5858,7 @@ async function init() {
     fetch('./data/madeungsan_1906_legend.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/contents.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/download_links.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/clock_visibility_1908.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   demData = demRes;
   let loadedPeriods = false;
@@ -5739,6 +5958,7 @@ async function init() {
   excavationData = excRes;
   downloadLinksData = dlRes;
   madeungsanData = madRes;
+  clockVisData = clkRes;
   contentsData = conRes;
   const buildingMap = new Map(buildingsData.map((b) => [b.id, b]));
   explorer = createExplorer({
@@ -5768,6 +5988,9 @@ async function init() {
     selectZone: (id) => selectExcavationZone(id, true),
     renderExcavationList,
     setExcavationVisible,
+    hasClockVisibility: () => Boolean(clockVisData),
+    toggleClockVisibility: () => setClockVisibilityVisible(!state.showClockVisibility),
+    setClockVisibility: (on) => setClockVisibilityVisible(on),
     setPhotoMarkers: (on) => {
       state.showFrustums = Boolean(on);
       document.getElementById('chk-frustums').checked = state.showFrustums;
@@ -5915,6 +6138,7 @@ async function init() {
   buildFrustums();
   rebuildExcavation();
   rebuildMadeungsanOverlay();
+  rebuildClockVisibilityOverlay();
   wireUI(mats);
 
   // Raycast left-click to select/deselect buildings & double-click ground to focus
@@ -5923,6 +6147,30 @@ async function init() {
   let downPos = null;
   renderer.domElement.addEventListener('pointerdown', (e) => {
     downPos = e.button === 0 ? { x: e.clientX, y: e.clientY } : null;
+  });
+  let _clockProbeLastMs = 0;
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (!clockVisSys || !isClockVisibilityActive() || e.buttons !== 0 || state.photoOverlayActive || state.activePresetId || state.pnpActive) return;
+    const now = performance.now();
+    if (now - _clockProbeLastMs < 60) return;
+    _clockProbeLastMs = now;
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObject(terrainMesh);
+    const probeEl = document.getElementById('clock-vis-probe');
+    if (!probeEl) return;
+    if (!hits.length) {
+      probeEl.textContent = '지도 위에 커서를 두면 직선거리와 가시 구역을 표시합니다.';
+      return;
+    }
+    const pt = hits[0].point;
+    const sample = clockVisSys.sampleAt(pt.x, pt.z);
+    if (!sample) {
+      probeEl.textContent = '계산 격자 범위 밖입니다.';
+      return;
+    }
+    probeEl.innerHTML = `커서 지점: <strong>직선 ${Math.round(sample.distM)}m · ${escapeHtml(sample.dirKo)}</strong> — ${escapeHtml(sample.subLabel)}`;
   });
   renderer.domElement.addEventListener('pointerup', (e) => {
     if (e.button !== 0 || !downPos) {
@@ -6050,15 +6298,16 @@ async function init() {
     setPhotoViewMode, layoutPhotoStageBox, applyCalibratedPhotoProjection, drawLocatorMinimap,
     explorer, contentsData, goToBuilding,
     clearPhotoOverlay, selectBuilding, clearSelection, flyCamera, camera, controls, scene, renderer,
-    glbCache, modelsManifest, presetsData, buildingsData, vectorsData, excavationData, madeungsanData,
+    glbCache, modelsManifest, presetsData, buildingsData, vectorsData, excavationData, madeungsanData, clockVisData,
     setExcavationVisible, setExcavationFilter, setLeftIndexTab, selectExcavationZone, flyToExcavationOverview,
-    syncMadeungsanOverlayVisibility,
+    syncMadeungsanOverlayVisibility, setClockVisibilityVisible, flyToClockVisibilityOverview, syncClockVisibility,
     earlyRoadGroups, earlyRoadLabelGroups, mapRoadGroups, mapRoadLabelGroups,
     landmarks3dData, archiveVersionData, openPnpCalibrator, closePnpCalibrator, clearExternalPnpPhoto, runInteractivePnpSolve, bindPendingUVTo3DPoint,
     getPnpImageRect, setPnpZoom, savePnpResultToBrowser, deleteUserPreset, loadUserPresets, reopenPnpForEditing,
     get buildingsSys() { return buildingsSys; },
     get excavationSys() { return excavationSys; },
     get madeungsanSys() { return madeungsanSys; },
+    get clockVisSys() { return clockVisSys; },
     get modernHospitalGroundsGroup() { return modernHospitalGroundsGroup; },
     get era7MainPlazaGroup() { return era7MainPlazaGroup; },
     get wallsGroup() { return wallsGroup; },

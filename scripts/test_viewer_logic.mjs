@@ -2099,6 +2099,75 @@ function testMap1972AerialAssetAndMetrics() {
   console.log(`PASS: 1970_ams_l952 asset & metrics (${dims.width}x${dims.height}, layerCount=15, Era 5 primary)`);
 }
 
+function testClockVisibility1908Layer() {
+  const dataPath = path.join(DATA, 'clock_visibility_1908.json');
+  assert.ok(fs.existsSync(dataPath), 'Missing viewer/data/clock_visibility_1908.json');
+  const d = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  assert.equal(d.era, 1, 'clock_visibility_1908.json must target Era 1');
+  assert.equal(d.grid.w, 800);
+  assert.equal(d.grid.h, 440);
+  assert.equal(d.grid.totalCells, 352000);
+  assert.equal(d.grid.totalHa, 140.8);
+  assert.equal(d.zones.length, 6, 'Expected 6 visibility zone categories');
+
+  const zoneSum = d.zones.reduce((acc, z) => acc + z.cells, 0);
+  assert.equal(zoneSum, 352000, `Zone cell sum ${zoneSum} != 352000`);
+
+  // Decode RLE and verify exact cell counts and SHA-256
+  const raw = Buffer.alloc(d.grid.totalCells);
+  let ptr = 0;
+  for (let i = 0; i + 1 < d.rle.length; i += 2) {
+    const val = d.rle[i];
+    const cnt = d.rle[i + 1];
+    raw.fill(val, ptr, ptr + cnt);
+    ptr += cnt;
+  }
+  assert.equal(ptr, 352000, `Decoded RLE cell count ${ptr} != 352000`);
+  const sha = crypto.createHash('sha256').update(raw).digest('hex');
+  assert.equal(sha, d.grid.binSha256, `Decoded RLE SHA-256 mismatch: ${sha} != ${d.grid.binSha256}`);
+
+  const codeCounts = new Array(8).fill(0);
+  for (let i = 0; i < raw.length; i++) codeCounts[raw[i]]++;
+  const byKey = Object.fromEntries(d.zones.map((z) => [z.key, z]));
+  assert.equal(codeCounts[7] + codeCounts[6], byKey.read.cells);
+  assert.equal(codeCounts[5], byKey.disc.cells);
+  assert.equal(codeCounts[4], byKey.theo.cells);
+  assert.equal(codeCounts[3], byKey.sil.cells);
+  assert.equal(codeCounts[2], byKey.north.cells);
+  assert.equal(codeCounts[0] + codeCounts[1], byKey.occ.cells);
+
+  // Sample key landmarks directly on decoded 2m grid
+  const sampleAt = (wx, wz) => {
+    const ix = Math.floor((wx - d.grid.xMin) / d.grid.resM);
+    const iz = Math.floor((wz - d.grid.zMin) / d.grid.resM);
+    return raw[iz * d.grid.w + ix];
+  };
+  assert.equal(sampleAt(1, 28), 7, 'Front flowerbed (28m) must be precise reading (code 7)');
+  assert.equal(sampleAt(-4, -120), 2, 'North isolation ward (118m) must be north blindspot (code 2)');
+  assert.equal(sampleAt(-205, -45), 5, 'Honghwamun road (209m) must be disc recognition (code 5)');
+  assert.equal(sampleAt(805, -45), 0, 'Naksan wall crest (805m) must be terrain occluded (code 0)');
+
+  // Verify default OFF & Era 1 scoping in viewer HTML and JS
+  const htmlSrc = fs.readFileSync(path.join(VIEWER, 'index.html'), 'utf8');
+  assert.ok(htmlSrc.includes('id="clock-vis-card"') && htmlSrc.includes('id="chk-clock-vis"'), 'Missing clock visibility UI elements in index.html');
+  assert.ok(!htmlSrc.includes('id="chk-clock-vis" checked'), 'chk-clock-vis must be unchecked by default');
+
+  const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
+  assert.ok(appSrc.includes('showClockVisibility: false'), 'state.showClockVisibility must default to false');
+  assert.ok(appSrc.includes("Number(state.era) === 1 || state.mapLayer === '1908_blueprint'"), 'Clock visibility must be scoped to Era 1 / 1908_blueprint');
+
+  const modSrc = fs.readFileSync(path.join(VIEWER, 'js', 'clock_visibility.js'), 'utf8');
+  assert.ok(modSrc.includes('export function buildClockVisibilitySystem') && modSrc.includes('export function decodeVisibilityRle'), 'clock_visibility.js exports missing');
+
+  // Verify syntax of all modified ESM modules cleanly parses
+  for (const rel of ['clock_visibility.js', 'explore.js', 'app.js']) {
+    execFileSync('node', ['--check', '--input-type=module'], {
+      input: fs.readFileSync(path.join(VIEWER, 'js', rel), 'utf8'),
+    });
+  }
+  console.log(`PASS: Era 1 clock visibility info layer (352,000 cells, 6 zones, default OFF, SHA-256 ${sha.slice(0, 12)})`);
+}
+
 async function main() {
   await testPnpSolverAndProjectionParity();
   testJsPythonTerrainParity();
@@ -2116,6 +2185,7 @@ async function main() {
   testMapStandardization15LayersAndLruCache();
   testMapStandardsCoverageGate();
   testMap1972AerialAssetAndMetrics();
+  testClockVisibility1908Layer();
   await testContentsSearchAndLinks();
   await testBuildingViewpoint();
   console.log('ALL VIEWER LOGIC TESTS PASSED');

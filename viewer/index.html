@@ -175,6 +175,37 @@
   <!-- 첫 화면: 지금 시대에 어떤 자료가 얼마나 있는지 -->
   <nav id="era-summary" class="era-summary" aria-label="지금 시대의 자료"></nav>
 
+  <!-- 1기(1908) 시계탑 3면 가시범위 정보 레이어 카드 (기본 닫힘 · 클릭 시 표시) -->
+  <aside id="clock-vis-card" class="clock-vis-card hidden" aria-label="1기 시계탑 3면 가시범위 정보">
+    <div class="clock-vis-head">
+      <div>
+        <h3 id="clock-vis-title">1기(1908) 시계탑 3면 가시범위</h3>
+        <div class="clock-vis-sub" id="clock-vis-sub">지름 1.25m · 분침 3.0cm(가정) · 동·남·서 3면 · 실효거리</div>
+      </div>
+      <div class="clock-vis-head-actions">
+        <button type="button" class="chip-btn clock-vis-mini-btn" id="btn-clock-vis-plan" title="1기 시계탑 가시범위 전체가 한눈에 보이도록 수직 평면 시점으로 이동">위에서</button>
+        <button type="button" class="panel-close" id="btn-clock-vis-close" aria-label="시계탑 가시범위 레이어 닫기">✕</button>
+      </div>
+    </div>
+    <div class="clock-vis-probe" id="clock-vis-probe">지도 위에 커서를 두면 직선거리와 가시 구역을 표시합니다.</div>
+    <div class="clock-vis-zones" id="clock-vis-zones" role="group" aria-label="가시 구역별 켜기/끄기"></div>
+    <div class="clock-vis-controls">
+      <label class="slider-row clock-vis-alpha-row">
+        <span>레이어 진하기 <strong id="val-clock-vis-alpha">82%</strong></span>
+        <input type="range" id="rng-clock-vis-alpha" min="0.25" max="1" step="0.05" value="0.82" />
+      </label>
+      <label class="chk clock-vis-ring-chk"><input type="checkbox" id="chk-clock-vis-rings" checked /><span>기준 원 (103·206·430·859m)</span></label>
+    </div>
+    <details class="more clock-vis-more">
+      <summary>가정·한계 및 원자료 출처</summary>
+      <div id="clock-vis-notes" class="clock-vis-notes"></div>
+    </details>
+    <details class="more clock-vis-more">
+      <summary>지름·분침·대비·높이 민감도 비교</summary>
+      <div id="clock-vis-sens" class="clock-vis-sens"></div>
+    </details>
+  </aside>
+
   <!-- 목록: 검색 결과와 건물·이야기·옛 사진·발굴조사 색인 -->
   <aside class="dock dock-left collapsed" id="panel-left" aria-label="검색 결과와 목록">
     <section class="card card-grow">
@@ -318,6 +349,7 @@
         <label class="chk"><input type="checkbox" id="chk-frustums" /><span>옛 사진 촬영 위치</span></label>
         <label class="chk" title="2004~2025 연건동 일대 매장문화재 발굴·시굴·입회조사 16개 구역"><input type="checkbox" id="chk-excavation" /><span>발굴조사 구역</span></label>
         <label class="chk chk-span2 hidden" id="chk-madeungsan-wrap" title="1906 마등산실형도 원도 기주(記註) 10종과 북측 영희전(永禧殿) 구역을 3D 지형 위에 채색 중첩 표시합니다"><input type="checkbox" id="chk-madeungsan-legend" checked /><span>마등산실형도 땅 쓰임새 색칠</span></label>
+        <label class="chk chk-span2 hidden" id="chk-clock-vis-wrap" title="1908년 대한의원 시계탑 3면(동·남·서) 가시범위 계산 레이어를 클릭 시 3D 지형 위에 표시합니다"><input type="checkbox" id="chk-clock-vis" /><span>시계탑 3면 가시범위 (1908 계산)</span></label>
       </div>
       <div id="madeungsan-legend-card" class="madeungsan-legend hidden" aria-label="1906 마등산실형도 기주 범례">
         <div class="madeungsan-legend-head">

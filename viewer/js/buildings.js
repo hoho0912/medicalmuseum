@@ -177,7 +177,8 @@ async function fetchAndParseGlbWithRetry(loader, url, retries = 3) {
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(url);
+      // 1차 시도에서 실패(이전 404 캐시 포함)하면 재시도 시 브라우저 캐시를 우회해 서버에서 다시 받는다
+      const res = await fetch(url, attempt > 0 ? { cache: 'reload' } : undefined);
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       const buf = await res.arrayBuffer();
       const qIdx = url.indexOf('?');

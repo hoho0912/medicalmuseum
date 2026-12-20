@@ -2228,3 +2228,291 @@ body.pnp-stage-open .page-version { display: none; }
 .map-usage tr.on td { background: rgba(212, 113, 82, 0.2); }
 .map-usage .link-btn { font-size: 11.5px; color: var(--ivory); }
 .map-role { display: block; color: var(--ivory-dim); font-size: 10.5px; }
+
+/* 1기(1908) 시계탑 3면 가시범위 정보 레이어 */
+.era-summary button.era-summary-layer-btn {
+  border-color: rgba(238, 146, 36, 0.45);
+  background: rgba(238, 146, 36, 0.12);
+}
+.era-summary button.era-summary-layer-btn:hover {
+  border-color: #f4b252;
+  background: rgba(238, 146, 36, 0.24);
+}
+.era-summary button.era-summary-layer-btn.active {
+  border-color: #f4b252;
+  background: linear-gradient(135deg, rgba(205, 42, 34, 0.36), rgba(238, 146, 36, 0.28));
+  color: #fff8eb;
+}
+
+.clock-vis-card {
+  position: fixed;
+  top: 132px;
+  left: calc(var(--panel-left-offset) - 12px);
+  width: 356px;
+  max-height: calc(100vh - 188px);
+  overflow-y: auto;
+  z-index: 14;
+  background: rgba(20, 24, 22, 0.93);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-brass);
+  border-radius: 10px;
+  padding: 11px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  transition: left 0.22s ease, top 0.22s ease;
+}
+.clock-vis-card.hidden { display: none; }
+body.list-open .clock-vis-card {
+  top: 84px;
+  max-height: calc(100vh - 140px);
+}
+body.panels-collapsed .clock-vis-card,
+body.pnp-stage-open .clock-vis-card {
+  display: none;
+}
+
+.clock-vis-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.clock-vis-head h3 {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ivory);
+  line-height: 1.3;
+}
+.clock-vis-sub {
+  font-size: 10.5px;
+  color: var(--ivory-dim);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.clock-vis-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.clock-vis-mini-btn {
+  padding: 3px 7px;
+  font-size: 10.5px;
+}
+
+.clock-vis-probe {
+  margin: 7px 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: #e8e2d4;
+  line-height: 1.35;
+}
+.clock-vis-probe strong {
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.clock-vis-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clock-vis-zone-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.clock-vis-zone-btn:hover {
+  border-color: var(--brass);
+  background: rgba(222, 178, 102, 0.11);
+}
+.clock-vis-zone-btn.off {
+  opacity: 0.36;
+}
+.clock-vis-zone-btn.off .clock-vis-zone-name {
+  text-decoration: line-through;
+}
+
+.clock-vis-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+}
+.clock-vis-swatch.split-read {
+  background: linear-gradient(135deg, #cd2a22 50%, #ee9224 50%);
+}
+.clock-vis-swatch.hatch-north {
+  background: repeating-linear-gradient(45deg, rgba(152, 106, 50, 0.9), rgba(152, 106, 50, 0.9) 2px, rgba(118, 88, 52, 0.45) 2px, rgba(118, 88, 52, 0.45) 5px);
+}
+.clock-vis-swatch.hatch-occ {
+  background: repeating-linear-gradient(-45deg, rgba(28, 34, 42, 0.95), rgba(28, 34, 42, 0.95) 2px, rgba(58, 66, 77, 0.72) 2px, rgba(58, 66, 77, 0.72) 5px);
+}
+
+.clock-vis-zone-body {
+  flex: 1;
+  min-width: 0;
+}
+.clock-vis-zone-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.clock-vis-zone-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ivory);
+}
+.clock-vis-zone-stat {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--brass);
+  white-space: nowrap;
+}
+.clock-vis-zone-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 1px;
+  font-size: 10px;
+  color: var(--ivory-dim);
+}
+.clock-vis-basis {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6cfbf;
+  white-space: nowrap;
+}
+
+.clock-vis-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.clock-vis-alpha-row { margin-bottom: 0; }
+.clock-vis-ring-chk { font-size: 11.5px; }
+
+.clock-vis-more {
+  margin-top: 7px;
+  padding-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.clock-vis-more > summary {
+  font-size: 11.5px;
+  color: var(--brass);
+}
+.clock-vis-notes ul {
+  list-style: disc;
+  padding-left: 15px;
+  color: var(--ivory-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.clock-vis-notes h4 {
+  font-size: 11px;
+  color: var(--ivory);
+  margin: 5px 0 3px;
+}
+.clock-vis-sens table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.clock-vis-sens th, .clock-vis-sens td {
+  padding: 4px 3px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.clock-vis-sens th {
+  color: var(--ivory-dim);
+  font-weight: 600;
+}
+.clock-vis-sens td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--brass);
+}
+
+.clock-vis-insp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.chip-btn-clock-vis {
+  border-color: rgba(238, 146, 36, 0.55);
+  background: rgba(238, 146, 36, 0.16);
+  color: #fde8c8;
+  font-weight: 600;
+}
+.chip-btn-clock-vis:hover {
+  border-color: #f4b252;
+  background: rgba(238, 146, 36, 0.28);
+}
+.chip-btn-clock-vis.active {
+  background: linear-gradient(135deg, rgba(205, 42, 34, 0.44), rgba(238, 146, 36, 0.30));
+  border-color: #f4b252;
+  color: #fff9ef;
+}
+
+.label-3d.clock-vis-ring-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(16, 22, 34, 0.86);
+  color: #f7f3e8;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+.label-3d.clock-vis-ring-tag.ring-r1 { border-color: #f87171; color: #fee2e2; }
+.label-3d.clock-vis-ring-tag.ring-r2 { border-color: #fbbf24; color: #fef3c7; }
+.label-3d.clock-vis-ring-tag.ring-d1 { border-color: #38bdf8; color: #e0f2fe; }
+.label-3d.clock-vis-ring-tag.ring-d2 { border-color: #94a3b8; color: #e2e8f0; }
+
+@media (max-width: 1000px) {
+  .clock-vis-card {
+    top: auto;
+    bottom: 52px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: 44vh;
+  }
+  body.list-open .clock-vis-card {
+    top: auto;
+    max-height: 44vh;
+  }
+}

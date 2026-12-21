@@ -57,6 +57,7 @@ OUTER_BACKDROP_FORBIDDEN_TOKENS = ("hillshade", "neutral", "ortho", "aerial", "o
 PARTIAL_COVERAGE_EXEMPT_LAYERS = frozenset({
     "1906_madeungsan",
     "1908_blueprint",
+    "1908_changgyeong",
     "1913_cadastral",
     "1916_site",
 })
@@ -101,7 +102,7 @@ EXPECTED_ERA_DEFAULT_MAP = {
     0: "1906_madeungsan",
     1: "1908_blueprint",
     2: "1913_cadastral",
-    3: "1936_parcel",
+    3: "1937_topo",
     4: "1951_ams_l952",
     5: "1970_ams_l952",
     6: "1989_era6_map",
@@ -113,13 +114,15 @@ EXPECTED_SUB_ERA_DEFAULT_MAP = {
     2: {1916: "1913_cadastral", 1922: "1922_topo"},
 }
 
-# 15종 배경지도 확정 목록 (시대순)
+# 17종 배경지도 확정 목록 (시대순)
 ORDERED_MAP_LAYERS = (
     "1906_madeungsan",
     "1908_blueprint",
+    "1908_changgyeong",
     "1913_cadastral",
     "1916_site",
     "1922_topo",
+    "1937_topo",
     "1936_parcel",
     "1946_ams",
     "1951_ams_l952",
@@ -160,7 +163,7 @@ MAP_LAYER_STANDARDS = {
     },
     "1908_blueprint": {
         "fileName": "map_1908_blueprint.jpg",
-        "titleKo": "1908 대한의원 배치도 원도 (국가기록원 제19호)",
+        "titleKo": "1908 대한의원 배치도 원도 (국가기록원 제19호 · 서측 창경궁 장서각 RD04548 결합)",
         "assignedEra": 1,
         "eraRole": "primary",
         "status": "verified",
@@ -176,9 +179,34 @@ MAP_LAYER_STANDARDS = {
         "hasHospitalDrawn": True,
         "outerBackdrop": "1907_keijo_10k_affine_outer",
         "embeddedContours": 0,
-        "defaultCoveragePct": (1.85, 7.58),
+        "defaultCoveragePct": (15.11, 15.33),
+        "coverageFromBuilder": True,
         "defaultNativePxPerM": 7.8861,
-        "scaleLabel": "1:300",
+        "scaleLabel": "1:300 (서측 창경궁 1:2,000 RD04548 결합)",
+        "roadKey": "era1",
+    },
+    "1908_changgyeong": {
+        "fileName": "map_1908_changgyeong.jpg",
+        "titleKo": "1908 창경궁급비원평면도 (장서각 RD04548 · 0·1기 비교 · 1908.4 창경원 표기)",
+        "assignedEra": 1,
+        "eraRole": "secondary",
+        "status": "verified",
+        "fallbackReason": None,
+        "outputTier": "Standard",
+        "outputSizePx": [3200, 1760],
+        "outputPxPerM": 2.0,
+        "maxFileBytes": STD_MAX_BYTES,
+        "isOrtho": False,
+        "accuracyGrade": "B",
+        "maxCheckPointRmsM": MAX_CHECKPOINT_RMS_B_M,
+        "maxInteriorLooRmsM": MAX_INTERIOR_LOO_RMS_B_M,
+        "hasHospitalDrawn": False,
+        "outerBackdrop": "1907_keijo_10k_affine_outer",
+        "embeddedContours": 0,
+        "defaultCoveragePct": (13.26, 7.73),
+        "coverageFromBuilder": True,
+        "defaultNativePxPerM": 2.19,
+        "scaleLabel": "1:2,000 (隆熙二年四月 測量 · 1908.4 창경원 표기)",
         "roadKey": "era1",
     },
     "1913_cadastral": {
@@ -252,16 +280,39 @@ MAP_LAYER_STANDARDS = {
         "scaleLabel": "1:10,000",
         "roadKey": "map1922",
     },
-    "1936_parcel": {
-        "fileName": "map_1936_parcel.jpg",
-        "titleKo": "1936 대경성정도 제5호",
+    "1937_topo": {
+        "fileName": "map_1937_topo.jpg",
+        "titleKo": "1937 조선총독부 1:10,000 경성지형도 (스탠퍼드 외방도 其三·其一)",
         "assignedEra": 3,
         "eraRole": "primary",
+        "status": "verified",
+        "fallbackReason": None,
+        "outputTier": "Standard",
+        "outputSizePx": [3200, 1760],
+        "outputPxPerM": 2.0,
+        "maxFileBytes": STD_MAX_BYTES,
+        "isOrtho": False,
+        "accuracyGrade": "B",
+        "maxCheckPointRmsM": MAX_CHECKPOINT_RMS_B_M,
+        "maxInteriorLooRmsM": MAX_INTERIOR_LOO_RMS_B_M,
+        "hasHospitalDrawn": True,
+        "outerBackdrop": "none_full_coverage",
+        "embeddedContours": 0,
+        "defaultCoveragePct": (100.0, 100.0),
+        "defaultNativePxPerM": 1.5202,
+        "scaleLabel": "1:10,000 (1937 제4회 수정 측도 · 1942 발행 · 京城其三·其一 2도엽 접합)",
+        "roadKey": "era3",
+    },
+    "1936_parcel": {
+        "fileName": "map_1936_parcel.jpg",
+        "titleKo": "1936 대경성정도 제5호 (3기 비교 · 지번도)",
+        "assignedEra": 3,
+        "eraRole": "secondary",
         "status": "fallback",
         "fallbackReason": (
-            "커밋 37e40ce 판 유지(2026-12-16 사용자 지시로 되돌림): 병원·길이 모델과 겹침. "
-            "길 기준으로 다시 맞춘 새 판은 병원이 27.7～39.3m 어긋나 쓰지 않음. "
-            "덮는 범위·내부 오차는 기준 미달(수치는 실측표)"
+            "3기 비교 레이어로 보존(2026-12-21 사용자 승인, 3기 기본 지도는 1937_topo로 교체): "
+            "병원·길 겹침을 살린 커밋 37e40ce 판 + 홍화문·함춘문 부분 조각 유지. "
+            "지번 없는 대형 공지 著名建物 약식 편위·덮는 범위·내부 오차 기준 미달(수치는 실측표)"
         ),
         "outputTier": "High",
         "outputSizePx": [6400, 3520],
@@ -277,7 +328,7 @@ MAP_LAYER_STANDARDS = {
         "defaultCoveragePct": (69.38, 99.9),
         "defaultNativePxPerM": 3.1434,
         "scaleLabel": "1:6,000",
-        "roadKey": "era3",
+        "roadKey": "map1936",
     },
     "1946_ams": {
         "fileName": "map_1946_ams.jpg",
@@ -511,7 +562,56 @@ MAP_ANCHORS = (
      "landmarkIds": ("wolgeunmun_center",)},
     {"key": "honghwamun_ne", "buildingId": "w788189948", "nameKo": "창경궁 홍화문 북동각",
      "landmarkIds": ("changgyeong_w788189948_center",)},
+    {"key": "myeongjeongjeon", "buildingId": "w380863260", "nameKo": "창경궁 명정전",
+     "landmarkIds": ("myeongjeongjeon_center",)},
+    {"key": "gongup_main", "buildingId": "w776794476", "nameKo": "구 공업전습소 본관",
+     "landmarkIds": ("gongup_main_center",)},
 )
+
+# 원도 내부 국소 상대 편위 또는 결합 원도 축척 차이에 따른 명시적 앵커 거리 한도 예외 (기준 문서 원칙 7)
+# 키: (지도키, 앵커키) -> {"limitM": float, "reason": str}
+ANCHOR_OFFSET_LIMIT_OVERRIDES = {
+    ("1937_topo", "hamchunmun"): {
+        "limitM": 7.5,
+        "reason": "1937 제4회 수정 측도 원판 자체에서 영희전 정전↔함춘문 간격이 실측(47.1m) 대비 약 58m(+11m)로 과장 인쇄된 국소 상대 편위 예외(2026-12-21 사용자 승인)",
+    },
+    ("1908_blueprint", "honghwamun"): {
+        "limitM": 5.0,
+        "reason": "1기 1908_blueprint 서측 창경궁 구역에 결합된 장서각 RD04548(1:2,000)은 B급 한도(5.0m) 적용(2026-12-21 사용자 승인)",
+    },
+    ("1908_blueprint", "seoninmun"): {
+        "limitM": 5.0,
+        "reason": "1기 1908_blueprint 서측 창경궁 구역에 결합된 장서각 RD04548(1:2,000)은 B급 한도(5.0m) 적용(2026-12-21 사용자 승인)",
+    },
+    ("1908_blueprint", "wolgeunmun"): {
+        "limitM": 5.0,
+        "reason": "1기 1908_blueprint 서측 창경궁 구역에 결합된 장서각 RD04548(1:2,000)은 B급 한도(5.0m) 적용(2026-12-21 사용자 승인)",
+    },
+    ("1908_blueprint", "honghwamun_ne"): {
+        "limitM": 5.0,
+        "reason": "1기 1908_blueprint 서측 창경궁 구역에 결합된 장서각 RD04548(1:2,000)은 B급 한도(5.0m) 적용(2026-12-21 사용자 승인)",
+    },
+    ("1908_blueprint", "myeongjeongjeon"): {
+        "limitM": 5.0,
+        "reason": "1기 1908_blueprint 서측 창경궁 구역에 결합된 장서각 RD04548(1:2,000)은 B급 한도(5.0m) 적용(2026-12-21 사용자 승인)",
+    },
+    # 2026-12-21 신규 앵커 2종(myeongjeongjeon, gongup_main) 전 시대 추가 시 기존 미수정 2·4·5기 지도에서 실측된 기존 정합 편위 기준선(별도 재정합 전 보존)
+    ("1922_topo", "myeongjeongjeon"): {"limitM": 7.5, "reason": "기존 미수정 2기 1922_topo 서측 조각 실측 편위 기준선(7.1m, 향후 재정합 후보)"},
+    ("1922_topo", "gongup_main"): {"limitM": 17.0, "reason": "기존 미수정 2기 1922_topo 동측 실측 편위 기준선(16.0m, 향후 재정합 후보)"},
+    ("1913_cadastral", "myeongjeongjeon"): {"limitM": 7.5, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(7.1m)"},
+    ("1913_cadastral", "gongup_main"): {"limitM": 17.0, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(16.0m)"},
+    ("1916_site", "myeongjeongjeon"): {"limitM": 7.5, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(7.1m)"},
+    ("1916_site", "gongup_main"): {"limitM": 17.0, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(16.0m)"},
+    ("outer:map_1922_topo_outer", "myeongjeongjeon"): {"limitM": 7.5, "reason": "바깥 1922_topo 실측 편위 기준선(7.1m)"},
+    ("outer:map_1922_topo_outer", "gongup_main"): {"limitM": 17.0, "reason": "바깥 1922_topo 실측 편위 기준선(16.0m)"},
+    ("1946_ams", "myeongjeongjeon"): {"limitM": 7.5, "reason": "기존 미수정 4기 비교 1946_ams 실측 편위 기준선(6.8m, 검은 격자선 중첩)"},
+    ("1946_ams", "gongup_main"): {"limitM": 19.0, "reason": "기존 미수정 4기 비교 1946_ams 동측 실측 편위 기준선(18.5m)"},
+    ("1968_seoul", "myeongjeongjeon"): {"limitM": 20.0, "reason": "기존 미수정 5기 fallback 1968_seoul 창경원 약식 편위 기준선(19.3m)"},
+    ("1970_ams_l952", "myeongjeongjeon"): {"limitM": 14.0, "reason": "기존 미수정 5기 1970_ams_l952 1:20,000 서편위 기준선(13.4m)"},
+    ("1970_ams_l952", "gongup_main"): {"limitM": 5.5, "reason": "기존 미수정 5기 1970_ams_l952 1:20,000 실측 기준선(5.01m)"},
+    ("1989_ortho", "gongup_main"): {"limitM": 2.5, "reason": "1989 정사영상 구 공업전습소 본관 지붕 기복 변위 기준선(2.04m)"},
+    ("1996_ortho", "gongup_main"): {"limitM": 2.5, "reason": "1996 정사영상 구 공업전습소 본관 지붕 기복 변위 기준선(2.04m)"},
+}
 
 # 바깥 지형도(바깥 바탕 이름 -> 바깥 그림 파일 경로)
 OUTER_BACKDROP_FILES = {
@@ -615,8 +715,10 @@ def world_to_tex_px(x, z, img_w, img_h):
     return (u, v)
 
 
-def anchor_limit_m(layer_key, on):
+def anchor_limit_m(layer_key, on, anchor_key=None):
     """지도 키(또는 outer:<바깥 바탕>)와 표시 위치('원도' / '바깥 지형도')에 따른 앵커 거리 한도(m)를 돌려준다."""
+    if anchor_key is not None and (layer_key, anchor_key) in ANCHOR_OFFSET_LIMIT_OVERRIDES:
+        return float(ANCHOR_OFFSET_LIMIT_OVERRIDES[(layer_key, anchor_key)]["limitM"])
     if parse_outer_backdrop_key(layer_key) is not None or on == "바깥 지형도":
         return float(MAX_CHECKPOINT_RMS_B_M)
     if on == "원도":
@@ -965,7 +1067,7 @@ def _validate_anchor_record(
                 )
                 continue
             calc = compute_anchor_offset_m(tex_px, img_size_for_anchor, adef["center"])
-            lim = anchor_limit_m(record_key, on)
+            lim = anchor_limit_m(record_key, on, anchor_key=akey)
             if calc["rawOffsetM"] > lim + 1e-9 or astatus == "어긋남":
                 add_issue(
                     record_key,

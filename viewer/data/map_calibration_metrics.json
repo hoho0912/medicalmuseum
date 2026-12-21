@@ -1,12 +1,14 @@
 {
   "metricTerminology": "gcpResidualRmsM은 변환식을 맞춘 기준점 재대입 잔차이고, checkPointRmsM은 맞춤에 쓰지 않은 별도 독립 검증점 실측 오차이며, interiorLooRmsM은 볼록껍질 외곽 외삽점을 제외한 내부 기준점 1개 제외 교차검증(Leave-One-Out) 오차입니다.",
-  "layerCount": 15,
+  "layerCount": 17,
   "orderedLayers": [
     "1906_madeungsan",
     "1908_blueprint",
+    "1908_changgyeong",
     "1913_cadastral",
     "1916_site",
     "1922_topo",
+    "1937_topo",
     "1936_parcel",
     "1946_ams",
     "1951_ams_l952",
@@ -22,7 +24,7 @@
     "0": "1906_madeungsan",
     "1": "1908_blueprint",
     "2": "1913_cadastral",
-    "3": "1936_parcel",
+    "3": "1937_topo",
     "4": "1951_ams_l952",
     "5": "1970_ams_l952",
     "6": "1989_era6_map",
@@ -31,7 +33,7 @@
   "methodsSummary": {
     "similarity": 8,
     "perspective": 1,
-    "tps": 1,
+    "tps": 3,
     "vector_direct": 1,
     "geodetic_direct": 3,
     "osm_direct": 1
@@ -254,10 +256,117 @@
       "outputTier": "High",
       "outerBackdrop": "1907_keijo_10k_affine_outer",
       "embeddedContours": 0,
-      "canvasCoveragePct": 1.85,
-      "coreCoveragePct": 7.58,
-      "fileBytes": 3081913,
-      "sha256": "dc3d91f972b22fd2ae13288de5d746d712e9ade973c2deb8ba4ecac79157441c"
+      "canvasCoveragePct": 15.11,
+      "coreCoveragePct": 15.33,
+      "fileBytes": 3453539,
+      "sha256": "d313bc9d66b62b6b5cd4612675e31a7a499f123feb38c521d30b76271d8d2aa5"
+    },
+    "1908_changgyeong": {
+      "layerKey": "1908_changgyeong",
+      "mode": "tps",
+      "gcpCount": 11,
+      "gcpResidualRmsM": 0.7,
+      "gcpResidualMaxM": 1.29,
+      "interiorLooCount": 5,
+      "interiorLooRmsM": 3.62,
+      "interiorLooMaxM": 5.54,
+      "interiorLooPoints": [
+        {
+          "label": "명정문 (w788188056)",
+          "errM": 3.88
+        },
+        {
+          "label": "함인정 (w613392451)",
+          "errM": 1.06
+        },
+        {
+          "label": "환경전 (w170199411)",
+          "errM": 2.06
+        },
+        {
+          "label": "양화당 (w170199402)",
+          "errM": 3.79
+        },
+        {
+          "label": "영춘헌 (r2264939)",
+          "errM": 5.54
+        }
+      ],
+      "allLooRmsM": 8.93,
+      "checkPointCount": 5,
+      "checkPointRmsM": 3.26,
+      "checkPoints": [
+        {
+          "label": "창경궁 명정전 (앵커)",
+          "errM": 1.2
+        },
+        {
+          "label": "홍화문 (앵커)",
+          "errM": 2.89
+        },
+        {
+          "label": "창경궁 선인문 (앵커)",
+          "errM": 3.29
+        },
+        {
+          "label": "월근문 (앵커)",
+          "errM": 1.78
+        },
+        {
+          "label": "창경궁 홍화문 북동각 (앵커)",
+          "errM": 5.42
+        }
+      ],
+      "assignedEra": 1,
+      "eraRole": "secondary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": false,
+      "hospitalCheckPointCount": 0,
+      "hospitalCheckPointRmsM": null,
+      "hospitalCheckPoints": [],
+      "hospitalInteriorLooCount": 0,
+      "hospitalInteriorLooRmsM": null,
+      "roadOrOtherCheckPointCount": 5,
+      "roadOrOtherCheckPointRmsM": 3.26,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "창경궁 명정전 (앵커)",
+          "errM": 1.2
+        },
+        {
+          "label": "홍화문 (앵커)",
+          "errM": 2.89
+        },
+        {
+          "label": "창경궁 선인문 (앵커)",
+          "errM": 3.29
+        },
+        {
+          "label": "월근문 (앵커)",
+          "errM": 1.78
+        },
+        {
+          "label": "창경궁 홍화문 북동각 (앵커)",
+          "errM": 5.42
+        }
+      ],
+      "nativePxPerM": 2.294,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 0.8718,
+      "resolutionTier": "T2",
+      "outputTier": "Standard",
+      "outerBackdrop": "1907_keijo_10k_affine_outer",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 13.26,
+      "coreCoveragePct": 7.73,
+      "fileBytes": 928260,
+      "sha256": "ca5cadf6420a4e42684c620d13954a98442692f67656c0dec70987e082fab243"
     },
     "1913_cadastral": {
       "layerKey": "1913_cadastral",
@@ -590,6 +699,166 @@
       "fileBytes": 1903902,
       "sha256": "013e964e613e27fd91972a5ca1cd803d84d3940762ef345a9c730eb8bb484818"
     },
+    "1937_topo": {
+      "layerKey": "1937_topo",
+      "mode": "tps",
+      "gcpCount": 18,
+      "gcpResidualRmsM": 0.25,
+      "gcpResidualMaxM": 0.68,
+      "interiorLooCount": 12,
+      "interiorLooRmsM": 3.54,
+      "interiorLooMaxM": 7.69,
+      "interiorLooPoints": [
+        {
+          "label": "동쪽 날개채",
+          "errM": 1.48
+        },
+        {
+          "label": "서쪽 날개채",
+          "errM": 2.69
+        },
+        {
+          "label": "구 외래진료소",
+          "errM": 1.4
+        },
+        {
+          "label": "양화당",
+          "errM": 0.5
+        },
+        {
+          "label": "환경전",
+          "errM": 0.92
+        },
+        {
+          "label": "창경궁 남십자각",
+          "errM": 3.6
+        },
+        {
+          "label": "영희전 정전",
+          "errM": 7.69
+        },
+        {
+          "label": "영희전 어재실·예재실",
+          "errM": 5.31
+        },
+        {
+          "label": "의과대학 1926 본관",
+          "errM": 3.76
+        },
+        {
+          "label": "예술가의 집",
+          "errM": 3.61
+        },
+        {
+          "label": "동숭길×이화장길",
+          "errM": 3.03
+        },
+        {
+          "label": "이화장길×이화동길",
+          "errM": 0.98
+        }
+      ],
+      "allLooRmsM": 5.33,
+      "checkPointCount": 8,
+      "checkPointRmsM": 3.74,
+      "checkPoints": [
+        {
+          "label": "대한의원 본관 (앵커)",
+          "errM": 1.41
+        },
+        {
+          "label": "영희전 신문·함춘문 (앵커)",
+          "errM": 8.06
+        },
+        {
+          "label": "홍화문 (앵커)",
+          "errM": 3.66
+        },
+        {
+          "label": "창경궁 선인문 (앵커)",
+          "errM": 1.82
+        },
+        {
+          "label": "월근문 (앵커)",
+          "errM": 0.25
+        },
+        {
+          "label": "창경궁 홍화문 북동각 (앵커)",
+          "errM": 3.54
+        },
+        {
+          "label": "창경궁 명정전 (앵커)",
+          "errM": 2.83
+        },
+        {
+          "label": "구 공업전습소 본관 (앵커)",
+          "errM": 2.77
+        }
+      ],
+      "assignedEra": 3,
+      "eraRole": "primary",
+      "status": "verified",
+      "fallbackReason": null,
+      "accuracyGrade": "B",
+      "hasHospitalDrawn": true,
+      "hospitalCheckPointCount": 1,
+      "hospitalCheckPointRmsM": 1.41,
+      "hospitalCheckPoints": [
+        {
+          "label": "대한의원 본관 (앵커)",
+          "errM": 1.41
+        }
+      ],
+      "hospitalInteriorLooCount": 3,
+      "hospitalInteriorLooRmsM": 1.95,
+      "roadOrOtherCheckPointCount": 7,
+      "roadOrOtherCheckPointRmsM": 3.96,
+      "roadOrOtherCheckPoints": [
+        {
+          "label": "영희전 신문·함춘문 (앵커)",
+          "errM": 8.06
+        },
+        {
+          "label": "홍화문 (앵커)",
+          "errM": 3.66
+        },
+        {
+          "label": "창경궁 선인문 (앵커)",
+          "errM": 1.82
+        },
+        {
+          "label": "월근문 (앵커)",
+          "errM": 0.25
+        },
+        {
+          "label": "창경궁 홍화문 북동각 (앵커)",
+          "errM": 3.54
+        },
+        {
+          "label": "창경궁 명정전 (앵커)",
+          "errM": 2.83
+        },
+        {
+          "label": "구 공업전습소 본관 (앵커)",
+          "errM": 2.77
+        }
+      ],
+      "nativePxPerM": 1.5678,
+      "outputPxPerM": 2.0,
+      "outputSizePx": [
+        3200,
+        1760
+      ],
+      "upscaleRatio": 1.2757,
+      "resolutionTier": "T3",
+      "outputTier": "Standard",
+      "outerBackdrop": "none_full_coverage",
+      "embeddedContours": 0,
+      "canvasCoveragePct": 100.0,
+      "coreCoveragePct": 100.0,
+      "fileBytes": 1472613,
+      "sha256": "f9d9830e2de88e9c7c4251f30f842e54e89f2b81605adf0fdbad13412b8510f4"
+    },
     "1936_parcel": {
       "layerKey": "1936_parcel",
       "mode": "tps",
@@ -647,9 +916,9 @@
         }
       ],
       "assignedEra": 3,
-      "eraRole": "primary",
+      "eraRole": "secondary",
       "status": "fallback",
-      "fallbackReason": "커밋 37e40ce 판 유지(2026-12-16 사용자 지시로 되돌림): 병원·길이 모델과 겹침. 길 기준으로 다시 맞춘 새 판은 병원이 27.7～39.3m 어긋나 쓰지 않음. 덮는 범위·내부 오차는 기준 미달(수치는 실측표)",
+      "fallbackReason": "3기 비교 레이어로 보존(2026-12-21 사용자 승인, 3기 기본 지도는 1937_topo로 교체): 병원·길 겹침을 살린 커밋 37e40ce 판 + 홍화문·함춘문 부분 조각 유지. 지번 없는 대형 공지 著名建物 약식 편위·덮는 범위·내부 오차 기준 미달(수치는 실측표)",
       "accuracyGrade": "B",
       "hasHospitalDrawn": true,
       "hospitalCheckPointCount": 2,

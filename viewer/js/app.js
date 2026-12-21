@@ -23,21 +23,23 @@ import { createExplorer } from './explore.js';
 import { buildingViewpoint } from './viewpoint.js';
 
 const MAP_URLS = {
-  '1906_madeungsan': 'assets/maps/map_1906_madeungsan.jpg?v=2026-12-17-fix23',
-  '1908_blueprint': 'assets/maps/map_1908_blueprint.jpg?v=2026-12-17-fix23',
-  '1913_cadastral': 'assets/maps/map_1913_cadastral.jpg?v=2026-12-17-fix23',
-  '1916_site': 'assets/maps/map_1916_site.jpg?v=2026-12-17-fix23',
-  '1922_topo': 'assets/maps/map_1922_topo.jpg?v=2026-12-17-fix23',
-  '1936_parcel': 'assets/maps/map_1936_parcel.jpg?v=2026-12-17-fix23',
-  '1946_ams': 'assets/maps/map_1946_ams.jpg?v=2026-12-17-fix23',
-  '1951_ams_l952': 'assets/maps/map_1951_ams_l952.jpg?v=2026-12-17-fix23',
-  '1968_seoul': 'assets/maps/map_1968_seoul.jpg?v=2026-12-17-fix23',
-  '1970_ams_l952': 'assets/maps/map_1970_ams_l952.jpg?v=2026-12-17-fix23',
-  '1989_era6_map': 'assets/maps/map_1989_era6_map.jpg?v=2026-12-17-fix23',
-  '1989_ortho': 'assets/maps/map_1989_ortho.jpg?v=2026-12-17-fix23',
-  '1996_ortho': 'assets/maps/map_1996_ortho.jpg?v=2026-12-17-fix23',
-  'present_osm': 'assets/maps/map_present_osm.jpg?v=2026-12-17-fix23',
-  '2020_ortho': 'assets/maps/map_2020_ortho.jpg?v=2026-12-17-fix23',
+  '1906_madeungsan': 'assets/maps/map_1906_madeungsan.jpg?v=2026-12-21-map2',
+  '1908_blueprint': 'assets/maps/map_1908_blueprint.jpg?v=2026-12-21-map2',
+  '1908_changgyeong': 'assets/maps/map_1908_changgyeong.jpg?v=2026-12-21-map2',
+  '1913_cadastral': 'assets/maps/map_1913_cadastral.jpg?v=2026-12-21-map2',
+  '1916_site': 'assets/maps/map_1916_site.jpg?v=2026-12-21-map2',
+  '1922_topo': 'assets/maps/map_1922_topo.jpg?v=2026-12-21-map2',
+  '1937_topo': 'assets/maps/map_1937_topo.jpg?v=2026-12-21-map2',
+  '1936_parcel': 'assets/maps/map_1936_parcel.jpg?v=2026-12-21-map2',
+  '1946_ams': 'assets/maps/map_1946_ams.jpg?v=2026-12-21-map2',
+  '1951_ams_l952': 'assets/maps/map_1951_ams_l952.jpg?v=2026-12-21-map2',
+  '1968_seoul': 'assets/maps/map_1968_seoul.jpg?v=2026-12-21-map2',
+  '1970_ams_l952': 'assets/maps/map_1970_ams_l952.jpg?v=2026-12-21-map2',
+  '1989_era6_map': 'assets/maps/map_1989_era6_map.jpg?v=2026-12-21-map2',
+  '1989_ortho': 'assets/maps/map_1989_ortho.jpg?v=2026-12-21-map2',
+  '1996_ortho': 'assets/maps/map_1996_ortho.jpg?v=2026-12-21-map2',
+  'present_osm': 'assets/maps/map_present_osm.jpg?v=2026-12-21-map2',
+  '2020_ortho': 'assets/maps/map_2020_ortho.jpg?v=2026-12-21-map2',
 };
 
 const INITIAL_ERA = 1;
@@ -46,7 +48,7 @@ const ERA_DEFAULT_MAP = {
   0: '1906_madeungsan',
   1: '1908_blueprint',
   2: '1913_cadastral',
-  3: '1936_parcel',
+  3: '1937_topo',
   4: '1951_ams_l952',
   5: '1970_ams_l952',
   6: '1989_era6_map',
@@ -147,7 +149,7 @@ let roadsGroup = null;
 let roadLabelsGroup = null;
 let roads1968Group = null;
 let roadLabels1968Group = null;
-// 지도별 정합 도로 그룹 (15종 배경지도 ↔ 13종 도로 키 · 1970_ams_l952은 map1968, 1996_ortho는 6기 도로 era6 공용)
+// 지도별 정합 도로 그룹 (17종 배경지도 ↔ 14종 도로 키 · 1908_changgyeong은 era1, 1970_ams_l952은 map1968, 1996_ortho는 6기 도로 era6 공용)
 const earlyRoadGroups = { 0: null, 1: null, 2: null, 3: null };
 const earlyRoadLabelGroups = { 0: null, 1: null, 2: null, 3: null };
 const mapRoadGroups = {};
@@ -156,10 +158,12 @@ const mapRoadLabelGroups = {};
 const ROAD_KEY_BY_MAP = {
   '1906_madeungsan': 'era0',
   '1908_blueprint': 'era1',
+  '1908_changgyeong': 'era1',
   '1913_cadastral': 'map1913',
   '1916_site': 'era2',
   '1922_topo': 'map1922',
-  '1936_parcel': 'era3',
+  '1937_topo': 'era3',
+  '1936_parcel': 'map1936',
   '1946_ams': 'map1946',
   '1951_ams_l952': 'map1951',
   '1968_seoul': 'map1968',
@@ -173,11 +177,13 @@ const ROAD_KEY_BY_MAP = {
 
 const ROAD_SOURCE_LABEL_BY_MAP = {
   '1906_madeungsan': '도로 기준: 1906 마등산실형도(1:1,200) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
-  '1908_blueprint': '도로 기준: 1908 대한의원 배치도 원도(1:300) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
+  '1908_blueprint': '도로 기준: 1908 대한의원 배치도 원도(1:300) · 서측 창경궁 RD04548(1:2,000) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
+  '1908_changgyeong': '도로 기준: 1기(1908) 도로 공용 · 장서각 RD04548 창경궁급비원평면도(1908.4 · 1:2,000, 창경원 표기)',
   '1913_cadastral': '도로 기준: 1913 연건·원남·동숭 지적원도 12도엽(1:600 道 필지) + 외곽 간선',
   '1916_site': '도로 기준: 1916 총독부의원 부지평면도(1:1,200)',
   '1922_topo': '도로 기준: 1922 조선총독부 경성도 (1:10,000)',
-  '1936_parcel': '도로 기준: 1936 대경성정도 제5·4·2호 (1:6,000)',
+  '1937_topo': '도로 기준: 1937 조선총독부 1:10,000 경성지형도 (스탠퍼드 외방도 其三·其一)',
+  '1936_parcel': '도로 기준: 1936 대경성정도 제5·4·2호 (1:6,000 · 3기 비교 레이어)',
   '1946_ams': '도로 기준: 1946 미 육군지도국(AMS L951) 서울도 프린스턴판 (1:12,500)',
   '1951_ams_l952': '도로 기준: 1951 미 육군지도국(AMS L952) 서울북부도 (1:12,500 · 1947–50 항공사진 측도)',
   '1968_seoul': '도로 기준: 1968 최신서울특별시가도 (1:9,000)',
@@ -497,8 +503,39 @@ function disposeCss2DGroup(group) {
   });
 }
 
+let _sharedPalaceWallMats = null;
+function getSharedPalaceWallMaterials() {
+  if (_sharedPalaceWallMats) return _sharedPalaceWallMats;
+  const maxAniso = renderer?.capabilities?.maxTextureSize
+    ? Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 8)
+    : 8;
+  const loadTileTex = (url) => {
+    const tex = texLoader.load(url);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.anisotropy = maxAniso;
+    return tex;
+  };
+  const masonryTex = loadTileTex('assets/textures/wall_masonry_tex_3c794f74.png');
+  const giwaTex = loadTileTex('assets/textures/giwa_dark_92c56875.jpg');
+  _sharedPalaceWallMats = {
+    plinth: new THREE.MeshStandardMaterial({ color: 0xb2afa6, roughness: 0.90, metalness: 0.02 }),
+    body: new THREE.MeshStandardMaterial({ map: masonryTex, color: 0xddd4c5, roughness: 0.88, metalness: 0.02 }),
+    limeBand: new THREE.MeshStandardMaterial({ color: 0xebe5d9, roughness: 0.86, metalness: 0.0 }),
+    eaveWood: new THREE.MeshStandardMaterial({ color: 0x3b2c22, roughness: 0.88, metalness: 0.02 }),
+    roofGiwa: new THREE.MeshStandardMaterial({ map: giwaTex, color: 0x45494e, roughness: 0.78, metalness: 0.06 }),
+    ridgeGiwa: new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.74, metalness: 0.08 }),
+  };
+  return _sharedPalaceWallMats;
+}
+
 function getSharedBuildingMaterialSet() {
-  return currentBuildingMats ? new Set(Object.values(currentBuildingMats)) : null;
+  const s = currentBuildingMats ? new Set(Object.values(currentBuildingMats)) : new Set();
+  if (_sharedPalaceWallMats) {
+    for (const m of Object.values(_sharedPalaceWallMats)) s.add(m);
+  }
+  return s.size > 0 ? s : null;
 }
 
 function disposeObject3D(group, skipMaterials = null) {
@@ -926,6 +963,30 @@ const ERA6_GUIDE_HTML = '<strong>6기 (1978–2001 구 병동 3단계 철거·�
 
 const ERA6_DEMOLITION_QUOTE_LINE = '「서울의 인구 증가에 따라 병실이 부족하여 구내에 증축이 계속되고 치과대학병원의 신축 등이 있었으나, 역시 태부족 현상을 극복할 수 없는 한계점에 이르러 1978년에 대한의원 본관 건물만 남기고, 여타의 건물들을 철거하고, 그 뒤편에 초현대식의 연건평 25,287평, 13층의 고층건물을 완성하니」 (《대한의원본관 실측조사보고서》 2002, 58쪽) · ① 1978.9: 「6일 병원당국에 따르면 이날부터 현재 사용중인병동을 철거하게돼」 (《경향신문》 1978.9.6) · ② 1979.2~3: 「지난2월5일 신축병동으로 이사하면서 구병동의 시계탑건물만 남기고 모두 철거하기로 결정」 (《동아일보》 1979.4.13), 「임상강의실(당시 주로 3학년 임상강의)을 중심으로 한 서쪽 날개채 부분이 해체되기에 이른 것이다.」 (《함춘인사이드》 2018.1) · ③ 서쪽 날개채 철거 1979.8.24 현상변경·공사 1980.5.8~5.28(이 뷰어가 따르는 시점): 「1979년 8월 24일 구대한의원 본관의 서측 부속건물(56평)의 철거공사(현상변경-문일 1775-5049, 내역 : 공사비 284,821원, 시공자 공영토건 변강우, 기간 1980. 5. 8-5. 28)」 (《대한의원본관 실측조사보고서》 2002, 67쪽)';
 
+function getRoadWorldY(x, z) {
+  const { x_min, x_max, z_min, z_max } = demData.bounds_m;
+  const { nx, nz } = demData;
+  const heights = heightsForCurrentState();
+  const fx = Math.max(0, Math.min(nx - 1.0001, ((x - x_min) / (x_max - x_min)) * (nx - 1)));
+  const fz = Math.max(0, Math.min(nz - 1.0001, ((z - z_min) / (z_max - z_min)) * (nz - 1)));
+  const ix = Math.floor(fx), iz = Math.floor(fz);
+  const tx = fx - ix, tz = fz - iz;
+  const h00 = heights[iz * nx + ix];
+  const h10 = heights[iz * nx + ix + 1];
+  const h01 = heights[(iz + 1) * nx + ix];
+  const h11 = heights[(iz + 1) * nx + ix + 1];
+  const hBil = (h00 * (1 - tx) + h10 * tx) * (1 - tz) + (h01 * (1 - tx) + h11 * tx) * tz;
+  // PlaneGeometry triangle upper bound across both possible diagonal splits (prevents terrain ridges poking through wide roads on steep slopes)
+  const hTriA = (tx + tz <= 1.0)
+    ? h00 + tx * (h10 - h00) + tz * (h01 - h00)
+    : h11 + (1 - tx) * (h01 - h11) + (1 - tz) * (h10 - h11);
+  const hTriB = (tx >= tz)
+    ? h00 + tx * (h10 - h00) + tz * (h11 - h10)
+    : h00 + tz * (h01 - h00) + tx * (h11 - h01);
+  const h = Math.max(hBil, hTriA, hTriB);
+  return 25.0 + (h - 25.0) * state.exag;
+}
+
 function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
   if (!Array.isArray(pts) || pts.length < 2) return;
   const dense = [[pts[0][0], pts[0][1]]];
@@ -934,7 +995,7 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
     const [x2, z2] = pts[i + 1];
     const dist = Math.hypot(x2 - x1, z2 - z1);
     if (dist < 0.15) continue;
-    const steps = Math.max(1, Math.ceil(dist / 2.0));
+    const steps = Math.max(1, Math.ceil(dist / 1.5));
     for (let s = 1; s <= steps; s++) {
       const t = s / steps;
       dense.push([x1 + (x2 - x1) * t, z1 + (z2 - z1) * t]);
@@ -942,8 +1003,8 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
   }
   if (dense.length < 2) return;
 
-  // Subdivide across road width as well (every ~2.2m, min 2 cross-strips) and apply clamped miter scaling so bends never pinch
-  const crossSteps = Math.max(2, Math.ceil(width / 2.2));
+  // Subdivide across road width as well (every ~1.4m, min 2 cross-strips) and apply clamped miter scaling so bends never pinch
+  const crossSteps = Math.max(2, Math.ceil(width / 1.4));
   const rings = [];
   for (let i = 0; i < dense.length; i++) {
     const [cx, cz] = dense[i];
@@ -986,7 +1047,7 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
       const off = (0.5 - c / crossSteps) * width * miter;
       const px = cx + nx * off;
       const pz = cz + nz * off;
-      row.push([px, getWorldY(px, pz) + yOffset, pz]);
+      row.push([px, getRoadWorldY(px, pz) + yOffset, pz]);
     }
     rings.push(row);
   }
@@ -1266,6 +1327,14 @@ function rebuildRoads() {
       noYellowCenterline: true,
       streams: vectorsData.streams1922 || [],
       trams: vectorsData.trams1922 || [],
+    });
+  }
+  if (vectorsData?.roads1936?.length) {
+    registerLayer('map1936', vectorsData.roads1936, vectorsData.roadLabels1936, {
+      early: true,
+      noYellowCenterline: true,
+      streams: vectorsData.streams1936 || [],
+      trams: vectorsData.trams1936 || [],
     });
   }
   if (vectorsData?.roads1913?.length) {
@@ -1572,25 +1641,149 @@ function rebuildWallsAndTrees(mats) {
     scene.add(era6LobbyPodiumGroup);
   }
 
-  // Extrude heritage / Naksan Seoul City Wall segments along DEM terrain
-  for (const w of vectorsData.walls) {
-    const wallH = w.cityWall ? 5.2 : 3.2;
-    const wallThk = w.cityWall ? 2.4 : 1.0;
-    const mat = w.cityWall ? mats.granite : mats.limestoneTrim;
-    for (let i = 0; i < w.pts.length - 1; i++) {
-      const [x1, z1] = w.pts[i];
-      const [x2, z2] = w.pts[i + 1];
-      const dx = x2 - x1, dz = z2 - z1;
-      const len = Math.hypot(dx, dz);
-      if (len < 1) continue;
-      const midX = (x1 + x2) * 0.5, midZ = (z1 + z2) * 0.5;
-      const midY = (getWorldY(x1, z1) + getWorldY(x2, z2)) * 0.5;
-      const seg = new THREE.Mesh(new THREE.BoxGeometry(len + 0.6, wallH + 4, wallThk), mat);
-      seg.position.set(midX, midY + wallH * 0.5 - 2.0, midZ);
-      seg.rotation.y = -Math.atan2(dz, dx);
-      seg.castShadow = true;
-      seg.receiveShadow = true;
-      wallsGroup.add(seg);
+  // Extrude heritage palace walls (Changgyeonggung / Jongmyo 5-tier stepped giwa wall) & Naksan Seoul City Wall along DEM terrain
+  {
+    const pwMats = getSharedPalaceWallMaterials();
+    const buckets = {
+      plinth: { pos: [], uv: [] },
+      body: { pos: [], uv: [] },
+      limeBand: { pos: [], uv: [] },
+      eaveWood: { pos: [], uv: [] },
+      roofGiwa: { pos: [], uv: [] },
+      ridgeGiwa: { pos: [], uv: [] },
+    };
+
+    const pushQuad = (b, p0, p1, p2, p3, u0, v0, u1, v1) => {
+      b.pos.push(
+        p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], p2[0], p2[1], p2[2],
+        p0[0], p0[1], p0[2], p2[0], p2[1], p2[2], p3[0], p3[1], p3[2]
+      );
+      b.uv.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1);
+    };
+    const pushTri = (b, p0, p1, p2, u0, v0, u1, v1, u2, v2) => {
+      b.pos.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], p2[0], p2[1], p2[2]);
+      b.uv.push(u0, v0, u1, v1, u2, v2);
+    };
+
+    const addWallBox = (b, ax, az, bx, bz, rx, rz, hw, y0, y1, uScale, vTile = 1.0) => {
+      const segLen = Math.hypot(bx - ax, bz - az);
+      const u1 = uScale > 0 ? segLen / uScale : 1.0;
+      const ap0 = [ax + rx * hw, y0, az + rz * hw];
+      const bp0 = [bx + rx * hw, y0, bz + rz * hw];
+      const bp1 = [bx + rx * hw, y1, bz + rz * hw];
+      const ap1 = [ax + rx * hw, y1, az + rz * hw];
+      const am0 = [ax - rx * hw, y0, az - rz * hw];
+      const bm0 = [bx - rx * hw, y0, bz - rz * hw];
+      const bm1 = [bx - rx * hw, y1, bz - rz * hw];
+      const am1 = [ax - rx * hw, y1, az - rz * hw];
+      // Front (+r) & back (-r) sides
+      pushQuad(b, ap0, bp0, bp1, ap1, 0, 0, u1, vTile);
+      pushQuad(b, bm0, am0, am1, bm1, 0, 0, u1, vTile);
+      // Top (+Y) & bottom (-Y)
+      pushQuad(b, ap1, bp1, bm1, am1, 0, 0, u1, 0.25);
+      pushQuad(b, am0, bm0, bp0, ap0, 0, 0, u1, 0.25);
+      // End caps B (+t) & A (-t)
+      pushQuad(b, bp0, bm0, bm1, bp1, 0, 0, 0.25, vTile);
+      pushQuad(b, am0, ap0, ap1, am1, 0, 0, 0.25, vTile);
+    };
+
+    const addGableCap = (b, ax, az, bx, bz, rx, rz, hw, yEave, yPeak, uScale) => {
+      const segLen = Math.hypot(bx - ax, bz - az);
+      const u1 = uScale > 0 ? segLen / uScale : 1.0;
+      const ap = [ax + rx * hw, yEave, az + rz * hw];
+      const bp = [bx + rx * hw, yEave, bz + rz * hw];
+      const am = [ax - rx * hw, yEave, az - rz * hw];
+      const bm = [bx - rx * hw, yEave, bz - rz * hw];
+      const aTop = [ax, yPeak, az];
+      const bTop = [bx, yPeak, bz];
+      // Sloped tile planes (+r & -r)
+      pushQuad(b, ap, bp, bTop, aTop, 0, 0, u1, 1.0);
+      pushQuad(b, bm, am, aTop, bTop, 0, 0, u1, 1.0);
+      // Eave soffit (-Y)
+      pushQuad(b, am, bm, bp, ap, 0, 0, u1, 0.2);
+      // Gable end triangles B (+t) & A (-t)
+      pushTri(b, bp, bm, bTop, 0, 0, 0.4, 0, 0.2, 0.4);
+      pushTri(b, am, ap, aTop, 0, 0, 0.4, 0, 0.2, 0.4);
+    };
+
+    for (const w of vectorsData.walls) {
+      const isCityWall = Boolean(
+        w.cityWall ||
+        (w.name && w.name.includes('도성')) ||
+        (Array.isArray(w.pts) && w.pts.length > 0 && w.pts[0][0] > 400)
+      );
+      if (isCityWall) {
+        const wallH = 5.2;
+        const wallThk = 2.4;
+        for (let i = 0; i < w.pts.length - 1; i++) {
+          const [x1, z1] = w.pts[i];
+          const [x2, z2] = w.pts[i + 1];
+          const dx = x2 - x1, dz = z2 - z1;
+          const len = Math.hypot(dx, dz);
+          if (len < 1) continue;
+          const midX = (x1 + x2) * 0.5, midZ = (z1 + z2) * 0.5;
+          const midY = (getWorldY(x1, z1) + getWorldY(x2, z2)) * 0.5;
+          const seg = new THREE.Mesh(new THREE.BoxGeometry(len + 0.6, wallH + 4, wallThk), mats.granite);
+          seg.position.set(midX, midY + wallH * 0.5 - 2.0, midZ);
+          seg.rotation.y = -Math.atan2(dz, dx);
+          seg.castShadow = true;
+          seg.receiveShadow = true;
+          wallsGroup.add(seg);
+        }
+        continue;
+      }
+
+      // Traditional Korean palace wall (Changgyeonggung / Jongmyo): stepped 8m terrain-following bays
+      // 1) granite plinth -> 2) stone/brick masonry body (wall_masonry_tex) -> 3) white lime frieze -> 4) dark eave timber -> 5) sloped giwa gable roof + ridge
+      for (let i = 0; i < w.pts.length - 1; i++) {
+        const [x1, z1] = w.pts[i];
+        const [x2, z2] = w.pts[i + 1];
+        const dx = x2 - x1, dz = z2 - z1;
+        const totalLen = Math.hypot(dx, dz);
+        if (totalLen < 0.8) continue;
+        const tx = dx / totalLen, tz = dz / totalLen;
+        const rx = -tz, rz = tx;
+        const yEnd1 = getWorldY(x1, z1), yEnd2 = getWorldY(x2, z2);
+        const nSub = Math.max(1, Math.round(totalLen / 7.5), Math.ceil(Math.abs(yEnd2 - yEnd1) / 0.55));
+        const ext = 0.14;
+        for (let s = 0; s < nSub; s++) {
+          const t0 = s / nSub;
+          const t1 = (s + 1) / nSub;
+          const ax0 = x1 + dx * t0, az0 = z1 + dz * t0;
+          const bx0 = x1 + dx * t1, bz0 = z1 + dz * t1;
+          const yA = getWorldY(ax0, az0), yB = getWorldY(bx0, bz0);
+          const gy = (yA + yB) * 0.5;
+          const ax = ax0 - tx * ext, az = az0 - tz * ext;
+          const bx = bx0 + tx * ext, bz = bz0 + tz * ext;
+          // 1) Lower granite plinth (buried 3.2m into slope, exposed 0.85m, width 0.94m)
+          addWallBox(buckets.plinth, ax, az, bx, bz, rx, rz, 0.47, gy - 3.2, gy + 0.85, 3.0, 1.0);
+          // 2) Masonry stone/brick body (exposed +0.85..+2.80m, width 0.78m)
+          addWallBox(buckets.body, ax, az, bx, bz, rx, rz, 0.39, gy + 0.85, gy + 2.80, 4.2, 1.0);
+          // 3) Upper white lime plaster frieze (+2.80..+3.04m, width 0.82m)
+          addWallBox(buckets.limeBand, ax, az, bx, bz, rx, rz, 0.41, gy + 2.80, gy + 3.04, 4.0, 1.0);
+          // 4) Under-eave dark timber plate (+2.96..+3.08m, width 1.04m)
+          addWallBox(buckets.eaveWood, ax, az, bx, bz, rx, rz, 0.52, gy + 2.96, gy + 3.08, 4.0, 1.0);
+          // 5) Sloped giwa gable roof (+3.02 eave -> +3.48 peak, width 1.38m)
+          const rAx = ax - tx * 0.06, rAz = az - tz * 0.06;
+          const rBx = bx + tx * 0.06, rBz = bz + tz * 0.06;
+          addGableCap(buckets.roofGiwa, rAx, rAz, rBx, rBz, rx, rz, 0.69, gy + 3.02, gy + 3.48, 1.5);
+          // 6) Roof ridge cap (+3.44..+3.60m, width 0.24m)
+          addWallBox(buckets.ridgeGiwa, rAx, rAz, rBx, rBz, rx, rz, 0.12, gy + 3.44, gy + 3.60, 2.0, 1.0);
+        }
+      }
+    }
+
+    for (const [k, b] of Object.entries(buckets)) {
+      if (!b.pos.length) continue;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, pwMats[k]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.name = `PalaceWall_${k}`;
+      wallsGroup.add(mesh);
     }
   }
   wallsGroup.visible = state.showWalls;
@@ -2073,7 +2266,7 @@ function measureLabelHalfBox(text, isRoad) {
 
 const _CORE_LANDMARK_IDS = new Set([
   'daehan_main', 'annex_east', 'annex_west', 'keijo_med_main', 'keijo_med_main_1926', 'w750371347',
-  'w776794476', 'hamchunmun', 'yonghuijeon_main', 'w380863258', 'w613371838',
+  'w776794476', 'hamchunmun', 'yonghuijeon_main', 'w380863258', 'w613371838', 'w613392455',
   'w788188054', 'w788188055', 'outpatient_1924', 'outpatient_rc_1932',
   'keijo_med_1916_old', 'nurses_dorm_1911', 'psych_ward_1913', 'keijo_psych_1927',
   'keijo_univ_law_lit', 'keijo_univ_science_hall', 'keijo_univ_east_lib',
@@ -2114,7 +2307,7 @@ function updateLabelPinDeclutter() {
     const b = item.b;
     const isSel = b.id === state.selectedId;
     const isCore = _CORE_LANDMARK_IDS.has(b.id) || b.category === 'heritage';
-    const isMinor = b.id.startsWith('corridor_') || b.area < 135;
+    const isMinor = !isCore && (b.id.startsWith('corridor_') || b.area < 135);
 
     item.labelObj.getWorldPosition(_pinWorldV);
     const dist = camera.position.distanceTo(_pinWorldV);
@@ -3356,6 +3549,12 @@ function syncMapEraHint() {
       ? '1906 마등산실형도(장서각 RD04549)는 대한의원 창건 이전 0기(1906)의 기본 바탕 지도입니다. '
       : '1906 마등산실형도(장서각 RD04549): ';
     parts.push(`${eraPrefix}공유 외곽 7기준점 유사변환 특성에 따라 A급 오차 예외가 적용됩니다(독립 검증점 오차 5.96m · 내부 LOO 7.41m).`);
+  } else if (state.mapLayer === '1908_changgyeong') {
+    parts.push('1908 창경궁급비원평면도(장서각 RD04548 · 융희 2년 4월 1:2,000 실측)는 0·1기 창경궁 비교용 레이어입니다. 1908년 4월 측량본이므로 어원사무국 관내 창경원(動物園·博物園·植物園) 표기가 들어 있습니다.');
+  } else if (state.mapLayer === '1937_topo') {
+    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합 · 2단계 연속 보정)는 3기(1924–1945) 기본 지도입니다. 영희전 정전↔함춘문 간격은 1937 원판 내부 상대 편위로 약 6~7m 예외가 적용됩니다.');
+  } else if (state.mapLayer === '1936_parcel') {
+    parts.push('1936 대경성정도 제5호는 3기(1924–1945) 지번 대조용 비교 레이어입니다. 지번 없는 대형 공지(대학병원·창경원·제국대학) 건물 기호의 약식 편위로 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도를 사용합니다.');
   } else if (state.mapLayer === '1989_ortho') {
     parts.push('1989 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진 레이어이며 6기 도로를 함께 표시합니다. 연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이므로, 건물 대조 시 1996 정사영상 또는 6기 전용 디지털 지도를 함께 확인하세요.');
   } else if (state.mapLayer === '1996_ortho') {

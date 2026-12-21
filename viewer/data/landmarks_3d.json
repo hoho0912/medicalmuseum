@@ -1868,6 +1868,166 @@
           "buildingId": null,
           "refGroundY": 52.25,
           "sourceBuildingId": "daehan_main"
+        },
+        "myeongjeongjeon_center": {
+          "pos": [
+            -358.22,
+            46.81,
+            -36.46
+          ],
+          "label": "창경궁 명정전 중심(지도 앵커용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 46.81,
+          "sourceBuildingId": "w380863260"
+        },
+        "gongup_main_center": {
+          "pos": [
+            357.51,
+            39.7,
+            5.47
+          ],
+          "label": "구 공업전습소 본관 중심(지도 앵커용)",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 39.7,
+          "sourceBuildingId": "w776794476"
+        },
+        "tongmyeongjeon_center": {
+          "pos": [
+            -463.12,
+            52.75,
+            -140.13
+          ],
+          "label": "창경궁 통명전 중심(지도 정합·검증용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 52.75,
+          "sourceBuildingId": "w170199436"
+        },
+        "artists_house_center": {
+          "pos": [
+            351.75,
+            41.84,
+            -166.41
+          ],
+          "label": "예술가의 집(구 경성제대 본관) 중심(지도 외곽 정합용)",
+          "eras": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 41.84,
+          "sourceBuildingId": "w750371347"
+        },
+        "naksan_wall_ne_bend": {
+          "pos": [
+            748.5,
+            123.82,
+            -380.0
+          ],
+          "label": "낙산 한양도성 북측 꺾임각(지도 외곽 정합용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 123.82,
+          "sourceBuildingId": null
+        },
+        "naksan_wall_se_apex": {
+          "pos": [
+            834.0,
+            98.02,
+            285.0
+          ],
+          "label": "낙산 한양도성 남서 꼭짓점(지도 외곽 정합용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 98.02,
+          "sourceBuildingId": null
+        },
+        "dongsung_ihwa_junction": {
+          "pos": [
+            484.18,
+            44.32,
+            -168.02
+          ],
+          "label": "동숭길×이화장길 교차로(지도 외곽 정합용)",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 44.32,
+          "sourceBuildingId": null
+        },
+        "ihwa_south_junction": {
+          "pos": [
+            497.0,
+            39.7,
+            177.0
+          ],
+          "label": "이화장길×이화동길 교차로(지도 외곽 정합용)",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 39.7,
+          "sourceBuildingId": null
         }
       }
     }

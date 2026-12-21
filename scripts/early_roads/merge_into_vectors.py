@@ -6,7 +6,8 @@
   - 1913_cadastral          : roads_1913.json                              => roads1913 / streams1913 / trams1913 / roadLabels1913
   - 1916_site      (2기 기본): roads_1916.json -> fallback roads_era2.json  => roadsEra2 / streamsEra2 / tramsEra2 / roadLabelsEra2
   - 1922_topo               : roads_1922.json                              => roads1922 / streams1922 / trams1922 / roadLabels1922
-  - 1936_parcel    (3기 기본): roads_1936.json -> fallback roads_era3.json  => roadsEra3 / streamsEra3 / tramsEra3 / roadLabelsEra3
+  - 1937_topo      (3기 기본): roads_1937.json                              => roadsEra3 / streamsEra3 / tramsEra3 / roadLabelsEra3
+  - 1936_parcel    (3기 비교): roads_1936.json -> fallback roads_era3.json  => roads1936 / streams1936 / trams1936 / roadLabels1936
   - 1946_ams                 : roads_1946.json                              => roads1946 / streams1946 / trams1946 / roadLabels1946
   - 1968_seoul  (4·5기 기본): roads_1968.json (있으면 덮어씀)                => roads1968 / streams1968 / tram1968 / roadLabels1968
 
@@ -100,7 +101,8 @@ ROAD_SPECS = [
     ("1913", ("roads_1913.json",), ("roads1913", "streams1913", "trams1913", "roadLabels1913"), False, "1913 지적원도"),
     ("1916", ("roads_1916.json", "roads_era2.json"), ("roadsEra2", "streamsEra2", "tramsEra2", "roadLabelsEra2"), False, "1916 (2기 기본)"),
     ("1922", ("roads_1922.json",), ("roads1922", "streams1922", "trams1922", "roadLabels1922"), False, "1922 경성도"),
-    ("1936", ("roads_1936.json", "roads_era3.json"), ("roadsEra3", "streamsEra3", "tramsEra3", "roadLabelsEra3"), False, "1936 (3기)"),
+    ("1937", ("roads_1937.json",), ("roadsEra3", "streamsEra3", "tramsEra3", "roadLabelsEra3"), False, "1937 (3기 기본)"),
+    ("1936", ("roads_1936.json", "roads_era3.json"), ("roads1936", "streams1936", "trams1936", "roadLabels1936"), False, "1936 지번도"),
     ("1946", ("roads_1946.json",), ("roads1946", "streams1946", "trams1946", "roadLabels1946"), True, "1946 AMS"),
     ("1968", ("roads_1968.json",), ("roads1968", "streams1968", "tram1968", "roadLabels1968"), True, "1968 (4·5기)"),
 ]
@@ -134,7 +136,7 @@ def main():
     ap.add_argument(
         "--only",
         default=None,
-        help="Comma-separated map tags to update selectively while preserving all other vectors.json keys (e.g. 1936,1946,1968; valid: 1906,1908,1913,1916,1922,1936,1946,1968)",
+        help="Comma-separated map tags to update selectively while preserving all other vectors.json keys (e.g. 1937,1936,1946,1968; valid: 1906,1908,1913,1916,1922,1937,1936,1946,1968)",
     )
     args = ap.parse_args()
 

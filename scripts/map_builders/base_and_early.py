@@ -828,6 +828,128 @@ def build_early_map(
     return comp, info
 
 
+# 1908.4 장서각 RD04548 창경궁급비원평면도(정북향 2180x4000)에서 남길 곳(제목·축척·방위표·범례표·외곽 빈 종이 제외)
+KEEP_POLY_SRC_RD04548 = [
+    (850, 1650), (1120, 1650), (1260, 1780), (1760, 1780), (1760, 2120),
+    (1600, 2150), (1505, 2220), (1500, 2610), (1505, 2820), (1530, 3040),
+    (1560, 3360), (1210, 3360), (1140, 3260), (980, 3220), (960, 2900),
+    (820, 2620), (800, 2320),
+]
+
+
+def warp_rd04548_layer(out_size=STD_SIZE, feather_px=12):
+    """장서각 RD04548(1908.4 창경궁급비원평면도)을 비앵커 11점 4자유도 닮음 변환으로 워프하고 실피복률을 반환."""
+    specs = bg.get_map_gcp_specs()
+    sp = specs["1908_changgyeong"]
+    gcps = sp["gcps"]
+    out_w, out_h = out_size
+    dst_pts = [bg.xz_to_tex(x, z, w=out_w, h=out_h) for x, z, _, _, _ in gcps]
+    src_pts = [(u, v) for _, _, u, v, _ in gcps]
+    eval_fn, _, tps_model, pil_mode, pil_data = bg._fit_eval_fn(dst_pts, src_pts, mode=sp["mode"], tps_reg=sp.get("tps_reg", 0.0))
+
+    src_path = bg.src(sp["src_file"])
+    im_rgba = Image.open(src_path).convert("RGBA")
+    mask = Image.new("L", im_rgba.size, 0)
+    ImageDraw.Draw(mask).polygon(KEEP_POLY_SRC_RD04548, fill=255)
+    if feather_px > 0:
+        mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(radius=feather_px * 0.55))
+    im_rgba.putalpha(mask)
+
+    if sp["mode"] == "tps":
+        warped = bg.warp_tps_mesh(im_rgba, tps_model, out_w, out_h, gx=80, gy=44)
+    else:
+        warped = im_rgba.transform((out_w, out_h), pil_mode, pil_data, resample=Image.Resampling.BICUBIC)
+    a = np.asarray(warped.getchannel("A"), dtype=np.float32)
+    on = a > 127.0
+    cx0, cz0 = bg.xz_to_tex(-240.0, -260.0, w=out_w, h=out_h)
+    cx1, cz1 = bg.xz_to_tex(420.0, 260.0, w=out_w, h=out_h)
+    cov_full = round(float(on.mean()) * 100.0, 2)
+    cov_core = round(float(on[int(cz0):int(cz1), int(cx0):int(cx1)].mean()) * 100.0, 2)
+    native_ppm, _, _ = _measure_native_px_per_m(eval_fn, out_w, out_h, world_x=-358.22, world_z=-36.46)
+    return warped, on, (cov_full, cov_core), round(native_ppm, 4), src_path
+
+
+def build_1908_changgyeong(outer_backdrop_rgb, outer_backdrop_label=OUTER_1907_LABEL, out_size=STD_SIZE, quality=90):
+    """0·1기 비교 레이어 map_1908_changgyeong.jpg (3200x1760, RD04548 + 바깥 1907 지형도) 생성."""
+    out_w, out_h = out_size
+    warped_rd, _, (cov_full, cov_core), native_ppm, src_path = warp_rd04548_layer(out_size=out_size, feather_px=12)
+    bg_rgba = outer_backdrop_rgb.convert("RGBA")
+    if bg_rgba.size != (out_w, out_h):
+        bg_rgba = bg_rgba.resize((out_w, out_h), Image.Resampling.BICUBIC)
+    comp = Image.alpha_composite(bg_rgba, warped_rd).convert("RGB")
+    out_path = os.path.join(OUT_MAPS, "map_1908_changgyeong.jpg")
+    for q in (quality, quality - 1, quality - 2):
+        comp.save(out_path, quality=q, subsampling=2, optimize=True)
+        if os.path.getsize(out_path) <= 2_000_000:
+            break
+    file_bytes = os.path.getsize(out_path)
+    sp = bg.get_map_gcp_specs()["1908_changgyeong"]
+    metrics = bg.compute_warp_metrics("1908_changgyeong", sp["gcps"], mode=sp["mode"], check_pts=sp.get("check_pts"))
+    output_ppm = out_w / W_M
+    info = {
+        "layerKey": "1908_changgyeong",
+        "outputFile": "viewer/assets/maps/map_1908_changgyeong.jpg",
+        "sourceFile": src_path,
+        "mode": sp["mode"],
+        "outputSizePx": [out_w, out_h],
+        "fileBytes": file_bytes,
+        "nativePxPerM": native_ppm,
+        "outputPxPerM": round(output_ppm, 2),
+        "upscaleRatio": round(output_ppm / native_ppm, 4),
+        "resolutionTier": _classify_resolution_tier(native_ppm),
+        "outerBackdrop": outer_backdrop_label,
+        "canvasCoveragePct": cov_full,
+        "coreCoveragePct": cov_core,
+        "gcpCount": metrics["gcpCount"],
+        "gcpResidualRmsM": metrics["gcpResidualRmsM"],
+        "interiorLooRmsM": metrics["interiorLooRmsM"],
+        "checkPointCount": metrics["checkPointCount"],
+        "checkPointRmsM": metrics["checkPointRmsM"],
+        "checkPoints": metrics["checkPoints"],
+    }
+    print(
+        f"[1908_changgyeong] {out_w}x{out_h} {file_bytes/1e6:.2f}MB | native={native_ppm:.4f}px/m | "
+        f"cov={cov_full}% (core {cov_core}%) | chkRMS={metrics['checkPointRmsM']}m | intLOO={metrics['interiorLooRmsM']}m"
+    )
+    return comp, info
+
+
+def build_1908_blueprint_with_rd04548(outer_backdrop_rgb, outer_backdrop_label=OUTER_1907_LABEL):
+    """1기 기본 지도 map_1908_blueprint.jpg (6400x3520): 바깥 1907 위에 서측 RD04548 + 중앙 대한의원 배치도(1:300) 결합."""
+    warped_rd_hi, rd_on, _, rd_native_ppm, _ = warp_rd04548_layer(out_size=HIGH_SIZE, feather_px=12)
+    bg_with_rd = Image.alpha_composite(outer_backdrop_rgb.convert("RGBA"), warped_rd_hi).convert("RGB")
+    comp_1908, info_1908 = build_early_map(
+        layer_key="1908_blueprint",
+        src_name="nak_1906_daehan_plan_19.jpg",
+        out_filename="map_1908_blueprint.jpg",
+        valid_src_rect=(225, 190, 1255, 1795),
+        feather_px=24,
+        outer_backdrop_rgb=bg_with_rd,
+        outer_backdrop_label=outer_backdrop_label,
+        out_size=HIGH_SIZE,
+        quality=92,
+        preserve_thin_ink=True,
+    )
+    # 1908 배치도 원도 + RD04548 결합 실피복률 계산
+    sp08 = bg.get_map_gcp_specs()["1908_blueprint"]
+    bp_full, bp_core = info_1908["canvasCoveragePct"], info_1908["coreCoveragePct"]
+    rd_full = round(float(rd_on.mean()) * 100.0, 2)
+    cx0, cz0 = bg.xz_to_tex(-240.0, -260.0, w=HIGH_SIZE[0], h=HIGH_SIZE[1])
+    cx1, cz1 = bg.xz_to_tex(420.0, 260.0, w=HIGH_SIZE[0], h=HIGH_SIZE[1])
+    rd_core = round(float(rd_on[int(cz0):int(cz1), int(cx0):int(cx1)].mean()) * 100.0, 2)
+    # 두 원도는 창경궁(X<-175m)과 대한의원(X>-75m)으로 겹치지 않음
+    info_1908["canvasCoveragePct"] = round(bp_full + rd_full, 2)
+    info_1908["coreCoveragePct"] = round(bp_core + rd_core, 2)
+    info_1908["rd04548Merged"] = True
+    info_1908["rd04548NativePxPerM"] = rd_native_ppm
+    print(
+        f"[1908_blueprint]   {info_1908['outputSizePx']} {info_1908['fileBytes']/1e6:.2f}MB | "
+        f"RD04548 merged cov={info_1908['canvasCoveragePct']}% (core {info_1908['coreCoveragePct']}%) | "
+        f"bp_chkRMS={info_1908['checkPointRmsM']}m"
+    )
+    return comp_1908, info_1908
+
+
 def build_outer_1907_keijo(out_size=HIGH_SIZE, save_outer_copy=True):
     """1907 최신경성전도를 서측(창경궁)·동측(병원·영희전·대학천) 2조각 닮음 변환으로 합성한다."""
     w, h = out_size
@@ -1036,24 +1158,11 @@ def run_all():
         f"native={info_1906['nativePxPerM']} px/m, upscale={info_1906['upscaleRatio']}, chkRMS={info_1906['checkPointRmsM']}m)"
     )
 
-    # 4. 1기 map_1908_blueprint.jpg 고해상도(6400x3520) 재구축
-    print("[4/4] Rebuilding map_1908_blueprint.jpg (6400x3520, quality=92)...")
-    comp_1908, info_1908 = build_early_map(
-        layer_key="1908_blueprint",
-        src_name="nak_1906_daehan_plan_19.jpg",
-        out_filename="map_1908_blueprint.jpg",
-        valid_src_rect=(225, 190, 1255, 1795),
-        feather_px=24,
-        outer_backdrop_rgb=outer_backdrop_rgb,
-        outer_backdrop_label=outer_label,
-        out_size=HIGH_SIZE,
-        quality=92,
-        preserve_thin_ink=True,
-    )
-    print(
-        f"  Saved map_1908_blueprint.jpg ({info_1908['outputSizePx']}, {info_1908['fileBytes']:,} B, "
-        f"native={info_1908['nativePxPerM']} px/m, upscale={info_1908['upscaleRatio']}, chkRMS={info_1908['checkPointRmsM']}m)"
-    )
+    # 4. 1기 map_1908_blueprint.jpg (6400x3520, 서측 RD04548 결합) 및 0·1기 비교 map_1908_changgyeong.jpg (3200x1760)
+    print("[4/5] Building map_1908_changgyeong.jpg (3200x1760, RD04548)...")
+    comp_1908_cg, info_1908_cg = build_1908_changgyeong(outer_backdrop_rgb, outer_backdrop_label=outer_label)
+    print("[5/5] Rebuilding map_1908_blueprint.jpg (6400x3520, quality=92, RD04548 west palace merged)...")
+    comp_1908, info_1908 = build_1908_blueprint_with_rd04548(outer_backdrop_rgb, outer_backdrop_label=outer_label)
 
     crops = save_inspection_crops(hs_2023, cont_2023, comp_1906, comp_1908)
 
@@ -1155,4 +1264,14 @@ def run_all():
 
 
 if __name__ == "__main__":
-    run_all()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only-1908", action="store_true", help="Reuse existing outer_1907_keijo_6400.jpg and rebuild only 1908_changgyeong and 1908_blueprint")
+    args = ap.parse_args()
+    if args.only_1908:
+        outer_p = os.path.join(BASE_DIR, "viewer", "data", "outer_maps", "outer_1907_keijo_6400.jpg")
+        outer_rgb = Image.open(outer_p).convert("RGB") if os.path.exists(outer_p) else build_outer_1907_keijo(out_size=HIGH_SIZE)
+        build_1908_changgyeong(outer_rgb, outer_backdrop_label=OUTER_1907_LABEL)
+        build_1908_blueprint_with_rd04548(outer_rgb, outer_backdrop_label=OUTER_1907_LABEL)
+    else:
+        run_all()

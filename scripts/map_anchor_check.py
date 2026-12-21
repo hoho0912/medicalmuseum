@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배경지도 15종 및 바깥 지형도(outer:<바깥 바탕 이름>)의 기준 건물(앵커) 검수 시트 생성 및 판정 기록 도구.
+"""배경지도 17종 및 바깥 지형도(outer:<바깥 바탕 이름>)의 기준 건물(앵커) 검수 시트 생성 및 판정 기록 도구.
 
 사용법:
   python3 scripts/map_anchor_check.py sheet <지도키|outer:바깥바탕> [--map-file <경로>] [--out-dir <폴더>]
@@ -39,6 +39,7 @@ ROAD_VECTOR_KEY_MAP = {
     "era6": "roadsEra6",
     "map1913": "roads1913",
     "map1922": "roads1922",
+    "map1936": "roads1936",
     "map1946": "roads1946",
     "map1951": "roads1951",
     "map1968": "roads1968",
@@ -454,7 +455,7 @@ def cmd_set(args):
         if args.note:
             entry["note"] = args.note.strip()
     else:
-        lim = ms.anchor_limit_m(info["key"], on_val)
+        lim = ms.anchor_limit_m(info["key"], on_val, anchor_key=args.anchor_key)
         status = "맞음" if calc["rawOffsetM"] <= lim + 1e-9 else "어긋남"
         entry = {
             "buildingId": adef["buildingId"],
@@ -583,7 +584,7 @@ def main():
     p_ab.set_defaults(func=cmd_absent)
 
     p_show = sub.add_parser("show", help="현재 기록 요약 표 출력")
-    p_show.add_argument("map_key", nargs="?", default=None, help="특정 지도 키 (생략 시 15종 + 바깥 3종 전체)")
+    p_show.add_argument("map_key", nargs="?", default=None, help="특정 지도 키 (생략 시 17종 + 바깥 3종 전체)")
     p_show.add_argument("--records-file", default=DEFAULT_RECORDS_FILE, help="기록 JSON 경로")
     p_show.set_defaults(func=cmd_show)
 

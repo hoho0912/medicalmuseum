@@ -439,7 +439,7 @@ function testPresetActiveEraTabTransition() {
       0: '1906_madeungsan',
       1: '1908_blueprint',
       2: '1913_cadastral',
-      3: '1936_parcel',
+      3: '1937_topo',
       4: '1951_ams_l952',
       5: '1970_ams_l952',
       6: '1989_era6_map',
@@ -885,7 +885,7 @@ function testEra2SubPeriodTerrain() {
   const h = new Function('tpData', 'btnAttrs', `
     const PRESENT_ERA = 7;
     const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1916, 3: 1936, 4: 1960, 5: 1973, 6: 1990, 7: 2023 };
-    const ERA_DEFAULT_MAP = { 0: '1906_madeungsan', 1: '1908_blueprint', 2: '1913_cadastral', 3: '1936_parcel', 4: '1951_ams_l952', 5: '1970_ams_l952', 6: '1989_era6_map', 7: 'present_osm' };
+    const ERA_DEFAULT_MAP = { 0: '1906_madeungsan', 1: '1908_blueprint', 2: '1913_cadastral', 3: '1937_topo', 4: '1951_ams_l952', 5: '1970_ams_l952', 6: '1989_era6_map', 7: 'present_osm' };
     const ERA_SUB_YEARS = { 2: [1916, 1922], 3: [1928, 1936] };
     const ERA_SUB_DEFAULT = { 2: 1916, 3: 1936 };
     const state = { era: 1, subYear: 1936, subYearByEra: { 2: 1916, 3: 1936 }, activePresetId: null, photoOverlayActive: false, photoCompareMode: 'era', pnpActive: false, mapLayer: '1908_blueprint' };
@@ -949,7 +949,7 @@ function testEra2SubPeriodTerrain() {
 
   h.setEra(3);
   assert.equal(h.state.subYear, 1936, 'Entering Era 3 must restore the remembered Era 3 sub-year (1936)');
-  assert.equal(h.state.mapLayer, '1936_parcel');
+  assert.equal(h.state.mapLayer, '1937_topo');
   assert.equal(h.elems['era2-sub-bar'].classList.contains('hidden'), true);
   assert.equal(h.elems['era3-sub-bar'].classList.contains('hidden'), false);
   assert.equal(h.elems['btn-era3-late'].classList.contains('active'), true);
@@ -1376,20 +1376,24 @@ function readJpegDimensions(filePath) {
 }
 
 function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
-  // K1: 15 maps <-> 13 unique road layer keys (1970_ams_l952 shares map1968, 1996_ortho shares era6), 1913_cadastral -> map1913 (not map1922)
+  // K1: 17 maps <-> 14 unique road layer keys (1908_changgyeong shares era1, 1970_ams_l952 shares map1968, 1996_ortho shares era6), 1913_cadastral -> map1913 (not map1922)
   const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
   const mapBlockMatch = appSrc.match(/const ROAD_KEY_BY_MAP = \{([\s\S]*?)\};/);
   assert.ok(mapBlockMatch, 'ROAD_KEY_BY_MAP not found in viewer/js/app.js');
   const pairs = [...mapBlockMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const roadByMap = Object.fromEntries(pairs);
-  assert.equal(pairs.length, 15, `Expected 15 map entries in ROAD_KEY_BY_MAP, got ${pairs.length}`);
-  assert.equal(new Set(Object.values(roadByMap)).size, 13, `Expected 13 unique road layer keys, got ${new Set(Object.values(roadByMap)).size}`);
+  assert.equal(pairs.length, 17, `Expected 17 map entries in ROAD_KEY_BY_MAP, got ${pairs.length}`);
+  assert.equal(new Set(Object.values(roadByMap)).size, 14, `Expected 14 unique road layer keys, got ${new Set(Object.values(roadByMap)).size}`);
   assert.equal(roadByMap['1913_cadastral'], 'map1913', '1913_cadastral must map to dedicated key map1913');
   assert.equal(roadByMap['1922_topo'], 'map1922', '1922_topo must remain mapped to map1922');
+  assert.equal(roadByMap['1937_topo'], 'era3', '1937_topo must map to Era 3 default road key era3');
+  assert.equal(roadByMap['1936_parcel'], 'map1936', '1936_parcel must map to dedicated key map1936');
+  assert.equal(roadByMap['1908_changgyeong'], 'era1', '1908_changgyeong must share Era 1 road key era1');
   assert.equal(roadByMap['1970_ams_l952'], 'map1968', '1970_ams_l952 must use Era 5 road layer (map1968)');
   assert.equal(roadByMap['1996_ortho'], 'era6', '1996_ortho must use Era 6 road layer (era6)');
   assert.ok(appSrc.includes("registerLayer('map1913', vectorsData.roads1913"), 'app.js must register map1913 road layer');
-  assert.ok(appSrc.includes("'1913_cadastral': 'assets/maps/map_1913_cadastral.jpg?v=2026-12-17-fix23'"), 'MAP_URLS[1913_cadastral] cache query must be 2026-12-17-fix23');
+  assert.ok(appSrc.includes("registerLayer('map1936', vectorsData.roads1936"), 'app.js must register map1936 road layer');
+  assert.ok(appSrc.includes("'1913_cadastral': 'assets/maps/map_1913_cadastral.jpg?v=2026-12-21-map2'"), 'MAP_URLS[1913_cadastral] cache query must be 2026-12-21-map2');
 
   // K2: vectors.json dedicated roads1913/streams1913/trams1913/roadLabels1913
   const vec = JSON.parse(fs.readFileSync(path.join(DATA, 'vectors.json'), 'utf8'));
@@ -1438,7 +1442,7 @@ function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
   assert.equal(dims.width, 6400, `Expected map_1913_cadastral.jpg width=6400, got ${dims.width}`);
   assert.equal(dims.height, 3520, `Expected map_1913_cadastral.jpg height=3520, got ${dims.height}`);
 
-  console.log(`PASS: 1913_cadastral dedicated roads (${vec.roads1913.length} roads, 0 trams, 9 labels), 15 maps -> 13 unique road keys, Era 0 overlay internal roads (11), hi-res ${dims.width}x${dims.height}`);
+  console.log(`PASS: 1913_cadastral dedicated roads (${vec.roads1913.length} roads, 0 trams, 9 labels), 17 maps -> 14 unique road keys, Era 0 overlay internal roads (11), hi-res ${dims.width}x${dims.height}`);
 }
 
 function testMapStandardization15LayersAndLruCache() {
@@ -1456,19 +1460,19 @@ function testMapStandardization15LayersAndLruCache() {
   assert.equal(eraMap[0], '1906_madeungsan');
   assert.equal(eraMap[1], '1908_blueprint');
   assert.equal(eraMap[2], '1913_cadastral');
-  assert.equal(eraMap[3], '1936_parcel');
+  assert.equal(eraMap[3], '1937_topo');
   assert.equal(eraMap[4], '1951_ams_l952');
   assert.equal(eraMap[5], '1970_ams_l952');
   assert.equal(eraMap[6], '1989_era6_map');
   assert.equal(eraMap[7], 'present_osm');
 
-  // 2) MAP_URLS 15 entries, HTML #sel-map-layer 15 options, ROAD_KEY_BY_MAP 15->13, ROAD_SOURCE_LABEL_BY_MAP 15 entries, vectors.json 1:1
+  // 2) MAP_URLS 17 entries, HTML #sel-map-layer 17 options, ROAD_KEY_BY_MAP 17->14, ROAD_SOURCE_LABEL_BY_MAP 17 entries, vectors.json 1:1
   const urlMatch = appSrc.match(/const MAP_URLS = \{([\s\S]*?)\};/);
   assert.ok(urlMatch, 'MAP_URLS not found in viewer/js/app.js');
   const urlPairs = [...urlMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
-  assert.equal(urlPairs.length, 15, `Expected 15 entries in MAP_URLS, got ${urlPairs.length}`);
+  assert.equal(urlPairs.length, 17, `Expected 17 entries in MAP_URLS, got ${urlPairs.length}`);
   for (const [k, u] of urlPairs) {
-    assert.ok(u.endsWith('?v=2026-12-17-fix23'), `MAP_URLS[${k}] must use ?v=2026-12-17-fix23, got ${u}`);
+    assert.ok(u.endsWith('?v=2026-12-21-map2'), `MAP_URLS[${k}] must use ?v=2026-12-21-map2, got ${u}`);
   }
   assert.ok(appSrc.includes("assets/maps/overlay_contours.png?v=2026-12-16-v1044"), 'overlay_contours.png cache query must be v1044');
   const mapKeys = urlPairs.map((p) => p[0]);
@@ -1476,14 +1480,14 @@ function testMapStandardization15LayersAndLruCache() {
   const selMatch = htmlSrc.match(/<select id="sel-map-layer">([\s\S]*?)<\/select>/);
   assert.ok(selMatch, '#sel-map-layer not found in viewer/index.html');
   const optValues = [...selMatch[1].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(optValues.length, 15, `Expected 15 options in #sel-map-layer, got ${optValues.length}`);
+  assert.equal(optValues.length, 17, `Expected 17 options in #sel-map-layer, got ${optValues.length}`);
   assert.deepEqual([...optValues].sort(), [...mapKeys].sort(), '#sel-map-layer options must match MAP_URLS 1:1');
 
   const roadKeyMatch = appSrc.match(/const ROAD_KEY_BY_MAP = \{([\s\S]*?)\};/);
   const roadPairs = [...roadKeyMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const roadByMap = Object.fromEntries(roadPairs);
-  assert.equal(roadPairs.length, 15);
-  assert.equal(new Set(Object.values(roadByMap)).size, 13);
+  assert.equal(roadPairs.length, 17);
+  assert.equal(new Set(Object.values(roadByMap)).size, 14);
   assert.equal(roadByMap['1970_ams_l952'], 'map1968', '1970_ams_l952 must use Era 5 road layer (map1968)');
   assert.equal(roadByMap['1996_ortho'], 'era6', '1996_ortho must use Era 6 road layer (era6)');
   assert.deepEqual(Object.keys(roadByMap).sort(), [...mapKeys].sort(), 'ROAD_KEY_BY_MAP keys must match MAP_URLS 1:1');
@@ -1492,20 +1496,21 @@ function testMapStandardization15LayersAndLruCache() {
   assert.ok(labelSrcMatch, 'ROAD_SOURCE_LABEL_BY_MAP not found');
   const labelSrcPairs = [...labelSrcMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const labelByMap = Object.fromEntries(labelSrcPairs);
-  assert.equal(labelSrcPairs.length, 15, `Expected 15 entries in ROAD_SOURCE_LABEL_BY_MAP, got ${labelSrcPairs.length}`);
+  assert.equal(labelSrcPairs.length, 17, `Expected 17 entries in ROAD_SOURCE_LABEL_BY_MAP, got ${labelSrcPairs.length}`);
   assert.deepEqual(labelSrcPairs.map((p) => p[0]).sort(), [...mapKeys].sort(), 'ROAD_SOURCE_LABEL_BY_MAP keys must match MAP_URLS 1:1');
   assert.ok(labelByMap['1989_ortho'].includes('6기 도로'), `1989_ortho road label must state 6기 도로, got ${labelByMap['1989_ortho']}`);
   assert.ok(labelByMap['1996_ortho'].includes('6기 도로'), `1996_ortho road label must state 6기 도로, got ${labelByMap['1996_ortho']}`);
   assert.ok(labelByMap['2020_ortho'].includes('현대 도로'), `2020_ortho road label must state 현대 도로, got ${labelByMap['2020_ortho']}`);
 
-  // Verify vectors.json preserves all 35 existing keys + adds 16 new keys (total 51)
+  // Verify vectors.json preserves all 51 existing keys + adds 4 1936 backup keys (total 55)
   const expectedNewVectorKeys = [
     'roads1951', 'streams1951', 'trams1951', 'roadLabels1951',
+    'roads1936', 'streams1936', 'trams1936', 'roadLabels1936',
     'roadsEra6', 'streamsEra6', 'tramsEra6', 'roadLabelsEra6',
     'roadsOrtho1989', 'streamsOrtho1989', 'tramsOrtho1989', 'roadLabelsOrtho1989',
     'roadsOrtho2020', 'streamsOrtho2020', 'tramsOrtho2020', 'roadLabelsOrtho2020',
   ];
-  assert.equal(Object.keys(vec).length, 51, `Expected 51 total keys in vectors.json (35 original + 16 new), got ${Object.keys(vec).length}`);
+  assert.equal(Object.keys(vec).length, 55, `Expected 55 total keys in vectors.json, got ${Object.keys(vec).length}`);
   for (const k of expectedNewVectorKeys) {
     assert.ok(Array.isArray(vec[k]), `vectors.json missing array key ${k}`);
   }
@@ -1669,7 +1674,7 @@ function testMapStandardization15LayersAndLruCache() {
   assert.equal(uiHarness.hintEl.hidden, false);
   assert.ok(uiHarness.hintEl.textContent.includes('1951 AMS L952'));
 
-  console.log('PASS: 15 background maps, 8 unique era defaults, 15->13 road linkage, LRU cache(4) dispose(), calib-meta & era hints');
+  console.log('PASS: 17 background maps, 8 unique era defaults, 17->14 road linkage, LRU cache(4) dispose(), calib-meta & era hints');
 }
 
 function testMapStandardsCoverageGate() {
@@ -1861,7 +1866,7 @@ assert ms.ORTHO_MAX_BYTES == 2_000_000, ms.ORTHO_MAX_BYTES
 clean = write_fixture("clean")
 assert clean["ok"] is True and clean["issueCount"] == 0, clean
 
-bad_1936 = write_fixture("bad_1936", {"1936_parcel": {"canvasCoveragePct": 69.35, "coreCoveragePct": 99.88}})
+bad_1936 = write_fixture("bad_1936", {"1937_topo": {"canvasCoveragePct": 69.35, "coreCoveragePct": 99.88}})
 assert bad_1936["ok"] is False, bad_1936
 assert {"canvas_coverage_below_min", "core_coverage_below_min"}.issubset(bad_1936["byReason"].keys()), bad_1936
 
@@ -2087,7 +2092,7 @@ function testMap1972AerialAssetAndMetrics() {
   assert.ok(dims.width > 0 && dims.height > 0, `Invalid JPEG dimensions for map_1970_ams_l952.jpg: ${JSON.stringify(dims)}`);
 
   const mc = JSON.parse(fs.readFileSync(path.join(DATA, 'map_calibration_metrics.json'), 'utf8'));
-  assert.equal(mc.layerCount, 15, `Expected map_calibration_metrics.json layerCount=15, got ${mc.layerCount}`);
+  assert.equal(mc.layerCount, 17, `Expected map_calibration_metrics.json layerCount=17, got ${mc.layerCount}`);
   assert.equal(mc.eraDefaultMap?.['5'], '1970_ams_l952', `Expected eraDefaultMap[5]=1970_ams_l952, got ${mc.eraDefaultMap?.['5']}`);
   const rec = mc.layers?.['1970_ams_l952'];
   assert.ok(rec, 'map_calibration_metrics.json must include 1970_ams_l952');
@@ -2096,7 +2101,7 @@ function testMap1972AerialAssetAndMetrics() {
   assert.equal(rec.accuracyGrade, 'B', '1970_ams_l952 accuracyGrade must be B');
   assert.equal(rec.hasHospitalDrawn, true, '1970_ams_l952 hasHospitalDrawn must be true');
   assert.deepEqual(rec.outputSizePx, [dims.width, dims.height], `map_1970_ams_l952.jpg JPEG size ${dims.width}x${dims.height} != metrics ${JSON.stringify(rec.outputSizePx)}`);
-  console.log(`PASS: 1970_ams_l952 asset & metrics (${dims.width}x${dims.height}, layerCount=15, Era 5 primary)`);
+  console.log(`PASS: 1970_ams_l952 asset & metrics (${dims.width}x${dims.height}, layerCount=17, Era 5 primary)`);
 }
 
 function testClockVisibility1908Layer() {

@@ -914,6 +914,92 @@ def build_outer_1927(out_size=TEX_HIGH, save_outer_copy=True):
     return out_rgb
 
 
+def build_1937_topo():
+    """3기 기본 지도 map_1937_topo.jpg (3200x1760): 스탠퍼드 외방도 1937 京城其三(NW)+京城其一(NE) 강체 접합 + 2단계 정규화 TPS."""
+    out_w, out_h = TEX_STD
+    sp37 = get_map_gcp_specs()["1937_topo"]
+    du = float(sp37.get("mosaic_tie_du", 1650.40))
+    dv = float(sp37.get("mosaic_tie_dv", -0.40))
+    seam_u = int(sp37.get("mosaic_seam_u", 1847))
+
+    nw_path = find_source("stanford_1937_keijo3_nw_yeongeon_1to1.jpg")
+    ne_path = find_source("stanford_1937_keijo1_ne_yeongeon_1to1.jpg")
+    im_nw = Image.open(nw_path).convert("RGB")
+    im_ne = Image.open(ne_path).convert("RGB")
+
+    # 1단계: 물리 중복대 5점 강체 접합 (tie RMS = 0.74m, 절단선 seam_u=1847에서 6px 선형 블렌딩)
+    mw = int(math.ceil(im_ne.width + du)) + 2
+    mh = max(im_nw.height, im_ne.height) + 4
+    nw_arr = np.asarray(im_nw, dtype=np.float32)
+    ne_arr = np.asarray(im_ne, dtype=np.float32)
+
+    # Subpixel shift NE by (du, dv) via Pillow AFFINE onto full mosaic canvas
+    ne_shifted = im_ne.transform(
+        (mw, mh),
+        Image.Transform.AFFINE,
+        (1.0, 0.0, -du, 0.0, 1.0, -dv),
+        resample=Image.Resampling.BICUBIC,
+    )
+    mos = np.asarray(ne_shifted, dtype=np.float32).copy()
+    nw_pad = np.zeros_like(mos)
+    nw_pad[:im_nw.height, :im_nw.width, :] = nw_arr
+
+    # Left of seam_u - 3: 100% NW; Right of seam_u + 3: 100% NE; smooth 6px feather across physical overlap band
+    blend_half = 3
+    x_idx = np.arange(mw, dtype=np.float32)
+    w_nw = np.clip((seam_u + blend_half - x_idx) / float(2 * blend_half), 0.0, 1.0)[None, :, None]
+    valid_nw = (x_idx < im_nw.width)[None, :, None]
+    w_nw = np.where(valid_nw, w_nw, 0.0)
+    mos[:im_nw.height, :, :] = nw_pad[:im_nw.height, :, :] * w_nw + mos[:im_nw.height, :, :] * (1.0 - w_nw)
+    im_mosaic = Image.fromarray(np.clip(mos, 0, 255).astype(np.uint8), mode="RGB")
+
+    # 2단계: 8개 MAP_ANCHORS 전량 제외 비앵커 18점 정규화 TPS (reg=0.030)
+    gcps = sp37["gcps"]
+    chk = sp37.get("check_pts")
+    mode = sp37["mode"]
+    tps_reg = float(sp37["tps_reg"])
+    dst_pts = [xz_to_tex(x, z, w=out_w, h=out_h) for x, z, _, _, _ in gcps]
+    src_pts = [(u, v) for _, _, u, v, _ in gcps]
+    eval_fn, _, tps_model, _, _ = _fit_eval_fn(dst_pts, src_pts, mode=mode, tps_reg=tps_reg)
+
+    warped = warp_tps_mesh(im_mosaic, tps_model, out_w, out_h, gx=80, gy=44).convert("RGB")
+    out_path = os.path.join(OUT_MAPS, "map_1937_topo.jpg")
+    used_q, file_bytes = save_jpeg_under_limit(warped, out_path, max_bytes=2_000_000, preferred_qualities=(90, 89, 88))
+
+    metrics = compute_warp_metrics("1937_topo", gcps, mode=mode, tps_reg=tps_reg, check_pts=chk)
+    dx0, dy0 = xz_to_tex(0.0, 0.0, w=out_w, h=out_h)
+    dpm = out_w / W_M
+    u0, v0 = eval_fn(dx0, dy0)
+    ux, vx = eval_fn(dx0 + dpm, dy0)
+    uz, vz = eval_fn(dx0, dy0 + dpm)
+    native_ppm = round(math.sqrt(math.hypot(ux - u0, vx - v0) * math.hypot(uz - u0, vz - v0)), 4)
+
+    print(
+        f"[1937_topo]      {out_w}x{out_h} q={used_q} {file_bytes/1e6:.2f}MB | "
+        f"2-sheet rigid(du={du},dv={dv},seam={seam_u}) + TPS(reg={tps_reg}, {len(gcps)} non-anchor GCPs) | "
+        f"native={native_ppm}px/m | gcpRMS={metrics['gcpResidualRmsM']}m | "
+        f"intLOO={metrics['interiorLooRmsM']}m (max {metrics['interiorLooMaxM']}m) | "
+        f"8-anchor chkRMS={metrics['checkPointRmsM']}m"
+    )
+    for cp in metrics["checkPoints"]:
+        print(f"    CHK {cp['label']:24s}: {cp['errM']}m")
+    return {
+        "layerKey": "1937_topo",
+        "outputFile": "viewer/assets/maps/map_1937_topo.jpg",
+        "outputSize": [out_w, out_h],
+        "jpegQuality": used_q,
+        "fileBytes": file_bytes,
+        "nativePxPerM": native_ppm,
+        "mode": mode,
+        "tpsReg": tps_reg,
+        "gcpResidualRmsM": metrics["gcpResidualRmsM"],
+        "interiorLooRmsM": metrics["interiorLooRmsM"],
+        "interiorLooMaxM": metrics["interiorLooMaxM"],
+        "checkPointRmsM": metrics["checkPointRmsM"],
+        "checkPoints": metrics["checkPoints"],
+    }
+
+
 def build_1936_parcel(outer_1927_img=None):
     """37e40ce 안쪽 맞춤(build_warp) 위에 홍화문·함춘문 닮음 변환 조각 2개를 합성하고 바깥 1927 지형도를 깐다."""
     out_w, out_h = TEX_HIGH
@@ -1134,12 +1220,15 @@ def main():
             build_1913_cadastral(outer_bg_mode=args.outer_bg_1913)
         if "1916" in targets:
             build_1916_site()
+        if "1937" in targets:
+            build_1937_topo()
         if "1936" in targets:
             build_1936_parcel()
         return
 
     rep_1913 = build_1913_cadastral(outer_bg_mode=args.outer_bg_1913)
     rep_1916 = build_1916_site()
+    rep_1937 = build_1937_topo()
     rep_1936 = build_1936_parcel()
     rep_1927, rep_1914 = measure_auxiliary_candidates()
 

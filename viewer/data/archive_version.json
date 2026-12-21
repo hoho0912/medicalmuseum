@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.53판 (Edition 1.0.53 · Build 2026.12.19)",
-  "version": "1.0.53",
-  "editionCode": "DAU-3D-v1.0.53",
-  "releasedAt": "2026-12-19T14:27:30+09:00",
+  "edition": "제1.0.55판 (Edition 1.0.55 · Build 2026.12.21)",
+  "version": "1.0.55",
+  "editionCode": "DAU-3D-v1.0.55",
+  "releasedAt": "2026-12-21T11:33:50+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -20,11 +20,11 @@
       "6기 · 1978–2001 (서울대병원 현대화)",
       "7기 · 2004–현재 (현재 캠퍼스)"
     ],
-    "calibratedMaps": 15,
+    "calibratedMaps": 17,
     "mapMethods": {
       "similarity": 8,
       "perspective": 1,
-      "tps": 1,
+      "tps": 3,
       "vector_direct": 1,
       "geodetic_direct": 3,
       "osm_direct": 1
@@ -45,11 +45,33 @@
     "blenderGlbModelsMapped": 5670,
     "uniqueBlenderGlbFiles": 225,
     "calibratedPhotoPresets": 68,
-    "landmarks3dPoints": 127,
+    "landmarks3dPoints": 135,
     "excavationSurveyZones": 16,
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.55",
+      "edition": "제1.0.55판",
+      "date": "2026-12-21",
+      "highlights": [
+        "창경궁 전각 23동(홍화문·명정전·명정문·통명전·환경전·양화당·월근문 등)의 블렌더 원본·GLB를 넣음(12-20～12-21 hoho0912/기본레이어-추가작업 작업, 12-21 05:02 사용자 합격 기록 뒤 뷰어 설치분 포함). 모델 목록 blender/master_models.json 107→128, 모델이 가리키는 무늬 파일 34장",
+        "명정전·명정문을 0～5기 화면에도 보이게 함(building_years.csv의 keep 예외를 calc로), 창경궁 이름표가 두 번 뜨던 32건이 0건이 됨",
+        "내부 서버 scripts/serve_viewer.sh가 html·js·css·json을 no-store로 보내고 If-Modified-Since를 무시하게 함(다른 작업 폴더의 파일이 브라우저 캐시에 남던 일)",
+        "2～4기 정문 모델(daehan_main_gate_era24)은 고친 직후 검사에 걸려(3기 길 위 36%, 2기 시료병실과 95% 겹침) 이 판에 넣지 않음"
+      ]
+    },
+    {
+      "version": "1.0.54",
+      "edition": "제1.0.54판",
+      "date": "2026-12-21",
+      "highlights": [
+        "제1.0.52·1.0.53판(hoho0912/기본레이어-추가작업 가지에서만 만들어 GitHub 공개본으로 올렸던 판)을 원본 main에 합침. 공유 규칙 파일(CLAUDE.md·GEMINI.md·scripts/check_after_change.py)은 main 쪽 새 판을 씀",
+        "GitHub PR #1: 1기(1908) 시계탑 동·남·서 3면 가시범위 정보 레이어(2m 격자 352,000칸 · viewer/data/clock_visibility_1908.json · viewer/js/clock_visibility.js, 처음에는 꺼짐)와 GLB 404 뒤 다시 불러오기에 cache: 'reload'를 넣음",
+        "GitHub PR #2: 1기 지도에 장서각 RD04548(1908.4 창경궁급비원평면도)을 결합하고 단독 비교 레이어(1908_changgyeong)를 더함, 1기 창경궁 3D 길을 평면도 원로로 고침, 3기 기본 지도를 1937 1:10,000 경성지형도(1937_topo)로 바꾸고 3기 길을 그 지도에서 땀(1936_parcel은 비교 레이어), 3D 특징점 8점과 MAP_ANCHORS 8종, 창경궁 담장을 5단 담장으로 바꿈",
+        "GitHub PR #3: 보저 중령(1909～1910 대한의원 입원) 1차 자료군 23건과 도판 11장을 contents/boger_1909_1910/에 넣음(뷰어 콘텐츠 목록 manifest_combined.json에는 아직 넣지 않음)"
+      ]
+    },
     {
       "version": "1.0.53",
       "edition": "제1.0.53판",
@@ -587,5 +609,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.53.json"
+  "fileManifest": "data/archive_files_v1.0.55.json"
 }

@@ -16,3 +16,5 @@ scripts/blend_export.py
 scripts/model_swap.py
 scripts/check_glb_coplanar.py
 scripts/map_anchor_check.py
+scripts/measure_plan_corners.py
+블렌더_지시문_합격기준*.md

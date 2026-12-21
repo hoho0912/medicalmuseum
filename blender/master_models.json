@@ -2,7 +2,7 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 107,
+  "modelCount": 128,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
@@ -448,6 +448,14 @@
       "protectedInBatch": true,
       "glbSha256": "82fd11be74444325a53a2a80bde4f841e9cb945dc346af8a7ae1e690dad1597c"
     },
+    "r2264939": {
+      "blend": "blender/r2264939.blend",
+      "glb": "viewer/assets/models/r2264939.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "840f9a6efa12695ef97999c15425ed37044555799497bbcd73dd691fb432f089",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
     "snu_med_basic_w_1960s": {
       "blend": "blender/snu_med_basic_w_1960s.blend",
       "glb": "viewer/assets/models/snu_med_basic_w_1960s.glb",
@@ -493,12 +501,52 @@
       "protectedInBatch": true,
       "glbSha256": "c4488f7123f1e1b0affc7f9736b5134dedfaa4d39c4873ee3dad90041fae8d5b"
     },
+    "w1488534054": {
+      "blend": "blender/w1488534054.blend",
+      "glb": "viewer/assets/models/w1488534054.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "c12f70e774220b619c5b81c0c1ab4cbf6f19a8e8e1536c1c4e21be3406188ccf",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
     "w1556492614": {
       "blend": "blender/w1556492614.blend",
       "glb": "viewer/assets/models/w1556492614.glb",
       "originScript": "blender/build_modern_hospital.py",
       "protectedInBatch": true,
       "glbSha256": "dbcb3dd32e95c5d08116d756a1c9cb0c663ca7942265db091cd8aa4571bc2ab1"
+    },
+    "w170199402": {
+      "blend": "blender/w170199402.blend",
+      "glb": "viewer/assets/models/w170199402.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "44903d4969e3604fdd649cac08e78b59b0b5afbaba2ea36985c9c572978b2a7e",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
+    "w170199411": {
+      "blend": "blender/w170199411.blend",
+      "glb": "viewer/assets/models/w170199411.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "38ac54f1e4f9aff66eef67afe760d0b78681e65129a8bfdbf86d21ce83f1bd01",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
+    "w170199436": {
+      "blend": "blender/w170199436.blend",
+      "glb": "viewer/assets/models/w170199436.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "a8002a504c3613b4bc249d0e876e147b368d7cc6d496c72d730d33233c526050",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
+    "w301282738": {
+      "blend": "blender/w301282738.blend",
+      "glb": "viewer/assets/models/w301282738.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "5e7827d58274da749cb393e62664e3d646833a1f2e5f69aa0e2ed20d8a404d43",
+      "lastInstalledAt": "2026-12-20 18:12:09"
     },
     "w304259111": {
       "blend": "blender/w304259111.blend",
@@ -512,7 +560,16 @@
       "glb": "viewer/assets/models/w380863258.glb",
       "originScript": "blender/build_palaces.py",
       "protectedInBatch": true,
-      "glbSha256": "194d6f8dd7936fb6ac33de5d556601c0a9efd38d331931d3b5c01f030ef9f37c"
+      "glbSha256": "b83599fdd8110aa46a808d6bd59a3472dcfbcd61f00e1f411899b573ac3016e8",
+      "lastInstalledAt": "2026-12-21 05:00:05"
+    },
+    "w380863260": {
+      "blend": "blender/w380863260.blend",
+      "glb": "viewer/assets/models/w380863260.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "b5f208f523fca826f3c4bcdf8cdff387a0586b4e5e23393bd362ca92f443db04",
+      "lastInstalledAt": "2026-12-21 05:00:05"
     },
     "w380863263": {
       "blend": "blender/w380863263.blend",
@@ -521,12 +578,34 @@
       "protectedInBatch": true,
       "glbSha256": "93c07f1d9787e6615c1ca10a97f16cb00c7aa145adc6aaa4e6429e16cbe35a88"
     },
+    "w380863266": {
+      "blend": "blender/w380863266.blend",
+      "glb": "viewer/assets/models/w380863266.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "06b20402373fd3b8bd0f0ae13c86867a64ed3214eb3896dc30685f616b324e84"
+    },
     "w415939728": {
       "blend": "blender/w415939728.blend",
       "glb": "viewer/assets/models/w415939728.glb",
       "originScript": "blender/build_modern_hospital.py",
       "protectedInBatch": true,
       "glbSha256": "bc5dc266fe510e01f0e67011993ad3f4bd433618a87c2c0dd856f913565a9c1a"
+    },
+    "w612979929": {
+      "blend": "blender/w612979929.blend",
+      "glb": "viewer/assets/models/w612979929.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "f4e303209c31abddc9b3fb96b12980379ba22b11e93bfedfdf1918c95edc7c2d"
+    },
+    "w612979930": {
+      "blend": "blender/w612979930.blend",
+      "glb": "viewer/assets/models/w612979930.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "6ef87290b790a410cdbfe775295675fc41ae89137214d870db950b8bf3a15aec",
+      "lastInstalledAt": "2026-12-20 18:12:09"
     },
     "w613332355": {
       "blend": "blender/w613332355.blend",
@@ -540,7 +619,38 @@
       "glb": "viewer/assets/models/w613371838.glb",
       "originScript": "blender/build_palaces.py",
       "protectedInBatch": true,
-      "glbSha256": "930597d44fa1f1d9831840fb7278630105f6a7e83d92ff1154b92d8a6ec8a7a4"
+      "glbSha256": "5d2a91ab3fe3124bb1e56676dbaeb1fbf4d6a840e10f0314a2c42c7e708fedbb",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
+    "w613371843": {
+      "blend": "blender/w613371843.blend",
+      "glb": "viewer/assets/models/w613371843.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "47894e112091faf92e04ca47d74a7475ccdc37debbbe0ae91cfd7c1559db0d6b"
+    },
+    "w613392450": {
+      "blend": "blender/w613392450.blend",
+      "glb": "viewer/assets/models/w613392450.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "395509904b106c4a6ed89acf930841fd3e6892369743553154bd784b60ab5c5a"
+    },
+    "w613392451": {
+      "blend": "blender/w613392451.blend",
+      "glb": "viewer/assets/models/w613392451.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "e19814cd6e97a873e7fe87f2848f9bb963b4da0b1a3a000107e08760561d6f71",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
+    "w613392452": {
+      "blend": "blender/w613392452.blend",
+      "glb": "viewer/assets/models/w613392452.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "435587e54818a20177b803a598266387200ad580a9786a25552b5a46457de702",
+      "lastInstalledAt": "2026-12-20 18:12:09"
     },
     "w613392454": {
       "blend": "blender/w613392454.blend",
@@ -554,7 +664,8 @@
       "glb": "viewer/assets/models/w613392455.glb",
       "originScript": "blender/build_palaces_extra.py",
       "protectedInBatch": true,
-      "glbSha256": "3c6b8685a7b18e698eaf8ad6240cec15ed1b254e20cdd48b70fd124d48fbfce1"
+      "glbSha256": "e2dd671a3b83b4b591af44e0529815d34a322b8a21f46bc73769af61b933ceb3",
+      "lastInstalledAt": "2026-12-21 05:00:05"
     },
     "w750371347": {
       "blend": "blender/w750371347.blend",
@@ -570,6 +681,51 @@
       "protectedInBatch": true,
       "glbSha256": "45e78e4048bc7f8b220875628b3c452c8ad8c6ac1c54c194976ee38b49b2052b"
     },
+    "w788109479": {
+      "blend": "blender/w788109479.blend",
+      "glb": "viewer/assets/models/w788109479.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "821f7a31a6280cec04536e6b36453038367c2c79e0e77fd110e651763a589572",
+      "lastInstalledAt": "2026-12-20 18:12:09"
+    },
+    "w788109480": {
+      "blend": "blender/w788109480.blend",
+      "glb": "viewer/assets/models/w788109480.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "d215ccdff2406fe6d361324cf0b4e3053c093cb537d4a0b599ac43d3fdc5fc85"
+    },
+    "w788109482": {
+      "blend": "blender/w788109482.blend",
+      "glb": "viewer/assets/models/w788109482.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "6f18070775e280b4ba5ca03549cfc5ae8e54a5d7d39866f8f05f92f0c52bee7d"
+    },
+    "w788109483": {
+      "blend": "blender/w788109483.blend",
+      "glb": "viewer/assets/models/w788109483.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "e7e6a6a1f70f9ddbdff235130d8c700e96ff745e4094c2bf18f16b01d751b716"
+    },
+    "w788109486": {
+      "blend": "blender/w788109486.blend",
+      "glb": "viewer/assets/models/w788109486.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "fd3f4dd3cc606210cf585a4c7be958f557ec2df20d3315a50af094245b45523d",
+      "lastInstalledAt": "2026-12-21 05:00:05"
+    },
+    "w788109487": {
+      "blend": "blender/w788109487.blend",
+      "glb": "viewer/assets/models/w788109487.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "18b7452dfb3e16cbae8caf15348f92f4a89b9acb882ce5118d5f66e11cc24fd6",
+      "lastInstalledAt": "2026-12-21 05:00:05"
+    },
     "w788188054": {
       "blend": "blender/w788188054.blend",
       "glb": "viewer/assets/models/w788188054.glb",
@@ -584,33 +740,45 @@
       "protectedInBatch": true,
       "glbSha256": "1abe65e1d5738278c435192c9ece02ed03a1f4b496f0cdf10e1213db5d819d80"
     },
+    "w788188056": {
+      "blend": "blender/w788188056.blend",
+      "glb": "viewer/assets/models/w788188056.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "c16d1e7ca8f2af58e662c42a4db4b44a6b95855ba8dcc00e352a0cfad1e4f66e",
+      "lastInstalledAt": "2026-12-21 05:00:05"
+    },
     "w788189946": {
       "blend": "blender/w788189946.blend",
       "glb": "viewer/assets/models/w788189946.glb",
       "originScript": "blender/build_palaces_extra.py",
       "protectedInBatch": true,
-      "glbSha256": "8ea4fdf947cc4d52a7388e2d5a4b76db98c4fe8d367aa91bdc160f20e142993b"
+      "glbSha256": "999e30d1239e0c87808834a0a186f9af69c0566caf764c89f8fbb7b6e4965a4b",
+      "lastInstalledAt": "2026-12-21 05:00:05"
     },
     "w788189947": {
       "blend": "blender/w788189947.blend",
       "glb": "viewer/assets/models/w788189947.glb",
       "originScript": "blender/build_palaces_extra.py",
       "protectedInBatch": true,
-      "glbSha256": "a1258f5b55d03d88e70190be5d134dae2a60fea96a87d23e5c499882ac927f37"
+      "glbSha256": "5ba63a92c4879aa581e08b8770ec8a71a348c431fb14ba92cbe0fbfb0d06fcec",
+      "lastInstalledAt": "2026-12-21 05:00:05"
     },
     "w788189948": {
       "blend": "blender/w788189948.blend",
       "glb": "viewer/assets/models/w788189948.glb",
       "originScript": "blender/build_palaces_extra.py",
       "protectedInBatch": true,
-      "glbSha256": "d16402b6aff902f3a17ddc1603990b8de97c8459ee2d4f1779f38452f0147f25"
+      "glbSha256": "b1670b2f3efaf273ca94c7a83f6144c14e3b173487bb28e0b2f6c0ee3591919a",
+      "lastInstalledAt": "2026-12-21 05:00:05"
     },
     "w788189949": {
       "blend": "blender/w788189949.blend",
       "glb": "viewer/assets/models/w788189949.glb",
       "originScript": "blender/build_palaces_extra.py",
       "protectedInBatch": true,
-      "glbSha256": "77d72c49dc7346c80122fda078215fa5404ef71cc1f9e7387ec6dca75e322dbc"
+      "glbSha256": "01c476395cabc97966a8cf5ac309eb6b312c178bbd1120e70461754d60c0b828",
+      "lastInstalledAt": "2026-12-21 05:00:05"
     },
     "ward1_site": {
       "blend": "blender/ward1_site.blend",

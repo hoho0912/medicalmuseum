@@ -2454,6 +2454,39 @@ def check_photo_alignment():
         return {"ok": False, "issues": [{"reason": "check_crashed", "detail": r.stderr[-600:]}]}
 
 
+def check_criteria_crosscheck_record(criteria_file=None, record_file=None):
+    """블렌더 작업 공통 기준의 지금 판이 기록 파일 판 이력에 「다른 줄과 부딪치는지 본 것」 대조 기록을 갖는지 본다(기준 12절).
+    판을 올린 쪽이 같은 것을 정한 절들을 대조하지 않으면 그 판의 이력 행에 이 기록이 없고, 이 검사가 실패한다."""
+    import re as _re
+    crit = criteria_file or os.path.join(BASE, "블렌더_지시문_합격기준.md")
+    rec = record_file or os.path.join(BASE, "블렌더_지시문_합격기준-기록.md")
+    out = {"ok": True, "items": []}
+    if not (os.path.exists(crit) and os.path.exists(rec)):
+        return out
+    with open(crit, encoding="utf-8") as f:
+        first = f.readline()
+    m = _re.search(r"v(\d+\.\d+\.\d+)", first)
+    if not m:
+        out["ok"] = False
+        out["items"].append({"detail": "기준 문서 첫 줄에서 판 번호를 읽지 못함"})
+        return out
+    ver = m.group(1)
+    out["version"] = ver
+    row = None
+    with open(rec, encoding="utf-8") as f:
+        for line in f:
+            if line.lstrip().startswith(f"- v{ver} ("):
+                row = line
+                break
+    if row is None:
+        out["ok"] = False
+        out["items"].append({"version": ver, "detail": "기록 파일 판 이력에 지금 판의 행이 없음(기준 12절)"})
+    elif "부딪치는지 본" not in row:
+        out["ok"] = False
+        out["items"].append({"version": ver, "detail": "판 이력 행에 「다른 줄과 부딪치는지 본 것」 대조 기록이 없음(기준 12절)"})
+    return out
+
+
 def check_master_blend(master_file=None, root_dir=None, gitignore_file=None):
     """blender/master_models.json 의 각 모델에 원본(.blend) 파일이 존재하고,
     뷰어 GLB의 sha256이 목록에 기록된 마지막 내보내기 값과 일치하며,
@@ -2636,8 +2669,9 @@ def check_master_blend(master_file=None, root_dir=None, gitignore_file=None):
 
 # 시대 번호 → 뷰어가 그 시대 화면에 그리는 3D 길(viewer/js/app.js 의 시대별 기본 길과 같다)
 ROAD_KEY_BY_ERA = {0: "roadsEra0", 1: "roadsEra1", 2: "roadsEra2", 3: "roadsEra3", 4: "roads1951", 5: "roads1968", 6: "roadsEra6", 7: "roads"}
-ROAD_OVERLAP_FAIL = 0.5   # 평면의 절반 넘게 길 위면 실패
-ROAD_OVERLAP_LIST = 0.2   # 이 값부터 목록에 적는다
+ROAD_OVERLAP_FAIL = 0.5   # 기준선에 적힌 건물은 이 값 이상이면서 적힌 값보다 0.1 넘게 늘면 실패
+ROAD_OVERLAP_LIST = 0.2   # 이 값부터 목록에 적고, 기준선에 없는 건물은 이 값부터 실패
+BUILDING_OVERLAP_LIST = 0.2   # 같은 시대·같은 해에 보이는 두 건물 평면이 작은 쪽 평면의 이 비율부터 겹치면 목록에 적고, 기준선에 없으면 실패
 
 
 def _plan_on_road_fraction(plan, roads, step=0.5):
@@ -2687,7 +2721,9 @@ def check_building_on_road(buildings_file=None, vectors_file=None, baseline_file
     """배경(context)이 아닌 건물의 평면이 그 시대 3D 길 위에 놓였는지 본다
     (2026-12-19 사용자 말씀 — 1908 정문이 큰길 한가운데에 놓인 채 판정까지 간 일).
     지금 있는 겹침은 viewer/data/road_overlap_baseline.json 에 적혀 있고, 거기 없는 건물이
-    평면의 절반 넘게 길 위에 놓이거나 적힌 값보다 0.1 넘게 늘면 실패다. 기준선은 사용자 말씀으로만 고친다."""
+    평면의 20% 넘게 길 위에 놓이거나 적힌 건물이 적힌 값보다 0.1 넘게 늘면 실패다(2026-12-19 사용자 지적 —
+    폭이 좁은 정문·담은 길 한가운데를 가로질러도 평면의 절반을 넘지 않아 3기 정문이 36%로 통과한 일).
+    기준선은 사용자 말씀으로만 고친다."""
     b_file = buildings_file or os.path.join(BASE, "viewer/data/buildings.json")
     v_file = vectors_file or os.path.join(os.path.dirname(os.path.abspath(b_file)), "vectors.json")
     bl_file = baseline_file or os.path.join(os.path.dirname(os.path.abspath(b_file)), "road_overlap_baseline.json")
@@ -2715,10 +2751,144 @@ def check_building_on_road(buildings_file=None, vectors_file=None, baseline_file
             row = {"id": b["id"], "era": e, "fraction": round(frac, 2), "road": rid}
             listed.append(row)
             was = base.get((b["id"], e))
-            if (was is None and frac >= ROAD_OVERLAP_FAIL) or (was is not None and frac > was + 0.1 and frac >= ROAD_OVERLAP_FAIL):
+            if (was is None and frac >= ROAD_OVERLAP_LIST) or (was is not None and frac > was + 0.1 and frac >= ROAD_OVERLAP_FAIL):
                 items.append(dict(row, reason="plan_on_road", was=was,
                                   detail=f"평면의 {frac:.0%}가 {e}기 길({rid}) 위에 놓임"))
     return {"count": len(items), "items": items, "listed": listed, "baselineFile": os.path.relpath(bl_file, BASE) if os.path.exists(bl_file) else None}
+
+
+def _era_years(b, era):
+    """그 시대 화면에서 건물이 보이는 해의 범위. eraYearRange 가 없으면 시대 전체로 본다."""
+    rng = (b.get("eraYearRange") or {}).get(str(era))
+    if rng and len(rng) == 2:
+        return float(rng[0]), float(rng[1])
+    return float("-inf"), float("inf")
+
+
+def _point_in_plan(x, z, plan):
+    inside = False
+    m = len(plan)
+    for i in range(m):
+        ax, az = plan[i]; bx, bz = plan[(i + 1) % m]
+        if (az > z) != (bz > z) and x < (bx - ax) * (z - az) / (bz - az) + ax:
+            inside = not inside
+    return inside
+
+
+def _plan_overlap_fraction(small, large):
+    """작은 평면 안의 점(가로세로 30칸 격자, 최소 0.25 m) 가운데 큰 평면 안에도 든 점의 비율."""
+    sx = [q[0] for q in small]; sz = [q[1] for q in small]
+    step = max(0.25, min(max(sx) - min(sx), max(sz) - min(sz)) / 30.0)
+    n = hit = 0
+    x = min(sx) + step / 2
+    while x < max(sx):
+        z = min(sz) + step / 2
+        while z < max(sz):
+            if _point_in_plan(x, z, small):
+                n += 1
+                if _point_in_plan(x, z, large):
+                    hit += 1
+            z += step
+        x += step
+    return (hit / n) if n else 0.0
+
+
+def check_building_overlap(buildings_file=None, baseline_file=None):
+    """배경(context)이 아닌 두 건물이 같은 시대·같은 해의 화면에서 평면이 겹치는지 본다
+    (2026-12-19 사용자 지적 — 2기 정문이 남서측 시료병실 안에 95% 묻혀 화면에 안 보였는데 검사가 통과한 일.
+    기준 문서 5-1의 10번 「이웃」을 이 검사가 본다고 적혀 있었지만 건물끼리의 겹침은 보지 않았다).
+    지금 있는 겹침은 viewer/data/building_overlap_baseline.json 에 적혀 있고, 거기 없는 짝이
+    작은 쪽 평면의 20% 넘게 겹치거나 적힌 짝이 적힌 값보다 0.1 넘게 늘면 실패다. 기준선은 사용자 말씀으로만 고친다."""
+    b_file = buildings_file or os.path.join(BASE, "viewer/data/buildings.json")
+    bl_file = baseline_file or os.path.join(os.path.dirname(os.path.abspath(b_file)), "building_overlap_baseline.json")
+    try:
+        with open(b_file, encoding="utf-8") as f:
+            bs = json.load(f)
+    except (OSError, ValueError):
+        return {"count": 0, "skipped": "건물 자료를 읽지 못함", "items": [], "listed": []}
+    try:
+        with open(bl_file, encoding="utf-8") as f:
+            base = {(r["a"], r["b"], int(r["era"])): float(r["fraction"]) for r in json.load(f).get("items", [])}
+    except (OSError, ValueError, KeyError):
+        base = {}
+    rows = []
+    for b in bs:
+        plan = b.get("plan") or []
+        if b.get("category") == "context" or len(plan) < 3:
+            continue
+        xs = [q[0] for q in plan]; zs = [q[1] for q in plan]
+        rows.append((b, plan, (min(xs), max(xs), min(zs), max(zs)), (max(xs) - min(xs)) * (max(zs) - min(zs))))
+    listed, items = [], []
+    for i, (a, pa, ba, aa) in enumerate(rows):
+        for (c, pc, bc, ac) in rows[i + 1:]:
+            if ba[0] >= bc[1] or bc[0] >= ba[1] or ba[2] >= bc[3] or bc[2] >= ba[3]:
+                continue
+            eras = sorted(set(a.get("eras") or []) & set(c.get("eras") or []))
+            eras = [e for e in eras if _era_years(a, e)[0] <= _era_years(c, e)[1] and _era_years(c, e)[0] <= _era_years(a, e)[1]]
+            if not eras:
+                continue
+            small, large = (pa, pc) if aa <= ac else (pc, pa)
+            frac = _plan_overlap_fraction(small, large)
+            if frac < BUILDING_OVERLAP_LIST:
+                continue
+            ida, idc = sorted([a["id"], c["id"]])
+            for e in eras:
+                row = {"a": ida, "b": idc, "era": e, "fraction": round(frac, 2)}
+                listed.append(row)
+                was = base.get((ida, idc, e))
+                if was is None or frac > was + 0.1:
+                    items.append(dict(row, reason="plan_overlap", was=was,
+                                      detail=f"{e}기 화면에서 작은 쪽 평면의 {frac:.0%}가 다른 건물 평면과 겹침"))
+    return {"count": len(items), "items": items, "listed": listed, "baselineFile": os.path.relpath(bl_file, BASE) if os.path.exists(bl_file) else None}
+
+
+def _label_core(name):
+    """이름표 글자에서 괄호 안 한자·설명, 띄어쓰기, 앞의 궁 이름을 뺀 것. 같은 곳을 가리키는 이름표를 견주는 데 쓴다."""
+    import re
+    t = re.sub(r"\(.*?\)", "", str(name or ""))
+    t = re.sub(r"\s+", "", t)
+    return re.sub(r"^(창경궁|창경원)", "", t)
+
+
+def check_duplicate_labels(buildings_file=None, vectors_file=None, radius_m=120.0):
+    """같은 이름표가 같은 곳에 두 번 뜨는지 본다(2026-12-19 사용자 지적 — 홍화문 건물 이름표와
+    지명 이름표 「홍화문(弘化門)」이 한 화면에 함께 뜬 일).
+    ① 지명 이름표(vectors.json 의 roadLabels*)와 건물 이름표(배경 아닌 건물, noLabel 아님)가 같은 이름으로 radius_m 안에 있으면 실패,
+    ② 같은 시대에 보이는 두 건물이 같은 이름표로 radius_m 안에 있으면 실패."""
+    import math
+    b_file = buildings_file or os.path.join(BASE, "viewer/data/buildings.json")
+    v_file = vectors_file or os.path.join(os.path.dirname(os.path.abspath(b_file)), "vectors.json")
+    try:
+        with open(b_file, encoding="utf-8") as f:
+            bs = json.load(f)
+        with open(v_file, encoding="utf-8") as f:
+            vec = json.load(f)
+    except (OSError, ValueError):
+        return {"count": 0, "skipped": "건물 자료나 길 자료를 읽지 못함", "items": []}
+    lab = [b for b in bs if b.get("category") != "context" and not b.get("noLabel")
+           and not str(b.get("name", "")).startswith("주변 건물") and b.get("center")]
+    items = []
+    for key, arr in vec.items():
+        if "abel" not in key or not isinstance(arr, list):
+            continue
+        for r in arr:
+            core = _label_core(r.get("name"))
+            if not core or not r.get("pos"):
+                continue
+            for b in lab:
+                if _label_core(str(b["name"]).split(" (")[0]) == core and math.dist(r["pos"], b["center"]) < radius_m:
+                    items.append({"reason": "place_label_duplicates_building", "layer": key, "label": r.get("id"),
+                                  "text": r.get("name"), "building": b["id"], "detail": f"{key} 의 「{r.get('name')}」와 건물 「{b['name']}」 이름표가 {math.dist(r['pos'], b['center']):.0f} m 안에 함께 뜸"})
+    for i, a in enumerate(lab):
+        ca = _label_core(str(a["name"]).split(" (")[0])
+        for c in lab[i + 1:]:
+            if ca != _label_core(str(c["name"]).split(" (")[0]):
+                continue
+            eras = sorted(set(a.get("eras") or []) & set(c.get("eras") or []))
+            if eras and math.dist(a["center"], c["center"]) < radius_m:
+                items.append({"reason": "building_label_duplicate", "a": a["id"], "b": c["id"], "text": a["name"], "eras": eras,
+                              "detail": f"「{a['name']}」 이름표가 {eras}기 화면에 두 번 뜸({a['id']}, {c['id']})"})
+    return {"count": len(items), "items": items}
 
 
 
@@ -2842,6 +3012,16 @@ def run(
         out["buildingOnRoad"] = {"count": br["count"], "items": br["items"]}
         out["ok"] = False
 
+    bo = check_building_overlap(buildings_file=b_file)
+    if bo["count"] > 0:
+        out["buildingOverlap"] = {"count": bo["count"], "items": bo["items"]}
+        out["ok"] = False
+
+    dl = check_duplicate_labels(buildings_file=b_file)
+    if dl["count"] > 0:
+        out["duplicateLabels"] = {"count": dl["count"], "items": dl["items"]}
+        out["ok"] = False
+
     tc = check_terrain_criteria(terrain_file)
     if tc["flagged"]:
         out["terrainCriteria"] = {
@@ -2911,6 +3091,12 @@ def run(
     )
     out["masterBlend"] = mb
     if not mb["ok"]:
+        out["ok"] = False
+
+    # 공통 기준의 지금 판에 12절의 대조 기록(「다른 줄과 부딪치는지 본 것」)이 있는지(2026-12-20 사용자 말씀 「대조 의무 넣어」)
+    cc = check_criteria_crosscheck_record()
+    out["criteriaCrosscheck"] = cc
+    if not cc["ok"]:
         out["ok"] = False
 
     # 사진 정합 기록(scripts/photo_points/gate_record.json) — 정합점·특징점·땅·카메라를 고치고 정합 검사를 돌리지 않았거나

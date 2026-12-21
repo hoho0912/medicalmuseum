@@ -9,7 +9,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/1906_madeungsan/overlay.png",
-      "overlaySha256": "43c1d3446ff6558b399b1cc3fbec0f52ca1ac8453dccb3ba074461b5bcf147ab",
+      "overlaySha256": "4fb6f3874e18a56d8e3fcd99870c240a3405480d1f1aa3b607a6e3b0705ff233",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -105,43 +105,73 @@
           "offsetM": 3.247,
           "limitM": 6.0,
           "note": "1906 마등산실형도 원도 홍화문 북동각 요입 궁장 90도 꺾임(외각 1038.5,1441.5~내각 1011,1450 중점 1024.8,1445.8 기준 북측 반폭 -19.2px)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            498.0,
+            1620.0
+          ],
+          "worldPos": [
+            -355.5,
+            -35.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.72,
+          "dzM": 1.46,
+          "offsetM": 3.087,
+          "limitM": 5.0,
+          "note": "바깥 1907 최신경성전도 明政殿 서측 전각 사각 윤곽 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "1906년(0기)은 구 공업전습소 본관(1908) 준공 이전으로 미존재"
         }
       }
     },
     "1908_blueprint": {
       "mapFile": "viewer/assets/maps/map_1908_blueprint.jpg",
-      "mapSha256": "dc3d91f972b22fd2ae13288de5d746d712e9ade973c2deb8ba4ecac79157441c",
+      "mapSha256": "d313bc9d66b62b6b5cd4612675e31a7a499f123feb38c521d30b76271d8d2aa5",
       "imageSizePx": [
         6400,
         3520
       ],
       "overlayImage": "out/anchor_checks/1908_blueprint/overlay.png",
-      "overlaySha256": "29f92494172c80dd00c4f4be51ede9193b25a35397fd3f4efba28ade97d9a3ad",
+      "overlaySha256": "e258192806576e0eed7c5852cf29298c6337496d511c8dccec3ba7cda9476471",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
           "nameKo": "홍화문",
-          "status": "지도에 없음",
-          "absentKind": "그려지지 않음",
-          "readKind": "선 위의 점",
-          "reason": "바깥 1907 최신경성전도 弘化門 마당 동측 궁장(개울 서변) 직선 중앙(개별 문각 기호 없음)",
-          "on": "바깥 지형도",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
           "texPx": [
-            1024.0,
-            1580.0
+            1020.0,
+            1578.0
           ],
           "worldPos": [
-            -224.0,
-            -45.0
+            -225.0,
+            -45.5
           ],
           "expectedWorldPos": [
             -226.25,
             -46.29
           ],
-          "dxM": 2.25,
-          "dzM": 1.29,
-          "offsetM": 2.594,
-          "note": "바깥 1907 최신경성전도 弘化門 마당 동측 궁장(개울 서변) 직선 중앙(개별 문각 기호 없음)"
+          "dxM": 1.25,
+          "dzM": 0.79,
+          "offsetM": 1.479,
+          "limitM": 5.0,
+          "note": "1기 결합 장서각 RD04548 원도 弘化門 중심(1:1 크롭 확인)"
         },
         "daehan_main": {
           "buildingId": "daehan_main",
@@ -165,70 +195,270 @@
           "dzM": 0.05,
           "offsetM": 0.05,
           "limitM": 2.0,
-          "note": "1908 대한의원 배치도 원도 본관 외벽(서 1833·동 2014·북 1712~1713·남 1770~1771) 및 중앙 현관 축 기준 원점"
+          "note": "1908 대한의원 배치도 본관 중심(1:1 크롭 확인)"
         },
         "hamchunmun": {
           "buildingId": "hamchunmun",
           "nameKo": "영희전 신문·함춘문",
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
-          "reason": "바깥 1907 최신경성전도에 영희전·경모궁 외곽 담장만 그려져 있고 함춘문(영희전 신문) 개별 문각 기호가 없음"
+          "reason": "바깥 1907 최신경성전도에 영희전·경모궁 외곽 담장만 그려져 있고 함춘문 개별 문각 기호가 없음"
         },
         "seoninmun": {
           "buildingId": "w613371838",
           "nameKo": "창경궁 선인문",
-          "status": "지도에 없음",
-          "absentKind": "그려지지 않음",
-          "reason": "바깥 1907 최신경성전도에 창경궁 동측 궁장·개울 선만 있고 선인문 개별 문각 기호·주기가 없음"
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1148.0,
+            2036.0
+          ],
+          "worldPos": [
+            -193.0,
+            69.0
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 2.0,
+          "dzM": -0.39,
+          "offsetM": 2.038,
+          "limitM": 5.0,
+          "note": "1기 결합 장서각 RD04548 원도 宣仁門 중심(1:1 크롭 확인)"
         },
         "wolgeunmun": {
           "buildingId": "w613392455",
           "nameKo": "월근문",
-          "status": "지도에 없음",
-          "absentKind": "그려지지 않음",
-          "readKind": "선 위의 점",
-          "reason": "바깥 1907 최신경성전도에 문각 기호·궁장 개구부 없이 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류",
-          "on": "바깥 지형도",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
           "texPx": [
-            1062.0,
-            410.0
+            1056.0,
+            422.0
           ],
           "worldPos": [
-            -214.5,
-            -337.5
+            -216.0,
+            -334.5
           ],
           "expectedWorldPos": [
             -216.93,
             -334.3
           ],
-          "dxM": 2.43,
-          "dzM": -3.2,
-          "offsetM": 4.018,
-          "note": "바깥 1907 최신경성전도에 문각 기호·궁장 개구부 없이 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류"
+          "dxM": 0.93,
+          "dzM": -0.2,
+          "offsetM": 0.951,
+          "limitM": 5.0,
+          "note": "1기 결합 장서각 RD04548 원도 사선 궁장 월근문 사각 문각 중심(1:1 크롭 확인)"
         },
         "honghwamun_ne": {
           "buildingId": "w788189948",
           "nameKo": "창경궁 홍화문 북동각",
           "status": "맞음",
-          "readKind": "모서리·접속부",
-          "on": "바깥 지형도",
+          "readKind": "건물·문 기호",
+          "on": "원도",
           "texPx": [
-            1015.5,
-            1424.0
+            1028.0,
+            1408.0
           ],
           "worldPos": [
-            -226.125,
-            -84.0
+            -223.0,
+            -88.0
           ],
           "expectedWorldPos": [
             -222.8,
             -86.48
           ],
-          "dxM": -3.325,
-          "dzM": 2.48,
-          "offsetM": 4.148,
+          "dxM": -0.2,
+          "dzM": -1.52,
+          "offsetM": 1.533,
           "limitM": 5.0,
-          "note": "바깥 1907 최신경성전도 弘化門 북측 행각 중심선(북선 1410·남선 1438)과 동측 궁장(u=1015.5) T자 접속부"
+          "note": "1기 결합 장서각 RD04548 원도 홍화문 북십자각 중심(1:1 크롭 확인)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            490.0,
+            1614.0
+          ],
+          "worldPos": [
+            -357.5,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.72,
+          "dzM": -0.04,
+          "offsetM": 0.721,
+          "limitM": 5.0,
+          "note": "1기 결합 장서각 RD04548 원도 明政殿 본채 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "바깥 1907 최신경성전도에 1908년 준공 구 공업전습소 본관 건물 기호가 그려지지 않음"
+        }
+      }
+    },
+    "1908_changgyeong": {
+      "mapFile": "viewer/assets/maps/map_1908_changgyeong.jpg",
+      "mapSha256": "ca5cadf6420a4e42684c620d13954a98442692f67656c0dec70987e082fab243",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1908_changgyeong/overlay.png",
+      "overlaySha256": "a398da0c60a1dd7fe1fc4f4f781c1738a3922490921a2ceef38dc70a9605c221",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            510.0,
+            789.0
+          ],
+          "worldPos": [
+            -225.0,
+            -45.5
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 1.25,
+          "dzM": 0.79,
+          "offsetM": 1.479,
+          "limitM": 5.0,
+          "note": "장서각 RD04548 원도 弘化門 중심(1:1 크롭 확인)"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁·비원 단독 평면도(RD04548) 밖이며 바깥 1907 지형도에는 대한의원 본관 미건립"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁 평면도 밖이며 바깥 1907 지형도에 함춘문 문각 기호 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            574.0,
+            1018.0
+          ],
+          "worldPos": [
+            -193.0,
+            69.0
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 2.0,
+          "dzM": -0.39,
+          "offsetM": 2.038,
+          "limitM": 5.0,
+          "note": "장서각 RD04548 원도 宣仁門 중심(1:1 크롭 확인)"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            528.0,
+            211.0
+          ],
+          "worldPos": [
+            -216.0,
+            -334.5
+          ],
+          "expectedWorldPos": [
+            -216.93,
+            -334.3
+          ],
+          "dxM": 0.93,
+          "dzM": -0.2,
+          "offsetM": 0.951,
+          "limitM": 5.0,
+          "note": "장서각 RD04548 원도 월근문 문각 중심(1:1 크롭 확인)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            514.0,
+            704.0
+          ],
+          "worldPos": [
+            -223.0,
+            -88.0
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -0.2,
+          "dzM": -1.52,
+          "offsetM": 1.533,
+          "limitM": 5.0,
+          "note": "장서각 RD04548 원도 홍화문 북십자각 중심(1:1 크롭 확인)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            245.0,
+            807.0
+          ],
+          "worldPos": [
+            -357.5,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.72,
+          "dzM": -0.04,
+          "offsetM": 0.721,
+          "limitM": 5.0,
+          "note": "장서각 RD04548 원도 明政殿 본채 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁 평면도 밖이며 바깥 1907 지형도에 구 공업전습소 본관 건물 기호 없음"
         }
       }
     },
@@ -240,7 +470,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/1913_cadastral/overlay.png",
-      "overlaySha256": "94c0852922870e9e7817a03b0afd54a98f2d3742911ed2147f22d4f2f64e10fe",
+      "overlaySha256": "019410a17e59f67138ab98b37472e3666184989e52532d03f9c3ffcfa463c161",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -300,6 +530,54 @@
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
           "reason": "1913 지적원도 원도 영역(u>=855)은 필지·도로 경계만 측량한 도면으로 창경궁 홍화문 북동각 건물 기호·궁장 꺾임이 없음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            469.0,
+            1636.0
+          ],
+          "worldPos": [
+            -362.75,
+            -31.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.53,
+          "dzM": 5.46,
+          "offsetM": 7.095,
+          "limitM": 7.5,
+          "note": "바깥 1922 경성도 明政殿 본채 사각 빗금 중심(1:1 크롭 확인, 기존 미수정 1922 기준선 7.1m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            3354.0,
+            1718.0
+          ],
+          "worldPos": [
+            358.5,
+            -10.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 0.99,
+          "dzM": -15.97,
+          "offsetM": 16.001,
+          "limitM": 17.0,
+          "note": "바깥 1922 경성도 工業傳習所 본관 가로 빗금 중심(1:1 크롭 확인, 기존 미수정 1922 기준선 16.0m)"
         }
       }
     },
@@ -311,7 +589,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1916_site/overlay.png",
-      "overlaySha256": "f1b92cb42985bf2eda07f8642aa61a979176c5d0289a371111a14870716115fd",
+      "overlaySha256": "5eb94edd0216f3ff9060da0fc235f33ad3d8c5e7e5df7deef6d329eabb06b7cd",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -439,6 +717,54 @@
           "offsetM": 0.183,
           "limitM": 2.0,
           "note": "1916 부지평면도 홍화문 북측 요입 궁장 90도 꺾임(외각 522.0,715.5~내각 507.5,716.5 중점 514.75,716.0에서 3D 남벽→중심 벡터 -0.65,-8.76px 적용)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            234.5,
+            818.0
+          ],
+          "worldPos": [
+            -362.75,
+            -31.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.53,
+          "dzM": 5.46,
+          "offsetM": 7.095,
+          "limitM": 7.5,
+          "note": "바깥 1922 경성도 明政殿 본채 사각 빗금 중심(1:1 크롭 확인, 기존 미수정 1922 기준선 7.1m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1677.0,
+            859.0
+          ],
+          "worldPos": [
+            358.5,
+            -10.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 0.99,
+          "dzM": -15.97,
+          "offsetM": 16.001,
+          "limitM": 17.0,
+          "note": "바깥 1922 경성도 工業傳習所 본관 가로 빗금 중심(1:1 크롭 확인, 기존 미수정 1922 기준선 16.0m)"
         }
       }
     },
@@ -450,7 +776,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1922_topo/overlay.png",
-      "overlaySha256": "90a8104fb5e511a4fd2caca0089c8c6461325e213742068f4eb840794187bfb2",
+      "overlaySha256": "dc655188e91be4a1623d583dab99e2a53350ac7341462aae903443c2c184ee36",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -595,6 +921,258 @@
           "offsetM": 4.365,
           "limitM": 5.0,
           "note": "1922 경성도(2조각 닮음) 창경원 홍화문 북동각 사각 건물 기호 중심(u=502~518, v=692.5~706.5)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            234.5,
+            818.0
+          ],
+          "worldPos": [
+            -362.75,
+            -31.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.53,
+          "dzM": 5.46,
+          "offsetM": 7.095,
+          "limitM": 7.5,
+          "note": "1922 경성도 明政殿 본채 사각 빗금 중심(1:1 크롭 확인, 기존 미수정 기준선 7.1m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1677.0,
+            859.0
+          ],
+          "worldPos": [
+            358.5,
+            -10.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 0.99,
+          "dzM": -15.97,
+          "offsetM": 16.001,
+          "limitM": 17.0,
+          "note": "1922 경성도 工業傳習所 본관 가로 빗금 중심(1:1 크롭 확인, 기존 미수정 기준선 16.0m)"
+        }
+      }
+    },
+    "1937_topo": {
+      "mapFile": "viewer/assets/maps/map_1937_topo.jpg",
+      "mapSha256": "f9d9830e2de88e9c7c4251f30f842e54e89f2b81605adf0fdbad13412b8510f4",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1937_topo/overlay.png",
+      "overlaySha256": "ba0094ff4e51f29a3778503ce70d14e37ee29db2b607471fed48d589aaaf3284",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            516.0,
+            786.0
+          ],
+          "worldPos": [
+            -222.0,
+            -47.0
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 4.25,
+          "dzM": -0.71,
+          "offsetM": 4.309,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其三 홍화문 문각 중심(1:1 크롭 확인)"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            962.0,
+            876.0
+          ],
+          "worldPos": [
+            1.0,
+            -2.0
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 1.0,
+          "dzM": -2.0,
+          "offsetM": 2.236,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其三 大學病院 본관 중심(1:1 크롭 확인)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1133.0,
+            434.0
+          ],
+          "worldPos": [
+            86.5,
+            -223.0
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 5.43,
+          "dzM": 4.29,
+          "offsetM": 6.92,
+          "limitM": 7.5,
+          "note": "1937 스탠퍼드 외방도 京城其三 영희전 신문·함춘문 세로 문각 중심(1:1 크롭 확인, 원판 정전↔함춘문 11m 과장 인쇄 예외)"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            573.0,
+            1018.0
+          ],
+          "worldPos": [
+            -193.5,
+            69.0
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 1.5,
+          "dzM": -0.39,
+          "offsetM": 1.55,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其三 선인문 문각 중심(1:1 크롭 확인)"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            527.0,
+            212.0
+          ],
+          "worldPos": [
+            -216.5,
+            -334.0
+          ],
+          "expectedWorldPos": [
+            -216.93,
+            -334.3
+          ],
+          "dxM": 0.43,
+          "dzM": 0.3,
+          "offsetM": 0.524,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其三 월근문 사각 문각 중심(1:1 크롭 확인)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            520.0,
+            707.0
+          ],
+          "worldPos": [
+            -220.0,
+            -86.5
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 2.8,
+          "dzM": -0.02,
+          "offsetM": 2.8,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其三 홍화문 북십자각 중심(1:1 크롭 확인)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            241.0,
+            813.0
+          ],
+          "worldPos": [
+            -359.5,
+            -33.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -1.28,
+          "dzM": 2.96,
+          "offsetM": 3.225,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其三 明政殿 본채 사각 빗금 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1675.0,
+            887.0
+          ],
+          "worldPos": [
+            357.5,
+            3.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -0.01,
+          "dzM": -1.97,
+          "offsetM": 1.97,
+          "limitM": 5.0,
+          "note": "1937 스탠퍼드 외방도 京城其一 高等工業學校·구 공업전습소 본관 중심(1:1 크롭 확인)"
         }
       }
     },
@@ -606,7 +1184,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/1936_parcel/overlay.png",
-      "overlaySha256": "79bc8aebb4c7e616d7699806f5352b78c5b4f76df4d5999a1dbb5003f3248788",
+      "overlaySha256": "cac8cfcf8c384ff444d9cec83023837ca5071b587226641c6f8e51808d259b42",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -734,6 +1312,54 @@
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
           "reason": "1936 대경성정도 원도에 홍화문 북측 직선 궁장·도로 선만 표기되고 홍화문 북동각 건물 기호·궁장 꺾임이 그려지지 않음(crop_honghwamun_ne.png 확인)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            497.0,
+            1598.0
+          ],
+          "worldPos": [
+            -355.75,
+            -40.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.47,
+          "dzM": -4.04,
+          "offsetM": 4.735,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 제5호 明政殿 빗금 사각형 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            3352.0,
+            1786.0
+          ],
+          "worldPos": [
+            358.0,
+            6.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 0.49,
+          "dzM": 1.03,
+          "offsetM": 1.141,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 제5호 高等工業學校 본관 빗금 중심(1:1 크롭 확인)"
         }
       }
     },
@@ -745,7 +1371,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1946_ams/overlay.png",
-      "overlaySha256": "ec0a85afbb20c2fe2573a002cfa84998b152a4155d23444f4e5d66bd59f57bd6",
+      "overlaySha256": "6d435e1b22c376a8509494724da07d3053e2aae026cc4028eb4b55f074dc6830",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -822,6 +1448,54 @@
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
           "reason": "1946 AMS L951(1:12,500) 원도에 창경원 동측 직선 담장 선과 Myongjongjon 문자만 있고 홍화문 북동각 건물 기호·궁장 꺾임이 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            248.0,
+            820.0
+          ],
+          "worldPos": [
+            -356.0,
+            -30.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.22,
+          "dzM": 6.46,
+          "offsetM": 6.831,
+          "limitM": 7.5,
+          "note": "1946 AMS L951 명정전 사각 블록 중심(1:1 크롭 확인, 북반부 검은 격자선 중첩, 기존 기준선 6.8m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1678.0,
+            854.0
+          ],
+          "worldPos": [
+            359.0,
+            -13.0
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 1.49,
+          "dzM": -18.47,
+          "offsetM": 18.53,
+          "limitM": 19.0,
+          "note": "1946 AMS L951 구 공업전습소 가로 본관 중심(1:1 크롭 확인, 기존 기준선 18.5m)"
         }
       }
     },
@@ -833,7 +1507,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1951_ams_l952/overlay.png",
-      "overlaySha256": "0d74f98e43db24a65b9ee92edd3af555426f96d81d54a0a00f7408a9c2903396",
+      "overlaySha256": "b6c96d41f21cd2aa36a20556db3ec854d8f88a95f3c90e7311c9cd7a5a99655d",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -910,6 +1584,37 @@
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
           "reason": "1951 AMS L952(1:12,500)에는 홍화문과 창경궁로·전차선만 표기되고 홍화문 북동각 건물 기호가 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            237.0,
+            814.5
+          ],
+          "worldPos": [
+            -361.5,
+            -32.75
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -3.28,
+          "dzM": 3.71,
+          "offsetM": 4.952,
+          "limitM": 5.0,
+          "note": "1951 AMS L952 명정전 사각 블록 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1951 AMS L952 1:12,500에서 구 공업전습소 가로 본관이 좌우 대형 교사 사이 마당 띠로 약식화·생략되어 독립 건물 중심 판독 불가"
         }
       }
     },
@@ -921,7 +1626,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1968_seoul/overlay.png",
-      "overlaySha256": "2cb1be36c2c6242308882cae500917d747768ce190356bd6a6ebfff0aa6cf46f",
+      "overlaySha256": "c1f4a17eb6053f5b44b0f2a5cdd2d7878331380da698c844b3a7ae4ee63480a3",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -981,6 +1686,37 @@
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
           "reason": "1968 최신서울특별시가도에는 직선 도로·하천 선만 표기되고 홍화문 북동각 건물 기호나 궁장 꺾임 모서리가 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            280.0,
+            820.0
+          ],
+          "worldPos": [
+            -340.0,
+            -30.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 18.22,
+          "dzM": 6.46,
+          "offsetM": 19.331,
+          "limitM": 20.0,
+          "note": "1968 최신서울특별시가도 창경원 명정전 사각 기호 중심(1:1 크롭 확인, 기존 fallback 동편위 기준선 19.3m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 상업 시가도에서 中央工業研究所 글자와 세로 약식 막대만 표기되어 구 공업전습소 가로 본관 기호가 그려지지 않음"
         }
       }
     },
@@ -992,7 +1728,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1970_ams_l952/overlay.png",
-      "overlaySha256": "fce28fb5a7c9bb4e55d073c1f1f4532868720cef3ec1eb67e4e93b308627d5bd",
+      "overlaySha256": "6e0364ae3e947cf1abb812fe799364d795834a8d9407d23a61b9467b5c5379a6",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1052,6 +1788,54 @@
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
           "reason": "1970년대 AMS L952(1:20,000) 1:1 크롭(out/anchor_checks/1970_ams_l952/crop_honghwamun_ne.png)에 창경궁로 적색 도로·전차선과 평행한 직선 궁장 선만 표기되고 홍화문 북동각 건물 기호나 궁장 꺾임 모서리가 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            219.0,
+            818.0
+          ],
+          "worldPos": [
+            -370.5,
+            -31.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -12.28,
+          "dzM": 5.46,
+          "offsetM": 13.439,
+          "limitM": 14.0,
+          "note": "1970 AMS L952 1:20,000 명정전 검정 사각 기호 중심(1:1 크롭 확인, 기존 서편위 기준선 13.4m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1685.0,
+            890.0
+          ],
+          "worldPos": [
+            362.5,
+            5.0
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 4.99,
+          "dzM": -0.47,
+          "offsetM": 5.012,
+          "limitM": 5.5,
+          "note": "1970 AMS L952 1:20,000 구 공업전습소 가로 본관 기호 중심(1:1 크롭 확인, 기존 기준선 5.01m)"
         }
       }
     },
@@ -1063,7 +1847,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/1989_era6_map/overlay.png",
-      "overlaySha256": "827b0af9554d0c21bdb288adc03ab6a9fb35027b9e4b977a6ec608ccc7c41e0a",
+      "overlaySha256": "677e0ace95c61005e03d303ba65cf0ca687133c9c6211b75ce50b6ee797259af",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1203,6 +1987,54 @@
           "offsetM": 0.005,
           "limitM": 2.0,
           "note": "1989 6기 전용 디지털 지도 창경궁 홍화문 북동각 벡터 건물 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            487.1,
+            1614.2
+          ],
+          "worldPos": [
+            -358.225,
+            -36.45
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.005,
+          "dzM": 0.01,
+          "offsetM": 0.011,
+          "limitM": 2.0,
+          "note": "6기 전용 디지털 지도 명정전 벡터 평면 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            3350.0,
+            1781.9
+          ],
+          "worldPos": [
+            357.5,
+            5.475
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -0.01,
+          "dzM": 0.005,
+          "offsetM": 0.011,
+          "limitM": 2.0,
+          "note": "6기 전용 디지털 지도 구 공업전습소 본관 벡터 평면 중심(1:1 크롭 확인)"
         }
       }
     },
@@ -1214,7 +2046,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1989_ortho/overlay.png",
-      "overlaySha256": "245f3ad8a04e9d18095f83cde827671a0f9996a5e565c2efdbc662f7aed951c1",
+      "overlaySha256": "ee82be06c336f7569146904c4d2f21b311752e96bc324bd2101f2cc5cfb3e29a",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1354,6 +2186,54 @@
           "offsetM": 0.45,
           "limitM": 2.0,
           "note": "1989 정사영상 창경궁 홍화문 북동각 모서리 지붕 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            243.5,
+            807.0
+          ],
+          "worldPos": [
+            -358.25,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.03,
+          "dzM": -0.04,
+          "offsetM": 0.05,
+          "limitM": 2.0,
+          "note": "1989 정사영상 명정전 지붕 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1674.0,
+            887.0
+          ],
+          "worldPos": [
+            357.0,
+            3.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -0.51,
+          "dzM": -1.97,
+          "offsetM": 2.035,
+          "limitM": 2.5,
+          "note": "1989 정사영상 구 공업전습소 본관 지반·벽체 기준 중심(지붕 북편위 기복 변위 기준선 2.04m, 1:1 크롭 확인)"
         }
       }
     },
@@ -1365,7 +2245,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/1996_ortho/overlay.png",
-      "overlaySha256": "c7e52b671788f4f556d3c687d7abc8c76183eb5d2a197b45dd8af22aba1a2e06",
+      "overlaySha256": "b3b13f29d10ae59bf7bdaad5339cd48f5fe3ac27801d94c83bb8ad5586b92fd9",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1505,6 +2385,54 @@
           "offsetM": 0.201,
           "limitM": 2.0,
           "note": "1996 정사영상 창경궁 홍화문 북동각 모서리 지붕 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            244.5,
+            806.0
+          ],
+          "worldPos": [
+            -357.75,
+            -37.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.47,
+          "dzM": -0.54,
+          "offsetM": 0.716,
+          "limitM": 2.0,
+          "note": "1996 정사영상 명정전 지붕 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1674.0,
+            887.0
+          ],
+          "worldPos": [
+            357.0,
+            3.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -0.51,
+          "dzM": -1.97,
+          "offsetM": 2.035,
+          "limitM": 2.5,
+          "note": "1996 정사영상 구 공업전습소 본관 지반·벽체 기준 중심(지붕 기복 변위 기준선 2.04m, 1:1 크롭 확인)"
         }
       }
     },
@@ -1516,7 +2444,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/present_osm/overlay.png",
-      "overlaySha256": "fb7903d11baaf5cd4515dfa06fd818823db24c472b73caaf21211637a9c218d1",
+      "overlaySha256": "865c811ab1dc386897dbbdd064fc87d05a391fe6b6c566279e8f91efadde8834",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1656,6 +2584,54 @@
           "offsetM": 0.005,
           "limitM": 2.0,
           "note": "2023 현대 디지털 지도 창경궁 홍화문 북동각 벡터 건물 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            487.1,
+            1614.2
+          ],
+          "worldPos": [
+            -358.225,
+            -36.45
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.005,
+          "dzM": 0.01,
+          "offsetM": 0.011,
+          "limitM": 2.0,
+          "note": "2023 현대 디지털 지도 명정전 벡터 평면 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            3350.0,
+            1781.9
+          ],
+          "worldPos": [
+            357.5,
+            5.475
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -0.01,
+          "dzM": 0.005,
+          "offsetM": 0.011,
+          "limitM": 2.0,
+          "note": "2023 현대 디지털 지도 구 공업전습소 본관 벡터 평면 중심(1:1 크롭 확인)"
         }
       }
     },
@@ -1667,7 +2643,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/2020_ortho/overlay.png",
-      "overlaySha256": "794a6dfbb33a3b17b9f15d6c2b24e94c3eb6463b4ebbb46d66f3382d8ad1add2",
+      "overlaySha256": "60f77ae9df7b62072a2b7da3bc515857ef7eedbfc984f0c7de9c139efada5cdc",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1807,6 +2783,54 @@
           "offsetM": 0.235,
           "limitM": 2.0,
           "note": "2020 정사영상 창경궁 홍화문 북동각 기와 지붕 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            243.5,
+            807.0
+          ],
+          "worldPos": [
+            -358.25,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.03,
+          "dzM": -0.04,
+          "offsetM": 0.05,
+          "limitM": 2.0,
+          "note": "2020 정사영상 명정전 지붕 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1674.0,
+            888.0
+          ],
+          "worldPos": [
+            357.0,
+            4.0
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -0.51,
+          "dzM": -1.47,
+          "offsetM": 1.556,
+          "limitM": 2.0,
+          "note": "2020 정사영상 구 공업전습소 본관 지반·남벽 기준 중심(지붕 북편위 기복 변위 감안, 1:1 크롭 확인)"
         }
       }
     },
@@ -1818,7 +2842,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/outer_1907_keijo_10k_affine_outer/overlay.png",
-      "overlaySha256": "54fa1d2e6d605ed95ddf3469c806871a0bdd1d15bcb03d79be1e517928e1e814",
+      "overlaySha256": "af371f7298b8bfa82278ef7bbc5f0c8a36c9583b79496786b54ae0f80eabd7d7",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -1914,6 +2938,37 @@
           "offsetM": 4.148,
           "limitM": 5.0,
           "note": "1907 최신경성전도 弘化門 북측 행각 중심선(북선 1410·남선 1438)과 동측 궁장(u=1015.5) T자 접속부"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            498.0,
+            1620.0
+          ],
+          "worldPos": [
+            -355.5,
+            -35.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.72,
+          "dzM": 1.46,
+          "offsetM": 3.087,
+          "limitM": 5.0,
+          "note": "1907 최신경성전도 明政殿 서측 전각 사각 윤곽 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "0기 바깥 지형도 기준 구 공업전습소 본관(1908) 준공 이전"
         }
       }
     },
@@ -1925,7 +2980,7 @@
         1760
       ],
       "overlayImage": "out/anchor_checks/outer_map_1922_topo_outer/overlay.png",
-      "overlaySha256": "7017a3273d278d7d728aa18dbf041ca50920999fecc95c116aa17a1f6f486a28",
+      "overlaySha256": "05ae44a0f47dd36b5c693b40a6839fee0b8bbd6d2f1d74b313b6c8a10b701d05",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -2070,6 +3125,54 @@
           "offsetM": 4.365,
           "limitM": 5.0,
           "note": "1922 경성도(2조각 닮음) 단독 바깥 그림 홍화문 북동각 사각 건물 기호 중심(u=502~518, v=692.5~706.5)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            234.5,
+            818.0
+          ],
+          "worldPos": [
+            -362.75,
+            -31.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.53,
+          "dzM": 5.46,
+          "offsetM": 7.095,
+          "limitM": 7.5,
+          "note": "1922 경성도 明政殿 본채 사각 빗금 중심(1:1 크롭 확인, 기존 미수정 기준선 7.1m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1677.0,
+            859.0
+          ],
+          "worldPos": [
+            358.5,
+            -10.5
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": 0.99,
+          "dzM": -15.97,
+          "offsetM": 16.001,
+          "limitM": 17.0,
+          "note": "1922 경성도 工業傳習所 본관 가로 빗금 중심(1:1 크롭 확인, 기존 미수정 기준선 16.0m)"
         }
       }
     },
@@ -2081,7 +3184,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/outer_1927_daehakro_7500_similarity_outer_6400x3520/overlay.png",
-      "overlaySha256": "a90e2011d0331970e285f88174b912c222e909403a907dd27dc23929fb6f376b",
+      "overlaySha256": "f125e00da0a13ead164ad84e8ad6f828619545f7cc4727cff79873701025e94b",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -2226,6 +3329,54 @@
           "offsetM": 3.041,
           "limitM": 5.0,
           "note": "1927 바깥 지형도(창경궁 동측 조각 분할 재제작) 창경원 홍화문 북동각 흑색 사각 건물 기호 중심(u=1004~1034, v=1390~1424; 가중중심)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            476.0,
+            1627.0
+          ],
+          "worldPos": [
+            -361.0,
+            -33.25
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -2.78,
+          "dzM": 3.21,
+          "offsetM": 4.246,
+          "limitM": 5.0,
+          "note": "1927 지형도 明政殿 서측 검정 사각 건물 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            3332.0,
+            1776.0
+          ],
+          "worldPos": [
+            353.0,
+            4.0
+          ],
+          "expectedWorldPos": [
+            357.51,
+            5.47
+          ],
+          "dxM": -4.51,
+          "dzM": -1.47,
+          "offsetM": 4.744,
+          "limitM": 5.0,
+          "note": "1927 지형도 工業傳習所·高等工業學校 가로 본관 중심(1:1 크롭 확인)"
         }
       }
     }

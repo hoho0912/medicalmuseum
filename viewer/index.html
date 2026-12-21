@@ -283,17 +283,19 @@
         <select id="sel-map-layer">
           <optgroup label="기본 지도">
             <option value="1906_madeungsan">1906 마등산실형도 · 장서각 RD04549 — 0기</option>
-            <option value="1908_blueprint" selected>1908 대한의원 배치도 원도 — 1기</option>
+            <option value="1908_blueprint" selected>1908 대한의원 배치도 원도(창경궁 RD04548 결합) — 1기</option>
             <option value="1913_cadastral">1913 연건·원남·동숭 지적원도 12도엽 — 2기 전기</option>
             <option value="1922_topo">1922 조선총독부 경성도 — 2기 후기</option>
-            <option value="1936_parcel">1936 대경성정도 제5·4·2호 — 3기</option>
+            <option value="1937_topo">1937 조선총독부 1:10,000 경성지형도 — 3기</option>
             <option value="1951_ams_l952">1951 미 육군지도국 AMS L952 서울북부도 — 4기</option>
             <option value="1970_ams_l952">1970년대 미군 서울 시가도 — 5기</option>
             <option value="1989_era6_map">1989–1996 기준 6기 전용 디지털 지도 — 6기</option>
             <option value="present_osm">2023 현대 디지털 지도 · NGII 1:5,000 + OSM — 7기</option>
           </optgroup>
           <optgroup label="비교 지도">
+            <option value="1908_changgyeong">1908 창경궁급비원평면도 · 장서각 RD04548 (0·1기 비교)</option>
             <option value="1916_site">1916 총독부의원 부지평면도</option>
+            <option value="1936_parcel">1936 대경성정도 제5·4·2호 (3기 지번 비교)</option>
             <option value="1946_ams">1946 미 육군지도국 AMS L951 프린스턴판</option>
             <option value="1968_seoul">1968 최신서울특별시가도</option>
             <option value="1989_ortho">1989 서울시 항공 정사영상</option>
@@ -305,7 +307,7 @@
       <details class="more" id="map-usage-wrap" open>
         <summary>시대별로 쓴 지도</summary>
         <div id="map-usage" class="map-usage"></div>
-        <p class="pnp-range-note">0～3기의 기본 지도는 병원 구역만 그린 도면이어서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았습니다. 그래서 바깥 지도가 여러 시대에 같이 쓰입니다. 줄을 누르면 그 지도로 바뀝니다.</p>
+        <p class="pnp-range-note">0～2기의 기본 지도는 병원·창경궁 구역 부분도여서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았습니다(3기 기본 지도 1937 경성지형도는 전체 구역을 덮습니다). 그래서 바깥 지도가 여러 시대에 같이 쓰입니다. 줄을 누르면 그 지도로 바뀝니다.</p>
       </details>
       <div class="sub-head">지도에 보일 것</div>
       <div class="toggle-grid">

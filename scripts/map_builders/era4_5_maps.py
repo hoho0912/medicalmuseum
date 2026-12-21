@@ -35,11 +35,17 @@ TEX_W, TEX_H = 3200, 1760  # Standard 2.00 px/m over 1600m x 880m
 
 
 def resolve_era4_source(filename):
-    for d in (PROMOTED_DIR, STAGING_DIR):
+    for d in (
+        PROMOTED_DIR,
+        STAGING_DIR,
+        os.path.join(MAIN_REPO_FALLBACK, "sources", "external_maps", "era45_20261216", "files"),
+        os.path.join(MAIN_REPO_FALLBACK, "sources", "external_staging", "era45_maps_20261216"),
+        os.path.join(MAIN_REPO_FALLBACK, "자료정리_20261210", "03_지도_항공사진"),
+    ):
         p = os.path.join(d, filename)
         if os.path.exists(p):
             return p
-    raise FileNotFoundError(f"4기 원도 파일을 찾을 수 없음: {filename}")
+    return os.path.join(PROMOTED_DIR, filename)
 
 
 def measure_coverage_pct(src_size, gcps, mode, tps_reg=0.0):

@@ -186,8 +186,12 @@ export function createExplorer(api) {
       ['photos', '옛 사진', api.presets().filter((p) => api.presetEra(p) === era).length, '장'],
       ['excavation', '발굴조사', (api.excavationZones || []).length, '곳'],
     ];
+    const era1ClockBtn = (era === 1 || state.mapLayer === '1908_blueprint') && api.hasClockVisibility?.()
+      ? `<button type="button" class="era-summary-layer-btn${state.showClockVisibility ? ' active' : ''}" data-toggle-clock-vis aria-pressed="${Boolean(state.showClockVisibility)}" title="1908년 대한의원 시계탑 3면(동·남·서) 가시범위 계산 레이어를 지도에 켜거나 끕니다">시계탑 가시범위 <strong>${state.showClockVisibility ? '켜짐' : '보기'}</strong></button>`
+      : '';
     el.innerHTML = `<span class="era-summary-title">${era}기에 있는 자료</span>`
-      + counts.map(([tab, name, n, unit]) => `<button type="button" data-go-tab="${tab}"${n ? '' : ' disabled'}>${name} <strong>${n}${unit}</strong></button>`).join('');
+      + counts.map(([tab, name, n, unit]) => `<button type="button" data-go-tab="${tab}"${n ? '' : ' disabled'}>${name} <strong>${n}${unit}</strong></button>`).join('')
+      + era1ClockBtn;
   }
 
   // ---------- 지나온 화면: 뒤로 가기와 처음 화면 ----------
@@ -232,6 +236,7 @@ export function createExplorer(api) {
     trail = [];
     api.leavePhoto();
     api.clearSelection();
+    api.setClockVisibility?.(false);
     openDrawer(null);
     if (isListOpen()) closeList();
     $('inp-bldg-search').value = '';
@@ -507,7 +512,15 @@ export function createExplorer(api) {
     $('chk-photos-onmap').addEventListener('change', (e) => { keepLayer(); api.setPhotoMarkers(e.target.checked); });
     $('btn-toggle-excavation').addEventListener('click', keepLayer);
     $('panel-left').addEventListener('click', onPick);
-    $('era-summary').addEventListener('click', (e) => { const b = e.target.closest('[data-go-tab]'); if (b) openList(b.dataset.goTab); });
+    $('era-summary').addEventListener('click', (e) => {
+      const clk = e.target.closest('[data-toggle-clock-vis]');
+      if (clk) {
+        api.toggleClockVisibility?.();
+        return;
+      }
+      const b = e.target.closest('[data-go-tab]');
+      if (b) openList(b.dataset.goTab);
+    });
     $('btn-home').addEventListener('click', home);
     $('map-usage').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-map]'); if (tr) api.setMapLayer(tr.dataset.map); });
     $('page-version').addEventListener('click', () => openDrawer('help'));

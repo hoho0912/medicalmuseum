@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.57",
-  "version": "1.0.57",
-  "generatedAt": "2026-12-23T08:43:09+09:00",
+  "editionCode": "DAU-3D-v1.0.58",
+  "version": "1.0.58",
+  "generatedAt": "2026-12-23T08:55:24+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
   "fileCount": 838,
-  "totalBytes": 280821706,
+  "totalBytes": 280824675,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -193,8 +193,8 @@
     },
     {
       "path": "scripts/build_reports_data.py",
-      "bytes": 33821,
-      "sha256": "ba3fdf500e92b87642bb860145c3c03a222021bf188e8382f398c05a75536689"
+      "bytes": 36909,
+      "sha256": "a2be1db2b8c9016ed53b06efb9d3035d89759dc3ea97464cfbc08c36ac6d456e"
     },
     {
       "path": "scripts/build_terrain_periods.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 80337,
-      "sha256": "142925ecb72f1d28d0498c68a394a9df888d06d2a642f431ddb8139f15fa846c"
+      "bytes": 80972,
+      "sha256": "84ffb76e64e910918098b78c334eac82bf5b07a53314f972c3b936b2e3ce01ed"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -238,8 +238,8 @@
     },
     {
       "path": "scripts/contents_text_fixes.json",
-      "bytes": 6754,
-      "sha256": "534871d45bf93244280c7431773bac53bd891cdac2f6764e47fe634a9d6a6ff7"
+      "bytes": 7083,
+      "sha256": "f5b278317025de3ec8bba6059d813559362b5db139444f325521b1f85dd9b604"
     },
     {
       "path": "scripts/glb_mesh_snap_helper.cjs",
@@ -368,8 +368,8 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 147384,
-      "sha256": "18e0571783ffe504afcd94f022c907fc3a7bb9dd58531974637eb11f909c0b8f"
+      "bytes": 148129,
+      "sha256": "c35cfc14bd2a10a71f9591556af55d9efd8411940fd91d1148752b7a0ca3dc26"
     },
     {
       "path": "scripts/worklog_sync.py",
@@ -3933,8 +3933,8 @@
     },
     {
       "path": "viewer/data/contents.json",
-      "bytes": 1235915,
-      "sha256": "57b001870ea41a3c8a35f476364633b93b75397fb3b9f0f29fd1490e852cdf99"
+      "bytes": 1235870,
+      "sha256": "b298b176dc5835f45b716ce5aee9f0bd756b6c0ed54dd09d2b973a8ad799224c"
     },
     {
       "path": "viewer/data/dem_grid.json",
@@ -4013,8 +4013,8 @@
     },
     {
       "path": "viewer/data/reports.json",
-      "bytes": 692187,
-      "sha256": "3a345ca0ec54222bc51ea4364e2a45a23ad6b05b4155c8f079ac17be512f3b39"
+      "bytes": 690404,
+      "sha256": "99a903c441ed804fc9da360f0c5f7edb7ab880e759cbe9e38274143adb454e0c"
     },
     {
       "path": "viewer/data/road_overlap_baseline.json",
@@ -4044,7 +4044,7 @@
     {
       "path": "viewer/index.html",
       "bytes": 41113,
-      "sha256": "fcc2ea15730483dcb789c4aecc3601de5c80e7a6ffd6b6595f7dfe1505a6e899"
+      "sha256": "224c9a1b49e0979a3e2d8610f565f2d1158c4590027ca1bb88548d797753ce22"
     },
     {
       "path": "viewer/js/app.js",

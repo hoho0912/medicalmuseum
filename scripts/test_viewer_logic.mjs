@@ -2105,6 +2105,16 @@ function testReportsDataAndWiring() {
     for (const b of r.buildings) assert.ok(buildings.has(b), `${r.id}: unknown building ${b}`);
     for (const p of r.plates) assert.ok(fs.existsSync(path.join(VIEWER, p.url)), `${r.id}: missing plate ${p.url}`);
   }
+  for (const name of ['reports.json', 'contents.json', 'inscriptions.json']) {
+    const raw = fs.readFileSync(path.join(DATA, name), 'utf8');
+    const hit = raw.match(/.{0,40}(?:\/Users\/|\/Volumes\/|file:\/\/|직전 세션|본 세션|사용자 질|워커|_auditor|verify_data|unverified_followup).{0,40}/);
+    assert.equal(hit, null, `${name}: 공개하면 안 되는 글자 ${hit && hit[0]}`);
+  }
+  const contentsRoot = path.join(DATA, '../../contents');
+  for (const rel of fs.readdirSync(contentsRoot, { recursive: true })) {
+    if (!/\.(?:md|json|csv|txt)$/.test(rel)) continue;
+    assert.ok(!fs.readFileSync(path.join(contentsRoot, rel), 'utf8').includes('/Users/'), `contents/${rel}: 이 컴퓨터의 폴더 경로가 있음`);
+  }
   console.log(`PASS: reports.json (${doc.count} thematic research dossiers)`);
 }
 

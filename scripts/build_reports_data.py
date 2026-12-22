@@ -46,7 +46,7 @@ REPORT_SPECS = [
         "keywords": "보저 보저중령 Richard Wharton Boger 주일 영국대사관 무관 폐렴 469원 손탁호텔 맥도널드 아카시 기쿠치 키치너 조시가야",
         "matchCard": "boger_1909_1910/보저중령_자료목록.md",
         "unverifiedSource": ("boger", None),
-        "dropSections": ["로컬 보관 파일 및 SHA-256 대장", "D군 — 미열람·추후 확인 항목"],
+        "dropSections": ["보관 파일 및 SHA-256 대장", "D군 — 미열람·추후 확인 항목"],
     },
     {
         "id": "report_ji_seokyeong",
@@ -102,7 +102,7 @@ REPORT_SPECS = [
         "keywords": "이용요금 시정연보 카사티 Luigi Casati 이탈리아 영사 수가규정 JAMA BMJ Lancet 통감부 통계연보 조선총독부의원 연보 스크랜턴",
         "matchCard": "supplement_20261221/대한의원_보완조사_종합보고서.md",
         "unverifiedSource": ("supp1", {"uk_us", "jp_jacar"}),
-        "dropSections": ["트랙 간 수치 대조 및 독립 감사·3회 검증 기록"],
+        "dropSections": ["수집 현황 총괄", "트랙 간 수치 대조 및 독립 감사·3회 검증 기록"],
     },
     {
         "id": "report_business",
@@ -214,6 +214,8 @@ REPORT_SPECS = [
         "summary": "다카하마 교시 소설 『조선』, 마타노 다쿠 『위항유기』(1908.9.26 시찰기), 혼다 요이치 개원식 참관기, 총독부의원 입원기·회춘원 수필·창경원 사자 부검 실화 등 일본 문헌 속 대한의원·연건동 이야기 18선을 주제별로 엮은 보고서다.",
         "keywords": "스토리텔링 입원기 소설 기행산문 다카하마 교시 마타노 다쿠 위항유기 혼다 요이치 회춘원 창경원 사자 코끼리",
         "matchWaves": ("3차",),
+        # 1차 발굴 때 먼저 실린 3건. 보고서 본문 표에 함께 있다.
+        "extraIds": ["jp_lit_okino_chikyu_wa_kumoru", "jp_lit_higuchi_kazen_nichibei", "jp_lit_ashizu_shinryoroku"],
         "unverifiedSource": None,
         "dropSections": [],
     },
@@ -221,16 +223,18 @@ REPORT_SPECS = [
 
 # 공개 화면에서 숨길 작업용 메타 줄 패턴
 DROP_LINE_RE = re.compile(
-    r"^(?:작업 트랙:|검증 대상 진술\(직전 세션|-\s*\*\*작업 트랙\*\*:|-\s*\*\*기계 판독 목록|-\s*\*\*표 계산·필터용 목록|-\s*\*\*핵심 판독 도판|-\s*\*\*원본 PDF·전체 지면 스캔|-\s*\*\*기존 (?:아카이브|목록) 대비 위치|>\s*독립 감사 보완 반영본)"
+    r"^(?:작업 트랙:|-\s*\*\*작업 트랙\*\*:|-\s*\*\*기계 판독 목록|-\s*\*\*표 계산·필터용 목록|-\s*\*\*핵심 판독 도판|-\s*\*\*원본 PDF·전체 지면 스캔|-\s*\*\*기존 (?:아카이브|목록) 대비 위치|>\s*독립 감사 보완 반영본)"
 )
 
 INLINE_CLEAN_REPLACEMENTS = [
     ("`Gemini Carbon (High)` 3기 독립 재검증 지적 사항을 전수 반영한 목록입니다.", "독립 재검증을 거쳐 정리한 1차 자료 목록이다."),
-    ("직전 세션 서술에는 네 가지 사실 누락·혼동·과장이 포함되었다.", "통설적 요약에는 네 가지 사실 누락·혼동·과장이 포함되어 있다."),
-    ("직전 세션 서술", "기존 통설 서술"),
+    ("검증 대상 진술(직전 세션 `b9ad8ebc`):", "검증 대상 진술(이 조사에 앞서 작성한 초안):"),
+    ("직전 세션 서술에는 네 가지 사실 누락·혼동·과장이 포함되었다.", "이 조사에 앞서 작성한 초안의 서술에는 네 가지 사실 누락·혼동·과장이 포함되었다."),
+    ("직전 세션 서술", "앞서 작성한 초안의 서술"),
+    ("직전 세션(`b9ad8ebc`)의", "이 조사에 앞서 작성한 초안의"),
     ("사용자 질문에 대한 1차 사료 기반 정밀 답변", "핵심 쟁점 1차 사료 기반 종합 판단"),
     ("사용자 질의:", "핵심 쟁점:"),
-    ("사용자 질문의", "통상적 추정인"),
+    ("사용자 질문의", "조사를 시작할 때 물음에 적힌"),
     ("(`p2_futei`)", ""),
     ("(`p2_business`)", ""),
     ("(`contents/english/`)", ""),
@@ -258,7 +262,41 @@ INLINE_CLEAN_REPLACEMENTS = [
     ("로컬 저장", "저장"),
     ("육안 판독", "1:1 원판 판독"),
     ("육안 확인", "원판 확인"),
+    ("2026-12-11 조사·3회 연속 검증(`verify_round_1~3.md` ALL PASS)을 거쳐", "2026-12-11 조사를 거쳐"),
+    ("`unverified_followup`", "「미열람·추후 확인」"),
+    ("본 조사 세션 중", "조사 당시"),
+    ("본 세션 중", "조사 당시"),
+    ("본 세션에서", "이번 조사에서"),
+    ("본 세션 미발견", "이번 조사 미발견"),
+    ("세부 조회는 세션 중", "세부 조회는 조사 중"),
+    ("세션 인증 제한", "사이트 접속 인증 제한"),
+    ("세션 제한", "사이트 접속 제한"),
 ]
+
+# 조사 과정만 적은 줄(건수 대장·검증 회차·작업 파일 안내)은 보고서 본문에 싣지 않는다.
+PROCESS_LINE_RE = re.compile(
+    r"^(?:[-*]\s*)?\*\*(?:검증 상태|검증 증적[^*]*|검증|신설 국내 미디어 폴더|산출물 규모|중복 배제|확정 수록 건수|미확인 분리 건수|미확인 분리 항목|"
+    r"1:1 원판 직접 판독 도판|원판 1:1 직접 판독 도판|무결성 검증 요약)\*\*\s*:"
+    r"|^상세 전문은 \[|^세부 근거는 \[records\.json\]"
+)
+LOCAL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]*\)")
+WORK_FILE_RE = re.compile(r"\s*\(?`?(?:verify_round_[\w~]+|PLAN|audit_report|records|manifest)\.(?:md|json)`?\)?(?:의 `unverified_followup` 항목으로)?")
+# 공개 자료에 있으면 안 되는 글자. 빌드가 끝나기 전에 모든 글 칸을 검사한다.
+FORBIDDEN_RE = re.compile(r"/Users/|/Volumes/|file://|직전 세션|본 세션|사용자 질|워커|_auditor|verify_data|verify_round|unverified_followup|staging/|records\.json|SHA-256 대장")
+
+
+def assert_public(value, where):
+    if isinstance(value, dict):
+        for k, v in value.items():
+            assert_public(v, f"{where}.{k}")
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            assert_public(v, f"{where}[{i}]")
+    elif isinstance(value, str):
+        value = html.unescape(value)
+        m = FORBIDDEN_RE.search(value)
+        if m:
+            raise SystemExit(f"공개하면 안 되는 글자: {where}: {value[max(0, m.start() - 60):m.end() + 60]!r}")
 
 GENERIC_PLATE_REF_RE = re.compile(r"\s*\(`?(?:contents/|sources/)?(?:[a-z0-9_/-]+/)?plates/[A-Za-z0-9_.-]+\.(?:png|jpe?g)`?(?:[^)]*)\)")
 GENERIC_STAGING_REF_RE = re.compile(r"\s*\(`?(?:sources|contents)/[^`\s)]+`?\)")
@@ -274,6 +312,10 @@ def sanitize_md_line(line):
         s = s.replace(old, new)
     s = GENERIC_PLATE_REF_RE.sub("", s)
     s = GENERIC_STAGING_REF_RE.sub("", s)
+    s = LOCAL_LINK_RE.sub(r"\1", s)
+    s = re.sub(r"\s*\(`plates/\d+`\)", "", s)
+    s = re.sub(r"`plates/(\d+)`", r"도판 \1", s)
+    s = WORK_FILE_RE.sub("", s)
     return s
 
 
@@ -357,7 +399,7 @@ def markdown_to_html(md_text, drop_sections=None):
                 continue
         if skip_until_level is not None:
             continue
-        if DROP_LINE_RE.match(stripped):
+        if DROP_LINE_RE.match(stripped) or PROCESS_LINE_RE.match(stripped):
             continue
         lines.append(s)
 
@@ -489,7 +531,7 @@ def normalize_unverified(src_name, track_filter, boger_doc, supp1_doc, supp2_doc
                 "status": clean_str(x.get("status")) or "[미확인]",
                 "note": " / ".join(p for p in note_parts if p),
             })
-    return [{k: v for k, v in r.items() if v} for r in out]
+    return [{k: (v if k in ("id", "url") else sanitize_md_line(v)) for k, v in r.items() if v} for r in out]
 
 
 def main():
@@ -547,6 +589,12 @@ def main():
             matched_ids.insert(0, "fig_ji_seokyeong")
         if spec["id"] == "report_boger_1909_1910" and "boger_jacar_C04014562200" in vmap:
             pass
+
+        for rid in spec.get("extraIds") or []:
+            if rid not in vmap:
+                raise SystemExit(f"{spec['id']}: 자료 없음 {rid}")
+            if rid not in matched_ids:
+                matched_ids.append(rid)
 
         # 시대, 주요 건물, 도판 목록 집계
         eras_set = set()
@@ -612,6 +660,7 @@ def main():
         "count": len(reports_out),
         "items": reports_out,
     }
+    assert_public(reports_out, "reports")
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
         f.write("\n")

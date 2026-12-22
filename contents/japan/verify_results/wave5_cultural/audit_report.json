@@ -2,8 +2,8 @@
   "audit_metadata": {
     "auditor_role": "Independent Cultural Archive Auditor (Wave 5)",
     "audit_date": "2026-12-11",
-    "target_file": "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon/contents_staging_jp_cultural/staged_data.json",
-    "spec_file": "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon/contents_staging_jp_cultural/spec.json",
+    "target_file": "contents_staging_jp_cultural/staged_data.json",
+    "spec_file": "contents_staging_jp_cultural/spec.json",
     "total_records_audited": 23,
     "downloads_files_inspected": 17,
     "ego_browser_taskspace": "audit-wave5",

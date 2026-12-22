@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.57판 (Edition 1.0.57 · Build 2026.12.23)",
-  "version": "1.0.57",
-  "editionCode": "DAU-3D-v1.0.57",
-  "releasedAt": "2026-12-23T08:43:09+09:00",
+  "edition": "제1.0.58판 (Edition 1.0.58 · Build 2026.12.23)",
+  "version": "1.0.58",
+  "editionCode": "DAU-3D-v1.0.58",
+  "releasedAt": "2026-12-23T08:55:24+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -50,6 +50,16 @@
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.58",
+      "edition": "제1.0.58판",
+      "date": "2026-12-23",
+      "highlights": [
+        "주제 연구 보고서 13편(viewer/data/reports.json)에서 내부 폴더 경로·작업용 문구·파일 해시 표를 지우고, 앞선 조사 초안의 서술을 「기존 통설 서술」로 적은 표기와 조사 때 물음의 「1년 정도」를 「통상적 추정」으로 적은 표기를 바로잡음",
+        "일본 이야기 보고서에 빠져 있던 자료 3건을 연결함(보고서 연결 자료 합계 419 → 422건)",
+        "공개하면 안 되는 글자가 있으면 scripts/build_reports_data.py와 scripts/test_viewer_logic.mjs가 실패하게 함"
+      ]
+    },
     {
       "version": "1.0.57",
       "edition": "제1.0.57판",
@@ -633,5 +643,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.57.json"
+  "fileManifest": "data/archive_files_v1.0.58.json"
 }

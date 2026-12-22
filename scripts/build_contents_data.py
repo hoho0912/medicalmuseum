@@ -13,7 +13,9 @@
 - 이 뷰어는 내부 연구용이어서 이용 조건과 관계없이 조사한 자료를 모두 싣는다. 이용 조건은 칸에 그대로 적어 두고,
   논문 등으로 공개할 때 쓸지는 사용자가 그때 정한다(2026-12-18 사용자 말씀).
 - 수집 자료의 시대 번호는 옛 6개 시대(0～5)다. 뷰어의 8개 시대(0～7)로 옮긴다: 0·1·2는 그대로, 4→6, 5→7.
-  옛 3(1924～1977)은 뷰어의 3·4·5로 갈린다. 본문 시기가 1946년 뒤인 항목은 OLD3_TO 에 적고, 나머지는 3이다.
+  옛 3(1924～1977)은 뷰어의 2(1925년까지)·3·4·5로 갈린다. 3기(1926～1945)만이 아닌 항목은 OLD3_TO 에 적고, 나머지는 3이다.
+- 시대를 고칠 때는 결과 파일(contents.json)이 아니라 OLD3_TO 를 고치고 이 스크립트를 다시 돌린다. 결과 파일을 손으로 고치면
+  source.itemsSha256 이 맞지 않아 scripts/test_viewer_logic.mjs 가 실패한다.
 - 건물의 좌표와 높이는 싣지 않는다. 뷰어가 buildings.json 에서 건물 id로 읽는다(수집 자료의 좌표는 v1.0.21 값).
 - 사진 정합에 이미 쓴 그림은 SAME_AS_PRESET 에 적고, 뷰어가 그 옛 사진 항목에 설명을 합쳐 한 번만 보인다.
 """
@@ -34,8 +36,11 @@ OUT_IMG = os.path.join(ROOT, "viewer/assets/contents")
 ERA_CSV = os.path.join(ROOT, "out/contents/era_map.csv")
 MAX_PX = 1600
 
-# 옛 3기(1924～1977)가 붙은 항목 가운데 3기(1924～1945)가 아니거나 여러 시대에 걸치는 것. 근거는 date_or_period 칸.
+# 옛 3기(1924～1977)가 붙은 항목 가운데 3기(1926～1945)가 아니거나 여러 시대에 걸치는 것. 근거는 date_or_period 칸.
 OLD3_TO = {
+    # 1924～1925년은 2기(1910～1925)다(2026-12-21 시대 구분 변경)
+    "jp_media_plate_ndl_shisei_1924_west_annex": [2], "jp_story_jvms_1925_kawata_elephant_cartilage": [2],
+    "kr_media_nmk_20012_outpatient_glass": [2, 3], "kr_media_suwon_51086_athletic_field": [2, 3],
     "fig_sim_hoseop": [3, 4], "fig_paik_inje": [3, 4], "fig_yun_ilseon": [3, 4], "fig_chang_keeryo": [3, 4],
     "fig_myung_juwan": [3, 4], "fig_lyuh_woonhyung": [4],
     "story_clocktower_restoration": [3, 4, 5], "story_liberation_snuh_founding": [4],
@@ -282,7 +287,8 @@ def main():
             os.remove(os.path.join(OUT_TXT, fn))
     payload = {
         "source": {"file": "contents/manifest_combined.json", "collectionVersion": doc["collectionVersion"],
-                   "updatedAt": doc["updatedAt"], "sha256": hashlib.sha256(raw).hexdigest()},
+                   "updatedAt": doc["updatedAt"], "sha256": hashlib.sha256(raw).hexdigest(),
+                   "itemsSha256": hashlib.sha256(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()},
         "count": len(out), "items": out,
     }
     with open(OUT_JSON, "w", encoding="utf-8") as f:

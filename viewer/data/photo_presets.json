@@ -950,8 +950,8 @@
     "shotFrom": 1924,
     "shotTo": 1926,
     "shotBasis": "외래진료소 완공(1924.2) 직후로 보이며 현관 양옆 화단의 어린 관목, 지주목이 받쳐진 우측 어린 나무, 정지 직후의 맨땅 상태가 『조선총독부 시정연보 대정 12년도』 도판(1924)과 동일하다. 수목이 크게 자란 1930년대 사진보다 이르나 유리건판 자체에 촬영일이 없어 1924~1926으로 둔다.",
-    "era": 3,
-    "mapLayer": "1936_parcel",
+    "era": 2,
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1924_outpatient_glass.jpg",
     "camPos": [
       -32.13,
@@ -1006,8 +1006,8 @@
     "shotFrom": 1924,
     "shotTo": 1924,
     "shotBasis": "외래진료소(1924.2 완공)가 본관 남서측에 신축 완료된 직후의 모습(맨땅과 어린 화단 수목)으로 『조선총독부 시정연보 대정 12년도』(1924) 도판에 수록되었다.",
-    "era": 3,
-    "mapLayer": "1936_parcel",
+    "era": 2,
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1924_outpatient_shisei.jpg",
     "camPos": [
       -30.94,
@@ -1068,8 +1068,8 @@
     "shotFrom": 1924,
     "shotTo": 1924,
     "shotBasis": "화면 왼쪽 끝에 외래진료소(1924.2 완공) 동측 벽돌 박공벽이 서 있고 우측에 동쪽 날개채 팔각포탑이 보인다. 『조선총독부의원 제11회 연보』(표지 대정 13년·1924) 권두에 수록되었다.",
-    "era": 3,
-    "mapLayer": "1936_parcel",
+    "era": 2,
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1924_zenmen_s.jpg",
     "camPos": [
       6.32,
@@ -1186,7 +1186,7 @@
     "shotTo": 1925,
     "shotBasis": "좌우 날개채(1911.3 준공)와 동쪽 날개채 팔각포탑이 서 있고 앞뜰 소나무에 지주목이 남아 있으며 『조선』(조선총독부, 1925)에 수록되었다. 외래진료소(1921 착공·1924 완공)가 화각 밖이어서 1920/1921 지형 및 2·3기 경계를 가르지 못함.",
     "era": 2,
-    "mapLayer": "1936_parcel",
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_pines_side.jpg",
     "camPos": [
       59.73,
@@ -1244,8 +1244,8 @@
     "shotFrom": 1924,
     "shotTo": 1926,
     "shotBasis": "화면 왼쪽에 외래진료소(1924.2 완공)가 서 있고 본관·서쪽 날개채·동쪽 날개채 팔각포탑이 보이며 수술실동(1929~1930)은 없다. 『조선총독부의원 제13회 연보』(표지 대정 15·소화 원년, 1926) 권두에 수록되었다.",
-    "era": 3,
-    "mapLayer": "1936_parcel",
+    "era": 2,
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1926_zenmen_se.jpg",
     "camPos": [
       90.99,
@@ -1309,7 +1309,7 @@
     "shotTo": 1928,
     "shotBasis": "본관과 좌측 끝 서쪽 날개채(1911.3 준공)가 보이고 현관에 담쟁이가 짙게 자랐으며 『조선총독부의원 20년사』(1928) 권두에 수록되었다. 외래진료소(1921 착공·1924 완공)가 화각 밖이어서 1920/1921 지형 및 2·3기 경계를 가르지 못함.",
     "era": 2,
-    "mapLayer": "1936_parcel",
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1928_gov_hosp_20yr.jpg",
     "camPos": [
       135.9,
@@ -1442,7 +1442,7 @@
     "shotTo": 1928,
     "shotBasis": "동쪽 날개채 팔각포탑과 서쪽 날개채(1911.3 준공)가 서 있고 서쪽 날개채 뒤에 수술실동(1929~1930)이 없으며 본관 외벽에 1930년대식 전면 담쟁이도 없다. 엽서 표제는 「京城帝國大學病院」(1928.5 이후)이나 기존 원판 재사용 가능성을 배제할 수 없고 외래진료소가 화각 밖이어서 1920/1921 지형 및 2·3기 경계를 가르지 못함.",
     "era": 2,
-    "mapLayer": "1936_parcel",
+    "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1930s_imperial_univ_hosp_se.jpg",
     "camPos": [
       57.72,
@@ -2211,24 +2211,24 @@
     "mapLayer": "1968_seoul",
     "photoUrl": "assets/photos/photo_1968_main_gate.jpg",
     "camPos": [
-      -127.63,
-      43.93,
-      148.79
+      -146.79,
+      43.47,
+      165.82
     ],
     "target": [
-      -40.38,
-      50.65,
-      66.9
+      -76.13,
+      48.64,
+      101.8
     ],
-    "fov": 32.78,
-    "hfov": 46.21,
+    "fov": 26.68,
+    "hfov": 37.96,
     "principalPoint": [
-      0.5003,
-      0.4974
+      0.5205,
+      0.4962
     ],
     "aspect": 1.4505,
-    "spotName": "본관 시계탑에서 남서쪽 약 196m, 카메라 해발 44m",
-    "direction": "NE 46.8° (수평화각 46.2°)",
+    "spotName": "정문 앞 창경궁로 길 위, 카메라 해발 43m",
+    "direction": "NE 47.8° (수평화각 38.0°)",
     "source": "서울대학교병원 웹진 2017-09 menu6 · 「서울의대부속병원 정문(1968)」 · 이용조건 확인하지 않음",
     "visibleLandmarks": [
       "구 외래진료소"
@@ -2241,18 +2241,9 @@
     ],
     "heightBasis": {
       "kind": "사람 높이",
-      "aglM": 1.6,
-      "note": "1957 등고선 사면 보정 후 1968년 정문 앞 도로(지면 42.33m) 위에서 재정합한 결과 보행자 눈높이(+1.60m, 재투영 RMS 6.03px, 0.51%)에 정합한다.",
-      "anchorReview": "견줄 점이 있음(점 2개) — 그 점을 넣어 다시 풀면 카메라가 땅 아래로 가려 해 다시 푼 값을 쓰지 않음",
-      "anchorReviewDate": "2026-12-14",
-      "anchorReviewBy": "작업자 판정, 조정 세션이 점 표시 그림을 엶(줄인 그림)",
-      "reason": "정문 앞 도로 보행자 눈높이 시프트 정합",
-      "byOtherReferences": "1968 정문 앞길(39.32m) 위 등록 +2.45m, 기존 벌점 켬 하한 +1.10m(벌점 끔 -1.04m, 기본 -0.81m)이다.",
-      "reasonNote": "①초점-거리 맞바꿈: 정문 기둥·아치 평면 점 편중으로 벌점 끄면 25m까지 흘러내림. ②인쇄 기울기: roll=-2.9° 자유화 시 -0.81m → +4.18m로 크게 변동(RMS 6.5→4.1px). ③렌즈 상승(cyn=0.63) 단독은 -1.16m로 미해소. (재풀이 하한 참고값 +1.10m)",
-      "corrected": "정문 앞길은 2023·1:600 도면(39.3m) 기준 유지, 하한 걸림 풀이는 촬영 위치 값으로 미사용. 보행자 수평 시야로 정문 앞 평탄 도로(39.0~40.0m) 확인.",
-      "reasonDate": "2026-12-14",
-      "reasonBy": "작업 U 덧붙임 1(작업자 추정, 조정 세션은 53줄 가운데 3줄을 읽음)",
-      "groundM": 42.33
+      "aglM": 2.26,
+      "groundM": 41.21,
+      "note": "제1병원 배치도(nak_0000040139)의 정문 기둥 위치와 사진의 기둥 높이로 다시 맞춤(2026-12-22). 정문 앞 창경궁로 길 위(지면 41.21m) +2.26m, 재투영 RMS 7.36px(0.63%). 기둥 높이까지 맞춘 값이어서 앞의 +1.60m보다 높음."
     }
   },
   {
@@ -3269,7 +3260,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7352 · 원판 250429, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7352.jpg",
     "camPos": [
@@ -3330,7 +3321,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7353 · 원판 250430, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7353.jpg",
     "camPos": [
@@ -3386,7 +3377,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7354 · 원판 250431, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7354.jpg",
     "camPos": [
@@ -3442,7 +3433,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7355 · 원판 250432, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7355.jpg",
     "camPos": [
@@ -3493,7 +3484,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7356 · 원판 250433, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7356.jpg",
     "camPos": [
@@ -3544,7 +3535,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7357 · 원판 250434, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7357.jpg",
     "camPos": [
@@ -3595,7 +3586,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7359 · 원판 250436, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7359.jpg",
     "camPos": [
@@ -3646,7 +3637,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7360 · 원판 250437, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7360.jpg",
     "camPos": [
@@ -3697,7 +3688,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7362 · 원판 250439, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7362.jpg",
     "camPos": [
@@ -3754,7 +3745,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7363 · 원판 250440, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7363.jpg",
     "camPos": [
@@ -3813,7 +3804,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7364 · 원판 250441, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7364.jpg",
     "camPos": [
@@ -3872,7 +3863,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7366 · 원판 250443, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7366.jpg",
     "camPos": [
@@ -3928,7 +3919,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7367 · 원판 250444, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7367.jpg",
     "camPos": [
@@ -3979,7 +3970,7 @@
     "shotFrom": 1925,
     "shotTo": 1925,
     "shotBasis": "국립중앙박물관 소장 조선총독부박물관 유리건판(건판 7370 · 원판 250447, 「서울종로 함춘원과 경모궁」, 1925년 촬영 기록 · 공공누리 제1유형 3000×2236 px)",
-    "era": 3,
+    "era": 2,
     "mapLayer": "1922_topo",
     "photoUrl": "assets/photos/photo_1925_nmk_gp7370.jpg",
     "camPos": [
@@ -4039,34 +4030,34 @@
     "mapLayer": "1908_blueprint",
     "photoUrl": "assets/photos/photo_1908_main_gate.jpg",
     "camPos": [
-      -168.29,
-      44.4,
-      107.67
+      -169.72,
+      43.12,
+      127.86
     ],
     "target": [
-      -129.99,
-      44.52,
-      73.83
+      -132.26,
+      43.24,
+      88.94
     ],
-    "fov": 41.02,
-    "hfov": 53.68,
+    "fov": 39.83,
+    "hfov": 52.22,
     "principalPoint": [
-      0.4099,
-      0.5655
+      0.4,
+      0.5685
     ],
     "aspect": 1.3527,
-    "spotName": "정문 앞 큰길 (북쪽 갈림길)",
-    "direction": "NE 48.5° (수평화각 53.7°)",
+    "spotName": "정문 앞 큰길",
+    "direction": "NE 43.9° (수평화각 52.2°)",
     "source": "문화재청 2002 《대한의원본관 실측조사보고서》 부록 208쪽(PDF 185쪽) 「정문」 — 대한의원 개관식 기념 사진첩 수록",
     "visibleLandmarks": [
       "대한의원 정문·벽돌담",
       "대한의원 본관 시계탑"
     ],
     "heightBasis": {
-      "kind": "사람 높이",
-      "aglM": 2.45,
-      "note": "앵커 없이 풀었음 — 정문 12점은 원본 블렌더 모델 문주 꼭짓점을 북쪽 갈림길 자리(-157.29, 99.50)·큰길 평행 9.1°에 놓고 사진 1:1 재판독 좌표로 대응, 시계탑 3점은 landmarks_3d 실측. scripts/photo_style_solve.py 「수평·렌즈 올림」 답(0.79%, 초점 158mm)에서 시작해 realign_presets.py solve로 구함. 땅 높이의 근거로 쓰지 않음",
-      "groundM": 41.95
+      "kind": "높은 땅",
+      "aglM": 2.7,
+      "note": "촬영 지점 지면(40.42m) 대비 +2.70m이고, 북쪽 6～8m 옆 길가의 높은 땅(41.0～41.5m) 대비 +1.7～2.1m다. 앵커 없이 풀었음 — 정문 12점은 원본 블렌더 모델 문주 꼭짓점을 1916 부지평면도의 정문 자리(-159.0, 118.6)·방향 13.5°에 놓고 사진 1:1 판독 좌표로 대응, 시계탑 3점은 landmarks_3d 실측. realign_presets.py solve로 구함. 땅 높이의 근거로 쓰지 않음",
+      "groundM": 40.42
     },
     "landmarks": [
       {

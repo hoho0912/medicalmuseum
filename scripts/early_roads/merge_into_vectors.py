@@ -9,7 +9,11 @@
   - 1937_topo      (3기 기본): roads_1937.json                              => roadsEra3 / streamsEra3 / tramsEra3 / roadLabelsEra3
   - 1936_parcel    (3기 비교): roads_1936.json -> fallback roads_era3.json  => roads1936 / streams1936 / trams1936 / roadLabels1936
   - 1946_ams                 : roads_1946.json                              => roads1946 / streams1946 / trams1946 / roadLabels1946
-  - 1968_seoul  (4·5기 기본): roads_1968.json (있으면 덮어씀)                => roads1968 / streams1968 / tram1968 / roadLabels1968
+  - 1951_ams_l952 (4기 기본): roads_1951.json                              => roads1951 / streams1951 / trams1951 / roadLabels1951
+  - 1970_ams_l952 (5기 기본): roads_1970.json                              => roads1970 / streams1970 / trams1970 / roadLabels1970
+  - 1968_seoul    (5기 비교): roads_1968.json (있으면 덮어씀)                => roads1968 / streams1968 / tram1968 / roadLabels1968
+
+길의 가운데와 폭은 fit_to_map.py로 지도에 그려진 양쪽 선에 맞춘다. 지도 그림을 바꾸면 그 지도의 도로도 다시 맞춘다.
 
 build_catalog_and_presets.py도 vectors.json을 쓸 때 load_early_road_keys()를 마지막에 펼쳐 적용합니다.
 
@@ -104,7 +108,9 @@ ROAD_SPECS = [
     ("1937", ("roads_1937.json",), ("roadsEra3", "streamsEra3", "tramsEra3", "roadLabelsEra3"), False, "1937 (3기 기본)"),
     ("1936", ("roads_1936.json", "roads_era3.json"), ("roads1936", "streams1936", "trams1936", "roadLabels1936"), False, "1936 지번도"),
     ("1946", ("roads_1946.json",), ("roads1946", "streams1946", "trams1946", "roadLabels1946"), True, "1946 AMS"),
-    ("1968", ("roads_1968.json",), ("roads1968", "streams1968", "tram1968", "roadLabels1968"), True, "1968 (4·5기)"),
+    ("1951", ("roads_1951.json",), ("roads1951", "streams1951", "trams1951", "roadLabels1951"), True, "1951 (4기 기본)"),
+    ("1970", ("roads_1970.json",), ("roads1970", "streams1970", "trams1970", "roadLabels1970"), True, "1970 (5기 기본)"),
+    ("1968", ("roads_1968.json",), ("roads1968", "streams1968", "tram1968", "roadLabels1968"), True, "1968 (5기 비교)"),
 ]
 
 

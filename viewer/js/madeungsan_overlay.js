@@ -527,7 +527,7 @@ export function buildMadeungsanOverlay(legendData, getWorldY, internalRoads = []
     }
   }
 
-  // 1906 측량 경계 내부 옛길(r06_* 내부 소로 11선) — 타 지도 중첩 비교 시 구획 사이 빈 띠 해소
+  // 1906 측량 경계 내부 옛길(r06_* 내부 소로 12선) — 타 지도 중첩 비교 시 구획 사이 빈 띠 해소
   if (Array.isArray(internalRoads) && internalRoads.length) {
     const rdGrp = ensureCat('road');
     for (const r of internalRoads) {
@@ -535,7 +535,14 @@ export function buildMadeungsanOverlay(legendData, getWorldY, internalRoads = []
       const isService = r.kind === 'service' || r.kind === 'residential';
       const rw = Number(r.width) || 3.4;
       const yOff = isService ? 0.62 : 0.60;
-      const col = isService ? 0x96805d : 0xa8956f;
+      const col = 0x465062; // app.js의 ROAD_FILL_COLOR와 같은 색
+      const edge = buildDrapedRibbonMesh(r.pts, rw + 1.6, getWorldY, yOff - 0.12, 0xffffff, {
+        closed: false,
+        roundCaps: true,
+        opacity: 0.92,
+        renderOrder: 6,
+      });
+      if (edge) rdGrp.add(edge);
       const m = buildDrapedRibbonMesh(r.pts, rw, getWorldY, yOff, col, {
         closed: false,
         roundCaps: true,

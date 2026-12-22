@@ -43,6 +43,7 @@ ROAD_VECTOR_KEY_MAP = {
     "map1946": "roads1946",
     "map1951": "roads1951",
     "map1968": "roads1968",
+    "map1970": "roads1970",
     "ortho1989": "roadsOrtho1989",
     "ortho2020": "roadsOrtho2020",
 }

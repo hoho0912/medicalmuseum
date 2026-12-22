@@ -55,12 +55,21 @@ const ERA_DEFAULT_MAP = {
   7: 'present_osm',
 };
 
+// 세부 시점마다 까는 기본 지도(없으면 ERA_DEFAULT_MAP). 1913 지적원도는 병원 터 안이 비어 있어 1910–16에만 쓰고, 그 뒤는 전체를 덮는 1922 경성도를 쓴다(2026-12-22 사용자 말씀).
+const ERA_SUB_DEFAULT_MAP = {
+  2: { 1923: '1922_topo', 1925: '1922_topo' },
+};
+
+function defaultMapForEra(eraNum, subYear = state.subYear) {
+  return ERA_SUB_DEFAULT_MAP[eraNum]?.[subYear] || ERA_DEFAULT_MAP[eraNum];
+}
+
 const state = {
   era: INITIAL_ERA,
-  // 지금 시대의 세부 연도: 2기(1910–1923) 전기 1916(기본값) ↔ 후기 1922(1921～1923 행),
-  // 3기(1924–1945) 전기 1928(행 3) ↔ 후기 1936(행 4, 기본값). 시대 범위 밖 값이면 getTerrainYear 가 대표 연도를 쓴다.
-  subYear: 1936,
-  subYearByEra: { 2: 1916, 3: 1936 }, // 시대마다 마지막으로 고른 세부 연도
+  // 지금 시대의 세부 연도: 2기(1910–1925) 1916(경성의전 이전) · 1923(경성의전 건립) · 1925(외래본관 완공 · 기본값),
+  // 3기(1926–1945) 1928(목조 병동) · 1936(북측 RC 개축) · 1945(전 병동 개축 · 기본값). 시대 범위 밖 값이면 getTerrainYear 가 대표 연도를 쓴다.
+  subYear: 1945,
+  subYearByEra: { 2: 1925, 3: 1945 }, // 시대마다 마지막으로 고른 세부 연도
   frustumAllEras: false, // false: 지금 시대의 사진 아이콘만 보인다(켜진 사진은 예외)
   mapLayer: ERA_DEFAULT_MAP[INITIAL_ERA],
   exag: 1.0,
@@ -149,7 +158,7 @@ let roadsGroup = null;
 let roadLabelsGroup = null;
 let roads1968Group = null;
 let roadLabels1968Group = null;
-// 지도별 정합 도로 그룹 (17종 배경지도 ↔ 14종 도로 키 · 1908_changgyeong은 era1, 1970_ams_l952은 map1968, 1996_ortho는 6기 도로 era6 공용)
+// 지도별 정합 도로 그룹 (17종 배경지도 ↔ 15종 도로 키 · 1908_changgyeong은 era1, 1996_ortho는 6기 도로 era6 공용)
 const earlyRoadGroups = { 0: null, 1: null, 2: null, 3: null };
 const earlyRoadLabelGroups = { 0: null, 1: null, 2: null, 3: null };
 const mapRoadGroups = {};
@@ -167,7 +176,7 @@ const ROAD_KEY_BY_MAP = {
   '1946_ams': 'map1946',
   '1951_ams_l952': 'map1951',
   '1968_seoul': 'map1968',
-  '1970_ams_l952': 'map1968',
+  '1970_ams_l952': 'map1970',
   '1989_era6_map': 'era6',
   '1989_ortho': 'ortho1989',
   '1996_ortho': 'era6',
@@ -179,7 +188,7 @@ const ROAD_SOURCE_LABEL_BY_MAP = {
   '1906_madeungsan': '도로 기준: 1906 마등산실형도(1:1,200) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
   '1908_blueprint': '도로 기준: 1908 대한의원 배치도 원도(1:300) · 서측 창경궁 RD04548(1:2,000) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
   '1908_changgyeong': '도로 기준: 1기(1908) 도로 공용 · 장서각 RD04548 창경궁급비원평면도(1908.4 · 1:2,000, 창경원 표기)',
-  '1913_cadastral': '도로 기준: 1913 연건·원남·동숭 지적원도 12도엽(1:600 道 필지) + 외곽 간선',
+  '1913_cadastral': '도로 기준: 1913 연건·원남·동숭 지적원도 12도엽(1:600 道 필지) · 병원 터 안 1916 총독부의원 부지평면도 · 바깥 1922 경성도',
   '1916_site': '도로 기준: 1916 총독부의원 부지평면도(1:1,200)',
   '1922_topo': '도로 기준: 1922 조선총독부 경성도 (1:10,000)',
   '1937_topo': '도로 기준: 1937 조선총독부 1:10,000 경성지형도 (스탠퍼드 외방도 其三·其一)',
@@ -187,7 +196,7 @@ const ROAD_SOURCE_LABEL_BY_MAP = {
   '1946_ams': '도로 기준: 1946 미 육군지도국(AMS L951) 서울도 프린스턴판 (1:12,500)',
   '1951_ams_l952': '도로 기준: 1951 미 육군지도국(AMS L952) 서울북부도 (1:12,500 · 1947–50 항공사진 측도)',
   '1968_seoul': '도로 기준: 1968 최신서울특별시가도 (1:9,000)',
-  '1970_ams_l952': '도로 기준: 1968 최신서울특별시가도 (1:9,000 · 5기 도로 공용)',
+  '1970_ams_l952': '도로 기준: 1970 미 육군지도국(AMS L952) 서울 시가도 (1:20,000)',
   '1989_era6_map': '도로 기준: 1989–1996 6기 전용 도로망 (대학천 복개 완료 · 2004년 이후 신축 구역 제외)',
   '1989_ortho': '도로 기준: 6기 도로 (1989–1996 6기 전용 도로망 공용)',
   '1996_ortho': '도로 기준: 6기 도로 (1989–1996 6기 전용 도로망 공용)',
@@ -197,20 +206,20 @@ const ROAD_SOURCE_LABEL_BY_MAP = {
 
 // 동쪽 날개채 남동 팔각 돔: 1913～1928년 사진(연보·『施政』 1924·1925·『要覽』 1928)에는 있고
 // 1930년대 엽서(1932)·『京城帝國大學一覽』(1936) 사진에는 없다(2026-12-12 조정 세션이 사진으로 확인).
-// 3기(1924～1945) 화면에서는 켜진 사진이 1931년 이전일 때만 보인다.
+// 3기(1926～1945) 화면에서는 켜진 사진이 1931년 이전일 때만 보인다.
 // 사진을 켰을 때 그 사진의 연도보다 늦게 모습을 갖춘 건물은 숨긴다(건물 id → 이 연도부터 보임).
 // 공사 중 새 본관: 1968년 3월 기공, 1973년 외관 골조(buildings.json 그 항목의 note). 1968 정문 사진에는 고층부가 없다.
 // 부속의원 수술실·외과처치병동(굴뚝 포함): 1924 유리원판·1926 연보·1928 『要覽』 사진에는 굴뚝과 건물이 없고 1936 대경성정도에는 있다 → 1929년 사진부터 보임(2026-12-13 조정 세션이 사진으로 확인).
-const PRESET_YEAR_FROM = { r19282599_1977_const: 1973, keijo_hosp_surg_1930: 1929 };
+const PRESET_YEAR_FROM = { r19282599_1977_const: 1973, keijo_hosp_surg_1930: 1929, charity_ward_sw_1916: 1909, west_clinic_s1_1916: 1909, charity_ward_corridor: 1909, west_clinic_w1_1916: 1909 };
 
 const DEFAULT_ERA_BOUNDS = [
   { era: 0, max_year: 1907 },
   { era: 1, max_year: 1910 },
-  { era: 2, max_year: 1923 },
+  { era: 2, max_year: 1925 },
   { era: 3, max_year: 1945 },
   { era: 4, max_year: 1967 },
   { era: 5, max_year: 1977 },
-  { era: 6, max_year: 2003 },
+  { era: 6, max_year: 2001 },
   { era: 7, max_year: null },
 ];
 
@@ -337,7 +346,7 @@ function activeRoadLayerKey() {
   if (key && mapRoadGroups[key]) return key;
   if (state.era <= 3) return `era${state.era}`;
   if (state.era === 4) return mapRoadGroups.map1951 ? 'map1951' : 'map1946';
-  if (state.era === 5) return 'map1968';
+  if (state.era === 5) return mapRoadGroups.map1970 ? 'map1970' : 'map1968';
   if (state.era === 6) return mapRoadGroups.era6 ? 'era6' : 'modern';
   return 'modern';
 }
@@ -582,8 +591,8 @@ function toast(msg) {
   toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
 }
 
-// 시대 단추를 눌렀을 때(사진을 켜지 않은 화면) 땅을 고르는 대표 연도
-const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1916, 3: 1936, 4: 1960, 5: 1973, 6: 1990, 7: 2023 };
+// 시대 단추를 눌렀을 때(사진을 켜지 않은 화면) 땅과 건물군을 고르는 대표 연도(각 기수 마지막 완공 기준)
+const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1925, 3: 1945, 4: 1967, 5: 1977, 6: 2001, 7: 2023 };
 
 function parseYearNumber(val) {
   if (val == null) return null;
@@ -603,10 +612,10 @@ function getTerrainYear(eraNum = state.era) {
       if (py !== null) return py;
     }
   }
-  // 2기·3기 세부 시기: state.subYear 가 그 시대 범위(2기 1911–1923, 3기 1924–1945) 안이면 그 연도를 쓴다
+  // 2기·3기 세부 시점: state.subYear 가 그 시대 범위(2기 1910–1925, 3기 1926–1945) 안이면 그 연도를 쓴다
   if ((e === 2 || e === 3) && Number.isInteger(state.subYear)) {
-    const lo = e === 2 ? 1911 : 1924;
-    const hi = e === 2 ? 1923 : 1945;
+    const lo = e === 2 ? 1910 : 1926;
+    const hi = e === 2 ? 1925 : 1945;
     if (state.subYear >= lo && state.subYear <= hi) return state.subYear;
   }
   return ERA_DEFAULT_YEAR[e] ?? 2023;
@@ -953,7 +962,7 @@ function applyTerrainExaggeration() {
 
 const ERA0_GUIDE_HTML = '<strong>0기 (1906 대한의원 착공 이전 · 마등산·함춘원):</strong> 광무 10년(1906) 7월 한성부 기수 김한표가 축척 1:1,200으로 측도한 《마등산실형도(馬登山實形圖)》(한국학중앙연구원 장서각 RD04549)를 창경궁 궁장·함춘원·영희전·신작로 기준점 7점 유사변환으로 정합해 표시합니다. 대한의원 착공(1907) 이전의 함춘원(含春苑)·마등산(馬登山)·책응소(策應所)·관유 원야·민유 경지 분포와 창경궁·영희전 기존 전각을 대조할 수 있습니다. <span class="era-quote-cite">(3D 지형 높이는 원도에 표고 수치 등고선이 없어 1기 1908~1910 원지형 기반 격자를 함께 사용합니다)</span>';
 
-const ERA2_GUIDE_HTML = '<strong>2기 (1910–1923 조선총독부의원 확장) · 전기 1910–1920 / 후기 1921–1923 구분 근거:</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1921. 외래진료소 신축 착수」 · 「1924. 2. 보통 외래진료소 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62쪽 〈표2.2〉 대한의원 관련 주요 건축일지)</span> · 「1921년에는 본관 남서측으로 외래진료소를 착수하기 시작하여, 1924년 2월 완공을 보았다.」 <span class="era-quote-cite">(같은 보고서 63쪽)</span><br/>이 뷰어는 1921년 외래진료소 신축 착수를 경계로 1910～1920년을 전기(바탕 지도 1913 연건·원남·동숭 지적원도, 대표 연도 1916), 1921～1923년을 후기(바탕 지도 1922 조선총독부 경성도, 대표 연도 1922)로 나눕니다. 외래진료소가 완공된 1924년부터는 3기입니다.';
+const ERA2_GUIDE_HTML = '<strong>2기 (1910–1925 조선총독부의원 · 경성의학전문학교):</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1916. 4 경성의학전문학교 승격 · 1917. 12 총독부의원 마등산 동남 기슭 교사 신축」 · 남서쪽 부속의학교 건물은 그 뒤 총독부의원 시료(무료) 외래 진료실로 쓰임(총독부의원 제9회 연보 1쪽) · 「1923. 8 남서측 시료외래·시료병실 개축」 · 「1924. 2 보통 외래진료소(외래본관) 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62~63쪽 · 『京城醫學專門學校一覽』 大正14年판 沿革略 6쪽)</span><br/>2기 기본 바탕 지도는 1913 연건·원남·동숭 지적원도 12도엽으로 단일 유지하며(1922 경성도는 비교 지도), 화면 하단 세부 시점 막대에서 ① 1910–16 경성의전 이전(1916) ② 1917–23 경성의전 건립(1922) ③ 1924–25 외래본관 완공(1925 · 기본)을 전환해 볼 수 있습니다. 1926년 경성제국대학 의학부 출범부터는 3기이며, 조선총독부의원의 경성제대 의학부 부속의원 정식 이관은 1928년 5월 28일입니다.';
 
 const ERA4_GUIDE_HTML = '<strong>4기 (1946–1967 서울대 의대 부속병원):</strong> 「1946년 8월 22일 \'국립서울대학교 설립에 관한 법령\'에 의거하여 서울대학교 의학부와 경성의학전문학교가 통합, 국립서울대학교 의과대학이 출범하였다. 이에 따라 경성대학 의학부 부속병원(연건동)은 제1부속병원으로, 경성의학전문학교 부속병원은 제2부속병원으로 새로이 출범하였다.」 · 「종전 후 서울대학교 의과대학 및 부속병원은 미네소타 프로젝트, UNKRA, China Medical Board(미국 록펠러 재단) 등 선진국의 원조 및 기술지원과 내외의 학문적 열정을 바탕으로 눈부신 발전을 거듭하였다. 이후 6.25동란 시 피해를 입어 개수하였으나, 창호와 천장, 난간 등은 원래의 모습을 그대로 지니고 있어, 복구되면서 서울에서의 중추적 종합병원으로서의 기능을 하게 되었다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span> · 「건평6백여평의 4층콘크리트 본관을 짓게된것이다… 제2호관(학생관)을 가교사(음대가 쓰던)자리에다신축… 다시 제3관을신축… 서울대학교 생약연구소의 청사가 바로 잇대어지어져서」 <span class="era-quote-cite">(《경향신문》 1974.4.9 4면)</span>';
 
@@ -987,7 +996,17 @@ function getRoadWorldY(x, z) {
   return 25.0 + (h - 25.0) * state.exag;
 }
 
-function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
+// 넓은 길은 비탈에서 땅 삼각형의 모서리가 길 위로 솟으므로 둘레 0.8m 안의 가장 높은 땅을 따른다.
+function getWideRoadWorldY(x, z) {
+  return Math.max(
+    getRoadWorldY(x, z),
+    getRoadWorldY(x - 0.8, z), getRoadWorldY(x + 0.8, z),
+    getRoadWorldY(x, z - 0.8), getRoadWorldY(x, z + 0.8)
+  );
+}
+
+function pushRoadRibbonGeometry(pts, width, yOffset, outPos, isWide = width >= 4) {
+  const roadY = isWide ? getWideRoadWorldY : getRoadWorldY;
   if (!Array.isArray(pts) || pts.length < 2) return;
   const dense = [[pts[0][0], pts[0][1]]];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -1047,7 +1066,7 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
       const off = (0.5 - c / crossSteps) * width * miter;
       const px = cx + nx * off;
       const pz = cz + nz * off;
-      row.push([px, getRoadWorldY(px, pz) + yOffset, pz]);
+      row.push([px, roadY(px, pz) + yOffset, pz]);
     }
     rings.push(row);
   }
@@ -1071,7 +1090,7 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
     const halfW = width * 0.5;
     const addCap = (center, dirX, dirZ) => {
       const baseAng = Math.atan2(dirZ, dirX);
-      const cy = getWorldY(center[0], center[1]) + yOffset;
+      const cy = roadY(center[0], center[1]) + yOffset;
       const segs = 6;
       for (let s = 0; s < segs; s++) {
         const a0 = baseAng - Math.PI * 0.5 + (Math.PI * s) / segs;
@@ -1082,8 +1101,8 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos) {
         const p1z = center[1] + Math.sin(a1) * halfW;
         outPos.push(
           center[0], cy, center[1],
-          p0x, getWorldY(p0x, p0z) + yOffset, p0z,
-          p1x, getWorldY(p1x, p1z) + yOffset, p1z
+          p0x, roadY(p0x, p0z) + yOffset, p0z,
+          p1x, roadY(p1x, p1z) + yOffset, p1z
         );
       }
     };
@@ -1150,11 +1169,16 @@ function formatRoadLabelTooltip(rl) {
   return parts.join(' · ');
 }
 
+// 3D 도로 색: 등고선(갈색)·시가지(빨강)·하천(파랑)·지도 바탕(누런색·흰색)에 없는 색 한 가지로 전 시기를 통일하고, 둘레에 밝은 테두리를 두른다.
+const ROAD_FILL_COLOR = 0x465062;
+const ROAD_EDGE_COLOR = 0xffffff;
+const ROAD_EDGE_M = 0.9; // 한쪽 테두리 폭(m)
+
 function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
   const rGroup = new THREE.Group();
   const lGroup = new THREE.Group();
 
-  const sidewalkPos = [];
+  const edgePos = [];
   const footwayPos = [];
   const alleyPos = [];
   const arterialPos = [];
@@ -1172,9 +1196,7 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
     if (!pts || pts.length < 2) continue;
     const w = Number(r.width) || 6.0;
     const kind = r.kind || 'residential';
-    if (r.sidewalk) {
-      pushRoadRibbonGeometry(pts, w + 3.6, 0.36 + yLift, sidewalkPos);
-    }
+    pushRoadRibbonGeometry(pts, w + ROAD_EDGE_M * 2, (w >= 10 ? 0.10 : 0.33) + yLift, edgePos, w >= 10);
     if (ARTERIAL_KINDS.has(kind)) {
       pushRoadRibbonGeometry(pts, w, 0.42 + yLift, arterialPos);
       if (w >= 11.0 && !extraOpts.noYellowCenterline) {
@@ -1196,17 +1218,14 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
 
   for (const tr of (extraOpts.trams || [])) {
     if (!tr.pts || tr.pts.length < 2) continue;
-    pushRoadRibbonGeometry(tr.pts, 3.0, 0.45, tramSleeperPos);
-    pushRoadRibbonGeometry(tr.pts, 1.45, 0.47, tramRailPos);
+    pushRoadRibbonGeometry(tr.pts, 3.0, 0.47, tramSleeperPos, true);
+    pushRoadRibbonGeometry(tr.pts, 1.45, 0.51, tramRailPos, true);
   }
 
-  const is1968 = Boolean(extraOpts.is1968);
-  const isEarly = Boolean(extraOpts.early);
-  // 1~3기: 포장 전 흙길·자갈길 색(고지도 바탕보다 진한 황토·갈색), 4·5기: 1960년대 포장, 6·7기: 현대 아스팔트
-  const mSidewalk = makeMergedRoadMesh(sidewalkPos, isEarly ? 0xb9a888 : (is1968 ? 0xcfc4ae : 0xc7c0b4), 0.93, 1, -1);
-  const mFootway = makeMergedRoadMesh(footwayPos, isEarly ? 0xa8956f : 0x9b9285, 0.93, 2, -2);
-  const mAlley = makeMergedRoadMesh(alleyPos, isEarly ? 0x96805d : (is1968 ? 0x867d70 : 0x62666b), 0.91, 3, -3);
-  const mArterial = makeMergedRoadMesh(arterialPos, isEarly ? 0x7d6a4f : (is1968 ? 0x595a5c : 0x45494f), 0.88, 4, -4);
+  const mEdge = makeMergedRoadMesh(edgePos, ROAD_EDGE_COLOR, 0.95, 1, -1);
+  const mFootway = makeMergedRoadMesh(footwayPos, ROAD_FILL_COLOR, 0.95, 2, -2);
+  const mAlley = makeMergedRoadMesh(alleyPos, ROAD_FILL_COLOR, 0.95, 3, -3);
+  const mArterial = makeMergedRoadMesh(arterialPos, ROAD_FILL_COLOR, 0.95, 4, -4);
   const mCenter = makeMergedRoadMesh(centerLinePos, 0xd9bc76, 0.78, 5, -5);
   const mStreamBank = makeMergedRoadMesh(streamBankPos, 0x968f82, 0.92, 5, -5);
   const mStreamWater = makeMergedRoadMesh(streamWaterPos, 0x4c7e99, 0.38, 6, -6);
@@ -1216,7 +1235,7 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
   roadSubGroup.name = 'roadSubGroup';
   const streamSubGroup = new THREE.Group();
   streamSubGroup.name = 'streamSubGroup';
-  for (const m of [mSidewalk, mFootway, mAlley, mArterial, mCenter, mTramSleeper, mTramRail]) {
+  for (const m of [mEdge, mFootway, mAlley, mArterial, mCenter, mTramSleeper, mTramRail]) {
     if (m) roadSubGroup.add(m);
   }
   for (const m of [mStreamBank, mStreamWater]) {
@@ -1279,7 +1298,6 @@ function rebuildRoads() {
   roadLabelsGroup = modernBuilt.lGroup;
 
   const map1968Built = registerLayer('map1968', vectorsData?.roads1968, vectorsData?.roadLabels1968, {
-    is1968: true,
     noYellowCenterline: true,
     streams: vectorsData?.streams1968 || [],
     trams: vectorsData?.tram1968 || [],
@@ -1289,10 +1307,16 @@ function rebuildRoads() {
 
   if (vectorsData?.roads1951?.length) {
     registerLayer('map1951', vectorsData.roads1951, vectorsData.roadLabels1951, {
-      is1968: true,
       noYellowCenterline: true,
       streams: vectorsData.streams1951 || [],
       trams: vectorsData.trams1951 || [],
+    });
+  }
+  if (vectorsData?.roads1970?.length) {
+    registerLayer('map1970', vectorsData.roads1970, vectorsData.roadLabels1970, {
+      noYellowCenterline: true,
+      streams: vectorsData.streams1970 || [],
+      trams: vectorsData.trams1970 || [],
     });
   }
   if (vectorsData?.roadsEra6?.length) {
@@ -1315,7 +1339,6 @@ function rebuildRoads() {
   }
   if (vectorsData?.roads1946?.length) {
     registerLayer('map1946', vectorsData.roads1946, vectorsData.roadLabels1946, {
-      is1968: true,
       noYellowCenterline: true,
       streams: vectorsData.streams1946 || [],
       trams: vectorsData.trams1946 || [],
@@ -1323,7 +1346,6 @@ function rebuildRoads() {
   }
   if (vectorsData?.roads1922?.length) {
     registerLayer('map1922', vectorsData.roads1922, vectorsData.roadLabels1922, {
-      early: true,
       noYellowCenterline: true,
       streams: vectorsData.streams1922 || [],
       trams: vectorsData.trams1922 || [],
@@ -1331,7 +1353,6 @@ function rebuildRoads() {
   }
   if (vectorsData?.roads1936?.length) {
     registerLayer('map1936', vectorsData.roads1936, vectorsData.roadLabels1936, {
-      early: true,
       noYellowCenterline: true,
       streams: vectorsData.streams1936 || [],
       trams: vectorsData.trams1936 || [],
@@ -1339,7 +1360,6 @@ function rebuildRoads() {
   }
   if (vectorsData?.roads1913?.length) {
     registerLayer('map1913', vectorsData.roads1913, vectorsData.roadLabels1913, {
-      early: true,
       noYellowCenterline: true,
       streams: vectorsData.streams1913 || [],
       trams: vectorsData.trams1913 || [],
@@ -1352,7 +1372,6 @@ function rebuildRoads() {
       vectorsData?.[`roadsEra${n}`],
       vectorsData?.[`roadLabelsEra${n}`],
       {
-        early: true,
         noYellowCenterline: true,
         yLift: n === 0 ? 0.22 : 0.0,
         streams: vectorsData?.[`streamsEra${n}`] || [],
@@ -1831,6 +1850,17 @@ function rebuildWallsAndTrees(mats) {
     }
     return false;
   };
+  // 장식 나무가 남서측 시료병실·복도·분병실 지붕을 뚫고 서지 않게 한다(나무 폭만큼 2.5m 여유)
+  const wardPlans = (buildingsData || []).filter((b) => /^(charity_ward|west_clinic)/.test(b.id) && b.plan?.length > 2).map((b) => b.plan);
+  const onWardBuilding = (px, pz) => wardPlans.some((pl) => {
+    let inside = false;
+    for (let i = 0, j = pl.length - 1; i < pl.length; j = i++) {
+      const [ax, az] = pl[i], [bx, bz] = pl[j];
+      if (ptSegDist(px, pz, ax, az, bx, bz) < 2.5) return true;
+      if ((az > pz) !== (bz > pz) && px < ((bx - ax) * (pz - az)) / (bz - az) + ax) inside = !inside;
+    }
+    return inside;
+  });
   let seed = 1908;
   const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   for (const [x0, x1, z0, z1, count, hideInMadeungsan] of zones) {
@@ -1860,7 +1890,7 @@ function rebuildWallsAndTrees(mats) {
         tree.add(blob);
       }
       tree.position.set(tx, ty - 0.4, tz);
-      treesGroup.add(tree);
+      if (!onWardBuilding(tx, tz)) treesGroup.add(tree);
     }
   }
   treesGroup.visible = state.showTrees;
@@ -2272,6 +2302,7 @@ const _CORE_LANDMARK_IDS = new Set([
   'keijo_univ_law_lit', 'keijo_univ_science_hall', 'keijo_univ_east_lib',
   'keijo_univ_south_hall', 'keijo_med_north_lab', 'keijo_med_west_basic',
   'kth_main_h_west', 'central_lab_e', 'charity_ward_sw_1916', 'charity_ward_1930s',
+  'west_clinic_w1_1916', 'official_res_1', 'official_res_2', 'official_res_3', 'official_res_4',
   'r19282599', 'w415939728', 'w380863263', 'w1027666925', 'w304259111', 'w613332355',
 ]);
 
@@ -2336,7 +2367,7 @@ function updateLabelPinDeclutter() {
     }
 
     const score = (isSel ? 1e9 : 0) + (isCore ? 50000 : 0) + (b.category === 'palace' ? 12000 : 0) + (b.area || 0) - (isMinor ? 5000 : 0);
-    candidates.push({ item, isSel, sx, sy, hw, hh, score });
+    candidates.push({ item, isSel, isCore, sx, sy, hw, hh, score });
   }
 
   // 건물 이름표를 먼저 배치하되, 촬영 위치 찾기 중에는 하늘색 기준점 핀(⊕)이 차지한 자리를 먼저 비워 둔다.
@@ -2345,8 +2376,13 @@ function updateLabelPinDeclutter() {
   for (const c of candidates) {
     let blocked = false;
     if (!c.isSel || state.pnpActive) {
+      // 주요 건물끼리는 글자 수로 어림한 폭이 아니라 실제 이름표 폭으로 겹침을 본다(어림값이 넓어 겹치지 않는 이름표가 빠졌음).
+      const cBox = c.isCore ? measureLabelHalfBox(c.item.pinEl?.textContent || c.item.b.name, false) : null;
       for (const p of placed) {
-        if (Math.abs(c.sx - p.sx) < (c.hw + p.hw) && Math.abs(c.sy - p.sy) < (c.hh + p.hh)) {
+        const useReal = cBox && p.isCore;
+        const minDx = useReal ? cBox.hw + p.realHw + 4 : c.hw + p.hw;
+        const minDy = useReal ? cBox.hh + p.realHh + 2 : c.hh + p.hh;
+        if (Math.abs(c.sx - p.sx) < minDx && Math.abs(c.sy - p.sy) < minDy) {
           blocked = true;
           break;
         }
@@ -2538,31 +2574,44 @@ function restoreDefaultBuildingPins() {
   syncExtraCallouts(null);
 }
 
-// 2기·3기 세부 시기 단추: 시대마다 고를 수 있는 연도와 기본값
-const ERA_SUB_YEARS = { 2: [1916, 1922], 3: [1928, 1936] };
-const ERA_SUB_DEFAULT = { 2: 1916, 3: 1936 };
+// 2기·3기 하단 공용 세부 시점 막대: 시대마다 고를 수 있는 3단계 연도와 기본값(각 기수 마지막 완공 시점)
+const ERA_SUB_YEARS = { 2: [1916, 1923, 1925], 3: [1928, 1936, 1945] };
+const ERA_SUB_DEFAULT = { 2: 1925, 3: 1945 };
 
 function syncEraSubBars() {
   const noPhoto = !state.photoOverlayActive && !state.activePresetId;
+  const bar = document.getElementById('era-sub-bar');
+  const activeSubEra = (state.era === 2 || state.era === 3) ? state.era : null;
+  if (bar) {
+    bar.classList.toggle('hidden', !(activeSubEra !== null && noPhoto));
+  }
+  const labelEl = document.getElementById('era-sub-label');
+  if (labelEl && activeSubEra !== null) {
+    labelEl.textContent = `${activeSubEra}기 세부 시점`;
+  }
+  let metaText = null;
   for (const e of [2, 3]) {
-    const bar = document.getElementById(`era${e}-sub-bar`);
-    if (!bar) continue;
-    bar.classList.toggle('hidden', !(state.era === e && noPhoto));
+    const grp = document.getElementById(`era${e}-sub-group`);
+    if (grp) grp.classList.toggle('hidden', activeSubEra !== e);
     const cur = state.era === e ? getTerrainYear(e) : (state.subYearByEra?.[e] ?? ERA_SUB_DEFAULT[e]);
-    let metaText = null;
     document.querySelectorAll(`.era${e}-sub-btn`).forEach((btn) => {
       const on = Number(btn.dataset.subyear) === cur;
       btn.classList.toggle('active', on);
-      if (on) metaText = btn.dataset.meta || `지형 ${cur}년`;
+      if (on && activeSubEra === e) metaText = btn.dataset.meta || `${cur}년`;
     });
-    const metaEl = document.getElementById(`era${e}-sub-meta`);
-    if (metaEl) metaEl.textContent = metaText || `지형 ${cur}년`;
+  }
+  const metaEl = document.getElementById('era-sub-meta');
+  if (metaEl && activeSubEra !== null) {
+    const cur = getTerrainYear(activeSubEra);
+    metaEl.textContent = metaText || `${cur}년`;
   }
 }
 
 function setEraSubYear(subYear) {
   const y = Number(subYear);
-  const targetEra = y >= 1911 && y <= 1923 ? 2 : 3;
+  const targetEra = y >= 1910 && y <= 1925 ? 2 : 3;
+  // 지금 깔린 지도가 그 시대의 기본 지도일 때만 새 시점의 기본 지도로 바꾼다(비교 지도를 골라 둔 화면은 그대로 둔다)
+  const onDefaultMap = [ERA_DEFAULT_MAP[targetEra], ...Object.values(ERA_SUB_DEFAULT_MAP[targetEra] || {})].includes(state.mapLayer);
   state.subYear = ERA_SUB_YEARS[targetEra].includes(y) ? y : ERA_SUB_DEFAULT[targetEra];
   if (!state.subYearByEra) state.subYearByEra = {};
   state.subYearByEra[targetEra] = state.subYear;
@@ -2570,13 +2619,8 @@ function setEraSubYear(subYear) {
     setEra(targetEra);
     return;
   }
-  if (targetEra === 2 && !state.photoOverlayActive && !state.activePresetId) {
-    const y2 = getTerrainYear(2);
-    if (y2 === 1922) {
-      setMapLayer('1922_topo');
-    } else if (state.mapLayer !== '1916_site') {
-      setMapLayer('1913_cadastral');
-    }
+  if (onDefaultMap && !state.photoOverlayActive && !state.activePresetId && state.mapLayer !== defaultMapForEra(targetEra)) {
+    setMapLayer(defaultMapForEra(targetEra));
   }
   syncEraSubBars();
   syncTerrainForCurrentState();
@@ -3552,15 +3596,15 @@ function syncMapEraHint() {
   } else if (state.mapLayer === '1908_changgyeong') {
     parts.push('1908 창경궁급비원평면도(장서각 RD04548 · 융희 2년 4월 1:2,000 실측)는 0·1기 창경궁 비교용 레이어입니다. 1908년 4월 측량본이므로 어원사무국 관내 창경원(動物園·博物園·植物園) 표기가 들어 있습니다.');
   } else if (state.mapLayer === '1937_topo') {
-    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합 · 2단계 연속 보정)는 3기(1924–1945) 기본 지도입니다. 영희전 정전↔함춘문 간격은 1937 원판 내부 상대 편위로 약 6~7m 예외가 적용됩니다.');
+    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합 · 2단계 연속 보정)는 3기(1926–1945) 기본 지도입니다. 영희전 정전↔함춘문 간격은 1937 원판 내부 상대 편위로 약 6~7m 예외가 적용됩니다.');
   } else if (state.mapLayer === '1936_parcel') {
-    parts.push('1936 대경성정도 제5호는 3기(1924–1945) 지번 대조용 비교 레이어입니다. 지번 없는 대형 공지(대학병원·창경원·제국대학) 건물 기호의 약식 편위로 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도를 사용합니다.');
+    parts.push('1936 대경성정도 제5호는 3기(1926–1945) 지번 대조용 비교 레이어입니다. 지번 없는 대형 공지(대학병원·창경원·제국대학) 건물 기호의 약식 편위로 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도를 사용합니다.');
   } else if (state.mapLayer === '1989_ortho') {
     parts.push('1989 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진 레이어이며 6기 도로를 함께 표시합니다. 연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이므로, 건물 대조 시 1996 정사영상 또는 6기 전용 디지털 지도를 함께 확인하세요.');
   } else if (state.mapLayer === '1996_ortho') {
     parts.push('1996 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진 레이어이며 6기 도로를 함께 표시합니다. 지도식 기본 도면은 1989–1996 6기 전용 디지털 지도를 선택하세요.');
   } else if (state.mapLayer === '2020_ortho') {
-    parts.push('2020 서울시 항공 정사영상(실측 4.23px/m · 0.24m/px)은 7기(2004–현재) 비교용 항공사진 레이어이며 현대 도로를 함께 표시합니다. 지도식 기본 도면은 2023 현대 디지털 지도를 선택하세요.');
+    parts.push('2020 서울시 항공 정사영상(실측 4.23px/m · 0.24m/px)은 7기(2002–현재) 비교용 항공사진 레이어이며 현대 도로를 함께 표시합니다. 지도식 기본 도면은 2023 현대 디지털 지도를 선택하세요.');
   } else if (state.mapLayer === '1951_ams_l952' && state.era !== 4) {
     parts.push('1951 AMS L952 서울북부도(1947–1950 항공사진 측도)는 해방 후 서울대 의대 부속병원 4기(1946–1967)의 기본 바탕 지도입니다.');
   } else if (state.mapLayer === '1946_ams') {
@@ -3604,13 +3648,13 @@ function setEra(eraNum) {
   state.era = eraNum;
   // 2기·3기로 들어오면 세부 연도를 그 시대 범위에 맞춘다(범위 안이면 그대로, 밖이면 그 시대에서 마지막으로 고른 값 또는 기본값)
   if (eraNum === 2 || eraNum === 3) {
-    const lo = eraNum === 2 ? 1911 : 1924;
-    const hi = eraNum === 2 ? 1923 : 1945;
+    const lo = eraNum === 2 ? 1910 : 1926;
+    const hi = eraNum === 2 ? 1925 : 1945;
     if (!(Number.isInteger(state.subYear) && state.subYear >= lo && state.subYear <= hi)) {
       const remembered = state.subYearByEra ? state.subYearByEra[eraNum] : undefined;
       state.subYear = Number.isInteger(remembered) && remembered >= lo && remembered <= hi
         ? remembered
-        : (eraNum === 2 ? 1916 : 1936);
+        : (eraNum === 2 ? 1925 : 1945);
     }
   }
   if (state.photoOverlayActive || state.activePresetId) {
@@ -3630,19 +3674,8 @@ function setEra(eraNum) {
   document.querySelectorAll('.era-btn').forEach((b) => {
     b.classList.toggle('active', Number(b.dataset.era) === eraNum);
   });
-  if (!state.photoOverlayActive && !state.activePresetId && ERA_DEFAULT_MAP[eraNum]) {
-    let targetMap = ERA_DEFAULT_MAP[eraNum];
-    if (eraNum === 2) {
-      const y2 = typeof getTerrainYear === 'function' ? getTerrainYear(2) : state.subYear;
-      if (y2 === 1922) {
-        targetMap = '1922_topo';
-      } else if (state.mapLayer === '1916_site') {
-        targetMap = '1916_site';
-      } else {
-        targetMap = '1913_cadastral';
-      }
-    }
-    setMapLayer(targetMap);
+  if (!state.photoOverlayActive && !state.activePresetId && defaultMapForEra(eraNum)) {
+    setMapLayer(defaultMapForEra(eraNum));
   }
   syncMapEraHint();
   syncDaehanPlazaPosition();
@@ -3679,8 +3712,8 @@ function handleEraTabClick(eraNum) {
     }
     state.photoCompareMode = 'custom';
     setEra(targetEra);
-    if (ERA_DEFAULT_MAP[targetEra]) {
-      setMapLayer(ERA_DEFAULT_MAP[targetEra]);
+    if (defaultMapForEra(targetEra)) {
+      setMapLayer(defaultMapForEra(targetEra));
     }
     toast(`사진 중첩 상태를 유지한 채 ${targetEra}기 복원과 비교합니다. 종료 시 원래 시대로 돌아갑니다.`);
     return;

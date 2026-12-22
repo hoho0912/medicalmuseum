@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.55판 · v1.0.55)</title>
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.56판 · v1.0.56)</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=1.0.55" />
+  <link rel="stylesheet" href="./style.css?v=1.0.56" />
   <style>
     .era-sub-bar {
       position: fixed;
-      top: 84px;
+      bottom: 50px;
       left: var(--panel-left-offset);
       right: var(--panel-right-offset);
       margin: 0 auto;
       width: fit-content;
-      z-index: 19;
+      max-width: calc(100vw - var(--panel-left-offset) - var(--panel-right-offset));
+      z-index: 18;
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       background: rgba(20, 23, 21, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-brass);
-      border-radius: 8px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      border-radius: 9px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
       white-space: nowrap;
+      overflow-x: auto;
     }
-    .era-sub-bar.hidden { display: none; }
+    .era-sub-bar.hidden, .era-sub-group.hidden { display: none; }
     .era-sub-label {
       font-family: var(--font-serif);
       font-size: 11px;
@@ -86,20 +88,20 @@
 
     <div class="era-bar" role="tablist" aria-label="시대 선택">
       <button class="era-btn" data-era="0">
-        <span class="era-year">0기 · 1906</span>
+        <span class="era-year">0기 · ~1907</span>
         <span class="era-label">대한의원 이전</span>
       </button>
       <button class="era-btn active" data-era="1">
-        <span class="era-year">1기 · 1908</span>
-        <span class="era-label">대한의원 창건</span>
+        <span class="era-year">1기 · 1908–1910</span>
+        <span class="era-label">대한의원</span>
       </button>
       <button class="era-btn" data-era="2">
-        <span class="era-year">2기 · 1910–1923</span>
-        <span class="era-label">총독부의원 확장</span>
+        <span class="era-year">2기 · 1910–1925</span>
+        <span class="era-label">조선총독부의원 · 경성의학전문학교</span>
       </button>
       <button class="era-btn" data-era="3">
-        <span class="era-year">3기 · 1924–1945</span>
-        <span class="era-label">경성제대 · 부속의원</span>
+        <span class="era-year">3기 · 1926–1945</span>
+        <span class="era-label">경성제대 의학부 · 부속의원</span>
       </button>
       <button class="era-btn" data-era="4">
         <span class="era-year">4기 · 1946–1967</span>
@@ -114,7 +116,7 @@
         <span class="era-label">서울대병원 현대화</span>
       </button>
       <button class="era-btn" data-era="7">
-        <span class="era-year">7기 · 2004–현재</span>
+        <span class="era-year">7기 · 2002–현재</span>
         <span class="era-label">현재 캠퍼스</span>
       </button>
     </div>
@@ -126,24 +128,20 @@
     </div>
   </header>
 
-  <!-- Era 2 (1910–1923) Early / Late Sub-Period Toggle Bar -->
-  <div id="era2-sub-bar" class="era-sub-bar hidden" role="group" aria-label="2기 전기·후기 세부 시기 전환">
-    <span class="era-sub-label">2기 세부 시기</span>
-    <div class="pcb-group">
-      <button type="button" class="pcb-btn era2-sub-btn active" id="btn-era2-early" data-subyear="1916" data-meta="지형 1916년" title="2기 전기(1910–1920): 대표 지형 1916년 · 총독부의원 날개채·병동·해부실 확장기">2기 전기 1910–20</button>
-      <button type="button" class="pcb-btn era2-sub-btn" id="btn-era2-late" data-subyear="1922" data-meta="지형 1922년 (외래본관 완공 전 자연사면)" title="2기 후기(1921–1923): 지형 1922년(1911～1923 2기 행 + 1921～1923 외래본관 완공 전 자연사면·북동 대지 전이 행) · 1928년 석축 절토 미혼입">2기 후기 1921–23</button>
+  <!-- Bottom Shared Sub-Period Toggle Bar (Era 2 & Era 3: 3 steps each) -->
+  <div id="era-sub-bar" class="era-sub-bar hidden" role="group" aria-label="시대 세부 시점 전환">
+    <span class="era-sub-label" id="era-sub-label">2기 세부 시점</span>
+    <div class="pcb-group era-sub-group hidden" id="era2-sub-group" data-era-group="2">
+      <button type="button" class="pcb-btn era-sub-btn era2-sub-btn" id="btn-era2-1916" data-era="2" data-subyear="1916" data-meta="1916년 · 경성의전 이전" title="2기 1단계(1910–1916): 경성의학전문학교 이전 · 부속의학교(의학강습소) · 1913 지적원도 대지 민가 및 총독부의원 초기 확장기">1910–16 경성의전 이전</button>
+      <button type="button" class="pcb-btn era-sub-btn era2-sub-btn" id="btn-era2-1923" data-era="2" data-subyear="1923" data-meta="1923년 · 경성의전 건립" title="2기 2단계(1917–1923): 경성의학전문학교 교사 신축 · 외래본관 완공 전 자연사면 유지기">1917–23 경성의전 건립</button>
+      <button type="button" class="pcb-btn era-sub-btn era2-sub-btn active" id="btn-era2-1925" data-era="2" data-subyear="1925" data-meta="1925년 · 외래본관 완공" title="2기 3단계(1924–1925, 기본): 외래본관(1924.2) · 남서 시료병실 개축 완공 · 1928년 석축 절토 미혼입">1924–25 외래본관 완공</button>
     </div>
-    <span class="era-sub-meta" id="era2-sub-meta">지형 1916년</span>
-  </div>
-
-  <!-- Era 3 (1924–1945) Early / Late Sub-Period Toggle Bar -->
-  <div id="era3-sub-bar" class="era-sub-bar hidden" role="group" aria-label="3기 전기·후기 세부 시기 전환">
-    <span class="era-sub-label">3기 세부 시기</span>
-    <div class="pcb-group">
-      <button type="button" class="pcb-btn era3-sub-btn" id="btn-era3-early" data-subyear="1928" data-meta="지형 1928년 (행 3)" title="3기 전기(1924–1934): 대표 지형 1928년(행 3) · 외래본관 신축·의학부 창설 및 목조 병동 존치기">3기 전기 1924–34</button>
-      <button type="button" class="pcb-btn era3-sub-btn active" id="btn-era3-late" data-subyear="1936" data-meta="지형 1936년 (행 4)" title="3기 후기(1935–1945): 대표 지형 1936년(행 4) · 철근콘크리트(RC) 병동 개축기">3기 후기 1935–45</button>
+    <div class="pcb-group era-sub-group hidden" id="era3-sub-group" data-era-group="3">
+      <button type="button" class="pcb-btn era-sub-btn era3-sub-btn" id="btn-era3-1928" data-era="3" data-subyear="1928" data-meta="1928년 · 목조 병동" title="3기 1단계(1926–1934): 경성제대 의학부 출범 · 1928~1930 지균·석축 및 구 목조 병동 존치기">1926–34 목조 병동</button>
+      <button type="button" class="pcb-btn era-sub-btn era3-sub-btn" id="btn-era3-1936" data-era="3" data-subyear="1936" data-meta="1936년 · 북측 RC 개축" title="3기 2단계(1935–1938): 북측 제3·4병동 철근콘크리트(RC) 개축 · 남측 목조 병동 병존기">1935–38 북측 RC 개축</button>
+      <button type="button" class="pcb-btn era-sub-btn era3-sub-btn active" id="btn-era3-1945" data-era="3" data-subyear="1945" data-meta="1945년 · 전 병동 개축" title="3기 3단계(1939–1945, 기본): 제1·2·3·4병동 전 병동 철근콘크리트(RC) 개축 완료기">1939–45 전 병동 개축</button>
     </div>
-    <span class="era-sub-meta" id="era3-sub-meta">지형 1936년 (행 4)</span>
+    <span class="era-sub-meta" id="era-sub-meta">1925년 · 외래본관 완공</span>
   </div>
 
   <!-- Floating Photo Comparison Bar (visible during photo preset / overlay mode) -->
@@ -315,8 +313,8 @@
           <optgroup label="기본 지도">
             <option value="1906_madeungsan">1906 마등산실형도 · 장서각 RD04549 — 0기</option>
             <option value="1908_blueprint" selected>1908 대한의원 배치도 원도(창경궁 RD04548 결합) — 1기</option>
-            <option value="1913_cadastral">1913 연건·원남·동숭 지적원도 12도엽 — 2기 전기</option>
-            <option value="1922_topo">1922 조선총독부 경성도 — 2기 후기</option>
+            <option value="1913_cadastral">1913 연건·원남·동숭 지적원도 12도엽 — 2기 1910～16</option>
+            <option value="1922_topo">1922 조선총독부 경성도 — 2기 1917～25</option>
             <option value="1937_topo">1937 조선총독부 1:10,000 경성지형도 — 3기</option>
             <option value="1951_ams_l952">1951 미 육군지도국 AMS L952 서울북부도 — 4기</option>
             <option value="1970_ams_l952">1970년대 미군 서울 시가도 — 5기</option>
@@ -325,7 +323,7 @@
           </optgroup>
           <optgroup label="비교 지도">
             <option value="1908_changgyeong">1908 창경궁급비원평면도 · 장서각 RD04548 (0·1기 비교)</option>
-            <option value="1916_site">1916 총독부의원 부지평면도</option>
+            <option value="1916_site">1916 총독부의원 부지평면도 (2기 비교)</option>
             <option value="1936_parcel">1936 대경성정도 제5·4·2호 (3기 지번 비교)</option>
             <option value="1946_ams">1946 미 육군지도국 AMS L951 프린스턴판</option>
             <option value="1968_seoul">1968 최신서울특별시가도</option>
@@ -514,7 +512,7 @@
         <h2>안내</h2>
         <button type="button" class="panel-close" data-close-drawer aria-label="안내 닫기">✕</button>
       </div>
-      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,670동을 실제 땅 높이 위에 세우고, 옛 사진 68장을 찍힌 자리에서 겹쳐 봅니다</p>
+      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,738동을 실제 땅 높이 위에 세우고, 옛 사진 68장을 찍힌 자리에서 겹쳐 봅니다</p>
       <p class="help-text" id="help-contents-summary"></p>
       <div class="sub-head">움직이는 법</div>
       <ul class="help-list">
@@ -524,7 +522,7 @@
         <li>땅을 두 번 누르기: 그곳을 가운데로</li>
         <li>건물이나 이름표 누르기: 상세 보기</li>
       </ul>
-      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.55판</div>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.56판</div>
     </section>
   </aside>
 
@@ -597,6 +595,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=1.0.55"></script>
+  <script type="module" src="./js/app.js?v=1.0.56"></script>
 </body>
 </html>

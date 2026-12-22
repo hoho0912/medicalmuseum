@@ -21,22 +21,22 @@
    ]
   },
   "preset_1908_main_gate": {
-   "checkedAt": "2026-12-19 13:35",
+   "checkedAt": "2026-12-22 14:17",
    "fails": [],
-   "key": "0464fb1f269d65a1",
+   "key": "7e2e9474640663fb",
    "pass": true,
-   "rmsPctW": 0.78,
-   "rmsPx": 8.77,
+   "rmsPctW": 0.76,
+   "rmsPx": 8.5,
    "seen": {
-    "image": "out/gate_1908/realign_1219/overlay_gate1908_guardhouse_aligned.png",
-    "key": "0464fb1f269d65a1",
-    "note": "북쪽 갈림길(-157.29, 99.50) 확정 카메라 48% 겹침 화면에서 문위소 용마루 장식·반박공 지붕·처마·문주 4개·세로 大韓醫院 문패·철문·양측 곡선 담·본관 시계탑이 사진 위에 함께 겹침",
+    "image": "out/gate_20261222/qa_outline_gate17.png",
+    "key": "7e2e9474640663fb",
+    "note": "문주 4개·문위소 지붕·담 위쪽·시계탑의 외곽선이 사진과 겹친다. 왼쪽 문주와 담의 밑동은 3D 땅이 사진보다 높아 가려진다(1111px 그림에서 봄)",
     "result": "맞음",
-    "sha256": "d3c48149c6434416f90343c68fba85046d9f366a7f9457dbf523d81e0227734f"
+    "sha256": "3160c76de2e95b93eb49ab56699853d4e8f0415ee379a804c17849835a9dbc06"
    },
    "warns": [
-    "주점 가로 0.410",
-    "땅 위 +2.45m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+    "주점 가로 0.400",
+    "땅 위 +2.70m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
    ]
   },
   "preset_1908_rear_wards": {
@@ -867,16 +867,17 @@
    ]
   },
   "preset_1930s_univ_aerial": {
-   "checkedAt": "2026-12-18 05:56",
+   "checkedAt": "2026-12-22 22:51",
    "fails": [
-    "풀이 오차 28px(2.05%)",
-    "뺀 점 어긋남 최대 68px(4.97%, bugaksan_peak)",
-    "다시 풀면 카메라가 268.3m 옮겨 감"
+    "풀이 오차 137px(10.09%)",
+    "뺀 점 어긋남 가운데 값 138px(10.12%)",
+    "뺀 점 어긋남 최대 333px(24.51%, bugaksan_peak)",
+    "다시 풀면 카메라가 293.9m 옮겨 감"
    ],
-   "key": "42c9a55396609c7d",
+   "key": "d1abac16069f80e5",
    "pass": false,
-   "rmsPctW": 2.05,
-   "rmsPx": 27.83,
+   "rmsPctW": 10.09,
+   "rmsPx": 137.24,
    "warns": []
   },
   "preset_1934_keijo_univ": {
@@ -1009,20 +1010,18 @@
    ]
   },
   "preset_1968_main_gate": {
-   "checkedAt": "2026-12-18 05:56",
-   "fails": [
-    "뺀 점 어긋남 최대 117px(12.07%, gate_pillar_R_1968)"
-   ],
-   "key": "bf7ad99e1c0126fe",
-   "pass": false,
-   "rmsPctW": 0.68,
-   "rmsPx": 6.54,
+   "checkedAt": "2026-12-22 22:19",
+   "fails": [],
+   "key": "7f880f4128491402",
+   "pass": true,
+   "rmsPctW": 0.76,
+   "rmsPx": 7.38,
    "seen": {
-    "image": "out/photo_overlay_20261218/qa_outline_preset_1968_main_gate.png",
-    "key": "bf7ad99e1c0126fe",
-    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "image": "out/gate_new_20261222/qa/qa_outline_gate1968b.png",
+    "key": "7f880f4128491402",
+    "note": "벽돌 문기둥 2개, 수위실 창과 지붕, 구 외래진료소 지붕 탑과 현관의 외곽선이 사진과 겹침",
     "result": "맞음",
-    "sha256": "1b995ae95669243b2abae239e31d4f9fb546d2b13b98179c5f217c0c73c4886e"
+    "sha256": "688407e9584524b7444c04dd74d13bcfedc7a635ef099ac589732d4f4fcbe6ab"
    },
    "warns": []
   },

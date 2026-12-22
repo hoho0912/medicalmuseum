@@ -2,7 +2,7 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 128,
+  "modelCount": 127,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
@@ -18,33 +18,13 @@
       "protectedInBatch": false,
       "glbSha256": "8468825071be71decadc07b0c166d3168596c16822c820ff12afc5af5adbcc3b"
     },
-    "central_lab_e": {
-      "blend": "blender/central_lab_e.blend",
-      "glb": "viewer/assets/models/central_lab_e.glb",
-      "originScript": "blender/build_era23_complete.py",
+    "charity_ward_1930s": {
+      "blend": "blender/charity_ward_1930s.blend",
+      "glb": "viewer/assets/models/charity_ward_1930s.glb",
+      "originScript": "",
       "protectedInBatch": false,
-      "glbSha256": "f2f664a9f25e08aadacb9f019870ad42a84e63484a79a132feb51f5579244bb2"
-    },
-    "central_lab_w": {
-      "blend": "blender/central_lab_w.blend",
-      "glb": "viewer/assets/models/central_lab_w.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "b75443ff240af44e71f4e63662f21a49af21b215a88e4b7ab0abd87ef63c12bc"
-    },
-    "charity_ward_sw": {
-      "blend": "blender/charity_ward_sw.blend",
-      "glb": "viewer/assets/models/charity_ward_sw.glb",
-      "originScript": "blender/build_era23_split.py",
-      "protectedInBatch": false,
-      "glbSha256": "dfa2bbe14e51a2478663092bb4514e1511cb44cdc2c2efee1e90d7cd14c1d5ff"
-    },
-    "colonial_residence": {
-      "blend": "blender/colonial_residence.blend",
-      "glb": "viewer/assets/models/colonial_residence.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "c0d80750928d2d68f7d5acbd007e09c9402686c1ae4584a652ad5417e6b7d261"
+      "glbSha256": "0cd350de29167447c7399fea12e0ba1962bcaf8de78182b1829a44999609e382",
+      "lastInstalledAt": "2026-12-22 19:16:00"
     },
     "context_pack_e2_00": {
       "blend": "blender/context_pack_e2_00.blend",
@@ -151,6 +131,13 @@
       "protectedInBatch": false,
       "glbSha256": "0dac81eb34529dda71ec649eb0e5828b4f4bc423275814639c4b5bbc103da66c"
     },
+    "daehan_main_gate_era24": {
+      "blend": "blender/daehan_main_gate_era24.blend",
+      "glb": "viewer/assets/models/daehan_main_gate_era24.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "a993c5a3f619ce10647b34de7ecad143b743f9eed6ce240c6c57134a55c205cd"
+    },
     "daehan_main_side_ramps_1908": {
       "blend": "blender/daehan_main_side_ramps_1908.blend",
       "glb": "viewer/assets/models/daehan_main_side_ramps_1908.glb",
@@ -158,19 +145,36 @@
       "protectedInBatch": false,
       "glbSha256": "7bd033a4648a0c0dccf1e9420f67434a9c27e8a978885694aebea515c6a9cf24"
     },
+    "daehan_med_school_1909": {
+      "blend": "blender/daehan_med_school_1909.blend",
+      "glb": "viewer/assets/models/daehan_med_school_1909.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "201a5d1295df72f258986067c49f2379d53f5053d50a3e07707a01b3c4e9fa89",
+      "lastInstalledAt": "2026-12-22 19:16:00"
+    },
+    "daehan_residence_no1": {
+      "blend": "blender/daehan_residence_no1.blend",
+      "glb": "viewer/assets/models/daehan_residence_no1.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "a025c8e60c2c6a8e531f3d8cdf601fd1ddd14a59c82575e1d52a73fc393fdd4c",
+      "lastInstalledAt": "2026-12-22 19:59:02"
+    },
+    "daehan_residence_no2": {
+      "blend": "blender/daehan_residence_no2.blend",
+      "glb": "viewer/assets/models/daehan_residence_no2.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "2bb2a677c49e11c852d8ddac6f0e4574053f79e5ab5a9da0da4094529fad81fd",
+      "lastInstalledAt": "2026-12-22 19:59:02"
+    },
     "dental_college_1970": {
       "blend": "blender/dental_college_1970.blend",
       "glb": "viewer/assets/models/dental_college_1970.glb",
       "originScript": "blender/build_modern_hospital.py",
       "protectedInBatch": true,
       "glbSha256": "5b8f75cf1641b618cba63e7bad41edaa477d751b16b2889a7e013621781c1eda"
-    },
-    "dongsung_south_u": {
-      "blend": "blender/dongsung_south_u.blend",
-      "glb": "viewer/assets/models/dongsung_south_u.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "e1668aefa151f27dc7014c02d2ebb0c305739a7f8c0d1aae017b45b086948f07"
     },
     "hamchunmun": {
       "blend": "blender/hamchunmun.blend",
@@ -186,6 +190,14 @@
       "protectedInBatch": false,
       "glbSha256": "6472334e99195e74425ef6bc8242e3f4427098113ebaf5d2dbed505badfa7b4d"
     },
+    "hosp_autopsy_lab_wood": {
+      "blend": "blender/hosp_autopsy_lab_wood.blend",
+      "glb": "viewer/assets/models/hosp_autopsy_lab_wood.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "e57be0130f65b9f7c15b42fd23fcdcfcd1906a888874f12a61b3433c289b01fa",
+      "lastInstalledAt": "2026-12-22 19:16:00"
+    },
     "hosp_boiler_chimney": {
       "blend": "blender/hosp_boiler_chimney.blend",
       "glb": "viewer/assets/models/hosp_boiler_chimney.glb",
@@ -199,6 +211,14 @@
       "originScript": "blender/build_era23_complete.py",
       "protectedInBatch": false,
       "glbSha256": "1dfba9f9ab0d5d36da69d5eb43bb29b06c87704935e2eb52ec4c0a9c6739d560"
+    },
+    "hosp_branch_ward_wood": {
+      "blend": "blender/hosp_branch_ward_wood.blend",
+      "glb": "viewer/assets/models/hosp_branch_ward_wood.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "61afa19a251ba1513e1b74a5e5a6f3119a1cf36da7e07e9b721cd42eb3f2dc62",
+      "lastInstalledAt": "2026-12-22 19:16:00"
     },
     "iso_1908": {
       "blend": "blender/iso_1908.blend",
@@ -223,13 +243,6 @@
       "originScript": "blender/build_era23_split.py",
       "protectedInBatch": false,
       "glbSha256": "1d1f05bd91abb34d0131e231f82f76356ac46b8db2553dc47c2cbe741e0a8bba"
-    },
-    "keijo_med_1916_old": {
-      "blend": "blender/keijo_med_1916_old.blend",
-      "glb": "viewer/assets/models/keijo_med_1916_old.glb",
-      "originScript": "blender/build_era12_remaining.py",
-      "protectedInBatch": false,
-      "glbSha256": "31b57c492a24bd61571e84bdf1c10af45acb4ae5c35bd93fb9ae17992851498c"
     },
     "keijo_med_east_quad": {
       "blend": "blender/keijo_med_east_quad.blend",
@@ -280,34 +293,6 @@
       "protectedInBatch": false,
       "glbSha256": "d2d8c6e5c30db3ba74df822075905c2a25357448d98cb840224de960ea29d6e6"
     },
-    "keijo_univ_east_lib": {
-      "blend": "blender/keijo_univ_east_lib.blend",
-      "glb": "viewer/assets/models/keijo_univ_east_lib.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "89f565d15dce4cc46e809c90e2de23a310d8dc8173663e6102773c1208c8cf80"
-    },
-    "keijo_univ_law_lit": {
-      "blend": "blender/keijo_univ_law_lit.blend",
-      "glb": "viewer/assets/models/keijo_univ_law_lit.glb",
-      "originScript": "blender/build_era23_split.py",
-      "protectedInBatch": false,
-      "glbSha256": "7d9f7190692b217942d92e5a678001671d793792e4c634822c0c1313081ff788"
-    },
-    "keijo_univ_science_hall": {
-      "blend": "blender/keijo_univ_science_hall.blend",
-      "glb": "viewer/assets/models/keijo_univ_science_hall.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "e4056c16c5f519805b1df765d11a3299cc624d9f0ce46693caf2aab4666460cb"
-    },
-    "keijo_univ_south_hall": {
-      "blend": "blender/keijo_univ_south_hall.blend",
-      "glb": "viewer/assets/models/keijo_univ_south_hall.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "923cd48efbd75a8910801eb5be709358475326d47a765d8aac145f9d8caec633"
-    },
     "kitchen_1908": {
       "blend": "blender/kitchen_1908.blend",
       "glb": "viewer/assets/models/kitchen_1908.glb",
@@ -317,20 +302,6 @@
       "legacyOriginScripts": [
         "blender/build_hospital_and_univ.py"
       ]
-    },
-    "kth_main_h_west": {
-      "blend": "blender/kth_main_h_west.blend",
-      "glb": "viewer/assets/models/kth_main_h_west.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "b05103751bcceef6c54a7262b293d7b97838ff96fa576e9c6b76534b20272f72"
-    },
-    "kth_north_east_wing": {
-      "blend": "blender/kth_north_east_wing.blend",
-      "glb": "viewer/assets/models/kth_north_east_wing.glb",
-      "originScript": "blender/build_era23_complete.py",
-      "protectedInBatch": false,
-      "glbSha256": "6803f5c2d2d26ff0a40d0572cf6a11f1ff29746f2ea1d188e35a0d7ee8927afc"
     },
     "kth_workshop_hall": {
       "blend": "blender/kth_workshop_hall.blend",
@@ -471,6 +442,38 @@
       "protectedInBatch": true,
       "glbSha256": "e875fc265abe842a0ff4ded8e94a37c4f5c5260123399dd5d024a731ef0737e1",
       "lastInstalledAt": "2026-12-17 22:14:52"
+    },
+    "snuh_gate_brick": {
+      "blend": "blender/snuh_gate_brick.blend",
+      "glb": "viewer/assets/models/snuh_gate_brick.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "4830e38a2cd53a57d191d9a97580932dda1ff5bac2d285197e90939e5e337289",
+      "lastInstalledAt": "2026-12-22 22:17:21"
+    },
+    "snuh_gate_stone": {
+      "blend": "blender/snuh_gate_stone.blend",
+      "glb": "viewer/assets/models/snuh_gate_stone.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "c626fcdb26d4c385c6e7e5fbe8aaa0c74839adc56a49f9c5fe69405e1beef902",
+      "lastInstalledAt": "2026-12-22 22:17:21"
+    },
+    "snuh_gate_stone_era6": {
+      "blend": "blender/snuh_gate_stone_era6.blend",
+      "glb": "viewer/assets/models/snuh_gate_stone_era6.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "333b80ad26eaff381b4bf0862513d66603c4457eb15a655c1c6df74e4e3af518",
+      "lastInstalledAt": "2026-12-22 22:17:21"
+    },
+    "snuh_guardhouse_1968": {
+      "blend": "blender/snuh_guardhouse_1968.blend",
+      "glb": "viewer/assets/models/snuh_guardhouse_1968.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "72e44ba5e02e3e8d79f8cd1c090cf4c13c5addf7a9f07f9e12c82f90a5c7495d",
+      "lastInstalledAt": "2026-12-22 22:17:21"
     },
     "w1027666925": {
       "blend": "blender/w1027666925.blend",

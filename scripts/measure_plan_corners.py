@@ -213,10 +213,13 @@ def measure(root, bid, glb, roof_frac=0.55, suggest=False, plan_naver=None, draw
     man = json.load(open(os.path.join(root, 'viewer/assets/models/manifest.json')))
     meta = (man.get('models') or man).get(bid) or {}
     off = meta.get('offset') or [0, 0, 0]
-    roty = math.radians(meta.get('rotationY') or 0)
+    roty = float(meta.get('rotationY') or 0)  # 모델 목록의 rotationY 는 라디안이다(buildings.js 가 그대로 rotation.y 에 넣음)
     cx, cz = b['center'][0] + off[0], b['center'][1] + off[2]
     c, s = math.cos(roty), math.sin(roty)
-    vs = {(c * x + s * z + cx, y, -s * x + c * z + cz) for x, y, z in vs}
+    # 배율도 뷰어처럼 회전 앞에 곱한다. 여러 건물이 같은 GLB를 배율만 달리해 쓴다
+    sc = meta.get('scale') or 1
+    sx, sy, sz = (sc if isinstance(sc, (list, tuple)) else (sc, sc, sc))
+    vs = {(c * x * sx + s * z * sz + cx, y * sy, -s * x * sx + c * z * sz + cz) for x, y, z in vs}
     ys = [v[1] for v in vs]
     ymin, ymax = min(ys), max(ys)
     roof_y = ymin + roof_frac * (ymax - ymin)

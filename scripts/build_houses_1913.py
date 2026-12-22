@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2기 전기(1910~1920) 화면에 1913 지적원도의 대지(垈) 필지마다 추정 민가를 놓는다.
+"""2기(1910~1925) 화면에 1913 지적원도의 대지(垈) 필지마다 추정 민가를 놓는다(경성의전 부지 12채 1910~1916, 나머지 339채 1910~1925).
 
 차례
   1. mosaic   1913 연건·원남·동숭 지적원도 12도엽을 지도 빌더(scripts/map_builders/era2_3_maps.py)와 같은
@@ -751,6 +751,19 @@ def _overlap(a, b):
     return any(_pip(x, z, b) for x, z in a) or any(_pip(x, z, a) for x, z in b)
 
 
+# 1917.12 경성의학전문학교 동남 기슭 교사 신축으로 철거되는 부지 구획 내 12채 (2026-12-21 사용자 승인)
+KEIJO_MED_SITE_HOUSE_IDS = frozenset({
+    "h1913_p0159", "h1913_p0204", "h1913_p0205", "h1913_p0201",
+    "h1913_p0104", "h1913_p0078", "h1913_p0121", "h1913_p0264",
+    "h1913_p0311", "h1913_p0148", "h1913_p0234", "h1913_p0081",
+})
+
+# 공업전문학교·중앙시험소 부지에 든 집(2026-12-22 배치도 대조): 1916년 배치도에 이미 학교 건물이 있는 곳은 1915년까지, 1918년 도면의 새 건물 자리는 1916년까지
+KTH_SITE_HOUSE_END = {
+    "h1913_p0144": 1915, "h1913_p0211": 1915, "h1913_p0212": 1915, "h1913_p0315": 1915, "h1913_p0369": 1915, "h1913_p0103": 1915,
+    "h1913_p0062": 1916, "h1913_p0092": 1916, "h1913_p0110": 1916, "h1913_p0094": 1916,
+}
+
 # ---------------------------------------------------------------- 5. 건물 자료·모델 목록에 넣기
 REF_TEXT = ("참고 주택: 국립중앙박물관 유리건판 7352(1925)·엽서 40105(초가 6 : 기와 3 : 일본식 1, 一자 초가 앞면 약 8～9m, "
             "처마 초가 2.0m·기와 2.4～2.8m 추정)")
@@ -778,11 +791,14 @@ def apply(remove_only=False):
             x0, z0 = h["plan"][i]; x1, z1 = h["plan"][(i + 1) % len(h["plan"])]
             area += x0 * z1 - x1 * z0
         kind_ko = TYPES[h["kind"]]["name"]
+        in_keijo_med = h["id"] in KEIJO_MED_SITE_HOUSE_IDS
+        eyr_end = 1916 if in_keijo_med else KTH_SITE_HOUSE_END.get(h["id"], 1925)
+        span_desc = "2기 1단계(1910～1916, 경성의전 교사 신축 전) 화면에만 보인다." if in_keijo_med else f"2기(1910～{eyr_end}) 화면에 보인다."
         note = (f"{kind_ko} 추정 매스(필지 {h['parcel']['areaM2']}㎡ 안, 「垈」 글자 자리 {h['parcel']['label']}). "
-                f"1913 지적원도의 대지 필지마다 놓은 추정 건물이며 실제 집의 모양·자리는 자료가 없다. 2기 전기(1910～1920) 화면에만 보인다.")
+                f"1913 지적원도의 대지 필지마다 놓은 추정 건물이며 실제 집의 모양·자리는 자료가 없다. {span_desc}")
         bs.append({
             "id": h["id"], "name": h["name"], "category": "context", "eras": [2],
-            "eraYearRange": {"2": [1910, 1920]}, "eraNames": {"era2": h["name"]},
+            "eraYearRange": {"2": [1910, eyr_end]}, "eraNames": {"era2": h["name"]},
             "plan": h["plan"], "center": h["center"], "area": round(abs(area) / 2, 1),
             "groundY": h["groundY"], "minGroundY": h["minGroundY"], "maxGroundY": h["maxGroundY"],
             "height": h["ridge"], "levels": 1, "wall": h["wall"], "roof": "hip", "roofColor": h["roofColor"],
@@ -792,7 +808,7 @@ def apply(remove_only=False):
         man["models"][h["id"]] = {
             "url": "./assets/models/" + pack[h["id"]], "nodeName": h["id"], "version": "2026-12-18-h1913",
             "offset": [0, 0, 0], "rotationY": 0, "pinHeight": round(h["ridge"] + 1.5, 2),
-            "source": f"1913 지적원도 대지 추정 민가 — {sheet_src}; {REF_TEXT} (2기 전기 전용)",
+            "source": f"1913 지적원도 대지 추정 민가 — {sheet_src}; {REF_TEXT} (2기 전용)",
         }
     with open(bpath, "w", encoding="utf-8") as f:
         json.dump(bs, f, ensure_ascii=False, separators=(",", ":"))

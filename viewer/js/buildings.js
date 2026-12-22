@@ -355,7 +355,7 @@ export function isBuildingGhostEligible(b) {
 }
 
 /**
- * 시대(eraNum) 및 시대 내 세부 연도(activeYear: 예 3기 전기 1928 / 후기 1936 또는 활성 사진 연도)에 따른 건물 표시 판정.
+ * 시대(eraNum) 및 시대 내 세부 연도(activeYear: 예 3기 1928 / 1936 / 1945 또는 활성 사진 연도)에 따른 건물 표시 판정.
  * 세부 연도 필드(eraYearRange, subEraYears, yearFrom, yearTo)가 없는 기존 건물은 b.eras.includes(eraNum) 그대로 동작한다.
  */
 export function isBuildingActiveInEra(b, eraNum, activeYear = null) {
@@ -382,7 +382,7 @@ export function isBuildingActiveInEra(b, eraNum, activeYear = null) {
       ? (eraNum === 3 ? b.subEraYears : null)
       : (b.subEraYears[eraKey] ?? b.subEraYears[eraNum] ?? null);
     if (Array.isArray(list) && list.length > 0) {
-      const bucketYear = eraNum === 3 ? (activeYear <= 1934 ? 1928 : 1936) : activeYear;
+      const bucketYear = eraNum === 3 ? (activeYear <= 1934 ? 1928 : (activeYear <= 1938 ? 1936 : 1945)) : activeYear;
       if (!list.includes(activeYear) && !list.includes(bucketYear)) return false;
     }
   }

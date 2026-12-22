@@ -60,14 +60,23 @@ export function contentEraFor(item, currentEra, hasBuildingInEra, eraOfYear = ()
   return dated ?? eras[0];
 }
 
-// 2기·3기는 세부 시기가 둘이다. 자료의 시기에 적힌 해 가운데 그 시대에 드는 첫 해로 어느 쪽인지 고른다.
+// 2기·3기는 세부 시점이 3단계다. 자료의 시기에 적힌 해 가운데 그 시대에 드는 첫 해로 어느 단계인지 고른다.
 export function contentSubYear(item, era) {
-  const range = { 2: [1910, 1923, 1920, 1916, 1922], 3: [1924, 1945, 1934, 1928, 1936] }[era];
-  if (!range) return null;
-  const [from, to, split, early, late] = range;
-  const year = yearsIn(item.date).find((y) => y >= from && y <= to);
-  if (!year) return null;
-  return year <= split ? early : late;
+  if (era === 2) {
+    const year = yearsIn(item.date).find((y) => y >= 1910 && y <= 1925);
+    if (!year) return null;
+    if (year <= 1916) return 1916;
+    if (year <= 1923) return 1923;
+    return 1925;
+  }
+  if (era === 3) {
+    const year = yearsIn(item.date).find((y) => y >= 1926 && y <= 1945);
+    if (!year) return null;
+    if (year <= 1934) return 1928;
+    if (year <= 1938) return 1936;
+    return 1945;
+  }
+  return null;
 }
 
 export function createExplorer(api) {
@@ -161,10 +170,10 @@ export function createExplorer(api) {
       const order = { primary: 0, sub_primary: 1, secondary: 2 };
       mine.sort((a, b) => (order[a.eraRole] ?? 9) - (order[b.eraRole] ?? 9));
       mine.forEach((l, i) => {
-        const role = { primary: '기본', sub_primary: era === 2 ? '후기(1921–23) 기본' : '기본', secondary: '비교' }[l.eraRole] || '비교';
+        const role = { primary: l.layerKey === '1913_cadastral' ? '기본 (1910～16)' : '기본', sub_primary: '기본 (1917～25)', secondary: '비교', secondary_ortho: '비교' }[l.eraRole] || '비교';
         rows.push(`<tr data-map="${esc(l.layerKey)}" class="${l.layerKey === state.mapLayer ? 'on' : ''}">
           ${i === 0 ? `<th rowspan="${mine.length}">${era}기</th>` : ''}
-          <td><button type="button" class="link-btn">${esc(name(l.layerKey))}</button><span class="map-role">${role}${era === 2 && l.eraRole === 'primary' ? ' · 전기(1910–20)' : ''}</span></td>
+          <td><button type="button" class="link-btn">${esc(name(l.layerKey))}</button><span class="map-role">${role}</span></td>
           <td>${typeof l.canvasCoveragePct === 'number' ? `${Math.round(l.canvasCoveragePct)}%` : '-'}</td>
           <td>${esc(OUTER_KO[l.outerBackdrop] || l.outerBackdrop || '-')}</td></tr>`);
       });

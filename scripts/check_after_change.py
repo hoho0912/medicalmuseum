@@ -40,12 +40,13 @@ PHOTO_HEIGHT_KINDS = ("사람 높이", "높은 땅", "건물", "장비", "설명
 
 CELL_TRUTH_YEARS = (
     (1908, "1기 (1908)"),
-    (1916, "2기 (1916)"),
+    (1916, "2기 전기 (1916)"),
+    (1925, "2기 후기 (1925)"),
     (1928, "3기 전기 (1928)"),
-    (1936, "3기 후기 (1936)"),
-    (1960, "4기 (1960)"),
-    (1973, "5기 (1973)"),
-    (1990, "6기 (1990)"),
+    (1936, "3기 중·후기 (1936)"),
+    (1967, "4기 (1967)"),
+    (1977, "5기 (1977)"),
+    (2001, "6기 (2001)"),
     (2023, "7기 (2023)"),
 )
 
@@ -216,7 +217,7 @@ def _is_building_active_in_era_year(b, era_num, active_year=None):
         else:
             lst = None
         if isinstance(lst, list) and lst:
-            bucket = (1928 if active_year <= 1934 else 1936) if era_num == 3 else active_year
+            bucket = (1928 if active_year <= 1934 else (1936 if active_year <= 1938 else 1945)) if era_num == 3 else active_year
             if active_year not in lst and bucket not in lst:
                 return False
 
@@ -416,21 +417,22 @@ def check_building_grounding(
             if isinstance(w, list):
                 pts.extend(w)
 
-        # 활동 시대별 (3기는 1928/1936 세부 연도 구분) 검사
+        # 활동 시대별 (2기는 1916/1923/1925, 3기는 1928/1936/1945 세부 연도 구분) 검사
         eval_targets = []
         for era_num in b.get("eras") or []:
-            if era_num == 3:
+            if era_num in (2, 3):
+                sub_cands = (1916, 1923, 1925) if era_num == 2 else (1928, 1936, 1945)
                 matched_sub = False
-                for sy in (1928, 1936):
-                    if _is_building_active_in_era_year(b, 3, sy):
-                        eval_targets.append((3, sy))
+                for sy in sub_cands:
+                    if _is_building_active_in_era_year(b, era_num, sy):
+                        eval_targets.append((era_num, sy))
                         matched_sub = True
                 if not matched_sub:
-                    eyr3 = (b.get("eraYearRange") or {}).get("3") or (b.get("eraYearRange") or {}).get(3)
-                    if isinstance(eyr3, list) and len(eyr3) >= 2:
-                        eval_targets.append((3, int((eyr3[0] + eyr3[1]) // 2)))
+                    eyr_e = (b.get("eraYearRange") or {}).get(str(era_num)) or (b.get("eraYearRange") or {}).get(era_num)
+                    if isinstance(eyr_e, list) and len(eyr_e) >= 2:
+                        eval_targets.append((era_num, int((eyr_e[0] + eyr_e[1]) // 2)))
                     else:
-                        eval_targets.append((3, 1936))
+                        eval_targets.append((era_num, tc.era_default_year.get(int(era_num), 1925 if era_num == 2 else 1945)))
             else:
                 yr = tc.era_default_year.get(int(era_num), 2023)
                 eval_targets.append((int(era_num), yr))
@@ -831,6 +833,10 @@ _GLTF_NODE_MODULES_CANDIDATES = (
 _PRESET_YEAR_FROM_MAP = {
     "daehan_outpatient_2019": 2019,
     "snu_hospital_cmh_2022": 2022,
+    "charity_ward_sw_1916": 1909,
+    "west_clinic_s1_1916": 1909,
+    "charity_ward_corridor": 1909,
+    "west_clinic_w1_1916": 1909,
 }
 
 
@@ -2668,7 +2674,9 @@ def check_master_blend(master_file=None, root_dir=None, gitignore_file=None):
 
 
 # 시대 번호 → 뷰어가 그 시대 화면에 그리는 3D 길(viewer/js/app.js 의 시대별 기본 길과 같다)
-ROAD_KEY_BY_ERA = {0: "roadsEra0", 1: "roadsEra1", 2: "roadsEra2", 3: "roadsEra3", 4: "roads1951", 5: "roads1968", 6: "roadsEra6", 7: "roads"}
+ROAD_KEY_BY_ERA = {0: "roadsEra0", 1: "roadsEra1", 2: "roadsEra2", 3: "roadsEra3", 4: "roads1951", 5: "roads1970", 6: "roadsEra6", 7: "roads"}
+# 세부 시점마다 다른 지도를 까는 시대의 길(viewer/js/app.js 의 ERA_SUB_DEFAULT_MAP 과 같다)
+ROAD_KEYS_BY_SUB_YEAR = {2: {1916: "roads1913", 1923: "roads1922", 1925: "roads1922"}}
 ROAD_OVERLAP_FAIL = 0.5   # 기준선에 적힌 건물은 이 값 이상이면서 적힌 값보다 0.1 넘게 늘면 실패
 ROAD_OVERLAP_LIST = 0.2   # 이 값부터 목록에 적고, 기준선에 없는 건물은 이 값부터 실패
 BUILDING_OVERLAP_LIST = 0.2   # 같은 시대·같은 해에 보이는 두 건물 평면이 작은 쪽 평면의 이 비율부터 겹치면 목록에 적고, 기준선에 없으면 실패
@@ -2744,8 +2752,13 @@ def check_building_on_road(buildings_file=None, vectors_file=None, baseline_file
         plan = b.get("plan") or []
         if b.get("category") == "context" or len(plan) < 3:
             continue
+        # 문은 자기 진입로가 가운데를 지나간다. 건물 자료의 ownRoads 에 적힌 길만 빼고 본다(2026-12-22 사용자 말씀)
+        own = set(b.get("ownRoads") or [])
         for e in b.get("eras") or []:
-            frac, n, rid = _plan_on_road_fraction(plan, vec.get(ROAD_KEY_BY_ERA.get(e, ""), []))
+            # 세부 시점마다 까는 지도가 다르면(ROAD_KEYS_BY_SUB_YEAR) 그 건물이 보이는 시점의 길로 보고, 가장 많이 겹친 값을 쓴다
+            rng = (b.get("eraYearRange") or {}).get(str(e)) or [float("-inf"), float("inf")]
+            keys = [k for y, k in ROAD_KEYS_BY_SUB_YEAR.get(e, {}).items() if rng[0] <= y <= rng[1]] or [ROAD_KEY_BY_ERA.get(e, "")]
+            frac, n, rid = max((_plan_on_road_fraction(plan, [r for r in vec.get(k, []) if r.get("id") not in own]) for k in dict.fromkeys(keys)), key=lambda t: t[0])
             if n < 8 or frac < ROAD_OVERLAP_LIST:
                 continue
             row = {"id": b["id"], "era": e, "fraction": round(frac, 2), "road": rid}
@@ -2755,6 +2768,89 @@ def check_building_on_road(buildings_file=None, vectors_file=None, baseline_file
                 items.append(dict(row, reason="plan_on_road", was=was,
                                   detail=f"평면의 {frac:.0%}가 {e}기 길({rid}) 위에 놓임"))
     return {"count": len(items), "items": items, "listed": listed, "baselineFile": os.path.relpath(bl_file, BASE) if os.path.exists(bl_file) else None}
+
+
+def check_roads_continue(vectors_file=None):
+    """부분만 그린 지도(도엽 바깥에 다른 지도를 깐 것)에서 길이 도엽 가장자리나 빈 터에서 끊겼는지 본다
+    (2026-12-22 사용자 지적 — 2기 1913 지적원도의 길이 병원 터에서 없어진 일. 도엽 안의 길을 잘라 내기만 하고,
+    단위 검사가 병원 터 안에 길이 없을 것을 요구하고 있었다).
+    길의 끝점에 다른 길이 닿지 않는데, 같은 시대의 다른 지도에는 그 끝을 지나 앞으로 이어지는 길이 있으면 실패다."""
+    import math
+    v_file = vectors_file or os.path.join(BASE, "viewer/data/vectors.json")
+    with open(v_file, encoding="utf-8") as f:
+        vec = json.load(f)
+    def dense(rs):
+        out = []
+        for r in rs:
+            for (x, z), (u, v) in zip(r["pts"], r["pts"][1:]):
+                n = max(1, int(math.dist((x, z), (u, v)) / 3))
+                out += [(x + (u - x) * t / n, z + (v - z) * t / n, r["id"]) for t in range(n + 1)]
+        return out
+    items = []
+    for key, others in {"roads1913": ["roads1922", "roadsEra2"], "roadsEra2": ["roads1922"]}.items():
+        mine = dense(vec.get(key) or [])
+        for okey in others:
+            by = {}
+            for x, z, i in dense(vec.get(okey) or []):
+                by.setdefault(i, []).append((x, z))
+            for r in vec.get(key) or []:
+                for p, q in ((r["pts"][0], r["pts"][1]), (r["pts"][-1], r["pts"][-2])):
+                    if abs(p[0]) > 430 or abs(p[1]) > 400 or any(i != r["id"] and math.dist(p, (x, z)) < 12 for x, z, i in mine):
+                        continue
+                    L = math.dist(p, q) or 1.0
+                    for oid, pts in by.items():
+                        if min(math.dist(p, c) for c in pts) > 7:
+                            continue
+                        ahead = [c for c in pts if 22 < math.dist(p, c) < 34 and ((c[0] - p[0]) * (p[0] - q[0]) + (c[1] - p[1]) * (p[1] - q[1])) > 0.7 * math.dist(p, c) * L]
+                        if ahead and all(min(math.dist(c, (x, z)) for x, z, _ in mine) > 12 for c in ahead):
+                            items.append({"roads": key, "road": r["id"], "end": [round(p[0]), round(p[1])], "continuesIn": f"{okey}:{oid}",
+                                          "reason": "road_cut", "detail": f"{r['id']} 이 {[round(p[0]), round(p[1])]} 에서 끊김 — {oid} 는 더 이어짐"})
+                            break
+    return {"count": len(items), "items": items}
+
+
+def check_roads_fit_map(js_file=None, roads_dir=None, maps_dir=None):
+    """시대별 기본 지도에 얹는 3D 도로가 지금 깔린 그 지도 그림에 맞춘 것인지 본다(2026-12-22 사용자 지적 —
+    5기가 1970 지도 위에 1968 지도의 길을 쓰던 일). 길이 지도 선과 겹치는지는 이 검사가 아니라 겹친 그림을 열어 본다.
+    도로 JSON의 fittedMap 이 그 시대 기본 지도와 다르거나, 지도 그림이 도로를 맞춘 뒤에 바뀌었으면 실패다.
+    6·7기 지도는 도로 자료(vectors.json)로 그린 것이어서 보지 않는다. 비교 지도는 적기만 한다."""
+    import hashlib
+    js = js_file or os.path.join(BASE, "viewer/js/app.js")
+    rd = roads_dir or os.path.join(BASE, "scripts/early_roads")
+    md = maps_dir or os.path.join(BASE, "viewer/assets/maps")
+    with open(js, encoding="utf-8") as f:
+        src = f.read()
+    def table(name):
+        m = re.search(r"const %s = \{(.*?)\};" % name, src, re.S)
+        return dict(re.findall(r"'?([\w]+)'?\s*:\s*'([^']+)'", m.group(1))) if m else {}
+    era_map, key_by_map = table("ERA_DEFAULT_MAP"), table("ROAD_KEY_BY_MAP")
+    m = re.search(r"const ERA_SUB_DEFAULT_MAP = \{(.*?)\n\};", src, re.S)
+    sub_maps = set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+    file_by_key = {"era0": "1906", "era1": "1908", "map1913": "1913", "era2": "1916", "map1922": "1922", "era3": "1937",
+                   "map1936": "1936", "map1946": "1946", "map1951": "1951", "map1968": "1968", "map1970": "1970"}
+    items, listed = [], []
+    for layer, key in key_by_map.items():
+        eras = [e for e, m in era_map.items() if m == layer] + ([2] if layer in sub_maps else [])
+        tag = file_by_key.get(key)
+        if tag is None:
+            if eras and key not in ("era6", "modern"):
+                items.append({"map": layer, "eras": eras, "reason": "road_key_unknown", "detail": f"도로 키 {key} 의 도로 JSON을 모름"})
+            continue
+        try:
+            with open(os.path.join(rd, f"roads_{tag}.json"), encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            d = {}
+        reason = None
+        if d.get("fittedMap") != f"map_{layer}.jpg":
+            reason, detail = "road_from_other_map", f"도로 roads_{tag}.json 은 {d.get('fittedMap') or '맞춘 기록 없음'} 에 맞춘 것"
+        else:
+            with open(os.path.join(md, f"map_{layer}.jpg"), "rb") as f:
+                if hashlib.sha256(f.read()).hexdigest() != d.get("fittedMapSha256"):
+                    reason, detail = "map_changed_after_fit", f"map_{layer}.jpg 가 도로를 맞춘 뒤에 바뀜 — fit_to_map.py 로 다시 맞춘다"
+        if reason:
+            (items if eras else listed).append({"map": layer, "eras": eras, "reason": reason, "detail": detail})
+    return {"count": len(items), "items": items, "listed": listed}
 
 
 def _era_years(b, era):
@@ -2791,6 +2887,24 @@ def _plan_overlap_fraction(small, large):
             z += step
         x += step
     return (hit / n) if n else 0.0
+
+
+def list_loosened_anchor_limits(checks_file=None):
+    """기준 건물의 거리 한도를 지도별로 늘려 둔 곳과 지금 거리를 적는다(실패로 치지 않고 알리기만 한다)
+    (2026-12-22 사용자 지적 — 구 공업전습소 본관을 바로 뒤의 다른 건물 자리에 둔 채, 지도마다 난 16～18m 어긋남을 한도를 늘려 통과시킨 일.
+    그 자리를 믿고 지도와 이웃 건물까지 어긋나게 맞췄다). 한 건물의 한도를 지도 3장 넘게 늘려 두었으면
+    지도를 고치기 전에 그 건물의 좌표부터 정사영상의 지붕 모양과 배치도에 겹쳐 본다."""
+    try:
+        import map_standards as ms
+        with open(checks_file or os.path.join(BASE, "viewer/data/map_anchor_checks.json"), encoding="utf-8") as f:
+            layers = json.load(f)["layers"]
+    except (ImportError, OSError, ValueError, KeyError):
+        return {}
+    out = {}
+    for (layer, key), o in ms.ANCHOR_OFFSET_LIMIT_OVERRIDES.items():
+        now = ((layers.get(layer) or {}).get("anchors") or {}).get(key) or {}
+        out.setdefault(key, []).append({"map": layer, "limitM": o["limitM"], "offsetM": now.get("offsetM")})
+    return {k: v for k, v in out.items() if len(v) >= 3}
 
 
 def check_building_overlap(buildings_file=None, baseline_file=None):
@@ -3010,6 +3124,20 @@ def run(
     br = check_building_on_road(buildings_file=b_file)
     if br["count"] > 0:
         out["buildingOnRoad"] = {"count": br["count"], "items": br["items"]}
+        out["ok"] = False
+
+    la = list_loosened_anchor_limits()
+    if la:
+        out["loosenedAnchorLimits"] = la
+
+    rc = check_roads_continue()
+    if rc["count"] > 0:
+        out["roadsContinue"] = {"count": rc["count"], "items": rc["items"]}
+        out["ok"] = False
+
+    rf = check_roads_fit_map()
+    if rf["count"] > 0:
+        out["roadsFitMap"] = {"count": rf["count"], "items": rf["items"]}
         out["ok"] = False
 
     bo = check_building_overlap(buildings_file=b_file)

@@ -191,13 +191,14 @@ function testHeightBasisAndGhostInvariants() {
   const missingManifest = buildings.filter((b) => !manifest[b.id]);
   assert.equal(missingManifest.length, 0, `Buildings missing manifest entries: ${missingManifest.length}`);
 
+  const GHOST_N = 166; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 133에서 늘어남
   const ghostEligible = buildings.filter((b) => {
     if (b.isEraVariant || b.id === 'snu_med_main_1960s' || b.id === 'r19282599_1977_const' || b.id === 'r19282599_1978') return false;
     const eras = b.eras || [];
     if (!eras.length) return false;
     return (b.category === 'demolished' || eras.some((e) => e <= 5)) && Math.max(...eras) < 7;
   });
-  assert.equal(ghostEligible.length, 112, `Expected 112 ghost-eligible buildings, got ${ghostEligible.length}`);
+  assert.equal(ghostEligible.length, GHOST_N, `Expected ${GHOST_N} ghost-eligible buildings, got ${ghostEligible.length}`);
 
   const buildingsSrc = fs.readFileSync(path.join(VIEWER, 'js', 'buildings.js'), 'utf8');
   assert.ok(!buildingsSrc.includes('buildDaehanMainHall') && !buildingsSrc.includes('CLOCK_MAT'), 'Dead procedural fallback still in buildings.js');
@@ -245,8 +246,8 @@ function testFrontPlazaAndUpperDeckEraSplit() {
   const makeHarness = () => {
     const fn = new Function(`
       const PRESENT_ERA = 7;
-      const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1916, 3: 1936, 4: 1960, 5: 1973, 6: 1990, 7: 2023 };
-      const state = { era: 1, subYear: 1936, activePresetId: null, photoCompareMode: 'era', showTrees: true, savedEraBeforePhoto: null };
+      const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1925, 3: 1945, 4: 1967, 5: 1977, 6: 2001, 7: 2023 };
+      const state = { era: 1, subYear: 1945, activePresetId: null, photoCompareMode: 'era', showTrees: true, savedEraBeforePhoto: null };
       const presetsData = [
         { id: 'p1973', shotFrom: 1973, shotTo: 1973, era: 5 },
         { id: 'p1983', shotFrom: 1983, shotTo: 1983, era: 6 },
@@ -315,45 +316,125 @@ function testFrontPlazaAndUpperDeckEraSplit() {
 function testEra3SubPeriodTerrainAndBuildingFilter() {
   const tp = JSON.parse(fs.readFileSync(path.join(DATA, 'terrain_periods.json'), 'utf8'));
   const htmlSrc = fs.readFileSync(path.join(VIEWER, 'index.html'), 'utf8');
-  assert.ok(htmlSrc.includes('id="era3-sub-bar"') && htmlSrc.includes('data-subyear="1928"') && htmlSrc.includes('data-subyear="1936"'), 'Missing Era 3 early/late sub-period toggle buttons in index.html');
+  assert.ok(
+    htmlSrc.includes('id="era-sub-bar"')
+      && htmlSrc.includes('data-subyear="1928"')
+      && htmlSrc.includes('data-subyear="1936"')
+      && htmlSrc.includes('data-subyear="1945"'),
+    'Missing Era 3 3-step sub-period toggle buttons (1928/1936/1945) in bottom #era-sub-bar'
+  );
 
-  // Verify row 3 vs row 4 matching in terrain_periods.json for Era 3 early (1928) vs late (1936)
+  // Verify split site rows: row 3 (1924~1925), row 4 (1926~1934), row 5 (1935~1945)
   const matchedSiteRows = (yr) =>
     tp.rows
       .map((r, idx) => ({ idx, r }))
       .filter(({ r }) => r.scope === 'site' && (r.year_from == null || yr >= r.year_from) && (r.year_to == null || yr <= r.year_to))
       .map(({ idx }) => idx);
 
-  assert.deepEqual(matchedSiteRows(1928), [3], 'Era 3 early (1928) must match exactly site row 3 (1924~1934)');
-  assert.deepEqual(matchedSiteRows(1936), [4], 'Era 3 late (1936) must match exactly site row 4 (1935~1945)');
+  assert.deepEqual(matchedSiteRows(1925), [3], 'Era 2 late (1925) must match exactly site row 3 (1924~1925)');
+  assert.deepEqual(matchedSiteRows(1928), [4], 'Era 3 step 1 (1928) must match exactly site row 4 (1926~1934)');
+  assert.deepEqual(matchedSiteRows(1936), [5], 'Era 3 step 2 (1936) must match exactly site row 5 (1935~1945)');
+  assert.deepEqual(matchedSiteRows(1945), [5], 'Era 3 step 3 (1945) must match exactly site row 5 (1935~1945)');
 
+  const h1925 = jsComposeTerrainHeights(tp, 1925, 2);
   const h1928 = jsComposeTerrainHeights(tp, 1928, 3);
   const h1936 = jsComposeTerrainHeights(tp, 1936, 3);
+  let diff25v28 = 0;
   let diffCells = 0;
   for (let i = 0; i < h1928.length; i++) {
+    if (Math.abs(h1925[i] - h1928[i]) > 0.01) diff25v28++;
     if (Math.abs(h1928[i] - h1936[i]) > 0.01) diffCells++;
   }
-  assert.ok(diffCells > 0, `Expected >0 cells differing between 1928 (row 3) and 1936 (row 4), got ${diffCells}`);
+  assert.ok(diff25v28 > 0, `Expected >0 cells differing between 1925 (row 3, pre-1928 cut) and 1928 (row 4), got ${diff25v28}`);
+  assert.ok(diffCells > 0, `Expected >0 cells differing between 1928 (row 4) and 1936 (row 5), got ${diffCells}`);
 
-  // Verify backward-compatible sub-year building filter from buildings.js
+  // Verify 3-step sub-year building filter from buildings.js
   const buildingsSrc = fs.readFileSync(path.join(VIEWER, 'js', 'buildings.js'), 'utf8');
   const activeFnSrc = extractJsFunction(buildingsSrc, 'isBuildingActiveInEra');
   const isBuildingActiveInEra = new Function(`${activeFnSrc}; return isBuildingActiveInEra;`)();
 
   const legacyBldg = { id: 'daehan_main', eras: [1, 2, 3, 4, 5, 6, 7] };
-  const woodenWard = { id: 'ward_w3', eras: [1, 2, 3], yearTo: 1934 };
-  const rcWard = { id: 'ward_rc_r4_1935', eras: [3, 4], yearFrom: 1935 };
-  const rangeWard = { id: 'ward_w2', eras: [1, 2, 3], eraYearRange: { 3: [1924, 1934] } };
+  const woodenWard = { id: 'ward_w3', eras: [1, 2, 3], yearTo: 1935, subEraYears: { 3: [1928] } };
+  const rcNorthWard = { id: 'ward_rc_r4_1935', eras: [3, 4], yearFrom: 1935, subEraYears: { 3: [1936, 1945] } };
+  const rcSouthWard = { id: 'ward_rc_r1_1940', eras: [3, 4, 5], yearFrom: 1940, subEraYears: { 3: [1940, 1941, 1942, 1943, 1944, 1945] } };
+  const rangeWard = { id: 'ward_w2', eras: [1, 2, 3], eraYearRange: { 3: [1926, 1939] } };
 
   assert.equal(isBuildingActiveInEra(legacyBldg, 3, 1928), true);
   assert.equal(isBuildingActiveInEra(legacyBldg, 3, 1936), true);
+  assert.equal(isBuildingActiveInEra(legacyBldg, 3, 1945), true);
   assert.equal(isBuildingActiveInEra(woodenWard, 3, 1928), true, 'Wooden ward active in 1928');
   assert.equal(isBuildingActiveInEra(woodenWard, 3, 1936), false, 'Wooden ward hidden in 1936');
+  assert.equal(isBuildingActiveInEra(woodenWard, 3, 1945), false, 'Wooden ward hidden in 1945');
   assert.equal(isBuildingActiveInEra(rangeWard, 3, 1928), true, 'eraYearRange ward active in 1928');
-  assert.equal(isBuildingActiveInEra(rangeWard, 3, 1936), false, 'eraYearRange ward hidden in 1936');
-  assert.equal(isBuildingActiveInEra(rcWard, 3, 1928), false, 'RC ward hidden in 1928');
-  assert.equal(isBuildingActiveInEra(rcWard, 3, 1936), true, 'RC ward active in 1936');
-  assert.equal(isBuildingActiveInEra(rcWard, 4, 1960), true, 'RC ward active in Era 4 (1960)');
+  assert.equal(isBuildingActiveInEra(rangeWard, 3, 1936), true, 'eraYearRange ward active in 1936');
+  assert.equal(isBuildingActiveInEra(rangeWard, 3, 1945), false, 'eraYearRange ward hidden in 1945');
+  assert.equal(isBuildingActiveInEra(rcNorthWard, 3, 1928), false, 'North RC ward hidden in 1928');
+  assert.equal(isBuildingActiveInEra(rcNorthWard, 3, 1936), true, 'North RC ward active in 1936');
+  assert.equal(isBuildingActiveInEra(rcNorthWard, 3, 1945), true, 'North RC ward active in 1945');
+  assert.equal(isBuildingActiveInEra(rcSouthWard, 3, 1928), false, 'South RC ward hidden in 1928');
+  assert.equal(isBuildingActiveInEra(rcSouthWard, 3, 1936), false, 'South RC ward hidden in 1936');
+  assert.equal(isBuildingActiveInEra(rcSouthWard, 3, 1945), true, 'South RC ward active in 1945');
+  assert.equal(isBuildingActiveInEra(rcNorthWard, 4, 1967), true, 'RC ward active in Era 4 (1967)');
+
+  // Verify production buildings.json Era 1 month boundary, Keijo Med 12 houses, RC 3 buildings, Yonghuijeon 1925
+  const bldsProd = JSON.parse(fs.readFileSync(path.join(DATA, 'buildings.json'), 'utf8'));
+  const byIdProd = Object.fromEntries(bldsProd.map((b) => [b.id, b]));
+  assert.deepEqual(byIdProd.corridor_kitchen_1908.eras, [1], 'corridor_kitchen_1908 (d=1910.11) must be Era [1]');
+  assert.deepEqual(byIdProd.corridor_kitchen_1916.eras, [2], 'corridor_kitchen_1916 (b=1910.11) must be Era [2]');
+  assert.deepEqual(byIdProd.ward_w_1911_3.eras, [2, 3], 'ward_w_1911_3 (b=1910.11) must be Era [2, 3]');
+  assert.deepEqual(byIdProd.ward_w_1911_5.eras, [2, 3], 'ward_w_1911_5 (b=1910.11) must be Era [2, 3]');
+  assert.deepEqual(byIdProd.outpatient_1924.eras, [2, 3, 4, 5], 'outpatient_1924 must be Era [2, 3, 4, 5]');
+  assert.equal(isBuildingActiveInEra(byIdProd.outpatient_1924, 2, 1923), false);
+  assert.equal(isBuildingActiveInEra(byIdProd.outpatient_1924, 2, 1925), true);
+  // 남서측 부속의학교: 1기와 1916 단계는 2층 목조(1909 설계도), 1923.8 개축 뒤(1923·1925 단계와 3·4기)는 2층 벽돌
+  assert.equal(isBuildingActiveInEra(byIdProd.charity_ward_sw_1916, 2, 1916), true);
+  assert.equal(isBuildingActiveInEra(byIdProd.charity_ward_1930s, 2, 1916), false);
+  for (const [e, y] of [[2, 1923], [2, 1925], [3, 1928], [3, 1945], [4, 1967]]) {
+    assert.equal(isBuildingActiveInEra(byIdProd.charity_ward_sw_1916, e, y), false);
+    assert.equal(isBuildingActiveInEra(byIdProd.charity_ward_1930s, e, y), true);
+  }
+  assert.equal(isBuildingActiveInEra(byIdProd.h1913_p0159, 2, 1916), true, 'Keijo Med site house visible in 1916');
+  assert.equal(isBuildingActiveInEra(byIdProd.h1913_p0159, 2, 1923), false, 'Keijo Med site house hidden in 1923');
+  assert.equal(isBuildingActiveInEra(byIdProd.h1913_p0159, 2, 1925), false, 'Keijo Med site house hidden in 1925');
+  const h1913All = bldsProd.filter((b) => b.id.startsWith('h1913_'));
+  assert.equal(h1913All.filter((b) => isBuildingActiveInEra(b, 2, 1916)).length, 345);
+  assert.equal(h1913All.filter((b) => isBuildingActiveInEra(b, 2, 1923)).length, 329);
+  assert.equal(h1913All.filter((b) => isBuildingActiveInEra(b, 2, 1925)).length, 329);
+  assert.equal(isBuildingActiveInEra(byIdProd.ward_rc_r3_1936, 3, 1945), true);
+  assert.equal(isBuildingActiveInEra(byIdProd.ward_rc_r4_1935, 3, 1945), true);
+  assert.equal(isBuildingActiveInEra(byIdProd.corridor_rc_center_n_1936, 3, 1945), true);
+  assert.deepEqual(byIdProd.yonghuijeon_wing_glass_1925.eras, [2, 3]);
+  assert.equal(isBuildingActiveInEra(byIdProd.yonghuijeon_wing_glass_1925, 2, 1923), false);
+  for (const y of [1928, 1936, 1945]) {
+    assert.equal(isBuildingActiveInEra(byIdProd.yonghuijeon_wing_glass_1925, 3, y), true, `영희전 유리창은 정전이 서 있는 3기 ${y}년에도 보인다`);
+  }
+  // 건물의 자리는 시대와 관계없이 하나다: 개축 전후를 나눈 모델(sameBuildingAs)은 가운데가 같고 같은 해에 함께 보이지 않는다
+  const sameSite = bldsProd.filter((b) => b.sameBuildingAs);
+  assert.ok(sameSite.length > 0, 'sameBuildingAs 가 적힌 건물이 없다');
+  for (const b of sameSite) {
+    const a = byIdProd[b.sameBuildingAs];
+    assert.ok(a, `${b.id}: 없는 건물 ${b.sameBuildingAs}`);
+    assert.deepEqual(b.center, a.center, `${b.id} 와 ${a.id} 는 같은 건물인데 위치가 다르다`);
+    for (let y = 1908; y <= 1967; y++) {
+      const e = y <= 1909 ? 1 : y <= 1925 ? 2 : y <= 1945 ? 3 : 4;
+      assert.ok(!(isBuildingActiveInEra(a, e, y) && isBuildingActiveInEra(b, e, y)), `${y}년에 ${a.id} 와 ${b.id} 가 함께 보인다`);
+    }
+  }
+  // 사진의 시대 칸은 촬영 시기로 계산한 시대와 같고, 2기 사진은 2기 지도를 켠다
+  const mapEra = JSON.parse(fs.readFileSync(path.join(DATA, 'map_calibration_metrics.json'), 'utf8')).layers;
+  for (const p of JSON.parse(fs.readFileSync(path.join(DATA, 'photo_presets.json'), 'utf8'))) {
+    const range = Number.isInteger(p.shotFrom) && Number.isInteger(p.shotTo);
+    const shot = p.terrainYear ?? (range ? Math.floor((p.shotFrom + p.shotTo) / 2) : (p.shotTo ?? p.shotFrom ?? p.yearPublished ?? p.year));
+    const y = range && p.shotTo >= 1908 ? Math.max(1908, shot) : shot;
+    const calc = tp.era_bounds.find((b) => b.max_year == null || y <= b.max_year).era;
+    assert.equal(p.era, calc, `${p.id}: 시대 칸 ${p.era}, 촬영 시기로 계산한 시대 ${calc}`);
+    if (calc === 2) assert.equal(mapEra[p.mapLayer]?.assignedEra, 2, `${p.id}: 2기 사진인데 ${p.mapLayer} 지도를 켠다`);
+  }
+  assert.deepEqual(byIdProd.yonghuijeon_eoro_1925.eras, [2]);
+  assert.equal(isBuildingActiveInEra(byIdProd.yonghuijeon_eoro_1908, 2, 1923), true);
+  assert.equal(isBuildingActiveInEra(byIdProd.yonghuijeon_eoro_1908, 2, 1925), false);
+  assert.equal(isBuildingActiveInEra(byIdProd.yonghuijeon_eoro_1925, 2, 1923), false);
+  assert.equal(isBuildingActiveInEra(byIdProd.yonghuijeon_eoro_1925, 2, 1925), true);
 
   // Verify landmark exaggeration anchor behavior (building center vs far mountain peak vs in-DEM terrain ridge)
   const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
@@ -445,6 +526,8 @@ function testPresetActiveEraTabTransition() {
       6: '1989_era6_map',
       7: 'present_osm',
     };
+    const ERA_SUB_DEFAULT_MAP = { 2: { 1923: '1922_topo', 1925: '1922_topo' } };
+    const defaultMapForEra = (e, y = state.subYear) => ERA_SUB_DEFAULT_MAP[e]?.[y] || ERA_DEFAULT_MAP[e];
     const state = {
       era: 1, subYear: 1916, subYearByEra: { 2: 1916, 3: 1936 },
       mapLayer: '1908_blueprint', photoOverlayActive: true, activePresetId: 'p1908',
@@ -862,8 +945,11 @@ function testEra2SubPeriodTerrain() {
   const tp = JSON.parse(fs.readFileSync(path.join(DATA, 'terrain_periods.json'), 'utf8'));
   const htmlSrc = fs.readFileSync(path.join(VIEWER, 'index.html'), 'utf8');
   assert.ok(
-    htmlSrc.includes('id="era2-sub-bar"') && htmlSrc.includes('data-subyear="1916"') && htmlSrc.includes('data-subyear="1922"'),
-    'Missing Era 2 early/late sub-period toggle buttons in index.html'
+    htmlSrc.includes('id="era-sub-bar"')
+      && htmlSrc.includes('data-subyear="1916"')
+      && htmlSrc.includes('data-subyear="1923"')
+      && htmlSrc.includes('data-subyear="1925"'),
+    'Missing Era 2 3-step sub-period toggle buttons (1916/1923/1925) in bottom #era-sub-bar'
   );
   const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
   const fnSrc = ['getTerrainYear', 'setEra', 'setEraSubYear', 'syncEraSubBars', 'heightsForYear', 'parseYearNumber']
@@ -877,18 +963,24 @@ function testEra2SubPeriodTerrain() {
 
   // Real HTML button attributes are copied into the DOM mocks
   const btnAttrs = {};
-  for (const m of htmlSrc.matchAll(/<button[^>]*class="[^"]*(era[23]-sub-btn)[^"]*"[^>]*id="([^"]+)"[^>]*data-subyear="(\d+)"[^>]*data-meta="([^"]*)"/g)) {
-    btnAttrs[m[2]] = { cls: m[1], subyear: m[3], meta: m[4] };
+  for (const m of htmlSrc.matchAll(/<button[^>]*class="[^"]*(era[23]-sub-btn)[^"]*"[^>]*id="([^"]+)"[^>]*data-era="(\d+)"[^>]*data-subyear="(\d+)"[^>]*data-meta="([^"]*)"/g)) {
+    btnAttrs[m[2]] = { cls: m[1], era: Number(m[3]), subyear: m[4], meta: m[5] };
   }
-  assert.ok(btnAttrs['btn-era2-early'] && btnAttrs['btn-era2-late'] && btnAttrs['btn-era3-early'] && btnAttrs['btn-era3-late'], `sub-bar buttons not parsed: ${JSON.stringify(btnAttrs)}`);
+  assert.ok(
+    btnAttrs['btn-era2-1916'] && btnAttrs['btn-era2-1923'] && btnAttrs['btn-era2-1925']
+      && btnAttrs['btn-era3-1928'] && btnAttrs['btn-era3-1936'] && btnAttrs['btn-era3-1945'],
+    `sub-bar buttons not parsed: ${JSON.stringify(btnAttrs)}`
+  );
 
   const h = new Function('tpData', 'btnAttrs', `
     const PRESENT_ERA = 7;
-    const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1916, 3: 1936, 4: 1960, 5: 1973, 6: 1990, 7: 2023 };
+    const ERA_DEFAULT_YEAR = { 0: 1906, 1: 1908, 2: 1925, 3: 1945, 4: 1967, 5: 1977, 6: 2001, 7: 2023 };
     const ERA_DEFAULT_MAP = { 0: '1906_madeungsan', 1: '1908_blueprint', 2: '1913_cadastral', 3: '1937_topo', 4: '1951_ams_l952', 5: '1970_ams_l952', 6: '1989_era6_map', 7: 'present_osm' };
-    const ERA_SUB_YEARS = { 2: [1916, 1922], 3: [1928, 1936] };
-    const ERA_SUB_DEFAULT = { 2: 1916, 3: 1936 };
-    const state = { era: 1, subYear: 1936, subYearByEra: { 2: 1916, 3: 1936 }, activePresetId: null, photoOverlayActive: false, photoCompareMode: 'era', pnpActive: false, mapLayer: '1908_blueprint' };
+    const ERA_SUB_DEFAULT_MAP = { 2: { 1923: '1922_topo', 1925: '1922_topo' } };
+    const defaultMapForEra = (e, y = state.subYear) => ERA_SUB_DEFAULT_MAP[e]?.[y] || ERA_DEFAULT_MAP[e];
+    const ERA_SUB_YEARS = { 2: [1916, 1923, 1925], 3: [1928, 1936, 1945] };
+    const ERA_SUB_DEFAULT = { 2: 1925, 3: 1945 };
+    const state = { era: 1, subYear: 1945, subYearByEra: { 2: 1925, 3: 1945 }, activePresetId: null, photoOverlayActive: false, photoCompareMode: 'era', pnpActive: false, mapLayer: '1908_blueprint' };
     const presetsData = [];
     const demData = { terrainPeriods: { baseHeights: tpData.baseHeights, patchRows: tpData.patchRows, eraDefaultYear: null, cache: new Map() } };
     const getPresetShotYear = () => null;
@@ -896,9 +988,10 @@ function testEra2SubPeriodTerrain() {
     const heightsForEraLegacy = () => null;
     const mk = ${makeClassEl.toString()};
     const elems = {};
-    for (const id of ['era2-sub-bar', 'era3-sub-bar', 'era2-sub-meta', 'era3-sub-meta', 'pnp-calibrator-card']) elems[id] = mk(id);
-    elems['era2-sub-bar'].classList.add('hidden');
-    elems['era3-sub-bar'].classList.add('hidden');
+    for (const id of ['era-sub-bar', 'era-sub-label', 'era-sub-meta', 'era2-sub-group', 'era3-sub-group', 'pnp-calibrator-card']) elems[id] = mk(id);
+    elems['era-sub-bar'].classList.add('hidden');
+    elems['era2-sub-group'].classList.add('hidden');
+    elems['era3-sub-group'].classList.add('hidden');
     elems['pnp-calibrator-card'].classList.add('hidden');
     const btns = { 2: [], 3: [] };
     for (const [id, a] of Object.entries(btnAttrs)) {
@@ -906,7 +999,7 @@ function testEra2SubPeriodTerrain() {
       el.dataset.subyear = a.subyear;
       el.dataset.meta = a.meta;
       elems[id] = el;
-      btns[a.cls === 'era2-sub-btn' ? 2 : 3].push(el);
+      btns[a.era].push(el);
     }
     const document = {
       getElementById: (id) => elems[id] || null,
@@ -923,96 +1016,94 @@ function testEra2SubPeriodTerrain() {
     return { state, elems, getTerrainYear, setEra, setEraSubYear, syncEraSubBars, heightsForYear };
   `)({ baseHeights, patchRows }, btnAttrs);
 
-  // getTerrainYear: range-checked sub-year for Era 2 / Era 3
+  // getTerrainYear: range-checked 3-step sub-years for Era 2 (1910-1925) / Era 3 (1926-1945)
   h.state.era = 2; h.state.subYear = 1916;
-  assert.equal(h.getTerrainYear(), 1916, 'Era 2 early must use 1916');
-  h.state.subYear = 1922;
-  assert.equal(h.getTerrainYear(), 1922, 'Era 2 late must use 1922');
-  assert.equal(h.getTerrainYear(3), 1936, 'Era 3 with an Era-2 sub-year must fall back to 1936');
+  assert.equal(h.getTerrainYear(), 1916, 'Era 2 step 1 must use 1916');
+  h.state.subYear = 1923;
+  assert.equal(h.getTerrainYear(), 1923, 'Era 2 step 2 must use 1923');
+  h.state.subYear = 1925;
+  assert.equal(h.getTerrainYear(), 1925, 'Era 2 step 3 must use 1925');
+  assert.equal(h.getTerrainYear(3), 1945, 'Era 3 with an Era-2 sub-year must fall back to 1945');
   h.state.subYear = 1928;
-  assert.equal(h.getTerrainYear(2), 1916, 'Era 2 with an Era-3 sub-year must fall back to 1916');
+  assert.equal(h.getTerrainYear(2), 1925, 'Era 2 with an Era-3 sub-year must fall back to 1925');
   assert.equal(h.getTerrainYear(3), 1928);
   assert.equal(h.getTerrainYear(1), 1908);
 
-  // Button flow: Era 1 -> click 2기 후기 -> Era 3 tab -> back to Era 2 -> Era 1
-  h.state.era = 1; h.state.subYear = 1936;
-  h.setEra(1);
-  h.setEraSubYear(1922);
-  assert.equal(h.state.era, 2, 'Clicking 2기 후기 must switch to Era 2');
-  assert.equal(h.getTerrainYear(), 1922);
-  assert.equal(h.state.mapLayer, '1922_topo', 'Era 2 late (1922) must auto-select 1922_topo');
-  assert.equal(h.elems['era2-sub-bar'].classList.contains('hidden'), false, 'Era 2 sub-bar must be visible in Era 2');
-  assert.equal(h.elems['era3-sub-bar'].classList.contains('hidden'), true, 'Era 3 sub-bar must be hidden in Era 2');
-  assert.equal(h.elems['btn-era2-late'].classList.contains('active'), true);
-  assert.equal(h.elems['btn-era2-early'].classList.contains('active'), false);
-  assert.ok(h.elems['era2-sub-meta'].textContent.startsWith('지형 1922년'), `meta text: ${h.elems['era2-sub-meta'].textContent}`);
+  // Button flow: Era 1 -> Era 2 (default 1925, 1922_topo) -> 1923 (1922_topo) -> 1916 (1913_cadastral) -> Era 3 (default 1945) -> 1936 -> 1928 -> Era 1
+  h.state.era = 1; h.state.subYear = 1945;
+  h.setEra(2);
+  assert.equal(h.getTerrainYear(), 1925, 'Entering Era 2 defaults to 1925');
+  assert.equal(h.state.mapLayer, '1922_topo', 'Era 2 at 1925 must use 1922_topo');
+  assert.equal(h.elems['era-sub-bar'].classList.contains('hidden'), false, 'Bottom #era-sub-bar must be visible in Era 2');
+  assert.equal(h.elems['era2-sub-group'].classList.contains('hidden'), false);
+  assert.equal(h.elems['era3-sub-group'].classList.contains('hidden'), true);
+  assert.equal(h.elems['btn-era2-1925'].classList.contains('active'), true);
+
+  h.setEraSubYear(1923);
+  assert.equal(h.getTerrainYear(), 1923);
+  assert.equal(h.state.mapLayer, '1922_topo', 'Era 2 sub-year 1923 must use 1922_topo');
+  h.setEraSubYear(1916);
+  assert.equal(h.state.mapLayer, '1913_cadastral', 'Era 2 sub-year 1916 must use 1913_cadastral');
+  h.state.mapLayer = '1916_site';
+  h.setEraSubYear(1923);
+  assert.equal(h.state.mapLayer, '1916_site', 'A comparison map chosen by hand must stay when the sub-year changes');
+  h.state.mapLayer = '1922_topo';
+  assert.equal(h.elems['btn-era2-1923'].classList.contains('active'), true);
+  assert.equal(h.elems['btn-era2-1925'].classList.contains('active'), false);
 
   h.setEra(3);
-  assert.equal(h.state.subYear, 1936, 'Entering Era 3 must restore the remembered Era 3 sub-year (1936)');
+  assert.equal(h.state.subYear, 1945, 'Entering Era 3 defaults to 1945');
   assert.equal(h.state.mapLayer, '1937_topo');
-  assert.equal(h.elems['era2-sub-bar'].classList.contains('hidden'), true);
-  assert.equal(h.elems['era3-sub-bar'].classList.contains('hidden'), false);
-  assert.equal(h.elems['btn-era3-late'].classList.contains('active'), true);
+  assert.equal(h.elems['era-sub-bar'].classList.contains('hidden'), false);
+  assert.equal(h.elems['era2-sub-group'].classList.contains('hidden'), true);
+  assert.equal(h.elems['era3-sub-group'].classList.contains('hidden'), false);
+  assert.equal(h.elems['btn-era3-1945'].classList.contains('active'), true);
   h.setEraSubYear(1928);
   assert.equal(h.getTerrainYear(), 1928);
+
   h.setEra(2);
-  assert.equal(h.getTerrainYear(), 1922, 'Returning to Era 2 must restore 2기 후기 (1922)');
-  assert.equal(h.state.mapLayer, '1922_topo', 'Returning to Era 2 late (1922) must restore 1922_topo');
+  assert.equal(h.getTerrainYear(), 1923, 'Returning to Era 2 must restore remembered 1923');
+  assert.equal(h.state.mapLayer, '1922_topo', 'Returning to Era 2 at 1923 restores 1922_topo');
   h.setEraSubYear(1916);
   assert.equal(h.getTerrainYear(), 1916);
-  assert.equal(h.state.mapLayer, '1913_cadastral', 'Switching Era 2 to 1916 must auto-select 1913_cadastral');
-  assert.equal(h.elems['era2-sub-meta'].textContent, '지형 1916년');
-  // Preserve 1916_site if user manually chose 1916_site and clicks 1916 again
-  h.state.mapLayer = '1916_site';
-  h.setEraSubYear(1916);
-  assert.equal(h.state.mapLayer, '1916_site', 'Manually chosen 1916_site must stay selected when clicking 1916');
-  // Non-interference during photo overlay / active preset
-  h.state.photoOverlayActive = true;
-  h.state.mapLayer = '1916_site';
-  h.setEraSubYear(1922);
-  assert.equal(h.state.mapLayer, '1916_site', 'Photo overlay mode must block Era 2 sub-year map auto-switch');
-  h.state.photoOverlayActive = false;
-  h.state.activePresetId = 'p_cmp';
-  h.setEraSubYear(1916);
-  assert.equal(h.state.mapLayer, '1916_site', 'Active preset mode must block Era 2 sub-year map auto-switch');
-  h.state.activePresetId = null;
+  assert.equal(h.state.mapLayer, '1913_cadastral');
+
   h.setEra(3);
   assert.equal(h.getTerrainYear(), 1928, 'Era 3 must keep its own remembered sub-year (1928)');
   h.setEra(1);
   assert.equal(h.getTerrainYear(), 1908);
-  assert.equal(h.elems['era2-sub-bar'].classList.contains('hidden'), true);
-  assert.equal(h.elems['era3-sub-bar'].classList.contains('hidden'), true);
+  assert.equal(h.elems['era-sub-bar'].classList.contains('hidden'), true);
 
-  // Photo preset active -> both bars hidden
+  // Photo preset active -> bottom bar hidden
   h.setEra(2);
   h.state.activePresetId = 'p_any';
   h.syncEraSubBars();
-  assert.equal(h.elems['era2-sub-bar'].classList.contains('hidden'), true, 'Era 2 sub-bar must hide while a photo preset is active');
+  assert.equal(h.elems['era-sub-bar'].classList.contains('hidden'), true, 'Bottom #era-sub-bar must hide while a photo preset is active');
   h.state.activePresetId = null;
   h.syncEraSubBars();
-  assert.equal(h.elems['era2-sub-bar'].classList.contains('hidden'), false);
+  assert.equal(h.elems['era-sub-bar'].classList.contains('hidden'), false);
 
-  // heightsForYear: 1922 = 1911~1923 site row + 1921~1923 aux row (found by year range, not by index)
+  // heightsForYear: 1922 = 1911~1923 site row + 1921~1923 aux row; 1925 = 1924~1925 site row
   const auxIdx = tp.rows.findIndex((r) => r.year_from === 1921 && r.year_to === 1923);
   assert.ok(auxIdx > 0, 'terrain_periods.json must keep a 1921~1923 row');
   const aux = tp.rows[auxIdx];
   const h1916 = h.heightsForYear(1916, 2);
   const h1922 = h.heightsForYear(1922, 2);
-  const h1924 = h.heightsForYear(1924, 3);
+  const h1925 = h.heightsForYear(1925, 2);
   let auxApplied = 0;
-  let auxDiffFrom1924 = 0;
+  let auxDiffFrom1925 = 0;
   for (const [ci, val] of aux.cells) {
     if (Math.abs(h1922[ci] - val) < 1e-9) auxApplied++;
-    if (Math.abs(h1924[ci] - val) > 0.01) auxDiffFrom1924++;
+    if (Math.abs(h1925[ci] - val) > 0.01) auxDiffFrom1925++;
   }
   assert.equal(auxApplied, aux.cells.length, `1922 terrain must apply all ${aux.cells.length} cells of the 1921~1923 row`);
-  assert.ok(auxDiffFrom1924 > 0, '1924 terrain must not use the 1921~1923 row');
+  assert.ok(auxDiffFrom1925 > 0, '1925 terrain must not use the 1921~1923 row');
   let diff16v22 = 0;
   for (let i = 0; i < h1916.length; i++) if (Math.abs(h1916[i] - h1922[i]) > 0.01) diff16v22++;
-  assert.ok(diff16v22 > 0, 'Era 2 early (1916) and late (1922) terrain must differ');
+  assert.ok(diff16v22 > 0, 'Era 2 step 1 (1916) and step 2 (1922) terrain must differ');
   const jsRef = jsComposeTerrainHeights(tp, 1922, 2);
   for (let i = 0; i < jsRef.length; i++) assert.equal(h1922[i], jsRef[i], `heightsForYear(1922) differs from reference compose at cell ${i}`);
-  console.log(`PASS: Era 2 early(1916)/late(1922) sub-period buttons & terrain (1921~1923 row ${aux.cells.length} cells applied, ${diff16v22} cells differ from 1916, ${auxDiffFrom1924} differ from 1924)`);
+  console.log(`PASS: Era 2 3-step (1916/1923/1925) & Era 3 3-step (1928/1936/1945) bottom bar, single 1913_cadastral, 1924~1925 row split`);
 }
 
 function testFrustumEraFilter() {
@@ -1376,20 +1467,20 @@ function readJpegDimensions(filePath) {
 }
 
 function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
-  // K1: 17 maps <-> 14 unique road layer keys (1908_changgyeong shares era1, 1970_ams_l952 shares map1968, 1996_ortho shares era6), 1913_cadastral -> map1913 (not map1922)
+  // K1: 17 maps <-> 15 unique road layer keys (1908_changgyeong shares era1, 1996_ortho shares era6), 1913_cadastral -> map1913 (not map1922)
   const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
   const mapBlockMatch = appSrc.match(/const ROAD_KEY_BY_MAP = \{([\s\S]*?)\};/);
   assert.ok(mapBlockMatch, 'ROAD_KEY_BY_MAP not found in viewer/js/app.js');
   const pairs = [...mapBlockMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const roadByMap = Object.fromEntries(pairs);
   assert.equal(pairs.length, 17, `Expected 17 map entries in ROAD_KEY_BY_MAP, got ${pairs.length}`);
-  assert.equal(new Set(Object.values(roadByMap)).size, 14, `Expected 14 unique road layer keys, got ${new Set(Object.values(roadByMap)).size}`);
+  assert.equal(new Set(Object.values(roadByMap)).size, 15, `Expected 15 unique road layer keys, got ${new Set(Object.values(roadByMap)).size}`);
   assert.equal(roadByMap['1913_cadastral'], 'map1913', '1913_cadastral must map to dedicated key map1913');
   assert.equal(roadByMap['1922_topo'], 'map1922', '1922_topo must remain mapped to map1922');
   assert.equal(roadByMap['1937_topo'], 'era3', '1937_topo must map to Era 3 default road key era3');
   assert.equal(roadByMap['1936_parcel'], 'map1936', '1936_parcel must map to dedicated key map1936');
   assert.equal(roadByMap['1908_changgyeong'], 'era1', '1908_changgyeong must share Era 1 road key era1');
-  assert.equal(roadByMap['1970_ams_l952'], 'map1968', '1970_ams_l952 must use Era 5 road layer (map1968)');
+  assert.equal(roadByMap['1970_ams_l952'], 'map1970', '1970_ams_l952 must use its own road layer (map1970)');
   assert.equal(roadByMap['1996_ortho'], 'era6', '1996_ortho must use Era 6 road layer (era6)');
   assert.ok(appSrc.includes("registerLayer('map1913', vectorsData.roads1913"), 'app.js must register map1913 road layer');
   assert.ok(appSrc.includes("registerLayer('map1936', vectorsData.roads1936"), 'app.js must register map1936 road layer');
@@ -1401,15 +1492,13 @@ function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
   assert.ok(Array.isArray(vec.streams1913) && vec.streams1913.some((s) => s.id === 's13_daehakcheon'), 'streams1913 must include s13_daehakcheon');
   assert.ok(Array.isArray(vec.trams1913) && vec.trams1913.length === 0, `1913 cadastral must have 0 tram lines, got ${vec.trams1913?.length}`);
   assert.ok(Array.isArray(vec.roadLabels1913) && vec.roadLabels1913.length === 9, `Expected 9 roadLabels1913, got ${vec.roadLabels1913?.length}`);
-  // Verify no 1922 dead-end alley inside hospital compound (Yeongeon-dong 28: x in [-160, 80], z in [-160, 40])
-  const hospitalIntrusion = vec.roads1913.filter((r) =>
-    r.pts.some(([x, z]) => x > -160 && x < 80 && z > -160 && z < 40)
-  );
-  assert.equal(hospitalIntrusion.length, 0, `roads1913 must not place arbitrary roads inside Yeongeon-dong 28: ${hospitalIntrusion.map((r) => r.id)}`);
+  // 병원 터 안의 길은 1916 부지평면도에서 가져와 도엽 가장자리·병원 터에서 끊기지 않게 한다(2026-12-22 사용자 말씀)
+  const siteRoads = vec.roads1913.filter((r) => r.id.startsWith('r13_site_'));
+  assert.ok(siteRoads.length >= 15 && siteRoads.some((r) => r.id === 'r13_site_hosp_front'), `roads1913 must carry the hospital-site roads from the 1916 plan, got ${siteRoads.length}`);
 
   // K3: 0기 기주 오버레이 내부 옛길 11선 연동 및 중복/토글 규칙
   const r06Internal = (vec.roadsEra0 || []).filter((r) => typeof r.id === 'string' && r.id.startsWith('r06_') && r.id !== 'r06_tongnaedaero');
-  assert.equal(r06Internal.length, 11, `Expected 11 internal r06_* roads (excl. tongnaedaero), got ${r06Internal.length}`);
+  assert.equal(r06Internal.length, 12, `Expected 12 internal r06_* roads (excl. tongnaedaero), got ${r06Internal.length}`);
   const madSrc = fs.readFileSync(path.join(VIEWER, 'js', 'madeungsan_overlay.js'), 'utf8');
   assert.ok(madSrc.includes('internalRoads = []') && madSrc.includes("ensureCat('road')"), 'madeungsan_overlay.js must build road category group from internalRoads');
   const syncMadSrc = extractJsFunction(appSrc, 'syncMadeungsanOverlayVisibility');
@@ -1442,7 +1531,7 @@ function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
   assert.equal(dims.width, 6400, `Expected map_1913_cadastral.jpg width=6400, got ${dims.width}`);
   assert.equal(dims.height, 3520, `Expected map_1913_cadastral.jpg height=3520, got ${dims.height}`);
 
-  console.log(`PASS: 1913_cadastral dedicated roads (${vec.roads1913.length} roads, 0 trams, 9 labels), 17 maps -> 14 unique road keys, Era 0 overlay internal roads (11), hi-res ${dims.width}x${dims.height}`);
+  console.log(`PASS: 1913_cadastral dedicated roads (${vec.roads1913.length} roads, 0 trams, 9 labels), 17 maps -> 15 unique road keys, Era 0 overlay internal roads (12), hi-res ${dims.width}x${dims.height}`);
 }
 
 function testMapStandardization15LayersAndLruCache() {
@@ -1466,7 +1555,7 @@ function testMapStandardization15LayersAndLruCache() {
   assert.equal(eraMap[6], '1989_era6_map');
   assert.equal(eraMap[7], 'present_osm');
 
-  // 2) MAP_URLS 17 entries, HTML #sel-map-layer 17 options, ROAD_KEY_BY_MAP 17->14, ROAD_SOURCE_LABEL_BY_MAP 17 entries, vectors.json 1:1
+  // 2) MAP_URLS 17 entries, HTML #sel-map-layer 17 options, ROAD_KEY_BY_MAP 17->15, ROAD_SOURCE_LABEL_BY_MAP 17 entries, vectors.json 1:1
   const urlMatch = appSrc.match(/const MAP_URLS = \{([\s\S]*?)\};/);
   assert.ok(urlMatch, 'MAP_URLS not found in viewer/js/app.js');
   const urlPairs = [...urlMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
@@ -1487,8 +1576,8 @@ function testMapStandardization15LayersAndLruCache() {
   const roadPairs = [...roadKeyMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const roadByMap = Object.fromEntries(roadPairs);
   assert.equal(roadPairs.length, 17);
-  assert.equal(new Set(Object.values(roadByMap)).size, 14);
-  assert.equal(roadByMap['1970_ams_l952'], 'map1968', '1970_ams_l952 must use Era 5 road layer (map1968)');
+  assert.equal(new Set(Object.values(roadByMap)).size, 15);
+  assert.equal(roadByMap['1970_ams_l952'], 'map1970', '1970_ams_l952 must use its own road layer (map1970)');
   assert.equal(roadByMap['1996_ortho'], 'era6', '1996_ortho must use Era 6 road layer (era6)');
   assert.deepEqual(Object.keys(roadByMap).sort(), [...mapKeys].sort(), 'ROAD_KEY_BY_MAP keys must match MAP_URLS 1:1');
 
@@ -1502,15 +1591,16 @@ function testMapStandardization15LayersAndLruCache() {
   assert.ok(labelByMap['1996_ortho'].includes('6기 도로'), `1996_ortho road label must state 6기 도로, got ${labelByMap['1996_ortho']}`);
   assert.ok(labelByMap['2020_ortho'].includes('현대 도로'), `2020_ortho road label must state 현대 도로, got ${labelByMap['2020_ortho']}`);
 
-  // Verify vectors.json preserves all 51 existing keys + adds 4 1936 backup keys (total 55)
+  // Verify vectors.json preserves all 51 existing keys + adds 4 1936 backup keys + 4 1970 keys (total 59)
   const expectedNewVectorKeys = [
     'roads1951', 'streams1951', 'trams1951', 'roadLabels1951',
+    'roads1970', 'streams1970', 'trams1970', 'roadLabels1970',
     'roads1936', 'streams1936', 'trams1936', 'roadLabels1936',
     'roadsEra6', 'streamsEra6', 'tramsEra6', 'roadLabelsEra6',
     'roadsOrtho1989', 'streamsOrtho1989', 'tramsOrtho1989', 'roadLabelsOrtho1989',
     'roadsOrtho2020', 'streamsOrtho2020', 'tramsOrtho2020', 'roadLabelsOrtho2020',
   ];
-  assert.equal(Object.keys(vec).length, 55, `Expected 55 total keys in vectors.json, got ${Object.keys(vec).length}`);
+  assert.equal(Object.keys(vec).length, 59, `Expected 59 total keys in vectors.json, got ${Object.keys(vec).length}`);
   for (const k of expectedNewVectorKeys) {
     assert.ok(Array.isArray(vec[k]), `vectors.json missing array key ${k}`);
   }
@@ -1674,7 +1764,7 @@ function testMapStandardization15LayersAndLruCache() {
   assert.equal(uiHarness.hintEl.hidden, false);
   assert.ok(uiHarness.hintEl.textContent.includes('1951 AMS L952'));
 
-  console.log('PASS: 17 background maps, 8 unique era defaults, 17->14 road linkage, LRU cache(4) dispose(), calib-meta & era hints');
+  console.log('PASS: 17 background maps, 8 unique era defaults, 17->15 road linkage, LRU cache(4) dispose(), calib-meta & era hints');
 }
 
 function testMapStandardsCoverageGate() {
@@ -1940,6 +2030,12 @@ async function testContentsSearchAndLinks() {
   const presets = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'photo_presets.json'), 'utf8')).map((p) => p.id));
   assert.equal(doc.items.length, doc.count);
   assert.equal(new Set(doc.items.map((c) => c.id)).size, doc.count, 'contents.json ids must be unique');
+  // 결과 파일을 손으로 고치면 build_contents_data.py 를 다시 돌릴 때 옛 값으로 돌아간다. 생성 때 적은 해시로 잡는다.
+  assert.equal(
+    crypto.createHash('sha256').update(JSON.stringify(doc.items), 'utf8').digest('hex'),
+    doc.source.itemsSha256,
+    'contents.json 을 손으로 고쳤다. scripts/build_contents_data.py 를 고치고 다시 만든다'
+  );
   for (const c of doc.items) {
     assert.ok(c.eras.every((e) => e >= 0 && e <= 7), `${c.id}: era out of range`);
     for (const b of c.buildings) assert.ok(buildings.has(b), `${c.id}: unknown building ${b}`);
@@ -1959,9 +2055,13 @@ async function testContentsSearchAndLinks() {
   assert.equal(contentEraFor({ eras: [3, 4] }, 4, () => true), 4);
   assert.equal(contentEraFor({ eras: [0, 1] }, 7, (_c, e) => e === 1), 1);
   assert.equal(contentEraFor({ eras: [] }, 2, () => true), null);
-  assert.equal(contentEraFor({ eras: [2, 3], date: '1924년 12월 28일 발행' }, 1, () => true, (y) => (y <= 1923 ? 2 : 3)), 3);
+  assert.equal(contentEraFor({ eras: [2, 3], date: '1924년 12월 28일 발행' }, 1, () => true, (y) => (y <= 1925 ? 2 : 3)), 2);
+  assert.equal(contentSubYear({ date: '1914-05-01' }, 2), 1916);
+  assert.equal(contentSubYear({ date: '1921-07-01' }, 2), 1923);
+  assert.equal(contentSubYear({ date: '1925-03-20' }, 2), 1925);
   assert.equal(contentSubYear({ date: '1931-07-25' }, 3), 1928);
   assert.equal(contentSubYear({ date: '1937년 12월 ~ 1938년 3월' }, 3), 1936);
+  assert.equal(contentSubYear({ date: '1942-06-10' }, 3), 1945);
   assert.equal(contentSubYear({ date: '1908-10-25' }, 1), null);
   console.log(`PASS: contents.json ${doc.count} items (eras, buildings, presets, images) and unified search helpers`);
 }

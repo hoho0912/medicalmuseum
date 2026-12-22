@@ -5298,6 +5298,30 @@
         ]
       },
       "source": "out/gate_1908/W7 (2026-12-19 작업자) — 설계도 nak_0000040627 斷面啚의 땅 선 아래 기초를 블렌더 앱에서 겹쳐 따라 그림: 문주 벽돌 계단 기초 + 콘크리트 기초 밑면 -1.346 m, 담 벽돌·콘크리트 기초 밑면 -0.786 m"
+    },
+    "./assets/models/daehan_main_gate_era24.glb": {
+      "draco": true,
+      "verts": 357333,
+      "ymin": -1.346,
+      "y_plinth_base": 0.0,
+      "ymax": 3.98,
+      "height_above_plinth": 3.98,
+      "width_x": 4.717,
+      "depth_z": 19.997,
+      "has_solid_skirt": true,
+      "skirt_depth_m": 1.346,
+      "origin_mode": "skirt_below_zero",
+      "skirt_materials": {
+        "Mat_FoundationConcrete": [
+          -1.346,
+          -0.156
+        ],
+        "Mat_RedBrick": [
+          -0.737,
+          2.121
+        ]
+      },
+      "source": "daehan_main_gate_1908.blend에서 세로 大韓醫院 문패만 제거한 2~4기 변형 모델(기초·문주·담·문위소 치수 동일)"
     }
   },
   "buildings": {
@@ -11579,9 +11603,32 @@
       "origin_mode": "skirt_below_zero",
       "current_offset_y": 0.0,
       "recommended_offset_y": 0.0,
-      "reason": "offset[1]=0.0, 문주·담 밑면 Y=0을 중심 땅(41.99)에 놓고, 기울어진 땅 쪽은 설계도의 땅 아래 기초(담 0.786 m, 문주 1.346 m)가 덮음",
+      "reason": "offset[1]=0.0, 문주·담 밑면 Y=0을 중심 땅(41.91)에 놓고, 기울어진 땅 쪽은 설계도의 땅 아래 기초(담 0.786 m, 문주 1.346 m)가 덮음",
       "structural_origin_offset": false,
       "source": "out/gate_1908/W7 (2026-12-19 작업자) — 설계도 nak_0000040627 斷面啚의 땅 선 아래 기초를 블렌더 앱에서 겹쳐 따라 그림: 문주 벽돌 계단 기초 + 콘크리트 기초 밑면 -1.346 m, 담 벽돌·콘크리트 기초 밑면 -0.786 m"
+    },
+    "daehan_main_gate_era24": {
+      "id": "daehan_main_gate_era24",
+      "name": "병원 정문·벽돌담 (2~4기, 명패 제거)",
+      "category": "demolished",
+      "eras": [
+        2,
+        3,
+        4
+      ],
+      "glbUrl": "./assets/models/daehan_main_gate_era24.glb",
+      "scaleY": 1.0,
+      "ymin": -1.346,
+      "y_plinth_base": 0.0,
+      "ymax": 3.98,
+      "has_solid_skirt": true,
+      "skirt_depth_m": 1.346,
+      "origin_mode": "skirt_below_zero",
+      "current_offset_y": 0.0,
+      "recommended_offset_y": 0.0,
+      "reason": "offset[1]=0.0, 문주·담 밑면 Y=0을 중심 땅(41.91)에 놓고, 기울어진 땅 쪽은 설계도의 땅 아래 기초(담 0.786 m, 문주 1.346 m)가 덮음",
+      "structural_origin_offset": false,
+      "source": "daehan_main_gate_1908.blend에서 세로 大韓醫院 문패만 제거한 2~4기 변형 모델(2026-12-19 사용자 지시)"
     }
   }
 }

@@ -15,15 +15,15 @@ DATA_DIR = os.path.join(VIEWER_DIR, "data")
 DEM_PATH = os.path.join(DATA_DIR, "dem_grid.json")
 PERIODS_PATH = os.path.join(DATA_DIR, "terrain_periods.json")
 
-DEFAULT_ERA_YEAR = {0: 1906, 1: 1908, 2: 1916, 3: 1936, 4: 1960, 5: 1973, 6: 1990, 7: 2023}
+DEFAULT_ERA_YEAR = {0: 1906, 1: 1908, 2: 1925, 3: 1945, 4: 1967, 5: 1977, 6: 2001, 7: 2023}
 DEFAULT_ERA_BOUNDS = [
     {"era": 0, "max_year": 1907},
     {"era": 1, "max_year": 1910},
-    {"era": 2, "max_year": 1923},
+    {"era": 2, "max_year": 1925},
     {"era": 3, "max_year": 1945},
     {"era": 4, "max_year": 1967},
     {"era": 5, "max_year": 1977},
-    {"era": 6, "max_year": 2003},
+    {"era": 6, "max_year": 2001},
     {"era": 7, "max_year": None},
 ]
 

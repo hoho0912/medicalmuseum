@@ -856,8 +856,9 @@
       "embeddedContours": 0,
       "canvasCoveragePct": 100.0,
       "coreCoveragePct": 100.0,
-      "fileBytes": 1472613,
-      "sha256": "f9d9830e2de88e9c7c4251f30f842e54e89f2b81605adf0fdbad13412b8510f4"
+      "fileBytes": 1569540,
+      "sha256": "5eae9f0ce3a49d9975cad92b9f99d6dc8dbe66d1a9b516164deed29cbc95b57f",
+      "eastFix": "2026-12-22 대학로 둘레(x 100～500)를 scripts/map_builders/east_fix.py 로 옮김. 이 표의 맞춤 오차는 옮기기 전 값이고 병원 쪽은 그대로임"
     },
     "1936_parcel": {
       "layerKey": "1936_parcel",
@@ -960,8 +961,9 @@
       "embeddedContours": 0,
       "canvasCoveragePct": 69.46,
       "coreCoveragePct": 99.89,
-      "fileBytes": 3885658,
-      "sha256": "19549212fe589d5fe48dd1541a0c11643bbdb987a9775b594486da7dedc1f2db"
+      "fileBytes": 4317079,
+      "sha256": "0f56c02dc923c5486c4d3b81e31ebe664887be2a86c9817f21f126eacbd90e6d",
+      "eastFix": "2026-12-22 대학로 둘레(x 100～500)를 scripts/map_builders/east_fix.py 로 옮김. 이 표의 맞춤 오차는 옮기기 전 값이고 병원 쪽은 그대로임"
     },
     "1946_ams": {
       "layerKey": "1946_ams",
@@ -1184,8 +1186,9 @@
       "embeddedContours": 0,
       "canvasCoveragePct": 100.0,
       "coreCoveragePct": 100.0,
-      "fileBytes": 1036731,
-      "sha256": "7b9f084d1e6470fc850312f11f6fb27b149258ed4e09b9989c8a8c9972653a7c"
+      "fileBytes": 1173038,
+      "sha256": "4312c484ab88f0e2652b07249d0bd3a616548e874112defb5f4e7bcdaf9d26ca",
+      "eastFix": "2026-12-22 대학로 둘레(x 100～500)를 scripts/map_builders/east_fix.py 로 옮김. 이 표의 맞춤 오차는 옮기기 전 값이고 병원 쪽은 그대로임"
     },
     "1968_seoul": {
       "layerKey": "1968_seoul",
@@ -1358,8 +1361,9 @@
       "embeddedContours": 0,
       "canvasCoveragePct": 100.0,
       "coreCoveragePct": 100.0,
-      "fileBytes": 1521923,
-      "sha256": "eee65ec5dfe24c4df5e39a9d1af2ecfaf5894eedcc2ea9bdfc73caaffeeee1a6"
+      "fileBytes": 1696677,
+      "sha256": "619e1f52d766bed0d9069e012b7d312624e0447155e238b8533ca5252bab324b",
+      "eastFix": "2026-12-22 대학로 둘레(x 100～500)를 scripts/map_builders/east_fix.py 로 옮김. 이 표의 맞춤 오차는 옮기기 전 값이고 병원 쪽은 그대로임"
     },
     "1989_era6_map": {
       "layerKey": "1989_era6_map",
@@ -1403,8 +1407,8 @@
       "embeddedContours": 0,
       "canvasCoveragePct": 100.0,
       "coreCoveragePct": 100.0,
-      "fileBytes": 3959701,
-      "sha256": "f54180257073083c41ae08a11892666daa5324a1a94c952bd6fe16ac8fdb3018"
+      "fileBytes": 3959624,
+      "sha256": "300c43d96493f1853b327dea8467292d79f4b5a83e7d8bdcc53c3e42dc6f2710"
     },
     "1989_ortho": {
       "layerKey": "1989_ortho",
@@ -1640,8 +1644,8 @@
       "embeddedContours": 0,
       "canvasCoveragePct": 100.0,
       "coreCoveragePct": 100.0,
-      "fileBytes": 4077855,
-      "sha256": "36830007a96cca51a5af63d2f5ba89a5b2aafc5b79f11bba0f559858154aac86"
+      "fileBytes": 4078309,
+      "sha256": "7cd43157df642beb05a9d90b6db8ebc1ea120322c12a4deff559242884ed92ec"
     },
     "2020_ortho": {
       "layerKey": "2020_ortho",

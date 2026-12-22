@@ -23,6 +23,8 @@ Image.MAX_IMAGE_PIXELS = None
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 import build_geodata as bg
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import east_fix
 
 PROMOTED_DIR = os.path.join(BASE, "sources", "external_maps", "era45_20261216", "files")
 STAGING_DIR = os.path.join(BASE, "sources", "external_staging", "era45_maps_20261216")
@@ -826,6 +828,10 @@ def build_viewer_maps(only_keys=None):
             sp["sourceFile"], sp["gcps"], sp["outFile"],
             mode=sp["mode"], tps_reg=sp["tps_reg"], quality=sp["quality"],
         )
+        if key in east_fix.PAIRS:  # 대학로 둘레를 제자리로 옮긴다(2026-12-22)
+            with Image.open(sp["outFile"]) as _im:
+                _fixed = east_fix.apply_image(key, _im.convert("RGB"))
+            _fixed.save(sp["outFile"], format="JPEG", quality=92, optimize=True)
         metrics = bg.compute_warp_metrics(
             key, sp["gcps"], mode=sp["mode"], tps_reg=sp["tps_reg"], check_pts=sp["check_pts"],
         )

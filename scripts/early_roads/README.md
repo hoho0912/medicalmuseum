@@ -26,6 +26,14 @@
 }
 ```
 
+## 지도에 맞추기 (2026-12-22)
+길은 지도에 그려진 양쪽 선의 가운데에 놓고, 폭은 두 선 사이로 정합니다.
+1. 지도 그림을 바꾸거나 옮기면 그 지도의 `roads_*.json`을 다시 맞춥니다: `/usr/bin/python3 scripts/early_roads/fit_to_map.py <지도키> <씨앗 JSON> <출력 JSON>`
+2. `overlay.py`로 겹친 그림을 만들어 원래 크기로 엽니다.
+3. JSON에 `fittedMap`(지도 파일 이름)과 `fittedMapSha256`을 적고 `merge_into_vectors.py`로 넣습니다. `check_after_change.py`의 `roadsFitMap`이 시대 기본 지도와 도로가 짝이 맞는지, 도로를 맞춘 뒤 지도가 바뀌었는지를 봅니다.
+
+길마다 `fitted`가 `edges`(두 선으로 맞춤)·`fill`(색칠된 길로 맞춤)·`keep`(지도에서 읽은 선 그대로)인지 적혀 있습니다.
+
 ## 도구
 - 확대 잘라보기: `python3 scripts/early_roads/crop.py <지도키> <x0> <z0> <x1> <z1> <출력.jpg> [px/m] [격자m] [ac=명암보정]`
 - 겹쳐보기: `python3 scripts/early_roads/overlay.py <지도키> <JSON> <x0> <z0> <x1> <z1> <출력.jpg> [px/m]`

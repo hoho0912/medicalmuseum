@@ -64,18 +64,44 @@ GRADE_TEXT = {
 
 
 def read_eras(index_html=INDEX_HTML):
-    """뷰어의 시대 단추에서 (번호, 시작 해, 끝 해)를 읽는다."""
+    """뷰어의 시대 단추에서 (번호, 시작 해, 끝 해)를 읽는다. `~1907` 같은 단일 상한 표기도 파싱한다."""
     html = open(index_html, encoding="utf-8").read()
     eras = []
     for m in re.finditer(r'data-era="(\d+)">\s*<span class="era-year">\d+기 · ([^<]+)<', html):
-        text = m.group(2)
+        text = m.group(2).strip()
         ys = re.findall(r"\d{4}", text)
-        start = int(ys[0])
-        end = int(ys[1]) if len(ys) > 1 else (THIS_YEAR_CAP if "현재" in text else start)
+        if not ys:
+            continue
+        if len(ys) == 1 and (text.startswith("~") or text.startswith("～")):
+            start = 0
+            end = int(ys[0])
+        else:
+            start = int(ys[0])
+            end = int(ys[1]) if len(ys) > 1 else (THIS_YEAR_CAP if "현재" in text else start)
         eras.append((int(m.group(1)), start, end))
     if not eras:
         raise SystemExit("viewer/index.html 에서 시대 단추를 읽지 못했습니다.")
     return eras
+
+
+def parse_year_month(year_int, text=None, default_month=1):
+    """연도와 `YYYY.M` 표기 문자열에서 `(연, 월)` 튜플을 돌려준다. 월 표기가 없으면 default_month."""
+    if year_int is None:
+        return None
+    if text:
+        m = re.search(rf"(?<!\d){int(year_int)}\s*\.\s*(\d{{1,2}})(?!\d)", str(text))
+        if m:
+            mo = int(m.group(1))
+            if 1 <= mo <= 12:
+                return (int(year_int), mo)
+    return (int(year_int), int(default_month))
+
+
+def era_end_ym(era_num, end_year):
+    """1기(1908–1910) ↔ 2기(1910–1925)는 1910.09 월 경계(1기 <= 1910.09, 2기 >= 1910.10)로 가른다."""
+    if int(era_num) == 1 and int(end_year) == 1910:
+        return (1910, 9)
+    return (int(end_year), 12)
 
 
 def read_years(path=YEARS):
@@ -86,18 +112,21 @@ def read_years(path=YEARS):
     return rows
 
 
-def eras_from_years(built, demolished, eras):
+def eras_from_years(built, demolished, eras, built_text=None, demolished_text=None):
+    built_ym = parse_year_month(built, built_text, default_month=1)
+    dem_ym = parse_year_month(demolished, demolished_text, default_month=1) if demolished is not None else None
     out = []
     for num, _start, end in eras:
-        if built > end:
+        cut = era_end_ym(num, end)
+        if built_ym > cut:
             continue
-        if demolished is not None and demolished <= end:
+        if dem_ym is not None and dem_ym <= cut:
             continue
         out.append(num)
     return out
 
 
-# 세부 연도가 있는 시대(2기 1916·1922, 3기 1928·1936 — viewer/js/app.js 의 ERA_SUB_YEARS).
+# 세부 연도가 있는 시대(2기 1916·1923·1925, 3기 1928·1936·1945 — viewer/js/app.js 의 ERA_SUB_YEARS).
 # 준공·철거 연도가 시대 안에 들면 그 시대 화면의 세부 연도 칸(eraYearRange)도 연도에서 계산한다(2026-12-18).
 SUB_YEAR_ERAS = (2, 3)
 
@@ -140,7 +169,7 @@ def apply(buildings, manifest_models, years, eras):
         b["yearVerifiedBy"] = row["verified_by"]
         rule = row["eras_rule"].strip()
         if rule == "calc" and built is not None and not b.get("isEraVariant"):
-            calc = eras_from_years(built, demolished, eras)
+            calc = eras_from_years(built, demolished, eras, row.get("built_text"), row.get("demolished_text"))
             if sorted(b["eras"]) != calc:
                 changes.append((b["id"], b["name"], sorted(b["eras"]), calc, row["built_text"]))
                 b["eras"] = calc

@@ -109,10 +109,8 @@ EXPECTED_ERA_DEFAULT_MAP = {
     7: "present_osm",
 }
 
-# 2기 세부 연도 자동 연동 기본 지도
-EXPECTED_SUB_ERA_DEFAULT_MAP = {
-    2: {1916: "1913_cadastral", 1922: "1922_topo"},
-}
+# 세부 시점마다 까는 기본 지도 (2026-12-22 사용자 말씀: 2기 1910～16은 1913_cadastral, 그 뒤는 1922_topo)
+EXPECTED_SUB_ERA_DEFAULT_MAP = {2: {1923: "1922_topo", 1925: "1922_topo"}}
 
 # 17종 배경지도 확정 목록 (시대순)
 ORDERED_MAP_LAYERS = (
@@ -425,7 +423,7 @@ MAP_LAYER_STANDARDS = {
         "defaultCoveragePct": (100.0, 100.0),
         "defaultNativePxPerM": 2.0,
         "scaleLabel": "1:20,000",
-        "roadKey": "map1968",
+        "roadKey": "map1970",
     },
     "1989_era6_map": {
         "fileName": "map_1989_era6_map.jpg",
@@ -595,22 +593,16 @@ ANCHOR_OFFSET_LIMIT_OVERRIDES = {
         "limitM": 5.0,
         "reason": "1기 1908_blueprint 서측 창경궁 구역에 결합된 장서각 RD04548(1:2,000)은 B급 한도(5.0m) 적용(2026-12-21 사용자 승인)",
     },
+    # 구 공업전습소 본관(gongup_main)은 좌표를 실제 건물로 바로잡은 뒤 늘렸던 한도 7개를 원래 값으로 되돌림(2026-12-23 사용자 말씀). 1989 정사영상만 지붕 기복 변위로 남김
     # 2026-12-21 신규 앵커 2종(myeongjeongjeon, gongup_main) 전 시대 추가 시 기존 미수정 2·4·5기 지도에서 실측된 기존 정합 편위 기준선(별도 재정합 전 보존)
     ("1922_topo", "myeongjeongjeon"): {"limitM": 7.5, "reason": "기존 미수정 2기 1922_topo 서측 조각 실측 편위 기준선(7.1m, 향후 재정합 후보)"},
-    ("1922_topo", "gongup_main"): {"limitM": 17.0, "reason": "기존 미수정 2기 1922_topo 동측 실측 편위 기준선(16.0m, 향후 재정합 후보)"},
     ("1913_cadastral", "myeongjeongjeon"): {"limitM": 7.5, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(7.1m)"},
-    ("1913_cadastral", "gongup_main"): {"limitM": 17.0, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(16.0m)"},
     ("1916_site", "myeongjeongjeon"): {"limitM": 7.5, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(7.1m)"},
-    ("1916_site", "gongup_main"): {"limitM": 17.0, "reason": "바깥 1922_topo 공유 구역 실측 편위 기준선(16.0m)"},
     ("outer:map_1922_topo_outer", "myeongjeongjeon"): {"limitM": 7.5, "reason": "바깥 1922_topo 실측 편위 기준선(7.1m)"},
-    ("outer:map_1922_topo_outer", "gongup_main"): {"limitM": 17.0, "reason": "바깥 1922_topo 실측 편위 기준선(16.0m)"},
     ("1946_ams", "myeongjeongjeon"): {"limitM": 7.5, "reason": "기존 미수정 4기 비교 1946_ams 실측 편위 기준선(6.8m, 검은 격자선 중첩)"},
-    ("1946_ams", "gongup_main"): {"limitM": 19.0, "reason": "기존 미수정 4기 비교 1946_ams 동측 실측 편위 기준선(18.5m)"},
     ("1968_seoul", "myeongjeongjeon"): {"limitM": 20.0, "reason": "기존 미수정 5기 fallback 1968_seoul 창경원 약식 편위 기준선(19.3m)"},
     ("1970_ams_l952", "myeongjeongjeon"): {"limitM": 14.0, "reason": "기존 미수정 5기 1970_ams_l952 1:20,000 서편위 기준선(13.4m)"},
-    ("1970_ams_l952", "gongup_main"): {"limitM": 5.5, "reason": "기존 미수정 5기 1970_ams_l952 1:20,000 실측 기준선(5.01m)"},
     ("1989_ortho", "gongup_main"): {"limitM": 2.5, "reason": "1989 정사영상 구 공업전습소 본관 지붕 기복 변위 기준선(2.04m)"},
-    ("1996_ortho", "gongup_main"): {"limitM": 2.5, "reason": "1996 정사영상 구 공업전습소 본관 지붕 기복 변위 기준선(2.04m)"},
 }
 
 # 바깥 지형도(바깥 바탕 이름 -> 바깥 그림 파일 경로)
@@ -1404,6 +1396,13 @@ def validate_map_standards(
                                 "era_default_map_mismatch",
                                 f"{e}기 기본 지도 {era_map[e]} != 기준 {EXPECTED_ERA_DEFAULT_MAP[e]}",
                             )
+
+            with open(js_path, encoding="utf-8") as f:
+                m = re.search(r"const ERA_SUB_DEFAULT_MAP = \{(.*?)\n\};", f.read(), re.S)
+            sub_map = {int(e): {int(y): k for y, k in re.findall(r"(\d{4}):\s*'([^']+)'", body)}
+                       for e, body in re.findall(r"(\d):\s*\{([^}]*)\}", m.group(1))} if m else {}
+            if sub_map != EXPECTED_SUB_ERA_DEFAULT_MAP:
+                add_issue("app.js", "sub_era_default_map_mismatch", f"세부 시점 지도 {sub_map} != 기준 {EXPECTED_SUB_ERA_DEFAULT_MAP}")
 
             if not isinstance(map_urls, dict):
                 add_issue("app.js", "missing_map_urls", "app.js에서 MAP_URLS 파싱 실패")

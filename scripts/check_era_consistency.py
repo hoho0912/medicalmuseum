@@ -40,13 +40,16 @@ def run(buildings_path, manifest_path):
             built = int(row["built"]) if row["built"].strip() else None
             demolished = int(row["demolished"]) if row["demolished"].strip() else None
             if built is not None and not b.get("isEraVariant"):
+                built_ym = ay.parse_year_month(built, row.get("built_text"), default_month=1)
+                dem_ym = ay.parse_year_month(demolished, row.get("demolished_text"), default_month=1) if demolished is not None else None
                 for e in b["eras"]:
-                    if built > era_end[e]:
+                    cut = ay.era_end_ym(e, era_end[e])
+                    if built_ym > cut:
                         problems["built_after_era"].append((b["id"], b["name"][:20], built, e))
-                    if demolished is not None and demolished <= era_end[e]:
+                    if dem_ym is not None and dem_ym <= cut:
                         problems["left_after_demolition"].append((b["id"], b["name"][:20], demolished, e))
                 if row["eras_rule"].strip() == "calc":
-                    calc = ay.eras_from_years(built, demolished, eras)
+                    calc = ay.eras_from_years(built, demolished, eras, row.get("built_text"), row.get("demolished_text"))
                     if sorted(b["eras"]) != calc:
                         problems["calc_mismatch"].append((b["id"], sorted(b["eras"]), calc))
         if b.get("category") == "context" and float(b.get("height") or 0) >= VILLAGE_MAX_HEIGHT_M:

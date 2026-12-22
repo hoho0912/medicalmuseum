@@ -72,6 +72,7 @@ OVERLAY_SIZE_PX = 1600
 ROAD_KEY_TO_VECTOR_FIELD = {
     "modern": "roads",
     "map1968": "roads1968",
+    "map1970": "roads1970",
     "map1951": "roads1951",
     "era6": "roadsEra6",
     "ortho1989": "roadsOrtho1989",

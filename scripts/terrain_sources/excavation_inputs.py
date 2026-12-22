@@ -27,7 +27,7 @@ def apply_ward_yard_and_1908_sightline(H, period, year_mid, H_now, XX, ZZ, x_min
     tz = np.clip((-18.0 - ZZ) / 127.0, 0.0, 1.0)
     east_gentle = 0.16 * np.tanh(XX / 26.0) * np.sin(np.pi * np.clip(tz, 0.05, 0.95))
     yard_target = 52.22 - 0.97 * (tz ** 0.92) + east_gentle
-    protect_animal = ((XX >= 49.0) & (XX <= 65.0) & (ZZ >= -12.0) & (ZZ <= 4.0)) if year_mid >= 1924 else None
+    protect_animal = ((XX >= 49.0) & (XX <= 65.0) & (ZZ >= -12.0) & (ZZ <= 4.0)) if year_mid >= 1926 else None
 
     # 단계 1: ex2017 병동 마당 원지반 평탄면 및 정면 시선 개방(카메라 발치 강제 융기 제거)
     H_before_yard = H.copy()
@@ -233,9 +233,9 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
 
     blend_poly(H, ex_spec["ex2022_wonnam_20_dotori_house"]["polygon"], 43.87, XX, ZZ, x_min, z_min, step, skirt_m=12.0)
 
-    if 1911 <= year_mid <= 1923:
+    if 1911 <= year_mid <= 1925:
         blend_poly(H, [[62.0, -166.0], [115.0, -166.0], [115.0, -143.0], [62.0, -143.0]], 45.80, XX, ZZ, x_min, z_min, step, skirt_m=16.0)
-    elif 1924 <= year_mid <= 1967:
+    elif 1926 <= year_mid <= 1967:
         blend_poly(H, [[58.0, -170.0], [93.0, -170.0], [93.0, -153.0], [58.0, -153.0]], 46.60, XX, ZZ, x_min, z_min, step, skirt_m=16.0)
 
     if tracker is not None:
@@ -309,7 +309,7 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
                 period,
                 "사진",
                 f"{cy_spec['source_ref']} (영희전 앞마당 1~3기 단면 e={e0:.2f}m {h0:.2f}m·e={e1:.2f}m {h1:.2f}m·e={e2:.2f}m {h2:.2f}m)",
-                (period == "1924～1934"),
+                (period == "1924～1925"),
                 H_before_cy,
                 H,
                 in_site,

@@ -921,7 +921,7 @@ def build_label_specs(era):
             {"text": "낙산공원", "xz": (755.0, -200.0), "style": "park_major", "prio": 1},
             {"text": "한양도성 낙산구간", "xz": (845.0, -320.0), "style": "wall_lbl", "prio": 2},
             {"text": "예술가의 집", "xz": (352.0, -166.0), "style": "heritage_sm", "prio": 2},
-            {"text": "구 공업전습소 본관", "xz": (358.0, 5.0), "style": "heritage_sm", "prio": 2},
+            {"text": "구 공업전습소 본관", "xz": (328.0, -1.0), "style": "heritage_sm", "prio": 2},
             {"text": "한국방송통신대학교", "xz": (418.0, -45.0), "style": "fac", "prio": 2},
             {"text": "홍익대 대학로캠퍼스", "xz": (218.0, 218.0), "style": "fac_sm", "prio": 3},
             # Major Arterials (multiple clear placements along corridors)
@@ -971,7 +971,7 @@ def build_label_specs(era):
             {"text": "낙산공원", "xz": (755.0, -200.0), "style": "park_major", "prio": 1},
             {"text": "한양도성 낙산구간", "xz": (845.0, -320.0), "style": "wall_lbl", "prio": 2},
             {"text": "구 서울대 본부(예술가의 집)", "xz": (352.0, -166.0), "style": "heritage_sm", "prio": 2},
-            {"text": "구 공업전습소 본관", "xz": (358.0, 5.0), "style": "heritage_sm", "prio": 2},
+            {"text": "구 공업전습소 본관", "xz": (328.0, -1.0), "style": "heritage_sm", "prio": 2},
             {"text": "한국방송통신대학교", "xz": (418.0, -45.0), "style": "fac", "prio": 2},
             # Major Arterials
             {"text": "창경궁로", "xz": (-206.0, -165.0), "style": "road_major", "prio": 1},

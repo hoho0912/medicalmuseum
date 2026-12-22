@@ -36,7 +36,7 @@ PPA 공개 스캔(2000×1285 px)을 확인한 결과, 좌측 끝 서측 저층 �
 - **정합 설계 메모**: annex_west 좌측 저층 벽돌 회랑 및 west_boiler_main_1916 방향 연결 구조의 실측 위치 확인에 활용합니다.
 
 ## 출처 및 검증 정보
-- **원자료 서지**: 조선총독부의원 사진그림엽서 (i_id=124266) — 사진그림엽서 아카이브
+- **원자료 서지**: 조선회엽서 제2집 - 조선총독부의원 (발행처: 조선총독부, 1925.10.01, i_id=124266) — 사진그림엽서 아카이브
 - **소장·제공 기관**: 사진그림엽서 아카이브 (archivecenter.net)
 - **출처 URL**: https://archivecenter.net/pparchive/archive/srch/ArchiveNewSrchView.do?i_id=124266
 - **검증 방법**: `web_direct_fetch`

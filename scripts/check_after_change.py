@@ -3130,6 +3130,11 @@ def run(
     if la:
         out["loosenedAnchorLimits"] = la
 
+    # 커밋하지 않아 다른 작업 폴더에 적용되지 않은 공통 규칙·기준 문서. 적기만 하고 실패로 세지 않는다(기준문서/목록.md 1절).
+    sp = list_shared_pending()
+    if sp:
+        out["sharedPending"] = {"infoOnly": True, "detail": "커밋 전이어서 다른 작업 폴더에는 아직 없는 공통 파일", "folders": sp}
+
     rc = check_roads_continue()
     if rc["count"] > 0:
         out["roadsContinue"] = {"count": rc["count"], "items": rc["items"]}
@@ -3716,6 +3721,15 @@ def print_terrain_table(path=None, sources_file=None):
             if f["kind"] == k:
                 print("  %s · %s · %s%s" % (f["period"], f["criterion"], f["zone"], (" — " + f["note"]) if f["note"] else ""))
     return tc
+
+
+def list_shared_pending():
+    """커밋하지 않은 공통 파일을 작업 폴더마다 돌려준다. git 이나 shared_files.py 를 쓸 수 없으면 빈 목록."""
+    try:
+        import shared_files as sf
+        return sf.pending(sf.git(BASE, "rev-parse", "--show-toplevel"))
+    except Exception:
+        return []
 
 
 def failure_items(res):

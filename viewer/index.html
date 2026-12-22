@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.56판 · v1.0.56)</title>
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.57판 · v1.0.57)</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=1.0.56" />
+  <link rel="stylesheet" href="./style.css?v=1.0.57" />
   <style>
     .era-sub-bar {
       position: fixed;
@@ -82,7 +82,7 @@
       <span class="brand-home">처음 화면</span>
     </button>
     <div class="top-search" role="search">
-      <input type="search" id="inp-bldg-search" autocomplete="off" placeholder="건물 · 인물 · 사건 · 옛 사진 검색" aria-label="건물, 이야기와 기록, 옛 사진, 발굴조사 검색" />
+      <input type="search" id="inp-bldg-search" autocomplete="off" placeholder="건물·이야기·표기·옛 사진 검색" aria-label="건물, 이야기와 기록, 표기·인장, 옛 사진, 발굴조사 검색" />
       <button type="button" class="tool-btn" id="btn-open-list" aria-expanded="false">목록</button>
     </div>
 
@@ -212,6 +212,7 @@
           <button class="idx-tab active" id="tab-idx-all" data-tab="all" role="tab" aria-selected="true">전체</button>
           <button class="idx-tab" id="tab-idx-buildings" data-tab="buildings" role="tab" aria-selected="false">건물</button>
           <button class="idx-tab" id="tab-idx-contents" data-tab="contents" role="tab" aria-selected="false">이야기·기록</button>
+          <button class="idx-tab" id="tab-idx-inscriptions" data-tab="inscriptions" role="tab" aria-selected="false">표기·인장</button>
           <button class="idx-tab" id="tab-idx-photos" data-tab="photos" role="tab" aria-selected="false">옛 사진</button>
           <button class="idx-tab" id="tab-idx-excavation" data-tab="excavation" role="tab" aria-selected="false">발굴조사</button>
         </div>
@@ -241,7 +242,11 @@
         <div id="bldg-list" class="scroll-list"></div>
       </div>
       <div id="pane-idx-contents" class="idx-pane hidden">
-        <div class="search-row">
+        <div class="pcb-group content-mode-bar" role="group" aria-label="이야기·기록 보기 방식">
+          <button type="button" class="pcb-btn" id="btn-content-mode-reports">주제 보고서</button>
+          <button type="button" class="pcb-btn active" id="btn-content-mode-items">개별 자료</button>
+        </div>
+        <div class="search-row" id="content-item-filters">
           <select id="sel-content-cat" aria-label="이야기·기록 종류">
             <option value="all">모든 종류</option>
             <option value="real_figure">인물</option>
@@ -258,6 +263,26 @@
           </select>
         </div>
         <div id="content-list" class="scroll-list"></div>
+      </div>
+      <div id="pane-idx-inscriptions" class="idx-pane hidden">
+        <div class="search-row">
+          <select id="sel-insc-scope" aria-label="표기 층위">
+            <option value="all">직접 표기·전환 비교</option>
+            <option value="direct_daehan">대한의원 직접 표기</option>
+            <option value="transition_comparison">개칭·전환 비교</option>
+          </select>
+          <select id="sel-insc-kind" aria-label="표기 자료 형태">
+            <option value="all">도판·텍스트 전체</option>
+            <option value="visual">실물 도판</option>
+            <option value="text">원문 텍스트</option>
+          </select>
+        </div>
+        <div class="search-row">
+          <select id="sel-insc-theme" aria-label="표기·인장 테마">
+            <option value="all">모든 테마</option>
+          </select>
+        </div>
+        <div id="inscription-list" class="scroll-list"></div>
       </div>
       <div id="pane-idx-photos" class="idx-pane hidden">
         <label class="chk pane-note"><input type="checkbox" id="chk-photos-onmap" /><span>촬영 위치를 지도에 표시</span></label>
@@ -522,7 +547,7 @@
         <li>땅을 두 번 누르기: 그곳을 가운데로</li>
         <li>건물이나 이름표 누르기: 상세 보기</li>
       </ul>
-      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.56판</div>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.57판</div>
     </section>
   </aside>
 
@@ -591,10 +616,34 @@
   </div>
   <button type="button" id="page-version" class="page-version" title="이 페이지의 판 번호입니다. 누르면 안내를 엽니다"></button>
   <div id="glb-load-warning" class="pnp-bad-fit glb-warning hidden"></div>
+  <div id="report-reader" class="report-reader hidden" role="dialog" aria-modal="true" aria-labelledby="rpt-title">
+    <div class="rpt-sheet">
+      <div class="rpt-head">
+        <div class="rpt-head-main">
+          <div class="rpt-eyebrow" id="rpt-eyebrow">주제 연구 보고서</div>
+          <h2 class="rpt-title" id="rpt-title"></h2>
+          <div class="rpt-meta" id="rpt-meta"></div>
+        </div>
+        <button type="button" class="panel-close rpt-close" id="btn-rpt-close" aria-label="보고서 닫기">✕</button>
+      </div>
+      <div class="rpt-tabs" role="tablist" aria-label="보고서 보기 구획">
+        <button type="button" class="rpt-tab active" data-rpt-tab="body" role="tab" aria-selected="true">보고서 전문</button>
+        <button type="button" class="rpt-tab" data-rpt-tab="items" role="tab" aria-selected="false" id="tab-rpt-items">수록 1차 자료</button>
+        <button type="button" class="rpt-tab" data-rpt-tab="plates" role="tab" aria-selected="false" id="tab-rpt-plates">도판 모아보기</button>
+        <button type="button" class="rpt-tab" data-rpt-tab="unverified" role="tab" aria-selected="false" id="tab-rpt-unverified">미열람·추후 확인</button>
+      </div>
+      <div class="rpt-scroll" id="rpt-scroll">
+        <div id="rpt-pane-body" class="rpt-pane rpt-markdown"></div>
+        <div id="rpt-pane-items" class="rpt-pane hidden"></div>
+        <div id="rpt-pane-plates" class="rpt-pane hidden"></div>
+        <div id="rpt-pane-unverified" class="rpt-pane hidden"></div>
+      </div>
+    </div>
+  </div>
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="그림 크게 보기"><img id="lightbox-img" alt="" /></div>
 
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=1.0.56"></script>
+  <script type="module" src="./js/app.js?v=1.0.57"></script>
 </body>
 </html>

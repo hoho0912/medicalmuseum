@@ -92,11 +92,12 @@ const state = {
   clockVisOpacity: 0.82,
   showClockVisRings: true,
   clockVisHiddenZones: new Set(),
-  leftIndexTab: 'all', // 'all' | 'buildings' | 'contents' | 'photos' | 'excavation'
+  leftIndexTab: 'all', // 'all' | 'buildings' | 'contents' | 'inscriptions' | 'photos' | 'excavation'
   searchScope: 'era', // 'era' (지금 시대) | 'all' (모든 시대)
   drawer: null, // 오른쪽 창: 'detail' | 'map' | 'photo' | 'help' | null
   selectedId: null,
   selectedContentId: null,
+  selectedInscriptionId: null,
   searchQuery: '',
   catFilter: 'all',
   activePresetId: null,
@@ -134,6 +135,8 @@ let excavationData = null;
 let downloadLinksData = null;
 let excavationSys = null;
 let contentsData = null;
+let inscriptionsData = null;
+let reportsData = null;
 let explorer = null;
 let madeungsanData = null;
 let madeungsanSys = null;
@@ -2770,17 +2773,20 @@ function resetInspectorHeader(title = '건물') {
 }
 
 function clearSelection(skipListRender = false) {
-  // 이야기·기록을 보는 중에 시대를 바꿔 건물이 사라지면 건물 표시만 지우고 읽던 글은 둔다
-  const keepContent = skipListRender && Boolean(state.selectedContentId);
+  // 이야기·기록이나 표기·인장을 보는 중에 시대를 바꿔 건물이 사라지면 건물 표시만 지우고 읽던 글은 둔다
+  const keepDetail = skipListRender && Boolean(state.selectedContentId || state.selectedInscriptionId);
   state.selectedId = null;
-  if (!keepContent) state.selectedContentId = null;
+  if (!keepDetail) {
+    state.selectedContentId = null;
+    state.selectedInscriptionId = null;
+  }
   state.selectedExcavationId = null;
   if (highlightBox) {
     scene.remove(highlightBox);
     disposeObject3D(highlightBox);
     highlightBox = null;
   }
-  if (!keepContent) {
+  if (!keepDetail) {
     resetInspectorHeader('건물');
     const badge = document.getElementById('insp-badge');
     if (badge) badge.textContent = '미선택';
@@ -2803,6 +2809,7 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   }
   state.selectedExcavationId = null;
   state.selectedContentId = null;
+  state.selectedInscriptionId = null;
   state.selectedId = bid;
   const item = buildingsSys.meshItems.find((m) => m.b.id === bid);
   if (!item) return;
@@ -2932,12 +2939,35 @@ function goToBuilding(bid) {
 // 이야기·기록에 이어진 건물들이 한눈에 들어오게 옮긴다. 건물이 확인된 자료만 그 건물에 테두리를 두른다.
 function focusContent(c) {
   state.selectedExcavationId = null;
+  state.selectedInscriptionId = null;
   state.selectedContentId = c.id;
   const linked = c.buildings.map((id) => buildingsData.find((x) => x.id === id)).filter(Boolean);
   const now = linked.filter((b) => isBuildingListedInEra(b));
   const targets = now.length ? now : linked;
   state.selectedId = c.precision === 'building_exact' && now.length ? now[0].id : null;
   resetInspectorHeader('이야기·기록');
+  syncHighlightBox();
+  syncExcavationVisibility();
+  if (!targets.length) return;
+  const xs = targets.map((b) => b.center[0]);
+  const zs = targets.map((b) => b.center[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+  const span = Math.max(90, Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) * 1.5);
+  const gy = getWorldY(cx, cz);
+  flyCamera(new THREE.Vector3(cx - span * 0.52, gy + span * 0.5, cz + span * 0.78), new THREE.Vector3(cx, gy + 5, cz), 38, 700);
+}
+
+// 표기·인장에 이어진 건물들이 한눈에 들어오게 옮긴다.
+function focusInscription(item) {
+  state.selectedExcavationId = null;
+  state.selectedContentId = null;
+  state.selectedInscriptionId = item.id;
+  const linked = (item.buildings || []).map((id) => buildingsData.find((x) => x.id === id)).filter(Boolean);
+  const now = linked.filter((b) => isBuildingListedInEra(b));
+  const targets = now.length ? now : linked;
+  state.selectedId = item.precision === 'building_exact' && now.length ? now[0].id : null;
+  resetInspectorHeader('표기·인장');
   syncHighlightBox();
   syncExcavationVisibility();
   if (!targets.length) return;
@@ -3348,7 +3378,7 @@ function setExcavationFilter(filterKey) {
 }
 
 function setLeftIndexTab(tab) {
-  state.leftIndexTab = ['all', 'buildings', 'contents', 'photos', 'excavation'].includes(tab) ? tab : 'all';
+  state.leftIndexTab = ['all', 'buildings', 'contents', 'inscriptions', 'photos', 'excavation'].includes(tab) ? tab : 'all';
   explorer?.onTab(state.leftIndexTab);
 }
 
@@ -3446,6 +3476,7 @@ function selectExcavationZone(zid, fly = false, keepPhoto = false) {
     highlightBox = null;
   }
   state.selectedContentId = null;
+  state.selectedInscriptionId = null;
   state.selectedExcavationId = z.id;
 
   const h2 = document.getElementById('insp-title-heading');
@@ -5649,7 +5680,7 @@ function rebuildSceneForExaggeration(mats = currentBuildingMats) {
       buildActivePhotographerBeacon(ap);
     }
   }
-  if (state.selectedContentId) syncHighlightBox();
+  if (state.selectedContentId || state.selectedInscriptionId) syncHighlightBox();
   else if (state.selectedId) selectBuilding(state.selectedId, false, true, true);
 }
 
@@ -6077,7 +6108,7 @@ async function fetchCoreJson(url) {
 
 async function init() {
   setLoadingStatus('지형 · 건물 · 고사진 메타데이터 불러오는 중...');
-  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, dlRes, clkRes] = await Promise.all([
+  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, inscRes, rptRes, dlRes, clkRes] = await Promise.all([
     fetchCoreJson('./data/dem_grid.json'),
     fetchCoreJson('./data/buildings.json'),
     fetchCoreJson('./data/vectors.json'),
@@ -6089,6 +6120,8 @@ async function init() {
     fetch('./data/excavation_zones.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/madeungsan_1906_legend.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/contents.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/inscriptions.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/reports.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/download_links.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/clock_visibility_1908.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
@@ -6192,11 +6225,15 @@ async function init() {
   madeungsanData = madRes;
   clockVisData = clkRes;
   contentsData = conRes;
+  inscriptionsData = inscRes;
+  reportsData = rptRes;
   const buildingMap = new Map(buildingsData.map((b) => [b.id, b]));
   explorer = createExplorer({
     state,
     escapeHtml,
     contents: contentsData,
+    inscriptions: inscriptionsData,
+    reports: reportsData,
     buildings: buildingsData,
     excavationZones: excavationData?.zones,
     presets: () => presetsData,
@@ -6214,6 +6251,7 @@ async function init() {
     setSubYear: setEraSubYear,
     goToBuilding,
     focusContent,
+    focusInscription,
     clearSelection,
     leavePhoto: () => clearPhotoOverlay(true),
     activatePhoto: activatePhotoPreset,
@@ -6528,7 +6566,7 @@ async function init() {
     shouldUseModernDaehanPlaza, shouldShowModernUpperMainPlaza, getWorldAnchorPoint, worldPointToRawAnchor, resolveLandmarkBuildingId,
     activatePhotoPreset, applyPresetEraComparison, handleEraTabClick, syncPresetCompareButtons,
     setPhotoViewMode, layoutPhotoStageBox, applyCalibratedPhotoProjection, drawLocatorMinimap,
-    explorer, contentsData, goToBuilding,
+    explorer, contentsData, inscriptionsData, reportsData, goToBuilding,
     clearPhotoOverlay, selectBuilding, clearSelection, flyCamera, camera, controls, scene, renderer,
     glbCache, modelsManifest, presetsData, buildingsData, vectorsData, excavationData, madeungsanData, clockVisData,
     setExcavationVisible, setExcavationFilter, setLeftIndexTab, selectExcavationZone, flyToExcavationOverview,

@@ -2045,6 +2045,10 @@ async function testContentsSearchAndLinks() {
   const byId = Object.fromEntries(doc.items.map((c) => [c.id, c]));
   assert.deepEqual(byId.news_donga_197811_newbuilding.eras, [6], '1978년 11월 기사는 6기여야 한다');
   assert.deepEqual(byId.fig_lyuh_woonhyung.eras, [4], '1947년 이야기는 4기여야 한다');
+  assert.equal(doc.count, 532, 'contents.json must have 532 items (Wave 1~12)');
+  assert.ok(byId.boger_jacar_C04014573000?.ref?.includes('C04014573000'), 'Wave 10 Boger item must expose archive_ref');
+  assert.deepEqual(byId.p2_soc_donga_19460712_sim_hoseop_postliberation_education?.eras, [4], '1946년 Wave 12 기사는 4기여야 한다');
+  assert.equal(byId.supp_jisy_ggk_19110329_shokutaku_dismiss?.images?.length, 2, '지석영 관보 제171호 항목은 2장 모두 연결');
 
   const src = fs.readFileSync(path.join(VIEWER, 'js', 'explore.js'), 'utf8');
   const { foldText, queryTokens, scoreEntry, contentEraFor, contentSubYear } = await import(`data:text/javascript;base64,${Buffer.from(src).toString('base64')}`);
@@ -2063,7 +2067,45 @@ async function testContentsSearchAndLinks() {
   assert.equal(contentSubYear({ date: '1937년 12월 ~ 1938년 3월' }, 3), 1936);
   assert.equal(contentSubYear({ date: '1942-06-10' }, 3), 1945);
   assert.equal(contentSubYear({ date: '1908-10-25' }, 1), null);
-  console.log(`PASS: contents.json ${doc.count} items (eras, buildings, presets, images) and unified search helpers`);
+  assert.equal(foldText('大韓醫院本舘配置啚'), foldText('大韓醫院本館配置圖'));
+  console.log(`PASS: contents.json ${doc.count} items (eras, buildings, presets, images, refs, pagination) and unified search helpers`);
+}
+
+function testInscriptionsDataAndWiring() {
+  const doc = JSON.parse(fs.readFileSync(path.join(DATA, 'inscriptions.json'), 'utf8'));
+  const buildings = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'buildings.json'), 'utf8')).map((b) => b.id));
+  const contentIds = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'contents.json'), 'utf8')).items.map((c) => c.id));
+  assert.equal(doc.counts.total, 104);
+  assert.equal(doc.counts.visual, 79);
+  assert.equal(doc.counts.text, 25);
+  const allIds = new Set(doc.items.map((x) => x.id));
+  assert.equal(allIds.size, 104);
+  for (const x of doc.items) {
+    assert.ok(x.eras.length > 0 && x.eras.every((e) => e >= 0 && e <= 7), `${x.id}: invalid eras`);
+    for (const b of x.buildings || []) assert.ok(buildings.has(b), `${x.id}: unknown building ${b}`);
+    if (x.contentId) assert.ok(contentIds.has(x.contentId), `${x.id}: unknown contentId ${x.contentId}`);
+    if (x.kind === 'visual') {
+      assert.ok(fs.existsSync(path.join(VIEWER, x.fullImage)), `${x.id}: missing ${x.fullImage}`);
+      assert.ok(fs.existsSync(path.join(VIEWER, x.detailImage)), `${x.id}: missing ${x.detailImage}`);
+    }
+  }
+  console.log(`PASS: inscriptions.json (${doc.counts.visual} visual + ${doc.counts.text} text = ${doc.counts.total}, 158 images)`);
+}
+
+function testReportsDataAndWiring() {
+  const doc = JSON.parse(fs.readFileSync(path.join(DATA, 'reports.json'), 'utf8'));
+  const contentIds = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'contents.json'), 'utf8')).items.map((c) => c.id));
+  const buildings = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'buildings.json'), 'utf8')).map((b) => b.id));
+  assert.equal(doc.count, 13);
+  const byId = Object.fromEntries(doc.items.map((r) => [r.id, r]));
+  assert.ok(byId.report_boger_1909_1910.itemCount === 23 && byId.report_boger_1909_1910.plateCount === 11 && byId.report_boger_1909_1910.unverifiedCount === 4);
+  for (const r of doc.items) {
+    assert.ok(r.bodyHtml && r.bodyHtml.includes('<table'), `${r.id}: missing rendered table`);
+    for (const cid of r.itemIds) assert.ok(contentIds.has(cid), `${r.id}: unknown contentId ${cid}`);
+    for (const b of r.buildings) assert.ok(buildings.has(b), `${r.id}: unknown building ${b}`);
+    for (const p of r.plates) assert.ok(fs.existsSync(path.join(VIEWER, p.url)), `${r.id}: missing plate ${p.url}`);
+  }
+  console.log(`PASS: reports.json (${doc.count} thematic research dossiers)`);
 }
 
 async function testBuildingViewpoint() {
@@ -2292,6 +2334,8 @@ async function main() {
   testMap1972AerialAssetAndMetrics();
   testClockVisibility1908Layer();
   await testContentsSearchAndLinks();
+  testInscriptionsDataAndWiring();
+  testReportsDataAndWiring();
   await testBuildingViewpoint();
   console.log('ALL VIEWER LOGIC TESTS PASSED');
 }

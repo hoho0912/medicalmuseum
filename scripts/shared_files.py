@@ -6,9 +6,12 @@
   기준은 refs/shared/rules 한 곳에 둔다. 그 폴더에서 같은 파일을 고치던 중이면 고치던 내용과 합치고, 같은 줄이 부딪치면 건너뛰고 알린다.
   새 작업 폴더를 만들면(post-checkout) 규칙을 맞추고 뷰어 부품과 지도 판정 그림을 가져온다.
 못 막는가: 커밋하지 않은 규칙(커밋해야 다른 폴더에 적용됨), --no-verify.
+  커밋하지 않은 규칙은 status 의 「커밋 전」 칸과 pending, check_after_change.py 의 sharedPending 에 적는다(2026-12-23 —
+  기준 문서를 한 폴더에서 쓰고 커밋하지 않아 이틀 동안 다른 폴더에 없던 일. 새로 쓴 파일은 status 에 나오지도 않았다).
 
 쓰는 법:
   python3 scripts/shared_files.py status              # 폴더마다 규칙이 같은지, 자료가 몇 커밋 뒤처졌는지
+  python3 scripts/shared_files.py pending             # 커밋하지 않아 다른 폴더에 적용되지 않은 규칙(고친 파일과 새로 쓴 파일)
   python3 scripts/shared_files.py pull                # 이 폴더를 기준에 맞춤
   python3 scripts/shared_files.py push                # 커밋한 규칙을 모든 폴더에 적용(post-commit 이 부름)
   python3 scripts/shared_files.py setup               # git 밖의 뷰어 부품·지도 판정 그림을 다른 폴더에서 가져옴
@@ -74,6 +77,24 @@ def is_shared(p, pats):
 
 def standard(d):
     return tree(d, REF) if git(d, "rev-parse", "-q", "--verify", REF, check=False) else {}
+
+
+def pending(d):
+    """커밋하지 않아 다른 폴더에 적용되지 않은 공통 파일. [{"folder", "edited", "new"}] — new 는 새로 쓰고 한 번도 커밋하지 않은 파일."""
+    std, out = standard(d), []
+    for w, _ in worktrees(d):
+        pats = set(patterns(w, "HEAD"))
+        try:
+            with open(os.path.join(w, LIST), encoding="utf-8") as f:
+                pats |= {l.strip() for l in f if l.strip() and not l.startswith("#")}
+        except OSError:
+            pass
+        ch = [x for x in git(w, "status", "--porcelain", "-z", "--untracked-files=all", raw=True).decode(errors="replace").split("\0") if len(x) > 3]
+        edited = sorted(x[3:] for x in ch if x[:2] != "??" and (x[3:] in std or is_shared(x[3:], pats)))
+        new = sorted(x[3:] for x in ch if x[:2] == "??" and is_shared(x[3:], pats))
+        if edited or new:
+            out.append({"folder": os.path.basename(w), "edited": edited, "new": new})
+    return out
 
 
 def commit_tree(d, files, parent, base, msg):
@@ -270,7 +291,7 @@ def report(d, res):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["status", "pull", "push", "setup", "catchup", "precommit"])
+    ap.add_argument("cmd", choices=["status", "pull", "push", "setup", "catchup", "precommit", "pending"])
     ap.add_argument("src", nargs="?")
     ap.add_argument("--folder")
     a = ap.parse_args()
@@ -303,14 +324,22 @@ def main():
             print("[공통 규칙] 커밋하지 않았습니다. 다른 폴더에서 먼저 바뀐 파일의 옛 판 위에서 고쳤습니다: " + ", ".join(old))
             print("  할 일: python3 scripts/shared_files.py pull → 고친 내용이 합쳐지면 다시 커밋합니다.")
             sys.exit(1)
+    elif a.cmd == "pending":
+        rows = pending(d)
+        for r in rows:
+            print(f"[공통 규칙] {r['folder']}: 커밋 전 — 고친 파일 {', '.join(r['edited']) or '없음'} · 새 파일 {', '.join(r['new']) or '없음'}")
+        if not rows:
+            print("[공통 규칙] 커밋하지 않은 규칙이 없습니다.")
     else:
         std = standard(d)
+        pend = {r["folder"]: r for r in pending(d)}
         print("| 작업 폴더 | 규칙·도구 | 다른 폴더에만 있는 자료 커밋(viewer·blender) | 뷰어 부품 |\n|---|---|---|---|")
         bad = 0
         for w, _ in ws:
             t = tree(w, "HEAD")
             diff = [p for p, v in std.items() if t.get(p) != v]
-            edit = git(w, "diff", "--name-only", "HEAD", "--", *std).split("\n") if std else []
+            pr = pend.get(os.path.basename(w), {})
+            edit = pr.get("edited", []) + [x + "(새 파일)" for x in pr.get("new", [])]
             bad += bool(diff)
             print(f"| {os.path.basename(w)} | {'같음' if not diff else '다름 ' + ', '.join(diff)}{' · 커밋 전 ' + ', '.join(x for x in edit if x) if any(edit) else ''} | {git(w, 'rev-list', '--count', '--no-merges', *[x for _, x in ws if x], '^HEAD', '--', 'viewer', 'blender')} | {'있음' if os.path.exists(os.path.join(w, 'viewer/node_modules')) else '없음'} |")
         sys.exit(1 if bad or not std else 0)

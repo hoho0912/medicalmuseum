@@ -3,4 +3,7 @@
 [ -n "$SHARED_SYNC" ] && exit 0
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$root" && [ -f scripts/shared_files.py ] && python3 scripts/shared_files.py pull
+# 모든 작업 폴더의 작업일지를 main 에 모아 커밋한다(2026-12-23 사용자 지시). 본체는 main 폴더의 scripts/worklog_sync.py
+m=$(git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p')
+[ -f "$m/scripts/worklog_sync.py" ] && (cd "$root" && python3 "$m/scripts/worklog_sync.py")
 exit 0

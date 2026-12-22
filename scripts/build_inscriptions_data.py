@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""대한의원 실물 표기·인장·현판·지도 카탈로그(out/daehan_text_layer/)를 뷰어 정적 레이어로 변환한다.
+
+입력(읽기 전용):
+  - out/daehan_text_layer/daehan_inscriptions_dataset.json (실물 도판 79건 + 원문 텍스트 25건 = 104건)
+  - out/daehan_text_layer/media/full/*.jpg (79장)
+  - out/daehan_text_layer/media/detail/*.jpg (79장)
+  - viewer/data/buildings.json (건물 ID 검증)
+  - viewer/data/contents.json (기존 이야기·기록 ID 연결 검증)
+
+출력:
+  - viewer/data/inscriptions.json (공개·정적 뷰어용 104건, 로컬 경로·내부 작업자 코드 제거)
+  - viewer/assets/inscriptions/full/*.jpg (79장)
+  - viewer/assets/inscriptions/detail/*.jpg (79장)
+
+원칙:
+  - out/daehan_text_layer/ 원본은 읽기만 하고 수정하지 않는다.
+  - 로컬 절대경로(/Volumes/, /Users/), 작업자 내부 ID(vis_w*, txt_w*, W1 등), 작업용 표현을
+    공식 ID(DH-VIS-xxx, DH-TXT-xxx)와 자연스러운 한국어로 정제해 출력한다.
+  - 반복 실행 시 동일한 JSON·파일이 생성되는 멱등(idempotent) 빌드를 유지한다.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_DIR = os.path.join(ROOT, "out/daehan_text_layer")
+SRC_JSON = os.path.join(SRC_DIR, "daehan_inscriptions_dataset.json")
+OUT_JSON = os.path.join(ROOT, "viewer/data/inscriptions.json")
+OUT_ASSETS = os.path.join(ROOT, "viewer/assets/inscriptions")
+BUILDINGS_JSON = os.path.join(ROOT, "viewer/data/buildings.json")
+CONTENTS_JSON = os.path.join(ROOT, "viewer/data/contents.json")
+
+# 정적 공개 화면에 남아서는 안 되는 작업용 표현·내부 코드 검사
+FORBIDDEN_OUT_RE = re.compile(
+    r"육안|워커|\bW[1-5]\b|(?:vis|txt)_w\d+|/Volumes/|/Users/|코디네이터|contents\.json|report3\.pdf|\[교차검증\]|로컬\s*(?:파일|이미지|아카이브|저장)|로컬에\s*없|기존\s*(?:아카이브|로컬|메타데이터)"
+)
+
+EXACT_PHRASE_FIXES = [
+    (
+        "참고로 로컬 파일명·contents.json 제목은 「大韓病院ノ背面」이나 실제 저장된 이미지는 본관 정면 양각 엽서다.",
+        "참고로 기존 소장 목록 표제는 「大韓病院ノ背面」으로 적혀 있으나 실제 도판은 본관 정면 양각 엽서다.",
+    ),
+    (
+        "아울러 기존 아카이브에서 배면 엽서(txt_w1_002) 설명과 파일이 뒤바뀐 오류도 이번 1:1 판독으로 바로잡았다.",
+        "아울러 기존 목록에서 배면 엽서(txt_w1_002) 설명과 도판이 뒤바뀐 오류도 1:1 판독으로 바로잡았다.",
+    ),
+    (
+        "[교차검증] 코디네이터 1:1 직접 확인으로 '十' 아래 단획 '一'('明治四十一年六月', 1908년 6월) 및 약자 '医'를 확정하고 씨름 장면과 글자가 함께 보이는 크롭을 대표 상세 이미지로 연결함.",
+        "1:1 교차 판독으로 '十' 아래 단획 '一'('明治四十一年六月', 1908년 6월) 및 약자 '医'를 확정하고 씨름 장면과 글자가 함께 보이는 부분을 상세 도판으로 연결했다.",
+    ),
+    (
+        "기존 메타데이터 요약의 '大醫發'이 아니라",
+        "기존 요약 표기의 '大醫發'이 아니라",
+    ),
+    (
+        "(nak_1906_daehan_plan_19.jpg, vis_w2_007)",
+        "(vis_w2_007)",
+    ),
+    (
+        "로컬 이미지를 저장하지 않고 메타데이터로만 수록되어 있다.",
+        "원판 이미지를 직접 수록하지 않고 서지 정보와 원문 링크로 수록했다.",
+    ),
+    (
+        "기존 로컬 아카이브에서는 같은 이름의 파일(kr_media_dongeun_1908_rear_postcard.jpg)에 본관 정면 양각 엽서(vis_w1_007)가 잘못 연결되어 있어 실제 배면 엽서 이미지는 로컬에 없으나,",
+        "기존 목록에서는 본관 정면 양각 엽서(vis_w1_007) 도판이 잘못 연결되어 있어 실제 배면 엽서 원판 이미지는 별도 수록하지 못했으나,",
+    ),
+    (
+        "로컬 이미지 파일은 미확보 상태이나 국가유산청 OpenAPI와 서울대병원 의학박물관 웹페이지에 원본 이미지 URL이 존재하므로, 1910년 메이지 천황 어서명원본(vis_w4_003)과 짝을 이루는 최우선 원판 확보 대상이다.",
+        "원판 이미지는 미수록 상태이나 국가유산청과 서울대병원 의학박물관 웹페이지에서 원문 자료를 열람할 수 있으며, 1910년 메이지 천황 어서명원본(vis_w4_003)과 짝을 이루는 핵심 비교 사료다.",
+    ),
+    (
+        "실물 사진첩 표지·어필액 도판은 별도 보고서 PDF(report3.pdf 원색화보) 및 W1/박물관 소장 사진과 연동해 검증할 핵심 근거이다.",
+        "실물 사진첩 표지·어필액 도판(DH-VIS-009·DH-VIS-014)과 함께 비교할 핵심 근거다.",
+    ),
+    (
+        "로컬 이미지 미보유;",
+        "원판 이미지 미수록;",
+    ),
+]
+
+RANGE_REF_RE = re.compile(r"(?<![0-9A-Za-z_])((?:vis|txt)_w\d+)_(\d{3})~(\d{3})(?![0-9A-Za-z_])")
+SINGLE_REF_RE = re.compile(r"(?<![0-9A-Za-z_])((?:vis|txt)_w\d+_\d{3})(?![0-9A-Za-z_])")
+OFFICIAL_ID_RE = re.compile(r"(?<![0-9A-Za-z_])DH-(?:VIS|TXT)-\d{3}(?![0-9A-Za-z_])")
+
+
+def clean_str(v):
+    return unicodedata.normalize("NFC", str(v or "")).strip()
+
+
+def build_worker_id_map(dataset):
+    mapping = {}
+    for it in dataset["visual_items"] + dataset["text_items"]:
+        oid = it["id"]
+        wid = it.get("worker_item_id")
+        if wid:
+            mapping[wid] = oid
+        for m in it.get("merged_from") or []:
+            did = m.get("dropped_id") if isinstance(m, dict) else None
+            if did:
+                mapping[did] = oid
+    return mapping
+
+
+def sanitize_text(text, w2id, self_id, related_acc):
+    s = clean_str(text)
+    if not s:
+        return ""
+    for old, new in EXACT_PHRASE_FIXES:
+        s = s.replace(old, new)
+
+    def repl_range(m):
+        prefix, start_s, end_s = m.group(1), m.group(2), m.group(3)
+        ids = []
+        for n in range(int(start_s), int(end_s) + 1):
+            key = f"{prefix}_{n:03d}"
+            oid = w2id.get(key)
+            if not oid:
+                raise SystemExit(f"{self_id}: 매핑되지 않은 작업자 범위 ID: {key}")
+            if oid not in ids:
+                ids.append(oid)
+            if oid != self_id and oid not in related_acc:
+                related_acc.append(oid)
+        return "·".join(ids)
+
+    def repl_single(m):
+        key = m.group(1)
+        oid = w2id.get(key)
+        if not oid:
+            raise SystemExit(f"{self_id}: 매핑되지 않은 작업자 ID: {key}")
+        if oid != self_id and oid not in related_acc:
+            related_acc.append(oid)
+        return oid
+
+    s = RANGE_REF_RE.sub(repl_range, s)
+    s = SINGLE_REF_RE.sub(repl_single, s)
+    for oid in OFFICIAL_ID_RE.findall(s):
+        if oid != self_id and oid not in related_acc:
+            related_acc.append(oid)
+    return s
+
+
+def sync_image(src_path, dst_path):
+    os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+    if os.path.isfile(dst_path):
+        if os.path.getsize(src_path) == os.path.getsize(dst_path):
+            with open(src_path, "rb") as f1, open(dst_path, "rb") as f2:
+                if f1.read() == f2.read():
+                    return
+    shutil.copy2(src_path, dst_path)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=SRC_JSON, help="daehan_inscriptions_dataset.json 경로")
+    args = ap.parse_args()
+
+    src_json = os.path.abspath(args.source)
+    src_dir = os.path.dirname(src_json)
+    raw_bytes = open(src_json, "rb").read()
+    dataset = json.loads(raw_bytes)
+
+    bids = {b["id"] for b in json.load(open(BUILDINGS_JSON, encoding="utf-8"))}
+    cids = {c["id"] for c in json.load(open(CONTENTS_JSON, encoding="utf-8"))["items"]}
+    w2id = build_worker_id_map(dataset)
+
+    valid_official_ids = {it["id"] for it in dataset["visual_items"] + dataset["text_items"]}
+    wanted_full = set()
+    wanted_detail = set()
+    out_items = []
+
+    no = 0
+    for kind, arr in (("visual", dataset["visual_items"]), ("text", dataset["text_items"])):
+        for it in arr:
+            no += 1
+            oid = clean_str(it["id"])
+            eras = sorted(set(int(e) for e in (it.get("era_ids") or [])))
+            for e in eras:
+                if not (0 <= e <= 7):
+                    raise SystemExit(f"{oid}: 잘못된 시대 번호 {e}")
+
+            sa = it.get("spatial_anchor") or {}
+            tbids = [b for b in (sa.get("building_ids") or []) if b]
+            missing_b = [b for b in tbids if b not in bids]
+            if missing_b:
+                raise SystemExit(f"{oid}: buildings.json에 없는 건물 ID {missing_b}")
+
+            prov = it.get("provenance") or {}
+            cid = prov.get("existing_content_id")
+            if cid and cid not in cids:
+                cid = None
+
+            related = []
+            story = sanitize_text(it.get("cultural_story"), w2id, oid, related)
+            reading_note = sanitize_text(it.get("inscription_reading_note"), w2id, oid, related) if kind == "visual" else ""
+            excerpt = sanitize_text(it.get("original_excerpt"), w2id, oid, related) if kind == "text" else ""
+            rights = sanitize_text(prov.get("rights_and_usage"), w2id, oid, related)
+
+            rec = {
+                "no": no,
+                "id": oid,
+                "kind": kind,
+                "scope": clean_str(it.get("scope_tier")),
+                "priority": clean_str(it.get("priority")),
+                "themeId": clean_str(it.get("theme_id")),
+                "theme": clean_str(it.get("story_theme")),
+                "title": clean_str(it.get("title")),
+                "inscription": clean_str(it.get("inscription_text") if kind == "visual" else it.get("quoted_designation")),
+                "date": clean_str(it.get("date_str")),
+                "sortYear": it.get("sort_year"),
+                "eras": eras,
+                "story": story,
+                "buildings": tbids,
+                "place": clean_str(sa.get("anchor_label")),
+                "precision": clean_str(sa.get("anchor_precision")) or "site_wide",
+                "source": clean_str(prov.get("source_title")),
+                "institution": clean_str(prov.get("institution")),
+                "catalogId": clean_str(prov.get("catalog_id")),
+                "url": clean_str(prov.get("source_url")),
+                "rights": rights,
+            }
+            if kind == "visual":
+                rec["mediaType"] = clean_str(it.get("media_type"))
+                rec["scriptStyle"] = clean_str(it.get("script_style"))
+                rec["location"] = clean_str(it.get("text_location_in_image"))
+                rec["readingNote"] = reading_note
+                full_rel = clean_str(it.get("web_full_image"))
+                detail_rel = clean_str(it.get("web_detail_image"))
+                full_src = os.path.join(src_dir, full_rel)
+                detail_src = os.path.join(src_dir, detail_rel)
+                if not os.path.isfile(full_src) or not os.path.isfile(detail_src):
+                    raise SystemExit(f"{oid}: 이미지 파일 없음 ({full_src}, {detail_src})")
+                full_fn = os.path.basename(full_src)
+                detail_fn = os.path.basename(detail_src)
+                sync_image(full_src, os.path.join(OUT_ASSETS, "full", full_fn))
+                sync_image(detail_src, os.path.join(OUT_ASSETS, "detail", detail_fn))
+                wanted_full.add(full_fn)
+                wanted_detail.add(detail_fn)
+                rec["fullImage"] = f"assets/inscriptions/full/{full_fn}"
+                rec["detailImage"] = f"assets/inscriptions/detail/{detail_fn}"
+            else:
+                rec["docType"] = clean_str(it.get("doc_type"))
+                rec["excerpt"] = excerpt
+
+            if cid:
+                rec["contentId"] = cid
+            rel_clean = [r for r in related if r in valid_official_ids and r != oid]
+            if rel_clean:
+                rec["relatedIds"] = rel_clean
+
+            # 최종 금지·내부 문구 검증
+            for fk in ("title", "inscription", "readingNote", "excerpt", "story", "location", "rights"):
+                val = rec.get(fk, "")
+                if val and FORBIDDEN_OUT_RE.search(val):
+                    raise SystemExit(f"{oid}.{fk}에 내부·금지 표현 잔존: {FORBIDDEN_OUT_RE.findall(val)} -> {val[:140]}")
+
+            out_items.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings")})
+
+    # 잔여 미사용 이미지 정리
+    for sub, wanted in (("full", wanted_full), ("detail", wanted_detail)):
+        sdir = os.path.join(OUT_ASSETS, sub)
+        if os.path.isdir(sdir):
+            for fn in os.listdir(sdir):
+                if fn not in wanted:
+                    os.remove(os.path.join(sdir, fn))
+
+    themes = [
+        {"id": clean_str(t["id"]), "label": clean_str(t["label"]), "desc": clean_str(t.get("desc"))}
+        for t in (dataset.get("themes") or [])
+    ]
+    payload = {
+        "source": {
+            "file": "out/daehan_text_layer/daehan_inscriptions_dataset.json",
+            "schemaVersion": clean_str((dataset.get("meta") or {}).get("schema_version")),
+            "generatedAt": clean_str((dataset.get("meta") or {}).get("generated_at")),
+            "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+        },
+        "themes": themes,
+        "counts": {
+            "total": len(out_items),
+            "visual": sum(1 for x in out_items if x["kind"] == "visual"),
+            "text": sum(1 for x in out_items if x["kind"] == "text"),
+            "directDaehan": sum(1 for x in out_items if x["scope"] == "direct_daehan"),
+            "transitionComparison": sum(1 for x in out_items if x["scope"] == "transition_comparison"),
+        },
+        "items": out_items,
+    }
+    with open(OUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+    print(json.dumps({
+        "항목": payload["counts"]["total"],
+        "실물도판": payload["counts"]["visual"],
+        "원문텍스트": payload["counts"]["text"],
+        "직접표기": payload["counts"]["directDaehan"],
+        "전환비교": payload["counts"]["transitionComparison"],
+        "전체이미지": len(wanted_full),
+        "상세이미지": len(wanted_detail),
+        "이야기연결": sum(1 for x in out_items if x.get("contentId")),
+        "상호연결": sum(1 for x in out_items if x.get("relatedIds")),
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

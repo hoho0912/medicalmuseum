@@ -1,0 +1,23 @@
+{
+  "target_count": 10,
+  "required_fields": [
+    "record_id",
+    "claim_type",
+    "source_file",
+    "source_url",
+    "source_title",
+    "source_institution",
+    "date_or_period",
+    "key_excerpt_or_fact"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "key_excerpt_or_fact"
+  ],
+  "note": "각 key_excerpt_or_fact는 저장된 원문 파일의 공백 제거 문자열에 포함되어야 한다. 원문에 없는 문장을 넣지 않는다."
+}

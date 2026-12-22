@@ -24,6 +24,7 @@ import tempfile
 # 공개본에서 빼는 파일. 작업 기록과 에이전트 지침이다(2026-12-18 사용자 지시로 정한 공개 저장소 준비).
 EXCLUDE_PATTERNS = (
     "작업일지.md",
+    "작업일지/*",  # 모든 작업 폴더의 일지 사본(scripts/worklog_sync.py)
     "작업일지-archive-*.md",
     "지시대장.md",
     "지시대장*보관*.md",
@@ -80,6 +81,9 @@ def main():
         rows.append((path, int(size) if size.isdigit() else 0))
     drop = [p for p, _ in rows if excluded(p)]
     keep = [(p, s) for p, s in rows if not excluded(p)]
+    leaked = [p for p, _ in keep if "작업일지" in p or "지시대장" in p]
+    if leaked:
+        raise SystemExit("작업 기록이 공개본에 들어가려 해 멈춥니다. EXCLUDE_PATTERNS 를 고칩니다: " + ", ".join(leaked))
     too_big = [(p, s) for p, s in keep if s > GITHUB_BLOCK_BYTES]
 
     print(f"원본 커밋 {src[:7]} ({a.ref}) · 파일 {len(rows)}개 → 공개본 {len(keep)}개")

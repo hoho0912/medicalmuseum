@@ -9,13 +9,12 @@
 - out/contents/era_map.csv  시대를 옮긴 결과(확인용)
 
 지키는 것
-- 수집 폴더는 읽기만 한다. 252건을 줄이지 않는다.
+- 수집 폴더는 읽기만 한다. 통합 목록의 항목을 줄이지 않는다.
 - 이 뷰어는 내부 연구용이어서 이용 조건과 관계없이 조사한 자료를 모두 싣는다. 이용 조건은 칸에 그대로 적어 두고,
   논문 등으로 공개할 때 쓸지는 사용자가 그때 정한다(2026-12-18 사용자 말씀).
-- 수집 자료의 시대 번호는 옛 6개 시대(0～5)다. 뷰어의 8개 시대(0～7)로 옮긴다: 0·1·2는 그대로, 4→6, 5→7.
-  옛 3(1924～1977)은 뷰어의 2(1925년까지)·3·4·5로 갈린다. 3기(1926～1945)만이 아닌 항목은 OLD3_TO 에 적고, 나머지는 3이다.
-- 시대를 고칠 때는 결과 파일(contents.json)이 아니라 OLD3_TO 를 고치고 이 스크립트를 다시 돌린다. 결과 파일을 손으로 고치면
-  source.itemsSha256 이 맞지 않아 scripts/test_viewer_logic.mjs 가 실패한다.
+- 수집 자료의 시대 번호는 1~9차의 옛 6개 시대(0～5)와 10~12차의 뷰어 8개 시대(era_scheme="viewer8", 0～7)를 모두 지원한다.
+  옛 6개 시대는 뷰어의 8개 시대(0～7)로 옮긴다: 0·1·2는 그대로, 4→6, 5→7, 옛 3(1924～1977)은 OLD3_TO 참조(나머지는 3).
+  era_scheme="viewer8" 항목은 0～7기 번호를 변환 없이 그대로 쓴다.
 - 건물의 좌표와 높이는 싣지 않는다. 뷰어가 buildings.json 에서 건물 id로 읽는다(수집 자료의 좌표는 v1.0.21 값).
 - 사진 정합에 이미 쓴 그림은 SAME_AS_PRESET 에 적고, 뷰어가 그 옛 사진 항목에 설명을 합쳐 한 번만 보인다.
 """
@@ -167,6 +166,12 @@ def refine(text, fixes):
 
 
 def viewer_eras(item):
+    if item.get("era_scheme") == "viewer8":
+        out = sorted(set(item["era_ids"]))
+        for e in out:
+            if not (0 <= e <= 7):
+                raise SystemExit(f"모르는 8시대 번호 {e}: {item['record_id']}")
+        return out
     out = set()
     for e in item["era_ids"]:
         if e in (0, 1, 2):
@@ -271,9 +276,9 @@ def main():
             "buildings": it["target_building_ids"],
             "summary": refine(clean(it["summary"]), fixes), "excerpt": clean(it["key_excerpt_or_fact"]),
             "look": refine(clean(it.get("visual_description")), fixes),
-            "source": clean(it["source_title"]), "institution": clean(it["source_institution"]), "url": it["source_url"],
+            "source": clean(it["source_title"]), "institution": clean(it["source_institution"]), "ref": clean(it.get("archive_ref")), "url": it["source_url"],
             "rights": clean(it["rights_and_usage"]), "check": clean(it["source_check"]),
-            "region": it["origin_region"], "images": list(dict.fromkeys(images)), "texts": texts,
+            "region": it["origin_region"], "wave": clean(it.get("wave")), "images": list(dict.fromkeys(images)), "texts": texts,
         }
         if preset:
             rec["presetId"] = preset

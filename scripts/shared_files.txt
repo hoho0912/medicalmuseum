@@ -4,10 +4,12 @@ GEMINI.md
 CLAUDE.md
 AGENTS.md
 .agents/rules/*.md
+기준문서/*.md
 배경지도_선정해상도_기준.md
 항공사진_판독필터_실무기준.md
 scripts/shared_files.py
 scripts/shared_files.txt
+scripts/worklog_sync.py
 scripts/git_hooks/*
 scripts/realign_presets.py
 scripts/check_after_change.py

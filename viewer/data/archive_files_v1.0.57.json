@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.56",
-  "version": "1.0.56",
-  "generatedAt": "2026-12-23T04:59:37+09:00",
+  "editionCode": "DAU-3D-v1.0.57",
+  "version": "1.0.57",
+  "generatedAt": "2026-12-23T08:43:09+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 631,
-  "totalBytes": 220033838,
+  "fileCount": 838,
+  "totalBytes": 280821706,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -158,8 +158,8 @@
     },
     {
       "path": "scripts/build_contents_data.py",
-      "bytes": 15975,
-      "sha256": "5944cb12b923b3769871211872ac18af0379312595ec5bc56da609d6605031ed"
+      "bytes": 16152,
+      "sha256": "ff66d623e624f51d10b64eb9a62d04061af53f52c2a8d328a08f5ecf24dce94d"
     },
     {
       "path": "scripts/build_era_source_table.py",
@@ -177,6 +177,11 @@
       "sha256": "266dd4936bb5865dd5b92ea234980c62d8f95d073c11043f0a0ca0626d249e1f"
     },
     {
+      "path": "scripts/build_inscriptions_data.py",
+      "bytes": 14812,
+      "sha256": "ad72dfb0ffdabe1cef17c41c59fbabbce1bc7b1fb3960c634858537fe43eff64"
+    },
+    {
       "path": "scripts/build_madeungsan_1906_overlay.py",
       "bytes": 47656,
       "sha256": "2c5e1bed51b7924e6bc9d24b6ce6e32ae3cc383a401c8f5cc8ecbdc2b1f4413d"
@@ -187,14 +192,19 @@
       "sha256": "57bab9063c90fe268fc46b2a15070c3105ed41970463088151a1b9894d67160c"
     },
     {
+      "path": "scripts/build_reports_data.py",
+      "bytes": 33821,
+      "sha256": "ba3fdf500e92b87642bb860145c3c03a222021bf188e8382f398c05a75536689"
+    },
+    {
       "path": "scripts/build_terrain_periods.py",
       "bytes": 17748,
       "sha256": "b45b5eba565d0eeb327bd469787ee027839528af814b179dd11f087a292314f3"
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 79067,
-      "sha256": "9d7175fbd25e65a0f9ef5d0213ba4dae8eeccef45495d06df400512ce29aa3cf"
+      "bytes": 80337,
+      "sha256": "142925ecb72f1d28d0498c68a394a9df888d06d2a642f431ddb8139f15fa846c"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -203,8 +213,8 @@
     },
     {
       "path": "scripts/check_after_change.py",
-      "bytes": 176156,
-      "sha256": "ddd91f692c74e9b0d0486975ad476189b7c967f17b92891539f74ab49bc1329e"
+      "bytes": 176852,
+      "sha256": "ce56c8407398932174ca8443fd2f9afd2ae0a8111607bb17bc5900c089e8c5eb"
     },
     {
       "path": "scripts/check_era_consistency.py",
@@ -222,9 +232,14 @@
       "sha256": "e10c12a32fd3c98d0ffbd661a1063964eabe8636f8582a20624e09e15f021b8f"
     },
     {
+      "path": "scripts/consolidate_contents_catalog.py",
+      "bytes": 48142,
+      "sha256": "770c4d297d600baaf379a754210609efdc774069dbeaddc08d5bb010a7c47ccf"
+    },
+    {
       "path": "scripts/contents_text_fixes.json",
-      "bytes": 5085,
-      "sha256": "a8c6d705a0df66c7f9f2b705acc184259b2e55e0d6fd9b3476e64b8eea365648"
+      "bytes": 6754,
+      "sha256": "534871d45bf93244280c7431773bac53bd891cdac2f6764e47fe634a9d6a6ff7"
     },
     {
       "path": "scripts/glb_mesh_snap_helper.cjs",
@@ -313,8 +328,8 @@
     },
     {
       "path": "scripts/publish_github.py",
-      "bytes": 6697,
-      "sha256": "644f4a3a53c93d3ac046c5e39ae4cc4f60668fa57be90360c16fe729f48f73eb"
+      "bytes": 7025,
+      "sha256": "b1c6c7f50ae4a745368d407c7e2bfe4b069180d70ac09779018b51cea324fb9a"
     },
     {
       "path": "scripts/qa_zfighting.mjs",
@@ -333,13 +348,13 @@
     },
     {
       "path": "scripts/shared_files.py",
-      "bytes": 15332,
-      "sha256": "34db4c2727ac7a2a928f78dbd28d11a687eeb425cf35f66ce442c4482abac91e"
+      "bytes": 17222,
+      "sha256": "cae3cb39309f3ccfc2a1956da6042b25abd245f322b0d6827891f0ddd5e0c5a8"
     },
     {
       "path": "scripts/shared_files.txt",
-      "bytes": 764,
-      "sha256": "4efef27cbff4ac630645cb8ab4da04178ac893d317cf1e4d7584f58e8ac7dec1"
+      "bytes": 806,
+      "sha256": "49abe27323dba4b06ce5942fac7e1e94304304adafa7fb87e92a9fd26b1a0064"
     },
     {
       "path": "scripts/sync_landmarks_3d.py",
@@ -353,8 +368,228 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 144273,
-      "sha256": "6f34795012329f7f5903707e0e8240403f824447ffc902fea0ce439e35a49f81"
+      "bytes": 147384,
+      "sha256": "18e0571783ffe504afcd94f022c907fc3a7bb9dd58531974637eb11f909c0b8f"
+    },
+    {
+      "path": "scripts/worklog_sync.py",
+      "bytes": 10364,
+      "sha256": "7225e1e057a660de0bd8db5297c92d8709cde9cbdfcd25bd10002c007d48ba14"
+    },
+    {
+      "path": "viewer/assets/contents/01_JACAR_C04014562200_p02_acting_attache_19091103.jpg",
+      "bytes": 321566,
+      "sha256": "449e20a2f1e86ff32166f363d51648b5d11cad96e8246a2a84a4d64d24394931"
+    },
+    {
+      "path": "viewer/assets/contents/01_SHOK_NDL2951701_kunrei35_p1.jpg",
+      "bytes": 297161,
+      "sha256": "c9780909e39fcefcb9a5b0f5dff7e98bf36498a5b6205b2e3fe96c4899f2c34e"
+    },
+    {
+      "path": "viewer/assets/contents/01_UKUS_AR1907_p91_fees_stats.jpg",
+      "bytes": 186804,
+      "sha256": "a5559e8b75e44ddd1c8f1a1f8e1e4d2da84522d16cece4a5b78b793d5fb7485a"
+    },
+    {
+      "path": "viewer/assets/contents/02_JACAR_C04014573000_p07_macdonald_en_19091127_p1.jpg",
+      "bytes": 296077,
+      "sha256": "d730fd9348ba86ed8b982aa3f59f1be1f58c429b828146aae039a13e3ab311e8"
+    },
+    {
+      "path": "viewer/assets/contents/02_SHOK_GGK19101031_053_oct1_panim.jpg",
+      "bytes": 254755,
+      "sha256": "9909aa142275dc37e32b9cd21c99fc56b2807b41f96a8e4021731ffc7faff7b1"
+    },
+    {
+      "path": "viewer/assets/contents/02_UKUS_AR1907_n107_photo_plate.jpg",
+      "bytes": 183669,
+      "sha256": "46b250f9cf3798466c048f8e94ff28d6d764aade6ec04a3fe351d3854a837101"
+    },
+    {
+      "path": "viewer/assets/contents/03_JACAR_C04014573000_p08_macdonald_en_19091127_p2.jpg",
+      "bytes": 337202,
+      "sha256": "22803aeed6955b018f97ca8de583703f95f4dd03c2bffc5d1dc7c214730c1616"
+    },
+    {
+      "path": "viewer/assets/contents/03_SHOK_GGK19110329_171_jisy_dismiss.jpg",
+      "bytes": 322462,
+      "sha256": "eed042431dae69ea0aefc91d32f6f11672cb5d3074ae51c5325ebe88ef0a2300"
+    },
+    {
+      "path": "viewer/assets/contents/03_UKUS_AR1908_09_p164_revenue.jpg",
+      "bytes": 277637,
+      "sha256": "890cc8951b049f952300b922c4db4d14221d1945a5a52fc63c91a3e1b16f467c"
+    },
+    {
+      "path": "viewer/assets/contents/04_JACAR_C04014573000_p15_daehan_interim_bill_19091122.jpg",
+      "bytes": 262863,
+      "sha256": "221f8e1ee5a2229dce28fd8820dfd11de53c3a16b346fdb92ab050306016ebb4"
+    },
+    {
+      "path": "viewer/assets/contents/04_SHOK_GGK19110415_185_zanmu15.jpg",
+      "bytes": 107130,
+      "sha256": "d1a36d5584352fb00656745cf7e11073ebec922185514b348e602d9ad1ea6ab9"
+    },
+    {
+      "path": "viewer/assets/contents/04_UKUS_JWM_19091218_casati.jpg",
+      "bytes": 161016,
+      "sha256": "7ed4e086fa31d53ffbec68b674236680f7fb0cdf574397bc138334a621e0099b"
+    },
+    {
+      "path": "viewer/assets/contents/05_JACAR_C07042109800_p07_daehan_final_bill_19091215.jpg",
+      "bytes": 321227,
+      "sha256": "7818c618f7012d0e88978a3ca5b2d926ee866ca598cbf210b03a11b37e8ed8bc"
+    },
+    {
+      "path": "viewer/assets/contents/05_JP_JACAR_B18010529800_casati.jpg",
+      "bytes": 373347,
+      "sha256": "96fa65dbf15c0c6b827c7cafa05ab470d0ae538e754c831f4b44c0f8539e1ff1"
+    },
+    {
+      "path": "viewer/assets/contents/05_SHOK_GGK19110715_263_pibyeongjun_28yen.jpg",
+      "bytes": 203679,
+      "sha256": "270dd0a416633907e65b23f4d31f90bf7dcea7d9d9b2247fe389221902f98a81"
+    },
+    {
+      "path": "viewer/assets/contents/06_FUTEI_JACAR_C04013618800_choigyuik.jpg",
+      "bytes": 253626,
+      "sha256": "d831b9d5d339b664a3772ebe8935a009dc4efa68960253b9d8021eec46e78bf1"
+    },
+    {
+      "path": "viewer/assets/contents/06_JACAR_C02031308900_p06_death_notice_pneumonia_19101228.jpg",
+      "bytes": 399440,
+      "sha256": "9a250be35e4d1adf7d0b2caeef8148c6d516abc9c644c7c7e13e99e0d7432006"
+    },
+    {
+      "path": "viewer/assets/contents/06_JP_NDL1621991_shuka_kitei_LT.jpg",
+      "bytes": 287170,
+      "sha256": "7f372816abee8684ada88715eba432a0e516dddf125374cce16db0d9cdbe3caf"
+    },
+    {
+      "path": "viewer/assets/contents/07_FUTEI_JACAR_B03041644200_nayeonghwan.jpg",
+      "bytes": 114012,
+      "sha256": "24c7b224b731ec8d6b0ed9ad18263fdd1a7da186326683ec009c83b48ccb3101"
+    },
+    {
+      "path": "viewer/assets/contents/07_JACAR_C02031308900_p34_macdonald_en_19110101.jpg",
+      "bytes": 194812,
+      "sha256": "57c5991361f34dbdd3adbc5d4c72de7d43629cfbb38994cb395b4b04b774a469"
+    },
+    {
+      "path": "viewer/assets/contents/07_JP_NDL1621991_shuka_kitei_LB.jpg",
+      "bytes": 304453,
+      "sha256": "58e446aef3e257ac75d4bc73c2350f303473785d353148812c0751342cfe1017"
+    },
+    {
+      "path": "viewer/assets/contents/08_FUTEI_JACAR_C06031088400_samseong.jpg",
+      "bytes": 297748,
+      "sha256": "c3b54a9b732296ea037f40f28e9b23fa6fb8a796ebf3b09ecc80323be10f8e40"
+    },
+    {
+      "path": "viewer/assets/contents/08_JACAR_C02031308900_p44_macdonald_grey_en_19110303.jpg",
+      "bytes": 212820,
+      "sha256": "615e5f2f499b46dafac2512cd0cc776ffbee72fed8f2116855d1403df687ff3f"
+    },
+    {
+      "path": "viewer/assets/contents/08_JP_NDL805853_toukei4_p249.jpg",
+      "bytes": 263165,
+      "sha256": "73f44214475e3e88bf3a85c39b97af694a35bc19a8b4bfbae0ba4264dc263c68"
+    },
+    {
+      "path": "viewer/assets/contents/09_BIZ_GGK19110531_224_35grads.jpg",
+      "bytes": 397945,
+      "sha256": "11c1b34d82cc06ebbb134148192bc5e1798ef04d6d781bb7b4fe2b26d360e2bc"
+    },
+    {
+      "path": "viewer/assets/contents/09_IA_JWM_19101231_obituary_double_pneumonia.jpg",
+      "bytes": 260048,
+      "sha256": "421150b14c1c5640daba3846674f26b0c5f5f3b65cd6fc1cd9823c3bcf69b886"
+    },
+    {
+      "path": "viewer/assets/contents/09_JISY_1910_staff_roster_full.jpg",
+      "bytes": 31691,
+      "sha256": "0ffbf1e690a116a39d69de213ca492dfc287077e9b9717d7465319532f06a1a7"
+    },
+    {
+      "path": "viewer/assets/contents/10_BIZ_GGK19110810_285_yusehwan_pi.jpg",
+      "bytes": 124904,
+      "sha256": "f25d9d31e3d60a2974e9f1f69209436fd18e4cfd8e6b8d0a36f826af12374d75"
+    },
+    {
+      "path": "viewer/assets/contents/10_IA_JapanTimes_19101229_obituary_pneumonia.jpg",
+      "bytes": 271862,
+      "sha256": "87e0f5f48fe78be181a97cbdd32f1c2f1b37d290b44b820f6f2525414f4b319e"
+    },
+    {
+      "path": "viewer/assets/contents/10_JISY_GGK_19110329_171_shokutaku.jpg",
+      "bytes": 208635,
+      "sha256": "9d4c9014d9d4b6cb2140bedb5c7bb0eb8c832c8ffa800021fd83cf876cde85ec"
+    },
+    {
+      "path": "viewer/assets/contents/11_BIZ_GGK19170314_1381_yusehwan_death.jpg",
+      "bytes": 207432,
+      "sha256": "560c1f1b06a34dd6961fed2d1ee182c46bcefc42896426d110a8d92e55d47976"
+    },
+    {
+      "path": "viewer/assets/contents/11_IA_HKDP_19101229_reuters_pneumonia.jpg",
+      "bytes": 211994,
+      "sha256": "6f40fe626ea26eb512707b218fa575fcf1147ecbe3fc284645c956fc10535b9b"
+    },
+    {
+      "path": "viewer/assets/contents/11_JISY_GGK_19121107_082_jaedong.jpg",
+      "bytes": 415813,
+      "sha256": "1b5424afa52c76f654304bae8c430675a5998e82dbffe2ea47622ba94c702c78"
+    },
+    {
+      "path": "viewer/assets/contents/12_BIZ_GGK19190414_2001_choigukhyeon_death.jpg",
+      "bytes": 202625,
+      "sha256": "704c689e01923450b89989f98b4d2b3e2a4f16b47b9478822e091048b1bdb6be"
+    },
+    {
+      "path": "viewer/assets/contents/12_JISY_GGK_19140213_460_license6.jpg",
+      "bytes": 259503,
+      "sha256": "c23594f5039279bb91c77943c8119744377d9d688315a1d018e71b7bd6cf5616"
+    },
+    {
+      "path": "viewer/assets/contents/13_BIZ_GGK19200216_2251_tongyang.jpg",
+      "bytes": 388891,
+      "sha256": "4ad2c6b27924eca2dff8d13e9747e2cfe2b30951124c8815df1a29c89dbadb9d"
+    },
+    {
+      "path": "viewer/assets/contents/13_JISY_GGK_19350318_2452_death.jpg",
+      "bytes": 224389,
+      "sha256": "0095a24fb35170f25478626223021aabcd2b600d9adb11f5158388e8d74d6cdb"
+    },
+    {
+      "path": "viewer/assets/contents/14_BIZ_GGK19420220_4518_parkgyeyang.jpg",
+      "bytes": 226722,
+      "sha256": "53f3346a89ca282d5c716a634582a2a585ed53c05369c497dd288c2ffc0cd86b"
+    },
+    {
+      "path": "viewer/assets/contents/14_KRSTAFF_NDL1050590_lee_gyuseon.jpg",
+      "bytes": 134243,
+      "sha256": "417007f2fea922ad96f697eec0533ded4f5080069d8f4a86807baa33f7ef750f"
+    },
+    {
+      "path": "viewer/assets/contents/15_KRSTAFF_NDL927660_1915_roster.jpg",
+      "bytes": 193930,
+      "sha256": "d1c879cd63c6e405cd00f270f154948da965cc661852ee9bf6663f211d100e66"
+    },
+    {
+      "path": "viewer/assets/contents/15_SOC_NDL940616_jiseongyun_okayama.jpg",
+      "bytes": 185439,
+      "sha256": "140fc23560fbebd4e710539247adfc4fdd055a97c93dc18957755b89ca1f89bd"
+    },
+    {
+      "path": "viewer/assets/contents/16_SOC_GGK19220911_leeeunjeup_gunsu.jpg",
+      "bytes": 335032,
+      "sha256": "69b027c9f223bbc2bf265c4435e30c96a0ea1f16837365527af42b87dfea1464"
+    },
+    {
+      "path": "viewer/assets/contents/17_SOC_NDL927662_yuntaeha_grade6.jpg",
+      "bytes": 265180,
+      "sha256": "06289f13faeb18a2fba3d5fa50ce645ed879008b84a7bc4d44c64ad510bc5c8b"
     },
     {
       "path": "viewer/assets/contents/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
@@ -780,6 +1015,796 @@
       "path": "viewer/assets/contents/texts/24_2019_kornegay_raskb_v94_daegu_hospital.txt",
       "bytes": 30830,
       "sha256": "d6b6d2d56fafd04607dcf41e4fbe9eadff6a8821838e4369dcd4d04ed6b31dce"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-001_detail.png",
+      "bytes": 304520,
+      "sha256": "bc407bdb009076ece0e38cfbff7239176d38f21db5f623abf26a1f235202d020"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-002_detail.png",
+      "bytes": 593289,
+      "sha256": "8e1dcb68d8f132b3a2684409b50faa604c331d9be3f4d1a9b7aa4d640be5ad34"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-003_detail.png",
+      "bytes": 373762,
+      "sha256": "78940dc6bd3d2973140b69024b97680cf13bc65143fd61d25603664cfa4f4a74"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-004_detail.png",
+      "bytes": 542308,
+      "sha256": "bf3e74948745038462f7ffb292df81ce8c76c1ed4983450f47a93f0fb2318de4"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-005_detail.png",
+      "bytes": 429986,
+      "sha256": "8002a83479df89a93fac5e7fc240bb80103df1661d083fe650046a7708a41ff6"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-006_detail.png",
+      "bytes": 232580,
+      "sha256": "eb4b7973ca4c5827abda36e003f4e090664cd0497fdc42398672581ba92e3434"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-007_detail.png",
+      "bytes": 358190,
+      "sha256": "0e3b92e0ee2bd9b88cf4c7cbc9f0cd6c1d91053c76c5a84dabd780472440d9e9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-008_detail.jpg",
+      "bytes": 193640,
+      "sha256": "ba6bd3b0a9b109d1851248a33aa4ff10641ee38f27691e55719579b0b0088fd9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-009_detail.png",
+      "bytes": 167118,
+      "sha256": "4d801e9e180a14a4f05a4a864f5ee5446f62f36a26f1e74c31861b1e0b3c3ba0"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-010_detail.png",
+      "bytes": 61448,
+      "sha256": "09f1f8c28460362c598c2569c4f7b2ecfd726966c288407cf1916e469f48f0d2"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-011_detail.jpg",
+      "bytes": 256082,
+      "sha256": "99c3679404893af9b51fd74b70daa757fff9805798793c5bb463bfec2fe7fc4f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-012_detail.png",
+      "bytes": 230154,
+      "sha256": "271bd64f4b913bfd5813d2ef573b85cbe59b2d4eaaa9e4bef9cad4224f81aa3d"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-013_detail.jpg",
+      "bytes": 184008,
+      "sha256": "b693e203c59b1b95a6e595362d01820b221d92d7416d0e507fec3e7001b4c953"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-014_detail.png",
+      "bytes": 235651,
+      "sha256": "bf2c4fac1a814a52a7a496c6d64604c7f38025714564845be34c25f5d3dc6900"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-015_detail.png",
+      "bytes": 377565,
+      "sha256": "e9729858648552fa0660cb7588c5538b72c0d5838f927df9b52a365907007df2"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-016_detail.png",
+      "bytes": 74838,
+      "sha256": "a3870b6e92f65295cd66274fb4f7be2264279d4aa7b80fd31e271d1051920248"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-017_detail.png",
+      "bytes": 381299,
+      "sha256": "bcd95104372f83fba6a173eef7caa7b316dce39ea968c83475a0223bf426fd6f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-018_detail.png",
+      "bytes": 130617,
+      "sha256": "d36bb022f9b7df6637ffe0f8c2cd053ddb3deaa58d3d1fba587d85ee640db07b"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-019_detail.png",
+      "bytes": 136598,
+      "sha256": "84eef51b2805ecaff4686f7bfc0b553db9af91e3862e513b269d22cde67f3a2b"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-020_detail.png",
+      "bytes": 259493,
+      "sha256": "11b5e5059eaf640f59a94afa8f5c48219ce9052d0b881f5892970aa96ec1f6a3"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-021_detail.png",
+      "bytes": 341938,
+      "sha256": "e523c0971f633ebe22c606a9341f6786e02387523af5c39842a334dce99537e9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-022_detail.png",
+      "bytes": 240885,
+      "sha256": "0936939ae2b679fc415e4ef98f048fbc79bc157d84558561a7568833f52551ed"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-023_detail.png",
+      "bytes": 141080,
+      "sha256": "e2bbda4e63e194d12442ddf842fcb03b83362b718777b0593ab66ba78dbf0696"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-024_detail.png",
+      "bytes": 287268,
+      "sha256": "97f5e1dc9ae5084647f407bec3005b1c5b76b45c69bf07745beb585e9e9753d9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-025_detail.jpg",
+      "bytes": 348150,
+      "sha256": "166588acc517a1a1b484ab354dee680ebcc311a6202bbaa493c74f33645aad1b"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-026_detail.jpg",
+      "bytes": 608681,
+      "sha256": "3436c8b153ab57d533251bcbad293ed902a1461d69a17dda4958323f63f60a26"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-027_detail.png",
+      "bytes": 217531,
+      "sha256": "2e843e3fbc3166d2a54b2f581978e8f34f195b14720cdead872e283d5feaf1f3"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-028_detail.png",
+      "bytes": 290604,
+      "sha256": "e94758fdbc0c0ab076bd03b6439f7b7238c254742c62548f8bf52ddee18c7a25"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-029_detail.png",
+      "bytes": 207653,
+      "sha256": "ccf174a0fa5cdcb6adcd958386f31e08584f5b4c63cea5b0e8f54703478902d2"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-030_detail.png",
+      "bytes": 125379,
+      "sha256": "7a1789d0263b731e556351eb17f29fee30cfe49968a884743bed655cec527e35"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-031_detail.png",
+      "bytes": 303245,
+      "sha256": "2a26265b205040fc4dd330c4a3dc66fc82b1ed91f3b887ce7591adba342300a7"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-032_detail.png",
+      "bytes": 366206,
+      "sha256": "b17feb0ca7a567441d4f9c565649bad9b2796219ef7723a6c934a6eb8131311d"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-033_detail.png",
+      "bytes": 598938,
+      "sha256": "986e1be17ac5d4d73faab3b55e90345137c8efa36171777679748537124d65c6"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-034_detail.png",
+      "bytes": 268903,
+      "sha256": "83698e04af83f71930df88d0ce4f58d49e5d3b6b5560adb772e4ade9372a9f6f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-035_detail.png",
+      "bytes": 231425,
+      "sha256": "2d52f83640b06af85cfecb8ec0d4c66002839a20cbfb995cf0fd73633ec3e857"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-036_detail.png",
+      "bytes": 553068,
+      "sha256": "851030706c5a35f5472e2856da5f41b3c3a638fcd660ef027ea8d628bb05ade2"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-037_detail.png",
+      "bytes": 348931,
+      "sha256": "d716793180e4df980e7dffe4afcbd59185f5f624a394840bd3ed7e65711c69ac"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-038_detail.jpg",
+      "bytes": 25904,
+      "sha256": "1cfcbad8c55a0904402e0465141b3fec599aa4b92c704e866c99ce0a05482f0a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-039_detail.png",
+      "bytes": 143327,
+      "sha256": "449fad8a49067a2ea6d50547cf8eb1802242489b96e70cbd0a4c6f9724ecb0bf"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-040_detail.png",
+      "bytes": 485556,
+      "sha256": "3814746b3ce4872259720efccbfa541f8cb0286bb5adb570385dc690116c78f7"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-041_detail.jpg",
+      "bytes": 299458,
+      "sha256": "95a6fd6c6876a3029fda680dd5bc0c2acdf0083424ff67bcc128468ba16e5a0b"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-042_detail.jpg",
+      "bytes": 120890,
+      "sha256": "609291c6bb5a47cd738086b1ab252b7f796c1ab06bb6bf86b81ac18e5b06791c"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-043_detail.png",
+      "bytes": 407265,
+      "sha256": "d377dedbd6a4c73bc3a4f5b66eb7c14a5a558e926563e1a0045ed81a67bcd1f9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-044_detail.png",
+      "bytes": 267691,
+      "sha256": "a3a75d1e643fe0a3f672e8320081a755bea47780925dce5a41719c0c21b7121a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-045_detail.png",
+      "bytes": 162393,
+      "sha256": "9225272105c9361521b1ab10aa7b842024b49348d18218d33c5a055680dbeb3a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-046_detail.jpg",
+      "bytes": 326759,
+      "sha256": "0da4a1b6a23a899ea1d446a3f5ee6d1fc29a9c9f47f7cca3ad79cb401ea37a26"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-047_detail.png",
+      "bytes": 455206,
+      "sha256": "d5842bd01e0888380f0243425cefc09b8272f67490dfa33c4e190c6f4c7511d7"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-048_detail.jpg",
+      "bytes": 219097,
+      "sha256": "246ba4f614c36e3ead6d5dd26cfd3e0a9a37aec93bef66198771ae8f144a77e7"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-049_detail.png",
+      "bytes": 207449,
+      "sha256": "fed132b71b520f3039773444dec0f370726b8eeca364788ced5205c34084bcdd"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-050_detail.png",
+      "bytes": 288101,
+      "sha256": "b75650a15ce9396f242ac2fc4012a979210a8e76bb557df0e0af36ecf48a04b6"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-051_detail.jpg",
+      "bytes": 90271,
+      "sha256": "e8fc9b27ee54fd2135c1f04306848a0cf37816d9eced842692f0b863c8844848"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-052_detail.png",
+      "bytes": 149470,
+      "sha256": "af9df76ddc1cc7d8fe374349b9700473ba9f209a90500830604359c7da48ca74"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-053_detail.jpg",
+      "bytes": 133044,
+      "sha256": "497dd0f148703534ff003e5839710f6334a804219a0609c3354c90bc836e85d2"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-054_detail.png",
+      "bytes": 258999,
+      "sha256": "4172230691334614aba8c72c25779d1f9e5b5328380b14862fe2d0aefa018e03"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-055_detail.jpg",
+      "bytes": 97143,
+      "sha256": "db4287c4228c35e85bd51b4d5356a77548023323bd07151cfbcbb2a2c116c25f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-056_detail.png",
+      "bytes": 560608,
+      "sha256": "233a0ef9d221d3d9abc359a0788bcd46a17d874375f50597e1b5e6e845d59fab"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-057_detail.png",
+      "bytes": 320476,
+      "sha256": "ff4f2c167f75522b2c85b00a5a43b4395f76b49683d02b36ec57aa0d572eb261"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-058_detail.png",
+      "bytes": 581761,
+      "sha256": "1015e75c1e8837d25bee41b02f9e6ccb33e5a5e75a7cbf7fc1690047337d5926"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-059_detail.jpg",
+      "bytes": 160383,
+      "sha256": "5f97b397d80dea6e975f3cacf5d42f5c8f265d39ff34e02331f341df991fcf69"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-060_detail.png",
+      "bytes": 214215,
+      "sha256": "449b74282c250808d18857e50d5b1eb6ff4519bf0c9c889942b2cb85d476f017"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-061_detail.png",
+      "bytes": 308614,
+      "sha256": "8c85cde91bbe5c24c25643b99465e30e3124961f78e53ce1a5042da32da1b075"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-062_detail.png",
+      "bytes": 555808,
+      "sha256": "490d8853d2ea01510475738a295dd1154e6099494414cc3230a23566fed13bac"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-063_detail.jpg",
+      "bytes": 70794,
+      "sha256": "05b1a65eddb3ce7943615aaf5e21dc489dd8b2c892bef8d635c680ce0b1a03d0"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-064_detail.png",
+      "bytes": 113442,
+      "sha256": "d23a4158b3b8bcea6cd27c6b11861737c9dae211e3348620a4c48f06c143016e"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-065_detail.jpg",
+      "bytes": 212597,
+      "sha256": "6f0654b120610cc574a46ffea95f44eea3d92820e45fcb24cecced0f45f011a9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-066_detail.png",
+      "bytes": 159193,
+      "sha256": "e545dbbd403be3d9b4154bf1a8106e1638b04e7497ee2c7998cd0e0d273f105d"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-067_detail.png",
+      "bytes": 32197,
+      "sha256": "cdfc158ddff6890b66ac76a273272e3b5c4094a1de58b65809029861a6c5f60f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-068_detail.png",
+      "bytes": 618833,
+      "sha256": "4ec5c69acbb7231ef49e2c70955954ed6a2031b181b33a5434d0aac8cb833216"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-069_detail.png",
+      "bytes": 260838,
+      "sha256": "7f92b8450d0eda3f3e69222bfe04be4e130e87b111cf4cf3df6df6bfe6b72751"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-070_detail.png",
+      "bytes": 446568,
+      "sha256": "f4d2fab5883fe5d9b2efe0b9cddc30c17a3e80e09c6f95d726c7d461cf1385ca"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-071_detail.jpg",
+      "bytes": 353706,
+      "sha256": "9177d58818bb4ef32b7579837676397a944b69fb91145b1dab69767a8d20fb8e"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-072_detail.jpg",
+      "bytes": 57326,
+      "sha256": "91b5eb6cdbdac0b79b5e2bfb062c1d0b0367b1d0100605ff3e4d552e800cefb5"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-073_detail.png",
+      "bytes": 83091,
+      "sha256": "0192bd72c00309fe4b7b3ed6f13eb4696fdd5b649fa1358f3cf51e6e3d49f237"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-074_detail.jpg",
+      "bytes": 258836,
+      "sha256": "1f1f387d8149343737b146053d60e93204056ac3347704432ebf9246537f0185"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-075_detail.jpg",
+      "bytes": 86689,
+      "sha256": "da526e73dc192b0c077205b48e54edcb3ef22a90eff780b9e649b5f5e0f89c6c"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-076_detail.png",
+      "bytes": 626050,
+      "sha256": "af252a88b68475d73256c25cbaae7c0d48f38095aa858c284bdcfd0c4906da8b"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-077_detail.png",
+      "bytes": 480277,
+      "sha256": "1aa7e0fc8d2809b648978b4e4c57b4a7665304bf291628c9b4a52eb1baaa2ad4"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-078_detail.png",
+      "bytes": 101094,
+      "sha256": "1a5c79fda8e18adcdf92dcf2d669cacc266cd136c0ab14aceeee44fdf4426f96"
+    },
+    {
+      "path": "viewer/assets/inscriptions/detail/DH-VIS-079_detail.png",
+      "bytes": 497634,
+      "sha256": "48307c23cbe1a951dca769852c06235995c3d8c82bda6c19e2b95c7751d37238"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-001.jpg",
+      "bytes": 329208,
+      "sha256": "195f095a45cdc1261a574fd52bc36fd4d8decc93b9ba84a6f2e287004eab0e8b"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-002.jpg",
+      "bytes": 389667,
+      "sha256": "36b98675e80fd5d1e3a6913bee08273b35dc43c190dda9f33963e3e73bbf5fa7"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-003.jpg",
+      "bytes": 409139,
+      "sha256": "027c76420f6248675c7df7a9b60f5098a45955e5896c45e43259b514b72a9334"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-004.jpg",
+      "bytes": 362495,
+      "sha256": "7d7b0bd6c6ab90e8be720a3bcb448035088f3a59adc461781cf48404dea6b244"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-005.jpg",
+      "bytes": 323627,
+      "sha256": "17fa15e9ef019b6a178547c63ddfc6d7d88004842b5ba7f920f908b32fb8dd7e"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-006.jpg",
+      "bytes": 160941,
+      "sha256": "212e75912060e7ec65022b69ee61a67b72087ce7e3540f4a78df36d486272572"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-007.jpg",
+      "bytes": 363838,
+      "sha256": "07badf58dd661cf56b9f8be7b9c01649d92a0692ebed1443cf9fb84d897f3a19"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-008.jpg",
+      "bytes": 195024,
+      "sha256": "36abadac97b109a125f0a03130d2616604d43e933ee59154aac912443ac6c09f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-009.jpg",
+      "bytes": 207538,
+      "sha256": "66894c97a38e59d61f1da3ba6b0943f7447a37770b6b3fbbe428a6194acacfbb"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-010.jpg",
+      "bytes": 173683,
+      "sha256": "1e38e20a68c3825cea6e8b63377291d8a12c62db8fa568b37569ab1468260e50"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-011.jpg",
+      "bytes": 312474,
+      "sha256": "d8e6bef01dd873f2fa816a141d08b3a9092b49a58c184880c7a4a2d475cb9510"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-012.jpg",
+      "bytes": 64101,
+      "sha256": "b1a3b761fd109336123a2ef27251fca7e550289a7c24d20b147ca098f40e7526"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-013.jpg",
+      "bytes": 158299,
+      "sha256": "79a108607abe4107fc64b5b7e8a6eaf8f2cc62f69c1065b3003defb9ef9f654a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-014.jpg",
+      "bytes": 207538,
+      "sha256": "66894c97a38e59d61f1da3ba6b0943f7447a37770b6b3fbbe428a6194acacfbb"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-015.jpg",
+      "bytes": 281301,
+      "sha256": "c447d1eee3f61049a7aef7719f5b46368c39e9ad24f0c56c439481d3e8f12125"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-016.jpg",
+      "bytes": 245582,
+      "sha256": "2691b675b39b4e2d470c1e167ec11b1501cab8493fc828c93b31f70c17ca62ea"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-017.jpg",
+      "bytes": 249102,
+      "sha256": "9c5b48c88ef65a31c369803b73e0198e516ea444b0fc8f65951f11b815b6f0aa"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-018.jpg",
+      "bytes": 407274,
+      "sha256": "113d20f369407a8aa29ff30adda8f714e5a3702467f17ffe9265df7076b3f752"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-019.jpg",
+      "bytes": 153767,
+      "sha256": "d0d422a258000c6282c8d6a8a17a92c6328066255f511e3220515555190c3cec"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-020.jpg",
+      "bytes": 500734,
+      "sha256": "1723a612fa062e19ac1bc97a06cd2586258c895fcb633e1bb8f2a965b558bcae"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-021.jpg",
+      "bytes": 387036,
+      "sha256": "ee69bf4c8937a9a561654fdbaec0ebfdbebd7321fc9caf69c6a27967baf397d0"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-022.jpg",
+      "bytes": 274112,
+      "sha256": "1f768ea1530e6278e446cb5edd5c787276171b2093ace07e49bdd4278765c292"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-023.jpg",
+      "bytes": 302754,
+      "sha256": "853128933f7793c0090b8810510b700449452cd8a7992034309e825701c6e5cd"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-024.jpg",
+      "bytes": 610823,
+      "sha256": "cc0ae5ff459c6919f04af06ae29e1d79e66c7ecef5292168e4c40f17384e4fe3"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-025.jpg",
+      "bytes": 212275,
+      "sha256": "a808044bb63615067e1d7030a63fbccf698cc534853a225ec3d1cfeb602f4d65"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-026.jpg",
+      "bytes": 212275,
+      "sha256": "a808044bb63615067e1d7030a63fbccf698cc534853a225ec3d1cfeb602f4d65"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-027.jpg",
+      "bytes": 291191,
+      "sha256": "0355cde3c75425c62b414b38eb8c40467f29348fd3df1170757fe1316abc96b3"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-028.jpg",
+      "bytes": 521494,
+      "sha256": "b359a64ef738eb2170fef782ff81f8a90d39ea0e12582ed6eb5de12fa7492b67"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-029.jpg",
+      "bytes": 317722,
+      "sha256": "86f214788f5083a8e14589e90704fb72750615ef73b694fb23cc15eca93e5a9e"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-030.jpg",
+      "bytes": 299755,
+      "sha256": "c250aa25d02c6cee1c8478d2b1af16ff8eff9f553d9a66896998a0c0bdf2ddd0"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-031.jpg",
+      "bytes": 303994,
+      "sha256": "116d005cb613ec06b99ee62edc815561ae051a3c683780266c295430e20a6420"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-032.jpg",
+      "bytes": 320704,
+      "sha256": "f64685a110026db7c24b3121c0b0a18c8a3cc0dfb59c9ab0de3a0ac4732df55a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-033.jpg",
+      "bytes": 350576,
+      "sha256": "2fdb7f5ef13de012c975bf7c1a2b187bfa8be313133bcf9453ebc021e56d35ea"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-034.jpg",
+      "bytes": 298088,
+      "sha256": "2528b431a92c04752ad104f974a78074d0cec2c614f38fbb15887a6ece303d7c"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-035.jpg",
+      "bytes": 140655,
+      "sha256": "465f26604e08c05b416cdfafa955bb9923c80aac9e01678704f06beed9079b6a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-036.jpg",
+      "bytes": 497851,
+      "sha256": "2866c6e84755c950b32a89b96152b58c0c6b344b2812154a62e12ffba618a5c8"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-037.jpg",
+      "bytes": 276236,
+      "sha256": "1e268eb88f6636becc86b96bf5f62abd85de277b194de5d93525fa78e230b435"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-038.jpg",
+      "bytes": 377244,
+      "sha256": "63fc3a490f3b0f9bacf3f1e3ef2a5c44551f4fa60634faaebe3ba3949bc3a9b1"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-039.jpg",
+      "bytes": 172148,
+      "sha256": "22fb66105991dab60aa70ccd8a6d6ec48c6e68cb28f0b513e59ff750dc2d7cda"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-040.jpg",
+      "bytes": 291619,
+      "sha256": "b720233f897d601a1a112616dd222a769068db47e735c2beffda462e1cf6cc35"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-041.jpg",
+      "bytes": 237082,
+      "sha256": "15d505b434105336e4ab334bd75ef53c025abae989cd3620b7644457ad50e451"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-042.jpg",
+      "bytes": 468112,
+      "sha256": "ee1f6fb648b60a4fc48e648cbaab1dae2597f438921d8669a0e38eb84360fdac"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-043.jpg",
+      "bytes": 322381,
+      "sha256": "babe6949e994e2244d861b05f5599015bba564a87b246c79e96be62160624347"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-044.jpg",
+      "bytes": 364567,
+      "sha256": "e1836513fd8ec80c9f294efc0a348fe957cd3c530437f0bdd4227dd6e68157cf"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-045.jpg",
+      "bytes": 399983,
+      "sha256": "2ab1677a3e7e48fdb7255565ce08ad7566b54221dc177974073675993ae22255"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-046.jpg",
+      "bytes": 159476,
+      "sha256": "64a321d6230e1b0c744cce7aad18c604210009b8e006cc69cffb76a635e8ac1a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-047.jpg",
+      "bytes": 230359,
+      "sha256": "02e724062b2796c7dc99551e0ae92adadb84c51517e182476b07b8134c9dcf06"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-048.jpg",
+      "bytes": 729349,
+      "sha256": "176d13162ddd6c5acc51aaf1b0b4230214cd7eb195d54469b2ac097aefc2a68c"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-049.jpg",
+      "bytes": 379564,
+      "sha256": "2b89d31bbeb28ccd4d5a977a6a47c4ef907f66b543e0a3e075afe8107f8563ee"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-050.jpg",
+      "bytes": 277661,
+      "sha256": "5eee20ffb8df9bf692cb7bdfda0ffedbe59ef34c636474a9429ac2ec262cd3e3"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-051.jpg",
+      "bytes": 730715,
+      "sha256": "4fa3c5ccff87936f38c15f974de2428eeaffd72e097839a715ac8bd8408175f0"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-052.jpg",
+      "bytes": 138738,
+      "sha256": "18917925edaad295d3a8a30e94d77242774f055d5a2b7387fd98aa5019a1d598"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-053.jpg",
+      "bytes": 187309,
+      "sha256": "e107032d47f8683c47eb17fb8ce9d5492bdd69776c76bfde97a7c03c1e122c3f"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-054.jpg",
+      "bytes": 302838,
+      "sha256": "48782f7bf51945e9c43777ff9c3a7f4265a3f602272dfbff2ceed509df9c1f12"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-055.jpg",
+      "bytes": 677254,
+      "sha256": "97be96576126828f37793a52fa5807af9e134f33b3b06ef2e7c222ec45ce7853"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-056.jpg",
+      "bytes": 360354,
+      "sha256": "a17d57f484aeef6659b446f68a771cb8f6f28dbd2b90423cfdb1849417d0f3fe"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-057.jpg",
+      "bytes": 252117,
+      "sha256": "3b5d6885fed2bde80def0406d73f3308a38c83aa18d013e38fe1c5e407efa6ec"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-058.jpg",
+      "bytes": 219336,
+      "sha256": "d4ed13b7f7d7b59a556a3dac30e7909c1a0b8e80c84fe817a8b6afd411c2e698"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-059.jpg",
+      "bytes": 578636,
+      "sha256": "0131c349d57abc56301cc252a98a1f485a2cec4fbf6fdbe7926eb4ba2c96a0e9"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-060.jpg",
+      "bytes": 231648,
+      "sha256": "e1c3d57c7da7abf55bdbe658aa48f567a60645f8490ee614fb1060edfaa98f84"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-061.jpg",
+      "bytes": 459598,
+      "sha256": "bf22ba521101238365a8c4c214b141f0f863c384052647827646ff213e86a512"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-062.jpg",
+      "bytes": 283922,
+      "sha256": "f4c4f5ed462a8fd920d76ddd415801323e08d06c8baeef99739acfbb4b2efd35"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-063.jpg",
+      "bytes": 427073,
+      "sha256": "91d3e9f8fb056bc13b3c24bbba52b757290716c1f2491adb91fffdb780e3211c"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-064.jpg",
+      "bytes": 537811,
+      "sha256": "df0cbbb1830dbd791861533970ed6aa4a2fd6fa293f6327f47078c67b93f62fc"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-065.jpg",
+      "bytes": 206684,
+      "sha256": "b4e305b6bec3e6279efdabbf78a229b523e24503ebe5641edebacca847d4e095"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-066.jpg",
+      "bytes": 329668,
+      "sha256": "1844af59399d672aa357f0945f4cbc0893acdaf57916773e29fe33e4069adc85"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-067.jpg",
+      "bytes": 119807,
+      "sha256": "61125bde741e55e8a49dffc65c0b13029854681df1476049f2bc644effa6dce3"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-068.jpg",
+      "bytes": 342868,
+      "sha256": "75a6ccd5060e8c96b952e4a316885a5ddba5ba9b42a0bf6ea1a21afe73382581"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-069.jpg",
+      "bytes": 257393,
+      "sha256": "b006258c16645a2fa96ea59ac1bd841daaf65a16fafbead6c5f124914d248da2"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-070.jpg",
+      "bytes": 302041,
+      "sha256": "7ade8afeed96e112ab37eeeea255171e87dc6e5fc4bb113aa0c23014aef8c24a"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-071.jpg",
+      "bytes": 429793,
+      "sha256": "c44b4fd58e62bf68322c9406211bab3ccf4817d8dc99c463d7ebfbfe1bebc908"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-072.jpg",
+      "bytes": 595184,
+      "sha256": "c53bb59a4cd7410257d1bb93a2d5bb213445e15c8a192fe33f1493d3479db242"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-073.jpg",
+      "bytes": 300747,
+      "sha256": "f5033255615dd4d6c92cbd7d065dd1000b41dae8649c2904163c8ba80c4d55dd"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-074.jpg",
+      "bytes": 504613,
+      "sha256": "b173d5508d98b6c63a3d6850fee1c1e41e63f50a914fbc5bca772571155a0348"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-075.jpg",
+      "bytes": 217861,
+      "sha256": "02d1dfbea2c8cea9ad5d9e4379531101688e98aee7b0b3c3544f59166bf7c25c"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-076.jpg",
+      "bytes": 518675,
+      "sha256": "8ea0ff97a8f4c220c97b3bd6ef82de96b2100731f132d38ba741681c07ef5bc0"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-077.jpg",
+      "bytes": 321761,
+      "sha256": "fa31a83f9d70ef2548654927c71f79bef4374ea47a0fbef88553ff99f5a871ca"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-078.jpg",
+      "bytes": 154245,
+      "sha256": "5f0a19574895b92aaa6af75d4d01a384ee7f064bdcc45c402569d34041a22bba"
+    },
+    {
+      "path": "viewer/assets/inscriptions/full/DH-VIS-079.jpg",
+      "bytes": 549432,
+      "sha256": "5e24506a8f8b412d350cb86fed8620fa9513e4bf33262f3f66061fb85cb064ed"
     },
     {
       "path": "viewer/assets/maps/base_hillshade.jpg",
@@ -2908,8 +3933,8 @@
     },
     {
       "path": "viewer/data/contents.json",
-      "bytes": 659887,
-      "sha256": "7996cd3bde0159edbc1bf358832a93677ac21f94ece571a7a21f7a1f5c8dbca8"
+      "bytes": 1235915,
+      "sha256": "57b001870ea41a3c8a35f476364633b93b75397fb3b9f0f29fd1490e852cdf99"
     },
     {
       "path": "viewer/data/dem_grid.json",
@@ -2940,6 +3965,11 @@
       "path": "viewer/data/houses_1913.json",
       "bytes": 202044,
       "sha256": "69434384501b2a9b705196644b1257e9e0c475194cf283196d60ebb05b656d0f"
+    },
+    {
+      "path": "viewer/data/inscriptions.json",
+      "bytes": 226457,
+      "sha256": "68a46327cc87bd7128f0b601bc2ae3c0d725924b2a4208978f184067a0b3e613"
     },
     {
       "path": "viewer/data/landmarks_3d.json",
@@ -2982,6 +4012,11 @@
       "sha256": "86434a24f38dc25577927c793deaf4775c27742b743019f4191d44f3004da7e9"
     },
     {
+      "path": "viewer/data/reports.json",
+      "bytes": 692187,
+      "sha256": "3a345ca0ec54222bc51ea4364e2a45a23ad6b05b4155c8f079ac17be512f3b39"
+    },
+    {
       "path": "viewer/data/road_overlap_baseline.json",
       "bytes": 8741,
       "sha256": "5a90e6281ba2abdcb0c90c7edd6c5a599695cb40d5f6f5f06120ddc6fc8e4a57"
@@ -3008,13 +4043,13 @@
     },
     {
       "path": "viewer/index.html",
-      "bytes": 38049,
-      "sha256": "c2dbd4a482b8ab347e953dd8f198e4f5dbbcdcc02ac7df4e9b3fefaf0cd8b169"
+      "bytes": 41113,
+      "sha256": "fcc2ea15730483dcb789c4aecc3601de5c80e7a6ffd6b6595f7dfe1505a6e899"
     },
     {
       "path": "viewer/js/app.js",
-      "bytes": 293750,
-      "sha256": "017a28ba1baa63b1c27eb452e5c07dcba88725514f43781dd39ec6d808a8356f"
+      "bytes": 295665,
+      "sha256": "2951a54e72bc6dc00bcf050b7f294db6e1cf42f4c126b8380cb3dd4001f51d29"
     },
     {
       "path": "viewer/js/buildings.js",
@@ -3033,8 +4068,8 @@
     },
     {
       "path": "viewer/js/explore.js",
-      "bytes": 28566,
-      "sha256": "69df9866ed40c484e9b4f39be7cf7b8c26351e11d20fe21b4409f1469ad0d40b"
+      "bytes": 48969,
+      "sha256": "7191c52d7f3642544d5ac9030f27269f51b9b313c2e10da80a5fdbeb09f90e3f"
     },
     {
       "path": "viewer/js/madeungsan_overlay.js",
@@ -3068,8 +4103,8 @@
     },
     {
       "path": "viewer/style.css",
-      "bytes": 58247,
-      "sha256": "8b815d00fd055dcb6ab859f563cd48d14546e819f767c1a90ba35a78db5a17db"
+      "bytes": 66997,
+      "sha256": "5e486818b61eb3a572a06cba95278ed74ea24319497fde03e1e90638d4f51f8e"
     },
     {
       "path": "viewer/vendor/three/LICENSE",

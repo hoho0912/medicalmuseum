@@ -15,13 +15,31 @@ const PRECISION_KO = {
   campus_zone: '구역까지만 확인된 자료(이어진 건물은 그 구역의 건물)',
   site_wide: '병원 터 전체에 걸친 자료',
 };
-const TABS = ['all', 'buildings', 'contents', 'photos', 'excavation'];
-const MAX_ROWS = 200;
+const INSC_SCOPE_KO = {
+  direct_daehan: '대한의원 직접 표기',
+  transition_comparison: '개칭·전환 비교',
+};
+const INSC_KIND_KO = {
+  visual: '실물 도판',
+  text: '원문 텍스트',
+};
+const INSC_MEDIA_KO = {
+  architectural_drawing: '건축도면',
+  seal_stamp: '관인·도장',
+  signage_exterior: '현판·간판',
+  photo_postcard: '사진·엽서',
+  publication_print: '간행물·화보',
+  historical_map: '고지도·지명',
+  official_document: '공문서·관보',
+};
+const TABS = ['all', 'buildings', 'contents', 'inscriptions', 'photos', 'excavation'];
+const PAGE_STEP = 200;
 
 // 일본 자료의 약자를 정자로 바꿔, 「総督府」와 「總督府」 어느 쪽으로 찾아도 나오게 한다
 const HAN_FOLD = {
   総: '總', 医: '醫', 国: '國', 学: '學', 図: '圖', 会: '會', 薬: '藥', 広: '廣', 区: '區', 旧: '舊',
   楽: '樂', 伝: '傳', 写: '寫', 真: '眞', 実: '實', 検: '檢', 鉄: '鐵', 竜: '龍', 沢: '澤', 経: '經', 済: '濟',
+  啚: '圖', 舘: '館',
 };
 const HAN_RE = new RegExp(`[${Object.keys(HAN_FOLD).join('')}]`, 'g');
 
@@ -48,7 +66,7 @@ export function scoreEntry(entry, tokens) {
 
 const yearsIn = (date) => (String(date || '').match(/(?<!\d)(?:1[89]|20)\d\d(?!\d)/g) || []).map(Number);
 
-// 이야기·기록을 열 때 갈 시대: 지금 시대가 들어 있으면 그대로, 아니면 자료의 시기에 적힌 해가 드는 시대, 그것도 없으면 첫 시대
+// 이야기·기록 또는 표기·인장을 열 때 갈 시대: 지금 시대가 들어 있으면 그대로, 아니면 자료의 시기에 적힌 해가 드는 시대, 그것도 없으면 첫 시대
 export function contentEraFor(item, currentEra, hasBuildingInEra, eraOfYear = () => null) {
   const all = item.eras || [];
   if (!all.length) return null;
@@ -94,10 +112,49 @@ export function createExplorer(api) {
     }
   }
 
+  const inscriptions = api.inscriptions?.items || [];
+  const inscriptionThemes = api.inscriptions?.themes || [];
+  const inscriptionById = new Map(inscriptions.map((x) => [x.id, x]));
+  const inscriptionsByBuilding = new Map();
+  const inscriptionsByContent = new Map();
+  for (const x of inscriptions) {
+    for (const b of x.buildings || []) {
+      if (!inscriptionsByBuilding.has(b)) inscriptionsByBuilding.set(b, []);
+      inscriptionsByBuilding.get(b).push(x);
+    }
+    if (x.contentId) {
+      if (!inscriptionsByContent.has(x.contentId)) inscriptionsByContent.set(x.contentId, []);
+      inscriptionsByContent.get(x.contentId).push(x);
+    }
+  }
+
+  const reports = api.reports?.items || [];
+  const reportById = new Map(reports.map((r) => [r.id, r]));
+  const reportsByContent = new Map();
+  for (const r of reports) {
+    for (const cid of r.itemIds || []) {
+      if (!reportsByContent.has(cid)) reportsByContent.set(cid, []);
+      reportsByContent.get(cid).push(r);
+    }
+  }
+  let contentMode = 'items'; // 'reports' | 'items'
+  let activeReportId = null;
+
+  const reportIndex = reports.map((r) => ({
+    item: r,
+    head: foldText(`${r.title} ${r.shortTitle} ${r.keywords || ''}`),
+    body: foldText(`${r.summary || ''} ${r.period || ''} ${r.wave || ''} ${r.searchText || ''} 보고서 종합 연구`),
+  }));
+
   const contentIndex = listed.map((c) => ({
     item: c,
     head: foldText(`${c.title} ${c.original || ''}`),
-    body: foldText(`${c.date} ${c.place} ${c.summary} ${c.excerpt} ${c.source} ${c.institution} ${CATEGORY_KO[c.category]} ${REGION_KO[c.region]}`),
+    body: foldText(`${c.date} ${c.place} ${c.summary} ${c.excerpt} ${c.source} ${c.institution} ${c.ref || ''} ${c.wave || ''} ${CATEGORY_KO[c.category]} ${REGION_KO[c.region]}`),
+  }));
+  const inscriptionIndex = inscriptions.map((x) => ({
+    item: x,
+    head: foldText(`${x.title} ${x.inscription || ''} ${x.id}`),
+    body: foldText(`${x.date || ''} ${x.theme || ''} ${x.place || ''} ${x.story || ''} ${x.readingNote || ''} ${x.excerpt || ''} ${x.scriptStyle || ''} ${x.docType || ''} ${INSC_MEDIA_KO[x.mediaType] || ''} ${INSC_SCOPE_KO[x.scope] || ''} ${INSC_KIND_KO[x.kind] || ''} ${x.source || ''} ${x.institution || ''} ${x.catalogId || ''} 표기 인장 현판`),
   }));
   const buildingIndex = api.buildings.map((b) => ({
     item: b,
@@ -122,6 +179,10 @@ export function createExplorer(api) {
     body: foldText(`${z.yearLabel} ${z.period} ${z.org} ${z.report} ${z.loc} ${z.findings} 발굴조사`),
   }));
 
+  // 목록별 표시 상한(200건씩 단계 확장)
+  const listLimits = new Map();
+  let lastFilterSig = '';
+
   // ---------- 찾기 ----------
   const hasQuery = () => queryTokens(state.searchQuery).length > 0;
   function find(index, inEra) {
@@ -136,10 +197,20 @@ export function createExplorer(api) {
     return rows.map((r) => r.item);
   }
   function findContents(filtered = true) {
-    const cat = filtered ? $('sel-content-cat').value : 'all';
-    const region = filtered ? $('sel-content-region').value : 'all';
+    const cat = filtered ? ($('sel-content-cat')?.value || 'all') : 'all';
+    const region = filtered ? ($('sel-content-region')?.value || 'all') : 'all';
     return find(contentIndex, (c) => c.eras.includes(state.era))
       .filter((c) => (cat === 'all' || c.category === cat) && (region === 'all' || c.region === region));
+  }
+  const findReports = () => find(reportIndex, (r) => r.eras.includes(state.era));
+  function findInscriptions(filtered = true) {
+    const scope = filtered ? ($('sel-insc-scope')?.value || 'all') : 'all';
+    const kind = filtered ? ($('sel-insc-kind')?.value || 'all') : 'all';
+    const theme = filtered ? ($('sel-insc-theme')?.value || 'all') : 'all';
+    return find(inscriptionIndex, (x) => x.eras.includes(state.era))
+      .filter((x) => (scope === 'all' || x.scope === scope)
+        && (kind === 'all' || x.kind === kind)
+        && (theme === 'all' || x.themeId === theme));
   }
   function findBuildings(cat = 'all') {
     const prio = { heritage: 0, palace: 1, hospital: 2, demolished: 3, campus: 4, context: 5 };
@@ -191,7 +262,9 @@ export function createExplorer(api) {
     const era = state.era;
     const counts = [
       ['buildings', '건물', api.buildings.filter((b) => b.category !== 'context' && api.isBuildingListed(b)).length, '동'],
+      ...(reports.length ? [['reports', '주제 보고서', reports.filter((r) => r.eras.includes(era)).length, '편']] : []),
       ['contents', '이야기·기록', listed.filter((c) => c.eras.includes(era)).length, '건'],
+      ...(inscriptions.length ? [['inscriptions', '표기·인장', inscriptions.filter((x) => x.eras.includes(era)).length, '건']] : []),
       ['photos', '옛 사진', api.presets().filter((p) => api.presetEra(p) === era).length, '장'],
       ['excavation', '발굴조사', (api.excavationZones || []).length, '곳'],
     ];
@@ -220,6 +293,7 @@ export function createExplorer(api) {
     try {
       if (step.kind === 'building') api.goToBuilding(step.id);
       else if (step.kind === 'content') openContent(step.id);
+      else if (step.kind === 'inscription') openInscription(step.id);
       else if (step.kind === 'zone') api.selectZone(step.id);
       else openPhoto(step.id);
     } finally {
@@ -260,7 +334,8 @@ export function createExplorer(api) {
   const eraText = (eras) => (eras.length ? eras.map((e) => `${e}기`).join('·') : '시대 없음');
   function isSelected(kind, id) {
     if (kind === 'content') return state.selectedContentId === id;
-    if (kind === 'building') return !state.selectedContentId && state.selectedId === id;
+    if (kind === 'inscription') return state.selectedInscriptionId === id;
+    if (kind === 'building') return !state.selectedContentId && !state.selectedInscriptionId && state.selectedId === id;
     if (kind === 'photo') return state.activePresetId === id;
     return state.selectedExcavationId === id;
   }
@@ -271,12 +346,17 @@ export function createExplorer(api) {
   const contentRow = (c) => row('content', c.id, c.title,
     `${CATEGORY_KO[c.category]}${c.reality === 'fiction' ? ' · 소설·영화(지어낸 이야기)' : ''} · ${c.date}`,
     c.images ? thumb(c.images[0]) : '');
+  const reportRow = (r) => `<button type="button" class="res-item res-item-report${activeReportId === r.id ? ' selected' : ''}" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-badge-dot">보고서</span><span class="res-body"><span class="res-title">${esc(r.shortTitle)}</span><span class="res-meta">${esc(r.period)} · 자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 미확인 ${r.unverifiedCount}건` : ''}</span></span></button>`;
+  const inscriptionRow = (x) => row('inscription', x.id, x.title,
+    `${INSC_SCOPE_KO[x.scope] || x.scope} · ${x.theme} · ${x.date}`,
+    x.detailImage ? thumb(x.detailImage) : `<span class="insc-kind-dot">${esc(x.docType || '문헌')}</span>`);
   function buildingRow(b) {
     const inEra = state.searchScope === 'era';
     const name = inEra ? (b.eraNames?.[`era${state.era}`] || b.name) : b.name;
     const n = contentsByBuilding.get(b.id)?.length || 0;
+    const ni = inscriptionsByBuilding.get(b.id)?.length || 0;
     const when = inEra ? `높이 ${b.height}m${api.isBuildingActive(b) ? '' : ' · 소실'}` : eraText(b.eras);
-    return row('building', b.id, name, `${api.categoryName(b.category)} · ${when}${n ? ` · 이야기 ${n}건` : ''}`);
+    return row('building', b.id, name, `${api.categoryName(b.category)} · ${when}${n ? ` · 이야기 ${n}건` : ''}${ni ? ` · 표기 ${ni}건` : ''}`);
   }
   const photoRow = (p) => row('photo', p.id, p.title, `${api.presetPrefix(p)} 지도에 겹쳐 보기`, thumb(p.photoUrl));
   const zoneRow = (z) => row('zone', z.id, `${z.yearLabel} · ${z.title}`, z.org,
@@ -286,13 +366,27 @@ export function createExplorer(api) {
     return `<p class="empty-hint">찾은 것이 없습니다. ${hint}</p>`;
   }
   function fill(id, rows, toHtml) {
-    const more = rows.length > MAX_ROWS
-      ? `<p class="empty-hint">${rows.length.toLocaleString('ko-KR')}건 가운데 ${MAX_ROWS}건을 보였습니다. 낱말을 더 넣으면 줄어듭니다.</p>` : '';
-    $(id).innerHTML = rows.length ? rows.slice(0, MAX_ROWS).map(toHtml).join('') + more : emptyRow();
+    const limit = listLimits.get(id) || PAGE_STEP;
+    const shown = rows.slice(0, limit);
+    const rest = rows.length - shown.length;
+    const nextStep = Math.min(rest, PAGE_STEP);
+    const more = rest > 0
+      ? `<div class="list-more-row"><span class="list-more-info">${rows.length.toLocaleString('ko-KR')}건 가운데 ${shown.length.toLocaleString('ko-KR')}건을 보였습니다.</span><div class="list-more-btns"><button type="button" class="chip-btn" data-more-list="${esc(id)}">다음 ${nextStep}건 더 보기</button>${rest <= 1000 ? `<button type="button" class="chip-btn" data-more-list="${esc(id)}" data-more-all="1">모두 보기 (${rows.length.toLocaleString('ko-KR')}건)</button>` : ''}</div></div>`
+      : '';
+    $(id).innerHTML = rows.length ? shown.map(toHtml).join('') + more : emptyRow();
   }
 
   function render() {
     if (!api.ready() || !isListOpen()) return;
+    const filterSig = [
+      state.leftIndexTab, state.era, state.searchScope, state.searchQuery, state.catFilter, contentMode,
+      $('sel-content-cat')?.value, $('sel-content-region')?.value,
+      $('sel-insc-scope')?.value, $('sel-insc-kind')?.value, $('sel-insc-theme')?.value,
+    ].join('|');
+    if (filterSig !== lastFilterSig) {
+      listLimits.clear();
+      lastFilterSig = filterSig;
+    }
     $('btn-scope-era').classList.toggle('active', state.searchScope === 'era');
     $('btn-scope-all').classList.toggle('active', state.searchScope !== 'era');
     $('btn-scope-era').textContent = `지금 시대(${state.era}기)`;
@@ -300,7 +394,9 @@ export function createExplorer(api) {
     const tab = state.leftIndexTab;
     if (tab === 'all') {
       const groups = [
+        ...(reports.length ? [['reports', '주제 연구 보고서', findReports(), reportRow]] : []),
         ['contents', '이야기·기록', findContents(false), contentRow],
+        ...(inscriptions.length ? [['inscriptions', '표기·인장', findInscriptions(false), inscriptionRow]] : []),
         ['buildings', '건물', findBuildings(), buildingRow],
         ['photos', '옛 사진', findPhotos(), photoRow],
         ['excavation', '발굴조사', findZones(), zoneRow],
@@ -314,8 +410,33 @@ export function createExplorer(api) {
       fill('bldg-list', rows, buildingRow);
       pill.textContent = `${rows.length.toLocaleString('ko-KR')}동`;
     } else if (tab === 'contents') {
-      const rows = findContents();
-      fill('content-list', rows, contentRow);
+      const rptRows = findReports();
+      const itemRows = findContents();
+      const btnRpt = $('btn-content-mode-reports');
+      const btnItm = $('btn-content-mode-items');
+      if (btnRpt) {
+        btnRpt.classList.toggle('active', contentMode === 'reports');
+        btnRpt.textContent = `주제 보고서 (${rptRows.length})`;
+      }
+      if (btnItm) {
+        btnItm.classList.toggle('active', contentMode !== 'reports');
+        btnItm.textContent = `개별 자료 (${itemRows.length})`;
+      }
+      $('content-item-filters')?.classList.toggle('hidden', contentMode === 'reports');
+      if (contentMode === 'reports') {
+        fill('content-list', rptRows, reportRow);
+        pill.textContent = `${rptRows.length}편`;
+      } else {
+        fill('content-list', itemRows, contentRow);
+        if (hasQuery() && rptRows.length) {
+          const banner = `<div class="related-reports-banner"><div class="related-reports-head">관련 주제 연구 보고서 <strong>${rptRows.length}편</strong></div>${rptRows.slice(0, 3).map(reportRow).join('')}</div>`;
+          $('content-list').insertAdjacentHTML('afterbegin', banner);
+        }
+        pill.textContent = `${itemRows.length}건`;
+      }
+    } else if (tab === 'inscriptions') {
+      const rows = findInscriptions();
+      fill('inscription-list', rows, inscriptionRow);
       pill.textContent = `${rows.length}건`;
     } else if (tab === 'photos') {
       const rows = findPhotos();
@@ -364,9 +485,9 @@ export function createExplorer(api) {
     releaseAutoLayer(tab);
     for (const t of TABS) {
       const on = t === tab;
-      $(`tab-idx-${t}`).classList.toggle('active', on);
-      $(`tab-idx-${t}`).setAttribute('aria-selected', String(on));
-      $(`pane-idx-${t}`).classList.toggle('hidden', !on);
+      $(`tab-idx-${t}`)?.classList.toggle('active', on);
+      $(`tab-idx-${t}`)?.setAttribute('aria-selected', String(on));
+      $(`pane-idx-${t}`)?.classList.toggle('hidden', !on);
     }
     if (tab === 'photos' && !state.showFrustums) { autoLayer = 'photos'; api.setPhotoMarkers(true); }
     if (tab === 'excavation' && !state.showExcavation) { autoLayer = 'excavation'; api.setExcavationVisible(true); }
@@ -391,6 +512,7 @@ export function createExplorer(api) {
   // ---------- 상세 ----------
   function relatedHtml(bid) {
     const all = contentsByBuilding.get(bid) || [];
+    const inscs = inscriptionsByBuilding.get(bid) || [];
     const photos = api.presets().filter((p) => (p.landmarks || []).some((l) => l.id === bid));
     const here = all.filter((c) => c.precision === 'building_exact');
     const around = all.filter((c) => c.precision !== 'building_exact');
@@ -402,6 +524,7 @@ export function createExplorer(api) {
         + (rest.length ? `<details class="more"><summary>${rest.length}${unit} 더 보기</summary>${rest.map(toHtml).join('')}</details>` : '');
     };
     return block('이 건물의 이야기·기록', [...here].sort(nowFirst), contentRow, 3, '건')
+      + block('이 건물의 실물 표기·인장', [...inscs].sort(nowFirst), inscriptionRow, 2, '건')
       + block('이 건물이 나온 옛 사진', photos, photoRow, 2, '장')
       + block('둘레 구역의 이야기·기록', [...around].sort(nowFirst), contentRow, 2, '건');
   }
@@ -416,9 +539,11 @@ export function createExplorer(api) {
   function contentHtml(c) {
     const linked = c.buildings.map(api.buildingById).filter(Boolean);
     const from = backToBuilding ? api.buildingById(backToBuilding) : null;
+    const relReports = reportsByContent.get(c.id) || [];
+    const relInscs = inscriptionsByContent.get(c.id) || [];
     const imgs = (c.images || []).map((u) => `<button type="button" class="detail-img" data-zoom="${esc(u)}" title="크게 보기"><img src="${esc(u)}" alt="${esc(c.title)}" /></button>`).join('');
     const facts = [
-      ['출처', c.source], ['제공', c.institution], ['원문 확인', c.check],
+      ['출처', c.source], ['관리번호', c.ref], ['제공', c.institution], ['원문 확인', c.check],
       ['위치', [c.place, PRECISION_KO[c.precision]].filter(Boolean).join(' — ')],
       ['시대', eraText(c.eras)], ['이용 조건', c.rights],
     ].filter((f) => f[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
@@ -426,17 +551,70 @@ export function createExplorer(api) {
       <div class="insp-title">${esc(c.title)}</div>
       ${c.original ? `<div class="detail-original">${esc(c.original)}</div>` : ''}
       <div class="detail-date">${esc(c.date)}</div>
+      ${relReports.map((r) => `<button type="button" class="rpt-link-banner" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-link-tag">소속 주제 보고서 전체 보기</span><strong>${esc(r.shortTitle)}</strong><span class="rpt-link-meta">확정 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 미확인 ${r.unverifiedCount}건` : ''}</span></button>`).join('')}
       ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 지어낸 이야기입니다.</div>' : ''}
       ${imgs}
       ${para(c.summary)}
       ${linked.length
     ? `<div class="sub-head">이어진 건물</div><div class="chip-row">${linked.map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</div>`
     : '<div class="detail-original">지도에 이어진 건물이 없는 자료입니다.</div>'}
+      ${relInscs.length
+    ? `<div class="sub-head">관련 실물 표기·인장</div><div class="chip-row">${relInscs.map((x) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(x.id)}">${esc(x.id)} · ${esc(x.inscription.slice(0, 22))}${x.inscription.length > 22 ? '…' : ''}</button>`).join('')}</div>`
+    : ''}
       ${folded('원문에서 옮긴 글', para(c.excerpt))}
       ${folded('그림·사진에 보이는 것', para(c.look))}
       ${folded('출처와 원문 확인', `<dl class="exc-insp-kv">${facts}</dl>`)}
       ${(c.texts || []).map((t, i) => `<a class="btn-secondary detail-link" href="${esc(t)}" target="_blank" rel="noopener">저장해 둔 원문 글 열기${c.texts.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}
       ${linkHtml(c.url)}`;
+  }
+
+  function inscriptionHtml(x) {
+    const linked = (x.buildings || []).map(api.buildingById).filter(Boolean);
+    const from = backToBuilding ? api.buildingById(backToBuilding) : null;
+    const relItems = (x.relatedIds || []).map((rid) => inscriptionById.get(rid)).filter(Boolean);
+    const linkedContent = x.contentId ? contentById.get(x.contentId) : null;
+    const typeLabel = x.kind === 'visual'
+      ? [INSC_MEDIA_KO[x.mediaType] || x.mediaType, x.scriptStyle].filter(Boolean).join(' · ')
+      : (x.docType || '원문 텍스트');
+    const imagesHtml = x.kind === 'visual'
+      ? `${x.detailImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">1:1 표기 상세 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.detailImage)}" title="1:1 표기 상세 크게 보기"><img src="${esc(x.detailImage)}" alt="${esc(x.title)} 1:1 상세" /></button></div>` : ''}
+         ${x.fullImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">전체 원판 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.fullImage)}" title="전체 원판 크게 보기"><img src="${esc(x.fullImage)}" alt="${esc(x.title)} 전체 원판" /></button></div>` : ''}`
+      : '';
+    const facts = [
+      ['항목 번호', x.id],
+      ['구분', `${INSC_SCOPE_KO[x.scope] || x.scope} · ${INSC_KIND_KO[x.kind] || x.kind}`],
+      ['테마', x.theme],
+      ['매체·서체', typeLabel],
+      ['표기 위치', x.location],
+      ['출처', x.source],
+      ['소장처', x.institution],
+      ['관리번호', x.catalogId],
+      ['위치', [x.place, PRECISION_KO[x.precision]].filter(Boolean).join(' — ')],
+      ['시대', eraText(x.eras)],
+      ['이용 조건', x.rights],
+    ].filter((f) => f[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+
+    return `${from ? `<button type="button" class="link-btn" data-kind="building" data-id="${esc(from.id)}">← ${esc(shortName(from))}</button>` : ''}
+      <div class="insp-title">${esc(x.title)}</div>
+      <div class="detail-date">${esc(x.date)} · ${esc(x.theme)}${typeLabel ? ` · ${esc(typeLabel)}` : ''}</div>
+      <div class="insc-quote-box">
+        <div class="insc-quote-label">${x.kind === 'visual' ? '1:1 판독 표기' : '원문 표기'}</div>
+        <div class="insc-quote-text">${esc(x.inscription)}</div>
+      </div>
+      ${imagesHtml}
+      ${para(x.story)}
+      ${linked.length
+    ? `<div class="sub-head">이어진 건물</div><div class="chip-row">${linked.map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</div>`
+    : ''}
+      ${linkedContent
+    ? `<div class="sub-head">연계 이야기·기록</div><button type="button" class="chip-btn" data-kind="content" data-id="${esc(linkedContent.id)}">${esc(linkedContent.title)}</button>`
+    : ''}
+      ${relItems.length
+    ? `<div class="sub-head">비교·관련 표기</div><div class="chip-row">${relItems.map((r) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(r.id)}">${esc(r.id)} · ${esc(r.date)}</button>`).join('')}</div>`
+    : ''}
+      ${x.kind === 'visual' ? folded('1:1 판독 기록', para(x.readingNote)) : folded('원문 발췌', para(x.excerpt))}
+      ${folded('출처와 이용 조건', `<dl class="exc-insp-kv">${facts}</dl>`)}
+      ${linkHtml(x.url)}`;
   }
 
   function openContent(id, opts = {}) {
@@ -457,6 +635,23 @@ export function createExplorer(api) {
     openDrawer('detail');
     render();
   }
+  function openInscription(id, opts = {}) {
+    const x = inscriptionById.get(id);
+    if (!x) return;
+    backToBuilding = opts.from || null;
+    api.leavePhoto();
+    const era = contentEraFor(x, state.era, (item, e) => (item.buildings || []).some((b) => api.buildingById(b)?.eras.includes(e)), api.eraOfYear);
+    if (era !== null && era !== state.era) api.setEra(era);
+    const sub = contentSubYear(x, state.era);
+    if (sub && sub !== state.subYear) api.setSubYear(sub);
+    api.focusInscription?.(x);
+    visit('inscription', x.id);
+    $('insp-title-heading').textContent = x.kind === 'visual' ? '실물 표기·인장' : '원문 표기';
+    $('insp-badge').textContent = x.scope === 'direct_daehan' ? '대한의원 표기' : '전환 비교';
+    $('inspector-body').innerHTML = inscriptionHtml(x);
+    openDrawer('detail');
+    render();
+  }
   function openPhoto(id) {
     if (state.drawer === 'detail' || (state.drawer && window.innerWidth < 1300)) openDrawer(null);
     if (window.innerWidth < 1300 && isListOpen()) closeList();
@@ -472,7 +667,96 @@ export function createExplorer(api) {
       ${linkHtml(m?.url)}`;
   }
 
+  function setReportTab(tabName) {
+    document.querySelectorAll('.rpt-tab').forEach((b) => {
+      const on = b.dataset.rptTab === tabName;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    for (const k of ['body', 'items', 'plates', 'unverified']) {
+      $(`rpt-pane-${k}`)?.classList.toggle('hidden', k !== tabName);
+    }
+    if ($('rpt-scroll')) $('rpt-scroll').scrollTop = 0;
+  }
+
+  function closeReport() {
+    activeReportId = null;
+    $('report-reader')?.classList.add('hidden');
+    render();
+  }
+
+  function openReport(id, tabName = 'body') {
+    const r = reportById.get(id);
+    if (!r) return;
+    activeReportId = r.id;
+    $('rpt-eyebrow').textContent = `주제 연구 보고서 · ${r.wave} · ${r.period}`;
+    $('rpt-title').textContent = r.title;
+    const bldgs = (r.buildings || []).map(api.buildingById).filter(Boolean);
+    $('rpt-meta').innerHTML = `
+      <span class="rpt-stat">확정 1차 자료 <strong>${r.itemCount}건</strong></span>
+      <span class="rpt-stat">도판 <strong>${r.plateCount}장</strong></span>
+      <span class="rpt-stat">미열람·추후 확인 <strong>${r.unverifiedCount}건</strong></span>
+      ${bldgs.length ? `<span class="rpt-bldg-chips">${bldgs.slice(0, 5).map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</span>` : ''}
+    `;
+    $('tab-rpt-items').textContent = `수록 1차 자료 (${r.itemCount})`;
+    $('tab-rpt-plates').textContent = `도판 모아보기 (${r.plateCount})`;
+    $('tab-rpt-plates').classList.toggle('hidden', r.plateCount === 0);
+    $('tab-rpt-unverified').textContent = `미열람·추후 확인 (${r.unverifiedCount})`;
+    $('tab-rpt-unverified').classList.toggle('hidden', r.unverifiedCount === 0);
+
+    $('rpt-pane-body').innerHTML = `<div class="rpt-lead">${esc(r.summary)}</div>${r.bodyHtml}`;
+
+    const items = (r.itemIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
+    $('rpt-pane-items').innerHTML = items.length
+      ? `<p class="rpt-pane-hint">항목을 누르면 보고서를 닫고 3D 지도 위의 해당 자료 상세와 원문 도판으로 이동합니다.</p>
+         <div class="rpt-items-list">${items.map((c) => `
+          <button type="button" class="rpt-item-card" data-kind="content" data-id="${esc(c.id)}">
+            ${c.images?.[0] ? `<img class="res-thumb" src="${esc(c.images[0])}" alt="" loading="lazy" />` : ''}
+            <span class="res-body">
+              <span class="rpt-item-title">${esc(c.title)}</span>
+              <span class="res-meta">${esc(c.date)}${c.ref ? ` · ${esc(c.ref)}` : ''} · ${esc(c.institution)}</span>
+              <span class="rpt-item-sum">${esc(c.summary)}</span>
+            </span>
+          </button>`).join('')}</div>`
+      : '<p class="empty-hint">연결된 개별 자료가 없습니다.</p>';
+
+    $('rpt-pane-plates').innerHTML = (r.plates || []).length
+      ? `<p class="rpt-pane-hint">도판을 누르면 원본 크기로 확대됩니다.</p>
+         <div class="rpt-plates-grid">${r.plates.map((p) => `
+          <figure class="rpt-plate-card">
+            <button type="button" class="detail-img" data-zoom="${esc(p.url)}" title="크게 보기"><img src="${esc(p.url)}" alt="${esc(p.title)}" loading="lazy" /></button>
+            <figcaption>
+              <button type="button" class="link-btn" data-kind="content" data-id="${esc(p.itemId)}">${esc(p.title)}</button>
+              <span>${esc(p.date)}</span>
+            </figcaption>
+          </figure>`).join('')}</div>`
+      : '<p class="empty-hint">수록된 도판이 없습니다.</p>';
+
+    $('rpt-pane-unverified').innerHTML = (r.unverified || []).length
+      ? `<p class="rpt-pane-hint">원문을 직접 열람하지 못했거나 추가 확인이 필요한 항목을 확정 자료와 분리해 기록합니다.</p>
+         <div class="rpt-unv-list">${r.unverified.map((u) => `
+          <div class="rpt-unv-card">
+            <div class="rpt-unv-head"><span class="rpt-unv-badge">${esc(u.status || '미확인')}</span><strong>${esc(u.title)}</strong></div>
+            ${u.ref ? `<div class="rpt-unv-ref">${esc(u.ref)}</div>` : ''}
+            ${u.note ? `<p class="rpt-unv-note">${esc(u.note)}</p>` : ''}
+            ${/^https?:\/\//.test(u.url || '') ? `<a class="link-btn" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">관련 목록 열기 ↗</a>` : ''}
+          </div>`).join('')}</div>`
+      : '<p class="empty-hint">별도 분리된 미확인 항목이 없습니다.</p>';
+
+    setReportTab(tabName);
+    $('report-reader').classList.remove('hidden');
+    render();
+  }
+
   function onPick(e) {
+    const moreBtn = e.target.closest('[data-more-list]');
+    if (moreBtn) {
+      const listId = moreBtn.dataset.moreList;
+      const cur = listLimits.get(listId) || PAGE_STEP;
+      listLimits.set(listId, moreBtn.dataset.moreAll ? Infinity : cur + PAGE_STEP);
+      render();
+      return;
+    }
     const zoom = e.target.closest('[data-zoom]');
     if (zoom) {
       $('lightbox-img').src = zoom.dataset.zoom;
@@ -480,11 +764,24 @@ export function createExplorer(api) {
       return;
     }
     const go = e.target.closest('[data-go-tab]');
-    if (go) { api.setTab(go.dataset.goTab); return; }
+    if (go) {
+      if (go.dataset.goTab === 'reports') {
+        contentMode = 'reports';
+        api.setTab('contents');
+      } else {
+        if (go.dataset.goTab === 'contents') contentMode = 'items';
+        api.setTab(go.dataset.goTab);
+      }
+      return;
+    }
     const el = e.target.closest('[data-kind]');
     if (!el) return;
     const { kind, id } = el.dataset;
-    if (kind === 'content') openContent(id, { from: el.closest('#inspector-body') ? state.selectedId : null });
+    if (kind === 'report') { openReport(id); return; }
+    if (activeReportId && el.closest('#report-reader')) closeReport();
+    const fromBuilding = el.closest('#inspector-body') && !state.selectedContentId && !state.selectedInscriptionId ? state.selectedId : null;
+    if (kind === 'content') openContent(id, { from: fromBuilding });
+    else if (kind === 'inscription') openInscription(id, { from: fromBuilding });
     else if (kind === 'building') api.goToBuilding(id);
     else if (kind === 'photo') openPhoto(id);
     else { keepLayer(); api.selectZone(id); }
@@ -499,7 +796,27 @@ export function createExplorer(api) {
     openDrawer(null);
   }
 
+  function populateInscriptionFilters() {
+    const themeSel = $('sel-insc-theme');
+    if (themeSel && inscriptionThemes.length) {
+      const counts = new Map();
+      for (const x of inscriptions) counts.set(x.themeId, (counts.get(x.themeId) || 0) + 1);
+      themeSel.innerHTML = `<option value="all">모든 테마 (${inscriptions.length})</option>`
+        + inscriptionThemes.map((t) => `<option value="${esc(t.id)}">${esc(t.label)} (${counts.get(t.id) || 0})</option>`).join('');
+    }
+    const kindSel = $('sel-insc-kind');
+    if (kindSel && inscriptions.length) {
+      const visN = inscriptions.filter((x) => x.kind === 'visual').length;
+      const txtN = inscriptions.filter((x) => x.kind === 'text').length;
+      const optV = kindSel.querySelector('option[value="visual"]');
+      const optT = kindSel.querySelector('option[value="text"]');
+      if (optV) optV.textContent = `실물 도판 (${visN})`;
+      if (optT) optT.textContent = `원문 텍스트 (${txtN})`;
+    }
+  }
+
   function wire() {
+    populateInscriptionFilters();
     const inp = $('inp-bldg-search');
     let scopeChosen = false;
     const setScope = (scope) => { state.searchScope = scope; scopeChosen = true; render(); };
@@ -513,11 +830,16 @@ export function createExplorer(api) {
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') openList(); });
     $('btn-open-list').addEventListener('click', () => (isListOpen() ? closeList() : openList()));
     $('btn-close-list').addEventListener('click', closeList);
-    for (const t of TABS) $(`tab-idx-${t}`).addEventListener('click', () => api.setTab(t));
+    for (const t of TABS) $(`tab-idx-${t}`)?.addEventListener('click', () => api.setTab(t));
     $('btn-scope-era').addEventListener('click', () => setScope('era'));
     $('btn-scope-all').addEventListener('click', () => setScope('all'));
-    $('sel-content-cat').addEventListener('change', render);
-    $('sel-content-region').addEventListener('change', render);
+    $('sel-content-cat')?.addEventListener('change', render);
+    $('sel-content-region')?.addEventListener('change', render);
+    $('btn-content-mode-reports')?.addEventListener('click', () => { contentMode = 'reports'; render(); });
+    $('btn-content-mode-items')?.addEventListener('click', () => { contentMode = 'items'; render(); });
+    $('sel-insc-scope')?.addEventListener('change', render);
+    $('sel-insc-kind')?.addEventListener('change', render);
+    $('sel-insc-theme')?.addEventListener('change', render);
     $('chk-photos-onmap').addEventListener('change', (e) => { keepLayer(); api.setPhotoMarkers(e.target.checked); });
     $('btn-toggle-excavation').addEventListener('click', keepLayer);
     $('panel-left').addEventListener('click', onPick);
@@ -528,7 +850,21 @@ export function createExplorer(api) {
         return;
       }
       const b = e.target.closest('[data-go-tab]');
-      if (b) openList(b.dataset.goTab);
+      if (!b) return;
+      if (b.dataset.goTab === 'reports') {
+        contentMode = 'reports';
+        openList('contents');
+      } else {
+        if (b.dataset.goTab === 'contents') contentMode = 'items';
+        openList(b.dataset.goTab);
+      }
+    });
+    $('btn-rpt-close')?.addEventListener('click', closeReport);
+    $('report-reader')?.addEventListener('click', (e) => {
+      if (e.target === $('report-reader')) { closeReport(); return; }
+      const tabBtn = e.target.closest('[data-rpt-tab]');
+      if (tabBtn) { setReportTab(tabBtn.dataset.rptTab); return; }
+      onPick(e);
     });
     $('btn-home').addEventListener('click', home);
     $('map-usage').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-map]'); if (tr) api.setMapLayer(tr.dataset.map); });
@@ -549,19 +885,30 @@ export function createExplorer(api) {
       if (!$('lightbox').classList.contains('hidden')) {
         $('lightbox').classList.add('hidden');
         e.stopImmediatePropagation();
+      } else if ($('report-reader') && !$('report-reader').classList.contains('hidden')) {
+        closeReport();
+        e.stopImmediatePropagation();
       } else if (state.photoOverlayActive || state.activePresetId) {
         if (trail[trail.length - 1]?.kind === 'photo') { e.stopImmediatePropagation(); back(); }
       } else if (state.drawer === 'detail' && trail.length > 1) back();
       else if (state.drawer) closeDetail();
       else if (isListOpen()) closeList();
     }, true);
-    if (contents.length) {
-      $('help-contents-summary').textContent = `인물·사건·신문·문학·그림 등 수집한 이야기와 기록 ${contents.length}건을 함께 찾습니다. 그 가운데 ${mergedByPreset.size}건은 같은 사진이 이미 있어 옛 사진 항목에 합쳤습니다.`;
+    if (contents.length || inscriptions.length || reports.length) {
+      const parts = [];
+      if (reports.length) parts.push(`주제 연구 보고서 ${reports.length}편`);
+      if (contents.length) parts.push(`수집한 이야기와 기록 ${contents.length}건(그 가운데 ${mergedByPreset.size}건은 옛 사진 항목에 합침)`);
+      if (inscriptions.length) {
+        const visN = inscriptions.filter((x) => x.kind === 'visual').length;
+        const txtN = inscriptions.filter((x) => x.kind === 'text').length;
+        parts.push(`대한의원 실물 표기·인장 ${inscriptions.length}건(실물 도판 ${visN}건·원문 텍스트 ${txtN}건)`);
+      }
+      $('help-contents-summary').textContent = `${parts.join(', ')}을 함께 찾습니다.`;
     }
   }
 
   return {
-    wire, render, renderSummary, renderMapUsage, visit, back, home, onTab, openList, closeList, openDrawer, openContent, openPhoto, relatedHtml, presetContentHtml,
-    findContents, findBuildings, findPhotos, findZones,
+    wire, render, renderSummary, renderMapUsage, visit, back, home, onTab, openList, closeList, openDrawer, openContent, openInscription, openReport, closeReport, openPhoto, relatedHtml, presetContentHtml,
+    findContents, findReports, findInscriptions, findBuildings, findPhotos, findZones,
   };
 }

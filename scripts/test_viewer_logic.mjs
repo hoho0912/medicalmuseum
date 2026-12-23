@@ -2157,6 +2157,24 @@ function testReportsDataAndWiring() {
   console.log(`PASS: reports.json (${doc.count} thematic research dossiers) & 작성 기준 검사(보기 통과, 어긴 글 6가지 걸림)`);
 }
 
+// 눌러서 여는 화면은 모두 돌아가는 길이 있어야 한다. 여는 법을 적은 표(OPENERS) 하나를 누를 때와 돌아갈 때가 함께 읽는지 본다.
+function testEveryScreenHasWayBack() {
+  const src = fs.readFileSync(path.join(VIEWER, 'js', 'explore.js'), 'utf8');
+  const part = (from, to) => { const i = src.indexOf(from); assert.ok(i >= 0, `explore.js: ${from} 없음`); return src.slice(i, src.indexOf(to, i)); };
+  const opens = new Set([...part('const OPENERS = {', '\n  };').matchAll(/^    (\w+): \(/gm)].map((m) => m[1]));
+  const cite = fs.readFileSync(path.join(DATA, '../../scripts/topic_report.py'), 'utf8');
+  const kinds = new Set([...`${src}${cite}`.matchAll(/data-kind="(\w+)"|\brow\('(\w+)'/g)].map((m) => m[1] || m[2]));
+  for (const k of kinds) assert.ok(opens.has(k), `눌러서 여는 「${k}」 화면이 OPENERS 에 없어 돌아갈 수 없음`);
+  assert.ok(part('function reopen(', '\n  }').includes('OPENERS[step.kind]('), '돌아갈 때 OPENERS 를 쓰지 않음');
+  const pick = part('function onPick(', '\n  }');
+  assert.ok(pick.includes('OPENERS[kind]('), '누를 때 OPENERS 를 쓰지 않음');
+  assert.ok(!/\b(?:openContent|openInscription|openPhoto|openReport|goToBuilding|selectZone)\(/.test(pick), 'onPick 이 OPENERS 를 거치지 않고 화면을 엶');
+  assert.ok(pick.includes('openSource(id)') && pick.includes('leaveReport()'), '보고서에서 근거를 누를 때 보고서가 사라짐');
+  const html = fs.readFileSync(path.join(VIEWER, 'index.html'), 'utf8');
+  for (const id of ['btn-return-report', 'btn-rpt-back', 'rpt-source', 'btn-rpt-source-map', 'btn-rpt-source-close']) assert.ok(html.includes(`id="${id}"`), `index.html: #${id} 없음`);
+  console.log(`PASS: every openable screen has a way back (${[...kinds].join(', ')})`);
+}
+
 async function testBuildingViewpoint() {
   const src = fs.readFileSync(path.join(VIEWER, 'js', 'viewpoint.js'), 'utf8');
   const { planAxes, photoDirection, frontDirection, buildingViewpoint } = await import(`data:text/javascript;base64,${Buffer.from(src).toString('base64')}`);
@@ -2385,6 +2403,7 @@ async function main() {
   await testContentsSearchAndLinks();
   testInscriptionsDataAndWiring();
   testReportsDataAndWiring();
+  testEveryScreenHasWayBack();
   await testBuildingViewpoint();
   console.log('ALL VIEWER LOGIC TESTS PASSED');
 }

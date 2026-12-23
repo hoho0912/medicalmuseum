@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.62",
-  "version": "1.0.62",
-  "generatedAt": "2026-12-23T15:26:22+09:00",
+  "editionCode": "DAU-3D-v1.0.63",
+  "version": "1.0.63",
+  "generatedAt": "2026-12-23T16:04:42+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
   "fileCount": 954,
-  "totalBytes": 303591913,
+  "totalBytes": 303600700,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 83910,
-      "sha256": "be6b103a21ff5e3ec694ad35cc82dcdc894c5c6ed138ba3b3d83e6994f328dff"
+      "bytes": 84505,
+      "sha256": "00472d93dde273af41591b76622a3d68201cb1c6414235215795d3385241fe42"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -388,8 +388,8 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 151564,
-      "sha256": "e956bb57658ecd3242b8132388e54e0f5088635c8a88c0b3562a4500f46ea74f"
+      "bytes": 153411,
+      "sha256": "01165250e864324039c893690a04c608796dd4395fb22edfc409750e96a405f6"
     },
     {
       "path": "scripts/topic_report.py",
@@ -4623,8 +4623,8 @@
     },
     {
       "path": "viewer/index.html",
-      "bytes": 41104,
-      "sha256": "6a43547f7f748ed1bb3616e2a8ebb45534556bf497f9fbbfe6342426990fcf16"
+      "bytes": 41937,
+      "sha256": "a95dc90bcbbc8e977fbeab704a1663db93f39a890e32f15258894edfd2262da7"
     },
     {
       "path": "viewer/js/app.js",
@@ -4648,8 +4648,8 @@
     },
     {
       "path": "viewer/js/explore.js",
-      "bytes": 50098,
-      "sha256": "82dfc4d6fd121301c9f6f75e120c9ae687a8aac41fd9a73c4daae15b6dbb174e"
+      "bytes": 54183,
+      "sha256": "e0627a5daa00afb1ef9bb11d6fe02fa7a7262ff984416060e666f02387a20889"
     },
     {
       "path": "viewer/js/madeungsan_overlay.js",
@@ -4683,8 +4683,8 @@
     },
     {
       "path": "viewer/style.css",
-      "bytes": 67775,
-      "sha256": "e70086848f953f6743981f3aec648743cbda6bda2225823fac56b76ae47648c3"
+      "bytes": 69202,
+      "sha256": "59891cd98d0a85f14551b7b9dd491f37678285f70e12f0d997bf7567b7e9d10a"
     },
     {
       "path": "viewer/vendor/three/LICENSE",

@@ -139,6 +139,8 @@ export function createExplorer(api) {
   }
   let contentMode = 'items'; // 'reports' | 'items'
   let activeReportId = null;
+  let reportTab = 'body';
+  let sourceId = null; // 보고서 안에 펼쳐 둔 근거 자료
 
   const reportIndex = reports.map((r) => ({
     item: r,
@@ -279,23 +281,41 @@ export function createExplorer(api) {
   // ---------- 지나온 화면: 뒤로 가기와 처음 화면 ----------
   let trail = [];
   let replaying = false;
-  function visit(kind, id) {
+  // 눌러서 열 수 있는 것은 종류마다 여는 법을 여기에만 적는다. 누를 때(onPick)와 돌아갈 때(reopen)가 이 표를 함께 읽어,
+  // 새 종류의 화면을 더하면 돌아가는 길도 함께 생긴다.
+  const OPENERS = {
+    building: (id) => api.goToBuilding(id),
+    content: (id, opts) => openContent(id, opts),
+    inscription: (id, opts) => openInscription(id, opts),
+    photo: (id) => openPhoto(id),
+    zone: (id) => api.selectZone(id),
+    report: (id, view) => openReport(id, view?.tab, view),
+  };
+  function visit(kind, id, view) {
     if (replaying) return;
     const last = trail[trail.length - 1];
-    if (!last || last.kind !== kind || last.id !== id) trail.push({ kind, id });
+    if (!last || last.kind !== kind || last.id !== id) trail.push({ kind, id, view });
+    else last.view = view;
     syncBack();
   }
+  const lastReportStep = () => trail.findLast((s) => s.kind === 'report');
   function syncBack() {
-    $('btn-detail-back').classList.toggle('hidden', trail.length < 2);
+    const prev = trail[trail.length - 2];
+    const step = lastReportStep();
+    // 바로 앞이 보고서면 아래의 「보고서로 돌아가기」가 같은 일을 하므로 「뒤로」는 감춘다
+    $('btn-detail-back').classList.toggle('hidden', !prev || prev.kind === 'report');
+    const ret = $('btn-return-report');
+    ret.classList.toggle('hidden', !step);
+    if (step) ret.querySelector('strong').textContent = reportById.get(step.id)?.title || '';
   }
   function reopen(step) {
     replaying = true;
     try {
-      if (step.kind === 'building') api.goToBuilding(step.id);
-      else if (step.kind === 'content') openContent(step.id);
-      else if (step.kind === 'inscription') openInscription(step.id);
-      else if (step.kind === 'zone') api.selectZone(step.id);
-      else openPhoto(step.id);
+      if (step.kind === 'report') {
+        api.clearSelection();
+        openDrawer(null);
+      }
+      OPENERS[step.kind](step.id, step.view);
     } finally {
       replaying = false;
     }
@@ -312,6 +332,16 @@ export function createExplorer(api) {
       openDrawer(null);
     }
     syncBack();
+    render();
+    renderSummary();
+  }
+  // 보고서에서 지도로 나갔다가 몇 단계를 더 옮겨 갔어도 그 보고서의 읽던 곳으로 바로 돌아간다
+  function returnToReport() {
+    const step = lastReportStep();
+    if (!step) return;
+    if (trail[trail.length - 1].kind === 'photo') api.leavePhoto();
+    trail.length = trail.lastIndexOf(step) + 1;
+    reopen(step);
     render();
     renderSummary();
   }
@@ -543,10 +573,11 @@ export function createExplorer(api) {
   const folded = (title, html) => (html ? `<details class="more"><summary>${title}</summary>${html}</details>` : '');
   const para = (text) => (text ? `<p class="detail-text">${esc(text)}</p>` : '');
 
-  function contentHtml(c) {
+  // inReport 는 보고서 안에 펼칠 때 그 보고서의 id. 이미 읽고 있거나 돌아갈 단추가 있는 보고서는 아래 목록에서 뺀다.
+  function contentHtml(c, inReport = null) {
     const linked = c.buildings.map(api.buildingById).filter(Boolean);
-    const from = backToBuilding ? api.buildingById(backToBuilding) : null;
-    const relReports = reportsByContent.get(c.id) || [];
+    const from = backToBuilding && !inReport ? api.buildingById(backToBuilding) : null;
+    const relReports = (reportsByContent.get(c.id) || []).filter((r) => r.id !== (inReport || lastReportStep()?.id));
     const relInscs = inscriptionsByContent.get(c.id) || [];
     const imgs = (c.images || []).map((u) => `<button type="button" class="detail-img" data-zoom="${esc(u)}" title="크게 보기"><img src="${esc(u)}" alt="${esc(c.title)}" /></button>`).join('');
     const facts = [
@@ -558,7 +589,7 @@ export function createExplorer(api) {
       <div class="insp-title">${esc(c.title)}</div>
       ${c.original ? `<div class="detail-original">${esc(c.original)}</div>` : ''}
       <div class="detail-date">${esc(c.date)}</div>
-      ${relReports.map((r) => `<button type="button" class="rpt-link-banner" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-link-tag">소속 주제 보고서 전체 보기</span><strong>${esc(r.shortTitle)}</strong><span class="rpt-link-meta">확정 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 미확인 ${r.unverifiedCount}건` : ''}</span></button>`).join('')}
+      ${relReports.map((r) => `<button type="button" class="rpt-link-banner" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-link-tag">이 자료가 나오는 ${inReport ? '다른 ' : ''}보고서 읽기</span><strong>${esc(r.shortTitle)}</strong><span class="rpt-link-meta">자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 모르는 것 ${r.unverifiedCount}가지` : ''}</span></button>`).join('')}
       ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 지어낸 이야기입니다.</div>' : ''}
       ${imgs}
       ${para(c.summary)}
@@ -686,18 +717,61 @@ export function createExplorer(api) {
       $(`rpt-pane-${k}`)?.classList.toggle('hidden', k !== tabName);
     }
     if ($('rpt-scroll')) $('rpt-scroll').scrollTop = 0;
+    reportTab = tabName;
+    markCites();
   }
 
-  function closeReport() {
+  // 번호나 자료를 누르면 보고서를 닫지 않고 옆에 그 자료를 펼친다
+  function markCites() {
+    for (const el of $('rpt-scroll').querySelectorAll('[data-kind="content"]')) el.classList.toggle('active', el.dataset.id === sourceId);
+  }
+  function openSource(id) {
+    const c = contentById.get(id);
+    if (!c) return;
+    sourceId = c.id;
+    const cite = [...$('rpt-pane-body').querySelectorAll('.rpt-cite')].find((el) => el.dataset.id === c.id);
+    $('rpt-source-label').textContent = cite ? `근거 자료 ${cite.textContent}` : '함께 볼 자료';
+    $('rpt-source-body').innerHTML = contentHtml(c, activeReportId);
+    $('rpt-source-body').scrollTop = 0;
+    const onMap = c.presetId || c.buildings.some((b) => api.buildingById(b));
+    $('btn-rpt-source-map').classList.toggle('hidden', !onMap);
+    $('btn-rpt-source-map').textContent = c.presetId ? '옛 사진 화면으로 보기' : '지도에서 보기';
+    $('rpt-source').classList.remove('hidden');
+    $('rpt-sheet').classList.add('with-source');
+    markCites();
+  }
+  function closeSource() {
+    sourceId = null;
+    $('rpt-source').classList.add('hidden');
+    $('rpt-sheet').classList.remove('with-source');
+    markCites();
+  }
+
+  // 보고서에서 다른 화면으로 나갈 때 읽던 곳을 적어 둔다
+  function leaveReport() {
+    visit('report', activeReportId, { tab: reportTab, scroll: $('rpt-scroll').scrollTop, source: sourceId });
+    hideReport();
+  }
+  function hideReport() {
     activeReportId = null;
     $('report-reader')?.classList.add('hidden');
+  }
+  // 닫으면 보고서를 열기 전에 보던 화면이 나온다
+  function closeReport() {
+    hideReport();
+    const wasTrail = trail[trail.length - 1]?.kind === 'report';
+    while (trail[trail.length - 1]?.kind === 'report') trail.pop();
+    if (wasTrail && trail.length) reopen(trail[trail.length - 1]);
+    syncBack();
     render();
   }
 
-  function openReport(id, tabName = 'body') {
+  function openReport(id, tabName = 'body', view = null) {
     const r = reportById.get(id);
     if (!r) return;
     activeReportId = r.id;
+    const top = trail[trail.length - 1];
+    $('btn-rpt-back').classList.toggle('hidden', !(top?.kind === 'report' && top.id !== r.id));
     $('rpt-eyebrow').textContent = `주제 연구 보고서 · ${r.period}`;
     $('rpt-title').textContent = r.title;
     const bldgs = (r.buildings || []).map(api.buildingById).filter(Boolean);
@@ -718,7 +792,7 @@ export function createExplorer(api) {
     const items = (r.itemIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
     const related = (r.relatedIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
     $('rpt-pane-items').innerHTML = items.length
-      ? `<p class="rpt-pane-hint">항목을 누르면 보고서를 닫고 3D 지도 위의 해당 자료 상세와 원문 도판으로 이동합니다.</p>
+      ? `<p class="rpt-pane-hint">항목을 누르면 보고서 옆에 자료의 내용과 원문 도판이 펼쳐집니다.</p>
          <div class="rpt-items-list">${items.map((c) => `
           <button type="button" class="rpt-item-card" data-kind="content" data-id="${esc(c.id)}">
             ${c.images?.[0] ? `<img class="res-thumb" src="${esc(c.images[0])}" alt="" loading="lazy" />` : ''}
@@ -755,6 +829,9 @@ export function createExplorer(api) {
 
     setReportTab(tabName);
     $('report-reader').classList.remove('hidden');
+    if (view?.source) openSource(view.source);
+    else closeSource();
+    if (view?.scroll) $('rpt-scroll').scrollTop = view.scroll;
     render();
   }
 
@@ -787,14 +864,17 @@ export function createExplorer(api) {
     const el = e.target.closest('[data-kind]');
     if (!el) return;
     const { kind, id } = el.dataset;
-    if (kind === 'report') { openReport(id); return; }
-    if (activeReportId && el.closest('#report-reader')) closeReport();
+    if (activeReportId && el.closest('#report-reader')) {
+      if (kind === 'content') {
+        openSource(id);
+        el.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      leaveReport();
+    }
     const fromBuilding = el.closest('#inspector-body') && !state.selectedContentId && !state.selectedInscriptionId ? state.selectedId : null;
-    if (kind === 'content') openContent(id, { from: fromBuilding });
-    else if (kind === 'inscription') openInscription(id, { from: fromBuilding });
-    else if (kind === 'building') api.goToBuilding(id);
-    else if (kind === 'photo') openPhoto(id);
-    else { keepLayer(); api.selectZone(id); }
+    if (kind === 'zone') keepLayer();
+    OPENERS[kind](id, kind === 'report' ? null : { from: fromBuilding });
   }
 
   function closeDetail() {
@@ -870,6 +950,14 @@ export function createExplorer(api) {
       }
     });
     $('btn-rpt-close')?.addEventListener('click', closeReport);
+    $('btn-rpt-back').addEventListener('click', returnToReport);
+    $('btn-return-report').addEventListener('click', returnToReport);
+    $('btn-rpt-source-close').addEventListener('click', closeSource);
+    $('btn-rpt-source-map').addEventListener('click', () => {
+      const id = sourceId;
+      leaveReport();
+      OPENERS.content(id);
+    });
     $('report-reader')?.addEventListener('click', (e) => {
       if (e.target === $('report-reader')) { closeReport(); return; }
       const tabBtn = e.target.closest('[data-rpt-tab]');
@@ -896,7 +984,8 @@ export function createExplorer(api) {
         $('lightbox').classList.add('hidden');
         e.stopImmediatePropagation();
       } else if ($('report-reader') && !$('report-reader').classList.contains('hidden')) {
-        closeReport();
+        if (sourceId) closeSource();
+        else closeReport();
         e.stopImmediatePropagation();
       } else if (state.photoOverlayActive || state.activePresetId) {
         if (trail[trail.length - 1]?.kind === 'photo') { e.stopImmediatePropagation(); back(); }

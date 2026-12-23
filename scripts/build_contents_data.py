@@ -27,6 +27,8 @@ import re
 import sys
 import unicodedata
 
+import reader_text
+
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -165,6 +167,11 @@ def refine(text, fixes):
     return plain_ending(" ".join(kept)).strip()
 
 
+READER_FIELDS = ("title", "original", "date", "place", "summary", "excerpt", "look", "source", "institution", "ref", "rights", "check")
+# 위치 칸의 괄호 속 건물 id. 건물 이름은 상세 화면의 「이어진 건물」에 나온다.
+PLACE_ID = re.compile(r" ?\((?=[^)]*[a-z]_)(?:[a-z0-9_~/ ,→·]|측)+\)")
+
+
 def viewer_eras(item):
     if item.get("era_scheme") == "viewer8":
         out = sorted(set(item["era_ids"]))
@@ -232,6 +239,7 @@ def main():
     fixes_all = json.load(open(os.path.join(ROOT, "scripts/contents_text_fixes.json"), encoding="utf-8"))
     os.makedirs(OUT_TXT, exist_ok=True)
     out, era_rows, wanted, wanted_txt = [], [], set(), set()
+    problems = []
     for no, it in enumerate(items, 1):
         rid = it["record_id"]
         missing = [b for b in it["target_building_ids"] if b not in bids]
@@ -282,7 +290,16 @@ def main():
         }
         if preset:
             rec["presetId"] = preset
+        # 독자가 읽는 글로 맞추고, 작업 경위를 적은 말이 남았으면 멈춘다(scripts/reader_text.py)
+        rec["place"] = PLACE_ID.sub("", rec["place"])
+        for fk in READER_FIELDS:
+            if rec.get(fk):
+                rec[fk] = reader_text.clean(rec[fk])
+        reader_text.apply_fixes("contents", no, rec, READER_FIELDS)
+        problems += reader_text.check("이야기·기록", f"{no} {rid}", rec, READER_FIELDS)
         out.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings")})
+
+    reader_text.finish(problems)
 
     for fn in os.listdir(OUT_IMG):
         if fn.endswith(".jpg") and fn not in wanted:

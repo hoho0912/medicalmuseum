@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2068,6 +2068,13 @@ async function testContentsSearchAndLinks() {
   assert.equal(contentSubYear({ date: '1942-06-10' }, 3), 1945);
   assert.equal(contentSubYear({ date: '1908-10-25' }, 1), null);
   assert.equal(foldText('大韓醫院本舘配置啚'), foldText('大韓醫院本館配置圖'));
+  const originals = JSON.parse(fs.readFileSync(path.join(DATA, 'download_links.json'), 'utf8')).contents || {};
+  const allIds = new Set(doc.items.map((c) => c.id));
+  for (const [id, files] of Object.entries(originals)) {
+    assert.ok(allIds.has(id), `download_links.json contents: 없는 자료 ${id}`);
+    assert.ok(files.length > 0, `download_links.json contents: ${id}에 파일이 없다`);
+    for (const f of files) assert.ok(/^https:\/\/drive\.google\.com\/file\/d\/[\w-]{20,}\/view/.test(f.url) && f.bytes > 0, `원본 링크가 비었다: ${id} ${f.name}`);
+  }
   console.log(`PASS: contents.json ${doc.count} items (eras, buildings, presets, images, refs, pagination) and unified search helpers`);
 }
 
@@ -2096,26 +2103,56 @@ function testReportsDataAndWiring() {
   const doc = JSON.parse(fs.readFileSync(path.join(DATA, 'reports.json'), 'utf8'));
   const contentIds = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'contents.json'), 'utf8')).items.map((c) => c.id));
   const buildings = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'buildings.json'), 'utf8')).map((b) => b.id));
-  assert.equal(doc.count, 13);
+  assert.equal(doc.count, doc.items.length);
   const byId = Object.fromEntries(doc.items.map((r) => [r.id, r]));
-  assert.ok(byId.report_boger_1909_1910.itemCount === 23 && byId.report_boger_1909_1910.plateCount === 11 && byId.report_boger_1909_1910.unverifiedCount === 4);
+  assert.equal(Object.keys(byId).length, doc.count, '보고서 id 가 겹침');
   for (const r of doc.items) {
-    assert.ok(r.bodyHtml && r.bodyHtml.includes('<table'), `${r.id}: missing rendered table`);
-    for (const cid of r.itemIds) assert.ok(contentIds.has(cid), `${r.id}: unknown contentId ${cid}`);
+    assert.ok(r.kind && r.summary && r.bodyHtml.includes('rpt-cite'), `${r.id}: 본문이 비었거나 근거 표시가 없음`);
+    for (const cid of [...r.itemIds, ...(r.relatedIds || [])]) assert.ok(contentIds.has(cid), `${r.id}: unknown contentId ${cid}`);
     for (const b of r.buildings) assert.ok(buildings.has(b), `${r.id}: unknown building ${b}`);
     for (const p of r.plates) assert.ok(fs.existsSync(path.join(VIEWER, p.url)), `${r.id}: missing plate ${p.url}`);
   }
+  // 화면에 나오는 글에 작업 경위 표현이 있으면 실패한다. 규칙은 빌드 코드와 같은 파일에서 읽는다.
+  const draft = new RegExp(JSON.parse(fs.readFileSync(path.join(DATA, '../../scripts/reader_text_rules.json'), 'utf8')).draftPatterns.map((p) => `(?:${p})`).join('|'));
+  const hidden = new Set(['id', 'url', 'images', 'texts', 'fullImage', 'detailImage', 'contentId', 'itemIds', 'itemId', 'buildings', 'relatedIds', 'themeId', 'presetId', 'category', 'wave']);
+  const walk = (v, where) => {
+    if (typeof v === 'string') {
+      const text = where.endsWith('.bodyHtml') ? v.replace(/<[^>]+>/g, '') : v;
+      const hit = text.match(draft);
+      assert.equal(hit, null, `${where}: 독자에게 보이면 안 되는 표현 「${hit && hit[0]}」 — ${hit && text.slice(Math.max(0, hit.index - 40), hit.index + 60)}`);
+    } else if (Array.isArray(v)) v.forEach((x, k) => walk(x, `${where}[${k}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!hidden.has(k)) walk(x, `${where}.${k}`);
+  };
   for (const name of ['reports.json', 'contents.json', 'inscriptions.json']) {
-    const raw = fs.readFileSync(path.join(DATA, name), 'utf8');
-    const hit = raw.match(/.{0,40}(?:\/Users\/|\/Volumes\/|file:\/\/|직전 세션|본 세션|사용자 질|워커|_auditor|verify_data|unverified_followup).{0,40}/);
-    assert.equal(hit, null, `${name}: 공개하면 안 되는 글자 ${hit && hit[0]}`);
+    for (const x of JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8')).items) walk(x, `${name} ${x.id}`);
   }
   const contentsRoot = path.join(DATA, '../../contents');
   for (const rel of fs.readdirSync(contentsRoot, { recursive: true })) {
     if (!/\.(?:md|json|csv|txt)$/.test(rel)) continue;
     assert.ok(!fs.readFileSync(path.join(contentsRoot, rel), 'utf8').includes('/Users/'), `contents/${rel}: 이 컴퓨터의 폴더 경로가 있음`);
   }
-  console.log(`PASS: reports.json (${doc.count} thematic research dossiers)`);
+  // 작성 기준 검사: 보기는 통과하고, 기준을 하나씩 어긴 글은 걸려야 한다
+  const root = path.join(DATA, '../..');
+  const sample = fs.readFileSync(path.join(root, '기준문서/주제연구보고서_보기.md'), 'utf8');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'daehan-report-'));
+  const check = (text) => {
+    const f = path.join(dir, 'r.md');
+    fs.writeFileSync(f, text);
+    const p = spawnSync('python3', [path.join(root, 'scripts/topic_report.py'), '--check', f], { encoding: 'utf8' });
+    return p.status === 0 ? '' : p.stderr;
+  };
+  assert.equal(check(sample), '', '기준문서/주제연구보고서_보기.md 가 작성 기준 검사를 통과하지 못함');
+  const broken = [
+    ['1절 조사 묶음 제목', /^title: .*$/m, 'title: 보저 중령 10차 자료 종합', '[기준 1절]'],
+    ['3절 보고서를 소개하는 답', /^answer: .*$/m, 'answer: 보저 중령의 자료 23건을 정리한 보고서다.', '[기준 3절]'],
+    ['4절 빠진 절', /## 아직 모르는 것[\s\S]*$/, '', '[기준 4절]'],
+    ['5절 근거 없는 문단', / \[\[boger_uk_gazette_28033\]\]| \[\[boger_jacar_C07042109800\]\]/g, '', '[기준 5절]'],
+    ['5절 없는 자료', 'boger_uk_gazette_28033', 'boger_no_such_item', '[기준 5절]'],
+    ['7절 작업 경위 표현', '영국 포병 장교다.', '영국 포병 장교다. 기존 아카이브와 다르다.', '[기준 7절]'],
+  ];
+  for (const [what, from, to, code] of broken) assert.ok(check(sample.replace(from, to)).includes(code), `작성 기준 검사가 잡지 못함: ${what}`);
+  fs.rmSync(dir, { recursive: true });
+  console.log(`PASS: reports.json (${doc.count} thematic research dossiers) & 작성 기준 검사(보기 통과, 어긴 글 6가지 걸림)`);
 }
 
 async function testBuildingViewpoint() {

@@ -6234,6 +6234,7 @@ async function init() {
     contents: contentsData,
     inscriptions: inscriptionsData,
     reports: reportsData,
+    originals: downloadLinksData?.contents,
     buildings: buildingsData,
     excavationZones: excavationData?.zones,
     presets: () => presetsData,

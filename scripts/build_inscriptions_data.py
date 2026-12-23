@@ -29,6 +29,8 @@ import shutil
 import sys
 import unicodedata
 
+import reader_text
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = os.path.join(ROOT, "out/daehan_text_layer")
 SRC_JSON = os.path.join(SRC_DIR, "daehan_inscriptions_dataset.json")
@@ -37,10 +39,7 @@ OUT_ASSETS = os.path.join(ROOT, "viewer/assets/inscriptions")
 BUILDINGS_JSON = os.path.join(ROOT, "viewer/data/buildings.json")
 CONTENTS_JSON = os.path.join(ROOT, "viewer/data/contents.json")
 
-# 정적 공개 화면에 남아서는 안 되는 작업용 표현·내부 코드 검사
-FORBIDDEN_OUT_RE = re.compile(
-    r"육안|워커|\bW[1-5]\b|(?:vis|txt)_w\d+|/Volumes/|/Users/|코디네이터|contents\.json|report3\.pdf|\[교차검증\]|로컬\s*(?:파일|이미지|아카이브|저장)|로컬에\s*없|기존\s*(?:아카이브|로컬|메타데이터)"
-)
+READER_FIELDS = ("title", "inscription", "readingNote", "excerpt", "story", "place", "location", "rights", "source", "institution", "catalogId")
 
 EXACT_PHRASE_FIXES = [
     (
@@ -176,6 +175,7 @@ def main():
     out_items = []
 
     no = 0
+    problems = []
     for kind, arr in (("visual", dataset["visual_items"]), ("text", dataset["text_items"])):
         for it in arr:
             no += 1
@@ -254,13 +254,16 @@ def main():
             if rel_clean:
                 rec["relatedIds"] = rel_clean
 
-            # 최종 금지·내부 문구 검증
-            for fk in ("title", "inscription", "readingNote", "excerpt", "story", "location", "rights"):
-                val = rec.get(fk, "")
-                if val and FORBIDDEN_OUT_RE.search(val):
-                    raise SystemExit(f"{oid}.{fk}에 내부·금지 표현 잔존: {FORBIDDEN_OUT_RE.findall(val)} -> {val[:140]}")
+            # 독자가 읽는 글로 맞추고, 작업 경위를 적은 말이 남았으면 멈춘다(scripts/reader_text.py)
+            for fk in READER_FIELDS:
+                if rec.get(fk):
+                    rec[fk] = reader_text.clean(rec[fk], endings=(fk == "readingNote"))
+            reader_text.apply_fixes("inscriptions", oid, rec, READER_FIELDS)
+            problems += reader_text.check("표기·인장", oid, rec, READER_FIELDS)
 
             out_items.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings")})
+
+    reader_text.finish(problems)
 
     # 잔여 미사용 이미지 정리
     for sub, wanted in (("full", wanted_full), ("detail", wanted_detail)):

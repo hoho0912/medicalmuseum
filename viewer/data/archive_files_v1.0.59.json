@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.58",
-  "version": "1.0.58",
-  "generatedAt": "2026-12-23T08:55:24+09:00",
+  "editionCode": "DAU-3D-v1.0.59",
+  "version": "1.0.59",
+  "generatedAt": "2026-12-23T09:59:55+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 838,
-  "totalBytes": 280824675,
+  "fileCount": 843,
+  "totalBytes": 280477074,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -158,8 +158,8 @@
     },
     {
       "path": "scripts/build_contents_data.py",
-      "bytes": 16152,
-      "sha256": "ff66d623e624f51d10b64eb9a62d04061af53f52c2a8d328a08f5ecf24dce94d"
+      "bytes": 16999,
+      "sha256": "d46fb88851deb723a373dc9dd160137673f8c4b090ae625f9039760b69085edd"
     },
     {
       "path": "scripts/build_era_source_table.py",
@@ -178,8 +178,8 @@
     },
     {
       "path": "scripts/build_inscriptions_data.py",
-      "bytes": 14812,
-      "sha256": "ad72dfb0ffdabe1cef17c41c59fbabbce1bc7b1fb3960c634858537fe43eff64"
+      "bytes": 14728,
+      "sha256": "37f7e55954b1aa9eed97e37847c16a549836ff677b7054b5d12ba7f64692c5ca"
     },
     {
       "path": "scripts/build_madeungsan_1906_overlay.py",
@@ -193,8 +193,8 @@
     },
     {
       "path": "scripts/build_reports_data.py",
-      "bytes": 36909,
-      "sha256": "a2be1db2b8c9016ed53b06efb9d3035d89759dc3ea97464cfbc08c36ac6d456e"
+      "bytes": 4339,
+      "sha256": "5c3d51d9eee3253218cae7972589311a1422fbdf569010f0ad098fefa8435dd0"
     },
     {
       "path": "scripts/build_terrain_periods.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 80972,
-      "sha256": "84ffb76e64e910918098b78c334eac82bf5b07a53314f972c3b936b2e3ce01ed"
+      "bytes": 81859,
+      "sha256": "1e04b166712627695b68b78de6abf1047cad397d60e81126e15d49f40352f4f8"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -235,6 +235,11 @@
       "path": "scripts/consolidate_contents_catalog.py",
       "bytes": 48142,
       "sha256": "770c4d297d600baaf379a754210609efdc774069dbeaddc08d5bb010a7c47ccf"
+    },
+    {
+      "path": "scripts/content_originals.py",
+      "bytes": 8186,
+      "sha256": "7afc32111e7e1490f4a0e08563f2024cdb1b08f63e598e93cc0ef9ffffa6ed53"
     },
     {
       "path": "scripts/contents_text_fixes.json",
@@ -337,6 +342,21 @@
       "sha256": "de5c58a2c0fe36540898f271b52d6176f2ba295600952b7ed5d9069901010ffb"
     },
     {
+      "path": "scripts/reader_text.py",
+      "bytes": 9106,
+      "sha256": "b8e4c344a9c51936370d1eb4533d6450fa6883686ad60fa1ba333f11bcbee7dd"
+    },
+    {
+      "path": "scripts/reader_text_fixes.json",
+      "bytes": 48482,
+      "sha256": "de5fc0868f2676306a88afb4d0f7269fce469d873776a2a6eb546d5eda94c424"
+    },
+    {
+      "path": "scripts/reader_text_rules.json",
+      "bytes": 1393,
+      "sha256": "da5c3af4a95329c14bdc0d36f1051c0efe6a127aeb10f5c0d15e497d1633cf20"
+    },
+    {
       "path": "scripts/realign_presets.py",
       "bytes": 39641,
       "sha256": "176782b8f1a4161332bd5b53f1c76bab80b455cb689993e28d9949a57d58d385"
@@ -368,8 +388,13 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 148129,
-      "sha256": "c35cfc14bd2a10a71f9591556af55d9efd8411940fd91d1148752b7a0ca3dc26"
+      "bytes": 151278,
+      "sha256": "318404f7d37f8b829dee0930a99d0cfc1d1d0e29c15f5b1bbeaddf2a682577d7"
+    },
+    {
+      "path": "scripts/topic_report.py",
+      "bytes": 11411,
+      "sha256": "89ae0fbb7c5e78cc9862fb1e0f08b76bc34de4a1e41329da1ad2e173e3edc354"
     },
     {
       "path": "scripts/worklog_sync.py",
@@ -3933,8 +3958,8 @@
     },
     {
       "path": "viewer/data/contents.json",
-      "bytes": 1235870,
-      "sha256": "b298b176dc5835f45b716ce5aee9f0bd756b6c0ed54dd09d2b973a8ad799224c"
+      "bytes": 1219671,
+      "sha256": "1d99e518628b5ca41a88a8bef02f4109742e6906061faa8fd0adc8459ac9e4c1"
     },
     {
       "path": "viewer/data/dem_grid.json",
@@ -3948,8 +3973,8 @@
     },
     {
       "path": "viewer/data/download_links.json",
-      "bytes": 2315,
-      "sha256": "0d182deca33dcef2b6549b84bc4382d2df3340dfee9af6bea9627c6f11de5fc6"
+      "bytes": 82153,
+      "sha256": "48bf08c262cbeaca2ece124bb96bf503a927242615ca2cc60f24b42b795095c2"
     },
     {
       "path": "viewer/data/excavation_zones.json",
@@ -3968,8 +3993,8 @@
     },
     {
       "path": "viewer/data/inscriptions.json",
-      "bytes": 226457,
-      "sha256": "68a46327cc87bd7128f0b601bc2ae3c0d725924b2a4208978f184067a0b3e613"
+      "bytes": 220766,
+      "sha256": "6162a5b7fb857a1f07bb2bab0e0a44b1a0b59d4126564a7d0fe4f8f1dbb2d506"
     },
     {
       "path": "viewer/data/landmarks_3d.json",
@@ -4013,8 +4038,8 @@
     },
     {
       "path": "viewer/data/reports.json",
-      "bytes": 690404,
-      "sha256": "99a903c441ed804fc9da360f0c5f7edb7ab880e759cbe9e38274143adb454e0c"
+      "bytes": 232106,
+      "sha256": "57acb2ff8d422d39173012a5a409a1442d86753fa71015a518d42726bd88d403"
     },
     {
       "path": "viewer/data/road_overlap_baseline.json",
@@ -4043,13 +4068,13 @@
     },
     {
       "path": "viewer/index.html",
-      "bytes": 41113,
-      "sha256": "224c9a1b49e0979a3e2d8610f565f2d1158c4590027ca1bb88548d797753ce22"
+      "bytes": 41104,
+      "sha256": "88fb2d60e1c68b2372f592b8ce59ae260c8a58ed7f04c4f1ded10d35127d1bfb"
     },
     {
       "path": "viewer/js/app.js",
-      "bytes": 295665,
-      "sha256": "2951a54e72bc6dc00bcf050b7f294db6e1cf42f4c126b8380cb3dd4001f51d29"
+      "bytes": 295709,
+      "sha256": "52460da89aac35a5b8f5127e22ec54731452ed20859aa564041b6f295581e2e4"
     },
     {
       "path": "viewer/js/buildings.js",
@@ -4068,8 +4093,8 @@
     },
     {
       "path": "viewer/js/explore.js",
-      "bytes": 48969,
-      "sha256": "7191c52d7f3642544d5ac9030f27269f51b9b313c2e10da80a5fdbeb09f90e3f"
+      "bytes": 50098,
+      "sha256": "82dfc4d6fd121301c9f6f75e120c9ae687a8aac41fd9a73c4daae15b6dbb174e"
     },
     {
       "path": "viewer/js/madeungsan_overlay.js",
@@ -4103,8 +4128,8 @@
     },
     {
       "path": "viewer/style.css",
-      "bytes": 66997,
-      "sha256": "5e486818b61eb3a572a06cba95278ed74ea24319497fde03e1e90638d4f51f8e"
+      "bytes": 67775,
+      "sha256": "e70086848f953f6743981f3aec648743cbda6bda2225823fac56b76ae47648c3"
     },
     {
       "path": "viewer/vendor/three/LICENSE",

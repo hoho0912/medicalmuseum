@@ -132,7 +132,7 @@ export function createExplorer(api) {
   const reportById = new Map(reports.map((r) => [r.id, r]));
   const reportsByContent = new Map();
   for (const r of reports) {
-    for (const cid of r.itemIds || []) {
+    for (const cid of [...(r.itemIds || []), ...(r.relatedIds || [])]) {
       if (!reportsByContent.has(cid)) reportsByContent.set(cid, []);
       reportsByContent.get(cid).push(r);
     }
@@ -143,7 +143,7 @@ export function createExplorer(api) {
   const reportIndex = reports.map((r) => ({
     item: r,
     head: foldText(`${r.title} ${r.shortTitle} ${r.keywords || ''}`),
-    body: foldText(`${r.summary || ''} ${r.period || ''} ${r.wave || ''} ${r.searchText || ''} 보고서 종합 연구`),
+    body: foldText(`${r.summary || ''} ${r.period || ''} ${r.searchText || ''} 보고서 종합 연구`),
   }));
 
   const contentIndex = listed.map((c) => ({
@@ -346,7 +346,7 @@ export function createExplorer(api) {
   const contentRow = (c) => row('content', c.id, c.title,
     `${CATEGORY_KO[c.category]}${c.reality === 'fiction' ? ' · 소설·영화(지어낸 이야기)' : ''} · ${c.date}`,
     c.images ? thumb(c.images[0]) : '');
-  const reportRow = (r) => `<button type="button" class="res-item res-item-report${activeReportId === r.id ? ' selected' : ''}" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-badge-dot">보고서</span><span class="res-body"><span class="res-title">${esc(r.shortTitle)}</span><span class="res-meta">${esc(r.period)} · 자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 미확인 ${r.unverifiedCount}건` : ''}</span></span></button>`;
+  const reportRow = (r) => `<button type="button" class="res-item res-item-report${activeReportId === r.id ? ' selected' : ''}" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-badge-dot">보고서</span><span class="res-body"><span class="res-title">${esc(r.shortTitle)}</span><span class="rpt-answer">${esc(r.summary)}</span><span class="res-meta">${esc(r.period)} · 자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 모르는 것 ${r.unverifiedCount}가지` : ''}</span></span></button>`;
   const inscriptionRow = (x) => row('inscription', x.id, x.title,
     `${INSC_SCOPE_KO[x.scope] || x.scope} · ${x.theme} · ${x.date}`,
     x.detailImage ? thumb(x.detailImage) : `<span class="insc-kind-dot">${esc(x.docType || '문헌')}</span>`);
@@ -533,6 +533,13 @@ export function createExplorer(api) {
   const shortName = (b) => b.name.split(' (')[0];
   const linkHtml = (url) => (/^https?:\/\//.test(url || '')
     ? `<a class="btn-secondary detail-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">원문 열기</a>` : '');
+  // 원본 파일은 구글 드라이브에 있고 링크는 data/download_links.json 의 contents 칸에 있다(scripts/content_originals.py)
+  const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)}MB` : `${Math.max(1, Math.round(n / 1024))}KB`);
+  function originalsHtml(id) {
+    const files = (api.originals?.[id] || []).filter((f) => /^https:\/\/drive\.google\.com\//.test(f.url || ''));
+    if (!files.length) return '';
+    return `<div class="sub-head">원본 받기 <strong>${files.length}</strong></div><ul class="original-files">${files.map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name.split('/').pop())}</a> <span>${sizeText(f.bytes)}</span></li>`).join('')}</ul>`;
+  }
   const folded = (title, html) => (html ? `<details class="more"><summary>${title}</summary>${html}</details>` : '');
   const para = (text) => (text ? `<p class="detail-text">${esc(text)}</p>` : '');
 
@@ -565,6 +572,7 @@ export function createExplorer(api) {
       ${folded('그림·사진에 보이는 것', para(c.look))}
       ${folded('출처와 원문 확인', `<dl class="exc-insp-kv">${facts}</dl>`)}
       ${(c.texts || []).map((t, i) => `<a class="btn-secondary detail-link" href="${esc(t)}" target="_blank" rel="noopener">저장해 둔 원문 글 열기${c.texts.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}
+      ${originalsHtml(c.id)}
       ${linkHtml(c.url)}`;
   }
 
@@ -577,7 +585,7 @@ export function createExplorer(api) {
       ? [INSC_MEDIA_KO[x.mediaType] || x.mediaType, x.scriptStyle].filter(Boolean).join(' · ')
       : (x.docType || '원문 텍스트');
     const imagesHtml = x.kind === 'visual'
-      ? `${x.detailImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">1:1 표기 상세 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.detailImage)}" title="1:1 표기 상세 크게 보기"><img src="${esc(x.detailImage)}" alt="${esc(x.title)} 1:1 상세" /></button></div>` : ''}
+      ? `${x.detailImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">글자 부분 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.detailImage)}" title="글자 부분 크게 보기"><img src="${esc(x.detailImage)}" alt="${esc(x.title)} 글자 부분" /></button></div>` : ''}
          ${x.fullImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">전체 원판 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.fullImage)}" title="전체 원판 크게 보기"><img src="${esc(x.fullImage)}" alt="${esc(x.title)} 전체 원판" /></button></div>` : ''}`
       : '';
     const facts = [
@@ -598,7 +606,7 @@ export function createExplorer(api) {
       <div class="insp-title">${esc(x.title)}</div>
       <div class="detail-date">${esc(x.date)} · ${esc(x.theme)}${typeLabel ? ` · ${esc(typeLabel)}` : ''}</div>
       <div class="insc-quote-box">
-        <div class="insc-quote-label">${x.kind === 'visual' ? '1:1 판독 표기' : '원문 표기'}</div>
+        <div class="insc-quote-label">${x.kind === 'visual' ? '적힌 글자' : '원문 표기'}</div>
         <div class="insc-quote-text">${esc(x.inscription)}</div>
       </div>
       ${imagesHtml}
@@ -612,7 +620,7 @@ export function createExplorer(api) {
       ${relItems.length
     ? `<div class="sub-head">비교·관련 표기</div><div class="chip-row">${relItems.map((r) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(r.id)}">${esc(r.id)} · ${esc(r.date)}</button>`).join('')}</div>`
     : ''}
-      ${x.kind === 'visual' ? folded('1:1 판독 기록', para(x.readingNote)) : folded('원문 발췌', para(x.excerpt))}
+      ${x.kind === 'visual' ? folded('글자가 적힌 모습', para(x.readingNote)) : folded('원문 발췌', para(x.excerpt))}
       ${folded('출처와 이용 조건', `<dl class="exc-insp-kv">${facts}</dl>`)}
       ${linkHtml(x.url)}`;
   }
@@ -664,6 +672,7 @@ export function createExplorer(api) {
       <div class="detail-date">${esc(api.presetYearFull(p))}</div>
       ${para(m?.summary)}
       ${para((p.visibleLandmarks || []).length ? `보이는 것: ${p.visibleLandmarks.join(' · ')}` : '')}
+      ${m ? originalsHtml(m.id) : ''}
       ${linkHtml(m?.url)}`;
   }
 
@@ -689,24 +698,25 @@ export function createExplorer(api) {
     const r = reportById.get(id);
     if (!r) return;
     activeReportId = r.id;
-    $('rpt-eyebrow').textContent = `주제 연구 보고서 · ${r.wave} · ${r.period}`;
+    $('rpt-eyebrow').textContent = `주제 연구 보고서 · ${r.period}`;
     $('rpt-title').textContent = r.title;
     const bldgs = (r.buildings || []).map(api.buildingById).filter(Boolean);
     $('rpt-meta').innerHTML = `
-      <span class="rpt-stat">확정 1차 자료 <strong>${r.itemCount}건</strong></span>
+      <span class="rpt-stat">근거 자료 <strong>${r.itemCount}건</strong></span>
       <span class="rpt-stat">도판 <strong>${r.plateCount}장</strong></span>
-      <span class="rpt-stat">미열람·추후 확인 <strong>${r.unverifiedCount}건</strong></span>
+      <span class="rpt-stat">아직 모르는 것 <strong>${r.unverifiedCount}가지</strong></span>
       ${bldgs.length ? `<span class="rpt-bldg-chips">${bldgs.slice(0, 5).map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</span>` : ''}
     `;
-    $('tab-rpt-items').textContent = `수록 1차 자료 (${r.itemCount})`;
+    $('tab-rpt-items').textContent = `근거 자료 (${r.itemCount})`;
     $('tab-rpt-plates').textContent = `도판 모아보기 (${r.plateCount})`;
     $('tab-rpt-plates').classList.toggle('hidden', r.plateCount === 0);
-    $('tab-rpt-unverified').textContent = `미열람·추후 확인 (${r.unverifiedCount})`;
+    $('tab-rpt-unverified').textContent = `아직 모르는 것 (${r.unverifiedCount})`;
     $('tab-rpt-unverified').classList.toggle('hidden', r.unverifiedCount === 0);
 
     $('rpt-pane-body').innerHTML = `<div class="rpt-lead">${esc(r.summary)}</div>${r.bodyHtml}`;
 
     const items = (r.itemIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
+    const related = (r.relatedIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
     $('rpt-pane-items').innerHTML = items.length
       ? `<p class="rpt-pane-hint">항목을 누르면 보고서를 닫고 3D 지도 위의 해당 자료 상세와 원문 도판으로 이동합니다.</p>
          <div class="rpt-items-list">${items.map((c) => `
@@ -717,7 +727,7 @@ export function createExplorer(api) {
               <span class="res-meta">${esc(c.date)}${c.ref ? ` · ${esc(c.ref)}` : ''} · ${esc(c.institution)}</span>
               <span class="rpt-item-sum">${esc(c.summary)}</span>
             </span>
-          </button>`).join('')}</div>`
+          </button>`).join('')}</div>${related.length ? `<h3 class="rpt-related-head">함께 볼 자료</h3><div class="chip-row">${related.map((c) => `<button type="button" class="chip-btn" data-kind="content" data-id="${esc(c.id)}">${esc(c.title)}</button>`).join('')}</div>` : ''}`
       : '<p class="empty-hint">연결된 개별 자료가 없습니다.</p>';
 
     $('rpt-pane-plates').innerHTML = (r.plates || []).length
@@ -733,7 +743,7 @@ export function createExplorer(api) {
       : '<p class="empty-hint">수록된 도판이 없습니다.</p>';
 
     $('rpt-pane-unverified').innerHTML = (r.unverified || []).length
-      ? `<p class="rpt-pane-hint">원문을 직접 열람하지 못했거나 추가 확인이 필요한 항목을 확정 자료와 분리해 기록합니다.</p>
+      ? `<p class="rpt-pane-hint">자료를 찾아보았지만 답하지 못한 물음입니다.</p>
          <div class="rpt-unv-list">${r.unverified.map((u) => `
           <div class="rpt-unv-card">
             <div class="rpt-unv-head"><span class="rpt-unv-badge">${esc(u.status || '미확인')}</span><strong>${esc(u.title)}</strong></div>

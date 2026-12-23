@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.60판 (Edition 1.0.60 · Build 2026.12.23)",
-  "version": "1.0.60",
-  "editionCode": "DAU-3D-v1.0.60",
-  "releasedAt": "2026-12-23T12:29:36+09:00",
+  "edition": "제1.0.61판 (Edition 1.0.61 · Build 2026.12.23)",
+  "version": "1.0.61",
+  "editionCode": "DAU-3D-v1.0.61",
+  "releasedAt": "2026-12-23T14:35:53+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -50,6 +50,16 @@
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.61",
+      "edition": "제1.0.61판",
+      "date": "2026-12-23",
+      "highlights": [
+        "대한의원 환자와 병원 사람들의 이야기 8건을 주제 연구 보고서로 더함(contents/reports/): 양기탁, 소네 통감의 병, 명동성당, 백동 수도원, 고종의 녹용, 창덕궁 콜레라, 남기창, 강석호. 보고서마다 자료에 적힌 것(팩트)과 자료를 견주어 짐작한 것(추론)을 나눔. 보고서 26편 → 34편",
+        "이탈리아 영사 카사티 보고서에 1909년 서울 선교회보의 장례·마지막 성사·사위 롱동 가족 기록을 더함. 근거 15건 → 18건, 도판 11장 → 16장",
+        "이야기·기록을 549건에서 641건으로 늘림. 보고서 근거 보충 묶음(contents/supplement_20261223/)은 17건에서 109건이 됨"
+      ]
+    },
     {
       "version": "1.0.60",
       "edition": "제1.0.60판",
@@ -663,5 +673,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.60.json"
+  "fileManifest": "data/archive_files_v1.0.61.json"
 }

@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.60",
-  "version": "1.0.60",
-  "generatedAt": "2026-12-23T12:29:36+09:00",
+  "editionCode": "DAU-3D-v1.0.61",
+  "version": "1.0.61",
+  "generatedAt": "2026-12-23T14:35:53+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 862,
-  "totalBytes": 283141857,
+  "fileCount": 954,
+  "totalBytes": 303561042,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 82721,
-      "sha256": "3f8fcf1d03a91acae9421187fd44b941fc89fae301b05ab1c821ab6a33d200b5"
+      "bytes": 83497,
+      "sha256": "392df40ddb8064168fb8e17093aa9d7dcb4716c3275d3fd8dc89a535a1daf44e"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -582,6 +582,31 @@
       "sha256": "0ffbf1e690a116a39d69de213ca492dfc287077e9b9717d7465319532f06a1a7"
     },
     {
+      "path": "viewer/assets/contents/100_HS19091126_kang_sentence.jpg",
+      "bytes": 188647,
+      "sha256": "7b013d75271e1f6ea547403e122379596896ba05671c8a37f11af8149bbb4e35"
+    },
+    {
+      "path": "viewer/assets/contents/101_HS19091229_kang_returned_prison.jpg",
+      "bytes": 198611,
+      "sha256": "0bc492adcda0437569360bd0cbd5608c4ee587d4c184c9893bb8d9c134845c47"
+    },
+    {
+      "path": "viewer/assets/contents/102_HS19100312_kang_hospital.jpg",
+      "bytes": 260414,
+      "sha256": "0a513ec4ff5570fdd4cf21170c3a1369f6504f3fcd07af06e4d693ca8c91769e"
+    },
+    {
+      "path": "viewer/assets/contents/103_HS19100412_kang_discharge.jpg",
+      "bytes": 196219,
+      "sha256": "abfc7f4f7eddd06da92503446e3b0d9a054d4ee174813438fbef0bb133979146"
+    },
+    {
+      "path": "viewer/assets/contents/104_DMK19100722_kang_satire.jpg",
+      "bytes": 211980,
+      "sha256": "1a9059f4d44909c6ef55fb3f5b2aaf367f02872f988d53e3595a40db941afe60"
+    },
+    {
       "path": "viewer/assets/contents/10_BIZ_GGK19110810_285_yusehwan_pi.jpg",
       "bytes": 124904,
       "sha256": "f25d9d31e3d60a2974e9f1f69209436fd18e4cfd8e6b8d0a36f826af12374d75"
@@ -642,6 +667,11 @@
       "sha256": "4ad2c6b27924eca2dff8d13e9747e2cfe2b30951124c8815df1a29c89dbadb9d"
     },
     {
+      "path": "viewer/assets/contents/13_BMC19091213_casati_funeral.jpg",
+      "bytes": 221085,
+      "sha256": "cdc61974bbf784fd68faa5d3977f52969e15fd74b35ca1549cc79c5e2760fc54"
+    },
+    {
       "path": "viewer/assets/contents/13_JISY_GGK_19350318_2452_death.jpg",
       "bytes": 224389,
       "sha256": "0095a24fb35170f25478626223021aabcd2b600d9adb11f5158388e8d74d6cdb"
@@ -652,9 +682,19 @@
       "sha256": "53f3346a89ca282d5c716a634582a2a585ed53c05369c497dd288c2ffc0cd86b"
     },
     {
+      "path": "viewer/assets/contents/14_BMC19091209_casati_sacraments.jpg",
+      "bytes": 115915,
+      "sha256": "f6a59f9bd9ad007a130272904e2fc8bd69d70e807f07e15ca114e8cb20ed674e"
+    },
+    {
       "path": "viewer/assets/contents/14_KRSTAFF_NDL1050590_lee_gyuseon.jpg",
       "bytes": 134243,
       "sha256": "417007f2fea922ad96f697eec0533ded4f5080069d8f4a86807baa33f7ef750f"
+    },
+    {
+      "path": "viewer/assets/contents/15_BMC19090101_rondon_family.jpg",
+      "bytes": 227650,
+      "sha256": "c2bd3efbe924f07d79c0b81cf7c8bd5cb8c2960f9af823c68c8086659072fc4f"
     },
     {
       "path": "viewer/assets/contents/15_KRSTAFF_NDL927660_1915_roster.jpg",
@@ -667,14 +707,434 @@
       "sha256": "140fc23560fbebd4e710539247adfc4fdd055a97c93dc18957755b89ca1f89bd"
     },
     {
+      "path": "viewer/assets/contents/16_BMC19091207_emilia_engagement.jpg",
+      "bytes": 70414,
+      "sha256": "21c7d6c25fdd9391844f83529149816d069641d570d69ac3f1e08a72a08d0823"
+    },
+    {
       "path": "viewer/assets/contents/16_SOC_GGK19220911_leeeunjeup_gunsu.jpg",
       "bytes": 335032,
       "sha256": "69b027c9f223bbc2bf265c4435e30c96a0ea1f16837365527af42b87dfea1464"
     },
     {
+      "path": "viewer/assets/contents/17_BMC19091230_joseph_rondon_ill.jpg",
+      "bytes": 89798,
+      "sha256": "db6f8910edc9be5d8cca5900d8c75453995f0307625b9f32eb2bf1215634e608"
+    },
+    {
       "path": "viewer/assets/contents/17_SOC_NDL927662_yuntaeha_grade6.jpg",
       "bytes": 265180,
       "sha256": "06289f13faeb18a2fba3d5fa50ce645ed879008b84a7bc4d44c64ad510bc5c8b"
+    },
+    {
+      "path": "viewer/assets/contents/18_HS19080814_yang_released.jpg",
+      "bytes": 181119,
+      "sha256": "0fbbd888b69e3e6b81ee38557b893c47f5f1a3308ffc3fb571f630e73d9669c7"
+    },
+    {
+      "path": "viewer/assets/contents/19_DMH19080822_company_account.jpg",
+      "bytes": 479818,
+      "sha256": "91e35bf63c46606c8234b8854fbdce4f07438028624218cd6fbd24849de01862"
+    },
+    {
+      "path": "viewer/assets/contents/20_HS19080822_yang_transfer.jpg",
+      "bytes": 192578,
+      "sha256": "d97a8a73e16b2a3026dc78fd70cdb979d88686edc13a9d90f15ddf86b40ea2e9"
+    },
+    {
+      "path": "viewer/assets/contents/21_CS19080826_yang_diagnosis.jpg",
+      "bytes": 197322,
+      "sha256": "0a73944ba19d4b3e32167a8e1e8f96bad7f701c15f842f3ba335bb242b5c27aa"
+    },
+    {
+      "path": "viewer/assets/contents/22_NCH19080905_sato_exam.jpg",
+      "bytes": 247220,
+      "sha256": "b2446740806eca6c9853fca1d0eb746ee6eb63621ba02d64b7b211ae16348ef2"
+    },
+    {
+      "path": "viewer/assets/contents/23_JT19080816_flag.jpg",
+      "bytes": 245589,
+      "sha256": "5c00152b33ee706272d8a3a3ef6978fc2bcf1a5504415bd3ad86a4ab954c8693"
+    },
+    {
+      "path": "viewer/assets/contents/24_DM19080930_acquitted.jpg",
+      "bytes": 226232,
+      "sha256": "49b507384caf01e1b3d77200df39e4deb31c68a5b56052ab8163e7d5250ab512"
+    },
+    {
+      "path": "viewer/assets/contents/25_mhs19090615_sone_appointed.jpg",
+      "bytes": 146138,
+      "sha256": "cf30ac89200c32a583b82870973cb2464e4b783d7efa1fbb3e1a77ffda810732"
+    },
+    {
+      "path": "viewer/assets/contents/26_cs19090721_nephritis.jpg",
+      "bytes": 262946,
+      "sha256": "7a8ad4ea5c496e64f92cc0dfae98d6df155efca5ee99c2e6a2adabda31dab8f9"
+    },
+    {
+      "path": "viewer/assets/contents/27_jt19090724_kikuchi_statement.jpg",
+      "bytes": 355408,
+      "sha256": "10f6a557d63bb640eda274307269dd65ed2b86b62f0f7df0276c505b7173639c"
+    },
+    {
+      "path": "viewer/assets/contents/28_hs19090724_meeting_cancelled.jpg",
+      "bytes": 318205,
+      "sha256": "14ff6e0b6aabcdca32d3d90cdb3395708b62e4704aa872db342f873fe733fb75"
+    },
+    {
+      "path": "viewer/assets/contents/29_hs19090727_kikuchi_appointed_start.jpg",
+      "bytes": 209196,
+      "sha256": "a67908841984da921cb1908cda5fd10370f4c27596521958b249a0c7e9992ff9"
+    },
+    {
+      "path": "viewer/assets/contents/30_hs19090727_illness_kikuchi.jpg",
+      "bytes": 184142,
+      "sha256": "8f1a1b3e0b1054fe37c42fab2221cff95c33fff57aeae253131b76b054b68be9"
+    },
+    {
+      "path": "viewer/assets/contents/31_cs19090826_kikuchi_talk.jpg",
+      "bytes": 254002,
+      "sha256": "dad82ca8d4387ac896e53a54cca0d61c22d32cda5d6474e7a9daed1173519eda"
+    },
+    {
+      "path": "viewer/assets/contents/32_hs19090827_attending_doctor.jpg",
+      "bytes": 211588,
+      "sha256": "6be7b0f80b62b564d42af283d0144ef51e425bae36c43a9c8901bff08392b3f2"
+    },
+    {
+      "path": "viewer/assets/contents/33_jt19090831_denial.jpg",
+      "bytes": 345509,
+      "sha256": "0adad000e1be4e0ece27e6d63b2db71e749f0f42d0a4b85b17e704bb3d4af867"
+    },
+    {
+      "path": "viewer/assets/contents/34_cs19090901_interview.jpg",
+      "bytes": 181055,
+      "sha256": "e4749611f7f873fa9928190cf79f34aca7a866f07dac545f6865d2ace69ca189"
+    },
+    {
+      "path": "viewer/assets/contents/35_mnn19100424_suspension.jpg",
+      "bytes": 261222,
+      "sha256": "87e72c412e296f8e06954e9f19003b9630a27dcda7b439cd1f0b2b89ce1c2251"
+    },
+    {
+      "path": "viewer/assets/contents/36_keijo19100429_reactions.jpg",
+      "bytes": 503267,
+      "sha256": "c84313e33679ca2e18e9bb8f8c2e2e09635384b7f5b8a6c90cf78670194c699d"
+    },
+    {
+      "path": "viewer/assets/contents/37_keijo19100429_liver_cancer.jpg",
+      "bytes": 191891,
+      "sha256": "5d1614612817ad27fcd1ceae0e2ab682dd6ec1de3a2e926dc2cc3f227923e05d"
+    },
+    {
+      "path": "viewer/assets/contents/38_keijo19100429_condition.jpg",
+      "bytes": 291880,
+      "sha256": "44bbc2cbef570fb94ff064702696080b48f4af21a4478f34d9888e60faa8e6ca"
+    },
+    {
+      "path": "viewer/assets/contents/39_hs19100429_liver_resume.jpg",
+      "bytes": 429753,
+      "sha256": "3483038a43f63bc0684c1a3edaf359a1bbdf9502abab3a12dd4fe940e4ff14d3"
+    },
+    {
+      "path": "viewer/assets/contents/40_mhs19100531_terauchi.jpg",
+      "bytes": 158063,
+      "sha256": "0512b301b9312c6d9b408f700c762caaa1dc76d06b2ec39ed3337a9ed139182d"
+    },
+    {
+      "path": "viewer/assets/contents/41_cs19100707_rectal_cancer.jpg",
+      "bytes": 228692,
+      "sha256": "b7adc827074aee0af0f49b461d6f85474eb7e5bdd7924a6136249b20050b989d"
+    },
+    {
+      "path": "viewer/assets/contents/42_mhs19100829_annexation_edict.jpg",
+      "bytes": 422479,
+      "sha256": "f4bb79b4310ed4e9d8eb703388967f44cb3eae23b20eb424c266b2019aa217e6"
+    },
+    {
+      "path": "viewer/assets/contents/43_mhs19100915_death.jpg",
+      "bytes": 178862,
+      "sha256": "62cd5a82b783db94329523654c160a19b8be3a9d8f03f4b45f7cf811156acfa8"
+    },
+    {
+      "path": "viewer/assets/contents/44_saikinshi1912_p251.jpg",
+      "bytes": 246690,
+      "sha256": "b350496589aeb0bd85b61f8ef5a56a4960e12e1fc14434fa634b6b73e961d4a1"
+    },
+    {
+      "path": "viewer/assets/contents/45_BMC19080919_ottilien_letter.jpg",
+      "bytes": 145142,
+      "sha256": "1bd4cf69457d3497b6405260cff72aefafdb4d8618a1bacb5a39f2de174c7c11"
+    },
+    {
+      "path": "viewer/assets/contents/46_BMC19080924_mutel_telegram.jpg",
+      "bytes": 90497,
+      "sha256": "dc0554a99ee9179554529d8edc9b1bf2ef55102c8936b657961453de4e0b606a"
+    },
+    {
+      "path": "viewer/assets/contents/47_BMC19090315_benedictines_arrival.jpg",
+      "bytes": 164179,
+      "sha256": "c9df1cbf101937c311b1132b9198390d978cdb2f9734bde07a5e7684fe17b3df"
+    },
+    {
+      "path": "viewer/assets/contents/48_BMC19090721_enshoff_admitted.jpg",
+      "bytes": 139891,
+      "sha256": "1ef6549d268d28504ef60ff9839d8e174b119e5f754fa7528164b73e0bafd611"
+    },
+    {
+      "path": "viewer/assets/contents/49_BMC19090803_enshoff_discharged.jpg",
+      "bytes": 96684,
+      "sha256": "6ada751cf46fdaf16d459781e20b75cd72a6c6729dedefdd009093fc870a1ba2"
+    },
+    {
+      "path": "viewer/assets/contents/50_BMC19090826_july_patients.jpg",
+      "bytes": 81780,
+      "sha256": "5f5ef1f09be11ab2659683c877eacd2ee5d897aee0dba2ee8449c2699b320800"
+    },
+    {
+      "path": "viewer/assets/contents/51_BMC19090814_paiktong_land.jpg",
+      "bytes": 241237,
+      "sha256": "c61000202613ba61ddd6e7fa9727ed2d05287a30ae215ea8b368ce9fe6a568f7"
+    },
+    {
+      "path": "viewer/assets/contents/52_BMC19090906_groundwork.jpg",
+      "bytes": 159136,
+      "sha256": "de7088fbd206a9363c24a4458788ac76d306ddf89f3a54ef3223469500ee91e9"
+    },
+    {
+      "path": "viewer/assets/contents/53_BMC19091014_last_plots.jpg",
+      "bytes": 56581,
+      "sha256": "7c7fb4112f63147715d85b8ffcedd3df4568fb8700df5624b3c130777b18d538"
+    },
+    {
+      "path": "viewer/assets/contents/54_BMC19091228_brothers_arrive.jpg",
+      "bytes": 102455,
+      "sha256": "46a90cb35151056a1323290710b6dccb162d343d55138659e8aa3bac837127fb"
+    },
+    {
+      "path": "viewer/assets/contents/55_BMC19100113_martin_admitted.jpg",
+      "bytes": 88908,
+      "sha256": "8b16852f8b058af6a90195b740d1de04a5e7f33f9387f8e0398c2d9c3f42ffbb"
+    },
+    {
+      "path": "viewer/assets/contents/56_BMC19100126_martin_death.jpg",
+      "bytes": 104757,
+      "sha256": "d8b7d288c2e84b762dccea8dae278f1745624092fb9cfa340acf5177a33ba5da"
+    },
+    {
+      "path": "viewer/assets/contents/57_BMC19100128_martin_funeral.jpg",
+      "bytes": 233122,
+      "sha256": "6e68f30fafc58c5f957a88b0f80b0292bb526bc51be62551c1e9deb553803e24"
+    },
+    {
+      "path": "viewer/assets/contents/58_BMC19100606_levelling.jpg",
+      "bytes": 134822,
+      "sha256": "c3c842f1bc6c0415aa2e9d64ac7dbcc704acaf8d7799498a88206cf98d6188a5"
+    },
+    {
+      "path": "viewer/assets/contents/59_BMC19091222_leopold_mass_attack.jpg",
+      "bytes": 608720,
+      "sha256": "0fa202b7db3bdc0e7b631a3be351b93ad3147e390fb3c738736201bebe06fe4a"
+    },
+    {
+      "path": "viewer/assets/contents/60_BMC19091224_prime_minister_hospital.jpg",
+      "bytes": 110528,
+      "sha256": "e74e0788ec883204caca93074c867edf0a401f0f978c593713340e6235dcf61d"
+    },
+    {
+      "path": "viewer/assets/contents/61_HS19091224_prime_minister_admitted.jpg",
+      "bytes": 268834,
+      "sha256": "33011081b149e55b1ba9d77c31dbf814a046174cc92693f0ae57080056471c6c"
+    },
+    {
+      "path": "viewer/assets/contents/62_HS19080426_nogyong.jpg",
+      "bytes": 242216,
+      "sha256": "c876a260cd59ada315297574acd10b532dfc4c10cc0e0ab32928bf1e7d7bc5c8"
+    },
+    {
+      "path": "viewer/assets/contents/63_JT19080501_bounty.jpg",
+      "bytes": 303568,
+      "sha256": "eb384303a9ae25badc685c01923579c1b5ec2f6fdfa2a1e82b7d85826c78ea85"
+    },
+    {
+      "path": "viewer/assets/contents/64_DM19080327_ill.jpg",
+      "bytes": 169341,
+      "sha256": "58290290a5c1a9682386eb0986f143cc1a41cdd3aeb916bfa1a491a40b4ccb5b"
+    },
+    {
+      "path": "viewer/assets/contents/65_HS19080329_first_visit.jpg",
+      "bytes": 205526,
+      "sha256": "80b651913e31e962a29720188c4c94a3964976571e2faa23a0a9a2b5ca6eab3c"
+    },
+    {
+      "path": "viewer/assets/contents/66_CS19080417_retired_emperor_treatment.jpg",
+      "bytes": 247041,
+      "sha256": "d82fa29d24c885e6354a1700f3b0495ddfb6d9ea7e79f157000db54cb4ef7b53"
+    },
+    {
+      "path": "viewer/assets/contents/67_JT19080409_lecture.jpg",
+      "bytes": 348063,
+      "sha256": "fed41f3cd92e72da3a1258471ea3ac69e6daf9a88adbea981e607daf5df6719a"
+    },
+    {
+      "path": "viewer/assets/contents/68_JT19070720_abdication.jpg",
+      "bytes": 422252,
+      "sha256": "16542e5b324ea498e8d26212f65cb9c989c90b830fc170f9e4ce5868616c1af1"
+    },
+    {
+      "path": "viewer/assets/contents/69_HS19090916_palace_worker_cholera.jpg",
+      "bytes": 204927,
+      "sha256": "35da351c41760556b5ac092c0c1e4e79169fbf0858baccc030818d74a4e95c25"
+    },
+    {
+      "path": "viewer/assets/contents/70_CS19090916_yongsan_patient.jpg",
+      "bytes": 138094,
+      "sha256": "2d3f3791978060b7207c1843a30d22630f430dd35fe73e262c815af333c91780"
+    },
+    {
+      "path": "viewer/assets/contents/71_CS19090916_palace_cholera.jpg",
+      "bytes": 193398,
+      "sha256": "14d6e0d81db62f512cafd74c84b05ac16452e842ec41c595874690b95497e636"
+    },
+    {
+      "path": "viewer/assets/contents/72_DM19090917_palace_committee.jpg",
+      "bytes": 175324,
+      "sha256": "a1e1a24c38be87d3116b311072185e5289c88804b6aa5f44a14f3419f437499b"
+    },
+    {
+      "path": "viewer/assets/contents/73_DM19090918_ceremony_stopped.jpg",
+      "bytes": 157458,
+      "sha256": "19e1852db463bdc90e9981a928b388698411f3ded9bba0ca6366951fdfd99dde"
+    },
+    {
+      "path": "viewer/assets/contents/74_HS19090921_women_examined.jpg",
+      "bytes": 149198,
+      "sha256": "ba4ad2ddd6b3cb80540cebc8dd42d9dd5bdf7fc989c7de0dbd36598b4f9aefe2"
+    },
+    {
+      "path": "viewer/assets/contents/75_DM19090921_two_palaces.jpg",
+      "bytes": 150560,
+      "sha256": "4d8688d49c53bd5facd4b7ed6878fe5da1d667258fd5e4a346d035b3f164ba71"
+    },
+    {
+      "path": "viewer/assets/contents/76_HS19090926_daeanmun_clinic.jpg",
+      "bytes": 186296,
+      "sha256": "fdf0c2576a3313dd77c772ac131b4b5c294c018811ac87022226dcd7562f7401"
+    },
+    {
+      "path": "viewer/assets/contents/77_DM19090930_cost.jpg",
+      "bytes": 183716,
+      "sha256": "36ab76148af450b050b856b457cd8c9cd83a0a40f1f0d18077e672aba3c49013"
+    },
+    {
+      "path": "viewer/assets/contents/78_DM19090930_visit_ban.jpg",
+      "bytes": 199990,
+      "sha256": "a50b4db21108934f6b89858bff197dc87754ac3161e03534dacdc9c74957fd34"
+    },
+    {
+      "path": "viewer/assets/contents/79_HS19091006_flies_reward.jpg",
+      "bytes": 134444,
+      "sha256": "f453db6306846fce82ed43b62ba25db44fbb10352a572dcd3853576cbc168578"
+    },
+    {
+      "path": "viewer/assets/contents/80_HS19091006_cases_decline.jpg",
+      "bytes": 143475,
+      "sha256": "d806323bd8580438c599ff0a775cf7497f1164367ff6209c4ce9ffa53639df32"
+    },
+    {
+      "path": "viewer/assets/contents/81_HS19091009_fly_prize.jpg",
+      "bytes": 272997,
+      "sha256": "7745c4cb4d34fb5651b5ef22aeac0388957024136919032f79dfa78d9a52beb9"
+    },
+    {
+      "path": "viewer/assets/contents/82_HS19091009_worker_death.jpg",
+      "bytes": 157153,
+      "sha256": "f67fc0460a95e86bbdde0c447dba0ef5569995f78d6297c1f6fabaa2c746f555"
+    },
+    {
+      "path": "viewer/assets/contents/83_HS19090901_zoo_october.jpg",
+      "bytes": 75400,
+      "sha256": "af26618fd1ea72354114ab7b053e4572c7d7153da4159ccb2685e1a88dd593e7"
+    },
+    {
+      "path": "viewer/assets/contents/84_DM19091102_garden_open.jpg",
+      "bytes": 187445,
+      "sha256": "3f7a923d7ba7154276a962c27c166d143213e3da6d37b9cd05b1a8fd91052dd0"
+    },
+    {
+      "path": "viewer/assets/contents/85_HS19070706_nam_battalion_commander.jpg",
+      "bytes": 240191,
+      "sha256": "4c24d9aa91ca82222d9f051218177f5bb6e07fcc0c16f3ce450540111ce966ee"
+    },
+    {
+      "path": "viewer/assets/contents/86_HS19070722_nam_rumor_correction.jpg",
+      "bytes": 261253,
+      "sha256": "02cbb9d669d6c63afe52915622285932dfeaf169e7271a46f7ec5a4b1036e3c6"
+    },
+    {
+      "path": "viewer/assets/contents/87_DM19070802_army_disbandment_one_battalion.jpg",
+      "bytes": 352487,
+      "sha256": "abb5e9815b81ffbfef8ef32dee49ce45bec679d87d99871270b2863fa87a434f"
+    },
+    {
+      "path": "viewer/assets/contents/88_HS19070829_nam_aide_de_camp.jpg",
+      "bytes": 204055,
+      "sha256": "0e84b6457f40fb2b6c48c52cd41a99e7fcd28494519ed9cef06a49ad06212d02"
+    },
+    {
+      "path": "viewer/assets/contents/89_HS19081009_nam_critical.jpg",
+      "bytes": 244703,
+      "sha256": "92c64a0168a77c1fb03c1e997d75b3eb484d3762c2408ab021f4628fba095591"
+    },
+    {
+      "path": "viewer/assets/contents/90_HS19081017_nam_imperial_gift.jpg",
+      "bytes": 195714,
+      "sha256": "1c8204ffcb4f7e7ca931c506c175f8ac6503812113dc04d7c12c35c55b10b85f"
+    },
+    {
+      "path": "viewer/assets/contents/91_HS19081111_nam_death.jpg",
+      "bytes": 192710,
+      "sha256": "5a10df3df96ea9f16450785d885bf5250cdf12f6dba0f6d80e6e34fe2f89eb7a"
+    },
+    {
+      "path": "viewer/assets/contents/92_DM19081111_nam_obituary.jpg",
+      "bytes": 139595,
+      "sha256": "0d54cad183fd2d0a7fda252109bebcfa4a253b124eda50e25bc5e51dd61d8d5e"
+    },
+    {
+      "path": "viewer/assets/contents/93_HS19081112_nam_condolence_funeral.jpg",
+      "bytes": 381815,
+      "sha256": "58cd8d8d72e42045cdcab1e9b1fdbc48331dda64d261165f2c0f2638020e0579"
+    },
+    {
+      "path": "viewer/assets/contents/94_HS19090129_nam_monument.jpg",
+      "bytes": 191180,
+      "sha256": "0fd22c2579a6169a8846b6848a9f2061c2794ed7117d40b85c0e693933d8d50a"
+    },
+    {
+      "path": "viewer/assets/contents/95_DM19060704_kang_ito_demand.jpg",
+      "bytes": 171805,
+      "sha256": "15b58ddc2e5355b2c8305a200ceb22063aa4c37f830ea65c38fc1ee312b29ef1"
+    },
+    {
+      "path": "viewer/assets/contents/96_DM19060705_kang_edict_wife.jpg",
+      "bytes": 406539,
+      "sha256": "d9eb0c7528887631ecd53587f59ba2d8e2b9a28b1b932718ed73ca3511a2f2b7"
+    },
+    {
+      "path": "viewer/assets/contents/97_HS19070501_kang_release.jpg",
+      "bytes": 246998,
+      "sha256": "21c0dfc3c7206f71957ea774107349b9d002df1c002941236ebbbb4210437693"
+    },
+    {
+      "path": "viewer/assets/contents/98_HS19090709_kang_land_suit.jpg",
+      "bytes": 249069,
+      "sha256": "6bf389be081a88dbd0392ba2dd88ae257623481d230ded01f575f02e143f9c28"
+    },
+    {
+      "path": "viewer/assets/contents/99_HS19091019_kang_release_rumor.jpg",
+      "bytes": 203181,
+      "sha256": "de0964c8c432bb3b3825cf87f2c7d0ce872f8782123bae869da7d98b25c98657"
     },
     {
       "path": "viewer/assets/contents/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
@@ -4053,8 +4513,8 @@
     },
     {
       "path": "viewer/data/contents.json",
-      "bytes": 1251009,
-      "sha256": "5d7c4817c2b6777fd19df91bb846e1ee6a4a3aef32b78e31173c2543451c4768"
+      "bytes": 1402913,
+      "sha256": "184e3f008311afea8517e6563d5bdc9e8972fe2cf44d138f64de6ea0dd05ae83"
     },
     {
       "path": "viewer/data/dem_grid.json",
@@ -4133,8 +4593,8 @@
     },
     {
       "path": "viewer/data/reports.json",
-      "bytes": 264476,
-      "sha256": "c50addba8f830700bc60cb0d78ced04685ffd64b0b1ac0aebe17c77a6d914276"
+      "bytes": 442932,
+      "sha256": "e3d29bc5d41b0fb5f144f037c9207254901971d6b02ebd37bb98646efe447019"
     },
     {
       "path": "viewer/data/road_overlap_baseline.json",
@@ -4164,7 +4624,7 @@
     {
       "path": "viewer/index.html",
       "bytes": 41104,
-      "sha256": "09adcef52862787b353de15e5c1e4f5bc9f79966add56c4ccdc910c695d7e4e0"
+      "sha256": "6fe7f7fb4f18c0fd3fdab137bf40198d32ee13506b8480ff1887071e3b233845"
     },
     {
       "path": "viewer/js/app.js",

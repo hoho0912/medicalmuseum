@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.61",
-  "version": "1.0.61",
-  "generatedAt": "2026-12-23T14:35:53+09:00",
+  "editionCode": "DAU-3D-v1.0.62",
+  "version": "1.0.62",
+  "generatedAt": "2026-12-23T15:26:22+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
   "fileCount": 954,
-  "totalBytes": 303561042,
+  "totalBytes": 303591913,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 83497,
-      "sha256": "392df40ddb8064168fb8e17093aa9d7dcb4716c3275d3fd8dc89a535a1daf44e"
+      "bytes": 83910,
+      "sha256": "be6b103a21ff5e3ec694ad35cc82dcdc894c5c6ed138ba3b3d83e6994f328dff"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -4528,8 +4528,8 @@
     },
     {
       "path": "viewer/data/download_links.json",
-      "bytes": 84256,
-      "sha256": "c9fc39d4ad0fdd136bbd4ad35b9ffe9f5b67233ab03e537572f4418d555f0927"
+      "bytes": 114714,
+      "sha256": "4cb23de3e85d5d69a7555fc1dad762732dc16806057448314a66360ab2b7dbe7"
     },
     {
       "path": "viewer/data/excavation_zones.json",
@@ -4624,7 +4624,7 @@
     {
       "path": "viewer/index.html",
       "bytes": 41104,
-      "sha256": "6fe7f7fb4f18c0fd3fdab137bf40198d32ee13506b8480ff1887071e3b233845"
+      "sha256": "6a43547f7f748ed1bb3616e2a8ebb45534556bf497f9fbbfe6342426990fcf16"
     },
     {
       "path": "viewer/js/app.js",

@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.61판 (Edition 1.0.61 · Build 2026.12.23)",
-  "version": "1.0.61",
-  "editionCode": "DAU-3D-v1.0.61",
-  "releasedAt": "2026-12-23T14:35:53+09:00",
+  "edition": "제1.0.62판 (Edition 1.0.62 · Build 2026.12.23)",
+  "version": "1.0.62",
+  "editionCode": "DAU-3D-v1.0.62",
+  "releasedAt": "2026-12-23T15:26:22+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -50,6 +50,14 @@
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.62",
+      "edition": "제1.0.62판",
+      "date": "2026-12-23",
+      "highlights": [
+        "환자 사례 보고서 8편과 카사티 보고서의 근거 101건에 「원본 받기」 줄을 더함. 신문 전체 면·서울 선교회보·통감부문서와 실록의 글·논문 등 원본 111개를 구글 드라이브 「콘텐츠_원본」에 올리고 링크를 viewer/data/download_links.json에 적음. 원본 링크가 있는 자료 248건 → 349건"
+      ]
+    },
     {
       "version": "1.0.61",
       "edition": "제1.0.61판",
@@ -673,5 +681,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.61.json"
+  "fileManifest": "data/archive_files_v1.0.62.json"
 }

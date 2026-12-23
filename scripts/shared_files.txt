@@ -14,6 +14,7 @@ scripts/git_hooks/*
 scripts/realign_presets.py
 scripts/check_after_change.py
 scripts/blend_look.py
+scripts/archive_rounds.py
 scripts/blend_export.py
 scripts/model_swap.py
 scripts/check_glb_coplanar.py

@@ -16,6 +16,7 @@
   python3 scripts/model_swap.py rollback <시도 폴더>      # 원래 상태로 되돌림
   python3 scripts/model_swap.py accept <시도 폴더>        # 합격 기록·고친 직후 검사 확인 뒤 시도 닫기(합격 GLB는 재최적화하지 않음)
   python3 scripts/model_swap.py list
+rollback 과 accept 는 시도를 닫은 뒤 archive_rounds.py 로 끝난 회차의 사본을 외장 디스크 T31로 옮기고 원래 자리에 링크를 남긴다.
 """
 import argparse
 import datetime
@@ -368,6 +369,7 @@ def cmd_rollback(args):
     print(json.dumps({"rollback": "OK" if all(v != "다름" for v in result.values()) else "FAIL",
                       "files": result, "removedNewGlb": removed_glb}, ensure_ascii=False, indent=1))
     print("되돌린 뒤 할 일: python3 scripts/build_version_manifest.py (판 올림) 또는 --check-only")
+    _archive_rounds()
 
 
 def cmd_install(args):
@@ -709,6 +711,14 @@ def cmd_accept(args):
             ensure_ascii=False,
         )
     )
+    _archive_rounds()
+
+
+def _archive_rounds():
+    if SCRIPTS_DIR not in sys.path:
+        sys.path.insert(0, SCRIPTS_DIR)
+    import archive_rounds
+    archive_rounds.archive(ROOT)
 
 
 def cmd_list(_args):

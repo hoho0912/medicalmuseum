@@ -11,7 +11,6 @@ import {
   getSharedLoaderStats,
   isBuildingActiveInEra,
   loadBuildingModelsForIds,
-  preloadBuildingModels,
   setBuildingsWireframeVisible,
   updateBuildingsElevation,
 } from './buildings.js';
@@ -455,27 +454,42 @@ function ensureEraModelsLoaded(eraNum) {
 
   const p = (async () => {
     setEraLoadingPill(`${eraNum}기 3D 모델 불러오는 중...`);
+    // 받은 모델부터 장면에 세운다. 다 받을 때까지 기다리면 그동안 지도에 건물이 하나도 없다.
+    let attachedTotal = 0;
+    let lastAttachMs = 0;
+    let attachQueued = false;
+    const attachArrived = () => {
+      attachQueued = false;
+      if (!buildingsSys) return;
+      const attached = attachLoadedModelsToScene(buildingsSys, glbCache, getWorldY, missingIds);
+      if (!attached.length) return;
+      attachedTotal += attached.length;
+      _pnpOccSignature = '';
+      for (const bid of attached) {
+        const item = buildingsSys.itemById?.get(bid) || buildingsSys.meshItems.find((m) => m.b.id === bid);
+        if (item?.turretNode) {
+          item.turretNode.visible = eastTurretVisible();
+        }
+      }
+      if (state.era === eraNum) updateEraVisibility();
+      if (state.selectedId && attached.includes(state.selectedId)) {
+        syncHighlightBox();
+      }
+    };
     await loadBuildingModelsForIds(modelsManifest, missingIds, glbCache, (done, total) => {
       if (state.era === eraNum && total > 0) {
         setEraLoadingPill(`${eraNum}기 3D 모델 불러오는 중 (${done}/${total})`);
+        const now = performance.now();
+        if (!attachQueued && now - lastAttachMs > 400) {
+          lastAttachMs = now;
+          attachQueued = true;
+          setTimeout(attachArrived, 0);
+        }
       }
     });
-    let attached = [];
-    if (buildingsSys) {
-      attached = attachLoadedModelsToScene(buildingsSys, glbCache, getWorldY, missingIds);
-      if (attached.length > 0) {
-        _pnpOccSignature = '';
-        for (const bid of attached) {
-          const item = buildingsSys.itemById?.get(bid) || buildingsSys.meshItems.find((m) => m.b.id === bid);
-          if (item?.turretNode) {
-            item.turretNode.visible = eastTurretVisible();
-          }
-        }
-        if (state.selectedId && attached.includes(state.selectedId)) {
-          syncHighlightBox();
-        }
-      }
-    }
+    attachArrived();
+    if (attachedTotal > 0 && state.era !== eraNum) updateEraVisibility();
+    const attached = { length: attachedTotal };
     syncGlbLoadWarningUI();
     return attached.length;
   })().finally(() => {
@@ -6093,10 +6107,21 @@ function wireUI(mats) {
   explorer?.wire();
 }
 
+// index.html 머리에서 먼저 받기 시작한 요청이 있으면 그것을 이어받는다
+function earlyFetch(url) {
+  const key = url.startsWith('./') ? url : `./${url}`;
+  const early = window.__early?.[key];
+  if (early) {
+    delete window.__early[key];
+    return early;
+  }
+  return fetch(url, { cache: 'no-cache' });
+}
+
 async function fetchCoreJson(url) {
   let resp;
   try {
-    resp = await fetch(url, { cache: 'no-cache' });
+    resp = await earlyFetch(url);
   } catch (err) {
     throw new Error(`${url} (${err?.message || '네트워크 요청 실패'})`);
   }
@@ -6113,22 +6138,22 @@ async function init() {
     fetchCoreJson('./data/buildings.json'),
     fetchCoreJson('./data/vectors.json'),
     fetchCoreJson('./data/photo_presets.json'),
-    fetch('./assets/models/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { models: {} })).catch(() => ({ models: {} })),
-    fetch('./data/landmarks_3d.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/archive_version.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/map_calibration_metrics.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/excavation_zones.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/madeungsan_1906_legend.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/contents.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/inscriptions.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/reports.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/download_links.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/clock_visibility_1908.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./assets/models/manifest.json').then((r) => (r.ok ? r.json() : { models: {} })).catch(() => ({ models: {} })),
+    earlyFetch('./data/landmarks_3d.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/archive_version.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/map_calibration_metrics.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/excavation_zones.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/madeungsan_1906_legend.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/contents.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/inscriptions.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/reports.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/download_links.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/clock_visibility_1908.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   demData = demRes;
   let loadedPeriods = false;
   try {
-    const tpResp = await fetch('./data/terrain_periods.json', { cache: 'no-cache' });
+    const tpResp = await earlyFetch('./data/terrain_periods.json');
     if (tpResp.ok) {
       const tp = await tpResp.json();
       if (Array.isArray(tp.rows) && tp.rows.length > 0 && (!tp.nx || tp.nx === demData.nx) && (!tp.nz || tp.nz === demData.nz)) {
@@ -6139,7 +6164,7 @@ async function init() {
           let resolvedCells = null;
           if (typeof row.cells === 'string') {
             const relPath = row.cells.startsWith('./') ? row.cells : `./${row.cells}`;
-            const rResp = await fetch(relPath, { cache: 'no-cache' });
+            const rResp = await earlyFetch(relPath);
             if (!rResp.ok) throw new Error(`terrain row file failed: ${relPath}`);
             const rData = await rResp.json();
             if (Array.isArray(rData.heights) && rData.heights.length === demData.heights.length && rData.nx === demData.nx && rData.nz === demData.nz) {
@@ -6200,7 +6225,7 @@ async function init() {
       console.warn('옛 땅 높이 덧자료를 읽지 못했습니다', err);
     }
     try {
-      const nowResp = await fetch('./data/terrain_now_2023.json', { cache: 'no-cache' });
+      const nowResp = await earlyFetch('./data/terrain_now_2023.json');
       if (nowResp.ok) {
         const tn = await nowResp.json();
         if (tn.nx === demData.nx && tn.nz === demData.nz && Array.isArray(tn.heights) && tn.heights.length === demData.heights.length) {
@@ -6227,6 +6252,16 @@ async function init() {
   contentsData = conRes;
   inscriptionsData = inscRes;
   reportsData = rptRes;
+  // 주소에 시대가 적혀 있으면 그 시대로 시작한다(#era=5). 처음 시대의 모델과 바탕 지도는 화면을 짓는 동안 함께 받는다.
+  const hashEra = Number(new URLSearchParams(location.hash.replace(/^#/, '')).get('era') ?? NaN);
+  const startEra = Number.isInteger(hashEra) && hashEra >= 0 && hashEra <= 7 ? hashEra : INITIAL_ERA;
+  if (startEra !== INITIAL_ERA) {
+    state.era = startEra;
+    state.mapLayer = defaultMapForEra(startEra);
+  }
+  glbCache = new Map();
+  void ensureEraModelsLoaded(startEra);
+  loadMapTex(state.mapLayer);
   const buildingMap = new Map(buildingsData.map((b) => [b.id, b]));
   explorer = createExplorer({
     state,
@@ -6269,6 +6304,7 @@ async function init() {
     },
     onLayout: () => layoutPhotoStageBox(),
     mapMetrics: () => mapCalibMetrics,
+    toast,
     setMapLayer: (key) => { state.savedMapBeforePhoto = null; setMapLayer(key); },
     flyHome: () => flyCamera(new THREE.Vector3(-195, 190, 235), new THREE.Vector3(35, 52, -25), 38, 700),
   });
@@ -6288,13 +6324,8 @@ async function init() {
       if (pv) pv.textContent = `${edPrefix} · ${String(archiveVersionData.releasedAt || '').slice(0, 16).replace('T', ' ')}`;
     }
   }
-  const initialEra = state.era ?? INITIAL_ERA;
-  const initialEraIds = new Set(
-    buildingsData.filter((b) => b.eras.includes(initialEra)).map((b) => b.id)
-  );
-  glbCache = await preloadBuildingModels(modelsManifest, (done, total) => {
-    setLoadingStatus(`${initialEra}기 3D 건축 모델 불러오는 중... (${done} / ${total}종)`);
-  }, initialEraIds);
+  // 건물 모델은 화면을 띄운 뒤에도 이어서 받는다(ensureEraModelsLoaded 가 받은 것부터 세운다).
+  // 목록·검색·보고서는 모델을 기다리지 않고 바로 쓸 수 있다.
 
   const container = document.getElementById('webgl-container');
   scene = new THREE.Scene();
@@ -6553,12 +6584,14 @@ async function init() {
     syncPnpStageLayout();
   });
 
-  setEra(INITIAL_ERA);
+  setEra(startEra);
   syncGlbLoadWarningUI();
   syncPnpToolbarUi();
   syncPhotoControlState();
   void loadUserPresets();
   hideLoadingOverlay();
+  // 주소에 적힌 시대와 항목이 있으면 그 화면을 연다
+  explorer?.applyAddress();
 
   window.__APP__ = {
     state, setEra, setEraSubYear, setMapLayer, loadMapTex, evictOldestMapTex, formatMapCalibMeta, formatMapFallbackHint, syncMapLayerSelectLabels, syncMapEraHint, loadedMaps, MAX_CACHED_MAPS,

@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.63",
-  "version": "1.0.63",
-  "generatedAt": "2026-12-23T16:04:42+09:00",
+  "editionCode": "DAU-3D-v1.0.64",
+  "version": "1.0.64",
+  "generatedAt": "2026-12-23T21:30:39+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 954,
-  "totalBytes": 303600700,
+  "fileCount": 955,
+  "totalBytes": 303649246,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -132,6 +132,11 @@
       "sha256": "03756c12120fc53d7623fdc3fa31c62aa483315b527f5aa5b1e25c89557fad22"
     },
     {
+      "path": "scripts/archive_rounds.py",
+      "bytes": 9682,
+      "sha256": "2d02ea38c4c041c3e4c33ab027628968030fe2150133a2a0b6d922be59b83b25"
+    },
+    {
       "path": "scripts/auto_matcher.py",
       "bytes": 64666,
       "sha256": "cabc8531ee4d073d98c0533b78e2470cbde1a0bcdb0deb27dc1b83ffac572eb6"
@@ -143,8 +148,8 @@
     },
     {
       "path": "scripts/blend_look.py",
-      "bytes": 9874,
-      "sha256": "3d9ecc8cf193598c8d726c9f63fb84a17b001ffe5b251cf8f0461b26a256652d"
+      "bytes": 10558,
+      "sha256": "5ddb336c26804e425fd07b13b8220f701b3e0ca08ec15f5e8a76d397378459c5"
     },
     {
       "path": "scripts/build_catalog_and_presets.py",
@@ -203,8 +208,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 84505,
-      "sha256": "00472d93dde273af41591b76622a3d68201cb1c6414235215795d3385241fe42"
+      "bytes": 85590,
+      "sha256": "941c307a448e43fdb93569d3dba8f2ad41c9dfdb966a04e82dc9291b4771eb02"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -303,8 +308,8 @@
     },
     {
       "path": "scripts/model_swap.py",
-      "bytes": 33169,
-      "sha256": "7732ce6c5122cafcf798c52fa16f6393056dbf2685617021c7e1f2455caf3037"
+      "bytes": 33539,
+      "sha256": "5abc16834c54a3d78e1eb8cf2a46481a3c509ced2b448ab47026ccafe455a5ae"
     },
     {
       "path": "scripts/optimize_non_context_glbs.py",
@@ -373,8 +378,8 @@
     },
     {
       "path": "scripts/shared_files.txt",
-      "bytes": 806,
-      "sha256": "49abe27323dba4b06ce5942fac7e1e94304304adafa7fb87e92a9fd26b1a0064"
+      "bytes": 832,
+      "sha256": "f2565a20466d661221403ce207d4728aeff7494208c237dce917cd9496c41800"
     },
     {
       "path": "scripts/sync_landmarks_3d.py",
@@ -4623,13 +4628,13 @@
     },
     {
       "path": "viewer/index.html",
-      "bytes": 41937,
-      "sha256": "a95dc90bcbbc8e977fbeab704a1663db93f39a890e32f15258894edfd2262da7"
+      "bytes": 46699,
+      "sha256": "9a6d1873eb672c6bbec8af8cca895b3e0c07beb091d29056334dbe6f9118f1f0"
     },
     {
       "path": "viewer/js/app.js",
-      "bytes": 295709,
-      "sha256": "52460da89aac35a5b8f5127e22ec54731452ed20859aa564041b6f295581e2e4"
+      "bytes": 296964,
+      "sha256": "492a947a3d10001c5d8fdd0589bac5005b4c8482711cd61983bd85d8cb6042d0"
     },
     {
       "path": "viewer/js/buildings.js",
@@ -4648,8 +4653,8 @@
     },
     {
       "path": "viewer/js/explore.js",
-      "bytes": 54183,
-      "sha256": "e0627a5daa00afb1ef9bb11d6fe02fa7a7262ff984416060e666f02387a20889"
+      "bytes": 66332,
+      "sha256": "062d9673fc1f3913e10f5dcea4f63bea76b93809649fd42fa528184d6420ff38"
     },
     {
       "path": "viewer/js/madeungsan_overlay.js",
@@ -4683,8 +4688,8 @@
     },
     {
       "path": "viewer/style.css",
-      "bytes": 69202,
-      "sha256": "59891cd98d0a85f14551b7b9dd491f37678285f70e12f0d997bf7567b7e9d10a"
+      "bytes": 87735,
+      "sha256": "361a793b611b2b527b256a49cd2a01b1a049091a0abb30b1d7fa8505a14f9cb8"
     },
     {
       "path": "viewer/vendor/three/LICENSE",

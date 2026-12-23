@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.63판 · v1.0.63)</title>
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.64판 · v1.0.64)</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=1.0.63" />
+  <link rel="stylesheet" href="./style.css?v=1.0.64" />
   <style>
     .era-sub-bar {
       position: fixed;
@@ -43,6 +43,19 @@
       padding-left: 4px;
     }
   </style>
+  <!-- 큰 자료는 app.js와 three.js가 오기 전에 받기 시작한다. js/app.js 의 earlyFetch 가 이어받는다. 목록은 app.js init 의 fetch 목록과 같아야 한다. -->
+  <script>
+    window.__early = {};
+    for (const u of ['./data/dem_grid.json', './data/buildings.json', './data/vectors.json', './data/photo_presets.json',
+      './assets/models/manifest.json', './data/landmarks_3d.json', './data/archive_version.json', './data/map_calibration_metrics.json',
+      './data/excavation_zones.json', './data/madeungsan_1906_legend.json', './data/contents.json', './data/inscriptions.json',
+      './data/reports.json', './data/download_links.json', './data/clock_visibility_1908.json',
+      './data/terrain_periods.json', './data/terrain_now_2023.json']) {
+      const p = fetch(u, { cache: 'no-cache' });
+      p.catch(() => {});
+      window.__early[u] = p;
+    }
+  </script>
   <script type="importmap">
     {
       "imports": {
@@ -51,6 +64,24 @@
       }
     }
   </script>
+  <!-- app.js 가 불러오는 모듈을 한꺼번에 받는다(차례로 받으면 게시 주소에서 1초쯤 더 걸린다) -->
+  <link rel="modulepreload" href="./vendor/three/build/three.module.js" />
+  <link rel="modulepreload" href="./vendor/three/build/three.core.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/renderers/CSS2DRenderer.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/environments/RoomEnvironment.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/loaders/GLTFLoader.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/loaders/DRACOLoader.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="./vendor/three/examples/jsm/utils/SkeletonUtils.js" />
+  <link rel="modulepreload" href="./js/buildings.js" />
+  <link rel="modulepreload" href="./js/materials.js" />
+  <link rel="modulepreload" href="./js/pnp_solver.js" />
+  <link rel="modulepreload" href="./js/excavation.js" />
+  <link rel="modulepreload" href="./js/madeungsan_overlay.js" />
+  <link rel="modulepreload" href="./js/clock_visibility.js" />
+  <link rel="modulepreload" href="./js/explore.js" />
+  <link rel="modulepreload" href="./js/viewpoint.js" />
 </head>
 <body>
   <!-- 3D Canvas & Photo Calibration Overlay Stack -->
@@ -82,40 +113,40 @@
       <span class="brand-home">처음 화면</span>
     </button>
     <div class="top-search" role="search">
-      <input type="search" id="inp-bldg-search" autocomplete="off" placeholder="건물·이야기·표기·옛 사진 검색" aria-label="건물, 이야기와 기록, 표기·인장, 옛 사진, 발굴조사 검색" />
+      <input type="search" id="inp-bldg-search" autocomplete="off" placeholder="건물·이야기·옛 사진 검색 ( / )" title="글자 칸 밖에서 / 를 누르면 이 칸으로 옵니다" aria-label="건물, 이야기와 기록, 표기·인장, 옛 사진, 발굴조사 검색" />
       <button type="button" class="tool-btn" id="btn-open-list" aria-expanded="false">목록</button>
     </div>
 
     <div class="era-bar" role="tablist" aria-label="시대 선택">
-      <button class="era-btn" data-era="0">
+      <button class="era-btn" title="0기 · ~1907 대한의원 이전" data-era="0">
         <span class="era-year">0기 · ~1907</span>
         <span class="era-label">대한의원 이전</span>
       </button>
-      <button class="era-btn active" data-era="1">
+      <button class="era-btn active" title="1기 · 1908–1910 대한의원" data-era="1">
         <span class="era-year">1기 · 1908–1910</span>
         <span class="era-label">대한의원</span>
       </button>
-      <button class="era-btn" data-era="2">
+      <button class="era-btn" title="2기 · 1910–1925 조선총독부의원 · 경성의학전문학교" data-era="2">
         <span class="era-year">2기 · 1910–1925</span>
         <span class="era-label">조선총독부의원 · 경성의학전문학교</span>
       </button>
-      <button class="era-btn" data-era="3">
+      <button class="era-btn" title="3기 · 1926–1945 경성제대 의학부 · 부속의원" data-era="3">
         <span class="era-year">3기 · 1926–1945</span>
         <span class="era-label">경성제대 의학부 · 부속의원</span>
       </button>
-      <button class="era-btn" data-era="4">
+      <button class="era-btn" title="4기 · 1946–1967 서울대 의대 부속병원" data-era="4">
         <span class="era-year">4기 · 1946–1967</span>
         <span class="era-label">서울대 의대 부속병원</span>
       </button>
-      <button class="era-btn" data-era="5">
+      <button class="era-btn" title="5기 · 1968–1977 새 본관 공사" data-era="5">
         <span class="era-year">5기 · 1968–1977</span>
         <span class="era-label">새 본관 공사</span>
       </button>
-      <button class="era-btn" data-era="6">
+      <button class="era-btn" title="6기 · 1978–2001 서울대병원 현대화" data-era="6">
         <span class="era-year">6기 · 1978–2001</span>
         <span class="era-label">서울대병원 현대화</span>
       </button>
-      <button class="era-btn" data-era="7">
+      <button class="era-btn" title="7기 · 2002–현재 현재 캠퍼스" data-era="7">
         <span class="era-year">7기 · 2002–현재</span>
         <span class="era-label">현재 캠퍼스</span>
       </button>
@@ -225,6 +256,15 @@
         </div>
         <span class="pill" id="bldg-count-pill">0동</span>
       </div>
+      <div class="list-tools hidden" id="list-tools">
+        <select id="sel-list-sort" aria-label="목록 차례">
+          <option value="default">기본 차례</option>
+          <option value="old">오래된 것부터</option>
+          <option value="new">최근 것부터</option>
+          <option value="name">이름 차례</option>
+        </select>
+        <button type="button" class="chip-btn" id="btn-list-csv" title="지금 목록에 나온 것을 모두 표 파일(CSV)로 받습니다. 엑셀에서 열립니다">목록 받기 (CSV)</button>
+      </div>
       <div id="pane-idx-all" class="idx-pane">
         <div id="all-list" class="scroll-list"></div>
       </div>
@@ -322,6 +362,7 @@
         <button type="button" class="back-btn hidden" id="btn-detail-back" title="바로 앞에 보던 것으로 돌아갑니다">← 뒤로</button>
         <h2 id="insp-title-heading">건물</h2>
         <span class="pill" id="insp-badge">미선택</span>
+        <button type="button" class="chip-btn copy-link-btn" id="btn-copy-link" title="지금 보는 것을 바로 여는 주소를 복사합니다">주소 복사</button>
         <button type="button" class="panel-close" data-close-drawer aria-label="상세 닫기">✕</button>
       </div>
       <button type="button" class="rpt-return hidden" id="btn-return-report"><span>← 보고서로 돌아가기</span><strong></strong></button>
@@ -359,11 +400,6 @@
           </optgroup>
         </select>
       </div>
-      <details class="more" id="map-usage-wrap" open>
-        <summary>시대별로 쓴 지도</summary>
-        <div id="map-usage" class="map-usage"></div>
-        <p class="pnp-range-note">0～2기의 기본 지도는 병원·창경궁 구역 부분도여서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았습니다(3기 기본 지도 1937 경성지형도는 전체 구역을 덮습니다). 그래서 바깥 지도가 여러 시대에 같이 쓰입니다. 줄을 누르면 그 지도로 바뀝니다.</p>
-      </details>
       <div class="sub-head">지도에 보일 것</div>
       <div class="toggle-grid">
         <label class="chk"><input type="checkbox" id="chk-labels" checked /><span>건물·도로 이름</span></label>
@@ -385,6 +421,11 @@
         <div id="madeungsan-legend-grid" class="madeungsan-legend-grid"></div>
       </div>
 
+      <details class="more" id="map-usage-wrap">
+        <summary>시대별로 쓴 지도</summary>
+        <div id="map-usage" class="map-usage"></div>
+        <p class="pnp-range-note">0～2기의 기본 지도는 병원·창경궁 구역 부분도여서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았습니다(3기 기본 지도 1937 경성지형도는 전체 구역을 덮습니다). 그래서 바깥 지도가 여러 시대에 같이 쓰입니다. 줄을 누르면 그 지도로 바뀝니다.</p>
+      </details>
       <details class="more">
         <summary>이름표 색 안내</summary>
       <div id="label-color-legend" class="label-legend" aria-label="건물·도로 이름표 색 기준">
@@ -548,7 +589,15 @@
         <li>땅을 두 번 누르기: 그곳을 가운데로</li>
         <li>건물이나 이름표 누르기: 상세 보기</li>
       </ul>
-      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.63판</div>
+      <div class="sub-head">찾고 나누는 법</div>
+      <ul class="help-list">
+        <li>/ : 검색 칸으로 가기 · Esc : 열어 둔 창 닫기</li>
+        <li>목록의 「차례」: 오래된 것부터·최근 것부터·이름 차례로 다시 놓기</li>
+        <li>목록의 「목록 받기 (CSV)」: 지금 목록을 표 파일로 받기(엑셀에서 열림, 줄마다 이 사이트의 주소가 들어 있음)</li>
+        <li>「주소 복사」: 지금 보는 보고서·자료·건물·옛 사진을 바로 여는 주소. 받은 사람이 열면 같은 화면이 나옵니다</li>
+        <li>크게 띄운 그림을 누르면 원래 크기로 바뀌고, 그림 밖을 누르면 닫힙니다</li>
+      </ul>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.64판</div>
     </section>
   </aside>
 
@@ -626,6 +675,10 @@
           <h2 class="rpt-title" id="rpt-title"></h2>
           <div class="rpt-meta" id="rpt-meta"></div>
         </div>
+        <div class="rpt-head-tools">
+          <button type="button" class="chip-btn" id="btn-rpt-copy-link" title="이 보고서를 바로 여는 주소를 복사합니다">주소 복사</button>
+          <button type="button" class="chip-btn" id="btn-rpt-print" title="지금 보는 구획을 인쇄하거나 PDF로 저장합니다">인쇄·PDF</button>
+        </div>
         <button type="button" class="panel-close rpt-close" id="btn-rpt-close" aria-label="보고서 닫기">✕</button>
       </div>
       <div class="rpt-tabs" role="tablist" aria-label="보고서 보기 구획">
@@ -652,10 +705,10 @@
       </div>
     </div>
   </div>
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="그림 크게 보기"><img id="lightbox-img" alt="" /></div>
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="그림 크게 보기"><img id="lightbox-img" alt="" /><div class="lightbox-hint" id="lightbox-hint">그림을 누르면 원래 크기 · 그림 밖을 누르거나 Esc 로 닫기</div></div>
 
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=1.0.63"></script>
+  <script type="module" src="./js/app.js?v=1.0.64"></script>
 </body>
 </html>

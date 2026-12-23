@@ -12,6 +12,7 @@
   python3 scripts/blend_look.py restore <모델 id>    # 고치기 전 원본으로 되돌림
 
 before 는 이미 있으면 덮어쓰지 않는다. 새로 고치기를 시작할 때만 --new 를 붙인다.
+앞 회차는 archive_rounds.py 가 외장 디스크 T31로 옮기고 원래 자리에 링크를 남긴다. 시도가 닫혀 이미 옮겨진 회차 뒤에는 --new 없이 before 를 돌려도 새 회차로 시작한다.
 """
 import argparse
 import datetime
@@ -21,6 +22,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+import archive_rounds
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MASTER = os.path.join(BASE, "blender/master_models.json")
@@ -155,14 +158,19 @@ def main():
     bdir, adir = os.path.join(d, "before"), os.path.join(d, "after")
     copy = os.path.join(bdir, "원본.blend")
     if a.cmd == "before":
-        if os.path.exists(copy):
-            if not a.new:
+        if os.path.lexists(d) and (os.path.islink(d) or os.path.exists(copy)):
+            if not a.new and not os.path.islink(d):
                 sys.exit(f"이미 있다: {bdir}. 이어서 고치는 중이면 그대로 쓰고, 새로 시작하면 --new 를 붙인다.")
-            shutil.move(d, d + "_" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+            os.rename(d, d + "_" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
         shoot(blend, bdir)
         shutil.copy2(blend, copy)
         print(f"저장함: {bdir}\n먼저 열 그림: " + ", ".join(v + ".png" for v in VIEWS))
+        archive_rounds.archive(BASE)
         return
+    if os.path.islink(d) and not os.path.exists(d):
+        sys.exit(f"이 회차는 끝나서 T31로 옮겨졌고 지금 T31이 연결되지 않았다: {os.readlink(d)}")
+    if os.path.islink(d) and a.cmd == "after":
+        sys.exit("이 회차는 끝나서 T31로 옮겨졌다. 새로 고치려면 before 를 먼저 돌린다.")
     if not os.path.exists(copy):
         sys.exit("고치기 전 저장이 없다. 고치기 전에 before 를 먼저 돌린다.")
     if a.cmd == "restore":

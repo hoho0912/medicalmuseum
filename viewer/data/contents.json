@@ -3,10 +3,10 @@
   "file": "contents/manifest_combined.json",
   "collectionVersion": "2.0.0",
   "updatedAt": "2026-12-23",
-  "sha256": "02324afb6aa1e7009c39cd0aeedbb216d32f814e21f4be998a58249de03635fc",
-  "itemsSha256": "11c44cb69b25553ed459e28ca6b3592807ed8308df16a3d569a67e67fb1dcb70"
+  "sha256": "c9dc21d5ef6a2fcd51a233ba6377ceab6a9ff28570dbe4f631e23abae5d7afee",
+  "itemsSha256": "30a4a294d47814eb41713254c15457f78611a941bfe71b9881785a65bd4c76c1"
  },
- "count": 532,
+ "count": 549,
  "items": [
   {
    "no": 1,
@@ -3356,9 +3356,9 @@
    "id": "jp_media_artifact_utokyo_daehan_ume_report",
    "category": "media_visual_audio",
    "reality": "real",
-   "title": "도쿄대학 문서관 소장 대한의원 발송 우메 겐지로 박사 용태 보고 원본 문서",
-   "original": "大韓醫院ヨリ入院中ノ梅博士容體報告ノ件 — 隆熙4年8月22~23日 大韓醫院公文書・大韓醫院之印・内科容態書",
-   "date": "1910-08-22~1910-08-23 작성 (융희 4년 8월 22~23일 · 도쿄제대 접수 메이지 43년 8월 29일)",
+   "title": "도쿄대학 문서관 소장 대한의원 발송 우메 겐지로 박사 용태 보고 원본 문서 전체",
+   "original": "大韓醫院ヨリ入院中ノ梅博士容體報告ノ件 — 隆熙4年8月22~24日 大韓醫院公文書 2通・大韓醫院之印・8月11~23日 内科容態書 全7面",
+   "date": "1910-08-22~1910-08-24 작성 (융희 4년 8월 22~24일 · 도쿄제대 1차 8월 27일·2차 8월 29일 접수 · 8월 11~23일 임상 경과 수록)",
    "eras": [
     1
    ],
@@ -3368,17 +3368,26 @@
     "daehan_main",
     "iso_1908"
    ],
-   "summary": "도쿄대학 문서관이 소장한 특정역사공문서(참조코드 S0003/30/0087, 『관청왕복 메이지 43년』 편철, 총 7면)로, 한국정부 법전조사국 고문으로 서울에 체류하다 1910년 8월 11일 대한의원에 입원해 장티푸스로 투병하던 도쿄제국대학 법과대학 교수 우메 겐지로(梅謙次郎, 1860~1910)의 임상 경과를 대한의원이 도쿄제국대학 총장 하마오 아라타(濱尾新)에게 공식 보고한 원본 공문서이다. 한일병합조약 조인(8월 22일)과 공포(8월 29일) 사이의 며칠 동안 작성·접수된 이 문서는 대한제국 연호 '융희(隆熙) 4년'과 붉은 인쇄 괘지 '大韓醫院' 전용 용지, 그리고 '大韓醫院之印' 주인(朱印) 관인이 실물로 남아 있는 대한의원 말기의 1차 물증이다. 첨부 용태서(제2~7면)에는 8월 11일 오후 8시 입원부터 8월 15일 세균검사 양성 장티푸스 확진, 8월 22~23일 기면 상태와 식염수 주입·체온·맥박·호흡·우유 섭취량 등 당대 대한의원 내과의 실제 임상 기록 방식이 상세히 남아 있다.",
-   "excerpt": "좌면 공문 원문: 「大醫發第三七七號」(외곽 「東京帝國大學 坤第三八〇號」) / 「梅博士容態通報 / 隆熙四年八月廿三日 大韓醫院 [朱印: 大韓醫院之印] / 東京帝國大學總長濱尾新殿 / 當院入院中ノ梅博士容態書別紙ノ通及御報告候也」(우메 박사 용태 통보 / 융희 4년 8월 23일 대한의원 [관인: 대한의원지인] / 도쿄제국대학 총장 하마오 아라타 귀하 / 본원 입원 중인 우메 박사 용태서를 별지와 같이 보고합니다.) · 우면 임상 기록 발췌: 「八月廿二日 今日ノ体温ハ最低三十七度五分最高三十八度八分、脈搏百廿乃至百卌性質甚ダ悪シ、食塩注入ヲ行フ… 隆熙四年八月二十二日 大韓醫院内科」(8월 22일 금일 체온 최저 37.5도 최고 38.8도, 맥박 120~140 성질 매우 불량, 식염수 주입 실시… 융희 4년 8월 22일 대한의원 내과).",
-   "look": "도쿄대학 문서관 디지털 아카이브 7면 중 제5면의 사진이다. 두꺼운 흑색 제본 책자 양면 펼침으로 좌측 가장자리 묶음 구멍 부위에 그을린 자국이 보이며, 양면 모두 주홍색 괘선과 판심 하단 '大韓醫院' 문자가 인쇄된 전용 용지이다. 우면에는 8월 22일 체온·맥박·호흡·우유 음량·요량·대변 횟수를 기록한 '大韓醫院内科' 서명 임상 용태서가, 좌면에는 대한의원 발신번호 '大醫發第三七七號'(우측 여백 도쿄제국대학 접수번호 '東京帝國大學 坤第三八〇號') 문서번호, '梅博士容態通報', '隆熙四年八月廿三日 大韓醫院', '東京帝國大學總長濱尾新殿' 묵서 본문과 함께 '大韓醫院' 글자 위에 전서체 주홍색 정방형 관인 '大韓醫院之印'이 선명하게 날인되어 있다. 좌면 상단 여백에는 '供閲'·'書記官'·'總長(濱尾)'·'法科大學長' 회람 도장이, 우측 가장자리에는 '明治四十三年八月廿九日' 접수 표시가 확인된다.",
-   "source": "大韓醫院ヨリ入院中ノ梅博士容體報告ノ件 (参照コード: S0003/30/0087, 官庁往復 明治四十三年)",
+   "summary": "도쿄대학 문서관이 소장한 특정역사공문서(참조코드 S0003/30/0087, 『관청왕복 메이지 43년』 제179~184丁, 총 7면)로, 한국정부 법전조사국 고문으로 서울에 체류하다 1910년 8월 11일 대한의원에 입원해 장티푸스로 투병하던 도쿄제국대학 법과대학 교수 우메 겐지로(梅謙次郎, 1860~1910)의 임상 경과를 대한의원이 도쿄제국대학 총장 하마오 아라타(濱尾新)에게 두 차례 공식 보고한 공문서 묶음 전체이다. 이 1건 안에는 융희 4년 8월 23일 발송된 1차 공문(발신번호 大醫院發第二三五號, 도쿄제대 8월 27일 坤第三七八號 접수, 추신에 법과대학장 공람 요청)과 8월 11일 입원부터 8월 22일까지의 일자별 내과 용태서(8월 13일 장미진, 14일 발포고 첩용, 15일 세균검사 양성 장티푸스 확진, 19·20·22일 식염수 주입, 22일 기면 상태 기록 및 大韓醫院内科 서명), 그리고 다음 날인 8월 24일 발송된 2차 공문(발신번호 大醫院發第三七七號, 도쿄제대 8월 29일 坤第三八〇號 접수, 大韓醫院之印 전서체 주인 날인)과 8월 23일 당일 용태서가 연속 편철되어 있다. 6장 전체가 주홍색 괘선과 판심 하단 「大韓醫院」이 인쇄된 전용 용지이며, 한일병합조약 조인(8월 22일)과 공포(8월 29일) 사이까지 대한제국 연호 융희 4년과 대한의원 전용 서식·관인이 실무에 쓰였음을 보여 준다.",
+   "excerpt": "1차 공문(제1면 좌면·179丁): 「大醫院發第二三五號」(외곽 「東京帝國大學 坤第三七八號」·「明治四十三年八月廿七日」) / 「隆熙四年八月二十三日 大韓醫院 / 東京帝國大學総長濱尾新殿 / 當院入院中ノ梅博士病状書別紙ノ通リ及御報告候也 / 追而本文ハ法科大學長ヘ供覽（尓后モ同様）相成度申添候也」 · 1차 용태서(제2~5면 우면·180~182丁): 8월 11일 「明治四十三年八月十一日午後八時入院… 午後九時検温三十九度五分脉搏百呼吸二十二ニシテ牛乳四〇〇、〇摂取シ安眠セリ」, 8월 15일 「本日細菌的検査陽性ニヨリ腸チフスト診定ス」, 8월 22일 「今日ノ体温ハ最低三十七度五分最高三十八度八分脉搏百二十乃至百四十性質甚タ悪シ、食塩注入ヲ行フ… 隆熙四年八月二十二日 大韓醫院内科」 · 2차 공문(제5면 좌면·183丁): 「大醫院發第三七七號」(외곽 「東京帝國大學 坤第三八〇號」·「明治四十三年八月廿九日」) / 「梅博士容態通報 / 隆熙四年八月廿四日 大韓醫院 [朱印: 大韓醫院之印] / 東京帝國大學総長濱尾新殿 / 當院入院中ノ梅博士容態書別紙之通及通報候也」 · 2차 용태서(제6~7면·184丁): 「本日ハ絶ヘス嗜眠状態ニ在リ時トシテ醒覺スルコトアルモ数分間ヲ出デス / 脉搏 最高一三六 最低一二〇 / 体温 三八、八〜三七、五 / 呼吸 四〇〜二八 / 食量 牛乳一二〇〇、〇 / 尿量 一七〇〇、〇 / 便通 ナシ / 隆熙四[소손]八月二十三日 大韓醫院内科」.",
+   "look": "도쿄대학 문서관 소장 『관청왕복 메이지 43년』 제179~184丁 양면 펼침 7면 전체의 컬러 사진이다. 두꺼운 흑색 제본 책자 좌측 묶음 구멍 부위에 그을려 뚫린 자국이 7면 모두에 관통해 일부 글자가 소손되었으며, 6장 전체가 주홍색 괘선과 판심 하단 「大韓醫院」 문자가 인쇄된 대한의원 전용 용지이다. 제1면 좌면(179丁)에는 1차 공문(대한의원 발신 스탬프 「大醫院發第二三五號」, 도쿄제대 접수 「坤第三七八號」·「明治四十三年八月廿七日」, 상단 「書記官」·「總長(新)」·「法科大學長」 회람, 관인 없음)이 있고, 제2~4면과 제5면 우면(180~182丁)에는 8월 11일 오후 8시 입원부터 8월 22일까지 매일의 체온·맥박·호흡·우유 음량·요량·배변·증상과 처치를 적은 「梅博士容態書」(말미 「隆熙四年八月二十二日 大韓醫院内科」 서명)가 이어진다. 제5면 좌면(183丁)에는 2차 공문(「大醫院發第三七七號」, 도쿄제대 접수 「東京帝國大學 坤第三八〇號」·「明治四十三年八月廿九日」, 상단 「供閲」·「書記官」·「總長(新)」·「法科大學長」 회람)과 함께 「大韓醫院」 글자 위에 전서체 주홍색 정방형 관인 「大韓醫院之印」이 선명하게 날인되어 있다. 제6면 좌면(184丁 앞면)에는 8월 23일 지속적 기면 상태와 항목별 활력징후를 적은 2차 용태서가, 제7면 우면(184丁 뒷면)에는 「隆熙四[소손]八月二十三日 大韓醫院内科」 서명이 실려 있다.",
+   "source": "大韓醫院ヨリ入院中ノ梅博士容體報告ノ件 (参照コード: S0003/30/0087, 官庁往復 明治四十三年 179~184丁, 전 7면)",
    "institution": "東京大学文書館 (도쿄대학 문서관 디지털 아카이브)",
    "url": "https://uta.u-tokyo.ac.jp/uta/s/da/document/a46bbf4d588416531253cc3114aa988f",
    "rights": "PDM 1.0 / CC0 1.0 (도쿄대학 디지털 아카이브 포털·문서관 명시: 미디어 데이터 Public Domain Mark 1.0, 메타데이터 CC0 1.0 — 출처 표기 이용 가능)",
    "check": "있음(직접 읽음)",
    "region": "JP",
    "images": [
-    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report.jpg"
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p1.jpg",
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p2.jpg",
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p3.jpg",
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p4.jpg",
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report.jpg",
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p6.jpg",
+    "assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p7.jpg"
+   ],
+   "texts": [
+    "assets/contents/texts/jp_media_artifact_utokyo_daehan_ume_report_fulltext.txt"
    ]
   },
   {
@@ -8379,7 +8388,8 @@
     "ward_w3"
    ],
    "summary": "한일병합 조약 공포 직전인 1910년 8월 25일 오후 대한의원에서 장티푸스로 사망한 도쿄제국대학 법과대학 교수 겸 한국 통감부 법률고문 우메 겐지로(梅謙次郎, 향년 50세) 박사의 당대 영문 1차 부고. 'The Japan Times' 1910년 8월 27일자(leaf n2)는 목요일 오후 'Taihan Hospital, Seoul'에서 별세한 사실과 리옹·베를린 유학 및 일본 민법·상법 편찬 이력을 상세히 전하였고, 'The Japan Weekly Mail' 1910년 9월 3일자(jwm-bound-1910.7-12)는 위독 보도에서 'Daikan Hospital', 부고란에서 'Tai Han Hospital in Seoul, the fatal disease being typhoid fever'라고 사인을 명시하였다.",
-   "excerpt": "The Japan Times, Aug. 27, 1910, leaf n2: 'OBITUARY. We greatly regret to have to announce the death of Dr. Ume, the Legal Adviser to the Residency-General of Korea, the sad event taking place on Thursday afternoon at the Taihan Hospital, Seoul. Born in 1860 at Matsuye, Shimane prefecture...' / Cross-ref The Japan Weekly Mail (jwm-bound-1910.7-12): 'He expired on the 25th ult. at the Tai Han Hospital in Seoul, the fatal disease being typhoid fever.'",
+   "excerpt": "The Japan Times, Aug. 27, 1910, leaf n2: 'OBITUARY. We greatly regret to have to announce the death of Dr. Ume, the Legal Adviser to the Residency-General of Korea, the sad event taking place on Thursday afternoon at the Taihan Hospital, Seoul. Born in 1860 at Matsuye, Shimane prefecture... Prior to his demise the Emperor of Korea decorated Dr. Ume with the First Order of Tai Keuk in appreciation of his service to Korea. Further his Korean Majesty ordered an Imperial messenger to visit the patient at the hospital to inquire after his condition.' / Cross-ref The Japan Weekly Mail (jwm-bound-1910.7-12): 'He expired on the 25th ult. at the Tai Han Hospital in Seoul, the fatal disease being typhoid fever.'",
+   "look": "《재팬 타임스》 1910년 8월 27일 3면 부고란의 앞부분. 8월 25일 목요일 오후 대한의원에서 숨졌다는 문장과 학력, 도쿄제국대학 교수 임명이 적혀 있다. / 같은 부고의 뒷부분. 한국 정부의 법률고문으로 여러 법전을 기초한 일, 태극장 1등을 받은 일, 황제가 병원으로 사람을 보낸 일이 적혀 있다.",
    "source": "The Japan Times (1910.08.27); cross-ref The Japan Weekly Mail (July-Dec. 1910)",
    "institution": "The Japan Times (Tokyo) / Internet Archive",
    "ref": "IA:japan-times-1910-08-27 (leaf n2)",
@@ -8387,7 +8397,11 @@
    "rights": "Public Domain (1910 newspaper, Internet Archive open scan)",
    "check": "있음(원본 스캔 판독)",
    "region": "EN",
-   "wave": "11차"
+   "wave": "11차",
+   "images": [
+    "assets/contents/01_JT19100827_p3_ume_obituary_a.jpg",
+    "assets/contents/02_JT19100827_p3_ume_obituary_b.jpg"
+   ]
   },
   {
    "no": 298,
@@ -14929,6 +14943,476 @@
    "check": "있음(API 메타·초록 확인)",
    "region": "KR",
    "wave": "12차"
+  },
+  {
+   "no": 533,
+   "id": "p3_sillok_19071230_ume_order",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "순종실록 1907년 12월 30일 — 내각 부동산법조사회장 우메 겐지로 훈1등 서훈",
+   "date": "1907-12-30",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 · 연건동 일대 (외부 연계 기록)",
+   "precision": "site_wide",
+   "buildings": [],
+   "summary": "순종 즉위년(1907) 12월 30일 순종이 내각 부동산법조사회장인 법학박사 우메 겐지로(梅謙次郞)에게 특별히 훈1등을 내린 《순종실록》 기사다. 우메가 법전조사국 고문이 되기 전에 한국 정부에서 맡았던 직책을 보여 준다.",
+   "excerpt": "詔曰: 「內閣不動産法調査會長法學博士梅謙次郞, 特敍勳一等。」 (순종실록 1권, 순종 즉위년 12월 30일 양력 2번째 기사)",
+   "source": "순종실록 (純宗實錄) 1권",
+   "institution": "국사편찬위원회 조선왕조실록 DB",
+   "ref": "kzb_10012030_002",
+   "url": "https://sillok.history.go.kr/id/kzb_10012030_002",
+   "rights": "국사편찬위원회 공공누리 개방 원문",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차"
+  },
+  {
+   "no": 534,
+   "id": "p3_sillok_19080101_ume_code_adviser",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "순종실록 1908년 1월 1일 — 우메 겐지로 법전조사국 고문 위촉, 사토 스스무 대한의원장 임명",
+   "date": "1908-01-01",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "순종 1년(1908) 1월 1일의 관직 임명을 모아 적은 《순종실록》 기사다. 법학박사 우메 겐지로(梅謙次郞)를 법전조사국 고문으로 위촉했고, 같은 기사에 사토 스스무(佐藤進)를 대한의원장에 임명했다고 적혀 있다.",
+   "excerpt": "「佐藤進任大韓醫院長, 敍勅任官一等。」 「法學博士梅謙次郞囑託法典調査局顧問」 (순종실록 2권, 순종 1년 1월 1일 양력 4번째 기사)",
+   "source": "순종실록 (純宗實錄) 2권",
+   "institution": "국사편찬위원회 조선왕조실록 DB",
+   "ref": "kzb_10101001_004",
+   "url": "https://sillok.history.go.kr/id/kzb_10101001_004",
+   "rights": "국사편찬위원회 공공누리 개방 원문",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차"
+  },
+  {
+   "no": 535,
+   "id": "p3_sillok_19100825_ume_condolence",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "순종실록 1910년 8월 25일 — 법전조사국 고문 우메 겐지로의 상에 1,000원 하사",
+   "date": "1910-08-25",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "순종 3년(1910) 8월 25일 법전조사국 고문 우메 겐지로(梅謙次郞)의 상(喪)에 금 1,000원을 내렸다는 《순종실록》 기사다. 우메가 대한의원에서 숨진 날의 기록이다.",
+   "excerpt": "「法典調査局顧問梅謙次郞喪, 下賜金壹千圓。」 (순종실록 4권, 순종 3년 8월 25일 양력 4번째 기사)",
+   "source": "순종실록 (純宗實錄) 4권",
+   "institution": "국사편찬위원회 조선왕조실록 DB",
+   "ref": "kzb_10308025_004",
+   "url": "https://sillok.history.go.kr/id/kzb_10308025_004",
+   "rights": "국사편찬위원회 공공누리 개방 원문",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차"
+  },
+  {
+   "no": 536,
+   "id": "p3_jwm_19100903_ume_death",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "우메 겐지로의 대한의원 장티푸스 사망 기사와 사망일을 다르게 적은 짧은 소식",
+   "original": "The Japan Weekly Mail, Sept. 3, 1910",
+   "date": "1910-09-03",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "요코하마에서 나온 영자 주간지 《재팬 위클리 메일》 1910년 9월 3일자에는 우메 겐지로의 사망 기사가 두 곳에 실렸다. 298면 기사는 8월 25일 대한의원에서 장티푸스로 숨졌고, 위험한 고비를 넘긴 것으로 알려져 있던 환자여서 더 안타깝다고 적었다. 289면의 짧은 소식은 사망일을 29일로 적었다.",
+   "excerpt": "p. 298: 'He expired on the 25th ult. at the Tai Han Hospital in Seoul, the fatal disease being typhoid fever. What made the event specially sad was that the distinguished patient had been understood to be out of danger.' / p. 289: 'The death of Dr. Ume Kenjiro, the Legal Adviser to the Residency General in Korea, is announced to have taken place on the 29th ultimo at the Daikan Hospital, Seoul.'",
+   "look": "《재팬 위클리 메일》 1910년 9월 3일 298면의 우메 겐지로 부고. 25일 대한의원에서 장티푸스로 숨졌고, 위험한 고비를 넘긴 것으로 알려져 있었다고 적었다. / 같은 호 289면의 짧은 소식. 사망일을 29일로 적었다.",
+   "source": "The Japan Weekly Mail (1910.09.03), pp. 289, 298",
+   "institution": "The Japan Weekly Mail (Yokohama) / Internet Archive",
+   "ref": "IA:jwm-bound-1910.7-12 (n296, n305)",
+   "url": "https://archive.org/details/jwm-bound-1910.7-12/page/n305/mode/1up",
+   "rights": "Public Domain (1910 newspaper, Internet Archive open scan)",
+   "check": "있음(직접 읽음)",
+   "region": "EN",
+   "wave": "13차",
+   "images": [
+    "assets/contents/03_JWM19100903_p298_ume.jpg",
+    "assets/contents/04_JWM19100903_p289_ume_29th.jpg"
+   ]
+  },
+  {
+   "no": 537,
+   "id": "p3_hosei_ume_kenjiro_profile",
+   "category": "real_figure",
+   "reality": "real",
+   "title": "법정대학이 소개한 초대 총리 우메 겐지로의 생애와 서울에서의 죽음",
+   "original": "梅謙次郎博士",
+   "date": "1860~1910",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "일본 법정대학이 누리집에 올린 우메 겐지로(梅謙次郎, 1860~1910) 소개 글이다. 1903년 법정대학의 총리(지금의 총장)에 취임했고, 일본에서 「민법의 아버지」로 불린다고 적었다. 1910년 7월 10일 졸업식에 참석한 뒤 한국 정부의 법률고문으로 한국에 건너갔다가 8월 25일 장티푸스로 숨졌으며, 9월 3일 도쿄 고코쿠지에서 대학장으로 장례를 치렀고 묘도 그 절에 있다고 전한다.",
+   "excerpt": "「1910（明治43）年8月25日、韓国政府の法律顧問として渡韓していた梅総理は、腸チフスのため急逝しました。（享年51歳）同年7月10日の和仏法律学校第26回卒業式に出席してからの渡韓であっただけに、その死は大きな衝撃をあたえました。9月3日には音羽の護国寺で大学葬が盛大に挙行され」",
+   "source": "法政大学エピソード 「梅謙次郎博士」",
+   "institution": "法政大学 (법정대학)",
+   "url": "https://www.hosei.ac.jp/hosei/daigakugaiyo/daigaku_shi/episode/umesori/",
+   "rights": "법정대학 누리집 공개 글 (저작권은 법정대학에 있음)",
+   "check": "있음(직접 읽음)",
+   "region": "JP",
+   "wave": "13차"
+  },
+  {
+   "no": 538,
+   "id": "p3_hs_19091110_casati_sick",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "황성신문 1909년 11월 10일 — 이탈리아 영사의 병으로 취소된 이탈리아 황제 탄신일 축하식",
+   "date": "1909-11-10",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "1909년 11월 11일 이탈리아 황제의 탄신일을 앞두고, 서울에 있던 이탈리아 총영사가 병석에 있어 축하식이 취소된다고 전한 기사다. 카사티 영사가 대한의원에서 숨지기 한 달 전에 이미 병석에 있었음을 보여 준다. 《대한매일신보》 11월 11일자도 같은 소식을 실었다.",
+   "excerpt": "「伊皇誕祝賀停止 明拾一日은 伊太利國皇帝陛下의 誕辰日이니 京城에 駐在ᄒᆞᄂᆞᆫ 伊太利総領事가 方今 病席에셔 呻吟ᄒᆞᄂᆞᆫ 故로 不得不 祝賀式은 停止되리라더라」",
+   "look": "《황성신문》 1909년 11월 10일 2면 「伊皇誕祝賀停止」. 이탈리아 총영사가 병석에 있어 이탈리아 황제 탄신일 축하식이 취소된다고 적혀 있다.",
+   "source": "황성신문 1909년 11월 10일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093861809",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093861809",
+   "rights": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/05_HS19091110_casati_sick.jpg"
+   ]
+  },
+  {
+   "no": 539,
+   "id": "p3_dm_19091127_casati_hospitalized",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "대한매일신보 1909년 11월 27일 — 이탈리아 영사의 대한의원 입원",
+   "date": "1909-11-27",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "이탈리아 영사가 병이 나 대한의원에서 치료를 받고 있으며 병세가 매우 위중하다고 전한 기사다. 카사티 영사가 숨지기 2주 전에 이미 대한의원에 입원해 있었음을 알려 준다.",
+   "excerpt": "「伊領事入院 伊太利領事ᄂᆞᆫ 近日 身病이 有ᄒᆞ야 大韓醫院에셔 治療中인ᄃᆡ 病勢가 頗히 危重ᄒᆞ다더라」",
+   "look": "《대한매일신보》 1909년 11월 27일 2면 「伊領事入院」. 이탈리아 영사가 대한의원에서 치료 중이고 병세가 매우 위중하다고 적혀 있다.",
+   "source": "대한매일신보(국한문) 1909년 11월 27일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093190675",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093190675",
+   "rights": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/06_DM19091127_casati_hospitalized.jpg"
+   ]
+  },
+  {
+   "no": 540,
+   "id": "p3_hs_19091212_casati_death",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "황성신문 1909년 12월 12일 — 이탈리아 영사 카사티의 대한의원 사망",
+   "date": "1909-12-12",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "이탈리아 영사 카사티가 무거운 병으로 입원해 치료를 받다가 12월 11일 오전 2시 반에 숨졌다고 전한 기사다. 사망 시각이 통감의 전보와 같다. 병원 이름은 「대한병원(大韓病院)」으로 적었다.",
+   "excerpt": "「伊領事長逝 京城駐在伊太利國領事 카자듸氏ᄂᆞᆫ 向日以來로 重患에 罹ᄒᆞ야 大韓病院에 入院治療ᄒᆞ다가 藥石의 效를 未奏ᄒᆞ고 昨日午前二時半에 溘然長逝ᄒᆞ얏다더라」",
+   "look": "《황성신문》 1909년 12월 12일 2면 「伊領事長逝」. 병원 이름을 「大韓病院」으로 적었다.",
+   "source": "황성신문 1909년 12월 12일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093864064",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093864064",
+   "rights": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/07_HS19091212_casati_death.jpg"
+   ]
+  },
+  {
+   "no": 541,
+   "id": "p3_dm_19091212_casati_death",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "대한매일신보 1909년 12월 12일 — 카사티 영사의 사망과 자녀에게 보낸 조의",
+   "date": "1909-12-12",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "이탈리아 총영사 카사티가 대한의원에서 여러 날 치료를 받다가 숨졌다고 전한 기사다. 나이는 예순이고 일본과 한국에 머문 지 스무 해이며 아들 하나와 딸 셋이 있다고 적고, 자녀들에게 조의를 표했다.",
+   "excerpt": "「漢城駐箚伊太利総領事카사틔氏가 身病으로 大韓醫院에셔 多日治療ᄒᆞ다가 昨朝에 奄然長逝ᄒᆞ엿ᄂᆞᆫᄃᆡ 氏ᄂᆞᆫ 年紀가 六十이오 日本과 韓國에 來駐ᄒᆞᆫ지가 二十星霜이오 一男三女가 有ᄒᆞᆫᄃᆡ 吾儕ᄂᆞᆫ 該令男令孃에게 對ᄒᆞ야 吊意를 表ᄒᆞ노라」",
+   "look": "《대한매일신보》 1909년 12월 12일 2면 「伊領事長逝」. 카사티의 나이와 자녀, 일본과 한국에 머문 햇수를 적고 자녀들에게 조의를 표했다.",
+   "source": "대한매일신보(국한문) 1909년 12월 12일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093191829",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093191829",
+   "rights": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/08_DM19091212_casati_death.jpg"
+   ]
+  },
+  {
+   "no": 542,
+   "id": "p3_hs_19091214_casati_funeral",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "황성신문 1909년 12월 14일 — 이탈리아 영사의 장례와 양화진 매장",
+   "date": "1909-12-14 (장례 1909-12-13)",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "이탈리아 영사 카사티의 장례를 12월 13일 오전 10시에 러시아 교회당에서 치렀고, 대신들과 내외국 고위 관리가 많이 참석했으며, 관을 양화진 외국인 묘지로 옮겨 곧바로 묻었다고 전한 기사다. 같은 날 《대한매일신보》는 통감부와 각국 영사관이 반기를 걸어 조의를 나타냈다고 적었다.",
+   "excerpt": "「伊領事葬儀 故伊太利領事 카사듸氏의 葬儀ᄂᆞᆫ 昨日上午拾時에 俄國敎會堂에셔 擧行ᄒᆞ얏ᄂᆞᆫᄃᆡ 其時에 各部大臣及其他 內外國高等官吏가 多數 來參ᄒᆞ야 吊禮를 行ᄒᆞ얏고 儀式을 畢ᄒᆞᆫ 後에ᄂᆞᆫ 靈柩를 楊花津外國人埋葬地에 運送ᄒᆞ야 即時 埋葬ᄒᆞ얏다라」 / 《대한매일신보》 1909년 12월 14일 2면: 「伊太利領事逝去에 對ᄒᆞ야 統監府及各領事舘에셔 昨日에 半旗를 揭ᄒᆞ야 吊意를 表ᄒᆞ엿다더라」",
+   "look": "《황성신문》 1909년 12월 14일 3면 「伊領事葬儀」. 장례를 치른 뒤 양화진 외국인 묘지에 묻었다고 적혀 있다.",
+   "source": "황성신문 1909년 12월 14일 3면; 대한매일신보(국한문) 1909년 12월 14일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093864166; CNTS-00093191913",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093864166",
+   "rights": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/09_HS19091214_casati_funeral.jpg"
+   ]
+  },
+  {
+   "no": 543,
+   "id": "p3_neff_2018_casati_korea",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "대한제국의 마지막 이탈리아 영사 카사티의 서울 생활과 죽음",
+   "original": "Robert Neff, Luigi Casati: from Alumnus of the Regia Scuola di Commercio to Last Italian Consul to the Great Empire of Korea (2018)",
+   "date": "2018 (1906~1910년을 다룸)",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "로버트 네프가 당시 영자신문과 한국 신문, 후손이 전한 가족사로 카사티의 서울 생활과 죽음을 정리한 논문이다. 카사티가 1850년 이탈리아 가르바냐에서 태어나 1909년 12월 대한의원에서 숨졌고 양화진에 묻혔다고 적었다. 《서울 프레스》를 인용해, 소네 통감이 외사국장 대리 고마쓰를 병원에 보내 병세를 묻게 한 일과 가톨릭 대성당에서 치른 장례를 전한다. 둘째 딸 에밀리아는 1910년 1월 10일 프랑스 상인 롱동과 결혼했다.",
+   "excerpt": "'Viscount Sone on receipt of the news that [Casati's] illness had developed alarming symptoms, sent Mr. Komatsu, acting Director of the Foreign Affairs Department, to inquire about his condition.' (The Seoul Press, December 12, 1909, 논문 132쪽에서 인용) / 'Casati's funeral was solemnized in the Roman Catholic Cathedral in Seoul at 10 a.m. on December 13.' (132쪽)",
+   "source": "Robert Neff, in I rapporti internazionali nei 150 anni di storia di Ca' Foscari, 2018, pp. 119-134",
+   "institution": "Edizioni Ca' Foscari (베네치아 카포스카리대학 출판부)",
+   "ref": "DOI 10.30687/978-88-6969-265-9/007",
+   "url": "https://doi.org/10.30687/978-88-6969-265-9/007",
+   "rights": "CC BY 4.0 (저자와 출판사를 밝히면 이용 가능)",
+   "check": "있음(직접 읽음)",
+   "region": "EN",
+   "wave": "13차"
+  },
+  {
+   "no": 544,
+   "id": "p3_caroli_2018_casati_japan",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "베네치아에서 일본어를 배운 카사티의 일본 근무와 서울 영사 임명",
+   "original": "Rosa Caroli, La Regia Scuola e il Giappone (2018)",
+   "date": "2018 (1873~1909년을 다룸)",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 본관",
+   "precision": "site_wide",
+   "buildings": [
+    "daehan_main"
+   ],
+   "summary": "로사 카롤리가 베네치아 상업학교와 일본의 관계를 다룬 논문이다. 카사티가 이 학교에서 일본어를 배우고 1880년 여름부터 도쿄 이탈리아 공사관의 통역관으로 일했으며, 1893년 요코하마 영사관으로 옮겼다고 적었다. 1906년 8월 서울 영사 임명 소식이 일본 신문에 실렸고, 한국이 일본의 보호국이 된 때여서 일본 천황의 승인을 기다려 11월에야 승인이 났다.",
+   "excerpt": "「La nomina ottenuta dal re Vittorio Emanuele III, infatti, era solo 'provvisoria' dato che, dall'anno precedente, la Corea era divenuta un protettorato giapponese. … in novembre, giunse infine l'assenso imperiale.」 (107쪽)",
+   "source": "Rosa Caroli, in I rapporti internazionali nei 150 anni di storia di Ca' Foscari, 2018, pp. 77-118",
+   "institution": "Edizioni Ca' Foscari (베네치아 카포스카리대학 출판부)",
+   "ref": "DOI 10.30687/978-88-6969-265-9/006",
+   "url": "https://doi.org/10.30687/978-88-6969-265-9/006",
+   "rights": "CC BY 4.0 (저자와 출판사를 밝히면 이용 가능)",
+   "check": "있음(직접 읽음)",
+   "region": "EN",
+   "wave": "13차"
+  },
+  {
+   "no": 545,
+   "id": "p3_dm_19100112_casati_daughter_wedding",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "대한매일신보 1910년 1월 12일 — 이탈리아 영사 카사티의 둘째 딸과 대창양행 주인의 종현성당 결혼식",
+   "date": "1910-01-12 (결혼 1910-01-10)",
+   "eras": [
+    2
+   ],
+   "place": "대한의원 · 연건동 일대 (외부 연계 기록)",
+   "precision": "site_wide",
+   "buildings": [],
+   "summary": "프랑스인 대창양행 주인과 이탈리아 영사의 둘째 딸이 1910년 1월 10일 종현천주교당에서 결혼했다고 전한 기사다. 외국인 예순여 명과 민영찬, 이건영이 참석했고 한국 음악대가 연주했다. 종현성당은 명동성당이 처음에 쓰던 이름이다. 《황성신문》 같은 날짜에도 「고 이탈리아 영사의 둘째 딸」의 결혼 기사가 실렸다.",
+   "excerpt": "「敎堂婚禮式 再昨日 鍾峴天主敎堂에셔 法國人 大昌洋行主人과 伊太利領事의 第二令孃 婚禮式을 擧行ᄒᆞ엿ᄂᆞᆫᄃᆡ 外國人 六十餘名과 韓人 閔泳瓚 李健榮 兩氏가 叅席하엿고 韓國音樂隊가 叅會하야 壹場音樂을 奏하엿다더라」 / 국가기록원 「명동성당」: 「블랑 주교는 이곳에 우선 종현성당(鐘峴聖堂)을 설립하여 운영하면서 예비 신학생을 양성하는 한편 성당 건립을 추진하였다.」 (theme.archives.go.kr/next/koreaOfRecord/myeongdongCathedral.do)",
+   "look": "《대한매일신보》 1910년 1월 12일 2면 「敎堂婚禮式」. 프랑스인 대창양행 주인과 이탈리아 영사의 둘째 딸이 종현천주교당에서 결혼했다고 적혀 있다.",
+   "source": "대한매일신보(국한문) 1910년 1월 12일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093193862",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093193862",
+   "rights": "만료저작물 (1910년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/10_DM19100112_casati_daughter_wedding.jpg"
+   ]
+  },
+  {
+   "no": 546,
+   "id": "p3_hs_19100514_myeongdong_french_church",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "황성신문 1910년 5월 14일 — 이재명 공판 기사에 「명치정 법국 교회당」으로 적힌 명동의 성당",
+   "date": "1910-05-14",
+   "eras": [
+    2
+   ],
+   "place": "대한의원 · 연건동 일대 (외부 연계 기록)",
+   "precision": "site_wide",
+   "buildings": [],
+   "summary": "1909년 12월 22일 이완용이 습격당한 곳을 「명치정 법국 교회당(明治町法國敎會堂)」에서 몇 걸음 떨어진 곳이라고 적은 이재명 공판 기사다. 당시 신문이 명동의 가톨릭 성당을 프랑스 교회당이라고 불렀음을 보여 준다.",
+   "excerpt": "「（裁）昨年十二月二十二日午前十一時에 総理大臣李完用을 明治町法國敎會堂□數步地에셔 殺害ᄒᆞ랴ᄒᆞ얏ᄂᆞ뇨 △（李）唯」 (「李在明公判記」 제1보) □는 읽지 못한 글자",
+   "look": "《황성신문》 1910년 5월 14일 2면 「李在明公判記」. 명동의 성당을 「明治町法國敎會堂」으로 적었다.",
+   "source": "황성신문 1910년 5월 14일 2면",
+   "institution": "국립중앙도서관 대한민국 신문 아카이브",
+   "ref": "CNTS-00093875946",
+   "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093875946",
+   "rights": "만료저작물 (1910년 신문, 국립중앙도서관 공개)",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차",
+   "images": [
+    "assets/contents/11_HS19100514_myeongdong_french_church.jpg"
+   ]
+  },
+  {
+   "no": 547,
+   "id": "p3_kr_190210_italian_consul_funeral",
+   "category": "newspaper_article",
+   "reality": "real",
+   "title": "첫 이탈리아 영사 프란체세티 백작의 가톨릭 대성당 장례식",
+   "original": "The Korea Review, October 1902",
+   "date": "1902-10 (장례 1902-10-13)",
+   "eras": [
+    0
+   ],
+   "place": "대한의원 · 연건동 일대 (외부 연계 기록)",
+   "precision": "site_wide",
+   "buildings": [],
+   "summary": "서울에서 나온 영문 월간지 《코리아 리뷰》가 첫 이탈리아 영사 우고 프란체세티 디 말그라 백작의 장례를 전한 글이다. 장례식은 1902년 10월 13일 가톨릭 대성당에서 열렸고 프랑스 신부가 집전했으며, 외교단과 한국 고위 관리가 많이 참석했다.",
+   "excerpt": "'The funeral ceremony of Conte Ugo Francisetti di Malgra, late Italian Consul in Seoul, was held at the Roman Catholic Cathedral on Monday the 13th instant. … The impressive funeral service was read by one of the French fathers.' (pp. 459-460)",
+   "source": "The Korea Review, vol. 2 no. 10 (October 1902), News Calendar, pp. 459-460",
+   "institution": "The Korea Review (Seoul) / Internet Archive",
+   "ref": "IA:kyung-inpubco_thekoreareview_v2_1902 (n474, n475)",
+   "url": "https://archive.org/details/kyung-inpubco_thekoreareview_v2_1902/page/n474/mode/1up",
+   "rights": "Public Domain (1902 periodical, Internet Archive open scan)",
+   "check": "있음(직접 읽음)",
+   "region": "EN",
+   "wave": "13차"
+  },
+  {
+   "no": 548,
+   "id": "p3_directory_1906_rondon",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "The Directory & Chronicle for China, Japan, Corea, 1906 — 롱동 상점(Rondon, Plaisant & Co.)의 서울 본점과 제물포 지점 직원",
+   "date": "1906",
+   "eras": [
+    1
+   ],
+   "place": "대한의원 · 연건동 일대 (외부 연계 기록)",
+   "precision": "site_wide",
+   "buildings": [],
+   "summary": "동아시아의 외국인과 상점을 모아 적은 1906년판 영문 연감이다. 프랑스 상점 롱동·플레장의 서울 항목에는 L. Rondon이, 제물포 항목에는 A. J. Rondon이 직원으로 적혀 있다. 잡화를 팔고 수출입과 석탄 거래를 하던 상점이다.",
+   "excerpt": "p. 582 (Seoul): 'Rondon, Plaisant & Co., General Storekeepers, Importers and Exporters … L. Rondon, A. Plaisant, P. Plaisant, E. Blanchard' / p. 586 (Chemulpo): 'Rondon, Plaisant & Cie., General Storekeepers, Importers and Exporters, Coal Merchants and Commission Agents. E. J. Sauveur, signs per pro. A. J. Rondon'",
+   "look": "1906년판 영문 연감 586쪽의 제물포 항목. 롱동 상점의 직원으로 A. J. Rondon이 적혀 있다.",
+   "source": "The Directory & Chronicle for China, Japan, Corea, etc. for the year 1906, pp. 582, 586",
+   "institution": "Hongkong Daily Press / Internet Archive",
+   "ref": "IA:1906-chronicle-and-directory-for-china-etc (n676, n680)",
+   "url": "https://archive.org/details/1906-chronicle-and-directory-for-china-etc/page/n680/mode/1up",
+   "rights": "Public Domain (1906 publication, Internet Archive open scan)",
+   "check": "있음(직접 읽음)",
+   "region": "EN",
+   "wave": "13차",
+   "images": [
+    "assets/contents/12_DIR1906_p586_rondon_chemulpo.jpg"
+   ]
+  },
+  {
+   "no": 549,
+   "id": "p3_yanghwajin_burial_list_2024",
+   "category": "historical_story",
+   "reality": "real",
+   "title": "양화진외국인선교사묘원 — 묘역별 지도와 안장자 명단 (2024년)",
+   "date": "2024-08-27",
+   "eras": [
+    2
+   ],
+   "place": "대한의원 · 연건동 일대 (외부 연계 기록)",
+   "precision": "site_wide",
+   "buildings": [],
+   "summary": "양화진외국인선교사묘원이 누리집에 올린 안장자 명단이다. 조제프 에메 롱동은 A-17번에 1882년 니스에서 태어나 1913년 서울에서 숨진 프랑스인으로 적혀 있다. 이탈리아 영사 카사티의 이름은 없다. 묘 번호가 붙은 줄이 166개여서 묘원이 밝힌 전체 안장자 417명을 다 실은 명단은 아니다.",
+   "excerpt": "「A-17 Rondon Joseph Aime 1882-1913 니스 서울 프랑스」 (묘원 내 안장자 명단) / 「안장자 수/국적 417명/15개국」 (묘원 개요)",
+   "source": "묘역별 지도와 묘적부 (묘원 내 안장자)",
+   "institution": "양화진외국인선교사묘원 (한국기독교100주년기념교회)",
+   "url": "https://yanghwajin.net/community/data.php?boardid=data&mode=view&idx=2",
+   "rights": "양화진외국인선교사묘원 공개 자료",
+   "check": "있음(직접 읽음)",
+   "region": "KR",
+   "wave": "13차"
   }
  ]
 }

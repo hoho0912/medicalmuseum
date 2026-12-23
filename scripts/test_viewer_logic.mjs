@@ -2045,7 +2045,9 @@ async function testContentsSearchAndLinks() {
   const byId = Object.fromEntries(doc.items.map((c) => [c.id, c]));
   assert.deepEqual(byId.news_donga_197811_newbuilding.eras, [6], '1978년 11월 기사는 6기여야 한다');
   assert.deepEqual(byId.fig_lyuh_woonhyung.eras, [4], '1947년 이야기는 4기여야 한다');
-  assert.equal(doc.count, 532, 'contents.json must have 532 items (Wave 1~12)');
+  const catalog = JSON.parse(fs.readFileSync(path.join(DATA, '../../contents/manifest_combined.json'), 'utf8'));
+  assert.deepEqual(doc.items.map((c) => c.id), catalog.items.map((c) => c.record_id), 'contents.json must list every item of contents/manifest_combined.json in order');
+  assert.ok(doc.count >= 532, 'contents.json must keep the 532 items of Wave 1~12');
   assert.ok(byId.boger_jacar_C04014573000?.ref?.includes('C04014573000'), 'Wave 10 Boger item must expose archive_ref');
   assert.deepEqual(byId.p2_soc_donga_19460712_sim_hoseop_postliberation_education?.eras, [4], '1946년 Wave 12 기사는 4기여야 한다');
   assert.equal(byId.supp_jisy_ggk_19110329_shokutaku_dismiss?.images?.length, 2, '지석영 관보 제171호 항목은 2장 모두 연결');

@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.59",
-  "version": "1.0.59",
-  "generatedAt": "2026-12-23T09:59:55+09:00",
+  "editionCode": "DAU-3D-v1.0.60",
+  "version": "1.0.60",
+  "generatedAt": "2026-12-23T12:29:36+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 843,
-  "totalBytes": 280477074,
+  "fileCount": 862,
+  "totalBytes": 283141857,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 81859,
-      "sha256": "1e04b166712627695b68b78de6abf1047cad397d60e81126e15d49f40352f4f8"
+      "bytes": 82721,
+      "sha256": "3f8fcf1d03a91acae9421187fd44b941fc89fae301b05ab1c821ab6a33d200b5"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
@@ -233,8 +233,8 @@
     },
     {
       "path": "scripts/consolidate_contents_catalog.py",
-      "bytes": 48142,
-      "sha256": "770c4d297d600baaf379a754210609efdc774069dbeaddc08d5bb010a7c47ccf"
+      "bytes": 50659,
+      "sha256": "14ea34cdb3a5d032ae8ee215cd23c6268f8de07639ac4221672d669b6c9ade92"
     },
     {
       "path": "scripts/content_originals.py",
@@ -348,8 +348,8 @@
     },
     {
       "path": "scripts/reader_text_fixes.json",
-      "bytes": 48482,
-      "sha256": "de5fc0868f2676306a88afb4d0f7269fce469d873776a2a6eb546d5eda94c424"
+      "bytes": 48273,
+      "sha256": "4b241c58d785527c173b6744c9139ded5df0816ac8bfeb64d2b260db184a1051"
     },
     {
       "path": "scripts/reader_text_rules.json",
@@ -388,8 +388,8 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 151278,
-      "sha256": "318404f7d37f8b829dee0930a99d0cfc1d1d0e29c15f5b1bbeaddf2a682577d7"
+      "bytes": 151564,
+      "sha256": "e956bb57658ecd3242b8132388e54e0f5088635c8a88c0b3562a4500f46ea74f"
     },
     {
       "path": "scripts/topic_report.py",
@@ -407,6 +407,11 @@
       "sha256": "449e20a2f1e86ff32166f363d51648b5d11cad96e8246a2a84a4d64d24394931"
     },
     {
+      "path": "viewer/assets/contents/01_JT19100827_p3_ume_obituary_a.jpg",
+      "bytes": 240010,
+      "sha256": "5bade1dd805261c9e621e08fbb7950c0390b38d81fbaef1aa95477500d1edfb4"
+    },
+    {
       "path": "viewer/assets/contents/01_SHOK_NDL2951701_kunrei35_p1.jpg",
       "bytes": 297161,
       "sha256": "c9780909e39fcefcb9a5b0f5dff7e98bf36498a5b6205b2e3fe96c4899f2c34e"
@@ -420,6 +425,11 @@
       "path": "viewer/assets/contents/02_JACAR_C04014573000_p07_macdonald_en_19091127_p1.jpg",
       "bytes": 296077,
       "sha256": "d730fd9348ba86ed8b982aa3f59f1be1f58c429b828146aae039a13e3ab311e8"
+    },
+    {
+      "path": "viewer/assets/contents/02_JT19100827_p3_ume_obituary_b.jpg",
+      "bytes": 354610,
+      "sha256": "1ca970ef33264d0dea0da9e06fdfa7bb2f90bf3afe574aceb02d9bf6eff613c3"
     },
     {
       "path": "viewer/assets/contents/02_SHOK_GGK19101031_053_oct1_panim.jpg",
@@ -437,6 +447,11 @@
       "sha256": "22803aeed6955b018f97ca8de583703f95f4dd03c2bffc5d1dc7c214730c1616"
     },
     {
+      "path": "viewer/assets/contents/03_JWM19100903_p298_ume.jpg",
+      "bytes": 232308,
+      "sha256": "c45461e85b39b312ca80660b04f9c1b82310c2da5370727089c45328f2694fe5"
+    },
+    {
       "path": "viewer/assets/contents/03_SHOK_GGK19110329_171_jisy_dismiss.jpg",
       "bytes": 322462,
       "sha256": "eed042431dae69ea0aefc91d32f6f11672cb5d3074ae51c5325ebe88ef0a2300"
@@ -452,6 +467,11 @@
       "sha256": "221f8e1ee5a2229dce28fd8820dfd11de53c3a16b346fdb92ab050306016ebb4"
     },
     {
+      "path": "viewer/assets/contents/04_JWM19100903_p289_ume_29th.jpg",
+      "bytes": 71457,
+      "sha256": "c38801c1d9f1166f958b6fd1dc18c98808ba0f6717a7513da9553dcf27a8027a"
+    },
+    {
       "path": "viewer/assets/contents/04_SHOK_GGK19110415_185_zanmu15.jpg",
       "bytes": 107130,
       "sha256": "d1a36d5584352fb00656745cf7e11073ebec922185514b348e602d9ad1ea6ab9"
@@ -460,6 +480,11 @@
       "path": "viewer/assets/contents/04_UKUS_JWM_19091218_casati.jpg",
       "bytes": 161016,
       "sha256": "7ed4e086fa31d53ffbec68b674236680f7fb0cdf574397bc138334a621e0099b"
+    },
+    {
+      "path": "viewer/assets/contents/05_HS19091110_casati_sick.jpg",
+      "bytes": 58063,
+      "sha256": "3f642f5cb77847fec8a3a9c40b0244a80c4f5323f955264d578e6cd198f8f6ce"
     },
     {
       "path": "viewer/assets/contents/05_JACAR_C07042109800_p07_daehan_final_bill_19091215.jpg",
@@ -475,6 +500,11 @@
       "path": "viewer/assets/contents/05_SHOK_GGK19110715_263_pibyeongjun_28yen.jpg",
       "bytes": 203679,
       "sha256": "270dd0a416633907e65b23f4d31f90bf7dcea7d9d9b2247fe389221902f98a81"
+    },
+    {
+      "path": "viewer/assets/contents/06_DM19091127_casati_hospitalized.jpg",
+      "bytes": 30625,
+      "sha256": "d8722d8d473df233a57d50a568a34ee108b9059b36aef654ecd8af010db22b08"
     },
     {
       "path": "viewer/assets/contents/06_FUTEI_JACAR_C04013618800_choigyuik.jpg",
@@ -497,6 +527,11 @@
       "sha256": "24c7b224b731ec8d6b0ed9ad18263fdd1a7da186326683ec009c83b48ccb3101"
     },
     {
+      "path": "viewer/assets/contents/07_HS19091212_casati_death.jpg",
+      "bytes": 61158,
+      "sha256": "a5c415d369a5d664d930e65037dcd4c0c3c0f710fff9ac259ef76529768e0801"
+    },
+    {
       "path": "viewer/assets/contents/07_JACAR_C02031308900_p34_macdonald_en_19110101.jpg",
       "bytes": 194812,
       "sha256": "57c5991361f34dbdd3adbc5d4c72de7d43629cfbb38994cb395b4b04b774a469"
@@ -505,6 +540,11 @@
       "path": "viewer/assets/contents/07_JP_NDL1621991_shuka_kitei_LB.jpg",
       "bytes": 304453,
       "sha256": "58e446aef3e257ac75d4bc73c2350f303473785d353148812c0751342cfe1017"
+    },
+    {
+      "path": "viewer/assets/contents/08_DM19091212_casati_death.jpg",
+      "bytes": 65233,
+      "sha256": "2b03d99a9c11960719281bbd4797cff56689212d78597c305555ccef18e2b0ba"
     },
     {
       "path": "viewer/assets/contents/08_FUTEI_JACAR_C06031088400_samseong.jpg",
@@ -527,6 +567,11 @@
       "sha256": "11c1b34d82cc06ebbb134148192bc5e1798ef04d6d781bb7b4fe2b26d360e2bc"
     },
     {
+      "path": "viewer/assets/contents/09_HS19091214_casati_funeral.jpg",
+      "bytes": 84521,
+      "sha256": "afb149a3d7d62850218859d649662463ec0649ac56e439b919ee5a3410c0b202"
+    },
+    {
       "path": "viewer/assets/contents/09_IA_JWM_19101231_obituary_double_pneumonia.jpg",
       "bytes": 260048,
       "sha256": "421150b14c1c5640daba3846674f26b0c5f5f3b65cd6fc1cd9823c3bcf69b886"
@@ -540,6 +585,11 @@
       "path": "viewer/assets/contents/10_BIZ_GGK19110810_285_yusehwan_pi.jpg",
       "bytes": 124904,
       "sha256": "f25d9d31e3d60a2974e9f1f69209436fd18e4cfd8e6b8d0a36f826af12374d75"
+    },
+    {
+      "path": "viewer/assets/contents/10_DM19100112_casati_daughter_wedding.jpg",
+      "bytes": 61768,
+      "sha256": "6b3c9a8d3dc10dfb46b765e63315f3987697ca7d4e9a7dd6e9017cfcd570f432"
     },
     {
       "path": "viewer/assets/contents/10_IA_JapanTimes_19101229_obituary_pneumonia.jpg",
@@ -557,6 +607,11 @@
       "sha256": "560c1f1b06a34dd6961fed2d1ee182c46bcefc42896426d110a8d92e55d47976"
     },
     {
+      "path": "viewer/assets/contents/11_HS19100514_myeongdong_french_church.jpg",
+      "bytes": 44434,
+      "sha256": "255a117365ba166e2f2b055cf4de4386267383abfcda9c0bf32ebea2d1617ad0"
+    },
+    {
       "path": "viewer/assets/contents/11_IA_HKDP_19101229_reuters_pneumonia.jpg",
       "bytes": 211994,
       "sha256": "6f40fe626ea26eb512707b218fa575fcf1147ecbe3fc284645c956fc10535b9b"
@@ -570,6 +625,11 @@
       "path": "viewer/assets/contents/12_BIZ_GGK19190414_2001_choigukhyeon_death.jpg",
       "bytes": 202625,
       "sha256": "704c689e01923450b89989f98b4d2b3e2a4f16b47b9478822e091048b1bdb6be"
+    },
+    {
+      "path": "viewer/assets/contents/12_DIR1906_p586_rondon_chemulpo.jpg",
+      "bytes": 64287,
+      "sha256": "f943e070ec45c33baf0b2eacaf0735b1e250f63010a7927ca2230832cffe90ff"
     },
     {
       "path": "viewer/assets/contents/12_JISY_GGK_19140213_460_license6.jpg",
@@ -660,6 +720,36 @@
       "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report.jpg",
       "bytes": 212275,
       "sha256": "a808044bb63615067e1d7030a63fbccf698cc534853a225ec3d1cfeb602f4d65"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p1.jpg",
+      "bytes": 221761,
+      "sha256": "c02ab87e560c067f67655e9db341eb4f46614fd57f2f7f1689bcfe91b9f572ab"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p2.jpg",
+      "bytes": 194135,
+      "sha256": "5b6df67194139037acd9ce96ed9e14c76755e838b360e5cd90753917881f446d"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p3.jpg",
+      "bytes": 221520,
+      "sha256": "3e86fa2627dc4207ec30e1d1b7a8db904f9f71b9bdec62dabbb4660ac8814a99"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p4.jpg",
+      "bytes": 220849,
+      "sha256": "f90873544a0edca7d101d42602f5ceed688d450720d663a040be6b2bae368ac1"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p6.jpg",
+      "bytes": 183039,
+      "sha256": "776b29ce8447572d805ba84175a2ac829407d1af77d0560d691f1cc43fbf0bc3"
+    },
+    {
+      "path": "viewer/assets/contents/jp_media_artifact_utokyo_daehan_ume_report_p7.jpg",
+      "bytes": 168133,
+      "sha256": "818e43458164649767219995f1b010f201551066d3af91bc4792b8589268a1d3"
     },
     {
       "path": "viewer/assets/contents/jp_media_catalog_ggc_cinema_1936.jpg",
@@ -1040,6 +1130,11 @@
       "path": "viewer/assets/contents/texts/24_2019_kornegay_raskb_v94_daegu_hospital.txt",
       "bytes": 30830,
       "sha256": "d6b6d2d56fafd04607dcf41e4fbe9eadff6a8821838e4369dcd4d04ed6b31dce"
+    },
+    {
+      "path": "viewer/assets/contents/texts/jp_media_artifact_utokyo_daehan_ume_report_fulltext.txt",
+      "bytes": 17608,
+      "sha256": "b53818bcee3b1a2db615a650bc9877f8e43aa61998d39414c3f71eb3580e0eb5"
     },
     {
       "path": "viewer/assets/inscriptions/detail/DH-VIS-001_detail.png",
@@ -3958,8 +4053,8 @@
     },
     {
       "path": "viewer/data/contents.json",
-      "bytes": 1219671,
-      "sha256": "1d99e518628b5ca41a88a8bef02f4109742e6906061faa8fd0adc8459ac9e4c1"
+      "bytes": 1251009,
+      "sha256": "5d7c4817c2b6777fd19df91bb846e1ee6a4a3aef32b78e31173c2543451c4768"
     },
     {
       "path": "viewer/data/dem_grid.json",
@@ -3973,8 +4068,8 @@
     },
     {
       "path": "viewer/data/download_links.json",
-      "bytes": 82153,
-      "sha256": "48bf08c262cbeaca2ece124bb96bf503a927242615ca2cc60f24b42b795095c2"
+      "bytes": 84256,
+      "sha256": "c9fc39d4ad0fdd136bbd4ad35b9ffe9f5b67233ab03e537572f4418d555f0927"
     },
     {
       "path": "viewer/data/excavation_zones.json",
@@ -3993,8 +4088,8 @@
     },
     {
       "path": "viewer/data/inscriptions.json",
-      "bytes": 220766,
-      "sha256": "6162a5b7fb857a1f07bb2bab0e0a44b1a0b59d4126564a7d0fe4f8f1dbb2d506"
+      "bytes": 220763,
+      "sha256": "415e6cd2f71a805f31989e6d11a198040aa225f7f50daa213344fda8207014fd"
     },
     {
       "path": "viewer/data/landmarks_3d.json",
@@ -4038,8 +4133,8 @@
     },
     {
       "path": "viewer/data/reports.json",
-      "bytes": 232106,
-      "sha256": "57acb2ff8d422d39173012a5a409a1442d86753fa71015a518d42726bd88d403"
+      "bytes": 264476,
+      "sha256": "c50addba8f830700bc60cb0d78ced04685ffd64b0b1ac0aebe17c77a6d914276"
     },
     {
       "path": "viewer/data/road_overlap_baseline.json",
@@ -4069,7 +4164,7 @@
     {
       "path": "viewer/index.html",
       "bytes": 41104,
-      "sha256": "88fb2d60e1c68b2372f592b8ce59ae260c8a58ed7f04c4f1ded10d35127d1bfb"
+      "sha256": "09adcef52862787b353de15e5c1e4f5bc9f79966add56c4ccdc910c695d7e4e0"
     },
     {
       "path": "viewer/js/app.js",

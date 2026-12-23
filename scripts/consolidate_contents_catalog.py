@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""대한의원·연건동 수집 콘텐츠 통합 자료목록 빌더 (v2.0.0 · 1~12차 확정 532건).
+"""대한의원·연건동 수집 콘텐츠 통합 자료목록 빌더 (v2.0.0 · 1~13차).
 
 입력(SSOT):
   - 기존 1~9차 기준본 252건 (contents/manifest_combined.json v1.9.0 · contents/콘텐츠_전체목록.csv · contents/콘텐츠_전체목록.md)
   - 10차 보저 중령(주일 영국대사관 육군무관, 1909~1910) 1차 자료군 23건 (contents/boger_1909_1910/manifest.json)
   - 11차 1차 보완조사(영국·미국·일본 누락 1차 자료 + 지석영·한국인 의료진) 139건 (contents/supplement_20261221/manifest.json)
   - 12차 2차 보완조사(촉탁 법제·불령선인 판결문·영업면허·공공사회 역할) 118건 (contents/supplement_20261221_p2/manifest.json)
+  - 13차 주제 연구 보고서 근거 보충 (contents/supplement_20261223/manifest.json — 보고서를 쓰며 새로 확인한 자료를 items 끝에 더한다)
   - 건물 좌표 기준본 (viewer/data/buildings.json)
 
 출력:
-  - contents/manifest_combined.json (collectionVersion 2.0.0, 532건)
-  - contents/콘텐츠_전체목록.csv (UTF-8 BOM, 532행, 28열)
-  - contents/콘텐츠_전체목록.md (총괄표 + 1~12차 532건 + 미열람·분리 58건 및 파생 카탈로그 안내)
-  - contents/README.md (전체 532건 현황 및 하위 폴더 색인)
+  - contents/manifest_combined.json (collectionVersion 2.0.0)
+  - contents/콘텐츠_전체목록.csv (UTF-8 BOM, 28열)
+  - contents/콘텐츠_전체목록.md (총괄표 + 1~13차 + 미열람·분리 58건 및 파생 카탈로그 안내)
+  - contents/README.md (전체 현황 및 하위 폴더 색인)
 
 원칙:
   - 하위 조사 패키지(boger_1909_1910/, supplement_20261221/, supplement_20261221_p2/)의 원본 파일은 수정하지 않는다.
   - 1~9차 252건의 순번(1~252)·원문 대조 기록·기존 본문을 보존하여 scripts/contents_text_fixes.json 및 viewer/data/contents.json과 100% 호환되게 유지한다.
-  - 10~12차 280건은 뷰어 8시대 체계(0~7기)로 작성되었으므로 era_scheme="viewer8"을 명시해 1946~1948년 항목(4기)이 6기로 오매핑되지 않게 한다.
+  - 10차부터는 뷰어 8시대 체계(0~7기)로 작성되었으므로 era_scheme="viewer8"을 명시해 1946~1948년 항목(4기)이 6기로 오매핑되지 않게 한다.
   - 반복 실행해도 동일한 산출물이 나오는 멱등(idempotent) 빌드를 유지한다.
 """
 import collections
@@ -41,6 +42,7 @@ README_MD = os.path.join(CONTENTS_DIR, "README.md")
 BOGER_MANIFEST = os.path.join(CONTENTS_DIR, "boger_1909_1910/manifest.json")
 SUPP1_MANIFEST = os.path.join(CONTENTS_DIR, "supplement_20261221/manifest.json")
 SUPP2_MANIFEST = os.path.join(CONTENTS_DIR, "supplement_20261221_p2/manifest.json")
+SUPP3_MANIFEST = os.path.join(CONTENTS_DIR, "supplement_20261223/manifest.json")
 
 COLLECTION_VERSION = "2.0.0"
 UPDATED_AT = "2026-12-23"
@@ -88,6 +90,10 @@ SUPP1_TRACK_LABEL = {
     "korean_staff": "한국인 의료진 1910년 이후 및 이규선 검증",
 }
 
+SUPP3_TRACK_LABEL = {
+    "p3_report_basis": "주제 연구 보고서 근거",
+}
+
 SUPP2_TRACK_LABEL = {
     "p2_shokutaku": "촉탁 법제·지석영 사무촉탁",
     "p2_futei": "불령선인·판결문·독립운동",
@@ -97,6 +103,10 @@ SUPP2_TRACK_LABEL = {
 
 # 11차(supplement_20261221) 핵심 판독 도판 15장 -> 해당 record_id 1:1 매핑
 SUPP1_PLATE_MAP = {
+    "supp_ukus_jt_1910_08_27_ume_kenjiro_death": [
+        "supplement_20261223/plates/01_JT19100827_p3_ume_obituary_a.png",
+        "supplement_20261223/plates/02_JT19100827_p3_ume_obituary_b.png",
+    ],
     "supp_ukus_ar_1907_taihan_fees_stats": [
         "supplement_20261221/plates/01_UKUS_AR1907_p91_fees_stats.png",
         "supplement_20261221/plates/02_UKUS_AR1907_n107_photo_plate.png",
@@ -293,7 +303,7 @@ def normalize_supp_item(raw_it, wave, card_map, plate_map, plate_meta, bmap):
     it = dict(raw_it)
     rid = it["record_id"]
     it["wave"] = wave
-    it["collected_date"] = "2026-12-21"
+    it["collected_date"] = raw_it.get("collected_date") or "2026-12-21"
     it["era_scheme"] = "viewer8"
     bids = it.get("target_building_ids") or []
     it["resolved_anchors"] = resolve_anchors(bids, bmap)
@@ -306,7 +316,7 @@ def normalize_supp_item(raw_it, wave, card_map, plate_map, plate_meta, bmap):
         full_card = os.path.join(CONTENTS_DIR, it["relative_card_path"])
         if not os.path.isfile(full_card):
             raise SystemExit(f"보고서 파일 없음: {full_card}")
-    plates = plate_map.get(rid, [])
+    plates = it.pop("plates", None) or plate_map.get(rid, [])
     if plates:
         descs = []
         for p in plates:
@@ -379,7 +389,7 @@ def build_summary(all_items, all_csv_rows, followups_total):
             bldg_counts[b] += 1
         if i.get("source_url"):
             urls.add(i["source_url"].strip())
-    wave_order = [f"{n}차" for n in range(1, 13)]
+    wave_order = [f"{n}차" for n in range(1, 14)]
     return {
         "totalItems": len(all_items),
         "byOriginRegion": {k: by_region[k] for k in ("KR", "JP", "EN")},
@@ -464,9 +474,12 @@ def main():
     supp1_doc = json.load(open(SUPP1_MANIFEST, encoding="utf-8"))
     supp2_doc = json.load(open(SUPP2_MANIFEST, encoding="utf-8"))
 
+    supp3_doc = json.load(open(SUPP3_MANIFEST, encoding="utf-8"))
+
     merged_plate_meta = {}
     merged_plate_meta.update(supp1_doc.get("plateFiles", {}))
     merged_plate_meta.update(supp2_doc.get("plateFiles", {}))
+    merged_plate_meta.update(supp3_doc.get("plateFiles", {}))
 
     boger_items = [normalize_boger_item(it, bmap) for it in boger_doc["items"]]
     supp1_items = [
@@ -478,7 +491,12 @@ def main():
         for it in supp2_doc["items"]
     ]
 
-    all_items = base_items + boger_items + supp1_items + supp2_items
+    supp3_items = [
+        normalize_supp_item(it, "13차", {}, {}, merged_plate_meta, bmap)
+        for it in supp3_doc["items"]
+    ]
+
+    all_items = base_items + boger_items + supp1_items + supp2_items + supp3_items
 
     # 3. 전수 중복·URL·건물 무결성 검증
     seen_ids = set()
@@ -510,6 +528,8 @@ def main():
         all_csv_rows.append(item_to_csv_row(253 + len(boger_items) + offset, it, bmap))
     for offset, it in enumerate(supp2_items):
         all_csv_rows.append(item_to_csv_row(253 + len(boger_items) + len(supp1_items) + offset, it, bmap))
+    for offset, it in enumerate(supp3_items):
+        all_csv_rows.append(item_to_csv_row(253 + len(boger_items) + len(supp1_items) + len(supp2_items) + offset, it, bmap))
 
     summary, bldg_counts = build_summary(all_items, all_csv_rows, followups_total)
 
@@ -519,6 +539,7 @@ def main():
         "wave10_boger_1909_1910": "boger_1909_1910/manifest.json",
         "wave11_supplement_20261221": "supplement_20261221/manifest.json",
         "wave12_supplement_20261221_p2": "supplement_20261221_p2/manifest.json",
+        "wave13_supplement_20261223": "supplement_20261223/manifest.json",
     })
     out_manifest = {
         "archiveTitle": mc.get("archiveTitle", "대한의원 · 연건동 장소 콘텐츠 통합 아카이브"),
@@ -527,7 +548,7 @@ def main():
         "originLonLat": mc.get("originLonLat", [126.998964, 37.578438]),
         "createdAt": mc.get("createdAt", "2026-12-10"),
         "updatedAt": UPDATED_AT,
-        "verificationStatus": "1~12차 532건 전수 교차검증 완료 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
+        "verificationStatus": f"1~12차 532건 전수 교차검증 완료, 13차 {len(supp3_items)}건은 원문을 열어 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
         "summary": summary,
         "sources": new_sources,
         "items": all_items,
@@ -536,7 +557,7 @@ def main():
         json.dump(out_manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    # 5. contents/콘텐츠_전체목록.csv 저장 (1~252행 보존 + 253~532행 추가)
+    # 5. contents/콘텐츠_전체목록.csv 저장 (1~252행 보존 + 253행부터 추가)
     with open(CATALOG_CSV, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(csv_header)
@@ -594,9 +615,9 @@ def main():
     jp_tot = summary["byOriginRegion"]["JP"]
     en_tot = summary["byOriginRegion"]["EN"]
 
-    header_md = f"""# 대한의원 · 연건동 조사 콘텐츠 전체 목록 (2026-12-10 ~ 2026-12-21)
+    header_md = f"""# 대한의원 · 연건동 조사 콘텐츠 전체 목록 (2026-12-10 ~ {UPDATED_AT})
 
-2026-12-10부터 2026-12-21까지 대한의원 및 연건동 일대 3D 지형복원·지도 정합용으로 조사·검증한 콘텐츠 **확정 {len(all_items)}건**(국내 {kr_tot}건 + 일본·해외 {jp_tot}건 + 영어권 {en_tot}건)과 별도 분리·참고 항목(1~9차 분리군 + 10~12차 미열람·추후확인 분리 {followups_total}건)을 한곳에 모은 통합 목록입니다.
+2026-12-10부터 {UPDATED_AT}까지 대한의원 및 연건동 일대 3D 지형복원·지도 정합용으로 조사·검증한 콘텐츠 **확정 {len(all_items)}건**(국내 {kr_tot}건 + 일본·해외 {jp_tot}건 + 영어권 {en_tot}건)과 별도 분리·참고 항목(1~9차 분리군 + 10~12차 미열람·추후확인 분리 {followups_total}건)을 한곳에 모은 통합 목록입니다.
 
 - **통합 JSON**: [`manifest_combined.json`](./manifest_combined.json) (`collectionVersion {COLLECTION_VERSION}`, 갱신일 `{UPDATED_AT}`, 고유 URL {summary['uniqueSourceUrls']}/{len(all_items)}, 연계 3D 건물 {summary['uniqueTargetBuildings']}개 동)
 - **표 계산·필터용 CSV**: [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) (UTF-8 BOM, {len(all_items)}행 전체 수록; 다중 로컬 파일 경로는 `relative_media_path`에 `; `로 구분)
@@ -605,7 +626,7 @@ def main():
 
 ## 1. 조사 경과 및 유형별 총괄
 
-### 1.1 수집 차수별 현황 (1~12차)
+### 1.1 수집 차수별 현황 (1~13차)
 | 차수 | 조사 일시 | 권역·범위 | 확정 건수 | 비고 |
 |---|---|---|---:|---|
 | 1차 | 2026-12-10 16:45 | 국내 기본 4분야 | 56건 | 실재인물 14 · 역사 이야기 14 · 신문기사 14 · 문학·수필·가상 14 |
@@ -620,7 +641,8 @@ def main():
 | 10차 | 2026-12-21 07:52 | 주일 영국대사관 육군무관 보저 중령(1909~1910) 1차 자료군 | 23건 | JACAR 11건(원본 PDF 4건·도판 8장) + 영국 관보·TNA·BL 6건 + 동시대 영자지 6건(원본 4건·1:1 크롭 3장) / 미열람 분리 4건 |
 | 11차 | 2026-12-21 12:51 | 1차 보완조사(영국·미국·일본 누락 1차 자료 + 지석영·한국인 의료진) | 139건 | `uk_us` 38 · `jp_jacar` 52 · `ji_seokyeong` 20 · `korean_staff` 29 (1:1 판독 도판 15장 · 독립감사 후 3회 연속 ALL PASS) / 미확인 분리 29건 |
 | 12차 | 2026-12-21 14:23 | 2차 보완조사(촉탁 법제·불령선인 판결문·영업면허·공공사회 역할) | 118건 | `p2_shokutaku` 17 · `p2_futei` 18 · `p2_business` 46 · `p2_press_social` 37 (1:1 판독 도판 17장 · 독립감사 후 3회 연속 ALL PASS) / 미확인 분리 25건 |
-| **합계** | **2026-12-10 ~ 12-21** | **국내 {kr_tot} + 일본·해외 {jp_tot} + 영어권 {en_tot}** | **{len(all_items)}건** | **고유 URL {summary['uniqueSourceUrls']}/{len(all_items)} · 10~12차 미열람·미확인 분리 {followups_total}건 별도 관리** |
+| 13차 | 2026-12-23 | 주제 연구 보고서 근거 보충 | {len(supp3_items)}건 | 보고서를 쓰며 새로 확인한 자료(순종실록·동시대 영자지·소속 대학 기록) |
+| **합계** | **2026-12-10 ~ 12-23** | **국내 {kr_tot} + 일본·해외 {jp_tot} + 영어권 {en_tot}** | **{len(all_items)}건** | **고유 URL {summary['uniqueSourceUrls']}/{len(all_items)} · 10~12차 미열람·미확인 분리 {followups_total}건 별도 관리** |
 
 ### 1.2 국내·일본·영어권 유형별 교차표
 | 유형 구분 | 국내 (KR) | 일본·해외 (JP) | 영어권 (EN) | 합계 |
@@ -638,14 +660,14 @@ def main():
 |---|---|---:|
 {era_rows_md}
 
-> 1~9차 252건의 `manifest_combined.json` 원본 `era_ids`는 기존 6시대 체계를 보존하고 `scripts/build_contents_data.py`가 뷰어 8시대로 변환하며, 10~12차 280건은 `era_scheme: "viewer8"`로 뷰어 8시대 번호(`0~7`)를 직접 사용합니다.
+> 1~9차 252건의 `manifest_combined.json` 원본 `era_ids`는 기존 6시대 체계를 보존하고 `scripts/build_contents_data.py`가 뷰어 8시대로 변환하며, 10차부터의 {len(all_items) - 252}건은 `era_scheme: "viewer8"`로 뷰어 8시대 번호(`0~7`)를 직접 사용합니다.
 
 ### 1.4 주요 지도 정합 거점 건물 (총 {summary['uniqueTargetBuildings']}개 동 중 상위 15개 동)
 | 순위 | 건물 ID | 건물명 | 연결 건수 | 평면 중심 XZ (m) |
 |---:|---|---|---:|---|
 {bldg_rows_md}
 
-### 1.5 원문 확인 현황 (532건 전체)
+### 1.5 원문 확인 현황 ({len(all_items)}건 전체)
 | 원문 확인 상태 | 건수 |
 |---|---:|
 {check_rows_md}
@@ -655,6 +677,7 @@ def main():
 - 10차 보저 중령 23건: `Gemini Carbon (High)` 3기 독립 재검증·수정 완료 ([`boger_1909_1910/보저중령_자료목록.md`](./boger_1909_1910/보저중령_자료목록.md))
 - 11차 1차 보완조사 139건: 독립 감사(`w5_auditor`, 1:1 도판 48매·URL 28건·해시 271/271) 결함 8건 보완 후 `verify_data.py` 3회 연속 ALL PASS
 - 12차 2차 보완조사 118건: 독립 감사(`independent_audit_p2.md`, 1:1 도판 51매·URL 30건·해시 291개) 결함 9건 보완 후 `verify_data.py` 3회 연속 ALL PASS
+- 13차 주제 연구 보고서 근거 보충 {len(supp3_items)}건: 원문 누리집과 스캔 면을 열어 확인
 """
 
     sec83_md = (
@@ -675,6 +698,12 @@ def main():
         + build_wave_table_md(supp2_items, 253 + len(boger_items) + len(supp1_items), SUPP2_TRACK_LABEL)
     )
 
+    sec86_md = (
+        f"\n\n## 8-6. 13차 — 주제 연구 보고서 근거 보충 (`Wave 13`, {len(supp3_items)}건 — 2026-12-23부터)\n\n"
+        "주제 연구 보고서를 쓰면서 새로 확인해 근거로 쓴 자료입니다. 원본 목록은 [`supplement_20261223/manifest.json`](./supplement_20261223/manifest.json)입니다.\n\n"
+        + build_wave_table_md(supp3_items, 253 + len(boger_items) + len(supp1_items) + len(supp2_items), SUPP3_TRACK_LABEL)
+    )
+
     sec98_md = f"""
 
 ### 9.8 Wave 10~12 미열람·추후확인 분리 항목 (58건) 및 기타 최근 수집 산출물 안내
@@ -685,7 +714,7 @@ def main():
 - **외부 원도 추가분 (지도 레이어 반영 완료)**: 2026-12-21 스테이징 3회 검증 후 확정한 `sources/external_maps/manifest.json` 4건(1937 경성 1:10,000 2도엽 + 1908 장서각 `RD04548` 창경궁급비원평면도 PDF·정립본)은 이미 1·3기 배경지도 레이어(`1908_changgyeong`, `1908_blueprint`, `1937_topo`) 및 [`배경지도_실측사양표.md`](../배경지도_실측사양표.md)에 등재되어 있습니다.
 """
 
-    full_md = header_md.rstrip() + "\n\n" + sec2_to_82 + sec83_md + sec84_md + sec85_md + "\n\n" + sec9_1_to_9_7 + sec98_md
+    full_md = header_md.rstrip() + "\n\n" + sec2_to_82 + sec83_md + sec84_md + sec85_md + sec86_md + "\n\n" + sec9_1_to_9_7 + sec98_md
     with open(CATALOG_MD, "w", encoding="utf-8") as f:
         f.write(full_md)
 
@@ -704,14 +733,14 @@ def main():
         readme_1_to_6,
     )
 
-    # 5절 내부 구 통합 요약 한 줄을 1~9차 기준 표기로 명확히 유지하면서 상단과 7~9절을 v2.0.0 532건 기준으로 갱신
+    # 5절 내부 구 통합 요약 한 줄을 1~9차 기준 표기로 명확히 유지하면서 상단과 7~10절을 지금 건수로 갱신
     readme_head = f"""# 대한의원 · 연건동 장소 콘텐츠 아카이브 (`contents/`)
 
 대한의원(사적 제248호) 및 연건동 일대(옛 함춘원·경모궁지·대한의원·조선총독부의원·경성제국대학 의학부·현 서울대학교병원 캠퍼스)와 관련된 실재 인물, 역사 이야기·사건, 근현대 신문·관보·공문서, 문학·수필·가상 콘텐츠, 다각도 시각·기념사진 미디어를 1차·공신력 출처 기준으로 수집해 지도 정합(3D 뷰어 통합 검색·시대별 스토리 레이어)에 연결한 폴더입니다.
 
 - **전체 통합 목록 바로가기 (확정 {len(all_items)}건 = 국내 {kr_tot} + 일본·해외 {jp_tot} + 영어권 {en_tot}, `collectionVersion {COLLECTION_VERSION}`)**: [`콘텐츠_전체목록.md`](./콘텐츠_전체목록.md) · [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) · [`manifest_combined.json`](./manifest_combined.json)
-- **통합 빌드 및 뷰어 연동 스크립트**: [`scripts/consolidate_contents_catalog.py`](../scripts/consolidate_contents_catalog.py)(1~12차 통합 목록 생성) → [`scripts/build_contents_data.py`](../scripts/build_contents_data.py)([`viewer/data/contents.json`](../viewer/data/contents.json) 및 `viewer/assets/contents/` 생성)
-- **원문 확인 현황 ({len(all_items)}건 전체)**: 1~9차 252건 2026-12-17 원문 직접 대조 + 10차 보저 중령 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 `verify_data.py` 3회 연속 ALL PASS 완료.
+- **통합 빌드 및 뷰어 연동 스크립트**: [`scripts/consolidate_contents_catalog.py`](../scripts/consolidate_contents_catalog.py)(1~13차 통합 목록 생성) → [`scripts/build_contents_data.py`](../scripts/build_contents_data.py)([`viewer/data/contents.json`](../viewer/data/contents.json) 및 `viewer/assets/contents/` 생성)
+- **원문 확인 현황 ({len(all_items)}건 전체)**: 1~9차 252건 2026-12-17 원문 직접 대조 + 10차 보저 중령 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 `verify_data.py` 3회 연속 ALL PASS + 13차 {len(supp3_items)}건 원문 확인.
 - **다중 파일 경로 표기 규칙 (`relative_media_path`)**: 한 행에 여러 펼침면 이미지·판독 도판·텍스트가 함께 붙을 때는 `relative_media_path` 칸에 각 상대 경로를 `; `(세미콜론+공백)로 이어 적습니다.
 - **하위 큐레이션·조사 패키지**: [다각도 시각·기념사진 6차(50건)](./multi_angle_wave6.md) · [졸업생·진로 7차(22건)](./graduates_non_independence_wave7.md) · [순수 영어권 8~9차(29건)](./english/README.md) · [10차 보저 중령(23건)](./boger_1909_1910/보저중령_자료목록.md) · [11차 1차 보완조사(139건)](./supplement_20261221/대한의원_보완조사_종합보고서.md) · [12차 2차 보완조사(118건)](./supplement_20261221_p2/대한의원_2차보완조사_종합보고서.md)
 """
@@ -731,6 +760,10 @@ def main():
 - **종합 보고서·목록**: [`supplement_20261221_p2/대한의원_2차보완조사_종합보고서.md`](./supplement_20261221_p2/대한의원_2차보완조사_종합보고서.md), [`supplement_20261221_p2/대한의원_2차보완조사_목록.csv`](./supplement_20261221_p2/대한의원_2차보완조사_목록.csv), [`supplement_20261221_p2/manifest.json`](./supplement_20261221_p2/manifest.json)
 - **세부 보고서**: [`촉탁_법제_및_지석영_사무촉탁_분석.md`](./supplement_20261221_p2/촉탁_법제_및_지석영_사무촉탁_분석.md), [`불령선인_판결문_독립운동_역할보고서.md`](./supplement_20261221_p2/불령선인_판결문_독립운동_역할보고서.md), [`영업면허_상업등기_개업활동_보고서.md`](./supplement_20261221_p2/영업면허_상업등기_개업활동_보고서.md), [`판임관_초기졸업생_공공사회_역할보고서.md`](./supplement_20261221_p2/판임관_초기졸업생_공공사회_역할보고서.md)
 - **구성**: `p2_shokutaku` 17건 + `p2_futei` 18건 + `p2_business` 46건 + `p2_press_social` 37건 / 미확인 분리 25건.
+
+## 10. 13차 — 주제 연구 보고서 근거 보충 (`contents/supplement_20261223/`, {len(supp3_items)}건)
+- **데이터**: [`supplement_20261223/manifest.json`](./supplement_20261223/manifest.json), 도판 `supplement_20261223/plates/`
+- **쓰는 법**: 주제 연구 보고서에 이야기·기록에 없는 근거가 필요하면 이 목록 끝에 항목을 더하고 `python3 scripts/consolidate_contents_catalog.py`와 `python3 scripts/build_contents_data.py --source contents`를 차례로 돌립니다.
 """
 
     with open(README_MD, "w", encoding="utf-8") as f:

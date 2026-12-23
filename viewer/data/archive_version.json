@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.59판 (Edition 1.0.59 · Build 2026.12.23)",
-  "version": "1.0.59",
-  "editionCode": "DAU-3D-v1.0.59",
-  "releasedAt": "2026-12-23T09:59:55+09:00",
+  "edition": "제1.0.60판 (Edition 1.0.60 · Build 2026.12.23)",
+  "version": "1.0.60",
+  "editionCode": "DAU-3D-v1.0.60",
+  "releasedAt": "2026-12-23T12:29:36+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -50,6 +50,16 @@
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.60",
+      "edition": "제1.0.60판",
+      "date": "2026-12-23",
+      "highlights": [
+        "이탈리아 영사 카사티 주제 연구 보고서(contents/reports/casati.md)를 1909～1910년 황성신문·대한매일신보, 1902년 코리아 리뷰, 1906년판 영문 연감, 2018년 논문 2편, 양화진 안장자 명단으로 보완함. 「무슨 일이 있었는가」를 자료에 적힌 것(팩트)과 자료를 견주어 짐작한 것(추론)으로 나누고, 근거 15건과 도판 11장을 연결함",
+        "우메 겐지로 용태 보고(도쿄대학 문서관 S0003/30/0087) 7면을 원본에서 다시 판독해 날짜·소변량·맥박 등 8곳을 고치고, 원문과 번역 전문·입원부터 사망까지의 보고서를 보완함",
+        "이야기·기록을 532건에서 549건으로 늘림. 보고서 근거 보충 묶음(contents/supplement_20261223/) 17건을 더함"
+      ]
+    },
     {
       "version": "1.0.59",
       "edition": "제1.0.59판",
@@ -653,5 +663,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.59.json"
+  "fileManifest": "data/archive_files_v1.0.60.json"
 }

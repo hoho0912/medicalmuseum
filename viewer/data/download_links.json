@@ -105,6 +105,41 @@
         "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report.jpg",
         "url": "https://drive.google.com/file/d/1kE5AU6sO8dnq3shoeJHSAFbgbkSTI2QH/view?usp=sharing",
         "bytes": 1115342
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_fulltext.txt",
+        "url": "https://drive.google.com/file/d/13ouTIUhXoZRkFWm1udwdeJQpX7mJLM4N/view?usp=sharing",
+        "bytes": 17608
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p1.jpg",
+        "url": "https://drive.google.com/file/d/1Jryt1HdRCGfXx3S3nBk-6K0sxTlpnCwm/view?usp=sharing",
+        "bytes": 1157488
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p2.jpg",
+        "url": "https://drive.google.com/file/d/1T2wQaDcQJ0ZyO64Si0XmIEgrcBW_ojbx/view?usp=sharing",
+        "bytes": 1061718
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p3.jpg",
+        "url": "https://drive.google.com/file/d/1OUi0KOmrXdlmAORFnHcmL5KdtOyq5hy4/view?usp=sharing",
+        "bytes": 1148953
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p4.jpg",
+        "url": "https://drive.google.com/file/d/1zYFNQ8dvx_VbmyVtEHIwxQ7tx23DfyBH/view?usp=sharing",
+        "bytes": 1152742
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p6.jpg",
+        "url": "https://drive.google.com/file/d/1W0TURJUKNk0FbYRFYa3jX-QYs0srB_8c/view?usp=sharing",
+        "bytes": 1012103
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p7.jpg",
+        "url": "https://drive.google.com/file/d/1rRtKQkXtwTLL7_fVRUz0BVasAofIhQ-1/view?usp=sharing",
+        "bytes": 957880
       }
     ],
     "jp_media_artifact_naj_ggc_hospital_edict_original": [
@@ -2022,6 +2057,18 @@
         "name": "08_신문/p2_soc_chosun_19240403_yu_byeongpil_school_provincial_council.txt",
         "url": "https://drive.google.com/file/d/16CV4wFXkQGg-OeWhI2NC9AnHUV2wKa60/view?usp=sharing",
         "bytes": 5475
+      }
+    ],
+    "p3_jwm_19100903_ume_death": [
+      {
+        "name": "03_영국·미국_자료/jwm_19100903_p289_n296.jpg",
+        "url": "https://drive.google.com/file/d/1N68mu_Wza8b28VlbhnZaEn-hBPex8hgI/view?usp=sharing",
+        "bytes": 2904843
+      },
+      {
+        "name": "03_영국·미국_자료/jwm_19100903_p298_n305.jpg",
+        "url": "https://drive.google.com/file/d/1Jk63Tf1aV21bdZabLxFd0HUKgYX4Q5Mt/view?usp=sharing",
+        "bytes": 3062642
       }
     ]
   }

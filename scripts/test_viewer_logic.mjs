@@ -2128,6 +2128,21 @@ function testReportsDataAndWiring() {
   for (const name of ['reports.json', 'contents.json', 'inscriptions.json']) {
     for (const x of JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8')).items) walk(x, `${name} ${x.id}`);
   }
+  // 인물 관계도 자료도 화면에 나오는 글이므로 같은 규칙으로 본다(근거 번호와 주소는 글이 아니어서 뺀다)
+  {
+    const pr = JSON.parse(fs.readFileSync(path.join(DATA, 'people_relations.json'), 'utf8'));
+    walk([pr.title, pr.note], 'people_relations.json 머리');
+    for (const k of ['bands', 'lanes', 'types']) pr[k].forEach((x, i) => walk(x.label, `people_relations.json ${k}[${i}]`));
+    for (const [k, s] of Object.entries(pr.sources)) walk([s.label, s.grade], `people_relations.json sources.${k}`);
+    for (const p of pr.people) {
+      walk([p.name, p.role, p.life], `people_relations.json ${p.id}`);
+      if (p.intro) walk(p.intro[0], `people_relations.json ${p.id} intro`);
+      if (p.photo) { walk([p.photo.caption, p.photo.credit], `people_relations.json ${p.id} photo`); assert.ok(fs.existsSync(path.join(VIEWER, p.photo.src)), `people_relations.json ${p.id}: 사진 파일이 없음 ${p.photo.src}`); }
+      for (const s of [...(p.spans || []), ...(p.points || [])]) walk(s[s.length - 1], `people_relations.json ${p.id} 막대·점`);
+      p.facts.forEach((f, i) => walk(f[0], `people_relations.json ${p.id} facts[${i}]`));
+    }
+    pr.links.forEach((l, i) => walk(l.text, `people_relations.json links[${i}] ${l.a}-${l.b}`));
+  }
   const contentsRoot = path.join(DATA, '../../contents');
   for (const rel of fs.readdirSync(contentsRoot, { recursive: true })) {
     if (!/\.(?:md|json|csv|txt)$/.test(rel)) continue;

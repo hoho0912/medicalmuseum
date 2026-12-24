@@ -104,6 +104,18 @@ export function createExplorer(api) {
   const $ = (id) => document.getElementById(id);
   const contents = api.contents?.items || [];
   const contentById = new Map(contents.map((c) => [c.id, c]));
+  // 인물 관계도(people.html)가 약력의 근거로 든 자료 → 그 사람. 자료 상세에서 관계도의 그 사람으로 가는 링크에 쓴다
+  const peopleByContent = new Map();
+  for (const p of api.people?.people || []) {
+    for (const f of p.facts || []) {
+      for (const k of f[1] || []) {
+        if (!k.startsWith('c:')) continue;
+        const cid = k.slice(2);
+        if (!peopleByContent.has(cid)) peopleByContent.set(cid, []);
+        if (!peopleByContent.get(cid).some((x) => x.id === p.id)) peopleByContent.get(cid).push({ id: p.id, name: p.name });
+      }
+    }
+  }
   const listed = contents.filter((c) => !c.presetId);
   const mergedByPreset = new Map(contents.filter((c) => c.presetId).map((c) => [c.presetId, c]));
   const contentsByBuilding = new Map();
@@ -783,6 +795,7 @@ export function createExplorer(api) {
       <div class="insp-title">${esc(c.title)}</div>
       ${c.original ? `<div class="detail-original">${esc(c.original)}</div>` : ''}
       <div class="detail-date">${esc(c.date)}</div>
+      ${(peopleByContent.get(c.id) || []).map((p) => `<a class="btn-secondary detail-link" href="./people.html?p=${esc(p.id)}">인물 관계도에서 ${esc(p.name)} 보기</a>`).join('')}
       ${relReports.map((r) => `<button type="button" class="rpt-link-banner" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-link-tag">이 자료가 나오는 ${inReport ? '다른 ' : ''}보고서 읽기</span><strong>${esc(r.shortTitle)}</strong><span class="rpt-link-meta">자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 모르는 것 ${r.unverifiedCount}가지` : ''}</span></button>`).join('')}
       ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 지어낸 이야기입니다.</div>' : ''}
       ${imgs}

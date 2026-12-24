@@ -6263,9 +6263,11 @@ async function init() {
   void ensureEraModelsLoaded(startEra);
   loadMapTex(state.mapLayer);
   const buildingMap = new Map(buildingsData.map((b) => [b.id, b]));
+  const peopleData = await fetch('./data/people_relations.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   explorer = createExplorer({
     state,
     escapeHtml,
+    people: peopleData,
     contents: contentsData,
     inscriptions: inscriptionsData,
     reports: reportsData,

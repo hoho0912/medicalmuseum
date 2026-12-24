@@ -2064,6 +2064,7 @@ body.panels-collapsed .era-loading-pill {
   white-space: nowrap;
   cursor: pointer;
 }
+a.tool-btn { text-decoration: none; display: inline-flex; align-items: center; flex-shrink: 0; }
 .tool-btn:hover { border-color: var(--brass); }
 .tool-btn.active { background: rgba(222, 178, 102, 0.22); border-color: var(--brass); }
 button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }

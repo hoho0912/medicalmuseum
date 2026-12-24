@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인물 관계도 — 대한의원에서 서울대학교 의과대학까지</title>
+<style>
+:root {
+  --bg: #181a18;
+  --card: rgba(26, 30, 27, 0.94);
+  --line: rgba(240, 234, 216, 0.12);
+  --line-brass: rgba(214, 178, 114, 0.30);
+  --ivory: #f4efe3;
+  --ivory-dim: #b9b2a1;
+  --brass: #deb266;
+  --terracotta: #d47152;
+  --celadon: #7ea892;
+  --steel: #93a6bd;
+  --lilac: #c3b1dc;
+  --sky: #86bcd6;
+  --font-serif: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --panel-w: 384px;
+  --top-h: 58px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; }
+html, body { height: 100%; background: var(--bg); color: var(--ivory); font-family: var(--font-sans); font-size: 13px; -webkit-font-smoothing: antialiased; }
+body { display: grid; grid-template-rows: var(--top-h) 1fr; grid-template-columns: 1fr var(--panel-w); overflow: hidden; }
+a { color: var(--brass); }
+
+.top { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line-brass); background: #141715; }
+.back { text-decoration: none; color: var(--ivory-dim); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; white-space: nowrap; }
+.back:hover { color: var(--ivory); border-color: var(--line-brass); }
+.top h1 { font-family: var(--font-serif); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.top h1 small { font-family: var(--font-mono); font-size: 11px; color: var(--brass); margin-left: 8px; font-weight: 400; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--ivory); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.chip i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.chip.off { opacity: 0.35; }
+.search { width: 150px; background: #1f2320; border: 1px solid var(--line); color: var(--ivory); border-radius: 6px; padding: 6px 9px; font: inherit; }
+.search:focus { outline: none; border-color: var(--brass); }
+
+.scroll { overflow: auto; position: relative; background:
+  radial-gradient(1200px 500px at 20% -10%, rgba(222,178,102,0.06), transparent 60%), var(--bg); }
+.head { position: sticky; top: 0; z-index: 5; background: #141715; border-bottom: 1px solid var(--line-brass); }
+.bands { position: relative; height: 78px; }
+.band { position: absolute; height: 22px; border-radius: 4px; padding: 0 8px; line-height: 22px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ivory); border: 1px solid rgba(255,255,255,0.10); }
+.band.a { background: #5b4b2c; } .band.b { background: #3f5446; } .band.c { background: #3d4a61; } .band.d { background: #5e4038; }
+.axis { position: relative; height: 22px; border-top: 1px solid var(--line); }
+.axis span { position: absolute; top: 4px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10.5px; color: var(--ivory-dim); }
+.lane-tags { position: sticky; left: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
+.lane-tags div { position: absolute; left: 10px; font-family: var(--font-serif); font-size: 13px; color: var(--brass); background: rgba(24,26,24,0.86); padding: 2px 8px 2px 0; white-space: nowrap; }
+
+svg { display: block; }
+.grid line { stroke: rgba(240,234,216,0.06); }
+.grid line.dec { stroke: rgba(240,234,216,0.13); }
+.lane-bg { fill: rgba(240,234,216,0.025); }
+.p { cursor: pointer; }
+.p text { fill: var(--ivory); font-size: 12.5px; }
+.p .hj { fill: var(--ivory-dim); font-size: 10.5px; }
+.p .thread { stroke: rgba(240,234,216,0.22); stroke-dasharray: 2 3; }
+.p rect.span { rx: 5; opacity: 0.92; }
+.p circle.pt { stroke: var(--bg); stroke-width: 1.5; }
+.p .hit { fill: transparent; }
+.p:hover text, .p:focus text { fill: var(--brass); }
+.p:focus { outline: none; }
+.lane-head rect.span, .lane-head circle.pt { fill: var(--brass); }
+.lane-jp rect.span, .lane-jp circle.pt { fill: #9a8f7a; }
+.lane-kr rect.span, .lane-kr circle.pt { fill: var(--celadon); }
+.lane-etc rect.span, .lane-etc circle.pt { fill: var(--steel); }
+.lane-pt rect.span, .lane-pt circle.pt { fill: var(--terracotta); }
+.e { fill: none; stroke-width: 1.6; opacity: 0.55; cursor: pointer; }
+.e:hover { opacity: 1; stroke-width: 2.6; }
+.e-hit { fill: none; stroke: transparent; stroke-width: 10; cursor: pointer; }
+.e.t-succ { stroke: var(--brass); } .e.t-appoint { stroke: var(--terracotta); } .e.t-teach { stroke: var(--celadon); }
+.e.t-peer { stroke: var(--steel); } .e.t-event { stroke: var(--lilac); stroke-dasharray: 5 3; } .e.t-care { stroke: var(--sky); }
+.e.guess { stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.gr.gz { border-color: var(--lilac); color: var(--lilac); margin-left: 0; margin-right: 6px; }
+.dot { stroke: var(--bg); stroke-width: 1; }
+.dimmed .p, .dimmed .e, .dimmed .dot { opacity: 0.10; }
+.dimmed .p.on { opacity: 1; } .dimmed .e.on { opacity: 0.95; stroke-width: 2.4; } .dimmed .dot.on { opacity: 1; }
+.p.sel text { fill: var(--brass); font-weight: 700; }
+.p.found text { fill: var(--brass); }
+.hidden { display: none; }
+
+.panel { border-left: 1px solid var(--line-brass); background: var(--card); overflow: auto; padding: 18px 18px 40px; }
+.panel h2 { font-family: var(--font-serif); font-size: 21px; font-weight: 600; line-height: 1.25; }
+.panel h2 span { font-size: 14px; color: var(--ivory-dim); margin-left: 6px; font-weight: 400; }
+.meta { margin-top: 6px; color: var(--ivory-dim); font-size: 12px; line-height: 1.5; }
+.meta b { color: var(--brass); font-weight: 500; font-family: var(--font-mono); font-size: 11.5px; }
+.sec { margin-top: 18px; font-family: var(--font-serif); color: var(--brass); font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+.panel ul { list-style: none; margin-top: 8px; }
+.panel li { padding: 7px 0; border-bottom: 1px dashed var(--line); line-height: 1.6; }
+.panel li sup a { text-decoration: none; font-family: var(--font-mono); font-size: 10px; margin-left: 2px; }
+.rel { cursor: pointer; }
+.rel:hover { background: rgba(222,178,102,0.07); }
+.rel .yr { font-family: var(--font-mono); font-size: 11px; color: var(--brass); margin-right: 6px; }
+.rel .who { font-weight: 600; }
+.rel .ty { font-size: 10.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; margin-left: 6px; color: var(--ivory-dim); white-space: nowrap; }
+.src li { font-size: 11.5px; color: var(--ivory-dim); }
+.src .n { font-family: var(--font-mono); color: var(--brass); margin-right: 6px; }
+.gr { font-size: 10px; border: 1px solid var(--line-brass); color: var(--brass); border-radius: 3px; padding: 0 4px; margin-left: 5px; white-space: nowrap; }
+.note { margin-top: 12px; color: var(--ivory-dim); line-height: 1.7; font-size: 12px; }
+.legend { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; }
+.legend i { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.legend b { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.btn-reset { margin-top: 14px; border: 1px solid var(--line); background: transparent; color: var(--ivory-dim); border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
+.btn-reset:hover { color: var(--ivory); border-color: var(--line-brass); }
+@media (max-width: 900px) { body { grid-template-columns: 1fr; grid-template-rows: var(--top-h) 58vh 1fr; } .top { grid-column: 1; } .panel { border-left: 0; border-top: 1px solid var(--line-brass); } .chips { display: none; } }
+button.back { font: inherit; background: transparent; cursor: pointer; }
+a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
+.src .vw { margin-left: 6px; font-size: 10.5px; }
+.more { padding: 9px 0 4px; border-bottom: 1px dashed var(--line); }
+.more a { color: var(--brass); font-weight: 600; }
+.more p { margin: 6px 0 4px; color: var(--ivory-dim); line-height: 1.7; font-size: 12.5px; }
+.ph { margin: 14px 0 0; display: flex; gap: 12px; align-items: flex-end; }
+.ph img { width: 132px; height: auto; border: 1px solid var(--line-brass); border-radius: 4px; filter: grayscale(1) contrast(1.05); }
+.ph figcaption { font-size: 11.5px; color: var(--ivory-dim); line-height: 1.6; }
+.ph figcaption span { display: block; margin-top: 4px; opacity: 0.8; }
+.intro { margin: 10px 0 0; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./index.html" title="3D 뷰어의 처음 화면으로 갑니다">3D 뷰어</a>
+  <h1>인물 관계도<small id="range"></small></h1>
+  <button type="button" class="back" id="homeBtn" title="고른 사람과 선을 풀고 관계도의 처음 화면으로 돌아갑니다">처음 화면</button>
+  <input class="search" id="q" type="search" placeholder="이름 찾기" aria-label="이름 찾기">
+  <a class="back" id="zoom" href="#"></a>
+  <div class="chips" id="chips" role="group" aria-label="관계의 종류 켜기와 끄기"></div>
+</header>
+<div class="scroll" id="scroll">
+  <div class="head" id="head"><div class="bands" id="bands"></div><div class="axis" id="axis"></div></div>
+  <div class="lane-tags" id="laneTags"></div>
+  <svg id="chart" role="img" aria-label="시대 변천 위에 놓은 인물 관계도"></svg>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+
+<script>
+(async function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const load = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [D, C, R] = await Promise.all([load('./data/people_relations.json'), load('./data/contents.json'), load('./data/reports.json')]);
+  const panel = document.getElementById('panel');
+  if (!D) { panel.innerHTML = '<p class="note">자료 파일(data/people_relations.json)을 읽지 못했습니다.</p>'; return; }
+
+  // 근거: c:자료 id, r:보고서 id, x:이 파일의 sources
+  const cMap = new Map(((C && C.items) || []).map((x) => [x.id, x]));
+  const rList = Array.isArray(R) ? R : (R ? Object.values(R).find(Array.isArray) || [] : []);
+  const rMap = new Map(rList.map((x) => [x.id, x]));
+  const GZ = '<span class="gr gz">추론</span>';
+  function srcInfo(key) {
+    const [k, id] = [key.slice(0, 1), key.slice(2)];
+    if (k === 'c') { const x = cMap.get(id); return { label: x ? x.title : id, vurl: x ? './index.html#content=' + encodeURIComponent(id) : '', url: x && /^https?:/.test(x.url || '') ? x.url : '', grade: '이야기·기록' }; }
+    if (k === 'r') { const x = rMap.get(id); return { label: (x ? x.title : id), vurl: x ? './index.html#report=' + encodeURIComponent(id) : '', url: '', grade: '주제 연구 보고서' }; }
+    const x = D.sources[id] || {}; return { label: x.label || id, url: x.url || '', grade: x.grade || '' };
+  }
+
+  const Y0 = D.range[0], Y1 = D.range[1], X0 = 190, ROW = 28, LANE_H = 34, PAD_R = 60;
+  // 처음에는 전체 기간이 한 화면에 들어오게 그리고, 「넓게 보기」를 누르면 한 해를 20px로 그린다
+  const wide = new URLSearchParams(location.search).get('z') === 'wide';
+  const fit = Math.floor((document.getElementById('scroll').clientWidth - X0 - PAD_R - 16) / (Y1 - Y0 + 1));
+  const PPY = wide ? 20 : Math.max(11, Math.min(20, fit));
+  const zoom = document.getElementById('zoom'); zoom.textContent = wide ? '한눈에 보기' : '넓게 보기'; zoom.href = wide ? './people.html' : './people.html?z=wide';
+  const X = (y) => X0 + (y - Y0) * PPY;
+  const W = X(Y1 + 1) + PAD_R;
+  document.getElementById('range').textContent = Y0 + '～' + Y1;
+
+  // 시대 띠와 연도 눈금
+  const bands = document.getElementById('bands'), axis = document.getElementById('axis');
+  bands.style.width = axis.style.width = W + 'px';
+  D.bands.forEach((b) => { const d = document.createElement('div'); d.className = 'band ' + b.tone; d.style.left = X(b.from) + 'px'; d.style.width = Math.max(8, X(b.to) - X(b.from) - 2) + 'px'; d.style.top = (3 + b.row * 25) + 'px'; d.textContent = b.label; d.title = b.label + ' (' + Math.floor(b.from) + '～' + (b.to >= Y1 ? '' : Math.floor(b.to)) + ')'; bands.appendChild(d); });
+  for (let y = Math.ceil(Y0 / 5) * 5; y <= Y1; y += 5) { const s = document.createElement('span'); s.style.left = X(y) + 'px'; s.textContent = y; axis.appendChild(s); }
+
+  // 줄 배치
+  const pos = new Map(); let yy = 6; const laneBoxes = [];
+  D.lanes.forEach((ln) => {
+    const top = yy; yy += LANE_H;
+    D.people.filter((p) => p.lane === ln.id).forEach((p) => { pos.set(p.id, yy + ROW / 2); yy += ROW; });
+    yy += 10; laneBoxes.push({ ln, top, bottom: yy - 6 });
+  });
+  const H = yy + 30;
+  const svg = document.getElementById('chart'); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const tags = document.getElementById('laneTags');
+  laneBoxes.forEach((b, i) => {
+    if (i % 2 === 0) svg.appendChild(el('rect', { class: 'lane-bg', x: 0, y: b.top, width: W, height: b.bottom - b.top }));
+    const t = document.createElement('div'); t.style.top = (b.top + 7) + 'px'; t.textContent = b.ln.label; tags.appendChild(t);
+  });
+  const grid = el('g', { class: 'grid' }); svg.appendChild(grid);
+  for (let y = Y0; y <= Y1 + 1; y++) if (y % 5 === 0) grid.appendChild(el('line', { class: y % 10 === 0 ? 'dec' : '', x1: X(y), x2: X(y), y1: 0, y2: H }));
+
+  const typeLabel = Object.fromEntries(D.types.map((t) => [t.id, t.label]));
+  const pById = new Map(D.people.map((p) => [p.id, p]));
+  const gEdges = el('g'), gPeople = el('g'); svg.appendChild(gEdges); svg.appendChild(gPeople);
+
+  // 관계선
+  const edgeEls = [];
+  D.links.forEach((L, i) => {
+    const ya = pos.get(L.a), yb = pos.get(L.b); if (ya == null || yb == null) return;
+    const x = X(L.y), bulge = Math.min(70, 16 + Math.abs(yb - ya) * 0.14) * (i % 2 ? 1 : -1);
+    const d = `M${x},${ya} C${x + bulge},${ya} ${x + bulge},${yb} ${x},${yb}`;
+    const path = el('path', { class: 'e t-' + L.t + (L.guess ? ' guess' : ''), d }), hit = el('path', { class: 'e-hit', d });
+    const d1 = el('circle', { class: 'dot', cx: x, cy: ya, r: 3 }), d2 = el('circle', { class: 'dot', cx: x, cy: yb, r: 3 });
+    const tt = el('title', {}, `${Math.floor(L.y)}년 · ${pById.get(L.a).name} — ${pById.get(L.b).name} · ${typeLabel[L.t]}${L.guess ? ' · 추론' : ''}`); hit.appendChild(tt);
+    [path, hit, d1, d2].forEach((n) => gEdges.appendChild(n));
+    hit.addEventListener('click', (ev) => { ev.stopPropagation(); selectLink(i); });
+    path.addEventListener('click', (ev) => { ev.stopPropagation(); selectLink(i); });
+    edgeEls[i] = { path, hit, dots: [d1, d2], L };
+  });
+  const dotColor = { succ: '#deb266', appoint: '#d47152', teach: '#7ea892', peer: '#93a6bd', event: '#c3b1dc', care: '#86bcd6' };
+  edgeEls.forEach((e) => e && e.dots.forEach((d) => d.setAttribute('fill', dotColor[e.L.t])));
+
+  // 사람
+  const pEls = new Map();
+  D.people.forEach((p) => {
+    const y = pos.get(p.id), g = el('g', { class: 'p lane-' + p.lane, tabindex: 0, role: 'button', 'aria-label': p.name + ' ' + (p.role || '') });
+    const marks = [].concat((p.spans || []).map((s) => [s[0], s[1]]), (p.points || []).map((s) => [s[0], s[0]]));
+    const minY = Math.min(...marks.map((m) => m[0])), maxY = Math.max(...marks.map((m) => m[1]));
+    g.appendChild(el('rect', { class: 'hit', x: X(minY) - 160, y: y - ROW / 2, width: X(maxY) - X(minY) + 170, height: ROW }));
+    if (maxY > minY) g.appendChild(el('line', { class: 'thread', x1: X(minY), x2: X(maxY), y1: y, y2: y }));
+    (p.spans || []).forEach((s) => { const r = el('rect', { class: 'span', x: X(s[0]), y: y - 6, width: Math.max(4, X(s[1]) - X(s[0])), height: 12 }); r.appendChild(el('title', {}, `${Math.floor(s[0])}～${Math.floor(s[1])} ${s[2] || ''}`)); g.appendChild(r); });
+    (p.points || []).forEach((s) => { const c = el('circle', { class: 'pt', cx: X(s[0]), cy: y, r: 5 }); c.appendChild(el('title', {}, `${Math.floor(s[0])} ${s[1] || ''}`)); g.appendChild(c); });
+    const tx = el('text', { x: X(minY) - 9, y: y + 4, 'text-anchor': 'end' }, p.name); g.appendChild(tx);
+    g.addEventListener('click', (ev) => { ev.stopPropagation(); selectPerson(p.id); });
+    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(p.id); } });
+    gPeople.appendChild(g); pEls.set(p.id, g);
+  });
+
+  // 관계 종류 단추
+  const off = new Set(), chips = document.getElementById('chips');
+  D.types.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.innerHTML = `<i style="background:${dotColor[t.id]}"></i>${esc(t.label)}`; b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', () => { off.has(t.id) ? off.delete(t.id) : off.add(t.id); b.classList.toggle('off', off.has(t.id)); b.setAttribute('aria-pressed', String(!off.has(t.id))); applyFilter(); }); chips.appendChild(b); });
+  function applyFilter() { edgeEls.forEach((e) => { if (!e) return; const h = off.has(e.L.t); [e.path, e.hit, ...e.dots].forEach((n) => n.classList.toggle('hidden', h)); }); }
+
+  // 근거 번호 붙이기
+  function withSources(build) { const list = []; const cite = (keys) => (keys || []).map((k) => { let i = list.indexOf(k); if (i < 0) { list.push(k); i = list.length - 1; } return `<sup><a href="#s${i + 1}">${i + 1}</a></sup>`; }).join('');
+    const body = build(cite); if (!list.length) return body;
+    return body + `<div class="sec">근거</div><ul class="src">` + list.map((k, i) => { const s = srcInfo(k); return `<li id="s${i + 1}"><span class="n">${i + 1}</span>${s.vurl ? `<a href="${esc(s.vurl)}" title="3D 뷰어에서 이 자료를 엽니다">${esc(s.label)}</a>${s.url ? `<a class="vw" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">원문</a>` : ''}` : (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>` : esc(s.label))}${s.grade ? `<span class="gr">${esc(s.grade)}</span>` : ''}</li>`; }).join('') + '</ul>'; }
+
+  // 그 사람의 약력이 근거로 든 뷰어 자료 가운데 인물 자료 1건(없으면 빈 값)
+  function cardOf(p) { for (const f of p.facts || []) for (const k of f[1] || []) { if (!k.startsWith('c:')) continue; const x = cMap.get(k.slice(2)); if (x && (/^(jp_)?fig_/.test(x.id) || x.category === 'real_figure')) return x.id; } return ''; }
+  // 그 사람의 약력과 관계가 근거로 든 주제 연구 보고서, 그리고 이야기·기록의 인물 자료의 요약을 함께 보여 준다
+  function moreOf(p, rels) {
+    const keys = []; const add = (k) => { if (!keys.includes(k)) keys.push(k); };
+    (p.facts || []).forEach((f) => (f[1] || []).forEach(add)); rels.forEach((r) => (r.L.src || []).forEach(add));
+    const reps = keys.filter((k) => k.startsWith('r:')).map((k) => rMap.get(k.slice(2))).filter((x) => x && x.summary);
+    const card = cMap.get(cardOf(p));
+    let h = '';
+    if (reps.length) h += `<div class="sec">주제 연구 보고서</div>` + reps.map((x) => `<div class="more"><a href="./index.html#report=${encodeURIComponent(x.id)}">${esc(x.shortTitle || x.title)}</a><p>${esc(x.summary)}</p></div>`).join('');
+    if (card && card.summary) h += `<div class="sec">이야기·기록</div><div class="more"><a href="./index.html#content=${encodeURIComponent(card.id)}">${esc(card.title)}</a><p>${esc(card.summary)}</p></div>`;
+    return h;
+  }
+  function clearMarks() { svg.classList.remove('dimmed'); pEls.forEach((g) => g.classList.remove('on', 'sel')); edgeEls.forEach((e) => e && [e.path, ...e.dots].forEach((n) => n.classList.remove('on'))); }
+
+  function selectPerson(id, noScroll) {
+    const p = pById.get(id); if (!p) return; clearMarks(); svg.classList.add('dimmed');
+    const g = pEls.get(id); g.classList.add('on', 'sel');
+    const rels = D.links.map((L, i) => ({ L, i })).filter((r) => r.L.a === id || r.L.b === id).sort((a, b) => a.L.y - b.L.y);
+    rels.forEach((r) => { const e = edgeEls[r.i]; if (!e) return; [e.path, ...e.dots].forEach((n) => n.classList.add('on')); pEls.get(r.L.a === id ? r.L.b : r.L.a).classList.add('on'); });
+    panel.innerHTML = withSources((cite) => `
+      <h2>${esc(p.name)}${p.hanja ? `<span>${esc(p.hanja)}</span>` : ''}</h2>
+      <div class="meta">${p.life ? `<b>${esc(p.life)}</b> · ` : ''}${esc(p.role || '')}</div>
+      ${p.photo ? `<figure class="ph"><img src="${esc(p.photo.src)}" alt="${esc(p.name)}의 사진"><figcaption>${esc(p.photo.caption || '')}<span>${esc(p.photo.credit || '')}</span></figcaption></figure>` : ''}
+      ${p.intro ? `<div class="sec">누구인가</div><p class="intro">${esc(p.intro[0])}${cite(p.intro[1])}</p>` : ''}
+      <div class="sec">이 병원과 학교에서</div>
+      <ul>${p.facts.map((f) => `<li>${f[2] ? GZ : ''}${esc(f[0])}${cite(f[1])}</li>`).join('')}</ul>
+      ${moreOf(p, rels)}
+      <div class="sec">이어진 사람 ${rels.length}</div>
+      <ul>${rels.length ? rels.map((r) => { const o = pById.get(r.L.a === id ? r.L.b : r.L.a); return `<li class="rel" data-go="${esc(o.id)}"><span class="yr">${Math.floor(r.L.y)}</span><span class="who">${esc(o.name)}</span><span class="ty">${esc(typeLabel[r.L.t])}</span><br>${r.L.guess ? GZ : ''}${esc(r.L.text)}${cite(r.L.src)}</li>`; }).join('') : '<li>이 그림에 넣은 관계가 없습니다.</li>'}</ul>
+      ${cardOf(p) ? `<a class="btn-reset" href="./index.html#content=${encodeURIComponent(cardOf(p))}">3D 뷰어에서 이 사람의 자료 보기</a>` : ''}
+      <button type="button" class="btn-reset" id="reset">전체 보기</button>`);
+    wirePanel(); if (!noScroll) reveal(g);
+  }
+  function selectLink(i) {
+    const e = edgeEls[i]; if (!e) return; const L = e.L; clearMarks(); svg.classList.add('dimmed');
+    [e.path, ...e.dots].forEach((n) => n.classList.add('on')); pEls.get(L.a).classList.add('on'); pEls.get(L.b).classList.add('on');
+    const a = pById.get(L.a), b = pById.get(L.b);
+    panel.innerHTML = withSources((cite) => `
+      <h2>${esc(a.name)} — ${esc(b.name)}</h2>
+      <div class="meta"><b>${Math.floor(L.y)}년</b> · ${esc(typeLabel[L.t])}</div>
+      <ul><li>${L.guess ? GZ : ''}${esc(L.text)}${cite(L.src)}</li></ul>
+      <div class="sec">두 사람</div>
+      <ul><li class="rel" data-go="${esc(a.id)}"><span class="who">${esc(a.name)}</span> ${esc(a.role || '')}</li><li class="rel" data-go="${esc(b.id)}"><span class="who">${esc(b.name)}</span> ${esc(b.role || '')}</li></ul>
+      <button type="button" class="btn-reset" id="reset">전체 보기</button>`);
+    wirePanel();
+  }
+  function home() {
+    clearMarks();
+    const laneColor = { head: '#deb266', jp: '#9a8f7a', kr: '#7ea892', etc: '#93a6bd', pt: '#d47152' };
+    panel.innerHTML = `
+      <h2>사람을 누르면 이어진 사람만 남습니다</h2>
+      <div class="meta">사람 <b>${D.people.length}</b>명 · 관계 <b>${D.links.length}</b>건 · ${Y0}～${Y1}</div>
+      <p class="note">가로는 연도이고, 맨 위의 띠는 병원과 학교의 이름이 바뀐 차례입니다. 막대는 그 사람이 이 병원과 학교에 있던 해이고, 점은 한 해의 일입니다. 사람과 사람을 잇는 선은 그 일이 있던 해에 그었습니다.</p>
+      <div class="sec">선의 종류</div>
+      <div class="legend">${D.types.map((t) => `<span><i style="background:${dotColor[t.id]}"></i>${esc(t.label)}</span>`).join('')}</div>
+      <div class="sec">줄의 묶음</div>
+      <div class="legend">${D.lanes.map((l) => `<span><b style="background:${laneColor[l.id]}"></b>${esc(l.label)}</span>`).join('')}</div>
+      <div class="sec">읽을 때</div>
+      <p class="note">${esc(D.note)}</p>`;
+  }
+  function wirePanel() { panel.scrollTop = 0; panel.querySelectorAll('[data-go]').forEach((n) => n.addEventListener('click', () => selectPerson(n.dataset.go))); const r = document.getElementById('reset'); if (r) r.addEventListener('click', home); }
+  const sc = document.getElementById('scroll');
+  function reveal(g) { const b = g.getBBox(), headH = document.getElementById('head').offsetHeight; const tx = Math.max(0, b.x - 60), ty = Math.max(0, b.y - (sc.clientHeight - headH) / 2);
+    if (b.x < sc.scrollLeft + 40 || b.x + b.width > sc.scrollLeft + sc.clientWidth - 40) sc.scrollTo({ left: tx, behavior: 'smooth' });
+    if (b.y < sc.scrollTop || b.y > sc.scrollTop + sc.clientHeight - headH - 40) sc.scrollTo({ top: ty, behavior: 'smooth' }); }
+  svg.addEventListener('click', home);
+
+  // 이름 찾기
+  const q = document.getElementById('q');
+  q.addEventListener('input', () => { const v = q.value.trim(); pEls.forEach((g, id) => { const p = pById.get(id); g.classList.toggle('found', !!v && (p.name.includes(v) || (p.hanja || '').includes(v))); }); });
+  q.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter') return; const v = q.value.trim(); const hit = D.people.find((p) => v && (p.name.includes(v) || (p.hanja || '').includes(v))); if (hit) selectPerson(hit.id); });
+
+  document.getElementById('homeBtn').addEventListener('click', () => { home(); q.value = ''; pEls.forEach((g) => g.classList.remove('found')); sc.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); const z = new URLSearchParams(location.search).get('z'); history.replaceState(null, '', location.pathname + (z ? '?z=' + encodeURIComponent(z) : '')); });
+  home();
+  const first = new URLSearchParams(location.search).get('p'); if (first && pById.has(first)) selectPerson(first);
+})();
+</script>
+</body>
+</html>

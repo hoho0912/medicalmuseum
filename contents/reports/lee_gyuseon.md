@@ -3,16 +3,16 @@ id: report_lee_gyuseon
 kind: 인물
 topic: 이규선
 searchWords: 李圭璿, 이규준, 청진동 내과
-title: 이규선은 어떤 의사였나
+title: 대한의원 의관 이규선
 period: 1900~1929년
 date: 2026-12-23
 answer: 이규선은 대한의원이 문을 연 1907년부터 일한 한국인 의사다. 정부 병원의 의사로 시작해 대한의원의 의관이 되었고, 병합 뒤에는 병원을 떠나 청진동에서 내과를 열었다. 이름이 비슷한 한의학자 이규준과 자주 혼동되지만 다른 사람이다.
 ---
-## 이 사람이 왜 나오는가
+## 병원과의 관계
 
 이규선은 1900년에 내부병원 의사로 일하고 있었다. 내부병원은 정부가 세운 병원으로 대한의원의 앞 기관 가운데 하나다. [[supp_krstaff_hwangseong_1900_internal_hosp_staff]] 1907년 3월 15일 대한의원이 직원을 처음 임명할 때 의원으로 이름이 올랐다. [[supp_krstaff_hwangseong_1907_daehan_initial_roster]]
 
-## 무슨 일이 있었는가
+## 있었던 일
 
 1908년 1월에는 대한의원 의관이 되었다. [[supp_jisy_hs_19080126_haksaenggam_appt]] 병합 뒤인 1910년 10월 조선총독부의원의 정식 직원 명단에는 이름이 없다. [[p2_shok_ggk_19101031_hosp_oct1_panim_roster]]
 

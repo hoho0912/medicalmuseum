@@ -2,9 +2,9 @@
 
 대한의원(사적 제248호) 및 연건동 일대(옛 함춘원·경모궁지·대한의원·조선총독부의원·경성제국대학 의학부·현 서울대학교병원 캠퍼스)와 관련된 실재 인물, 역사 이야기·사건, 근현대 신문·관보·공문서, 문학·수필·가상 콘텐츠, 다각도 시각·기념사진 미디어를 1차·공신력 출처 기준으로 수집해 지도 정합(3D 뷰어 통합 검색·시대별 스토리 레이어)에 연결한 폴더입니다.
 
-- **전체 통합 목록 바로가기 (확정 823건 = 국내 476 + 일본·해외 256 + 영어권 90, `collectionVersion 2.0.0`)**: [`콘텐츠_전체목록.md`](./콘텐츠_전체목록.md) · [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) · [`manifest_combined.json`](./manifest_combined.json)
+- **전체 통합 목록 바로가기 (확정 872건 = 국내 497 + 일본·해외 284 + 영어권 90, `collectionVersion 2.0.0`)**: [`콘텐츠_전체목록.md`](./콘텐츠_전체목록.md) · [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) · [`manifest_combined.json`](./manifest_combined.json)
 - **통합 빌드 및 뷰어 연동 스크립트**: [`scripts/consolidate_contents_catalog.py`](../scripts/consolidate_contents_catalog.py)(1~13차 통합 목록 생성) → [`scripts/build_contents_data.py`](../scripts/build_contents_data.py)([`viewer/data/contents.json`](../viewer/data/contents.json) 및 `viewer/assets/contents/` 생성)
-- **원문 확인 현황 (823건 전체)**: 1~9차 252건 2026-12-17 원문 직접 대조 + 10차 보저 중령 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 `verify_data.py` 3회 연속 ALL PASS + 13차 291건 가운데 277건은 원문을 열어 확인, 14건은 공개된 문장 일부만 확인.
+- **원문 확인 현황 (872건 전체)**: 1~9차 252건 2026-12-17 원문 직접 대조 + 10차 보저 중령 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 `verify_data.py` 3회 연속 ALL PASS + 13차 340건 가운데 326건은 원문을 열어 확인, 14건은 공개된 문장 일부만 확인.
 - **다중 파일 경로 표기 규칙 (`relative_media_path`)**: 한 행에 여러 펼침면 이미지·판독 도판·텍스트가 함께 붙을 때는 `relative_media_path` 칸에 각 상대 경로를 `; `(세미콜론+공백)로 이어 적습니다.
 - **하위 큐레이션·조사 패키지**: [다각도 시각·기념사진 6차(50건)](./multi_angle_wave6.md) · [졸업생·진로 7차(22건)](./graduates_non_independence_wave7.md) · [순수 영어권 8~9차(29건)](./english/README.md) · [10차 보저 중령(23건)](./boger_1909_1910/보저중령_자료목록.md) · [11차 1차 보완조사(139건)](./supplement_20261221/대한의원_보완조사_종합보고서.md) · [12차 2차 보완조사(118건)](./supplement_20261221_p2/대한의원_2차보완조사_종합보고서.md)
 
@@ -67,7 +67,7 @@
 - **국내 미소개·희귀 스토리텔링 큐레이션 (18건)**: [`japan/storytelling_discoveries.md`](./japan/storytelling_discoveries.md)
 - **일본 미공개 문화콘텐츠 5차 큐레이션 (22건)**: [`japan/cultural_content_wave5.md`](./japan/cultural_content_wave5.md)
 - **국내·일본 다각도 시각·기념사진 6차 큐레이션 (50건)**: [`multi_angle_wave6.md`](./multi_angle_wave6.md)
-- **국내·일본·영어권 통합 전체 목록 및 지도 정합 JSON**: [`콘텐츠_전체목록.md`](./콘텐츠_전체목록.md) · [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) · [`manifest_combined.json`](./manifest_combined.json) (**총 823건** = 국내 476건 + 일본·해외 256건 + 영어권 90건 / 고유 URL 823건 / 연계 3D 건물 **64개 동**)
+- **국내·일본·영어권 통합 전체 목록 및 지도 정합 JSON**: [`콘텐츠_전체목록.md`](./콘텐츠_전체목록.md) · [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) · [`manifest_combined.json`](./manifest_combined.json) (**총 872건** = 국내 497건 + 일본·해외 284건 + 영어권 90건 / 고유 URL 872건 / 연계 3D 건물 **64개 동**)
 - **일본·해외 분야별 구성 (총 119건)**:
   - 일본 측 실재인물 (`11건`, 8차 위키 교체·JP 이관 1건 포함): [`japan/real_figures/`](./japan/real_figures/README.md)
   - 일본 측 역사 이야기·기관 기록·실화 (`32건`, 7차 14건 포함): [`japan/historical_stories/`](./japan/historical_stories/README.md)
@@ -98,6 +98,6 @@
 - **세부 보고서**: [`촉탁_법제_및_지석영_사무촉탁_분석.md`](./supplement_20261221_p2/촉탁_법제_및_지석영_사무촉탁_분석.md), [`불령선인_판결문_독립운동_역할보고서.md`](./supplement_20261221_p2/불령선인_판결문_독립운동_역할보고서.md), [`영업면허_상업등기_개업활동_보고서.md`](./supplement_20261221_p2/영업면허_상업등기_개업활동_보고서.md), [`판임관_초기졸업생_공공사회_역할보고서.md`](./supplement_20261221_p2/판임관_초기졸업생_공공사회_역할보고서.md)
 - **구성**: `p2_shokutaku` 17건 + `p2_futei` 18건 + `p2_business` 46건 + `p2_press_social` 37건 / 미확인 분리 25건.
 
-## 10. 13차 — 주제 연구 보고서 근거 보충 (`contents/supplement_20261223/`, 291건)
+## 10. 13차 — 주제 연구 보고서 근거 보충 (`contents/supplement_20261223/`, 340건)
 - **데이터**: [`supplement_20261223/manifest.json`](./supplement_20261223/manifest.json), 도판 `supplement_20261223/plates/`
 - **쓰는 법**: 주제 연구 보고서에 이야기·기록에 없는 근거가 필요하면 이 목록 끝에 항목을 더하고 `python3 scripts/consolidate_contents_catalog.py`와 `python3 scripts/build_contents_data.py --source contents`를 차례로 돌립니다.

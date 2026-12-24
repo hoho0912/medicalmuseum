@@ -3,16 +3,16 @@ id: report_yu_byeongpil
 kind: 인물
 topic: 유병필
 searchWords: 劉秉珌, 劉秉泌, 보생의원, 보성의원
-title: 유병필은 대한의원을 떠나 무엇을 했나
+title: 대한의원 교수 유병필
 period: 1902~1928년
 date: 2026-12-23
 answer: 유병필은 관립의학교 첫 졸업생으로 대한의원에서 학생을 가르친 의사다. 1910년 병원을 떠나 황토현에서 보생의원을 열었다. 그 뒤 한성의사회 회장과 경기도평의회원을 지냈다.
 ---
-## 이 사람이 왜 나오는가
+## 병원과의 관계
 
 유병필은 1902년 관립의학교를 첫 회로 졸업했고 [[supp_krstaff_hwangseong_1910_yubyeongpil_bosaeng]], 1907년 3월 대한의원의 교관으로 임명되었다. [[supp_krstaff_hwangseong_1907_daehan_initial_roster]] 1908년 1월에는 교수가 되었다. [[supp_jisy_hs_19080126_haksaenggam_appt]]
 
-## 무슨 일이 있었는가
+## 있었던 일
 
 1910년 8월 유병필은 황토현 보생의원에서 진료를 시작했다. [[supp_krstaff_hwangseong_1910_yubyeongpil_bosaeng]] 같은 달 한국인 의사 단체인 대한의사총합소가 따로 의학교를 세우려 할 때 교사로 뽑혔다. [[supp_krstaff_daehanmaeil_1910_yubyeongpil_ansangho_medassoc]]
 

@@ -8,23 +8,23 @@
   ],
   "createdAt": "2026-12-11",
   "updatedAt": "2026-12-23",
-  "verificationStatus": "1~12차 532건 전수 교차검증 완료, 13차 291건 가운데 277건은 원문을 열어 확인, 14건은 공개된 문장 일부만 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
+  "verificationStatus": "1~12차 532건 전수 교차검증 완료, 13차 340건 가운데 326건은 원문을 열어 확인, 14건은 공개된 문장 일부만 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
   "summary": {
-    "totalItems": 823,
+    "totalItems": 872,
     "byOriginRegion": {
-      "KR": 476,
-      "JP": 256,
+      "KR": 497,
+      "JP": 284,
       "EN": 90
     },
     "byCategory": {
       "real_figure": 100,
-      "historical_story": 248,
-      "newspaper_article": 345,
+      "historical_story": 284,
+      "newspaper_article": 357,
       "literature_essay": 45,
-      "media_visual_audio": 85
+      "media_visual_audio": 86
     },
     "byRealityType": {
-      "real": 782,
+      "real": 831,
       "nonfiction_essay": 33,
       "fiction": 8
     },
@@ -41,11 +41,11 @@
       "10차": 23,
       "11차": 139,
       "12차": 118,
-      "13차": 291
+      "13차": 340
     },
     "byViewerEra": {
       "0": 27,
-      "1": 293,
+      "1": 342,
       "2": 321,
       "3": 283,
       "4": 47,
@@ -53,11 +53,11 @@
       "6": 22,
       "7": 27
     },
-    "uniqueSourceUrls": 823,
+    "uniqueSourceUrls": 872,
     "uniqueTargetBuildings": 64,
     "bySourceCheck": {
       "있음(글자 조각 대조)": 131,
-      "있음(직접 읽음)": 495,
+      "있음(직접 읽음)": 544,
       "열지 못함(원문 비공개·관내 열람)": 6,
       "있음(일부 확인 못 함)": 22,
       "고침(원문과 달랐음)": 2,
@@ -14699,7 +14699,7 @@
       ],
       "anchor_precision": "building_exact",
       "summary": "국립한글박물관 소장 실물 사진첩(한구 18933, e뮤지엄 PS0100203400601893300000, 공공누리 제1유형) 중 대한의원 관련 핵심 3개 펼침면입니다. 2번 펼침면에는 1908년 동쪽 날개채 건립 이전 본관 동측 박공벽(4+3창)과 경사로를 예각으로 담은 SE→NW 급사각 사진이, 3번 펼침면에는 1908년 6월(明治四十一年六月) 낙산 대한의원 운동회 사진이, 4번 펼침면에는 현판 '大韓醫院附屬醫學校'가 걸린 건물 현관 앞에서 촬영한 3줄 31명(뒷줄 10·가운데줄 11·앞줄 10) 단체사진(우측 여백 수기 '明治四十四年十一月 第二回卒業式' 및 '池學監'·'院長 菊池常三郎'·'副院長 高階經本' 등 명단)이 원본 화질로 수록되어 있습니다.",
-      "visual_description": "공공누리 제1유형 고해상도 스캔 3개 펼침면(각 3000×2100 px)을 모두 로컬 저장했습니다.\n- **대표 면 (`kr_media_hangeul_18933_1908_album.jpg`, 2번 펼침면)**: 본관 동측 박공벽(4+3창)과 경사로가 가림 없이 노출된 1908년 급사각 사진(`京城大韓醫院`)이 수록되어 있습니다.\n- **3번 펼침면 (`kr_media_hangeul_18933_1908_album_p3_sports.jpg`)**: 좌측 면에 사진 3매(상단 좌 `秘苑觀覽` 정자 앞 일행 단체사진, 상단 우 `明治三十九年十一月十九日大韓赤十字病院 / 思ヒ出多キ今ハ昔` 은화 열화 사진, 하단 `明治四十一年六月 駱山 / 大韓醫院運動會 / 大關 天野` 천막·관중 앞 씨름·스모 시합 장면)가 붙어 있고, 우측 면에는 건물 회랑 앞 군복 차림 대규모 단체사진(하단 먹글씨 주기 `明治四十四年九月於龍山 / 韓國軍醫會總會` 및 참석자 직위·성명 7줄)이 붙어 있습니다.\n- **4번 펼침면 (`kr_media_hangeul_18933_1908_album_p4_grad.jpg`)**: 좌측 면에 `大韓醫院附屬醫學校` 현판이 걸린 건물 현관 앞 3줄 31명(뒷줄 10명·가운데줄 11명·앞줄 10명, 1:1 원본 직접 계수) 단체사진과 우측 여백 연필 주기(`明治四十四年十一月 第二回卒業式` 및 `池學監`·`院長 菊池常三郎`·`副院長 高階經本` 등 참석자 명단)가 수록되어 있습니다. 우측 면에는 붉은 벽돌 건물 앞 군복 차림 단체사진(좌측 먹글씨 주기 `出征前 / 明治三十七年十月 歩兵第三聯隊ニ於テ 見習醫官一同`)이 붙어 있습니다.",
+      "visual_description": "공공누리 제1유형 고해상도 스캔 3개 펼침면(각 3000×2100 px)을 모두 로컬 저장했습니다.\n- **대표 면 (`kr_media_hangeul_18933_1908_album.jpg`, 2번 펼침면)**: 본관 동측 박공벽(4+3창)과 경사로가 가림 없이 노출된 1908년 급사각 사진(`京城大韓醫院`)이 수록되어 있습니다.\n- **3번 펼침면 (`kr_media_hangeul_18933_1908_album_p3_sports.jpg`)**: 좌측 면에 사진 3매(상단 좌 `秘苑觀覽` 정자 앞 일행 단체사진, 상단 우 `明治三十九年十一月十九日大韓赤十字病院 / 思ヒ出多キ今ハ昔` 은화 열화 사진, 하단 `明治四十一年六月 駱山 / 大韓醫院運動會 / 大關 矢野` 천막·관중 앞 씨름·스모 시합 장면)가 붙어 있고, 우측 면에는 건물 회랑 앞 군복 차림 대규모 단체사진(하단 먹글씨 주기 `明治四十四年九月於龍山 / 韓國軍醫會總會` 및 참석자 직위·성명 7줄)이 붙어 있습니다.\n- **4번 펼침면 (`kr_media_hangeul_18933_1908_album_p4_grad.jpg`)**: 좌측 면에 `大韓醫院附屬醫學校` 현판이 걸린 건물 현관 앞 3줄 31명(뒷줄 10명·가운데줄 11명·앞줄 10명, 1:1 원본 직접 계수) 단체사진과 우측 여백 연필 주기(`明治四十四年十一月 第二回卒業式` 및 `池學監`·`院長 菊池常三郎`·`副院長 高階經本` 등 참석자 명단)가 수록되어 있습니다. 우측 면에는 붉은 벽돌 건물 앞 군복 차림 단체사진(좌측 먹글씨 주기 `出征前 / 明治三十七年十月 歩兵第三聯隊ニ於テ 見習醫官一同`)이 붙어 있습니다.",
       "key_excerpt_or_fact": "국립한글박물관 한구 18933 (공공누리 제1유형, 1:1 원본 판독): ① 2번 펼침면 「京城大韓醫院」 1908 본관 동측면 급사각, ② 3번 펼침면 「明治四十一年六月 駱山 大韓醫院運動會」, ③ 4번 펼침면 현판 「大韓醫院附屬醫學校」 현관 앞 31명(10+11+10) 단체사진 및 우측 여백 수기 「明治四十四年十一月 第二回卒業式」",
       "storytelling_hook": "1908년 대한의원 개원 직후의 동측면 건축 원형, 낙산 운동회, '大韓醫院附屬醫學校' 현판 아래 제2회 졸업식 31명 단체사진을 공공누리 제1유형 3000 px 원본으로 한꺼번에 확보한 사진첩입니다.",
       "cultural_content_application": "공공누리 제1유형(상업·변경 자유이용) 3개 펼침면 전체 로컬 저장. 1기 본관 동측면(날개채 증축 전) 3D 검증 및 '대한의원 동측면·낙산 운동회·부속의학교 제2회 졸업식' 씬에 즉시 2차 가공 가능.",
@@ -14774,7 +14774,7 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "붉은 글씨 '京城大韓醫院' · '明治四十一年六月 駱山 大韓醫院運動會 大関 天野' · 현판 '大韓醫院附屬醫學校' · 연필 '明治四十四年十一月 第二回卒業式' · 앞줄 10·가운데 11·뒷줄 10 = 31명 · '出征前 明治三十七年十月 步兵第三聯隊ニ於テ見習醫官一同' · 소장품번호 '한구18933'"
+      "source_check_note": "붉은 글씨 '京城大韓醫院' · '明治四十一年六月 駱山 大韓醫院運動會 大関 矢野' · 현판 '大韓醫院附屬醫學校' · 연필 '明治四十四年十一月 第二回卒業式' · 앞줄 10·가운데 11·뒷줄 10 = 31명 · '出征前 明治三十七年十月 步兵第三聯隊ニ於テ見習醫官一同' · 소장품번호 '한구18933'"
     },
     {
       "record_id": "kr_media_much_18906_1908_opening_set",
@@ -30646,7 +30646,7 @@
         "pharm_1908"
       ],
       "summary": "1909년 4월 26일 일본인 의관 7명과 약제관 고지마 다카사토(兒島高里)가 교수 겸임, 교수 고타케 다케지·구보 다케시가 의관 겸임으로 발령된 다음 날(4월 27일), 한국인 의관 최국현(崔國鉉)이 대한의원 교수 겸임, 교수 유세환(劉世煥)이 대한의원 의관 겸임으로 임명된 1차 관보 전재 기록이다.",
-      "key_excerpt_or_fact": "1면 1단 발췌: '四月二十七日 兼任大韓醫院敎授 大韓醫院醫官 崔國鉉 △兼任大韓醫院醫官 大韓醫院敎授 劉世煥'",
+      "key_excerpt_or_fact": "1면 1단 발췌: '四月二十六日 … 大韓醫院醫官 金井豊七 大韓醫院醫官 多多見五郞 大韓醫院醫官 矢野謙古 大韓醫院醫官 淸水武文 大韓醫院藥劑官 兒島高里 兼任大韓醫院敎授' / '四月二十七日 兼任大韓醫院敎授 大韓醫院醫官 崔國鉉 △兼任大韓醫院醫官 大韓醫院敎授 劉世煥'",
       "source_title": "황성신문 1909년 5월 2일 (관보 전재)",
       "source_institution": "황성신문사 / 국립중앙도서관 대한민국 신문아카이브 (원소장처 국립고궁박물관)",
       "archive_ref": "CNTS-00093848103",
@@ -51113,6 +51113,2647 @@
       "source_title": "동아일보 1923년 2월 28일 2면 「橫說竪說」",
       "archive_ref": "1923022800209202031",
       "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1923022800209202031&officeId=00020&publishDate=1923-02-28",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ja",
+      "category": "media_visual_audio",
+      "source_tier": "primary_photo",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립한글박물관",
+      "verification_method": "사진첩 원본 사진을 열어 봄",
+      "rights_and_usage": "공공누리 제1유형 (출처표시)",
+      "record_id": "p4_ams_1909_group_photo",
+      "title": "대한의원 부속의학교 제2회 졸업식 단체 사진과 이름",
+      "date_or_period": "1909-11-16 (여백의 손글씨는 1911년 11월)",
+      "summary": "대한의원 부속의학교 현관 앞에서 31명이 세 줄로 찍은 단체 사진이다. 사진첩의 여백에 손으로 적힌 이름 25개를 원장 기쿠치와 부원장 다카시나에서 시작해 순서대로 사람에게 놓았다. 뒷줄은 같은 사진첩의 다른 사진에 이름이 적힌 야노의 얼굴을 찾아 그 사람부터 놓았다. 다른 사진의 얼굴과 견주어 확인한 사람은 야노, 지석영, 다카시나이다. 여백의 머리글은 이 사진을 1911년 11월 제2회 졸업식으로 적었지만, 그때의 신문과 잡지는 제2회 졸업식을 1909년 11월 16일로 적었다.",
+      "key_excerpt_or_fact": "「明治四十四年十一月 第二回卒業式」 / 「院長菊池常三郎博士」 / 「副院長高階經本」 / 「池學監」 / 「久保武教授」 / 「崔医官」",
+      "source_title": "1904~1925년 대한의원 사진이 포함된 사진첩 (한구 18933)",
+      "archive_ref": "한구 18933",
+      "source_url": "https://archives.hangeul.go.kr/ko/M000000587/archv/relic/view?pstNo=47687",
+      "visual_description": "가운데 앉은 원장 기쿠치는 군복에 훈장을 여러 개 달고 칼을 짚고 있다. 양복을 입은 여러 사람은 한쪽 가슴이나 옷깃에 매듭 모양의 행사 리본을 달고 있다. 뒷줄의 가나이는 넥타이 아래 가슴 한가운데에 행사 리본을 달고 있다. 같은 크기로 키워 견주면 다른 사람들의 리본과 모양이 비슷하다.",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/AMS1909_1_names.jpg; supplement_20261223/plates/AMS1909_2_portraits.jpg; supplement_20261223/plates/AMS1909_3_medals.jpg; supplement_20261223/plates/AMS1909_4_date.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 4매"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "국립중앙도서관이 제공하는 기사 전문 글자를 읽음",
+      "rights_and_usage": "만료저작물 (대한제국기 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_hs_19091114_second_graduation",
+      "title": "황성신문 1909년 11월 14일 — 부속의학교 낙성식과 제2회 졸업식 예고",
+      "date_or_period": "1909-11-14",
+      "summary": "대한의원 부속의학교의 낙성식과 제2회 졸업식을 11월 16일 오후 1시에 연다고 전한 기사다. 원장이 각 대신과 주임관에게 초대장을 보냈다고 적었다. 같은 날 《대한매일신보》도 같은 소식을 실었다.",
+      "key_excerpt_or_fact": "「大韓醫院의 附屬學校落成式과 第二回 卒業式을 來十六日下午一時에 設行」",
+      "source_title": "황성신문 1909년 11월 14일 2면 「落成兼卒業式」",
+      "archive_ref": "CNTS-00093862163",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093862163",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "국립중앙도서관이 제공하는 기사 전문 글자를 읽음",
+      "rights_and_usage": "만료저작물 (대한제국기 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_hs_19091118_graduates_license",
+      "title": "황성신문 1909년 11월 18일 — 졸업생 5명에게 준 개업허가장",
+      "date_or_period": "1909-11-18",
+      "summary": "대한의원이 이틀 전 졸업식을 열고 그날 졸업생 다섯 명에게 개업허가장을 주었다고 전한 기사다.",
+      "key_excerpt_or_fact": "「當日 卒業生 五名에게 開業許可狀을 給與」",
+      "source_title": "황성신문 1909년 11월 18일 2면 「開業許可狀」",
+      "archive_ref": "CNTS-00093862418",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093862418",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관",
+      "verification_method": "잡지 쪽의 그림을 열어 글자를 읽음",
+      "rights_and_usage": "보호기간 만료 (일본 국립국회도서관 공개)",
+      "record_id": "p4_chugai_1909_graduation_report",
+      "title": "『中外医事新報』 714호 — 부속의학교 낙성식과 제2회 졸업식 보도",
+      "date_or_period": "1909-12 (행사 1909-11-16)",
+      "summary": "일본의 의학 잡지가 1909년 11월 16일 오후 1시에 열린 부속의학교 낙성식과 제2회 졸업식을 전한 글이다. 학생감 지석영이 칙어를 읽고, 교수 고타케가 학교의 형편을 보고했으며, 원장 기쿠치가 기념사를 하고 졸업생에게 증서를 주었다. 졸업생은 다섯 명이고, 대한의원이 된 뒤로는 두 번째, 의학교를 세운 때부터는 다섯 번째 졸업이라고 적었다. 새 교사는 그해 5월에 다 지었다. 손님은 700명이었다.",
+      "key_excerpt_or_fact": "「十一月十六日、午後一時より新築落成式及び第二回卒業式を擧行せられたり。定刻に至り池學生監は、勅語の捧讀をなし」 / 「今回の卒業生は五名にして」 / 「明治四十二年十一月十六日 統監從二位子爵 曾禰荒助」",
+      "source_title": "『中外医事新報』 714호(1909년 12월) 1702~1703쪽",
+      "archive_ref": "1740200",
+      "source_url": "https://dl.ndl.go.jp/pid/1740200/1/29",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "국립중앙도서관이 제공하는 기사 전문 글자를 읽음",
+      "rights_and_usage": "만료저작물 (대한제국기 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_hs_19091114_moriyasu_appointed",
+      "title": "황성신문 1909년 11월 14일 — 모리야스 렌키치의 대한의원 의관 임명",
+      "date_or_period": "1909-11-11 임명 (1909-11-14 게재)",
+      "summary": "1909년 11월 11일 모리야스 렌키치를 대한의원 의관으로 임명한 관보를 옮겨 실은 기사다.",
+      "key_excerpt_or_fact": "「十一月十一日任大韓醫院醫官敍勅任官三等 森安連吉」",
+      "source_title": "황성신문 1909년 11월 14일 1면 「敍任及辭令」",
+      "archive_ref": "CNTS-00093862122",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093862122",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "국립중앙도서관이 제공하는 기사 전문 글자를 읽음",
+      "rights_and_usage": "만료저작물 (대한제국기 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_hs_19100114_tatami_resigned",
+      "title": "황성신문 1910년 1월 14일 — 다다미 고로의 대한의원 의관·교수 사직",
+      "date_or_period": "1909-12-25 사직 (1910-01-14 게재)",
+      "summary": "1909년 12월 25일 대한의원 의관이자 교수이던 다다미 고로가 자리에서 물러난 관보를 옮겨 실은 기사다.",
+      "key_excerpt_or_fact": "「大韓醫院醫官兼敎授多多見五郞依願免本官竝兼官（以上隆熙三年十二月二十五日內閣）」",
+      "source_title": "황성신문 1910년 1월 14일 1면 「叙任及辭令」",
+      "archive_ref": "CNTS-00093866231",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093866231",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "국립중앙도서관이 제공하는 기사 전문 글자를 읽음",
+      "rights_and_usage": "만료저작물 (대한제국기 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_hs_19100904_kikuchi_retired",
+      "title": "황성신문 1910년 9월 4일 — 원장 기쿠치의 사직",
+      "date_or_period": "1910-09-04",
+      "summary": "대한의원장 기쿠치 쓰네사부로가 물러났고, 같은 병원의 의사 우치다도 함께 물러났다고 전한 기사다. 병원의 이름을 중앙의원으로 적었다.",
+      "key_excerpt_or_fact": "「中央醫院長菊池常三郞氏 今番에 辞免」",
+      "source_title": "황성신문 1910년 9월 4일 2면 「菊池院長退職」",
+      "archive_ref": "CNTS-00093884505",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093884505",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "직원록 자료의 명단을 읽음",
+      "rights_and_usage": "국사편찬위원회 한국사데이터베이스 열람 자료",
+      "record_id": "p4_dbh_1909_daehan_staff_roster",
+      "title": "대한제국 직원록 1909년 — 대한의원과 부속의학교의 직원",
+      "date_or_period": "1909년",
+      "summary": "1909년 대한의원과 부속의학교 직원의 이름과 직책, 관등을 적은 명단이다. 부속의학교에는 교수 고타케, 구보, 유세환, 하세가와 등과 학생감 지석영이 올라 있다. 최국현은 의관이면서 교수를 겸했다. 고타케에게는 훈2등, 지석영에게는 정3품 훈5등이 적혀 있고, 최국현의 칸에는 훈등이 없다.",
+      "key_excerpt_or_fact": "「小竹武次 敎授 훈2」 / 「池錫永 學生監 정3훈5」 / 「久保武 敎授」 / 「崔國鉉 醫官」",
+      "source_title": "대한제국 직원록 1909년도 內部 大韓醫院",
+      "archive_ref": "jw_1909_0146~0147",
+      "source_url": "https://db.history.go.kr",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 조선왕조실록",
+      "verification_method": "고종실록의 국역과 원문을 읽음",
+      "rights_and_usage": "국사편찬위원회 조선왕조실록 열람 자료",
+      "record_id": "p4_gojong_19000417_medal_ordinance",
+      "title": "고종실록 1900년 4월 17일 — 훈장 조례의 등급과 다는 곳",
+      "date_or_period": "1900-04-17",
+      "summary": "대한제국이 1900년에 반포한 칙령 제13호 훈장 조례다. 태극장은 8등급이고, 8등에서 시작해 정해진 햇수를 근무하면 한 등급씩 올라간다. 2등의 부장과 3등은 끈으로 목 밑에 달고, 4등에서 8등까지는 왼쪽 가슴에 단다. 6등 이상의 주임관은 9년 이상 근무해야 처음으로 6등장을 받는다. 특별한 공이 있으면 햇수와 관계없이 받을 수 있다.",
+      "key_excerpt_or_fact": "「三等은 中綬로 喉下에 佩」 / 「四等至八等은 小綬로 左肋에 佩」 / 「奏任官六等以上과 陸海軍尉官中九年以上勤勞」",
+      "source_title": "고종실록 40권, 고종 37년 4월 17일 양력 2번째기사 「훈장 조례를 반포하다」",
+      "archive_ref": "kza_13704017_002",
+      "source_url": "https://sillok.history.go.kr/id/kza_13704017_002",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "관보 쪽 그림을 열어 이름 칸을 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_kanpo_19080630_kanai_medal",
+      "title": "일본 관보 1908년 6월 30일 — 가나이 도요시치의 훈6등과 즉위 기념장",
+      "date_or_period": "1908-06-19 허가 (1908-06-30 게재)",
+      "summary": "대한의원 직원들이 순종 황제의 즉위 기념장을 받아 다는 것을 일본 정부가 허가한 관보다. 안과 의관 가나이 도요시치가 「육군 3등 군의 정8위 훈6등」으로 적혀 있다. 구보, 하세가와, 시미즈도 함께 올랐고 야노의 이름은 없다.",
+      "key_excerpt_or_fact": "「陸軍三等軍醫正八位勳六等 金井豐七」 / 「韓國皇帝陛下卽位禮式紀念章ヲ受領シ及ヒ佩用スルヲ允許」",
+      "source_title": "官報 第7502號 1908년 6월 30일 753쪽",
+      "archive_ref": "info:ndljp/pid/2950849 3번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2950849/1/3",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/KG19080630_kanai_medal.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "일본 관보 1908년 6월 30일 753쪽 가운데 대한의원 직원의 이름 칸"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "관보 쪽 그림을 열어 이름 칸을 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_kanpo_19190402_yano_rank",
+      "title": "일본 관보 1919년 4월 2일 — 야노의 훈6등",
+      "date_or_period": "1919-04-02 게재",
+      "summary": "대한의원 의관이던 야노의 이름이 「정8위 훈6등」으로 적힌 일본 관보다. 이때 종7위로 올랐다. 훈6등을 언제 받았는지는 적혀 있지 않다.",
+      "key_excerpt_or_fact": "「敍從七位 正八位勳六等 矢野兼古」",
+      "source_title": "官報 第1997號 1919년 4월 2일 81쪽",
+      "archive_ref": "info:ndljp/pid/2954111 5번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2954111/1/5",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/KG19190402_yano_rank.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "일본 관보 1919년 4월 2일 81쪽 가운데 야노의 이름 칸"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "관보 원문 글자를 읽음",
+      "rights_and_usage": "국사편찬위원회 한국사데이터베이스 열람 자료",
+      "record_id": "p4_gb_19091124_second_graduates",
+      "title": "대한제국 관보 1909년 11월 24일 — 부속의학교 제2회 졸업생 명단",
+      "date_or_period": "1909-11-24 게재",
+      "summary": "대한의원 부속의학교의 제2회 졸업생 다섯 명의 이름을 실은 관보다. 의학과의 이관호, 한민제, 이범위, 김효명, 박세유가 올라 있다.",
+      "key_excerpt_or_fact": "「大韓醫院付屬醫學校第二回卒業生 醫學科 李寬鎬 韓民濟 李範緯 金孝明 朴世瑜」",
+      "source_title": "조선·대한제국 관보 제4537호 1909년 11월 24일 「彙報 學事」",
+      "archive_ref": "gbdh_1909_11_24_a04537_00050",
+      "source_url": "https://db.history.go.kr/id/gbdh_1909_11_24_a04537_00050",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "관보 원문 글자를 읽음",
+      "rights_and_usage": "국사편찬위원회 한국사데이터베이스 열람 자료",
+      "record_id": "p4_gb_19100211_licenses",
+      "title": "대한제국 관보 1910년 2월 11일 — 부속의학교 졸업생의 의사 개업 허가장",
+      "date_or_period": "1909-11-15 허가 (1910-02-11 게재)",
+      "summary": "의술개업인허장을 받은 사람의 이름과 번호, 날짜를 실은 관보다. 부속의학교 제2회 졸업생 다섯 명은 1909년 11월 15일에 제9호부터 제13호까지를 받았다. 대한의원 의관 최국현은 12월 10일에 제21호를 받았다.",
+      "key_excerpt_or_fact": "「認許狀第九號 李寬鎬」 / 「右隆熙三年十一月十五日」 / 「認許狀第貳拾壹號 崔國鉉」",
+      "source_title": "조선·대한제국 관보 제4600호 1910년 2월 11일 「醫術開業認許狀 授與件」",
+      "archive_ref": "gbdh_1910_02_11_a04600_00070",
+      "source_url": "https://db.history.go.kr/id/gbdh_1910_02_11_a04600_00070",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "source_tier": "institutional_archive",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국가기록원",
+      "verification_method": "도면 그림과 해설을 열어 읽음",
+      "rights_and_usage": "국가기록원 일제시기 건축도면 컬렉션 열람 자료",
+      "record_id": "p4_nak_1909_school_drawing",
+      "title": "대한의원 의학교 신축 설계도와 해설",
+      "date_or_period": "1909년",
+      "summary": "1909년에 지은 대한의원 부속의학교 건물의 정면 도면과 국가기록원의 해설이다. 2층 나무 건물 한 동과 해부실로 되어 있고 교실이 13개였다. 지금의 서울대학교 치과대학 자리에 있었으며 한국전쟁 때 없어졌다. 해설은 건물이 1909년 11월 16일에 완성되었다고 적었다. 도면 가운데의 현관 지붕과 양옆 벽의 삼지창 모양 장식이 제2회 졸업식 단체 사진에 보이는 것과 같다.",
+      "key_excerpt_or_fact": "「大韓醫院醫學校新築設計圖」 / 「1909년 11월 16일 부속의학교 건물이 완성되었는데」",
+      "source_title": "일제시기 학교건축도면 컬렉션 「대한의원의학교, 총독부의원부속의학교, 의학강습소, 경성의학전문학교」",
+      "archive_ref": "KS0025 도판 2",
+      "source_url": "https://theme.archives.go.kr/next/dwg/dwgSearchTailView.do?com_code=KS0025&com_kind=STR",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/NAK1909_school_front.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "단체 사진의 현관(왼쪽)과 국가기록원 소장 신축 설계도의 정면 가운데 부분(오른쪽)"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립한글박물관 (e뮤지엄)",
+      "verification_method": "사진에 적힌 글자를 읽고 얼굴을 서로 견줌",
+      "rights_and_usage": "공공누리 제1유형 (출처표시)",
+      "record_id": "p4_yano_album",
+      "title": "사진첩 「한구 18933」 속의 야노 — 이름과 얼굴이 거듭 나오는 사람",
+      "date_or_period": "1904~1911년 사진",
+      "summary": "국립한글박물관 사진첩에서 야노가 나오는 사진을 모은 것이다. 공개된 사진 가운데 이름이 적힌 8장에서 7장에 「矢野」가 있다. 대한적십자병원 사진에서 「矢野」라는 글자 바로 위에 있는 사람의 얼굴이 경성 주차병원, 용산 군의회 총회, 부속의학교 제2회 졸업식 사진에도 나온다. 야노의 기록에 나오는 군대와 병원의 차례도 사진첩의 차례와 맞는다. 「南山アヤメ」라고 적힌 붓꽃 화분 사진도 있다. 사진첩의 주인이 누구인지는 적혀 있지 않다.",
+      "key_excerpt_or_fact": "「大關 矢野」 / 「明治三十九年十一月十九日 大韓赤十字病院 思ヒ出多キ今ハ昔」 / 「明治四十四年九月於龍山 韓國軍醫會總會」 / 「出征前 明治三十七年十月 歩兵第三聯隊ニ於テ 見習醫官一同」 / 「南山アヤメ」",
+      "source_title": "1904~1925년 대한의원 사진이 포함된 사진첩 (한구 18933)",
+      "archive_ref": "한구 18933",
+      "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100203400601893300000#yano",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_1_album.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "사진첩의 사진 네 장. 파란 동그라미 안이 야노로 보이는 사람이다"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_ishaku_1939",
+      "title": "일본의 의사 명부 『일본의적록』 1939년판 — 야노의 이력",
+      "date_or_period": "1939년",
+      "summary": "오이타현 모리에서 개업한 야노의 이력이 적혀 있다. 1879년 5월에 태어나 도쿄 지케이 의학교를 졸업하고 경시청에서 4년 일한 뒤 러일전쟁에 나갔다. 1906년 대한의원 의관이 되어 6년 일했고, 후쿠오카 가이지마 탄광병원장을 1930년까지 지내고 고향으로 돌아왔다. 그 사이에 시베리아에도 출정했다. 진료 과목은 내과, 외과, 성병과이고 취미는 원예다.",
+      "key_excerpt_or_fact": "「同三十九年京城大韓醫院醫官拜命六ヶ年奉職後福岡貝島炭鑛病院々長ニ就任昭和五年迄奉職歸宅」 / 「趣味 園藝」",
+      "source_title": "日本医籍録 昭和14년판 오이타현 26쪽",
+      "archive_ref": "info:ndljp/pid/1048249 1026번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/1048249/1/1026",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_3_register1939.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "일본의적록 1939년판의 야노 난"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_kenbikyo_1902",
+      "title": "도쿄 현미경 강습의 급제자 명단 — 야노와 가나이",
+      "date_or_period": "1902년 5월",
+      "summary": "도쿄의 현미경원이 연 강습에서 시험에 붙은 사람들의 명단이다. 오이타현의 야노와 야마나시현의 가나이 도요시치가 함께 올라 있다. 두 사람은 1908년에 대한의원 의관이 되었다. 야노의 이름은 한 글자를 달리 적었다.",
+      "key_excerpt_or_fact": "「顯微鏡院講習科及第者」 / 「金井豐七」 / 「大分縣 矢野兼吉」",
+      "source_title": "顕微鏡 제47호",
+      "archive_ref": "info:ndljp/pid/1528013",
+      "source_url": "https://dl.ndl.go.jp/pid/1528013",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1905",
+      "title": "일본 관보 1905년 2월 25일 — 야노, 육군 3등 군의가 되다",
+      "date_or_period": "1905-02-25 게재",
+      "summary": "러일전쟁 중에 야노가 육군 3등 군의로 임명된 기록이다. 그해 4월 10일 관보에는 정8위를 받은 사람으로 나온다.",
+      "key_excerpt_or_fact": "「任陸軍三等軍醫 矢野兼古」",
+      "source_title": "官報 第6494號 1905년 2월 25일, 第6529號 1905년 4월 10일",
+      "archive_ref": "info:ndljp/pid/2949824 9번째 그림, pid/2949861",
+      "source_url": "https://dl.ndl.go.jp/pid/2949824/1/9",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_iris_1909",
+      "title": "마키노 도미타로가 적은 북한산 노란 붓꽃의 원산지",
+      "date_or_period": "1909년 2월",
+      "summary": "일본의 식물학자 마키노 도미타로가 원산지를 모르던 노란 붓꽃이 서울 북한산에 저절로 자란다는 것을 알린 글이다. 이 붓꽃을 캔 사람이 군의 야노이고, 1905년에 산 채로 구루시마 자작에게 보내 그때까지 기르고 있다고 적었다. 구루시마 집안은 야노의 고향 모리를 다스린 옛 영주 집안이다. 이 글에 적힌 학명은 지금 금붓꽃(Iris minutoaurea Makino)의 다른 이름으로 다뤄진다.",
+      "key_excerpt_or_fact": "「朝鮮國北漢山ニハ之レガ自生アリ」 / 「之レヲ採集セシハ軍醫矢野兼吉氏ニシテ同氏ハ明治三十八年ニ其ノ生本ヲ子爵久留島通簡氏ニ送附シ」",
+      "source_title": "牧野富太郎 「きんかきつばたノ原産地」 (植物学雑誌 제265호, 『牧野植物学全集』 제6권 79쪽 수록)",
+      "archive_ref": "植物学雑誌 23(265) 80쪽 (J-STAGE), info:ndljp/pid/1208112 67번째 그림; 학명 GBIF 5299071",
+      "source_url": "https://www.jstage.jst.go.jp/article/jplantres1887/23/265/23_67/_article/-char/ja",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_8_iris1909.jpg; supplement_20261223/plates/YANO_2_iris.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 2매",
+      "visual_description": "식물학 잡지 1909년 2월호 80쪽, 마키노의 「긴카키쓰바타의 원산지」 / 사진첩의 「南山アヤメ」 화분 사진(왼쪽)과 붓꽃의 원산지를 적은 마키노의 글(오른쪽)"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "source_tier": "secondary_scholarship",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "대한의사학회",
+      "verification_method": "논문 본문을 읽음",
+      "rights_and_usage": "학술지 공개 논문 (인용)",
+      "record_id": "p4_yano_redcross_2018",
+      "title": "대한적십자병원에서 일한 의사 야노와 다다미",
+      "date_or_period": "1905~1907년",
+      "summary": "대한적십자병원의 설립과 운영을 다룬 연구 논문이다. 육군 군의 야노가 1905년 10월 2일, 다다미가 1906년 1월 10일에 의원으로 들어왔다. 적십자병원이 없어지고 대한의원이 이어받으면서 일본인 직원은 거의 모두 대한의원으로 옮겼다. 두 사람도 대한의원 의관이 되었다.",
+      "key_excerpt_or_fact": "「육군 군의 야노를 1905년 10월 2일 의원으로」 / 「의원인 다타미와 야노는 대한의원의 의관이 되었고」",
+      "source_title": "이규원·최은경, 「대한적십자병원(1905-1907): 설립 및 운영, 폐지를 중심으로」, 『의사학』 27권 2호, 2018",
+      "archive_ref": "의사학 27(2)",
+      "source_url": "https://www.medhist.or.kr/journal/view.php?doi=10.13081/kjmh.2018.27.151",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "스탠퍼드대학교 후버연구소 일본어 신문 컬렉션",
+      "verification_method": "신문 면의 글자를 읽음",
+      "rights_and_usage": "열람 자료 (인용)",
+      "record_id": "p4_yano_chosen_19090502_tokyo",
+      "title": "조선신문 1909년 5월 2일 — 한국인 관광단과 도쿄에 온 야노",
+      "date_or_period": "1909-04-22",
+      "summary": "한국인 일행이 4월 22일 도쿄 신바시역에 닿은 일을 적은 글이다. 대한의원에서 특별히 보낸 「야노 닥터」가 친한 벗이라고 적었고, 지나온 도시들보다 도쿄의 환영이 시들하다는 말을 들었다고 했다.",
+      "key_excerpt_or_fact": "「二十二日新橋停車場に韓人一行の入京を迎ふ 大韓醫院より特派せられたる矢野ドクトルは親友なり」",
+      "source_title": "朝鮮新聞 1909년 5월 2일 1면",
+      "archive_ref": "css19090502-01.1.1",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19090502-01.1.1&l=ja",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "기사 글자를 읽음",
+      "rights_and_usage": "보호기간 만료",
+      "record_id": "p4_yano_hs_19090402_kojima",
+      "title": "황성신문 1909년 4월 2일 — 관광단의 위생을 맡은 대한의원 약제관",
+      "date_or_period": "1909-04-02 게재",
+      "summary": "대한의원 약제관 고지마 다카사토가 일본으로 가는 관광단의 위생을 돌보려고 오사카로 출장한다는 기사다.",
+      "key_excerpt_or_fact": "「大韓醫院藥製官 兒島高里氏는 今番 觀光團에 入參한 人의 衛生을 注意保護하기 爲하야 日本大坂市로 出張한다더라」",
+      "source_title": "황성신문 1909년 4월 2일 「製藥官出張」",
+      "archive_ref": "CNTS-00093845948",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093845948",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1910",
+      "title": "일본 관보 1910년 4월 1일 — 야노, 도쿄 전염병연구소의 강습을 마치다",
+      "date_or_period": "1910-03-29",
+      "summary": "도쿄의 전염병연구소가 3월 29일 연 제29회 강습 수료식 기사다. 소장 기타자토가 증서를 주었고, 수료한 사람 가운데 오이타현 야노의 이름이 있다. 이때 야노는 대한의원 의관이었다.",
+      "key_excerpt_or_fact": "「傳染病硏究所ニ於テ去月二十九日第二十九囘講習證書授與式ヲ擧行セリ」 / 「大分縣士族 矢野兼古」",
+      "source_title": "官報 第8029號 1910년 4월 1일",
+      "archive_ref": "info:ndljp/pid/2951380 12번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2951380/1/12",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "스탠퍼드대학교 후버연구소 일본어 신문 컬렉션",
+      "verification_method": "신문 면의 글자를 읽음",
+      "rights_and_usage": "열람 자료 (인용)",
+      "record_id": "p4_yano_chosen_19100703_incheon",
+      "title": "조선신문 1910년 7월 3일 — 야노, 인천 경찰의 촉탁 의사가 되다",
+      "date_or_period": "1910-07-03 게재",
+      "summary": "인천에서 나온 일본어 신문의 짧은 기사다. 대한의원 의관이던 야노가 인천 경찰의 의사로 촉탁되었다고 적었다. 대한의원 의관에서 물러난 날(7월 4일)과 거의 같은 때다.",
+      "key_excerpt_or_fact": "「仁川警察醫囑托 大韓醫院醫官たりし矢野兼古氏は今回仁川警察醫を囑托され」",
+      "source_title": "朝鮮新聞 1910년 7월 3일 2면",
+      "archive_ref": "css19100703-01.1.2",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19100703-01.1.2&l=ja",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "기사 글자를 읽음",
+      "rights_and_usage": "보호기간 만료",
+      "record_id": "p4_yano_hs_19100707_resign",
+      "title": "황성신문 1910년 7월 — 의관 야노의 사직과 공로금",
+      "date_or_period": "1910-07-04 사직, 07-29 게재",
+      "summary": "7월 7일자에는 의관 겸 교수 야노가 7월 4일 원하는 대로 물러났다는 관보가, 7월 29일자에는 물러나 귀국하는 야노에게 1,200환, 시미즈에게 800환의 특별 공로금을 주기로 내부에서 정했다는 기사가 실렸다.",
+      "key_excerpt_or_fact": "「大韓醫院醫官兼敎授矢野兼古 依願免本官竝兼官（七月四日內閣）」 / 「大韓醫院醫官으로 辭免歸國하는 矢野氏에게는 一千二百圜으로」",
+      "source_title": "황성신문 1910년 7월 7일 「叙任及辭令」, 7월 29일 「日醫官功勞金」",
+      "archive_ref": "CNTS-00093880153, CNTS-00093881898",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093881898",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_staff_1911",
+      "title": "조선총독부 직원록 1911년 11월 — 경찰서의 촉탁 의사들",
+      "date_or_period": "1911년 11월",
+      "summary": "총독부 경찰의 직원 명단이다. 대한의원 의관이던 다다미 고로는 서울 서대문 분서의 촉탁 경찰의로, 약제관이던 고지마 다카사토는 위생 시험을 맡은 촉탁으로 나온다. 인천경찰서의 촉탁 경찰의는 구키타라는 다른 사람이고 야노의 이름은 없다.",
+      "key_excerpt_or_fact": "「仁川警察署 囑託警察醫 久木田直熊」 / 「西大門分署 囑託警察醫 陸軍二等軍醫 多々見五郎」 / 「衞生試驗事務囑託 兒島高里」",
+      "source_title": "朝鮮総督府及所属官署職員録 1911년 11월 조사 27~29쪽",
+      "archive_ref": "info:ndljp/pid/779900 23~24번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/779900/1/24",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1913",
+      "title": "일본 관보 1913년 5월 28일 — 한국병합기념장을 받은 대한의원 사람들",
+      "date_or_period": "1912-08-01 수여 (1913-05-28 게재)",
+      "summary": "한국병합기념장을 받은 사람의 명단이다. 전 원장 사토 스스무 다음에 스즈키, 야노, 가나이, 사사키, 다다미의 이름이 가까이 모여 있고, 모두 육군 군의의 계급이 적혀 있다. 야노는 육군 3등 군의, 정8위 훈6등이다.",
+      "key_excerpt_or_fact": "「陸軍三等軍醫正八位勳六等 矢野兼古」 / 「明治四十五年勅令第五十六號ノ旨ニ依リ韓國併合記念章ヲ授與セラル」",
+      "source_title": "官報 第247號 부록 1913년 5월 28일",
+      "archive_ref": "info:ndljp/pid/2952345 12번째·14번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2952345/1/12",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_5_medal1913.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "일본 관보 1913년 5월 28일 한국병합기념장 명단의 대한의원 사람들"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1917",
+      "title": "일본 관보 1917년 3월 20일 — 오이타현의 대례기념장 명단",
+      "date_or_period": "1917-03-20 게재",
+      "summary": "1915년 다이쇼 천황 즉위식의 기념장을 받은 오이타현 사람들의 명단에 훈6등 야노의 이름이 있다. 1915년 11월에는 고향이 있는 오이타현에 있었던 것으로 보인다. 이름은 한 글자를 달리 적었다.",
+      "key_excerpt_or_fact": "「六 矢野兼吉」 / 「大正四年勅令第百五十四號ノ旨ニ依リ大禮記念章ヲ授與セラル」",
+      "source_title": "官報 第1388號 부록 1917년 3월 20일",
+      "archive_ref": "info:ndljp/pid/2953501 25번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2953501/1/25",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1920",
+      "title": "일본 관보 1920년 2월 27일 — 야노의 훈5등",
+      "date_or_period": "1920년 2월",
+      "summary": "시베리아 출정의 공으로 육군 2등 군의 야노가 훈5등 욱일장과 1,000엔을 받은 기록이다. 의료 신문도 군의들의 포상 명단에 야노를 올렸다.",
+      "key_excerpt_or_fact": "「二等軍醫 從七位勳六等 … 旭五 一〇〇〇 矢野兼古」 / 「動五等旭日小綬章金千圓下賜二等軍醫矢野兼吉」",
+      "source_title": "官報 1920년 2월 27일, 醫海時報 1920년 3월 13일",
+      "archive_ref": "info:ndljp/pid/2954381 15번째 그림, pid/11183921",
+      "source_url": "https://dl.ndl.go.jp/pid/2954381/1/15",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1922",
+      "title": "일본 관보 1922년 7월 27일 — 「兼吉」를 「兼古」로 바로잡다",
+      "date_or_period": "1922-07-27 게재",
+      "summary": "그해 2월 21일 관보에 실은 군의 명단의 틀린 글자를 바로잡은 난이다. 야노의 이름 「兼吉」를 「兼古」로 고쳤다.",
+      "key_excerpt_or_fact": "「矢野兼吉ハ矢野兼古」",
+      "source_title": "官報 1922년 7월 27일",
+      "archive_ref": "info:ndljp/pid/2955114 30번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2955114/1/30",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_school_1922",
+      "title": "오이타현 학교 직원 명단 1922년 — 학교 의사 야노",
+      "date_or_period": "1922년",
+      "summary": "오이타현 시모게군 미조베 소학교의 학교 의사로 야노의 이름이 적혀 있다. 해마다 36엔을 받았다. 미조베는 야노의 고향 모리와 같은 현에 있다.",
+      "key_excerpt_or_fact": "「溝部尋常高等小學校 校醫（年手三六）矢野兼古」",
+      "source_title": "大分県学事関係職員録 1922년 243쪽",
+      "archive_ref": "info:ndljp/pid/916542 74번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/916542/1/74",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_otsuji_1926",
+      "title": "의료 잡지의 새해 인사 광고 — 오쓰지 탄광병원의 야노",
+      "date_or_period": "1926년 1월",
+      "summary": "의료 잡지의 1926년 새해 인사 명단에 후쿠오카현 온가군 가쓰키의 오쓰지 탄광병원 야노로 나온다. 오쓰지 탄광은 가이지마 회사가 경영한 탄광이다.",
+      "key_excerpt_or_fact": "「大辻炭鑛病院 矢野兼古 福岡縣遠賀郡香月」",
+      "source_title": "日本之醫界 16권 1호 1926년 1월, 『五十年誌: 貝島小学校』 1940년",
+      "archive_ref": "info:ndljp/pid/1619050, pid/1454100 19번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/1619050",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_muison_1933",
+      "title": "의료 잡지 1933년 3월 4일 — 의사 없는 마을을 맡은 야노",
+      "date_or_period": "1933-03-04",
+      "summary": "의사가 없는 마을에 보낼 의사를 오이타현이 촉탁했다는 기사다. 구스군 야하타촌을 야노가 맡았다. 이름은 한 글자를 달리 적었다.",
+      "key_excerpt_or_fact": "「玖珠郡八幡村 矢野兼吉」",
+      "source_title": "日本之醫界 23권 7호 1933년 3월 4일",
+      "archive_ref": "info:ndljp/pid/1619538",
+      "source_url": "https://dl.ndl.go.jp/pid/1619538",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_donation_1935",
+      "title": "국방 헌금 이야기책에 나오는 야노의원 원장",
+      "date_or_period": "1935-02-26",
+      "summary": "오이타현 사람들의 국방 헌금을 모은 책에 「야노의원장은 외친다」라는 글이 있다. 야노가 비행기로 나라를 지켜야 한다고 주장하며 1935년 2월 26일 육군성에 비행기 만들 돈 100엔을 보냈다고 적었다.",
+      "key_excerpt_or_fact": "「玖珠郡森町矢野醫院長矢野兼吉氏は早くから「航空日本」建設の熱心な唱導者の一人であつた」",
+      "source_title": "前田武夫, 『国防献金美談集』, 1937, 135쪽",
+      "archive_ref": "info:ndljp/pid/1109316",
+      "source_url": "https://dl.ndl.go.jp/pid/1109316",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_commend_1942",
+      "title": "전국의 모범 마을 회장 표창 — 의사 야노, 64세",
+      "date_or_period": "1942-03-16",
+      "summary": "일본 정부가 모범으로 뽑은 마을 회장들의 공적을 적은 책이다. 오이타현 모리의 히사에 마을 회장 야노는 의사이자 읍 의회 의원으로 나온다. 22가구 111명이 사는 마을에서 1933년부터 달마다 마을 모임을 열었고, 집안의 위생을 고치는 일도 모임의 일로 삼았다고 적혀 있다.",
+      "key_excerpt_or_fact": "「久惠部落會長 矢野兼古（醫師 六四歲）」 / 「本人は昭和八年部内有志と語らひ報德會を結成し、爾來毎月常會を開催して」",
+      "source_title": "全国優良部落会・部落会長・町内会・町内会長事績概要, 1943, 379~380쪽",
+      "archive_ref": "info:ndljp/pid/1445512 200~201번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/1445512/1/200",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_4_commend1942.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "모범 마을 회장 표창 책의 야노 부분 379쪽(오른쪽)과 380쪽(왼쪽)"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_kanpo_1942",
+      "title": "일본 관보 1942년 11월 27일 — 기념장 명단의 야노",
+      "date_or_period": "1942-11-27 게재",
+      "summary": "1940년에 열린 일본 건국 2600년 기념식의 기념장을 받은 오이타현 사람들의 명단에 종7위 훈5등 야노가 있다. 이름은 한 글자를 달리 적었다. 야노의 이름이 나오는 가장 늦은 때의 기록이다.",
+      "key_excerpt_or_fact": "「紀元二千六百年祝典記念章授與」 / 「從七勳五 矢野兼吉」",
+      "source_title": "官報 第4764號 부록 1942년 11월 27일",
+      "archive_ref": "info:ndljp/pid/2961267 23번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/2961267/1/23",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_jikei_1900",
+      "title": "도쿄 지케이 의대의 졸업생 명부 — 1900년 졸업한 야노와 앞뒤의 한국인 졸업생",
+      "date_or_period": "1900년 졸업 (1939년 명부)",
+      "summary": "도쿄 지케이 의과대학이 해마다 펴낸 책의 졸업생 명부다. 1900년 졸업생 25명 가운데 오이타현의 야노가 있다. 한 해 앞인 1899년 졸업생에는 김익남이, 두 해 뒤인 1902년 졸업생에는 안상호가 「조선」 출신으로 올라 있다. 죽은 사람에게 붙이는 표시가 1939년판의 야노 이름에는 없다. 이름은 한 글자를 달리 적었다.",
+      "key_excerpt_or_fact": "「明治三十三年卒業（二十五名） … 矢野兼吉 大分」 / 「金益南 朝鮮」 / 「安商浩 朝鮮」",
+      "source_title": "東京慈恵会医科大学一覧 1939년 230~231쪽",
+      "archive_ref": "info:ndljp/pid/1463142 120번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/1463142/1/120",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_6_jikei.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "도쿄 지케이 의대 졸업생 명부 1939년판 230쪽. 오른쪽부터 1899년, 1900년, 1901년 졸업생"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 방위성 방위연구소 (아시아역사자료센터)",
+      "verification_method": "목록에 옮겨 적힌 문서의 글자를 읽음",
+      "rights_and_usage": "아시아역사자료센터 공개 자료",
+      "record_id": "p4_yano_jacar_1909",
+      "title": "일본 육군 문서 — 야노의 한국 정부 근무를 허가하다",
+      "date_or_period": "1909-10-26",
+      "summary": "예비역 군인이 한국 정부의 일을 맡는 것을 일본 육군대신이 천황에게 올려 허가를 받은 문서다. 제12사관의 예비역 육군 3등 군의 야노가 들어 있다. 함께 이름이 오른 사람은 예비역 장교와 약제관 등이다.",
+      "key_excerpt_or_fact": "「後備陸軍歩兵中尉佐甲斐貞三外八名韓国ヘ応聘ノ件」 / 「第十二師管 予備陸軍三等軍医矢野兼古」",
+      "source_title": "自明治41年至明治43年 韓国政府応聘者綴",
+      "archive_ref": "JACAR C06031061100",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C06031061100",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "보호기간 만료 (국립국회도서관 공개)",
+      "record_id": "p4_yano_ishaku_1925",
+      "title": "일본의적록 1925년판 — 오이타현의 의사 야노",
+      "date_or_period": "1925년",
+      "summary": "1925년판 의사 명부의 오이타현 시모게군 부분에 야노가 의사 등록 제14975호로 올라 있다. 이듬해 1월에는 후쿠오카의 탄광병원 의사로 나온다. 이름은 한 글자를 달리 적었다.",
+      "key_excerpt_or_fact": "「矢野兼吉 … 明治卅四年 一四九七五號」",
+      "source_title": "日本医籍録 1925년판 오이타현",
+      "archive_ref": "info:ndljp/pid/935301 1090번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/935301/1/1090",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면을 열어 읽음",
+      "rights_and_usage": "보호기간 만료",
+      "record_id": "p4_yano_patient_1907",
+      "title": "황성신문 1907년 7월 — 야노가 고친 환자 전규환의 감사 광고",
+      "date_or_period": "1907-07-06, 07-08, 07-10 게재",
+      "summary": "마포 삼호에 사는 전규환이 낸 광고다. 여러 해 다리가 붓는 병에 어떤 약도 듣지 않았는데, 적십자병원장 요시모토의 마음씨와 의사 야노의 의술로 대여섯 달 만에 나아 온전한 사람이 되었다고 고마움을 적었다. 같은 광고가 세 번 실렸다. 야노의 이름은 「矢野楡」로 찍혀 있다. 이 병원의 의사 가운데 야노라는 성을 가진 사람은 야노 가네코다.",
+      "key_excerpt_or_fact": "「本人이 積年脚瘇이 有하와 百藥이 無效하더니 幸히 赤十字病院長 吉本潤氏의 慈良心德과 醫師 矢野楡氏의 高明術法을 獲遇하야」 / 「治療한지 五六朔에 不治로 自期하얏던 脚瘇이 快差하야」 / 「三湖居 田圭煥 告白」",
+      "source_title": "황성신문 1907년 7월 6일 4면 3단",
+      "archive_ref": "CNTS-00093806833, CNTS-00093806893, CNTS-00093807028",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093806833",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": "",
+      "relative_media_path": "supplement_20261223/plates/YANO_7_patient1907.jpg",
+      "media_type": "1차 원판 도판",
+      "media_format_or_resolution": "PNG 1매",
+      "visual_description": "황성신문 1907년 7월 6일 4면의 감사 광고. 큰 글자로 吉本潤, 矢野楡, 田圭煥이 보인다"
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "기사 글자를 읽음",
+      "rights_and_usage": "보호기간 만료",
+      "record_id": "p4_yano_jeon_1908",
+      "title": "마포의 객주 전규환 — 학교와 추도회",
+      "date_or_period": "1907~1908년",
+      "summary": "야노에게 치료받은 전규환에 관한 신문 기사와 광고를 모은 것이다. 1907년 8월 마포 염전머리에서 동업자들과 객주를 열었고, 그해 11월에는 삼호 보성학교의 부교장으로 나온다. 1908년 5월 중풍으로 세상을 떠났다. 7월에는 성 밖 강가의 학교 일을 하던 학무회가 총무였던 전규환의 추도회를 보성학교에서 열었다.",
+      "key_excerpt_or_fact": "「三湖普成學校 … 副校長田圭煥」 / 「麻浦田圭煥氏 今陰四月貳拾三日下午三時 中風棄世」 / 「本會故摠務田圭煥氏의 追悼會를 … 三湖普成學校內에셔 設行」",
+      "source_title": "대한매일신보 1907년 8월 11일·11월 14일, 1908년 5월 24일·7월 16일",
+      "archive_ref": "CNTS-00093137787, CNTS-00093143691, CNTS-00093156472, CNTS-00093160131",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093143691",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_redcross_1906",
+      "title": "1906년에 본 대한적십자병원 — 의사와 환자 수",
+      "date_or_period": "1905년 10월~1906년 6월",
+      "summary": "일본 준텐도 의학 잡지에 실린 한국 여행기다. 글쓴이는 대한적십자병원에 가서 벽돌로 지은 작은 새 건물을 보았다. 입원실이 없어 외래 환자만 보았고, 요시모토 아래 일본인 의사 2명과 한국인 의사 1명, 약제사, 간호부가 있었다. 1905년 10월부터 1906년 6월까지 치료한 환자는 3,146명이다. 소화기병 721명, 피부병 648명, 눈병 324명이 많았다. 하루 외래는 40명이 넘고 많은 날은 150~160명이었다.",
+      "key_excerpt_or_fact": "「吉本某といふ人が上席醫員で其下に日本醫師二名と朝鮮醫師一名と藥劑師一名」 / 「此赤十字病院で昨年（光武九年）十月から本年の六月盡日までに加療した患者數」 / 「計三一四六」",
+      "source_title": "「觀韓私記」, 順天堂醫事研究會雑誌 제404호, 1906년 8월",
+      "archive_ref": "info:ndljp/pid/1529220",
+      "source_url": "https://dl.ndl.go.jp/pid/1529220",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "la",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_nakai_1911",
+      "title": "나카이의 『조선식물지』에 오른 야노의 북한산 붓꽃",
+      "date_or_period": "1911년",
+      "summary": "도쿄제국대학의 식물학자 나카이 다케노신이 라틴어로 펴낸 조선 식물 책의 둘째 권이다. 붓꽃 가운데 Iris manshurica를 적은 부분에 북한산에서 난 표본을 들고 캔 사람을 야노라고 적었다. 마키노는 1909년에 같은 산의 야노 붓꽃을 Iris minuta로 적었다. 1910년과 1912년에 다른 사람이 북한산에서 캔 도쿄대학 표본은 지금 금붓꽃(Iris minutoaurea)으로 분류되어 있다.",
+      "key_excerpt_or_fact": "「Iris manshurica Maxim. … Kyöng-geui: monte Peuk-han-san. (K. Yano).」",
+      "source_title": "T. Nakai, Flora Koreana, Pars Secunda (Journal of the College of Science, Imperial University of Tokyo 31), 1911",
+      "archive_ref": "info:ndljp/pid/1678710 118번째 그림; GBIF TI FKP:53779, FKP:53780",
+      "source_url": "https://dl.ndl.go.jp/pid/1678710",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_iris_name_1928",
+      "title": "금붓꽃의 학명이 붙은 글",
+      "date_or_period": "1928년 6월",
+      "summary": "마키노가 자신이 펴내던 식물 잡지에 Iris minutoaurea라는 학명을 올린 글이다. 그때까지 쓰던 Iris minuta를 바꾼 이름으로, 지금도 금붓꽃의 학명으로 쓰인다.",
+      "key_excerpt_or_fact": "「Iris minutoaurea Makino」 / 「Iris minuta Franch.」",
+      "source_title": "植物研究雑誌 5권 4호, 1928년 6월, 17쪽",
+      "archive_ref": "info:ndljp/pid/3347679 27번째 그림; GBIF 5299071",
+      "source_url": "https://dl.ndl.go.jp/pid/3347679",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ko",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "국립국회도서관이 제공하는 본문 글자를 읽음",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_yano_iris_name_1937",
+      "title": "『조선식물향명집』에 실린 「금붓꽃」",
+      "date_or_period": "1937년",
+      "summary": "정태현, 도봉섭, 이덕봉, 이휘재가 조선 식물의 우리말 이름을 모아 펴낸 책이다. 마키노가 북한산이 원산지라고 알린 Iris minuta에 「금붓꽃」이라는 이름을 적었다.",
+      "key_excerpt_or_fact": "「Iris minuta Franchet et Savatier キンカキツ Gŭm-butgot 금붓꽃」",
+      "source_title": "鄭台鉉 외, 『朝鮮植物鄕名集』, 朝鮮博物研究會, 1937",
+      "archive_ref": "info:ndljp/pid/1903863 26번째 그림",
+      "source_url": "https://dl.ndl.go.jp/pid/1903863",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "문서 전문을 읽음",
+      "rights_and_usage": "공개 자료 (출처표시)",
+      "record_id": "p4_yano_school_exam_1907",
+      "title": "정부 문서 1907년 7월 — 교동보통학교 학생들의 신체검사를 야노에게",
+      "date_or_period": "1907-07-02, 07-06",
+      "summary": "학부대신 이재곤이 내각총리대신 이완용에게 보낸 문서와 그 답이다. 학부는 교동보통학교 학생들의 신체검사를 의사 야노에게 매일 오후에 맡기려 하는데 병원 일에 지장이 없는지 물었다. 내각은 야노가 대한적십자사의 의사이고, 알아보니 날마다 오전에 출근해 일한다고 답했다. 학부의 문서에는 야노가 대한의원 의사로 적혀 있다. 두 문서 모두 이름의 한 글자를 달리 적었다.",
+      "key_excerpt_or_fact": "「敝部所管校洞普通學校學徒身體檢査에 對하야 貴內閣所管大韓醫院醫師 矢野兼吉에게 囑托하와 時間은 每日午後로 定하랴 하오나」 / 「矢野兼吉이 係是大韓赤十字社醫師이온바 … 每日午前에 出勤社務라하기」",
+      "source_title": "학부 照會 제6호 1907년 7월 2일, 내각 照覆 1907년 7월 6일 (각사등록 근대편)",
+      "archive_ref": "mk_064_0080_0060, mk_019_0150_0540",
+      "source_url": "https://db.history.go.kr/id/mk_064_0080_0060",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "문서 전문을 읽음",
+      "rights_and_usage": "공개 자료 (출처표시)",
+      "record_id": "p4_yano_employ_1907",
+      "title": "정부 문서 1907년 11월 — 야노를 대한의원 촉탁 의원으로",
+      "date_or_period": "1907-11-14 발신, 11-25 기안",
+      "summary": "대한의원이 야노를 의원으로 쓰겠다고 내각에 올린 문서와 내각의 청의서다. 야노와 다다미를 함께 촉탁 의원으로 삼고, 두 사람 모두 월급 130환에 사택비 30환을 주기로 했다. 두 달 뒤인 1908년 1월에 두 사람은 의관이 되었다.",
+      "key_excerpt_or_fact": "「矢野兼古ヲ當院醫員ニ採用シ」 / 「大韓醫院囑託醫員 矢野兼古 月俸金百三十圜 舍宅料金三十圜을 給與홈」",
+      "source_title": "대한의원 품의 1907년 11월 14일, 내각 請議書 제31호 1907년 11월 25일 (각사등록 근대편)",
+      "archive_ref": "mk_019_0150_1200, mk_019_0150_1180",
+      "source_url": "https://db.history.go.kr/id/mk_019_0150_1180",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "관보 글자를 읽음",
+      "rights_and_usage": "보호기간 만료",
+      "record_id": "p4_yano_gwanbo_raise",
+      "title": "대한제국 관보 — 의관 야노의 승급",
+      "date_or_period": "1909-08-16, 1910-07-01 게재",
+      "summary": "의관 야노의 봉급이 오른 기록이다. 1909년 8월 관보에 6급봉, 1910년 7월 1일 관보에 5급봉을 받은 것으로 나온다. 5급봉이 된 6월 29일은 야노가 대한의원을 그만두기 닷새 전이다.",
+      "key_excerpt_or_fact": "「大韓醫院醫官 矢野兼古 陞五級俸 … 以上六月二十九日內部」",
+      "source_title": "대한제국 관보 제4455호 1909년 8월 16일, 제4719호 1910년 7월 1일",
+      "archive_ref": "gbdh_1909_08_16_a04455_00030, gbdh_1910_07_01_a04719_00030",
+      "source_url": "https://db.history.go.kr/id/gbdh_1910_07_01_a04719_00030",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-24",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "source_tier": "secondary_scholarship",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "한국민족운동사학회·빙그레 공익재단",
+      "verification_method": "본문을 읽음",
+      "rights_and_usage": "학술회의 자료 (인용)",
+      "record_id": "p4_yano_redcross_total",
+      "title": "대한적십자병원 25개월의 진료 — 의원 요시모토와 야노",
+      "date_or_period": "1905년 9월~1907년 10월",
+      "summary": "대한적십자회를 다룬 학술회의 자료집의 논문이다. 1905년 12월 말 이 병원의 의원은 요시모토와 야노였고, 조수 유한성, 약국장, 간호부가 함께 일했다. 진료 과목은 내과, 외과, 안과였다. 1907년 10월 대한의원에 합쳐질 때까지 25개월 동안 환자는 모두 62,730명, 하루 평균 103명이었다. 여러 번 온 사람을 거듭 센 수로 보인다.",
+      "key_excerpt_or_fact": "「의원(醫員) 요시모토 준료 醫員 야노 가네코(矢野兼古), 조수(후에 교관) 유한성」 / 「25개월 동안 총 환자 수 62,730명, 하루 평균 환자 수 103명」",
+      "source_title": "한국민족운동사학회 학술회의 자료집 『일제강점기 대한적십자회와 민족운동』, 2019, 17~18쪽",
+      "archive_ref": "빙그레 공익재단 공개 PDF",
+      "source_url": "http://www.bingf.org/upload/191129_%EB%8C%80%ED%95%9C%EC%A0%81%EC%8B%AD%EC%9E%90%ED%9A%8C%EC%99%80%EB%AF%BC%EC%A1%B1%EC%9A%B4%EB%8F%99%EC%9E%90%EB%A3%8C%EC%A7%91.pdf",
       "wave": "13차",
       "era_scheme": "viewer8",
       "resolved_anchors": [

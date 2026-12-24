@@ -24,10 +24,10 @@ STANDARD = "기준문서/주제연구보고서_작성기준.md"
 
 # 기준 2절: 주제의 종류마다 첫째 절과 둘째 절의 제목
 KIND_HEADS = {
-    "인물": ("이 사람이 왜 나오는가", "무슨 일이 있었는가"),
-    "사건": ("왜 일어났는가", "어떻게 진행되었는가"),
-    "제도": ("무엇을 뜻하는가", "이 병원에서 어떻게 쓰였는가"),
-    "장소": ("무엇이 있던 곳인가", "어떻게 바뀌었는가"),
+    "인물": ("병원과의 관계", "있었던 일"),
+    "사건": ("배경", "경과"),
+    "제도": ("뜻", "병원에서 쓰인 방식"),
+    "장소": ("장소 소개", "바뀐 과정"),
 }
 HEAD_MEANING = "이 기록으로 알 수 있는 것"
 HEAD_DIFFER = "기록이 서로 다른 점"
@@ -38,6 +38,8 @@ OPTIONAL = ("related",)
 CITE = re.compile(r"\[\[([A-Za-z0-9_\-]+)\]\]")
 # 기준 1절: 조사 묶음은 주제가 아니다
 BATCH_TITLE = re.compile(r"\d+차|\d+건|\d+선|자료 ?목록|자료 ?종합|보완 ?조사|컬렉션|큐레이션|아카이브")
+# 기준 3절·4절: 보고서 제목과 절 제목은 이름을 붙이듯 쓰고 묻는 문장으로 쓰지 않는다
+QUESTION = re.compile(r"(?:[?？]|나|까|는가|은가|인가|한가|던가)$")
 # 기준 3절: 답 칸에는 답을 적는다. 보고서를 소개하는 말은 답이 아니다
 ABOUT_REPORT = re.compile(r"보고서|정리(?:한|했)|종합(?:한|했)|수록|\d+건|\d+장")
 
@@ -116,6 +118,8 @@ def validate(path, meta, sections, content_ids, others=()):
     names = [meta["topic"]] + words
     if not any(fold(w) in fold(meta["title"]) for w in names):
         add(3, "제목에 주제 이름이 없습니다.")
+    if QUESTION.search(meta["title"].strip()):
+        add(3, f"제목이 묻는 문장입니다: 「{meta['title']}」. 주제의 이름으로 씁니다.")
     if not any(fold(w) in fold(meta["answer"]) for w in names):
         add(3, "답(answer)에 주제 이름이 없습니다. 검색한 사람은 이 칸만 먼저 읽습니다.")
     m = ABOUT_REPORT.search(meta["answer"])
@@ -137,6 +141,8 @@ def validate(path, meta, sections, content_ids, others=()):
         if not bl:
             add(4, f"「{h}」 절이 비어 있습니다.")
         for kind, t in bl:
+            if kind == "h3" and QUESTION.search(t.strip()):
+                add(4, f"작은 제목이 묻는 문장입니다: 「{t}」. 내용의 이름으로 씁니다.")
             n = len(CITE.sub("", t))
             table_len += n if kind == "table" else 0
             text_len += n

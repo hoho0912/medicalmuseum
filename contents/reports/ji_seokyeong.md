@@ -3,19 +3,19 @@ id: report_ji_seokyeong
 kind: 인물
 topic: 지석영
 searchWords: 池錫永, 지석영 학생감, 학감, 우두, 종두, 송촌
-title: 지석영은 대한의원에서 무엇을 했나
+title: 지석영의 대한의원 시절
 period: 1899~1935년
 date: 2026-12-23
 answer: 지석영은 우두 접종을 널리 알린 의사이자 관립의학교의 첫 교장이다. 1907년 의학교가 대한의원에 합쳐지면서 이 병원의 교관이 되었고, 곧 학생 교육을 맡는 학감(뒤에 학생감)으로 일했다. 일본어로만 가르치라는 방침에 반대 의견서를 냈고, 병합 뒤에는 촉탁으로 남았다가 1911년 3월 병원을 떠났다.
 related: supp_jisy_hs_19080208_gukmun_committee, supp_jisy_sillok_19080616_taegeukjang, supp_jisy_hs_19100629_hun4_palgwaejang, supp_jisy_ggk_19121107_jaedong_school_member, supp_jisy_ggk_19140213_uisaeng_license6, supp_jisy_donga_19281208_50th_award, supp_jisy_korean_lang_1921_1929
 ---
-## 이 사람이 왜 나오는가
+## 병원과의 관계
 
 지석영은 1899년에 세운 관립의학교의 첫 교장이었다. [[fig_ji_seokyeong]] 1907년 3월 정부가 의학교와 병원을 합쳐 대한의원을 만들면서 그는 교장이 아니라 교관으로 임명되었다. 관리 등급은 그대로였지만 기관의 책임자에서 한 부서의 교원으로 자리가 바뀐 것이다. [[supp_jisy_dm_19070326_gyogwan_appt]]
 
 그해 5월 말 대한의원에 학감이라는 직책이 새로 생겼고 지석영이 맡았다. [[supp_jisy_hs_19070604_hakgam_appt]] 이듬해 1월부터 직책 이름이 학생감으로 바뀌었다. [[supp_jisy_hs_19080126_haksaenggam_appt]] 학생감은 원장의 지시를 받아 교육을 맡는 관리였다. [[supp_jisy_hs_19090227_edict10]]
 
-## 무슨 일이 있었는가
+## 있었던 일
 
 대한의원으로 옮긴 지 한 달쯤 지난 1907년 4월, 지석영이 교관을 그만두겠다는 청원을 냈다는 짧은 기사가 나왔다. 까닭은 적혀 있지 않다. [[supp_jisy_hs_19070423_resign_petition]]
 

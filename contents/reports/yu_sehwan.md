@@ -3,16 +3,16 @@ id: report_yu_sehwan
 kind: 인물
 topic: 유세환
 searchWords: 劉世煥, 동서약업월보, 파조교 양약국
-title: 유세환은 누구이고 왜 대한의원 기록에 나오나
+title: 대한의원 교수 유세환
 period: 1907~1917년
 date: 2026-12-23
 answer: 유세환은 대한의원에서 가르치고 진료도 맡은 한국인 교수다. 일하는 동안 약을 다루는 잡지의 편집을 맡았고, 병합 뒤에는 병원을 떠나 종로에서 서양 약국을 운영했다. 1917년 1월 세상을 떠났다.
 ---
-## 이 사람이 왜 나오는가
+## 병원과의 관계
 
 유세환은 1907년 3월 대한의원이 문을 열 때 교관으로 임명되었고 [[supp_krstaff_hwangseong_1907_daehan_initial_roster]], 1908년 1월 교수가 되었다. [[supp_jisy_hs_19080126_haksaenggam_appt]] 1909년 4월에는 환자를 보는 의관을 겸했다. [[supp_krstaff_hwangseong_1909_concurrent_med_prof]]
 
-## 무슨 일이 있었는가
+## 있었던 일
 
 1908년 7월에는 『동서약업월보』라는 잡지의 편집 책임자로 광고에 나온다. 새로 나온 약의 효능과 쓰는 법, 값을 알리는 잡지였고 지석영도 글을 쓰기로 했다. [[supp_krstaff_daehanmaeil_1908_yusehwan_pharmacy_journal]]
 

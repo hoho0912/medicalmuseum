@@ -3,19 +3,19 @@ id: report_yi_jaemyeong_1909
 kind: 사건
 topic: 이재명 의거
 searchWords: 李在明, 이완용 피습, 오복원, 김용문, 이완용 입원
-title: 이재명 의거는 대한의원과 어떻게 얽혔나
+title: 이재명 의거와 대한의원
 period: 1909~1910년
 date: 2026-12-23
 answer: 이재명 의거는 1909년 12월 22일 이재명이 총리대신 이완용을 칼로 찌른 일이다. 다친 이완용은 대한의원에 입원해 일본인 원장의 치료를 받았다. 한편 이 병원 부속의학교 학생 오복원과 김용문이 이재명을 도운 혐의로 붙잡혀 징역형을 받았다.
 related: supp_jp_jacar_1909_chosen_shinbun_kikuchi_leewanyong, p2_futei_jacar_19091224_chosen_shinbun_leewanyong
 ---
-## 왜 일어났는가
+## 배경
 
 이 사건이 대한의원과 얽힌 까닭은 두 가지다. 다친 이완용이 이 병원에 입원했고, 이재명을 도운 사람 가운데 이 병원 학교의 학생이 있었다. [[supp_ukus_jt_1909_1910_yi_wanyong]] [[p2_futei_nl_19100413_hwangseong_indictment]]
 
 이재명은 명동성당 앞에서 이완용을 습격했다. [[jp_story_leewanyong_daehan_surgery_1909]] 재판 기록에 따르면 대한의원 부속의학교 학생 김용문은 이재명에게 돈 10원과 구두, 시계를 주었다. [[p2_futei_nl_19100519_trial_verdict_and_kim_interrogation]]
 
-## 어떻게 진행되었는가
+## 경과
 
 이완용은 대한의원으로 옮겨져 원장 기쿠치의 치료를 받았고, 이듬해 2월 14일 퇴원했다. [[supp_ukus_jt_1909_1910_yi_wanyong]]
 

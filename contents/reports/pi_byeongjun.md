@@ -3,16 +3,16 @@ id: report_pi_byeongjun
 kind: 인물
 topic: 피병준
 searchWords: 皮秉俊, 창덕의원, 피희택
-title: 피병준은 어떻게 병원에 남은 한국인 의사가 되었나
+title: 병합 뒤에도 병원에 남은 한국인 의사 피병준
 period: 1900~1920년
 date: 2026-12-23
 answer: 피병준은 내부병원, 대한의원, 조선총독부의원에서 잇달아 일한 한국인 의사다. 병합 뒤 한국인 고위 의료진이 병원을 떠날 때 촉탁으로 남아 환자를 보았다. 1915년에 나와 창덕궁 근처에 창덕의원을 열었다.
 ---
-## 이 사람이 왜 나오는가
+## 병원과의 관계
 
 피병준은 1900년 내부병원의 의사였고 [[supp_krstaff_hwangseong_1900_internal_hosp_staff]], 1907년 3월 대한의원의 첫 직원 가운데 한 사람으로 임명되었다. [[supp_krstaff_hwangseong_1907_daehan_initial_roster]] 1908년부터는 조수로 일했다. [[supp_krstaff_maeil_1912_pibyeongjun_ggc_hospital]]
 
-## 무슨 일이 있었는가
+## 있었던 일
 
 1910년 10월 총독부의원의 정식 직원 명단에는 이름이 없다. [[p2_shok_ggk_19101031_hosp_oct1_panim_roster]] 그러나 1911년 6월 관보에는 「의무보조촉탁」으로 한 달 28원을 받는다고 나온다. [[p2_shok_ggk_19110715_pibyeongjun_hosp_shokutaku_28yen]] 같은 해 8월 의사 개업 허가를 받아 제98호로 등록되었다. [[p2_biz_ggk_19110810_pibyeongjun_yusehwan_registry]]
 

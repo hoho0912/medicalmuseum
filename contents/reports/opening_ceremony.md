@@ -3,17 +3,17 @@ id: report_opening_ceremony
 kind: 사건
 topic: 대한의원 개원식
 searchWords: 開院式, 1908년 10월 24일, 개원 기념엽서, 낙성식
-title: 대한의원 개원식은 어떤 행사였나
+title: 1908년 대한의원 개원식
 period: 1908년
 date: 2026-12-23
 answer: 대한의원 개원식은 1908년 10월 24일 새로 지은 병원에서 열렸다. 순종이 보낸 글을 읽고 연설을 한 뒤 넓은 마당에서 잔치를 벌였다. 이날을 기념한 그림엽서가 남아 있어 처음의 병원 모습을 볼 수 있다.
 related: kr_media_waks_04053_1908_ward_interior, kr_media_dongeun_1908_rear_postcard, supp_ukus_buffalo_med_1908_11_opening, supp_jp_jstage_1908_pjmj_daehan_opening, jp_story_juntendo_sato_daehan
 ---
-## 왜 일어났는가
+## 배경
 
 대한의원은 1907년 3월에 만들어졌지만 새 건물은 1908년 10월에야 모두 완성되었다. 정부는 건물이 다 지어진 것을 알리며 10월 24일 개원식을 열었다. [[news_hwangseong_190703_edict]] [[supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening]]
 
-## 어떻게 진행되었는가
+## 경과
 
 순종은 직접 오지 않고 사람을 보내 축하하는 글을 전했다. [[news_hwangseong_190810_opening]] [[supp_ukus_jt_1908_10_25_inauguration]] 글에는 앞선 나라들의 예를 따라 의술을 발전시키려고 병원을 세웠다는 뜻이 담겼다. [[supp_ukus_jt_1908_10_29_imperial_edict]] 부통감 소네, 원장 사토, 내부대신 송병준이 연설했고 이토 통감의 축하 전보가 왔다. [[supp_ukus_jt_1908_10_25_inauguration]]
 

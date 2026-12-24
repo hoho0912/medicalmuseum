@@ -2161,6 +2161,7 @@ function testReportsDataAndWiring() {
   assert.equal(check(sample), '', '기준문서/주제연구보고서_보기.md 가 작성 기준 검사를 통과하지 못함');
   const broken = [
     ['1절 조사 묶음 제목', /^title: .*$/m, 'title: 보저 중령 10차 자료 종합', '[기준 1절]'],
+    ['3절 묻는 문장으로 쓴 제목', /^title: .*$/m, 'title: 보저 중령은 왜 대한의원에 입원했나', '[기준 3절]'],
     ['3절 보고서를 소개하는 답', /^answer: .*$/m, 'answer: 보저 중령의 자료 23건을 정리한 보고서다.', '[기준 3절]'],
     ['4절 빠진 절', /## 아직 모르는 것[\s\S]*$/, '', '[기준 4절]'],
     ['5절 근거 없는 문단', / \[\[boger_uk_gazette_28033\]\]| \[\[boger_jacar_C07042109800\]\]/g, '', '[기준 5절]'],
@@ -2169,7 +2170,7 @@ function testReportsDataAndWiring() {
   ];
   for (const [what, from, to, code] of broken) assert.ok(check(sample.replace(from, to)).includes(code), `작성 기준 검사가 잡지 못함: ${what}`);
   fs.rmSync(dir, { recursive: true });
-  console.log(`PASS: reports.json (${doc.count} thematic research dossiers) & 작성 기준 검사(보기 통과, 어긴 글 6가지 걸림)`);
+  console.log(`PASS: reports.json (${doc.count} thematic research dossiers) & 작성 기준 검사(보기 통과, 어긴 글 7가지 걸림)`);
 }
 
 // 눌러서 여는 화면은 모두 돌아가는 길이 있어야 한다. 여는 법을 적은 표(OPENERS) 하나를 누를 때와 돌아갈 때가 함께 읽는지 본다.

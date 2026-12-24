@@ -3,17 +3,17 @@ id: report_yeonghuijeon
 kind: 장소
 topic: 영희전
 searchWords: 永禧殿, 경모궁, 함춘원, Yung Hei Chung
-title: 영희전은 왜 병원 옆에 있었나
+title: 영희전과 대한의원
 period: 1764~1923년
 date: 2026-12-23
 answer: 영희전은 조선 임금들의 초상을 모시던 건물이다. 본래 진고개에 있었으나 1900년에 옛 경모궁 자리로 옮겼다. 몇 해 뒤 그 옆 언덕에 대한의원이 들어서면서 병원과 이웃하게 되었다.
 related: en_west_chapin_1951_palaces_in_seoul, en_west_kr_1892_kyengmokung
 ---
-## 무엇이 있던 곳인가
+## 장소 소개
 
 이 언덕은 본래 창경궁 동쪽의 왕실 정원인 함춘원이었다. 1764년 사도세자의 사당이 이곳으로 옮겨 왔고, 정조가 이름을 경모궁으로 높였다. 사도세자의 위패는 1899년 종묘로 옮겨졌다. [[story_hamchunwon_gyeongmogung]]
 
-## 어떻게 바뀌었는가
+## 바뀐 과정
 
 1895년 미국인 의사 알렌은 진고개의 일본인 거류지 근처에서 임금 여섯 분의 초상을 모신 영희전을 보았다고 썼다. 같은 글에서 경모궁은 낡아 가고 있다고 했다. [[en_west_allen_1895_yungheichun_kyungmohkung]]
 

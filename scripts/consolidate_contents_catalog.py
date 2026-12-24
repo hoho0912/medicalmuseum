@@ -92,6 +92,7 @@ SUPP1_TRACK_LABEL = {
 
 SUPP3_TRACK_LABEL = {
     "p3_report_basis": "주제 연구 보고서 근거",
+    "p3_patient_story": "총독부의원·경성제대 부속의원의 환자와 사건",
 }
 
 SUPP2_TRACK_LABEL = {
@@ -496,6 +497,9 @@ def main():
         for it in supp3_doc["items"]
     ]
 
+    supp3_partial = sum(1 for it in supp3_items if it.get("source_check") != "있음(직접 읽음)")
+    supp3_checked = f"13차 {len(supp3_items)}건 가운데 {len(supp3_items) - supp3_partial}건은 원문을 열어 확인, {supp3_partial}건은 공개된 문장 일부만 확인" if supp3_partial else f"13차 {len(supp3_items)}건은 원문을 열어 확인"
+
     all_items = base_items + boger_items + supp1_items + supp2_items + supp3_items
 
     # 3. 전수 중복·URL·건물 무결성 검증
@@ -548,7 +552,7 @@ def main():
         "originLonLat": mc.get("originLonLat", [126.998964, 37.578438]),
         "createdAt": mc.get("createdAt", "2026-12-10"),
         "updatedAt": UPDATED_AT,
-        "verificationStatus": f"1~12차 532건 전수 교차검증 완료, 13차 {len(supp3_items)}건은 원문을 열어 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
+        "verificationStatus": f"1~12차 532건 전수 교차검증 완료, {supp3_checked} (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
         "summary": summary,
         "sources": new_sources,
         "items": all_items,
@@ -677,7 +681,7 @@ def main():
 - 10차 보저 중령 23건: `Gemini Carbon (High)` 3기 독립 재검증·수정 완료 ([`boger_1909_1910/보저중령_자료목록.md`](./boger_1909_1910/보저중령_자료목록.md))
 - 11차 1차 보완조사 139건: 독립 감사(`w5_auditor`, 1:1 도판 48매·URL 28건·해시 271/271) 결함 8건 보완 후 `verify_data.py` 3회 연속 ALL PASS
 - 12차 2차 보완조사 118건: 독립 감사(`independent_audit_p2.md`, 1:1 도판 51매·URL 30건·해시 291개) 결함 9건 보완 후 `verify_data.py` 3회 연속 ALL PASS
-- 13차 주제 연구 보고서 근거 보충 {len(supp3_items)}건: 원문 누리집과 스캔 면을 열어 확인
+- 13차 주제 연구 보고서 근거 보충 {len(supp3_items)}건: 원문 누리집과 스캔 면을 열어 확인(일부만 확인한 자료 {supp3_partial}건)
 """
 
     sec83_md = (
@@ -740,7 +744,7 @@ def main():
 
 - **전체 통합 목록 바로가기 (확정 {len(all_items)}건 = 국내 {kr_tot} + 일본·해외 {jp_tot} + 영어권 {en_tot}, `collectionVersion {COLLECTION_VERSION}`)**: [`콘텐츠_전체목록.md`](./콘텐츠_전체목록.md) · [`콘텐츠_전체목록.csv`](./콘텐츠_전체목록.csv) · [`manifest_combined.json`](./manifest_combined.json)
 - **통합 빌드 및 뷰어 연동 스크립트**: [`scripts/consolidate_contents_catalog.py`](../scripts/consolidate_contents_catalog.py)(1~13차 통합 목록 생성) → [`scripts/build_contents_data.py`](../scripts/build_contents_data.py)([`viewer/data/contents.json`](../viewer/data/contents.json) 및 `viewer/assets/contents/` 생성)
-- **원문 확인 현황 ({len(all_items)}건 전체)**: 1~9차 252건 2026-12-17 원문 직접 대조 + 10차 보저 중령 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 `verify_data.py` 3회 연속 ALL PASS + 13차 {len(supp3_items)}건 원문 확인.
+- **원문 확인 현황 ({len(all_items)}건 전체)**: 1~9차 252건 2026-12-17 원문 직접 대조 + 10차 보저 중령 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 `verify_data.py` 3회 연속 ALL PASS + {supp3_checked}.
 - **다중 파일 경로 표기 규칙 (`relative_media_path`)**: 한 행에 여러 펼침면 이미지·판독 도판·텍스트가 함께 붙을 때는 `relative_media_path` 칸에 각 상대 경로를 `; `(세미콜론+공백)로 이어 적습니다.
 - **하위 큐레이션·조사 패키지**: [다각도 시각·기념사진 6차(50건)](./multi_angle_wave6.md) · [졸업생·진로 7차(22건)](./graduates_non_independence_wave7.md) · [순수 영어권 8~9차(29건)](./english/README.md) · [10차 보저 중령(23건)](./boger_1909_1910/보저중령_자료목록.md) · [11차 1차 보완조사(139건)](./supplement_20261221/대한의원_보완조사_종합보고서.md) · [12차 2차 보완조사(118건)](./supplement_20261221_p2/대한의원_2차보완조사_종합보고서.md)
 """

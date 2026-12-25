@@ -2,21 +2,23 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 127,
+  "modelCount": 129,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
       "glb": "viewer/assets/models/annex_east.glb",
       "originScript": "blender/build_annexes.py",
       "protectedInBatch": true,
-      "glbSha256": "c450dcf9bd81b84792dd6c4310da029861cbb64bf24c53241fe2356822b98bee"
+      "glbSha256": "16e540cbec25b93d9c6fdc23df6640d7544471ea46e954d8b0a328b17946071b",
+      "lastInstalledAt": "2026-12-25 11:58:00"
     },
     "annex_west": {
       "blend": "blender/annex_west.blend",
       "glb": "viewer/assets/models/annex_west.glb",
       "originScript": "blender/build_annexes.py",
       "protectedInBatch": false,
-      "glbSha256": "8468825071be71decadc07b0c166d3168596c16822c820ff12afc5af5adbcc3b"
+      "glbSha256": "c313ccd7c2e21462c798ae5ac3b8ac4da4c00c53b59eee6da77292bd526dc77c",
+      "lastInstalledAt": "2026-12-25 11:58:14"
     },
     "charity_ward_1930s": {
       "blend": "blender/charity_ward_1930s.blend",
@@ -237,6 +239,14 @@
       "protectedInBatch": false,
       "glbSha256": "42d5b8f9da6e9f6466c0f6fbdcafc8b92af62f184091cbc790ef2e3bbc771e3f"
     },
+    "keijo_animal_1930": {
+      "blend": "blender/keijo_animal_1930.blend",
+      "glb": "viewer/assets/models/keijo_animal_1930.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "a016acf8b13bb68fb9335d556b5ec0caf61df2005f40b550f2f7cc11a0eab263",
+      "lastInstalledAt": "2026-12-25 11:58:14"
+    },
     "keijo_hosp_surg_1930": {
       "blend": "blender/keijo_hosp_surg_1930.blend",
       "glb": "viewer/assets/models/keijo_hosp_surg_1930.glb",
@@ -383,6 +393,14 @@
       "originScript": "blender/build_era23_split.py",
       "protectedInBatch": false,
       "glbSha256": "35e8398336d2903fcadba269701ba9265ef7675de906ce3c8dfffac6440ad467"
+    },
+    "pathology_lab_1919": {
+      "blend": "blender/pathology_lab_1919.blend",
+      "glb": "viewer/assets/models/pathology_lab_1919.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "6f23507354e5d7f3ef644d25678e22d35bf448fca392dcf1b5e2de4e54d6b0b3",
+      "lastInstalledAt": "2026-12-25 11:58:14"
     },
     "pharm_1908": {
       "blend": "blender/pharm_1908.blend",

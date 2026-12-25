@@ -4,7 +4,7 @@ import json
 import math
 import os
 import numpy as np
-from .grid_solver import blend_poly
+from .grid_solver import blend_poly, sample_grid
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,14 +38,10 @@ def apply_ward_yard_and_1908_sightline(H, period, year_mid, H_now, XX, ZZ, x_min
             [-52.0, -18.0], [-64.0, -36.0], [-64.0, -74.0], [-49.0, -76.0],
             [-49.0, -104.0], [-44.5, -121.0], [-30.0, -130.0],
         ]
-        blend_poly(H, yard_poly, yard_target, XX, ZZ, x_min, z_min, step, skirt_m=10.0, protect_mask=protect_animal)
+        blend_poly(H, yard_poly, yard_target, XX, ZZ, x_min, z_min, step, skirt_m=5.0, protect_mask=protect_animal)
         blend_poly(H, [[-26.0, -16.0], [28.0, -16.0], [28.0, 10.0], [-26.0, 10.0]], 52.25, XX, ZZ, x_min, z_min, step, skirt_m=6.0, protect_mask=protect_animal)
 
-        # 정면 시선(iso_1908 북측 z=-166..-147, x=-38..+22)만 매끄럽게 내려 서쪽 소나무 언덕 비탈을 보존
-        ts = np.clip((-148.0 - ZZ) / 20.0, 0.0, 1.0)
-        west_rise = np.clip((-24.0 - XX) / 22.0, 0.0, 1.05)
-        scarp_target = (51.25 + 0.15 * np.tanh(XX / 25.0)) * (1.0 - ts) + (55.80 + 2.55 * west_rise) * ts
-        blend_poly(H, [[-40.0, -168.0], [22.0, -168.0], [22.0, -147.0], [-40.0, -147.0]], scarp_target, XX, ZZ, x_min, z_min, step, skirt_m=7.0)
+        # 병동 북쪽·북서쪽 언덕 비탈은 1:600 고해상도 등고선(숫자)이 덮으므로 사진으로 어림한 비탈을 쓰지 않는다(2026-12-25)
     else:
         yard_5_poly = [[-50.0, -84.0], [54.0, -84.0], [54.0, -18.0], [-50.0, -18.0]]
         blend_poly(H, yard_5_poly, yard_target, XX, ZZ, x_min, z_min, step, skirt_m=14.0, protect_mask=protect_animal)
@@ -68,25 +64,8 @@ def apply_ward_yard_and_1908_sightline(H, period, year_mid, H_now, XX, ZZ, x_min
     if year_mid <= 1967:
         H_before_slopes = H.copy()
 
-        # (a) 1908 배면 사진 우하단(x=-64..-38, z=-160..-116) 소나무 언덕에서 마당으로 내려오는 풀숲 비탈 복원
-        #     iso_1908(x>=-25.3), ward_w_1911_5(x>=-43.5, z>=-119), ward_w3(x>=-47.1, z>=-102.6) 건물 기단 보호
-        protect_nw_bldgs = (
-            ((XX >= -27.0) & (ZZ >= -146.0) & (ZZ <= -129.0))
-            | ((XX >= -44.5) & (ZZ >= -121.0) & (ZZ <= -107.0))
-            | ((XX >= -48.5) & (ZZ >= -104.5) & (ZZ <= -88.0))
-            | ((XX >= -65.0) & (ZZ >= -74.0) & (ZZ <= -35.0))
-        )
-        # 서쪽(-62 -> 56.6m) 및 북쪽(-158 -> 56.7m)에서 대각 발치선((-44,-145)->(-38,-120))을 따라 마당(51.35m)으로 또렷이 내려가는 자연 사면
-        u_w = np.clip((-37.0 - XX) / 25.0, 0.0, 1.0)
-        u_n = np.clip((-117.0 - ZZ) / 43.0, 0.0, 1.0)
-        nw_slope_tgt = 51.35 + 4.20 * (0.60 * (u_w ** 0.95) + 0.40 * (u_n ** 1.08)) + 1.15 * (u_w * u_n)
-        nw_slope_poly = [
-            [-64.0, -160.0], [-40.0, -160.0], [-38.0, -142.0], [-42.0, -124.0], [-51.0, -116.0], [-64.0, -116.0]
-        ]
-        blend_poly(H, nw_slope_poly, nw_slope_tgt, XX, ZZ, x_min, z_min, step, skirt_m=6.0, protect_mask=protect_nw_bldgs)
-
         # (b) p188_isolation_ward.png 우측(iso_1908 본채 및 동북 소형 맞배 부속동 앞 남동~동쪽) 밝은 흙 절개·단차 비탈 (1~2기)
-        if year_mid <= 1923:
+        if year_mid <= 1910:
             # iso_1908 본채(X=[-25.3, 17.3], Z=[-143.7, -130.8])와 동북 맞배 부속동(X=[18.2, 23.8], Z=[-147.5, -141.3])
             # 발자국 + 2m 여유(5m 격자 이중선형 보간 인접 노드 포함) 보호
             protect_iso_cut = (
@@ -113,12 +92,12 @@ def apply_ward_yard_and_1908_sightline(H, period, year_mid, H_now, XX, ZZ, x_min
                 "photo_1908_rear_and_iso_slopes",
                 period,
                 "사진",
-                f"{wspec['photo_ref']} · p188_rear_panorama.png(우하단 북서 소나무 언덕 풀숲 비탈 복원) · p188_isolation_ward.png(격리실 동남 절개 단차 비탈 51.35->49.15m, ~2.2m)",
+                f"{wspec['photo_ref']} · p188_isolation_ward.png(격리실 동남 절개 단차 비탈 51.35->49.15m, ~2.2m)",
                 (year_mid <= 1910),
                 H_before_slopes,
                 H,
                 in_site,
-                assumption="" if year_mid <= 1910 else "1908년 원판 사진의 북서 풀숲 비탈 및 격리실 동남 절개 사면 형상이 1968년 대절토 전(격리실 비탈은 1~2기)까지 유지됨",
+                assumption="" if year_mid <= 1910 else "격리실 동남 절개 비탈은 1908~1910년에만 두고, 1911년 병동 증축 뒤는 1:600 도면의 평평한 대지를 따름",
             )
 
 
@@ -144,10 +123,12 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
         yh_stage_lbl = f"4~5기 해방 후 1950년대 1차 성토층 정전 마당 {yh_court:.2f}m(+0.68m)·이안청 단상 {yh_ian:.2f}m·신문 {yh_sin:.2f}m"
         yh_assump = f45["note"]
 
-    yh_poly = [[10.0, -252.0], [88.0, -252.0], [88.0, -200.0], [10.0, -200.0]]
+    # 1968년 이전에는 남쪽 작은 언덕(1:600 도면 최고 154척)과 서쪽 비탈을 지우지 않게 마당 안쪽만 고친다
+    keep_hill = year_mid <= 1967
+    yh_poly = [[14.0, -246.0], [84.0, -246.0], [84.0, -212.0], [14.0, -212.0]] if keep_hill else [[10.0, -252.0], [88.0, -252.0], [88.0, -200.0], [10.0, -200.0]]
     tx_yh = np.clip((XX - 47.1) / (81.07 - 47.1), 0.0, 1.0)
     yh_surf = yh_court * (1.0 - tx_yh) + yh_sin * tx_yh
-    blend_poly(H, yh_poly, yh_surf, XX, ZZ, x_min, z_min, step, skirt_m=24.0)
+    blend_poly(H, yh_poly, yh_surf, XX, ZZ, x_min, z_min, step, skirt_m=7.0 if keep_hill else 24.0)
     blend_poly(H, [[16.0, -236.0], [26.0, -236.0], [26.0, -218.0], [16.0, -218.0]], yh_ian, XX, ZZ, x_min, z_min, step, skirt_m=6.0)
     blend_poly(H, [[31.5, -241.0], [47.0, -241.0], [47.0, -213.0], [31.5, -213.0]], yh_court, XX, ZZ, x_min, z_min, step, skirt_m=4.0)
     blend_poly(H, [[78.0, -232.0], [85.0, -232.0], [85.0, -222.0], [78.0, -222.0]], yh_sin, XX, ZZ, x_min, z_min, step, skirt_m=5.0)
@@ -155,7 +136,7 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
     # 서쪽 비탈(x=-25..+15, z=-250..-195) 5m 인접 단차 <= 3.10m 단조 보정
     for iz in range(nz):
         z = z_min + iz * step
-        if not (-250.0 <= z <= -195.0):
+        if keep_hill or not (-250.0 <= z <= -195.0):
             continue
         ix_w = int(round((-25.0 - x_min) / step))
         ix_e = int(round((15.0 - x_min) / step))
@@ -185,6 +166,8 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
 
     # 2. 북동 대지(NE_TERRACE + ex2021 + ex2014a/b + ex2011b + ex2022 + 내삽 3구역 ex2006·ex2011c·ex2025)
     H_before_ne = H.copy()
+    # 1925년까지는 1:600 고해상도 등고선을 쓴다(발굴 층 높이: 의학도서관 터 28.5~28.9m/도면 28.9m, 정신병실 26.8~27.5m/26.9m)
+    use_drawing = year_mid <= 1925
     if year_mid <= 1920:
         ne_depth, med_cy_depth = -1.70, -1.50
     elif year_mid <= 1945:
@@ -197,17 +180,18 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
     ne_target = H_now + ((-0.25) * (1.0 - tx_ne) + ne_depth * tx_ne) * tx_east_drain
     ne_poly = [[82.0, -340.0], [272.0, -340.0], [272.0, -142.0], [112.0, -142.0], [82.0, -188.0]]
     protect_ne = ((XX <= 108.0) & (ZZ <= -292.0)) | ((XX >= 108.0) & (XX <= 156.0) & (ZZ >= -100.0) & (ZZ <= -52.0))
-    blend_poly(H, ne_poly, ne_target, XX, ZZ, x_min, z_min, step, skirt_m=20.0, protect_mask=protect_ne)
+    if not use_drawing:
+        blend_poly(H, ne_poly, ne_target, XX, ZZ, x_min, z_min, step, skirt_m=20.0, protect_mask=protect_ne)
 
     ex21_depth = -1.70 if year_mid <= 1920 else (-0.45 if year_mid <= 1945 else 0.0)
-    if abs(ex21_depth) > 0.01:
+    if abs(ex21_depth) > 0.01 and not use_drawing:
         blend_poly(H, [[124.0, -216.0], [212.0, -216.0], [212.0, -154.0], [124.0, -154.0]], H_now + ex21_depth, XX, ZZ, x_min, z_min, step, skirt_m=18.0, protect_mask=protect_ne)
-    if abs(med_cy_depth) > 0.01:
+    if abs(med_cy_depth) > 0.01 and not use_drawing:
         blend_poly(H, [[190.0, -266.0], [210.0, -266.0], [210.0, -246.0], [190.0, -246.0]], H_now + med_cy_depth, XX, ZZ, x_min, z_min, step, skirt_m=14.0)
 
     for iz in range(nz):
         z = z_min + iz * step
-        if not (-320.0 <= z <= -240.0):
+        if use_drawing or not (-320.0 <= z <= -240.0):
             continue
         ix180 = int(round((180.0 - x_min) / step))
         ix275 = int(round((275.0 - x_min) / step))
@@ -219,21 +203,21 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
                 H[iz, ix] = floor_line
 
     pond_target = 40.75 if year_mid <= 1920 else 41.55
-    blend_poly(H, ex_spec["ex2014a_gyeongmogung_pond"]["polygon"], pond_target, XX, ZZ, x_min, z_min, step, skirt_m=18.0)
+    blend_poly(H, ex_spec["ex2014a_gyeongmogung_pond"]["polygon"], pond_target, XX, ZZ, x_min, z_min, step, skirt_m=6.0 if use_drawing else 18.0)
 
     inno_poly = ex_spec["ex2011b_innovation_center"]["polygon"]
-    if year_mid <= 1910:
-        blend_poly(H, inno_poly, H_now + 3.00, XX, ZZ, x_min, z_min, step, skirt_m=18.0)
-    elif year_mid <= 1920:
-        blend_poly(H, inno_poly, H_now + 3.00, XX, ZZ, x_min, z_min, step, skirt_m=18.0)
-        tx_op = np.clip((XX - 205.0) / 70.0, 0.0, 1.0)
-        blend_poly(H, [[202.0, 74.0], [275.0, 74.0], [275.0, 98.0], [202.0, 98.0]], 40.92 * (1.0 - tx_op) + H_now * tx_op, XX, ZZ, x_min, z_min, step, skirt_m=14.0)
+    if use_drawing:
+        pass  # 언덕마루만 높고 서쪽은 지금과 비슷한 1:600 도면을 따른다(구역 전체 +3m 가정을 없앰, 2026-12-25)
     else:
-        blend_poly(H, inno_poly, H_now + 0.45, XX, ZZ, x_min, z_min, step, skirt_m=16.0)
+        # 절토한 언덕만 지금 땅 기준으로 두고, 남동쪽 의학전문학교 마당은 1:600 도면의 100척(38.2m)을 남긴다
+        inno_cut = [[132.0, 64.0], [188.0, 46.0], [262.0, 46.0], [262.0, 78.0], [205.0, 80.0], [186.0, 92.0], [132.0, 102.0]]
+        blend_poly(H, inno_cut, H_now + 0.45, XX, ZZ, x_min, z_min, step, skirt_m=16.0)
 
-    blend_poly(H, ex_spec["ex2022_wonnam_20_dotori_house"]["polygon"], 43.87, XX, ZZ, x_min, z_min, step, skirt_m=12.0)
+    # 원남동 20번지의 43.87m는 2021년 발굴 전 지면이다. 1967년까지는 1:600 도면의 등성이(126~132척)를 따른다
+    if year_mid >= 1968:
+        blend_poly(H, ex_spec["ex2022_wonnam_20_dotori_house"]["polygon"], 43.87, XX, ZZ, x_min, z_min, step, skirt_m=12.0)
 
-    if 1911 <= year_mid <= 1925:
+    if 1911 <= year_mid <= 1925 and not use_drawing:
         blend_poly(H, [[62.0, -166.0], [115.0, -166.0], [115.0, -143.0], [62.0, -143.0]], 45.80, XX, ZZ, x_min, z_min, step, skirt_m=16.0)
     elif 1926 <= year_mid <= 1967:
         blend_poly(H, [[58.0, -170.0], [93.0, -170.0], [93.0, -153.0], [58.0, -153.0]], 46.60, XX, ZZ, x_min, z_min, step, skirt_m=16.0)
@@ -315,6 +299,38 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
                 in_site,
                 assumption=cy_spec["assumption"],
             )
+
+
+def apply_building_pads(H, period, year_mid, H_now, XX, ZZ, x_min, z_min, step, tracker):
+    """도면과 뷰어의 위치 차이(약 3m)로 비탈에 걸린 건물의 자리를 건물 가운데 땅 높이로 고른다."""
+    in_site = (XX >= -225.0) & (XX <= 280.0) & (ZZ >= -405.0) & (ZZ <= 348.0)
+    with open(os.path.join(SRC_DIR, "building_pads_1600.json"), "r", encoding="utf-8") as f:
+        pads = json.load(f)["pads"]
+    H_before = H.copy()
+    period_end = int(period.split("～")[1])
+    n = 0
+    for p in pads:
+        if not (p["years"][0] <= period_end and year_mid <= p["years"][1]):
+            continue
+        level = p.get("level_m")
+        if level is None:
+            level = sample_grid(H_before, p["center"][0], p["center"][1], x_min, z_min, step)
+        cut = p.get("max_cut_m")
+        prot = None if cut is None else (H_before - level > float(cut))
+        blend_poly(H, p["polygon"], level, XX, ZZ, x_min, z_min, step, skirt_m=float(p["skirt_m"]), protect_mask=prot)
+        n += 1
+    if tracker is not None and n:
+        tracker.record_height(
+            "building_pads_1600",
+            period,
+            "도면",
+            f"건물 {n}동 자리 고르기(scripts/terrain_sources/building_pads_1600.json) — 1:600 도면에서 건물은 등고선이 없는 평지에 있음",
+            (1911 <= year_mid <= 1925),
+            H_before,
+            H,
+            in_site,
+            assumption="건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠",
+        )
 
 
 def build_era6_1978_2001_surface(H_now, XX, ZZ, x_min, z_min, step, tracker, ex_spec, south_pre2004):

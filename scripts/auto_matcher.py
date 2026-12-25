@@ -262,7 +262,8 @@ class EraMeshScene:
 
     def _get_building_mesh(self, bid, era, year=None):
         y_key = _tl.normalize_terrain_year(year=year, era=era)
-        skip_turret = bid == "annex_east" and not (era == 2 or (era == 3 and y_key is not None and y_key <= 1931))
+        turret_to = ((self.buildings.get(bid) or {}).get("turret") or {}).get("yearTo")
+        skip_turret = bid == "annex_east" and turret_to is not None and y_key is not None and y_key > turret_to
         key = (bid, skip_turret, y_key)
         if key not in self._mesh_cache:
             b = self.buildings.get(bid)
@@ -1336,7 +1337,7 @@ def suggest_visible_landmarks(solved, era):
 
     candidates = [
         ("daehan_main", "대한의원 본관 · 시계탑" if era == 1 else ("조선총독부의원 본관 · 시계탑" if era == 2 else "본관 · 시계탑"), [0.94, 68.0, -0.11]),
-        ("annex_east", "동쪽 날개채 (1911 증축)", [36.49, 58.0, 1.17]),
+        ("annex_east", "동쪽 날개채 (1911 증축)", [36.49, 58.0, 0.68]),
         ("annex_west", "서쪽 날개채 (1911~1980)", [-46.80, 60.0, -3.50]),
         ("keijo_med_main", "경성제대 의학부 본관", [180.0, 62.0, -234.0]),
         ("keijo_med_east_quad", "의학부 동측교사 · 합동강의실", [196.0, 56.0, -205.0]),

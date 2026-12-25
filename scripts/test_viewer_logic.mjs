@@ -191,7 +191,7 @@ function testHeightBasisAndGhostInvariants() {
   const missingManifest = buildings.filter((b) => !manifest[b.id]);
   assert.equal(missingManifest.length, 0, `Buildings missing manifest entries: ${missingManifest.length}`);
 
-  const GHOST_N = 166; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 133에서 늘어남
+  const GHOST_N = 167; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166이 되었고, 2026-12-25 병리연구실(pathology_lab_1919)을 더해 1 늘어남
   const ghostEligible = buildings.filter((b) => {
     if (b.isEraVariant || b.id === 'snu_med_main_1960s' || b.id === 'r19282599_1977_const' || b.id === 'r19282599_1978') return false;
     const eras = b.eras || [];
@@ -495,14 +495,14 @@ function testEra3SubPeriodTerrainAndBuildingFilter() {
 
   const w3Grp = { id: 'wards', buildingId: 'ward_w3', eras: [1, 2, 3] };
   const w3Item = { pos: [-29.63, 56.0, -96.4], buildingId: 'ward_w3', eras: [1, 2, 3] };
-  const turretGrp = { id: 'annex_east', buildingId: 'annex_east', eras: [2, 3] };
-  const turretItem = { pos: [36.1, 65.0, -13.5], buildingId: 'annex_east', eras: [2, 3], yearTo: 1931 };
+  const turretGrp = { id: 'annex_east', buildingId: 'annex_east', eras: [2, 3, 4] };
+  const turretItem = { pos: [36.1, 65.0, -13.5], buildingId: 'annex_east', eras: [2, 3, 4], yearTo: 1930 };
   anchorHarness.state.subYear = 1928;
   assert.equal(anchorHarness.isLandmarkInCurrentEra(w3Grp, w3Item, 'w3_ridge'), true, 'ward_w3 landmark visible in 1928');
-  assert.equal(anchorHarness.isLandmarkInCurrentEra(turretGrp, turretItem, 'turret_finial'), true, 'turret_finial visible in 1928 (<=1931)');
+  assert.equal(anchorHarness.isLandmarkInCurrentEra(turretGrp, turretItem, 'turret_finial'), true, 'point with yearTo 1930 visible in 1928');
   anchorHarness.state.subYear = 1936;
   assert.equal(anchorHarness.isLandmarkInCurrentEra(w3Grp, w3Item, 'w3_ridge'), false, 'ward_w3 landmark hidden after demolition in 1936');
-  assert.equal(anchorHarness.isLandmarkInCurrentEra(turretGrp, turretItem, 'turret_finial'), false, 'turret_finial hidden in 1936 (>1931)');
+  assert.equal(anchorHarness.isLandmarkInCurrentEra(turretGrp, turretItem, 'turret_finial'), false, 'point with yearTo 1930 hidden in 1936');
 
   console.log(`PASS: Era 3 early(1928=row 3)/late(1936=row 4) switch (${diffCells} changed cells), sub-year filter & anchor exag/round-trip`);
 }
@@ -821,7 +821,7 @@ function testCheckAfterChangeStructuralGuards() {
       'mesh_kinds = {x["kind"] for x in mesh_hits}',
       'assert {"camera_inside_building_footprint", "under_upper_plaza_deck"}.issubset(mesh_kinds), f"mesh/deck check missed kinds: {mesh_hits}"',
       '',
-      'b_lm = buildings + [{"id": "annex_east", "name": "동쪽 날개채", "category": "heritage", "eras": [1, 7], "center": [10.0, 10.0], "plan": [[8, 8], [12, 8], [12, 12], [8, 12]], "height": 12.0, "dataGrade": "실측", "built": 1908, "demolished": None}]',
+      'b_lm = buildings + [{"id": "annex_east", "name": "동쪽 날개채", "category": "heritage", "eras": [1, 7], "center": [10.0, 10.0], "plan": [[8, 8], [12, 8], [12, 12], [8, 12]], "height": 12.0, "turret": {"yearTo": 1967}, "dataGrade": "실측", "built": 1908, "demolished": None}]',
       'b_lm_p = os.path.join(clean_dir, "buildings_lm.json")',
       'json.dump(b_lm, open(b_lm_p, "w", encoding="utf-8"), ensure_ascii=False)',
       'm_lm = json.loads(json.dumps(manifest))',
@@ -835,7 +835,7 @@ function testCheckAfterChangeStructuralGuards() {
       '}}]}, open(lm_bad_p, "w", encoding="utf-8"), ensure_ascii=False)',
       'lm_res = cac.check_landmarks_multi_era(lm_bad_p, b_lm_p, m_lm_p, clean_tp)',
       'lm_reasons = {x["reason"] for x in lm_res["items"]}',
-      'assert {"turret_missing_yearTo_1931", "stale_refGroundY"}.issubset(lm_reasons), f"landmark check missed reasons: {lm_res}"',
+      'assert {"turret_missing_yearTo", "stale_refGroundY"}.issubset(lm_reasons), f"landmark check missed reasons: {lm_res}"',
       '',
       '# 5) Fake terrain citation: zero cells_affected + unregistered copied-numbers source_id + missing ledger',
       'fake_tp, fake_dir = write_tp("fake", make_tp(extra_used=[{"zone": "본관 터", "source": "[src_fake] unexecuted map", "source_id": "src_fake", "of_period": True, "how": "높이", "assumption": ""}]))',

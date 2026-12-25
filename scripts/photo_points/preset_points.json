@@ -138,7 +138,7 @@
      ]
     }
    ],
-   "baselineRmsPx": 9.99,
+   "baselineRmsPx": 10.3,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
@@ -378,7 +378,7 @@
      ]
     }
    ],
-   "baselineRmsPx": 3.02,
+   "baselineRmsPx": 1.58,
    "reproduces": false,
    "selftestMoveM": 1.51
   },
@@ -473,7 +473,7 @@
      "landmark": "east_pav_NE_plinth"
     }
    ],
-   "baselineRmsPx": 26.94,
+   "baselineRmsPx": 11.49,
    "reproduces": false,
    "selftestMoveM": 7.95
   },
@@ -714,8 +714,12 @@
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": 1.1,
-    "aglBand": null
+    "aglFloor": 3.3,
+    "aglBand": [
+     3.3,
+     4.8,
+     20.0
+    ]
    },
    "points": [
     {
@@ -816,18 +820,9 @@
      ],
      "weight": 1.0,
      "landmark": "turret_SW_cornice"
-    },
-    {
-     "name": "annex_west_cupola",
-     "uv": [
-      0.048,
-      0.55
-     ],
-     "weight": 1.0,
-     "landmark": "annex_west_cupola"
     }
    ],
-   "baselineRmsPx": 15.88,
+   "baselineRmsPx": 8.94,
    "reproduces": true,
    "selftestMoveM": 0.07
   },
@@ -891,28 +886,23 @@
    "selftestMoveM": 8.51
   },
   "preset_1913_annual_honkan_3071_vol2": {
-   "source": "out/photo_align_20261212b/A/A3_honkan_zenmen/nlk_CNTS-00048003071_vol2_p2_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 앞 점은 돔 꼭대기·박공 끝·탑 처마를 다른 부위로 짚고 있었음. 동쪽 날개채를 실측대로 고친 뒤 그 모서리 3점을 더해 다시 풂",
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": 1.15,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
    },
    "points": [
     {
-     "name": "spire_tip",
-     "uv": [
-      0.32,
-      0.184
-     ],
-     "weight": 1.0,
-     "landmark": "spire_tip"
-    },
-    {
      "name": "dome_crown",
      "uv": [
-      0.32,
-      0.234
+      0.3197,
+      0.2361
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
@@ -920,59 +910,110 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.253,
-      0.416
+      0.2525,
+      0.4239
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
     },
     {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.2956,
+      0.3998
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
      "name": "tier1_NE_cornice",
      "uv": [
-      0.386,
-      0.416
+      0.3881,
+      0.4142
      ],
      "weight": 1.0,
      "landmark": "tier1_NE_cornice"
     },
     {
-     "name": "east_vent_top",
-     "uv": [
-      0.5125,
-      0.409
-     ],
-     "weight": 1.0,
-     "landmark": "east_vent_top"
-    },
-    {
      "name": "west_pav_finial_tip",
      "uv": [
-      0.181,
-      0.557
+      0.1872,
+      0.551
      ],
      "weight": 1.0,
      "landmark": "west_pav_finial_tip"
     },
     {
-     "name": "porte_SW_top",
+     "name": "east_pav_finial_tip",
      "uv": [
-      0.199,
-      0.664
+      0.4184,
+      0.4295
      ],
      "weight": 1.0,
-     "landmark": "porte_SW_top"
+     "landmark": "east_pav_finial_tip"
     },
     {
-     "name": "turret_SW_cornice",
+     "name": "동쪽 지붕 환기탑 가로 자리",
      "uv": [
-      0.7175,
-      0.395
+      0.5128,
+      0.3989
      ],
      "weight": 1.0,
-     "landmark": "turret_SW_cornice"
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
+    },
+    {
+     "name": "탑 남서쪽 벽 모서리",
+     "uv": [
+      0.7347,
+      0.5102
+     ],
+     "weight": 1.0,
+     "pos": [
+      43.77,
+      56.0,
+      4.82
+     ],
+     "constraint": "xz",
+     "source": "동쪽 날개채 팔각탑 벽, 3차원 실측 자료(HS248)"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.8492,
+      0.167
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
+    },
+    {
+     "name": "turret_S_pediment_apex",
+     "uv": [
+      0.7875,
+      0.5515
+     ],
+     "weight": 1.0,
+     "landmark": "turret_S_pediment_apex",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
+    },
+    {
+     "name": "turret_S_window_base_W",
+     "uv": [
+      0.7597,
+      0.7465
+     ],
+     "weight": 1.0,
+     "landmark": "turret_S_window_base_W",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
     }
    ],
-   "baselineRmsPx": 9.34,
+   "baselineRmsPx": 5.24,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
@@ -981,7 +1022,7 @@
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": null,
+    "aglFloor": 0.9,
     "aglBand": null
    },
    "points": [
@@ -1076,15 +1117,6 @@
      "landmark": "porte_SE_top"
     },
     {
-     "name": "annex_west_cupola",
-     "uv": [
-      0.125,
-      0.43
-     ],
-     "weight": 1.0,
-     "landmark": "annex_west_cupola"
-    },
-    {
      "name": "flowerbed_W",
      "uv": [
       0.415,
@@ -1155,7 +1187,7 @@
      ]
     }
    ],
-   "baselineRmsPx": 11.59,
+   "baselineRmsPx": 11.42,
    "reproduces": true,
    "selftestMoveM": 0.16
   },
@@ -1253,110 +1285,178 @@
      ]
     }
    ],
-   "baselineRmsPx": 9.0,
+   "baselineRmsPx": 9.54,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
   "preset_1916_annual_honkan_3071_vol3": {
-   "source": "out/photo_align_20261212b/A/A3_honkan_zenmen/nlk_CNTS-00048003071_vol3_p2_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 앞 점은 돔 꼭대기·박공 끝·탑 처마를 다른 부위로 짚고 있었음. 동쪽 날개채를 실측대로 고친 뒤 그 모서리 3점을 더해 다시 풂",
    "solve": {
     "strategy": "seeded",
-    "mode": "modern",
-    "aglFloor": 1.15,
-    "aglBand": null
+    "mode": "shift",
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
    },
    "points": [
     {
-     "name": "spire_tip",
-     "uv": [
-      0.3075,
-      0.161
-     ],
-     "weight": 1.0,
-     "landmark": "spire_tip"
-    },
-    {
      "name": "dome_crown",
      "uv": [
-      0.3075,
-      0.1955
+      0.3094,
+      0.1929
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
     },
     {
+     "name": "south_clock_dial",
+     "uv": [
+      0.2881,
+      0.2735
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.3194,
+      0.2744
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.2456,
-      0.3614
+      0.245,
+      0.3596
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
     },
     {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.2884,
+      0.3389
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
      "name": "tier1_NE_cornice",
      "uv": [
-      0.3688,
-      0.3577
+      0.3713,
+      0.3573
      ],
      "weight": 1.0,
      "landmark": "tier1_NE_cornice"
     },
     {
-     "name": "east_vent_top",
-     "uv": [
-      0.489,
-      0.364
-     ],
-     "weight": 1.0,
-     "landmark": "east_vent_top"
-    },
-    {
      "name": "west_pav_finial_tip",
      "uv": [
-      0.175,
-      0.481
+      0.1762,
+      0.4747
      ],
      "weight": 1.0,
      "landmark": "west_pav_finial_tip"
     },
     {
-     "name": "porte_SW_top",
+     "name": "east_pav_finial_tip",
      "uv": [
-      0.199,
-      0.5716
+      0.4128,
+      0.3697
      ],
      "weight": 1.0,
-     "landmark": "porte_SW_top"
+     "landmark": "east_pav_finial_tip"
     },
     {
-     "name": "turret_SW_cornice",
+     "name": "동쪽 지붕 환기탑 가로 자리",
      "uv": [
-      0.7156,
-      0.353
+      0.4903,
+      0.3959
      ],
      "weight": 1.0,
-     "landmark": "turret_SW_cornice"
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
+    },
+    {
+     "name": "탑 남서쪽 벽 모서리",
+     "uv": [
+      0.7312,
+      0.5064
+     ],
+     "weight": 1.0,
+     "pos": [
+      43.77,
+      56.0,
+      4.82
+     ],
+     "constraint": "xz",
+     "source": "동쪽 날개채 팔각탑 벽, 3차원 실측 자료(HS248)"
+    },
+    {
+     "name": "turret_finial",
+     "uv": [
+      0.8345,
+      0.1535
+     ],
+     "weight": 1.0,
+     "landmark": "turret_finial",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
+    },
+    {
+     "name": "turret_S_pediment_apex",
+     "uv": [
+      0.789,
+      0.4845
+     ],
+     "weight": 1.0,
+     "landmark": "turret_S_pediment_apex",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
+    },
+    {
+     "name": "turret_S_window_base_W",
+     "uv": [
+      0.76,
+      0.6545
+     ],
+     "weight": 1.0,
+     "landmark": "turret_S_window_base_W",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
     }
    ],
-   "baselineRmsPx": 10.21,
+   "baselineRmsPx": 4.44,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
   "preset_1920s_gov_hosp_south": {
-   "source": "out/photo_align_20261212b/C/C2_103533/seoularchive_H-TRNS-103533-816_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 서쪽 날개채 환기탑은 설계도 자리로 고친 값",
    "solve": {
-    "strategy": "keep_pose",
+    "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": null,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
    },
    "points": [
     {
      "name": "dome_crown",
      "uv": [
-      0.45363,
-      0.08833
+      0.4506,
+      0.114
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
@@ -1364,8 +1464,8 @@
     {
      "name": "south_clock_dial",
      "uv": [
-      0.43508,
-      0.23659
+      0.43,
+      0.23
      ],
      "weight": 1.0,
      "landmark": "south_clock_dial"
@@ -1373,8 +1473,8 @@
     {
      "name": "east_clock_dial",
      "uv": [
-      0.47723,
-      0.23659
+      0.4725,
+      0.231
      ],
      "weight": 1.0,
      "landmark": "east_clock_dial"
@@ -1382,8 +1482,8 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.37369,
-      0.35752
+      0.3638,
+      0.3587
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
@@ -1391,17 +1491,26 @@
     {
      "name": "tier1_SE_cornice",
      "uv": [
-      0.45194,
-      0.31861
+      0.45,
+      0.3129
      ],
      "weight": 1.0,
      "landmark": "tier1_SE_cornice"
     },
     {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.54,
+      0.3587
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
      "name": "east_pav_finial_tip",
      "uv": [
-      0.71771,
-      0.33754
+      0.7191,
+      0.3226
      ],
      "weight": 1.0,
      "landmark": "east_pav_finial_tip"
@@ -1409,40 +1518,50 @@
     {
      "name": "annex_west_cupola",
      "uv": [
-      0.11636,
-      0.61094
+      0.1041,
+      0.6023
      ],
      "weight": 1.0,
      "landmark": "annex_west_cupola"
     },
     {
-     "name": "west_vent_top",
+     "name": "동쪽 지붕 환기탑 가로 자리",
      "uv": [
-      0.35312,
-      0.51945
+      0.7566,
+      0.4
      ],
      "weight": 1.0,
-     "landmark": "west_vent_top"
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
     }
    ],
-   "baselineRmsPx": 16.27,
-   "reproduces": false,
+   "baselineRmsPx": 4.17,
+   "reproduces": true,
    "selftestMoveM": 0.97
   },
   "preset_1920s_hinode": {
-   "source": "out/terrain_truth_20261214/S/specs/1920s_hinode_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 특징점과 같은 부위인지 하나씩 견주어 다시 읽음(공통 기준 11-2). 사진기 높이 1.2～1.9m는 촬영방식_앵커표_20261215.md의 이 사진 줄. 동쪽 날개채를 실측대로 고친 뒤 그 모서리 3점을 더해 다시 풂",
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": 1.1,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.2,
+     1.9,
+     20.0
+    ]
    },
    "points": [
     {
      "name": "dome_crown",
      "uv": [
-      0.464,
-      0.068
+      0.4656,
+      0.0347
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
@@ -1450,8 +1569,8 @@
     {
      "name": "south_clock_dial",
      "uv": [
-      0.455,
-      0.165
+      0.4357,
+      0.1615
      ],
      "weight": 1.0,
      "landmark": "south_clock_dial"
@@ -1459,8 +1578,8 @@
     {
      "name": "east_clock_dial",
      "uv": [
-      0.483,
-      0.165
+      0.48,
+      0.1597
      ],
      "weight": 1.0,
      "landmark": "east_clock_dial"
@@ -1468,8 +1587,8 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.375,
-      0.285
+      0.3736,
+      0.2977
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
@@ -1477,50 +1596,136 @@
     {
      "name": "tier1_SE_cornice",
      "uv": [
-      0.485,
-      0.278
+      0.4401,
+      0.2535
      ],
      "weight": 1.0,
      "landmark": "tier1_SE_cornice"
     },
     {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.5582,
+      0.2804
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.2744,
+      0.4948
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "동쪽 돌출부 남동 벽 모서리",
+     "uv": [
+      0.6957,
+      0.816
+     ],
+     "weight": 1.0,
+     "pos": [
+      23.86,
+      52.3,
+      2.72
+     ],
+     "constraint": "xz",
+     "source": "본관 모서리·환기탑의 평면 자리(특징점 사전 값). 가로 자리만 봄"
+    },
+    {
+     "name": "서쪽 돌출부 남서 벽 모서리",
+     "uv": [
+      0.2494,
+      0.6076
+     ],
+     "weight": 1.0,
+     "pos": [
+      -21.94,
+      52.3,
+      3.08
+     ],
+     "constraint": "xz",
+     "source": "본관 모서리·환기탑의 평면 자리(특징점 사전 값). 가로 자리만 봄"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.6325,
+      0.283
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
      "name": "east_vent_top",
      "uv": [
-      0.742,
-      0.305
+      0.748,
+      0.246
      ],
      "weight": 1.0,
      "landmark": "east_vent_top"
     },
     {
-     "name": "east_pav_finial_tip",
+     "name": "east_pav_SE_eave",
      "uv": [
-      0.638,
-      0.34
+      0.694,
+      0.3776
      ],
      "weight": 1.0,
-     "landmark": "east_pav_finial_tip"
+     "landmark": "east_pav_SE_eave"
     },
     {
-     "name": "porte_center_top",
+     "name": "현관 남동 모서리",
      "uv": [
-      0.405,
-      0.565
+      0.3603,
+      0.6771
      ],
      "weight": 1.0,
-     "landmark": "porte_center_top"
+     "pos": [
+      3.93,
+      52.25,
+      7.01
+     ],
+     "constraint": "xz",
+     "source": "현관 평면 자리(특징점 사전). 가로 자리만 봄"
     },
     {
-     "name": "annex_west_cupola",
+     "name": "annex_east_gable_belt_SW",
      "uv": [
-      0.16,
-      0.558
+      0.7865,
+      0.765
      ],
      "weight": 1.0,
-     "landmark": "annex_west_cupola"
+     "landmark": "annex_east_gable_belt_SW",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음"
+    },
+    {
+     "name": "annex_east_gable_quoin_SW",
+     "uv": [
+      0.7935,
+      0.8
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_quoin_SW",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음",
+     "constraint": "xz"
+    },
+    {
+     "name": "annex_east_gable_quoin_SE",
+     "uv": [
+      0.953,
+      0.81
+     ],
+     "weight": 1.0,
+     "landmark": "annex_east_gable_quoin_SE",
+     "source": "동쪽 날개채, 3차원 실측 자료(HS248). 2026-12-25 원래 크기 사진을 확대해 읽음",
+     "constraint": "xz"
     }
    ],
-   "baselineRmsPx": 15.56,
+   "baselineRmsPx": 4.65,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
@@ -1529,8 +1734,12 @@
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": null,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
    },
    "points": [
     {
@@ -1626,8 +1835,8 @@
     {
      "name": "annex_west_cupola",
      "uv": [
-      0.265,
-      0.432
+      0.2649,
+      0.4281
      ],
      "weight": 1.0,
      "landmark": "annex_west_cupola"
@@ -1712,7 +1921,7 @@
      ]
     }
    ],
-   "baselineRmsPx": 9.21,
+   "baselineRmsPx": 8.27,
    "reproduces": true,
    "selftestMoveM": 0.01
   },
@@ -1721,8 +1930,12 @@
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": 1.1,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.3,
+     20.0
+    ]
    },
    "points": [
     {
@@ -1813,8 +2026,8 @@
     {
      "name": "annex_west_cupola",
      "uv": [
-      0.128,
-      0.345
+      0.1284,
+      0.3422
      ],
      "weight": 1.0,
      "landmark": "annex_west_cupola"
@@ -1851,7 +2064,7 @@
      "landmark": "turret_SW_cornice"
     }
    ],
-   "baselineRmsPx": 15.04,
+   "baselineRmsPx": 9.81,
    "reproduces": false,
    "selftestMoveM": 1.53
   },
@@ -2382,105 +2595,23 @@
    "selftestMoveM": 0.0
   },
   "preset_1920s_tower_top_snuh": {
-   "source": "out/photo_align_20261212b/C/C6_tower_top/snuh_org_history02_cont03_spec.json",
-   "solve": {
-    "strategy": "keep_pose",
-    "mode": "shift",
-    "aglFloor": null,
-    "aglBand": null
-   },
-   "points": [
-    {
-     "name": "dome_crown",
-     "uv": [
-      0.48919,
-      0.03433
-     ],
-     "weight": 1.0,
-     "landmark": "dome_crown"
-    },
-    {
-     "name": "east_clock_dial",
-     "uv": [
-      0.51081,
-      0.18026
-     ],
-     "weight": 1.0,
-     "landmark": "east_clock_dial"
-    },
-    {
-     "name": "south_clock_dial",
-     "uv": [
-      0.44324,
-      0.17167
-     ],
-     "weight": 1.0,
-     "landmark": "south_clock_dial"
-    },
-    {
-     "name": "tier1_SW_cornice",
-     "uv": [
-      0.38108,
-      0.36052
-     ],
-     "weight": 1.0,
-     "landmark": "tier1_SW_cornice"
-    },
-    {
-     "name": "tier1_NE_cornice",
-     "uv": [
-      0.60541,
-      0.36052
-     ],
-     "weight": 1.0,
-     "landmark": "tier1_NE_cornice"
-    },
-    {
-     "name": "east_vent_top",
-     "uv": [
-      0.87568,
-      0.32189
-     ],
-     "weight": 1.0,
-     "landmark": "east_vent_top"
-    },
-    {
-     "name": "east_pav_finial_tip",
-     "uv": [
-      0.73514,
-      0.37768
-     ],
-     "weight": 1.0,
-     "landmark": "east_pav_finial_tip"
-    },
-    {
-     "name": "annex_west_cupola",
-     "uv": [
-      0.10541,
-      0.70815
-     ],
-     "weight": 1.0,
-     "landmark": "annex_west_cupola"
-    }
-   ],
-   "baselineRmsPx": 4.11,
-   "reproduces": true,
-   "selftestMoveM": 0.01
-  },
-  "preset_1925_pines_side": {
-   "source": "out/photo_align_20261212b/C/C3_1925_pines/seoularchive_H-TRNS-75589-816_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 서쪽 날개채 환기탑은 설계도 자리로 고친 값",
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": null,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
    },
    "points": [
     {
      "name": "dome_crown",
      "uv": [
-      0.3729,
-      0.07018
+      0.4878,
+      0.0206
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
@@ -2488,8 +2619,8 @@
     {
      "name": "south_clock_dial",
      "uv": [
-      0.35985,
-      0.2101
+      0.4514,
+      0.1803
      ],
      "weight": 1.0,
      "landmark": "south_clock_dial"
@@ -2497,8 +2628,8 @@
     {
      "name": "east_clock_dial",
      "uv": [
-      0.40305,
-      0.19133
+      0.5108,
+      0.1845
      ],
      "weight": 1.0,
      "landmark": "east_clock_dial"
@@ -2506,8 +2637,8 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.28838,
-      0.31203
+      0.3778,
+      0.3755
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
@@ -2515,8 +2646,8 @@
     {
      "name": "tier1_SE_cornice",
      "uv": [
-      0.34431,
-      0.27895
+      0.4649,
+      0.3219
      ],
      "weight": 1.0,
      "landmark": "tier1_SE_cornice"
@@ -2524,41 +2655,185 @@
     {
      "name": "tier1_NE_cornice",
      "uv": [
-      0.45121,
-      0.30532
+      0.6108,
+      0.3455
      ],
      "weight": 1.0,
      "landmark": "tier1_NE_cornice"
     },
     {
-     "name": "east_vent_top",
-     "uv": [
-      0.63704,
-      0.29504
-     ],
-     "weight": 1.0,
-     "landmark": "east_vent_top"
-    },
-    {
      "name": "east_pav_finial_tip",
      "uv": [
-      0.5115,
-      0.32275
+      0.7319,
+      0.3511
      ],
      "weight": 1.0,
      "landmark": "east_pav_finial_tip"
     },
     {
-     "name": "turret_SW_cornice",
+     "name": "west_pav_finial_tip",
      "uv": [
-      0.9596,
-      0.34332
+      0.2486,
+      0.6279
      ],
      "weight": 1.0,
-     "landmark": "turret_SW_cornice"
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.1014,
+      0.7146
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "동쪽 지붕 환기탑 가로 자리",
+     "uv": [
+      0.8622,
+      0.4
+     ],
+     "weight": 1.0,
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
     }
    ],
-   "baselineRmsPx": 15.58,
+   "baselineRmsPx": 3.28,
+   "reproduces": true,
+   "selftestMoveM": 0.01
+  },
+  "preset_1925_pines_side": {
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 서쪽 날개채 환기탑은 설계도 자리로 고친 값",
+   "solve": {
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
+   },
+   "points": [
+    {
+     "name": "dome_crown",
+     "uv": [
+      0.3731,
+      0.0692
+     ],
+     "weight": 1.0,
+     "landmark": "dome_crown"
+    },
+    {
+     "name": "south_clock_dial",
+     "uv": [
+      0.3394,
+      0.1844
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
+     "name": "east_clock_dial",
+     "uv": [
+      0.3869,
+      0.1844
+     ],
+     "weight": 1.0,
+     "landmark": "east_clock_dial"
+    },
+    {
+     "name": "tier1_SW_cornice",
+     "uv": [
+      0.2819,
+      0.321
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SW_cornice"
+    },
+    {
+     "name": "tier1_SE_cornice",
+     "uv": [
+      0.3381,
+      0.2779
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_SE_cornice"
+    },
+    {
+     "name": "tier1_NE_cornice",
+     "uv": [
+      0.4656,
+      0.3058
+     ],
+     "weight": 1.0,
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "east_pav_finial_tip",
+     "uv": [
+      0.5078,
+      0.3237
+     ],
+     "weight": 1.0,
+     "landmark": "east_pav_finial_tip"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.195,
+      0.4946
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
+     "name": "annex_west_cupola",
+     "uv": [
+      0.1019,
+      0.5459
+     ],
+     "weight": 1.0,
+     "landmark": "annex_west_cupola"
+    },
+    {
+     "name": "동쪽 지붕 환기탑 가로 자리",
+     "uv": [
+      0.6375,
+      0.4
+     ],
+     "weight": 1.0,
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
+    },
+    {
+     "name": "탑 남서쪽 벽 모서리",
+     "uv": [
+      0.965,
+      0.3867
+     ],
+     "weight": 1.0,
+     "pos": [
+      43.77,
+      56.0,
+      4.82
+     ],
+     "constraint": "xz",
+     "source": "동쪽 날개채 팔각탑 벽, 3차원 실측 자료(HS248)"
+    }
+   ],
+   "baselineRmsPx": 5.22,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
@@ -2703,37 +2978,32 @@
    "selftestMoveM": 0.0
   },
   "preset_1928_20yr_hist": {
-   "source": "out/terrain_truth_20261214/S/specs/1928_20yr_hist_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 특징점과 같은 부위인지 하나씩 견주어 다시 읽음(공통 기준 11-2). 두 날개채는 모델의 자리와 높이가 사진과 달라 점을 쓰지 않음",
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": 1.15,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     0.9,
+     2.3,
+     150.0
+    ]
    },
    "points": [
     {
      "name": "dome_crown",
      "uv": [
-      0.455,
-      0.236
+      0.439,
+      0.2193
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
     },
     {
-     "name": "south_clock_dial",
-     "uv": [
-      0.425,
-      0.326
-     ],
-     "weight": 1.0,
-     "landmark": "south_clock_dial"
-    },
-    {
      "name": "east_clock_dial",
      "uv": [
-      0.476,
-      0.326
+      0.4531,
+      0.3138
      ],
      "weight": 1.0,
      "landmark": "east_clock_dial"
@@ -2741,8 +3011,8 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.342,
-      0.416
+      0.3227,
+      0.4202
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
@@ -2750,8 +3020,8 @@
     {
      "name": "tier1_SE_cornice",
      "uv": [
-      0.432,
-      0.402
+      0.391,
+      0.383
      ],
      "weight": 1.0,
      "landmark": "tier1_SE_cornice"
@@ -2759,41 +3029,62 @@
     {
      "name": "tier1_NE_cornice",
      "uv": [
-      0.568,
-      0.413
+      0.5558,
+      0.4014
      ],
      "weight": 1.0,
      "landmark": "tier1_NE_cornice"
     },
     {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.2284,
+      0.5606
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
+    },
+    {
      "name": "east_pav_finial_tip",
      "uv": [
-      0.64,
-      0.46
+      0.6137,
+      0.3835
      ],
      "weight": 1.0,
      "landmark": "east_pav_finial_tip"
     },
     {
-     "name": "porte_center_top",
+     "name": "서쪽 돌출부 남서 벽 모서리",
      "uv": [
-      0.318,
-      0.62
+      0.2033,
+      0.6422
      ],
      "weight": 1.0,
-     "landmark": "porte_center_top"
+     "pos": [
+      -21.94,
+      52.3,
+      3.08
+     ],
+     "constraint": "xz",
+     "source": "본관 모서리·환기탑의 평면 자리(특징점 사전 값). 가로 자리만 봄"
     },
     {
-     "name": "west_pav_finial_tip",
+     "name": "동쪽 지붕 환기탑 세로축",
      "uv": [
-      0.198,
-      0.535
+      0.7935,
+      0.367
      ],
      "weight": 1.0,
-     "landmark": "west_pav_finial_tip"
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "본관 모서리·환기탑의 평면 자리(특징점 사전 값). 가로 자리만 봄"
     }
    ],
-   "baselineRmsPx": 4.2,
+   "baselineRmsPx": 2.7,
    "reproduces": true,
    "selftestMoveM": 0.01
   },
@@ -2930,28 +3221,37 @@
    "selftestMoveM": 0.0
   },
   "preset_1930s_imperial_univ_hosp_se": {
-   "source": "out/terrain_truth_20261214/S/specs/1930s_imperial_univ_hosp_se_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 서쪽 날개채 환기탑은 설계도 자리로 고친 값",
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": null,
+    "aglFloor": 0.9,
     "aglBand": null
    },
    "points": [
     {
      "name": "dome_crown",
      "uv": [
-      0.39646,
-      0.12222
+      0.3956,
+      0.1211
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
     },
     {
+     "name": "south_clock_dial",
+     "uv": [
+      0.3663,
+      0.2464
+     ],
+     "weight": 1.0,
+     "landmark": "south_clock_dial"
+    },
+    {
      "name": "east_clock_dial",
      "uv": [
-      0.41623,
-      0.24188
+      0.4081,
+      0.2392
      ],
      "weight": 1.0,
      "landmark": "east_clock_dial"
@@ -2959,8 +3259,8 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.31842,
-      0.36581
+      0.3125,
+      0.3655
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
@@ -2968,59 +3268,56 @@
     {
      "name": "tier1_NE_cornice",
      "uv": [
-      0.47711,
-      0.35726
+      0.4769,
+      0.3522
      ],
      "weight": 1.0,
      "landmark": "tier1_NE_cornice"
     },
     {
-     "name": "east_vent_top",
-     "uv": [
-      0.62695,
-      0.36581
-     ],
-     "weight": 1.0,
-     "landmark": "east_vent_top"
-    },
-    {
      "name": "east_pav_finial_tip",
      "uv": [
-      0.51249,
-      0.37778
+      0.5138,
+      0.3794
      ],
      "weight": 1.0,
      "landmark": "east_pav_finial_tip"
     },
     {
-     "name": "turret_SW_cornice",
+     "name": "west_pav_finial_tip",
      "uv": [
-      0.89074,
-      0.41709
+      0.23,
+      0.54
      ],
      "weight": 1.0,
-     "landmark": "turret_SW_cornice"
+     "landmark": "west_pav_finial_tip"
     },
     {
      "name": "annex_west_cupola",
      "uv": [
-      0.226,
-      0.606
+      0.1469,
+      0.5903
      ],
      "weight": 1.0,
      "landmark": "annex_west_cupola"
     },
     {
-     "name": "porte_center_top",
+     "name": "동쪽 지붕 환기탑 가로 자리",
      "uv": [
-      0.273,
-      0.632
+      0.6297,
+      0.4
      ],
      "weight": 1.0,
-     "landmark": "porte_center_top"
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
     }
    ],
-   "baselineRmsPx": 8.06,
+   "baselineRmsPx": 3.88,
    "reproduces": true,
    "selftestMoveM": 0.0
   },
@@ -3156,19 +3453,23 @@
    "selftestMoveM": 0.0
   },
   "preset_1930s_hosp_postcard": {
-   "source": "out/terrain_truth_20261214/S/specs/1930s_hosp_postcard_spec.json",
+   "source": "2026-12-25 원래 크기 사진을 확대해 점마다 특징점과 같은 부위인지 견주어 다시 읽음(공통 기준 11-2). 앞 점은 돔 꼭대기·박공 끝·탑 처마를 다른 부위로 짚고 있었음",
    "solve": {
-    "strategy": "keep_pose",
+    "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": null,
-    "aglBand": null
+    "aglFloor": 0.9,
+    "aglBand": [
+     1.0,
+     2.2,
+     60.0
+    ]
    },
    "points": [
     {
      "name": "dome_crown",
      "uv": [
-      0.418,
-      0.13
+      0.415,
+      0.0718
      ],
      "weight": 1.0,
      "landmark": "dome_crown"
@@ -3176,8 +3477,8 @@
     {
      "name": "south_clock_dial",
      "uv": [
-      0.406,
-      0.226
+      0.3966,
+      0.17
      ],
      "weight": 1.0,
      "landmark": "south_clock_dial"
@@ -3185,8 +3486,8 @@
     {
      "name": "east_clock_dial",
      "uv": [
-      0.436,
-      0.228
+      0.4284,
+      0.17
      ],
      "weight": 1.0,
      "landmark": "east_clock_dial"
@@ -3194,8 +3495,8 @@
     {
      "name": "tier1_SW_cornice",
      "uv": [
-      0.354,
-      0.32
+      0.3497,
+      0.2746
      ],
      "weight": 1.0,
      "landmark": "tier1_SW_cornice"
@@ -3203,60 +3504,87 @@
     {
      "name": "tier1_SE_cornice",
      "uv": [
-      0.42,
-      0.298
+      0.4062,
+      0.2423
      ],
      "weight": 1.0,
      "landmark": "tier1_SE_cornice"
     },
     {
-     "name": "east_vent_top",
+     "name": "tier1_NE_cornice",
      "uv": [
-      0.635,
-      0.335
+      0.4816,
+      0.2703
      ],
      "weight": 1.0,
-     "landmark": "east_vent_top"
+     "landmark": "tier1_NE_cornice"
+    },
+    {
+     "name": "west_pav_finial_tip",
+     "uv": [
+      0.2631,
+      0.4213
+     ],
+     "weight": 1.0,
+     "landmark": "west_pav_finial_tip"
     },
     {
      "name": "east_pav_finial_tip",
      "uv": [
-      0.598,
-      0.35
+      0.5819,
+      0.2555
      ],
      "weight": 1.0,
      "landmark": "east_pav_finial_tip"
     },
     {
-     "name": "annex_east_gable_top",
+     "name": "동쪽 지붕 환기탑 가로 자리",
      "uv": [
-      0.782,
-      0.458
+      0.635,
+      0.4541
      ],
      "weight": 1.0,
-     "landmark": "annex_east_gable_top"
+     "pos": [
+      17.379,
+      66.0,
+      -5.706
+     ],
+     "constraint": "xz",
+     "source": "특징점 사전 값의 평면 자리"
     },
     {
-     "name": "annex_west_cupola",
+     "name": "박공 서쪽 모서리돌",
      "uv": [
-      0.165,
-      0.502
+      0.7222,
+      0.6547
      ],
      "weight": 1.0,
-     "landmark": "annex_west_cupola"
+     "pos": [
+      28.13,
+      53.0,
+      2.83
+     ],
+     "constraint": "xz",
+     "source": "동쪽 날개채 박공 모서리돌, 1911년 설계도와 3차원 실측 자료(HS248)"
     },
     {
-     "name": "west_pav_finial_tip",
+     "name": "박공 동쪽 모서리돌",
      "uv": [
-      0.252,
-      0.452
+      0.8703,
+      0.6547
      ],
      "weight": 1.0,
-     "landmark": "west_pav_finial_tip"
+     "pos": [
+      34.19,
+      53.0,
+      2.83
+     ],
+     "constraint": "xz",
+     "source": "동쪽 날개채 박공 모서리돌, 1911년 설계도와 3차원 실측 자료(HS248)"
     }
    ],
-   "baselineRmsPx": 63.96,
-   "reproduces": false,
+   "baselineRmsPx": 3.44,
+   "reproduces": true,
    "selftestMoveM": 38.78
   },
   "preset_1930s_rc_annex_1932": {
@@ -3676,20 +4004,10 @@
   "preset_1936_keijo_yiran": {
    "source": "out/fix_20261215/t5_remediate/fix_1936_preset.py (corrs36)",
    "solve": {
-    "strategy": "custom_t5_terrace",
-    "mode": "general",
-    "aglFloor": null,
-    "aglBand": [
-     1.5,
-     3.6,
-     140.0
-    ],
-    "camBounds": {
-     "x": [
-      -520.0,
-      74.0
-     ]
-    }
+    "strategy": "seeded",
+    "mode": "shift",
+    "aglFloor": 0.9,
+    "aglBand": null
    },
    "points": [
     {
@@ -3767,14 +4085,14 @@
     {
      "name": "annex_west_cupola",
      "uv": [
-      0.224,
-      0.56
+      0.2278,
+      0.5576
      ],
      "weight": 1.8,
      "landmark": "annex_west_cupola"
     }
    ],
-   "baselineRmsPx": 15.98,
+   "baselineRmsPx": 6.77,
    "reproduces": false,
    "selftestMoveM": 0.6,
    "note": "풀이 설정(mode general · aglBand 1.5～3.6 · camBounds x≤74)은 out/fix_20261215/t5_remediate/fix_1936_preset.py 의 전용 풀이를 일부만 읽고 옮긴 근사다. 다시 풀면 x가 경계 74.0에 붙는다(이동 0.60m)."
@@ -3976,7 +4294,7 @@
   "preset_1960_campus_aerial_south": {
    "source": "out/terrain_truth_20261214/S/specs/1960_campus_aerial_south_spec.json",
    "solve": {
-    "strategy": "keep_pose",
+    "strategy": "seeded",
     "mode": "free",
     "aglFloor": null,
     "aglBand": null
@@ -4039,8 +4357,8 @@
     {
      "name": "annex_west_cupola",
      "uv": [
-      0.34079,
-      0.54848
+      0.3382,
+      0.5364
      ],
      "weight": 1.0,
      "landmark": "annex_west_cupola"
@@ -4136,7 +4454,7 @@
      }
     }
    ],
-   "baselineRmsPx": 4.24,
+   "baselineRmsPx": 4.14,
    "reproduces": false,
    "selftestMoveM": 11.31
   },
@@ -4208,15 +4526,6 @@
      "landmark": "porte_center_top"
     },
     {
-     "name": "annex_west_cupola",
-     "uv": [
-      0.32312,
-      0.47395
-     ],
-     "weight": 1.0,
-     "landmark": "annex_west_cupola"
-    },
-    {
      "name": "op_pav_apex",
      "uv": [
       0.574,
@@ -4281,7 +4590,7 @@
      ]
     }
    ],
-   "baselineRmsPx": 5.96,
+   "baselineRmsPx": 4.57,
    "reproduces": true,
    "selftestMoveM": 0.03
   },
@@ -5288,7 +5597,7 @@
      ]
     }
    ],
-   "baselineRmsPx": 5.59,
+   "baselineRmsPx": 6.25,
    "reproduces": true,
    "selftestMoveM": 0.01
   },
@@ -7064,7 +7373,7 @@
      "weight": 1.0,
      "pos": [
       112.7,
-      49.864,
+      50.404,
       -231.064
      ]
     },
@@ -7077,7 +7386,7 @@
      "weight": 1.0,
      "pos": [
       111.1,
-      49.864,
+      50.404,
       -240.936
      ]
     },
@@ -7090,7 +7399,7 @@
      "weight": 1.0,
      "pos": [
       111.9,
-      49.614,
+      50.154,
       -236.0
      ]
     },
@@ -7103,7 +7412,7 @@
      "weight": 1.0,
      "pos": [
       116.253,
-      46.964,
+      47.504,
       -231.64
      ]
     },
@@ -7116,7 +7425,7 @@
      "weight": 1.0,
      "pos": [
       114.654,
-      46.964,
+      47.504,
       -241.511
      ]
     },
@@ -7129,7 +7438,7 @@
      "weight": 1.0,
      "pos": [
       114.89,
-      43.364,
+      43.904,
       -231.926
      ]
     },
@@ -7142,7 +7451,7 @@
      "weight": 1.0,
      "pos": [
       113.451,
-      43.364,
+      43.904,
       -240.81
      ]
     }
@@ -7910,7 +8219,7 @@
      "source": "2023 KHIS p.40·41 도면 실측"
     }
    ],
-   "baselineRmsPx": 5.83,
+   "baselineRmsPx": 5.68,
    "reproduces": true,
    "frame": "full"
   },
@@ -7932,7 +8241,7 @@
      "weight": 1.0,
      "pos": [
       111.1,
-      49.864,
+      50.404,
       -240.936
      ]
     },
@@ -7945,7 +8254,7 @@
      "weight": 1.0,
      "pos": [
       112.7,
-      49.864,
+      50.404,
       -231.064
      ]
     },
@@ -7958,7 +8267,7 @@
      "weight": 1.0,
      "pos": [
       111.9,
-      49.614,
+      50.154,
       -236.0
      ]
     },
@@ -7971,7 +8280,7 @@
      "weight": 1.0,
      "pos": [
       107.531,
-      46.964,
+      47.504,
       -240.459
      ]
     },
@@ -7984,7 +8293,7 @@
      "weight": 1.0,
      "pos": [
       109.162,
-      46.964,
+      47.504,
       -230.39
      ]
     },
@@ -7997,7 +8306,7 @@
      "weight": 1.0,
      "pos": [
       109.382,
-      43.364,
+      43.904,
       -237.162
      ]
     },
@@ -8010,7 +8319,7 @@
      "weight": 1.0,
      "pos": [
       109.877,
-      43.364,
+      43.904,
       -234.102
      ]
     }
@@ -8025,10 +8334,10 @@
    "solve": {
     "strategy": "seeded",
     "mode": "shift",
-    "aglFloor": 1.1,
+    "aglFloor": 0.9,
     "aglBand": [
-     1.6,
-     3.25,
+     0.9,
+     2.3,
      150.0
     ]
    },
@@ -8043,10 +8352,10 @@
      "weight": 1.0,
      "pos": [
       -159.901,
-      45.172,
+      43.754,
       116.541
      ],
-     "note": "원본 모델 TallPost_L_Cornice NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 393,314)"
+     "note": "원본 모델 TallPost_L_Cornice NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 393,314)"
     },
     {
      "name": "TL_corniceSE",
@@ -8057,10 +8366,10 @@
      "weight": 1.0,
      "pos": [
       -158.948,
-      45.172,
+      43.754,
       117.124
      ],
-     "note": "원본 모델 TallPost_L_Cornice SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 460,313)"
+     "note": "원본 모델 TallPost_L_Cornice SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 460,313)"
     },
     {
      "name": "TR_corniceNW",
@@ -8071,10 +8380,10 @@
      "weight": 1.0,
      "pos": [
       -159.053,
-      45.172,
+      43.754,
       120.075
      ],
-     "note": "원본 모델 TallPost_R_Cornice NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 658,290)"
+     "note": "원본 모델 TallPost_R_Cornice NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 658,290)"
     },
     {
      "name": "TR_corniceSE",
@@ -8085,10 +8394,10 @@
      "weight": 1.0,
      "pos": [
       -158.099,
-      45.172,
+      43.754,
       120.659
      ],
-     "note": "원본 모델 TallPost_R_Cornice SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 739,292)"
+     "note": "원본 모델 TallPost_R_Cornice SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 739,292)"
     },
     {
      "name": "TL_plinthCapNW",
@@ -8099,10 +8408,10 @@
      "weight": 1.0,
      "pos": [
       -159.618,
-      45.581,
+      44.163,
       116.714
      ],
-     "note": "원본 모델 TallPost_L_PlinthCap NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 415,293)"
+     "note": "원본 모델 TallPost_L_PlinthCap NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 415,293)"
     },
     {
      "name": "TL_plinthCapSE",
@@ -8113,10 +8422,10 @@
      "weight": 1.0,
      "pos": [
       -159.231,
-      45.581,
+      44.163,
       116.95
      ],
-     "note": "원본 모델 TallPost_L_PlinthCap SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 440,293)"
+     "note": "원본 모델 TallPost_L_PlinthCap SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 440,293)"
     },
     {
      "name": "TR_plinthCapNW",
@@ -8127,10 +8436,10 @@
      "weight": 1.0,
      "pos": [
       -158.769,
-      45.581,
+      44.163,
       120.249
      ],
-     "note": "원본 모델 TallPost_R_PlinthCap NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 681,267)"
+     "note": "원본 모델 TallPost_R_PlinthCap NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 681,267)"
     },
     {
      "name": "TR_plinthCapSE",
@@ -8141,10 +8450,10 @@
      "weight": 1.0,
      "pos": [
       -158.383,
-      45.581,
+      44.163,
       120.485
      ],
-     "note": "원본 모델 TallPost_R_PlinthCap SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 714,267)"
+     "note": "원본 모델 TallPost_R_PlinthCap SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 714,267)"
     },
     {
      "name": "TR_baseNW",
@@ -8155,10 +8464,10 @@
      "weight": 1.0,
      "pos": [
       -158.941,
-      41.913,
+      40.495,
       120.144
      ],
-     "note": "원본 모델 TallPost_R_Base NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 667,571)"
+     "note": "원본 모델 TallPost_R_Base NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 667,571)"
     },
     {
      "name": "TR_baseSE",
@@ -8169,10 +8478,10 @@
      "weight": 1.0,
      "pos": [
       -158.211,
-      41.913,
+      40.495,
       120.592
      ],
-     "note": "원본 모델 TallPost_R_Base SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 730,571)"
+     "note": "원본 모델 TallPost_R_Base SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 730,571)"
     },
     {
      "name": "TL_baseNW",
@@ -8183,10 +8492,10 @@
      "weight": 1.0,
      "pos": [
       -159.79,
-      41.913,
+      40.495,
       116.608
      ],
-     "note": "원본 모델 TallPost_L_Base NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 398,567)"
+     "note": "원본 모델 TallPost_L_Base NW + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 398,567)"
     },
     {
      "name": "TL_baseSE",
@@ -8197,10 +8506,10 @@
      "weight": 1.0,
      "pos": [
       -159.06,
-      41.913,
+      40.495,
       117.056
      ],
-     "note": "원본 모델 TallPost_L_Base SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 41.91 (1:1 452,567)"
+     "note": "원본 모델 TallPost_L_Base SE + 1916 부지평면도 정문 자리(-159.0, 118.6)·방향 13.5° + 1908 땅 40.49 (1:1 452,567)"
     },
     {
      "name": "dome_crown",
@@ -8230,7 +8539,7 @@
      "landmark": "tier1_SE_balustrade"
     }
    ],
-   "baselineRmsPx": 8.5
+   "baselineRmsPx": 8.44
   }
  }
 }

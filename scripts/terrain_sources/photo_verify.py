@@ -170,7 +170,7 @@ def register_verified_photo_and_camera_checks(
             desc = ", ".join(f"{pid}(지면 {g}m, AGL {agl:+.2f}m, {k})" for pid, g, agl, k in hits[:4])
             if len(hits) > 4:
                 desc += f" 외 {len(hits) - 4}종"
-            tracker.record_verification(
+            added = tracker.record_verification(
                 f"cam_verify_{yf}_{yt}_{zname}",
                 period,
                 "촬영 위치",
@@ -181,6 +181,13 @@ def register_verified_photo_and_camera_checks(
                 assumption="촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함",
                 zones=[zname],
             )
+            if not added:
+                # 촬영 위치가 모두 병원 터 밖이면 구역 안에 적을 칸이 없으므로 쓰지 않은 까닭을 적는다.
+                tracker.record_unused(
+                    period, "촬영 위치", zname,
+                    f"{yf}~{yt}년 사진의 촬영 위치({', '.join(h[0] for h in hits)})가 병원 터 밖이어서 「{zname}」 구역 안에 발치 칸이 없음",
+                    W_PHOTOS, set_by="자료",
+                )
         else:
             tracker.record_unused(
                 period, "촬영 위치", zname,

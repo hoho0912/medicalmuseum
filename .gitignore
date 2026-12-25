@@ -40,6 +40,7 @@ blender/*.blend
 !blender/hosp_branch_ward_wood.blend
 !blender/iso_1908.blend
 !blender/iso_1908_orig.blend
+!blender/keijo_animal_1930.blend
 !blender/keijo_hosp_surg_1930.blend
 !blender/keijo_med_east_quad.blend
 !blender/keijo_med_main.blend
@@ -60,6 +61,7 @@ blender/*.blend
 !blender/old_dental.blend
 !blender/outpatient_1924.blend
 !blender/outpatient_rc_1932.blend
+!blender/pathology_lab_1919.blend
 !blender/pharm_1908.blend
 !blender/psych_ward_1913.blend
 !blender/r19282599.blend

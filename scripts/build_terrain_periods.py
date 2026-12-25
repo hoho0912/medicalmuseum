@@ -44,6 +44,7 @@ from terrain_sources.drawing_map_inputs import (
     load_drawing_and_map_specs,
 )
 from terrain_sources.excavation_inputs import (
+    apply_building_pads,
     apply_northeast_excavations,
     apply_ward_yard_and_1908_sightline,
     build_era6_1978_2001_surface,
@@ -136,6 +137,7 @@ def main():
             )
             apply_ward_yard_and_1908_sightline(H_p, period_lbl, y_mid, H_now, XX, ZZ, x_min, z_min, step, tracker, ex_spec)
             apply_northeast_excavations(H_p, period_lbl, y_mid, H_now, XX, ZZ, x_min, z_min, step, tracker, ex_spec)
+            apply_building_pads(H_p, period_lbl, y_mid, H_now, XX, ZZ, x_min, z_min, step, tracker)
 
         if period_lbl == "1911～1923":
             period_raw_grids[period_lbl] = H_p.copy()
@@ -167,6 +169,7 @@ def main():
             )
             apply_ward_yard_and_1908_sightline(H_no57, period_lbl, y_mid, H_now, XX, ZZ, x_min, z_min, step, None, ex_spec)
             apply_northeast_excavations(H_no57, period_lbl, y_mid, H_now, XX, ZZ, x_min, z_min, step, None, ex_spec)
+            apply_building_pads(H_no57, period_lbl, y_mid, H_now, XX, ZZ, x_min, z_min, step, None)
             H_no57 = _finalize_surface(H_no57, H_now, XX, ZZ, in_site, depth_now_cache)
 
             moved_resids = []
@@ -206,7 +209,18 @@ def main():
         register_verified_photo_and_camera_checks(
             H_p, period_lbl, yf, yt, XX, ZZ, x_min, z_min, step, presets, tracker, zone_masks, in_site
         )
+        # 바탕과 2cm 안쪽인 칸은 바탕으로 되돌려 원장과 패치 칸이 어긋나지 않게 한다
+        H_p = np.where(np.abs(H_p - H_now) <= 0.021, H_now, H_p)
         period_grids[period_lbl] = H_p
+        if yf <= 1945:
+            used = {(r.get("zone"), z) for r in tracker.records if r.get("period") == period_lbl and r.get("source_id") == "maps_1907_1914_1922_1937_1946" for z in (r.get("zone_cells") or {})}
+            for z in ("북쪽 병동 터", "남서쪽 외래본관 터", "남쪽 앞마당·진입로·둑", "남서쪽 둔덕", "북쪽 언덕"):
+                if not any(z == u[1] for u in used):
+                    tracker.record_unused(
+                        period_lbl, "지형도", z,
+                        "1:10,000 옛 지도(1907·1914·1922·1937)의 사면·표고 어림보다 1:600 고해상도 도면에 적힌 등고선 숫자(2척 간격)가 자세해 그 숫자를 따름. 1922년 지도의 둔덕 표고 39.5m는 도면 148척(39.2m)과 맞음",
+                        "scripts/terrain_sources/contour_1600_hires.json", set_by="자료",
+                    )
 
         diff_mask = in_site & (np.abs(H_p - H_now) > 0.01)
         izs, ixs = np.where(diff_mask)
@@ -239,16 +253,7 @@ def main():
         iz, ix = divmod(ci, nx)
         H_1922[iz, ix] = round(float(pt["y_m"]), 2)
         pre_idx_set.add(ci)
-    # 1921~1923년 의학부 예정지 북동 대지 1차 정비 전이(ex2021 transition_depth_1921_1934_m = -0.85m)
-    protect_ne_22 = ((XX <= 108.0) & (ZZ <= -292.0)) | ((XX >= 108.0) & (XX <= 156.0) & (ZZ >= -100.0) & (ZZ <= -52.0))
-    blend_poly(
-        H_1922,
-        [[124.0, -216.0], [212.0, -216.0], [212.0, -154.0], [124.0, -154.0]],
-        H_now - 0.85,
-        XX, ZZ, x_min, z_min, step,
-        skirt_m=16.0,
-        protect_mask=protect_ne_22,
-    )
+    # 북동 대지는 1911~1923년 행의 1:600 고해상도 등고선을 그대로 쓴다(발굴 층 높이와 0.5m 안쪽, 2026-12-25)
     H_1922 = _finalize_surface(H_1922, H_now, XX, ZZ, in_site, depth_now_cache)
 
     aux_cells_map = {}
@@ -263,13 +268,13 @@ def main():
     pre_cells = [[ci, aux_cells_map[ci]] for ci in sorted(aux_cells_map)]
     if pre_cells:
         rows_out.append({
-            "zone": "남서쪽 외래본관 터·북동 대지 — 1921~1923년 외래본관 완공 전 자연사면 유지 및 의학부 예정지 1차 정비 전이",
+            "zone": "남서쪽 외래본관 터 — 1921~1923년 외래본관 완공 전 자연사면 유지",
             "role": "patch",
             "year_from": 1921,
             "year_to": 1923,
             "cells": pre_cells,
-            "basis": "실행 사료 원장 자동 생성: nak_37726_37739_outpatient_1923 (1923 종단면 No.1~4 가는 선 공사 전 자연사면) + ex2021_yeongeon_28_2 (1921~1923 전이층 -0.85m), 1928년 석축 절토 미혼입",
-            "confidence": "1923 실측 설계도면 및 발굴 전이층",
+            "basis": "실행 사료 원장 자동 생성: nak_37726_37739_outpatient_1923 (1923 종단면 No.1~4 가는 선 공사 전 자연사면), 1928년 석축 절토 미혼입",
+            "confidence": "1923 실측 설계도면",
         })
 
     build_prov_sha = compute_build_provenance_digest(tracker.records, period_cells_sha256)
@@ -278,7 +283,7 @@ def main():
         "description": (
             f"대한의원 연건동 일대 1~7기 연도별 지형 대장 (scripts/build_terrain_periods.py 단일 재현형 파이프라인 생성본). "
             f"바탕(행 0, 2023 수치지형도 +{off_m:.2f}m) 위에 시기별 단일 합성 표면(행 1~8: 1908~1910 · 1911~1923 · 1924~1925 · 1926~1934 · 1935~1945 · 1946~1967 · 1968~1977 · 1978~2001)과 "
-            "1921~1923 외래본관 완공 전 자연사면·북동 대지 전이 세부 행(행 9)만 두며, "
+            "1921~1923 외래본관 완공 전 자연사면 세부 행(행 9)만 두며, "
             "모든 criteria·basis 는 실측 격자 차분(|ΔH|>0.01m)과 광선/배수 검증으로 작성된 viewer/data/terrain_sources_used.json 에서 자동 생성된다."
         ),
         "generator": "scripts/build_terrain_periods.py",
@@ -315,6 +320,8 @@ def main():
         "zone_cell_counts": zone_cell_counts,
         "input_vector_files": [
             "scripts/terrain_sources/contour_1600_3sheets.json",
+            "scripts/terrain_sources/contour_1600_hires.json",
+            "scripts/terrain_sources/building_pads_1600.json",
             "scripts/terrain_sources/drawings_1910_1930.json",
             "scripts/terrain_sources/maps_contours_1907_1957.json",
             "scripts/terrain_sources/outpatient_1923_37726.json",

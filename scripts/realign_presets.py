@@ -13,7 +13,7 @@
               # 「정합 끝」은 이 검사 통과 + match_photo.py qa --outline 겹친 그림을 사람이 연 뒤에만 쓴다.
   정합 기록    python3 scripts/realign_presets.py record [--id ...]
               # 입력(정합점·특징점·땅·카메라)이 바뀐 프리셋만 gate 로 다시 검사해 scripts/photo_points/gate_record.json 에 적는다.
-              python3 scripts/realign_presets.py seen --id <프리셋> --image <겹친 그림> --note "<무엇이 겹치는지>"
+              python3 scripts/realign_presets.py seen --id <프리셋> --image <겹친 그림> --building <건물id>=맞음|어긋남|"안 보임" --note "<무엇이 겹치는지>"
               # 겹친 그림을 연 쪽이 본 것을 적는다. --result 맞음|어긋남 을 붙인다. 검사 통과 여부와 상관없이 받는다.
               python3 scripts/realign_presets.py table [--id ...]   # 보고에 그대로 붙이는 표
               python3 scripts/realign_presets.py close --id <프리셋> --tried "<해 본 방법과 남은 차이>"
@@ -22,6 +22,7 @@
 
 화면 확인은 기존 명령을 쓴다: python3 scripts/match_photo.py qa --preset-id <프리셋> --tag <이름>
 """
+import re
 import argparse
 import datetime
 import hashlib
@@ -334,6 +335,32 @@ def solve_pnp_seeded(corrs, w, h, dem, seed_cam, mode="shift", agl_floor=1.10, a
     }
 
 
+STYLE_TABLE = os.path.join(BASE, "촬영방식_앵커표_20261215.md")
+
+
+def style_note(ctx, pid, hfov=None):
+    """당시 렌즈를 추정해 둔 앵커표를 풀이·검사·판정 때마다 함께 보인다. 한도가 아니어서 통과 여부는 바꾸지 않는다."""
+    p, e = ctx.by_id[pid], ctx.points["presets"].get(pid) or {}
+    w, h = ctx.photo_size(p)
+    mm = 82.0 * (1 if w >= h else w / h) / math.tan(math.radians((hfov or p["hfov"]) / 2))
+    t = f"[촬영 방식] {pid}: 이번 초점 {mm:.0f}mm(긴 변 164mm 환산)"
+    if not os.path.exists(STYLE_TABLE):
+        return t + f" · 앵커표가 없다({os.path.basename(STYLE_TABLE)})"
+    tail = pid.replace("preset_", "").replace("1925_nmk_gp", "건판")
+    row = next((l for l in open(STYLE_TABLE, encoding="utf-8") if l.startswith("|") and f"`{tail}`" in l), None)
+    if row:
+        c = [v.strip() for v in row.strip().strip("|").split("|")]
+        r = [float(v) for v in re.findall(r"\d+", c[3])[:2]]
+        t += f" · 앵커표 {c[2]}, 흔들리는 폭 {c[3]}, 가까운 점까지 {c[4]}, 사진기 높이 {c[5]}"
+        if len(r) == 2 and not r[0] <= mm <= r[1]:
+            t += " → 폭을 벗어남. 점을 다시 읽거나 까닭을 적는다"
+    elif e.get("frame") == "full":
+        t += " · 앵커표에 이 사진 없음, 유리건판 첫 가정 175mm"
+    else:
+        t += " · 앵커표에 이 사진 없음, 엽서·책 후보 125·175·235mm"
+    return t + " | 차례는 블렌더_지시문_합격기준.md 11-1～11-5, 촬영 방식 견주기는 scripts/photo_style_solve.py"
+
+
 def solve_entry(ctx, pid, seed=None):
     p, e = ctx.by_id[pid], ctx.points["presets"][pid]
     dem = ctx.dem_for(p)
@@ -343,6 +370,7 @@ def solve_entry(ctx, pid, seed=None):
     band = tuple(s["aglBand"]) if s.get("aglBand") else None
     sol = solve_pnp_seeded(corrs, w, h, dem, seed or pose_of(p), mode=s.get("mode", "shift"),
                            agl_floor=s.get("aglFloor"), agl_target_band=band, cam_bounds=s.get("camBounds"))
+    print(style_note(ctx, pid, sol["hfov"]), file=sys.stderr)
     return p, e, dem, corrs, (w, h), sol
 
 
@@ -611,6 +639,32 @@ def head_rows():
         return {}
 
 
+def anchor_buildings_in_view(ctx, pid):
+    """특징점 사전에 점이 있는 건물 가운데 이 사진의 화면 안에 들어오는 것. 나무·다른 건물에 가린 것은 가르지 못한다."""
+    p = ctx.by_id[pid]
+    w, h = ctx.photo_size(p)
+    era, yr = tl.resolve_preset_era(p), tl.resolve_preset_shot_year(p)
+    found = {}
+    with open(os.path.join(BASE, "viewer/data/landmarks_3d.json"), encoding="utf-8") as f:
+        groups = json.load(f)["groups"]
+    for g in groups:
+        for name, it in g["points"].items():
+            bid = it.get("buildingId") or g.get("buildingId")
+            b = ctx.bldg.get(bid)
+            if not b or (era is not None and era not in (it.get("eras") or b.get("eras") or [])):
+                continue
+            if it.get("yearTo") and yr and yr > it["yearTo"]:
+                continue
+            q = mp.project_point(tuple(it["pos"]), tuple(p["camPos"]), *pose_of(p)[3:8], w / h)
+            if q is not None and 0.0 <= q[0] <= 1.0 and 0.0 <= q[1] <= 1.0:
+                found[bid] = b.get("name", bid)
+    return found
+
+
+def off_buildings(row):
+    return [k for k, v in (((row or {}).get("seen") or {}).get("buildings") or {}).items() if v == "어긋남"]
+
+
 def state_of(row, key):
     """기록 한 줄을 보고에 쓰는 낱말로 바꾼다. 그림을 열어 적은 기록이 없거나 그 뒤 입력이 바뀌었으면 「그림 확인 전」이다."""
     seen = (row or {}).get("seen") or {}
@@ -666,6 +720,8 @@ def cmd_record(args):
             new["seen"] = old["seen"]
         rec["rows"][pid] = new
         done.append(pid)
+        if len(ids) < 10 or old:
+            print(style_note(ctx, pid), file=sys.stderr)
     for gone in set(rec["rows"]) - {p["id"] for p in ctx.presets}:
         del rec["rows"][gone]
     save_record(rec)
@@ -683,9 +739,21 @@ def cmd_seen(args):
         sys.exit("적지 않음: 겹친 그림이 photo_presets.json 보다 오래됐다. match_photo.py qa --outline 으로 다시 만든다.")
     with open(args.image, "rb") as f:
         digest = hashlib.sha256(f.read()).hexdigest()
-    row["seen"] = {"result": args.result, "key": key or "no-points", "image": os.path.relpath(os.path.abspath(args.image), BASE), "sha256": digest, "note": args.note}
+    need = anchor_buildings_in_view(ctx, args.id)
+    got = {}
+    for t in args.building or []:
+        b, _, v = t.partition("=")
+        if v not in ("맞음", "어긋남", "안 보임") or b not in ctx.bldg:
+            sys.exit(f"적지 않음: --building 은 건물id=맞음|어긋남|안 보임 으로 적는다: {t}")
+        got[b] = v
+    miss = [b for b in need if b not in got]
+    if miss:
+        sys.exit("적지 않음: 화면 안에 드는 건물마다 본 것을 적는다. 빠진 건물: " + ", ".join(f"{b}({need[b]})" for b in miss))
+    row["seen"] = {"buildings": got, "result": args.result, "key": key or "no-points", "image": os.path.relpath(os.path.abspath(args.image), BASE), "sha256": digest, "note": args.note}
     save_record(rec)
-    print(f"{args.result} {args.id}")
+    bad = off_buildings(row)
+    print(f"{args.result} {args.id}" + (" · 어긋난 건물: " + ", ".join(ctx.bldg[b].get("name", b) for b in bad) if bad else ""))
+    print(style_note(ctx, args.id), file=sys.stderr)
 
 
 def cmd_close(args):
@@ -711,8 +779,20 @@ def _print_table(ctx, rec, ids=None):
         if ids is not None and p["id"] not in ids:
             continue
         row = row or {}
-        print(f"| {p['id']} | {st} | {(row.get('seen') or {}).get('note', '-') if st in ('맞음', '어긋남') else '-'} | {'통과' if row.get('pass') else '불통과'} | {' · '.join(row.get('fails') or []) or '-'} |")
+        bad = off_buildings(row) if st in ("맞음", "어긋남") else []
+        if bad:
+            st += " · 어긋난 건물 " + ", ".join(bad)
+        elif st in ("맞음", "어긋남") and "buildings" not in (row.get("seen") or {}):
+            st += " · 건물별 확인 없음"
+        print(f"| {p['id']} | {st} | {(row.get('seen') or {}).get('note', '-') if (row.get('seen') and not st.startswith(('그림', '정합점'))) else '-'} | {'통과' if row.get('pass') else '불통과'} | {' · '.join(row.get('fails') or []) or '-'} |")
     print(f"\n전체 {len(ctx.presets)}종 · " + " · ".join(f"{k} {v}" for k, v in n.items()))
+    ok = [r for r in rec["rows"].values() if (r.get("seen") or {}).get("result") == "맞음"]
+    by = {}
+    for r in ok:
+        for b in off_buildings(r):
+            by[b] = by.get(b, 0) + 1
+    print(f"「맞음」 가운데 어긋난 건물이 있는 사진 {sum(bool(off_buildings(r)) for r in ok)}장" + (" (" + ", ".join(f"{b} {k}장" for b, k in by.items()) + ")" if by else "")
+          + f" · 건물별로 보지 않은 사진 {sum('buildings' not in r['seen'] for r in ok)}장")
 
 
 def cmd_table(args):
@@ -750,6 +830,7 @@ def main():
     v.add_argument("--id", required=True)
     v.add_argument("--image", required=True)
     v.add_argument("--note", required=True)
+    v.add_argument("--building", action="append", help="건물id=맞음|어긋남|안 보임. 화면 안에 드는 특징점 건물마다 1개씩")
     v.add_argument("--result", choices=["맞음", "어긋남"], required=True, help="겹친 그림에서 건물 외곽선이 사진의 건물과 겹치는가")
     v.set_defaults(func=cmd_seen)
     z = sub.add_parser("close", help="통과하던 사진이 끝내 맞지 않을 때 해 본 방법을 적고 닫음")

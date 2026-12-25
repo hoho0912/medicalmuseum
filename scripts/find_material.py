@@ -1,0 +1,174 @@
+#!/usr/bin/python3
+# -*- coding: utf-8 -*-
+"""이미 갖고 있는 자료(보고서·도면·사진·신문·조사 기록·3차원 실측)를 한 번에 찾는다.
+
+쓰는 법
+  python3 scripts/find_material.py 별관 부속가            # 낱말로 찾기
+  python3 scripts/find_material.py --building annex_east   # 건물로 찾기: 그 건물의 다른 이름까지 넣고, 그 건물이 찍힌 사진을 해 차례로 출력
+  python3 scripts/find_material.py --list                  # 찾는 범위에 든 PDF와 글자가 없는 쪽(도면·사진)
+
+무엇을 막는가: 보고서 1개를 낱말 하나로 훑고 「기록이 없다」고 적는 것, 받아 둔 보고서·실측 자료를 열지 않고 새로 찾거나 판단하는 것.
+못 막는가: 출력된 자료를 열지 않는 것. 글자가 없는 쪽(도면·사진)은 낱말로 찾히지 않으므로 쪽 번호만 알려 준다 — 직접 연다.
+"""
+import argparse, glob, hashlib, json, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIN = "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon"
+HOME = os.path.expanduser("~")
+CACHE = os.path.join(MAIN, "out/material_index")
+# 자료가 있는 곳. 새 보관 장소가 생기면 여기에 한 줄 더한다.
+PDF_DIRS = [
+    # 구글 드라이브 폴더 이름에는 계정 이메일이 들어 있다. 공개본에 이메일이 실리지 않게 글자로 적지 않고 찾는다.
+    *sorted(glob.glob(os.path.join(HOME, "Library/CloudStorage/GoogleDrive-*/내 드라이브/대한의원_원본자료"))),
+    os.path.join(MAIN, "자료정리_20261210"),
+    os.path.join(HOME, "Downloads"),
+]
+TEXT_DIRS = [os.path.join(MAIN, "자료정리_20261210"), os.path.join(MAIN, "contents"), os.path.join(MAIN, "작업일지")]
+TOPIC = re.compile("대한의원|총독부의원|총독부 의원|경성제국대학|경성제대|연건동|경모궁|영희전|함춘원|창경궁|서울대학교병원")
+# 낱말로 찾히지 않는 자료(실측 모델·도면 쪽): 건물마다 먼저 연다. 새로 알게 되면 여기에 한 줄 더한다.
+FIRST_OPEN = {
+    "daehan_main": ["자료정리_20261210/06_3D모델링_지형/HS248_Daehan_Hospital,_Seoul_low.obj (국가유산청 3차원 실측, 본관과 동쪽 날개채)",
+                    "2021_KHIS_서울대한의원_보수공사_수리보고서.pdf 132～151쪽 (준공도면: 배치·평면·지붕·입면·단면)", "report3.pdf (문화재청 2002 실측조사보고서) 부록 도면"],
+    "keijo_animal_1930": ["report3.pdf (문화재청 2002) 72쪽 그림3.2: 동쪽 날개채 바로 동쪽은 「硏究室」, 「動物舎」는 더 동쪽의 다른 건물"],
+    "annex_east": ["자료정리_20261210/06_3D모델링_지형/HS248_Daehan_Hospital,_Seoul_low.obj (국가유산청 3차원 실측, 본관과 동쪽 날개채)",
+                   "2021_KHIS_서울대한의원_보수공사_수리보고서.pdf 152～162쪽 (준공도면 A-121～: 별관 평면도·정면도·측면도·배면도·단면도, 팔각 탑 포함), 133～135쪽 (전체 평면·지붕)"],
+}
+# 자료마다 다르게 부르는 이름. 건물 자료의 이름(name·eraNames)에 더해 찾는다.
+ALIASES = {
+    "daehan_main": ["본관", "시계탑", "本館"],
+    "annex_east": ["동쪽 날개채", "별관", "동측 부속", "동측에 연결된 부속가", "附屬家", "부속건물", "좌우날개", "좌우 날개", "동서 날개채", "병리연구실", "病理硏究室", "病理研究室", "硏究室", "팔각 탑", "포탑"],
+    "keijo_animal_1930": ["硏究室", "연구실", "동물사", "動物舎"],
+    "annex_west": ["서쪽 날개채", "서측 부속", "부속건물", "좌우날개", "좌우 날개", "동서 날개채", "임상강의실", "臨牀講義室", "臨床講義室"],
+}
+
+
+def norm(s):
+    return re.sub(r"\s+", "", s)
+
+
+def pdf_pages(path):
+    st = os.stat(path)
+    key = hashlib.sha1(f"{path}|{st.st_size}|{int(st.st_mtime)}".encode()).hexdigest()[:16]
+    c = os.path.join(CACHE, key + ".json")
+    if os.path.exists(c):
+        with open(c, encoding="utf-8") as f:
+            return json.load(f)["pages"]
+    r = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True)
+    pages = r.stdout.decode("utf-8", "ignore").split("\f")[:-1]
+    os.makedirs(CACHE, exist_ok=True)
+    with open(c, "w", encoding="utf-8") as f:
+        json.dump({"path": path, "pages": pages}, f, ensure_ascii=False)
+    return pages
+
+
+def collect_pdfs():
+    fs = []
+    for d in PDF_DIRS:
+        deep = d != os.path.join(HOME, "Downloads")
+        for p in (glob.glob(os.path.join(d, "**/*.pdf"), recursive=True) if deep else glob.glob(os.path.join(d, "*.pdf"))):
+            if not os.path.basename(p).startswith("._"):
+                fs.append(p)
+    with ThreadPoolExecutor(6) as ex:
+        got = list(ex.map(pdf_pages, fs))
+    return [(p, g) for p, g in zip(fs, got) if not p.startswith(os.path.join(HOME, "Downloads")) or TOPIC.search("".join(g))]
+
+
+def blank_ranges(pages):
+    no = [i + 1 for i, t in enumerate(pages) if len(norm(t)) < 40]
+    out, s = [], None
+    for i, n in enumerate(no):
+        s = n if s is None else s
+        if i + 1 == len(no) or no[i + 1] != n + 1:
+            out.append(f"{s}～{n}" if s != n else str(s)); s = None
+    return len(no), ", ".join(out[:12]) + (" …" if len(out) > 12 else "")
+
+
+def short(p):
+    return p.replace(MAIN + "/", "").replace(HOME, "~")
+
+
+def photos_of(bid):
+    """그 건물의 특징점이 화면 안에 드는 사진. 시대 칸과 끝 해를 보지 않는다 — 없어졌다고 적힌 뒤의 사진도 나온다."""
+    sys.path.insert(0, os.path.join(BASE, "scripts")); sys.path.insert(0, os.path.join(BASE, "scripts/vendor"))
+    import match_photo as mp, realign_presets as rp
+    ctx = rp.Context()
+    with open(os.path.join(BASE, "viewer/data/landmarks_3d.json"), encoding="utf-8") as f:
+        pts = [it["pos"] for g in json.load(f)["groups"] for it in g["points"].values() if (it.get("buildingId") or g.get("buildingId")) == bid]
+    rows = []
+    for p in ctx.presets:
+        w, h = ctx.photo_size(p)
+        n = 0
+        for q in pts:
+            z = mp.project_point(tuple(q), tuple(p["camPos"]), *rp.pose_of(p)[3:8], w / h)
+            n += z is not None and 0 <= z[0] <= 1 and 0 <= z[1] <= 1
+        if n:
+            img = next((v for v in p.values() if isinstance(v, str) and v.lower().endswith((".jpg", ".png"))), "")
+            rows.append((p.get("shotFrom") or p.get("year") or 0, p.get("shotTo") or p.get("year") or 0, p.get("title", p["id"]), img, n, len(pts)))
+    return sorted(rows, key=lambda r: (int(str(r[1])[:4] or 0), int(str(r[0])[:4] or 0)))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("words", nargs="*"); ap.add_argument("--building"); ap.add_argument("--list", action="store_true")
+    ap.add_argument("--lines", type=int, default=3, help="자료마다 보일 줄 수")
+    a = ap.parse_args()
+    pdfs = collect_pdfs()
+    if a.list:
+        for p, g in pdfs:
+            n, r = blank_ranges(g)
+            print(f"- {short(p)} — {len(g)}쪽, 글자가 없는 쪽 {n}" + (f" ({r})" if n else ""))
+        return
+    words = list(a.words)
+    if a.building:
+        with open(os.path.join(BASE, "viewer/data/buildings.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        b = next((x for x in (d if isinstance(d, list) else d["buildings"]) if x["id"] == a.building), None)
+        if not b:
+            sys.exit(f"건물 자료에 없는 id: {a.building}")
+        names = [b.get("name", "")] + list((b.get("eraNames") or {}).values())
+        words += [re.split(r"\s*[(（·]", n)[0].strip() for n in names] + ALIASES.get(a.building, [])
+    words = [w for w in dict.fromkeys(words) if len(norm(w)) >= 2]
+    if not words:
+        ap.error("낱말이나 --building 을 적는다")
+    print("찾은 낱말:", " · ".join(words))
+    keys = [norm(w) for w in words]
+    hit = lambda line: [w for w, k in zip(words, keys) if k in norm(line)]
+    print("\n## 보고서·논문 PDF (많이 나온 차례)")
+    rows, none = [], []
+    for p, g in pdfs:
+        L = [(i + 1, l.strip(), hit(l)) for i, t in enumerate(g) for l in t.splitlines() if hit(l)]
+        (rows if L else none).append((p, g, L))
+    for p, g, L in sorted(rows, key=lambda r: -len(r[2])):
+        n, r = blank_ranges(g)
+        print(f"- {short(p)} — {len(g)}쪽 가운데 {len({x[0] for x in L})}쪽, {len(L)}줄" + (f" · 글자가 없는 쪽 {n}개({r})는 도면·사진이므로 직접 연다" if n else ""))
+        for pg, l, w in L[: a.lines]:
+            print(f"    {pg}쪽: {re.sub(chr(32) + '+', ' ', l)[:110]}")
+    if none:
+        print("- 낱말이 나오지 않은 PDF: " + ", ".join(os.path.basename(p) + ("(글자 없음 — 직접 연다)" if blank_ranges(g)[0] > len(g) * .8 else "") for p, g, _ in none))
+    print("\n## 글 자료 (목록·수집 대장·신문·콘텐츠·작업일지)")
+    T = []
+    for d in TEXT_DIRS:
+        for ext in ("txt", "md", "csv"):
+            for p in glob.glob(os.path.join(d, "**/*." + ext), recursive=True):
+                if os.path.basename(p).startswith("._"):
+                    continue
+                with open(p, encoding="utf-8", errors="ignore") as f:
+                    L = [(i + 1, l.strip()) for i, l in enumerate(f) if any(k in norm(l) for k in keys)]
+                if L:
+                    T.append((p, L))
+    T.sort(key=lambda r: -len(r[1]))
+    for p, L in T[:25]:
+        print(f"- {short(p)} — {len(L)}줄: " + " / ".join(f"{i}행 {l[:60]}" for i, l in L[: max(1, a.lines - 1)]))
+    if len(T) > 25:
+        print(f"- 그 밖의 글 자료 {len(T) - 25}개 (낱말을 좁혀 다시 찾는다)")
+    if a.building:
+        print("\n## 먼저 열 실측 모델과 도면 쪽")
+        print("\n".join("- " + s for s in FIRST_OPEN.get(a.building, ["등록된 것 없음"])))
+        print("\n## 이 건물이 화면 안에 드는 사진 (해 차례, 없어졌다고 적힌 해 뒤의 사진도 나옴 — 나무나 다른 건물에 가린 것은 열어 보아야 안다)")
+        for y0, y1, t, img, n, m in photos_of(a.building):
+            print(f"- {y0}～{y1} {t} · viewer/{img} (점 {n}/{m})")
+
+
+if __name__ == "__main__":
+    main()

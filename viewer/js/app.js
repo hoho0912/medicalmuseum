@@ -335,13 +335,11 @@ function activePresetYear() {
   return y !== null ? y : NaN;
 }
 
-function eastTurretVisible() {
-  if (state.era === 2) return true;
-  if (state.era !== 3) return false;
-  const p = state.activePresetId ? presetsData?.find((x) => x.id === state.activePresetId) : null;
-  const py = getPresetShotYear(p);
-  if (py !== null && Number.isFinite(py)) return py <= 1931;
-  return getTerrainYear(3) <= 1931;
+// 동쪽 날개채 팔각 탑이 보이는 끝 해는 buildings.json 의 annex_east.turret.yearTo 에만 있다. 값이 없으면 언제나 보인다.
+function eastTurretVisible(b) {
+  const yearTo = b?.turret?.yearTo;
+  if (!Number.isFinite(yearTo)) return true;
+  return getTerrainYear(state.era) <= yearTo;
 }
 
 function activeRoadLayerKey() {
@@ -469,7 +467,7 @@ function ensureEraModelsLoaded(eraNum) {
       for (const bid of attached) {
         const item = buildingsSys.itemById?.get(bid) || buildingsSys.meshItems.find((m) => m.b.id === bid);
         if (item?.turretNode) {
-          item.turretNode.visible = eastTurretVisible();
+          item.turretNode.visible = eastTurretVisible(item.b);
         }
       }
       if (state.era === eraNum) updateEraVisibility();
@@ -2680,7 +2678,7 @@ function updateEraVisibility() {
       if (!hasPreset) item.pinEl.textContent = eraLabel;
     }
     if (item.turretNode) {
-      item.turretNode.visible = eastTurretVisible();
+      item.turretNode.visible = eastTurretVisible(item.b);
     }
     if (item.ghostGroup) {
       item.ghostGroup.visible = state.showGhost && wasDemolishedBeforeEra(item.b, state.era, curTerrainYr) && !inPhoto1P;

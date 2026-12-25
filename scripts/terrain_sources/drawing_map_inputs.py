@@ -4,6 +4,7 @@ import json
 import math
 import os
 import numpy as np
+from matplotlib.path import Path
 from .grid_solver import (
     blend_poly,
     densify_poly,
@@ -28,6 +29,45 @@ def load_drawing_and_map_specs():
     with open(os.path.join(SRC_DIR, "outpatient_1923_37726.json"), "r", encoding="utf-8") as f:
         outp = json.load(f)
     return c1600, drawings, maps, outp
+
+
+def load_contour_1600_hires():
+    with open(os.path.join(SRC_DIR, "contour_1600_hires.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def hires_contour_surface(XX, ZZ, fallback):
+    """1:600 3매 고해상도판에 적힌 숫자(척)로 만든 땅 면과 그 면을 쓸 정도(0~1)를 돌려준다.
+
+    등고선 점에서 38m 안은 도면 면을 그대로 쓰고 62m까지 서서히 fallback 으로 넘긴다.
+    """
+    d = load_contour_1600_hires()
+    datum_s, datum_m = float(d["datum_shaku"]), float(d["datum_viewer_m"])
+    pts = np.array(
+        [[x, z, datum_m + (float(v) - datum_s) * 10.0 / 33.0] for v, arr in d["points"].items() for x, z in arr],
+        dtype=float,
+    )
+    pl = d["plateau"]
+    inside = Path(np.array(pl["polygon"], dtype=float))
+    gx, gz = np.meshgrid(np.arange(-80.0, 90.0, 7.0), np.arange(-145.0, 30.0, 7.0))
+    gp = np.column_stack([gx.ravel(), gz.ravel()])
+    gp = gp[inside.contains_points(gp)]
+    near = np.array([np.min(np.hypot(pts[:, 0] - a, pts[:, 1] - b)) for a, b in gp])
+    gp = gp[near > 3.0]
+    pts = np.vstack([pts, np.column_stack([gp, np.full(len(gp), datum_m + (float(pl["shaku"]) - datum_s) * 10.0 / 33.0)])])
+    # 같은 자리의 점을 솎아 넓은 평지의 삼각형이 길어지지 않게 하고, 같은 칸의 다른 숫자는 모두 남긴다
+    key = np.round(np.column_stack([pts[:, 0] / 2.4, pts[:, 1] / 2.4, pts[:, 2] / 0.3])).astype(int)
+    _, idx = np.unique(key, axis=0, return_index=True)
+    pts = pts[np.sort(idx)]
+    H = triangulate_on_grid(list(pts), XX, ZZ, fallback)
+    dist = np.full(XX.shape, 1e9)
+    for i in range(0, len(pts), 400):
+        q = pts[i:i + 400]
+        d2 = (XX[..., None] - q[:, 0]) ** 2 + (ZZ[..., None] - q[:, 1]) ** 2
+        dist = np.minimum(dist, np.sqrt(d2.min(axis=-1)))
+    w = np.clip((62.0 - dist) / 24.0, 0.0, 1.0)
+    w = 0.5 - 0.5 * np.cos(np.pi * w)
+    return H, w
 
 
 def _outer_boundary_ring(H_now, x_min, z_min, step):
@@ -85,6 +125,10 @@ def build_1600_and_early_contour_base(H_now, XX, ZZ, x_min, z_min, step, c1600, 
     # 단계 1: 1:600 3매(북동 -5/-6선 보정) + 1910 54-1 + 18030 순수 도면 기반면
     H_draw_tri = gauss2d(triangulate_on_grid(ctrl_draw + ring, XX, ZZ, H_now), sigma=0.80)
     H_stage_draw = H_draw_tri.copy()
+    # 고해상도판(2026-12-25)에 적힌 숫자로 만든 면이 덮는 곳은 줄을 세어 매긴 앞 등고선 대신 그 면을 쓴다
+    H_hi, w_hi = hires_contour_surface(XX, ZZ, H_draw_tri)
+    H_hi = gauss2d(H_hi, sigma=0.45)
+    H_stage_draw = w_hi * H_hi + (1.0 - w_hi) * H_stage_draw
     taper_to_site_boundary(H_stage_draw, H_now, XX, ZZ, margin_m=28.0)
 
     # 단계 2: 1907·1914 사면 벡터 추가 삼각보간 + 남쪽 앞마당/둔덕 + 1922·1937·1946 표고점 구속
@@ -138,23 +182,19 @@ def build_1600_and_early_contour_base(H_now, XX, ZZ, x_min, z_min, step, c1600, 
     knoll_t = (1.0 - w_46) * knoll_t + w_46 * 52.86
     blend_poly(H_base, [[-63, 106], [-40, 105], [-36, 125], [-46, 132], [-63, 130]], knoll_t, XX, ZZ, x_min, z_min, step, skirt_m=10.0)
 
+    # 위의 어림 면(1907·1914 사면, 앞마당·둔덕·북쪽 언덕 어림)은 고해상도 등고선이 덮지 않는 곳에만 남긴다
+    H_base[:] = w_hi * H_hi + (1.0 - w_hi) * H_base
+
+    # 창경궁 앞길 남쪽 구간(길 동쪽 끝선 서쪽)은 도면에 등고선이 없어 길 높이가 이어지는 지금 땅을 둔다
+    blend_poly(H_base, [[-225, 92], [-171, 92], [-163, 130], [-158, 162], [-153, 200], [-225, 200]], H_now, XX, ZZ, x_min, z_min, step, skirt_m=5.0)
+    # 대한의원 정문 앞 길: 도면의 길 위 숫자 111.1척(-167, 88 = 40.61m)과 사진사가 선 곳의 땅(-170, 128 = 40.4m)을 잇는다.
+    # 지금 길은 이 구간이 최대 1.6m 높아 1908년 정문 사진의 문기둥 밑동을 가린다 (사진에는 문 앞 땅이 평평하다)
+    road_gate = np.minimum(H_base, 40.61 - 0.27 * np.clip((ZZ - 88.0) / 42.0, 0.0, 1.0))
+    blend_poly(H_base, [[-184, 86], [-166, 86], [-159, 104], [-155, 124], [-158, 132], [-184, 132]], road_gate, XX, ZZ, x_min, z_min, step, skirt_m=8.0)
+
     # 원형화단 (0, 28) = 51.50m 및 본관 (0, 0) = 52.25m
-    blend_poly(H_base, [[-14, 22], [14, 22], [14, 34], [-14, 34]], 51.50, XX, ZZ, x_min, z_min, step, skirt_m=8.0)
+    blend_poly(H_base, [[-14, 22], [14, 22], [14, 34], [-14, 34]], 51.50, XX, ZZ, x_min, z_min, step, skirt_m=6.0)
     blend_poly(H_base, [[-25, -14], [26, -14], [26, 8], [-25, 8]], 52.25, XX, ZZ, x_min, z_min, step, skirt_m=6.0)
-
-    # 북쪽 언덕 기준점 (1937 47,7 = 60.45m, 1922 45 = 59.50m) 및 동측 능선 37,1 = 50.57m
-    w_477 = np.exp(-0.5 * (((XX - (-70.0)) / 15.0) ** 2 + ((ZZ - (-252.0)) / 18.0) ** 2))
-    H_base[:] = (1.0 - w_477) * H_base + w_477 * 60.45
-    w_45 = np.exp(-0.5 * (((XX - (-61.0)) / 10.0) ** 2 + ((ZZ - (-167.0)) / 10.0) ** 2)) * (XX <= -50.0)
-    H_base[:] = (1.0 - w_45) * H_base + w_45 * 59.55
-    w_371 = np.exp(-0.5 * (((XX - 128.0) / 12.0) ** 2 + ((ZZ - (-73.0)) / 12.0) ** 2))
-    H_base[:] = (1.0 - w_371) * H_base + w_371 * 50.57
-
-    # 서측 창경궁로 및 남서 정문 진입로 H_now 보존
-    blend_poly(H_base, [[-208.0, -70.0], [-108.0, -70.0], [-108.0, 195.0], [-208.0, 195.0]], H_now, XX, ZZ, x_min, z_min, step, skirt_m=18.0)
-    blend_poly(H_base, [[-125.0, 82.0], [-64.0, 82.0], [-64.0, 128.0], [-125.0, 128.0]], H_now, XX, ZZ, x_min, z_min, step, skirt_m=12.0)
-    m_wroad = (XX >= -212.0) & (XX <= -110.0) & (ZZ >= -135.0) & (ZZ <= 195.0)
-    H_base[:] = np.where(m_wroad & (H_base < H_now - 0.50), H_now - 0.50, H_base)
     taper_to_site_boundary(H_base, H_now, XX, ZZ, margin_m=28.0)
     return H_stage_draw, H_base, ne_meta
 
@@ -174,7 +214,7 @@ def apply_period_drawings_and_maps(
             period,
             "도면",
             (
-                f"nak_0000037715·39947·39316(1:600 3매 2척 등고선, 북동 시트 접합·축대 단절선 x>12·z<-190 안쪽 "
+                f"nak_0000037715·39947·39316 고해상도판에 적힌 숫자 98~182척(2척 간격, 뷰어 높이 = 52.25 + (숫자-146.4)×10/33, 발굴보고서 층 높이 4곳과 0.5m 안쪽) + 덮지 않는 곳만 앞 판독 등고선(북동 시트 접합·축대 단절선 x>12·z<-190 안쪽 "
                 f"{ne_meta['ne_polylines_corrected']}개 선 선별 편차 +1.23~+5.92m·영희전 마당 +3.45m·구 평균 +3.73m을 "
                 f"1910 54-1·2024 CAD 기준으로 선별 보정 {ne_meta['ne_corrected_pts']}점 투입, 54-1 대비 평균잔차 0.10m) "
                 "+ nak_0000037710(1910 54-1) + nak_0000018030"
@@ -232,6 +272,23 @@ def apply_period_drawings_and_maps(
             (1911 <= year_mid <= 1934), H_b, H, in_site,
             assumption="" if (1911 <= year_mid <= 1934) else ("1923년 착공 직전 실측 자연지반선을 1908~1910년 원지반으로 적용함" if year_mid <= 1910 else "1924년 준공 외래본관 정지 대지가 1979년 철거 전까지 유지됨"),
         )
+
+    # (B-2) 1925년까지의 앞마당 진입로: 1910·1912년 사진의 길 점으로 정한 높이. 도면은 외래본관 터를 고른 뒤(1921~1924)여서 길과 1m 안쪽으로 다르다
+    if year_mid <= 1925:
+        H_b = H.copy()
+        road = densify_poly([[2, 41, 50.71], [-8, 48, 50.55], [-18, 64, 49.63], [-32, 78, 49.31], [-48, 90, 49.00], [-63, 94, 48.75]], 1.0)
+        rd = np.array(road, dtype=float)
+        d2 = (XX[..., None] - rd[:, 0]) ** 2 + (ZZ[..., None] - rd[:, 1]) ** 2
+        k = np.argmin(d2, axis=-1)
+        dist = np.sqrt(np.min(d2, axis=-1))
+        w = 0.5 + 0.5 * np.cos(np.pi * np.clip((dist - 3.5) / 5.0, 0.0, 1.0))
+        H[:] = w * rd[k, 2] + (1.0 - w) * H
+        if tracker is not None:
+            tracker.record_height(
+                "forecourt_road_1910_photos", period, "사진",
+                "preset_1910_daehan·preset_1912_ggh_south·preset_1924_zenmen_s 의 진입로 점(길 가운데 높이 50.71→48.75m)",
+                True, H_b, H, in_site,
+            )
 
     # (C) 1928~1930 경성제대 부속의원 실측 지균·석축 도면 5종 + 18030 북서 전염병실 완사면 (1926~1977 전용 · 1924~1925 행 미혼입)
     if year_mid >= 1926:

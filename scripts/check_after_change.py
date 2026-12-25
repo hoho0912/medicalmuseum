@@ -700,6 +700,12 @@ def _ray_terrain_occlusion(tc, dem, cam_pos, aim_pos, t_min=0.04, t_max=0.85, st
     return worst
 
 
+def _turret_year_to(b):
+    """동쪽 날개채 팔각 탑이 보이는 끝 해. buildings.json 의 turret.yearTo 에만 있고, 값이 없으면 끝 해가 없다."""
+    v = ((b or {}).get("turret") or {}).get("yearTo")
+    return v if isinstance(v, (int, float)) else float("inf")
+
+
 def check_preset_sightlines(
     presets_file=None,
     buildings_file=None,
@@ -1171,7 +1177,7 @@ def check_preset_mesh_and_deck_occlusion(
                         float(sc[2]) if len(sc) > 2 else 1.0,
                     ],
                     "rot": rot,
-                    "hideTurret": bool(bid == "annex_east" and isinstance(y_norm, (int, float)) and y_norm > 1931),
+                    "hideTurret": bool(bid == "annex_east" and isinstance(y_norm, (int, float)) and y_norm > _turret_year_to(b)),
                 })
             else:
                 # 맥락 건물(context) 또는 모의 단위 테스트(GLB 파일 미존재)에서는 2D 평면 다각형 + 높이 기둥으로 판정
@@ -1260,7 +1266,7 @@ def check_landmarks_multi_era(
 ):
     """landmarks_3d.json 의 다중 시대 특징점에 대해:
     1) 건물 귀속 특징점의 refGroundY 기재 및 기준 지반고 정합,
-    2) 1931년 철거 동쪽 날개채 포탑(turret_*)의 yearTo <= 1931 기재 및 1936(3기 후기) 숨김 여부,
+    2) 동쪽 날개채 팔각 탑(turret_*) 특징점의 yearTo 가 buildings.json 의 turret.yearTo 를 넘지 않는지,
     3) 8개 시대 상태(1908~2023) 전 구간에서 동적 지반 보정 후 GLB 메쉬 표면과의 이탈(> 0.08m) 여부를 검사한다."""
     if landmarks_file is not None:
         lm_path = landmarks_file
@@ -1342,14 +1348,14 @@ def check_landmarks_multi_era(
                 items.append({"key": key, "buildingId": bid, "reason": "missing_refGroundY"})
                 continue
 
-            # 1931년 철거 동쪽 날개채 팔각 포탑 특징점은 반드시 yearTo <= 1931 을 가져야 함
-            if bid == "annex_east" and key.startswith("turret_"):
+            # 동쪽 날개채 팔각 탑 특징점의 끝 해는 건물 자료의 끝 해(turret.yearTo)를 넘지 않아야 함
+            if bid == "annex_east" and key.startswith("turret_") and _turret_year_to(b) != float("inf"):
                 yt = pt.get("yearTo")
-                if not isinstance(yt, (int, float)) or yt > 1931:
+                if not isinstance(yt, (int, float)) or yt > _turret_year_to(b):
                     items.append({
                         "key": key,
                         "buildingId": bid,
-                        "reason": "turret_missing_yearTo_1931",
+                        "reason": "turret_missing_yearTo",
                         "yearTo": yt,
                     })
 
@@ -1404,7 +1410,7 @@ def check_landmarks_multi_era(
                 lz = (s_r * dx + c_r * dz) / max(1e-6, float(sc[2]))
                 qid = f"{key}@{en}_{yr_s}"
                 glbs[url] = gp
-                hide_turret = bool(bid == "annex_east" and yr_s > 1931)
+                hide_turret = bool(bid == "annex_east" and yr_s > _turret_year_to(b))
                 queries.append({"key": qid, "rel": url, "local": [lx, ly, lz], "hideTurret": hide_turret})
                 q_meta[qid] = (key, bid, en, yr_s, sc)
 

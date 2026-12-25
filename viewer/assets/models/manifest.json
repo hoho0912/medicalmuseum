@@ -14,7 +14,7 @@
     },
     "annex_east": {
       "url": "./assets/models/annex_east.glb",
-      "version": "2026-12-12-v1025",
+      "version": "2026-12-25-115800-16e540cb",
       "offset": [
         -2.51,
         -1.0132,
@@ -29,15 +29,15 @@
     },
     "annex_west": {
       "url": "./assets/models/annex_west.glb",
-      "version": "2026-12-12-v1025",
+      "version": "2026-12-25-115814-c313ccd7",
       "offset": [
-        0,
+        -1.65,
         -1.05,
-        0
+        0.57
       ],
       "rotationY": 0,
       "pinHeight": 14.6,
-      "source": "사진 외관 기반 — commons_gov_hosp_1921.jpg, photo_1936_keijo_univ_hosp.jpg, 1916 부지평면도 54-3 (서쪽 날개채 4칸 벽기둥·연속 화강석 띠장·곡선 바로크 박공·도머 재작성, 북·서측 배면 자료 없음)",
+      "source": "건립 당시 설계도·사진 기반 — 국가기록원 임상강의실·수술실 신축 설계도(nak_0000039437·0000039761·0000038113·0000040066·0000037714), 조선총독부의원 부지급부근평면도 1:600(nak_0000039947), 1913·1916·1921·1923년 사진 (북쪽 채의 높이와 창, 옆면·뒷면 창은 추정)",
       "structuralOriginOffset": true,
       "targetWorldY": 51.2,
       "offsetNote": "서쪽 날개채(annex_west.glb, build_annexes.py base Y=51.20m ASL) 1층 기단 기준면을 대한의원 본관(52.25m) 서측 연결복도 기준고 51.20m ASL에 결속하는 구조적 기준고 오프셋(중심 지형 52.250m 대비 offset[1]=51.20-g_center=-1.050m)"
@@ -1364,21 +1364,16 @@
       "source": "고지도·OSM 평면 기반 추정 매스 (같은 모델 keijo_research_2f.glb를 8동에 공용) — 1936 대경성정도 제5호 및 report3 그림 3.2"
     },
     "keijo_animal_1930": {
-      "url": "./assets/models/keijo_research_2f.glb",
-      "version": "2026-12-12-v1025",
+      "url": "./assets/models/keijo_animal_1930.glb",
+      "version": "2026-12-25-115814-a016acf8",
       "offset": [
         0,
         0,
         0
       ],
-      "rotationY": -1.5531,
-      "scale": [
-        0.476,
-        0.762,
-        0.964
-      ],
-      "pinHeight": 8.6,
-      "source": "고지도·OSM 평면 기반 추정 매스 (같은 모델 keijo_research_2f.glb를 8동에 공용) — 1936 대경성정도 제5호 및 report3 그림 3.2"
+      "rotationY": 0.4534,
+      "pinHeight": 7.0,
+      "source": "건립 당시 설계도 — 국가기록원 「京城帝國大學醫學部附屬醫院動物室新築其他工事設計圖」(1930, nak_0000022150), 자리는 report3 72쪽 그림3.2 「動物舎」"
     },
     "keijo_med_north_west": {
       "url": "./assets/models/keijo_research_2f.glb",
@@ -75149,6 +75144,18 @@
         1.032,
         1.067
       ]
+    },
+    "pathology_lab_1919": {
+      "url": "./assets/models/pathology_lab_1919.glb",
+      "version": "2026-12-25-115814-6f235073",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "pinHeight": 16.5,
+      "source": "건립 당시 설계도 — 국가기록원 「總督府醫院病理硏究室新築設計圖」(1919.7, nak_0000040420·38070·38071·38072), 자리는 같은 설계도의 배치도(nak_0000039423, 1/600)를 동쪽 날개채 실측 모서리에 맞춤, report3 72쪽 그림3.2 「硏究室」"
     }
   }
 }

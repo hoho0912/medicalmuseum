@@ -93,7 +93,7 @@ svg { display: block; }
 .sec { margin-top: 18px; font-family: var(--font-serif); color: var(--brass); font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
 .panel ul { list-style: none; margin-top: 8px; }
 .panel li { padding: 7px 0; border-bottom: 1px dashed var(--line); line-height: 1.6; }
-.panel li sup a { text-decoration: none; font-family: var(--font-mono); font-size: 10px; margin-left: 2px; }
+.panel sup a { text-decoration: none; font-family: var(--font-mono); font-size: 10px; margin-left: 2px; }
 .rel { cursor: pointer; }
 .rel:hover { background: rgba(222,178,102,0.07); }
 .rel .yr { font-family: var(--font-mono); font-size: 11px; color: var(--brass); margin-right: 6px; }
@@ -115,11 +115,6 @@ a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
 .more { padding: 9px 0 4px; border-bottom: 1px dashed var(--line); }
 .more a { color: var(--brass); font-weight: 600; }
 .more p { margin: 6px 0 4px; color: var(--ivory-dim); line-height: 1.7; font-size: 12.5px; }
-.ph { margin: 14px 0 0; display: flex; gap: 12px; align-items: flex-end; }
-.ph img { width: 132px; height: auto; border: 1px solid var(--line-brass); border-radius: 4px; filter: grayscale(1) contrast(1.05); }
-.ph figcaption { font-size: 11.5px; color: var(--ivory-dim); line-height: 1.6; }
-.ph figcaption span { display: block; margin-top: 4px; opacity: 0.8; }
-.intro { margin: 10px 0 0; line-height: 1.8; }
 </style>
 </head>
 <body>
@@ -138,7 +133,8 @@ a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 
-<script>
+<script type="module">
+import { personHeadHtml, personRefs } from './js/person_card.js';
 (async function () {
   const NS = 'http://www.w3.org/2000/svg';
   const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
@@ -155,7 +151,7 @@ a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
   const GZ = '<span class="gr gz">추론</span>';
   function srcInfo(key) {
     const [k, id] = [key.slice(0, 1), key.slice(2)];
-    if (k === 'c') { const x = cMap.get(id); return { label: x ? x.title : id, vurl: x ? './index.html#content=' + encodeURIComponent(id) : '', url: x && /^https?:/.test(x.url || '') ? x.url : '', grade: '이야기·기록' }; }
+    if (k === 'c') { const x = cMap.get(id); return { label: x ? x.title : id, vurl: x ? './index.html#content=' + encodeURIComponent(id) : '', url: x && /^https?:/.test(x.url || '') ? x.url : '', grade: x && x.check ? `이야기·기록 · ${x.check}` : '이야기·기록' }; }
     if (k === 'r') { const x = rMap.get(id); return { label: (x ? x.title : id), vurl: x ? './index.html#report=' + encodeURIComponent(id) : '', url: '', grade: '주제 연구 보고서' }; }
     const x = D.sources[id] || {}; return { label: x.label || id, url: x.url || '', grade: x.grade || '' };
   }
@@ -237,22 +233,16 @@ a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
   function applyFilter() { edgeEls.forEach((e) => { if (!e) return; const h = off.has(e.L.t); [e.path, e.hit, ...e.dots].forEach((n) => n.classList.toggle('hidden', h)); }); }
 
   // 근거 번호 붙이기
-  function withSources(build) { const list = []; const cite = (keys) => (keys || []).map((k) => { let i = list.indexOf(k); if (i < 0) { list.push(k); i = list.length - 1; } return `<sup><a href="#s${i + 1}">${i + 1}</a></sup>`; }).join('');
+  // own 은 고른 사람 자신의 인물 자료. 소개 글이 아니라 그 자료의 출처 이름으로 적는다.
+  function withSources(build, own) { const list = []; const cite = (keys) => (keys || []).map((k) => { let i = list.indexOf(k); if (i < 0) { list.push(k); i = list.length - 1; } return `<sup><a href="#s${i + 1}">${i + 1}</a></sup>`; }).join('');
     const body = build(cite); if (!list.length) return body;
-    return body + `<div class="sec">근거</div><ul class="src">` + list.map((k, i) => { const s = srcInfo(k); return `<li id="s${i + 1}"><span class="n">${i + 1}</span>${s.vurl ? `<a href="${esc(s.vurl)}" title="3D 뷰어에서 이 자료를 엽니다">${esc(s.label)}</a>${s.url ? `<a class="vw" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">원문</a>` : ''}` : (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>` : esc(s.label))}${s.grade ? `<span class="gr">${esc(s.grade)}</span>` : ''}</li>`; }).join('') + '</ul>'; }
+    return body + `<div class="sec">근거</div><ul class="src">` + list.map((k, i) => { const s = srcInfo(k); if (own && k === 'c:' + own) s.label = cMap.get(own)?.source || s.label; return `<li id="s${i + 1}"><span class="n">${i + 1}</span>${s.vurl ? `<a href="${esc(s.vurl)}" title="3D 뷰어에서 이 자료를 엽니다">${esc(s.label)}</a>${s.url ? `<a class="vw" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">원문</a>` : ''}` : (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>` : esc(s.label))}${s.grade ? `<span class="gr">${esc(s.grade)}</span>` : ''}</li>`; }).join('') + '</ul>'; }
 
-  // 그 사람의 약력이 근거로 든 뷰어 자료 가운데 인물 자료 1건(없으면 빈 값)
-  function cardOf(p) { for (const f of p.facts || []) for (const k of f[1] || []) { if (!k.startsWith('c:')) continue; const x = cMap.get(k.slice(2)); if (x && (/^(jp_)?fig_/.test(x.id) || x.category === 'real_figure')) return x.id; } return ''; }
-  // 그 사람의 약력과 관계가 근거로 든 주제 연구 보고서, 그리고 이야기·기록의 인물 자료의 요약을 함께 보여 준다
-  function moreOf(p, rels) {
-    const keys = []; const add = (k) => { if (!keys.includes(k)) keys.push(k); };
-    (p.facts || []).forEach((f) => (f[1] || []).forEach(add)); rels.forEach((r) => (r.L.src || []).forEach(add));
-    const reps = keys.filter((k) => k.startsWith('r:')).map((k) => rMap.get(k.slice(2))).filter((x) => x && x.summary);
-    const card = cMap.get(cardOf(p));
-    let h = '';
-    if (reps.length) h += `<div class="sec">주제 연구 보고서</div>` + reps.map((x) => `<div class="more"><a href="./index.html#report=${encodeURIComponent(x.id)}">${esc(x.shortTitle || x.title)}</a><p>${esc(x.summary)}</p></div>`).join('');
-    if (card && card.summary) h += `<div class="sec">이야기·기록</div><div class="more"><a href="./index.html#content=${encodeURIComponent(card.id)}">${esc(card.title)}</a><p>${esc(card.summary)}</p></div>`;
-    return h;
+  // 그 사람의 소개·약력·관계가 근거로 든 주제 연구 보고서
+  function reportsOf(refs) {
+    const reps = refs.reports.map((id) => rMap.get(id)).filter((x) => x && x.summary);
+    if (!reps.length) return '';
+    return `<div class="sec">주제 연구 보고서</div>` + reps.map((x) => `<div class="more"><a href="./index.html#report=${encodeURIComponent(x.id)}">${esc(x.shortTitle || x.title)}</a><p>${esc(x.summary)}</p></div>`).join('');
   }
   function clearMarks() { svg.classList.remove('dimmed'); pEls.forEach((g) => g.classList.remove('on', 'sel')); edgeEls.forEach((e) => e && [e.path, ...e.dots].forEach((n) => n.classList.remove('on'))); }
 
@@ -261,18 +251,18 @@ a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
     const g = pEls.get(id); g.classList.add('on', 'sel');
     const rels = D.links.map((L, i) => ({ L, i })).filter((r) => r.L.a === id || r.L.b === id).sort((a, b) => a.L.y - b.L.y);
     rels.forEach((r) => { const e = edgeEls[r.i]; if (!e) return; [e.path, ...e.dots].forEach((n) => n.classList.add('on')); pEls.get(r.L.a === id ? r.L.b : r.L.a).classList.add('on'); });
+    const refs = personRefs(p, D.links);
+    // 3D 뷰어의 인물 칸에 보일 것(이야기·기록과 거기 이어진 건물, 보고서)이 있을 때만 그리로 가는 단추를 둔다
+    const on3d = refs.contents.some((c) => cMap.has(c)) || refs.reports.some((r) => rMap.has(r));
     panel.innerHTML = withSources((cite) => `
-      <h2>${esc(p.name)}${p.hanja ? `<span>${esc(p.hanja)}</span>` : ''}</h2>
-      <div class="meta">${p.life ? `<b>${esc(p.life)}</b> · ` : ''}${esc(p.role || '')}</div>
-      ${p.photo ? `<figure class="ph"><img src="${esc(p.photo.src)}" alt="${esc(p.name)}의 사진"><figcaption>${esc(p.photo.caption || '')}<span>${esc(p.photo.credit || '')}</span></figcaption></figure>` : ''}
-      ${p.intro ? `<div class="sec">누구인가</div><p class="intro">${esc(p.intro[0])}${cite(p.intro[1])}</p>` : ''}
+      ${personHeadHtml(p, cite)}
       <div class="sec">이 병원과 학교에서</div>
       <ul>${p.facts.map((f) => `<li>${f[2] ? GZ : ''}${esc(f[0])}${cite(f[1])}</li>`).join('')}</ul>
-      ${moreOf(p, rels)}
+      ${reportsOf(refs)}
       <div class="sec">이어진 사람 ${rels.length}</div>
       <ul>${rels.length ? rels.map((r) => { const o = pById.get(r.L.a === id ? r.L.b : r.L.a); return `<li class="rel" data-go="${esc(o.id)}"><span class="yr">${Math.floor(r.L.y)}</span><span class="who">${esc(o.name)}</span><span class="ty">${esc(typeLabel[r.L.t])}</span><br>${r.L.guess ? GZ : ''}${esc(r.L.text)}${cite(r.L.src)}</li>`; }).join('') : '<li>이 그림에 넣은 관계가 없습니다.</li>'}</ul>
-      ${cardOf(p) ? `<a class="btn-reset" href="./index.html#content=${encodeURIComponent(cardOf(p))}">3D 뷰어에서 이 사람의 자료 보기</a>` : ''}
-      <button type="button" class="btn-reset" id="reset">전체 보기</button>`);
+      ${on3d ? `<a class="btn-reset" href="./index.html#person=${encodeURIComponent(p.id)}">3D 지도에서 이어진 건물과 자료 보기</a>` : ''}
+      <button type="button" class="btn-reset" id="reset">전체 보기</button>`, p.card);
     wirePanel(); if (!noScroll) reveal(g);
   }
   function selectLink(i) {

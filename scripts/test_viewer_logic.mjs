@@ -2053,7 +2053,8 @@ async function testContentsSearchAndLinks() {
   assert.equal(byId.supp_jisy_ggk_19110329_shokutaku_dismiss?.images?.length, 2, '지석영 관보 제171호 항목은 2장 모두 연결');
 
   const src = fs.readFileSync(path.join(VIEWER, 'js', 'explore.js'), 'utf8');
-  const { foldText, queryTokens, scoreEntry, contentEraFor, contentSubYear } = await import(`data:text/javascript;base64,${Buffer.from(src).toString('base64')}`);
+  const asDataUrl = (code) => `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
+  const { foldText, queryTokens, scoreEntry, contentEraFor, contentSubYear } = await import(asDataUrl(src.replace("'./person_card.js'", `'${asDataUrl(fs.readFileSync(path.join(VIEWER, 'js', 'person_card.js'), 'utf8'))}'`)));
   assert.equal(foldText('朝鮮総督府 医院'), foldText('朝鮮總督府醫院'));
   const entry = { head: foldText('대한의원 본관'), body: foldText('1908년 준공, 시계탑') };
   assert.ok(scoreEntry(entry, queryTokens('대한 의원')) > scoreEntry(entry, queryTokens('시계탑')));
@@ -2134,7 +2135,15 @@ function testReportsDataAndWiring() {
     walk([pr.title, pr.note], 'people_relations.json 머리');
     for (const k of ['bands', 'lanes', 'types']) pr[k].forEach((x, i) => walk(x.label, `people_relations.json ${k}[${i}]`));
     for (const [k, s] of Object.entries(pr.sources)) walk([s.label, s.grade], `people_relations.json sources.${k}`);
+    const category = new Map(JSON.parse(fs.readFileSync(path.join(DATA, 'contents.json'), 'utf8')).items.map((c) => [c.id, c.category]));
+    const cardOwner = new Map();
     for (const p of pr.people) {
+      if (p.card) {
+        assert.equal(category.get(p.card), 'real_figure', `people_relations.json ${p.id}: card 가 가리키는 인물 자료가 없음 ${p.card}`);
+        assert.ok(!cardOwner.has(p.card), `people_relations.json: ${p.card} 를 ${cardOwner.get(p.card)} 와 ${p.id} 가 함께 card 로 가짐`);
+        cardOwner.set(p.card, p.id);
+      }
+      for (const id of p.mentions || []) assert.ok(category.has(id), `people_relations.json ${p.id}: mentions 가 가리키는 이야기·기록이 없음 ${id}`);
       walk([p.name, p.role, p.life], `people_relations.json ${p.id}`);
       if (p.intro) walk(p.intro[0], `people_relations.json ${p.id} intro`);
       if (p.photo) { walk([p.photo.caption, p.photo.credit], `people_relations.json ${p.id} photo`); assert.ok(fs.existsSync(path.join(VIEWER, p.photo.src)), `people_relations.json ${p.id}: 사진 파일이 없음 ${p.photo.src}`); }
@@ -2184,7 +2193,7 @@ function testEveryScreenHasWayBack() {
   assert.ok(part('function reopen(', '\n  }').includes('OPENERS[step.kind]('), '돌아갈 때 OPENERS 를 쓰지 않음');
   const pick = part('function onPick(', '\n  }');
   assert.ok(pick.includes('OPENERS[kind]('), '누를 때 OPENERS 를 쓰지 않음');
-  assert.ok(!/\b(?:openContent|openInscription|openPhoto|openReport|goToBuilding|selectZone)\(/.test(pick), 'onPick 이 OPENERS 를 거치지 않고 화면을 엶');
+  assert.ok(!/\b(?:openContent|openPerson|openInscription|openPhoto|openReport|goToBuilding|selectZone)\(/.test(pick), 'onPick 이 OPENERS 를 거치지 않고 화면을 엶');
   assert.ok(pick.includes('openSource(id)') && pick.includes('leaveReport()'), '보고서에서 근거를 누를 때 보고서가 사라짐');
   const html = fs.readFileSync(path.join(VIEWER, 'index.html'), 'utf8');
   for (const id of ['btn-return-report', 'btn-rpt-back', 'rpt-source', 'btn-rpt-source-map', 'btn-rpt-source-close']) assert.ok(html.includes(`id="${id}"`), `index.html: #${id} 없음`);
@@ -2390,7 +2399,7 @@ function testClockVisibility1908Layer() {
   assert.ok(modSrc.includes('export function buildClockVisibilitySystem') && modSrc.includes('export function decodeVisibilityRle'), 'clock_visibility.js exports missing');
 
   // Verify syntax of all modified ESM modules cleanly parses
-  for (const rel of ['clock_visibility.js', 'explore.js', 'app.js']) {
+  for (const rel of ['clock_visibility.js', 'person_card.js', 'explore.js', 'app.js']) {
     execFileSync('node', ['--check', '--input-type=module'], {
       input: fs.readFileSync(path.join(VIEWER, 'js', rel), 'utf8'),
     });

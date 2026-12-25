@@ -8,23 +8,23 @@
   ],
   "createdAt": "2026-12-11",
   "updatedAt": "2026-12-23",
-  "verificationStatus": "1~12차 532건 전수 교차검증 완료, 13차 340건 가운데 326건은 원문을 열어 확인, 14건은 공개된 문장 일부만 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
+  "verificationStatus": "1~12차 532건 전수 교차검증 완료, 13차 417건 가운데 352건은 원문을 열어 확인, 65건은 공개된 문장 일부만 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
   "summary": {
-    "totalItems": 872,
+    "totalItems": 949,
     "byOriginRegion": {
-      "KR": 497,
-      "JP": 284,
-      "EN": 90
+      "KR": 510,
+      "JP": 346,
+      "EN": 92
     },
     "byCategory": {
-      "real_figure": 100,
-      "historical_story": 284,
-      "newspaper_article": 357,
-      "literature_essay": 45,
-      "media_visual_audio": 86
+      "real_figure": 117,
+      "historical_story": 327,
+      "newspaper_article": 372,
+      "literature_essay": 46,
+      "media_visual_audio": 87
     },
     "byRealityType": {
-      "real": 831,
+      "real": 908,
       "nonfiction_essay": 33,
       "fiction": 8
     },
@@ -41,25 +41,25 @@
       "10차": 23,
       "11차": 139,
       "12차": 118,
-      "13차": 340
+      "13차": 417
     },
     "byViewerEra": {
       "0": 27,
-      "1": 342,
-      "2": 321,
-      "3": 283,
-      "4": 47,
-      "5": 13,
+      "1": 359,
+      "2": 355,
+      "3": 317,
+      "4": 49,
+      "5": 15,
       "6": 22,
       "7": 27
     },
-    "uniqueSourceUrls": 872,
-    "uniqueTargetBuildings": 64,
+    "uniqueSourceUrls": 949,
+    "uniqueTargetBuildings": 65,
     "bySourceCheck": {
       "있음(글자 조각 대조)": 131,
-      "있음(직접 읽음)": 544,
+      "있음(직접 읽음)": 570,
       "열지 못함(원문 비공개·관내 열람)": 6,
-      "있음(일부 확인 못 함)": 22,
+      "있음(일부 확인 못 함)": 73,
       "고침(원문과 달랐음)": 2,
       "열지 못함(PDF 받기 끊김)": 2,
       "있음(추정 표시)": 2,
@@ -53778,6 +53778,4260 @@
         }
       ],
       "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kuji_1956_exam_refusal",
+      "title": "구지 나오타로 회고록(1956) — 졸업시험을 거부한 의학강습소 4학년",
+      "date_or_period": "1916년 봄",
+      "summary": "총독부의원 산부인과 의사이자 의학강습소에서 가르치던 구지 나오타로가 마흔 해 뒤에 쓴 글이다. 의학강습소는 총독부의원에 딸린 의학교로, 1916년 봄 경성의학전문학교로 바뀔 참이었다. 그 직전에 졸업하는 4학년은 강습소 졸업생으로 남게 되어 의학전문학교 졸업 자격을 달라고 여러 번 부탁했다. 시험을 며칠 앞두고 안 된다는 답을 듣자 졸업시험을 치르지 않기로 하고, 까닭을 알리려고 교수들의 집을 차례로 찾아다녔다. 밤에 학생 대표 4명을 만난 구지는 원장 관저로 가서, 졸업한 뒤 진료한 환자의 보고를 제출하면 의학전문학교 졸업과 같은 학력이 있다는 교장의 증명서를 주자고 했다. 원장은 총독부 학무국장에게 전화해 교장 권한으로 된다는 답을 받았다. 이튿날 구지는 교실에 모인 학생들의 의견을 칠판에 적고 하나씩 반박했다. 긴 논의 끝에 학생들은 조건 없이 그에게 맡기겠다고 했다.",
+      "key_excerpt_or_fact": "「学生は全部鮮人であつた」 / 「四学年の学生は遂に結束して卒業試験を受けないことに決定し、そのわけを述べて先生達の了解を得る為に順次先生の自宅を訪問し廻つた」 / 「みんな先生に無条件でお任せするのが困ると云つています。お任せするにも条件を付けたいと云つています」 / 「無条件で先生にお任せします」",
+      "source_title": "久慈直太郎, 『産科婦人科四十年』(診断と治療社, 1956) 「三十八、学生のストライキ」",
+      "archive_ref": "info:ndljp/pid/1375946 · 본문 검색의 그림 차례 110～114(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1375946/1/111",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_kuji_1954_exam_envoys",
+      "title": "구지 나오타로 잡지 연재(1954) — 「의사가 되지 않아도 좋습니다」",
+      "date_or_period": "1916년 봄",
+      "summary": "졸업시험 거부를 다룬 구지의 글이 책보다 먼저 실린 잡지다. 밤에 찾아온 학생 대표에게 구지가 시험을 거부하면 필요한 증명서를 받지 못할 것이라고 하자, 대표는 의사가 되지 않아도 좋으니 다른 일을 찾겠다고 답했다. 싸우는 것이냐고 묻자 그저 부탁하고 있을 뿐이라고 했다. 구지는 병원에서 원장을 돕는 지위에 있는 「M氏」가 학생들을 부추겼다고 적고 이름은 밝히지 않았다. 그 무렵 부원장 겸 내과장이던 모리야스 렌키치로 짐작되지만 확정할 기록은 없다. 학생들은 구지의 안을 받아들였고 일은 소동 없이 끝났다. 뒤에 들으니 약속한 증명서를 달라고 한 사람은 한 명도 없었다고 한다.",
+      "key_excerpt_or_fact": "「ナーニ醫者にならんでもよいです、外の仕事を見付けます」 / 「私共は只お願いしているんです」 / 「病院で院長を補佐すべき地位にあるM氏」 / 「そのまゝ何の騒動も起さずに濟んだ」 / 「一人も證明書を請求したものがなかつたそうである」",
+      "source_title": "久慈直太郎 연재, 『産科と婦人科』 21권 12호(1954년 12월)",
+      "archive_ref": "info:ndljp/pid/3410435 · 본문 검색의 그림 차례 41～43(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/3410435/1/42",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1916년 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_ms_19160325_graduation",
+      "title": "매일신보 1916년 3월 25일 — 의학강습소의 마지막 졸업식 예고",
+      "date_or_period": "1916-03-25",
+      "summary": "총독부의원 의학강습소가 3월 27일 오전 10시에 졸업식을 연다는 짧은 소식이다. 며칠 뒤 이 학교는 경성의학전문학교가 되었다. 이때 졸업한 학생들은 의학전문학교 졸업 자격을 달라며 졸업시험을 거부했던 학년이다. 기사에는 그 일이 나오지 않는다.",
+      "key_excerpt_or_fact": "「總督府醫院醫學講習所에서는 廿七日午前十時 卒業式을 擧行한다더라」",
+      "source_title": "每日申報 1916년 3월 25일 2면 「卒業式」",
+      "archive_ref": "CNTS-00094008849",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00094008849",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "일본 국회도서관 인터넷 공개 자료(공개 표시 「裁定」). 이용 조건은 소장처에 확인",
+      "record_id": "p4_ilan_1940_class1916_license",
+      "title": "경성의학전문학교 일람 1940년판 — 의사 면허와 1916년 졸업생 35명",
+      "date_or_period": "1914～1916",
+      "summary": "학교가 해마다 펴낸 안내서다. 연혁에는 1914년 3월 총독부 고시로 의학강습소 졸업생이 바로 의사 면허를 받게 되었다고 적혀 있다. 1916년에 졸업시험을 거부한 학생들도 의사 면허는 받을 수 있었으므로, 그들이 바란 것은 의학전문학교 졸업이라는 자격이었던 것으로 보인다. 졸업생 명부에 적힌 1916년 졸업생은 35명이다. 구지 나오타로는 교실에 모인 학생을 약 50명으로 적어 수가 다르다.",
+      "key_excerpt_or_fact": "「卒業生ハ直ニ醫師免許證ヲ附與セラルルコトトナレリ」 / 「大正五年卒業生(三十五人)」",
+      "source_title": "『朝鮮総督府京城医学専門学校一覧』 昭和15年版 연혁과 졸업생 명부",
+      "archive_ref": "info:ndljp/pid/1456663 · 본문 검색의 그림 차례 7, 93(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1456663/1/8",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1952_class1916",
+      "title": "사토 고조 「朝鮮医育史」(1952) — 며칠 차이로 의전 졸업생이 되지 못한 학년",
+      "date_or_period": "1916년 3월",
+      "summary": "의학강습소에서 의학교육을 맡았던 사토 고조가 1916년 졸업생을 적은 대목이다. 며칠 차이로 의학전문학교 졸업 증서를 받지 못해 조금 소란했던 것으로 기억한다고 했다. 구지 나오타로가 길게 적은 졸업시험 거부를 사토는 이 한 문장으로 적었다. 같은 글에는 학교가 의학전문학교가 되면서 둥근 모자가 다시 각모로 바뀌어 학생들이 만족했을 것이라는 말도 있다.",
+      "key_excerpt_or_fact": "「大正五年三月に卒業したものは僅か数日の違いで医専卒業の証書は受けられなかつたのでちよつとごた〳〵したやうであつた事を記臆して居る」 / 「丸帽が再び元の角帽になつたので其時の医学徒は得意であり満足であつたらう」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 3호(1952년 5월)",
+      "archive_ref": "info:ndljp/pid/13778085 · 본문 검색의 그림 차례 79(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778085/1/80",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kuji_1956_surgeon_park",
+      "title": "구지 나오타로 회고록(1956) — 일본어 연설로 손님을 놀라게 한 「외과의 박」",
+      "date_or_period": "1915～1916년 무렵",
+      "summary": "조선의학회에 온 손님이 연단에 선 사람이 누구냐고 묻자 구지는 이 학교 졸업생으로 외과의 박이라는 사람이라고 답했다. 손님은 구지의 일본어보다 훨씬 낫다고 했다. 구지는 일본 도호쿠 지방의 사투리를 썼고, 그 때문에 학생들이 「赤ゲツト」라는 별명을 붙인 모양이라고 적었다. 조선인 학생들이 자기 사투리를 알아들었다는 데 놀랐다고도 했다. 「外科の朴」이 누구인지는 책에 나오지 않는다.",
+      "key_excerpt_or_fact": "「あれはここの卒業生で外科の朴という人です」 / 「えらいもんだね、あれなら久慈君の日本語より余程うまいや」 / 「私は京城にいるときは「赤ゲツト」という別名を頂戴していたようである。…それ程に朝鮮人の学生が私の東北訛りを聞きわけていたと思えば恐れ入らざるを得ぬ」",
+      "source_title": "久慈直太郎, 『産科婦人科四十年』(診断と治療社, 1956)",
+      "archive_ref": "info:ndljp/pid/1375946 · 본문 검색의 그림 차례 18(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1375946/1/19",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kuji_1956_noble_graduate",
+      "title": "구지 나오타로 회고록(1956) — 그만두겠다고 한 귀족 집안의 졸업생",
+      "date_or_period": "1916～1923년 무렵",
+      "summary": "경성의학전문학교를 나온 조선 귀족 집안의 젊은 의사가 구지의 산부인과에 들어온 지 두세 달 만에 그만두겠다고 했다. 까닭을 묻자 산파와 간호부가 모두 자기를 조선인이라고 깔보아서 싫다고 했다. 구지가 자세히 들어 보니, 소변을 빼는 관과 핀셋을 쥐는 법을 산파가 하나하나 가르치는 것을 견디지 못한 일이었다고 적었다. 이 의사의 이름은 책에 없다. 총독부의원 직원표에서 이 과에 여러 해 있던 조선인 의원은 김달환이어서 그로 짐작되지만, 김달환이 귀족 집안인지는 확인되지 않았다.",
+      "key_excerpt_or_fact": "「京城医専時代に朝鮮の貴族出身の医専卒業生が入局して二、三ヶ月して突然辞めたいと云つて来たことがある。何故だと聞いて見たら、「産婆も看護婦もみんな私を鮮人だと思つて馬鹿にするからいやだ」という」",
+      "source_title": "久慈直太郎, 『産科婦人科四十年』(診断と治療社, 1956)",
+      "archive_ref": "info:ndljp/pid/1375946 · 본문 검색의 그림 차례 56(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1375946/1/57",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_kuji_1951_noble_graduate_stays",
+      "title": "구지 나오타로 잡지 연재(1951) — 이야기를 듣고 몇 해 더 남은 의사",
+      "date_or_period": "1916～1923년 무렵",
+      "summary": "산파와 간호부가 깔본다며 그만두려 한 조선인 의사의 뒷이야기다. 구지는 자기가 젊었을 때 겪은 여러 일을 들려주며 모두 친절한 마음에서 나온 일이라고 타일렀다. 그 의사는 마침내 받아들였고 그 뒤 몇 해 동안 의원으로 남았다. 산파의 손기술이 젊은 의사보다 나은 일을 쓴 글의 끝에 나오는 이야기다.",
+      "key_excerpt_or_fact": "「僕の若いときの樣々の出來事を話し、それ等は皆親切心から起るものなんだと話して聞かしたら、漸く納得し、その後數年醫員として殘つて居つた」",
+      "source_title": "久慈直太郎 연재, 『産科と婦人科』 18권 9호(1951년 9월)",
+      "archive_ref": "info:ndljp/pid/3410396 · 본문 검색의 그림 차례 14(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/3410396/1/15",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_kuji_1948_students",
+      "title": "구지 나오타로 잡지 연재(1948) — 강의를 열심히 듣고 손이 빨랐던 학생들",
+      "date_or_period": "1913～1916년 무렵",
+      "summary": "구지 나오타로가 의학강습소의 조선인 학생들을 돌아본 글이다. 보통 과목을 배운 바탕은 적었지만 의학 강의를 열심히 들었고, 실제 손기술을 쉽게 익히는 데 감탄했다고 적었다.",
+      "key_excerpt_or_fact": "「朝鮮人の生徒が普通學の素養の少いのに拘はらず、醫學の聽講に熱心であり且つ實際の手技に熟達し易いのに感心させられた」",
+      "source_title": "久慈直太郎 연재, 『産科と婦人科』 15권 8호(1948년 8월)",
+      "archive_ref": "info:ndljp/pid/3410359 · 본문 검색의 그림 차례 23(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/3410359/1/24",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "secondary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "퍼블릭 도메인(일본 국회도서관 인터넷 공개 자료)",
+      "record_id": "p4_iseki_1930_kim_dalhwan",
+      "title": "일본의적록 1930년판 — 산부인과 의사 김달환",
+      "date_or_period": "1892～1930",
+      "summary": "일본과 조선 등지의 의사를 실은 명부다. 김달환이 9월 5일에 태어나 1917년 3월 경성의학전문학교를 졸업했다고 적었다. 김달환은 총독부의원 산부인과에서 구지 나오타로와 함께 일했고, 구지의 회고에 이름 없이 나오는 조선인 의사로 짐작되는 사람이다.",
+      "key_excerpt_or_fact": "「明治〓五年九月五日生大正六年三月京城醫專卒業」 (〓는 읽히지 않은 글자)",
+      "source_title": "『日本医籍録』 1930년판 경성 김달환 항목",
+      "archive_ref": "info:ndljp/pid/1030166 · 본문 검색의 그림 차례 971(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1030166/1/972",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kuji_1956_no_lie_lecture",
+      "title": "구지 나오타로 회고록(1956) — 「강의에 거짓은 없다」",
+      "date_or_period": "1913～1923년 무렵으로 보임",
+      "summary": "구술시험에서 난관염의 증상을 막힘없이 말한 학생이, 강의에서는 그렇지만 실제로는 어떤지 궁금해 여쭈었다고 했다. 구지는 실제가 아닌 것을 강의하는 사람이 어디 있느냐며 꾸짖었고, 뒤에 말이 지나쳤다고 돌아보았다. 강습소와 의학전문학교의 실습을 적은 대목 바로 뒤에 나오지만, 이 학생이 경성의 학생인지는 분명하지 않다.",
+      "key_excerpt_or_fact": "「然し先生講義ではそうですけれども、実際はどうかと思つてお聞きしたんです」 / 「実際でないことを講義する人があるか、講議にうそはないんだぞ」",
+      "source_title": "久慈直太郎, 『産科婦人科四十年』(診断と治療社, 1956)",
+      "archive_ref": "info:ndljp/pid/1375946 · 본문 검색의 그림 차례 84(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1375946/1/85",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kuji_1956_charity_practice",
+      "title": "구지 나오타로 회고록(1956) — 외래 환자의 붕대를 갈던 학생들",
+      "date_or_period": "1913～1923년 무렵",
+      "summary": "의학강습소와 경성의학전문학교 학생들의 실습을 적은 대목이다. 가난한 환자를 무료로 치료하던 총독부의원 시료부에는 환자가 많아 외래의 붕대 갈기를 모두 학생이 했다. 구지는 졸업할 때면 이미 의사로서 실제 힘을 훌륭하게 갖추고 있었다고 적었다.",
+      "key_excerpt_or_fact": "「卒業生は既に立派に医師としての実際の力量をそなえていた」",
+      "source_title": "久慈直太郎, 『産科婦人科四十年』(診断と治療社, 1956)",
+      "archive_ref": "info:ndljp/pid/1375946 · 본문 검색의 그림 차례 83(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1375946/1/84",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_arima_1961_exam_answers",
+      "title": "아리마 에이지 회고록(1961) — 조선인 학생의 답안이 더 좋았다",
+      "date_or_period": "1913～1920",
+      "summary": "1913년부터 7년 동안 총독부의원 내과에서 일한 아리마 에이지가 학생들의 성적을 돌아본 대목이다. 입학시험에서는 조선인 학생들이 윗자리를 차지했고 진급시험에서도 답안이 더 좋았다고 적었다. 조선에 살던 일본인의 뛰어난 자제는 고향의 학교로 가고, 일본에서 오는 학생은 일본의 학교에 들어가지 못한 사람이 많았기 때문이라고 까닭을 들었다.",
+      "key_excerpt_or_fact": "「入学試験の結果は鮮人の生徒の方が優秀で上位を占めて居た、進級試験などでも鮮人学生の方が答案は優れて居た」",
+      "source_title": "有馬英二, 『わが七十七年の歩み』(1961)",
+      "archive_ref": "info:ndljp/pid/14081732 · 본문 검색의 그림 차례 64(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14081732/1/65",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_arima_1961_sim_and_im",
+      "title": "아리마 에이지 회고록(1961) — 여러 해 함께 일한 심호섭과 임명재",
+      "date_or_period": "1913～1939",
+      "summary": "아리마가 여러 해 함께 일한 조선인 졸업생으로 심호섭과 임명재의 이름을 든 대목이다. 심호섭은 1923년 무렵 도쿄의 이나다 내과로 가서 공부했다. 임명재는 공부에 힘쓰는 사람으로, 아리마가 교수로 있던 홋카이도제국대학에 논문을 제출해 학위를 받았다. 1939년 아리마의 맏아들이 하얼빈으로 실습하러 가는 길에 임명재의 집에서 하룻밤을 묵었고, 임명재의 맏아들이 인천까지 안내했다. 아리마는 심호섭이 귀국하고 몇 해 뒤 위암으로 일찍 숨졌다고 적었으나 틀린 기억이다. 심호섭은 1973년에 숨졌다.",
+      "key_excerpt_or_fact": "「京城医専時代の学校の卒業生(鮮人の)で何年も勤めてくれた人には沈浩奕君、任明宰君等が居る」 / 「篤学の士で良く勉強して札幌の北大教授会に論文を提出して学位を得た」 / 「京城で任君宅に一晩厄介になった」 (「沈浩奕」은 심호섭의 이름 글자를 잘못 읽은 것으로 보임)",
+      "source_title": "有馬英二, 『わが七十七年の歩み』(1961)",
+      "archive_ref": "info:ndljp/pid/14081732 · 본문 검색의 그림 차례 53(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14081732/1/54",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_arima_1961_beloved_pupil",
+      "title": "아리마 에이지 회고록(1961) — 조선에서 둔 아끼는 제자",
+      "date_or_period": "1913～1961",
+      "summary": "아리마가 조선에서 보낸 7년을 돌아보며 조선 사람을 잘 이해했고 아끼는 제자도 두었다고 적은 대목이다. 떠난 뒤로도 조선 사람에게 호의를 품고 행복을 빌어 왔다고 했다. 그 문장에는 제자의 이름이 없다. 책의 다른 대목에는 심호섭과 임명재가 나오고, 그때의 신문이 아리마의 지도를 받은 사람으로 적은 이는 임명재다.",
+      "key_excerpt_or_fact": "「私は朝鮮に七年居留して鮮人をよく理解し…愛弟子をも持った経験で、大正十年以来朝鮮人に好意を持ち為に其の幸福を願って来た」",
+      "source_title": "有馬英二, 『わが七十七年の歩み』(1961)",
+      "archive_ref": "info:ndljp/pid/14081732 · 본문 검색의 그림 차례 55(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14081732/1/56",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_arima_1961_interpreter",
+      "title": "아리마 에이지 회고록(1961) — 외래에서 통역을 맡은 조선인 의원",
+      "date_or_period": "1913～1920",
+      "summary": "총독부의원 내과 외래의 모습이다. 병원 본관에서는 주로 일본인 환자를 보고 조선인 환자는 별관에서 보았다. 의학강습소를 나온 조선인 의원이 기록을 하면서 통역도 맡았고, 아리마는 그 곁에서 저절로 조선말을 익혔다고 적었다. 조선인 교사에게 매일 아침 한 시간씩 배우기도 했으나 그만두었다.",
+      "key_excerpt_or_fact": "「鮮人の医学講習所卒業の医員が記録を取る傍ら通訳に当った。そこで自然に朝鮮語を覚えた」",
+      "source_title": "有馬英二, 『わが七十七年の歩み』(1961)",
+      "archive_ref": "info:ndljp/pid/14081732 · 본문 검색의 그림 차례 41(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14081732/1/42",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1929년 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_ms_19291214_im_myeongjae",
+      "title": "매일신보 1929년 12월 14일 — 임명재가 홋카이도에 논문을 제출한 까닭",
+      "date_or_period": "1929-12-14",
+      "summary": "경성의학전문학교 조교수 임명재가 의학박사 학위를 받게 되었다는 기사다. 발열과 카탈라아제, 간의 관계를 다룬 논문을 참고논문 13편과 함께 10월 24일에 홋카이도의 대학에 제출했다. 그곳 교수인 아리마 에이지가 전에 총독부의원 내과에 있을 때 많은 지도를 받은 사이였기 때문이라고 기사는 적었다. 임명재의 사진이 함께 실려 있다.",
+      "key_excerpt_or_fact": "「北海道醫大에 提出한 理由는 現在 同大學敎授로 잇는 有馬英二博士가 以前 總督府醫院 內科々長으로 잇슬 때에 有馬博士로부터 만흔 指導를 바든 關係이라 한다」 / 「發熱과 가다라-제 及 肝臟과의 關係」",
+      "source_title": "每日申報 1929년 12월 14일 2면 「醫博의 學位바든 醫專의 任明宰氏」",
+      "archive_ref": "CNTS-00094404218",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00094404218",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "일본 국회도서관 디지털컬렉션 자료. 이용 조건은 소장처에 확인",
+      "record_id": "p4_kanpo_19300308_im_degree",
+      "title": "일본 관보 1930년 3월 8일 — 임명재의 의학박사 학위",
+      "date_or_period": "1930-02-26 수여, 03-08 게재",
+      "summary": "홋카이도제국대학이 1930년 2월 26일자로 임명재에게 학위를 주었다는 관보 기록이다. 임명재는 그때 경성의학전문학교 조교수였고, 총독부의원에서 그를 지도한 아리마 에이지가 이 대학의 교수였다.",
+      "key_excerpt_or_fact": "홋카이도제국대학이 2월 26일자로 임명재에게 학위를 준 것으로 실려 있다.",
+      "source_title": "官報 1930년 3월 8일 학위 수여",
+      "archive_ref": "info:ndljp/pid/2957422 · 본문 검색의 그림 차례 4(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2957422/1/5",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_ikai_19291221_im_career",
+      "title": "의해시보 1929년 12월 21일 — 새 박사 임명재의 약력",
+      "date_or_period": "1896～1929",
+      "summary": "도쿄에서 나온 의학 주간지가 새로 학위를 받는 사람들의 약력을 실은 난이다. 임명재는 1896년에 태어난 경성 사람이다. 1919년 경성의학전문학교를 졸업하고 곧 부수가 되었고, 1920년 총독부의원 의원, 1925년 경성의학전문학교 조교수가 되었다. 부수는 의원이 되기 전의 자리다. 잡지 글자의 차례가 분명하지 않아 해와 직책의 짝에는 짐작이 섞여 있다.",
+      "key_excerpt_or_fact": "「明治廿九年生れ京城の人。十四年京城醫專助〓授被任。直に副手囑託…九年經督府醫院醫員就大正八年京城醫專」 (〓는 읽히지 않은 글자)",
+      "source_title": "『醫海時報』 1844호(1929년 12월 21일) 학위 수여자 약력",
+      "archive_ref": "info:ndljp/pid/11184429 · 본문 검색의 그림 차례 12(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/11184429/1/13",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "secondary_scholarship",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "일본 국회도서관 디지털컬렉션 자료. 이용 조건은 소장처에 확인",
+      "record_id": "p4_tokei_1923_im_ji",
+      "title": "통계로 본 화류병(1923) — 아리마의 지도로 조사한 임명재와 지수명",
+      "date_or_period": "1923",
+      "summary": "성병을 통계로 다룬 책이 총독부의원 내과의 조사를 인용한 대목이다. 아리마 에이지의 지도 아래 임명재와 지수명 두 사람이 한 조사라고 적었다. 두 사람은 총독부의원 내과에서 일한 조선인 의사다.",
+      "key_excerpt_or_fact": "「有馬博士指導の下に任明宰、池壽明兩氏」",
+      "source_title": "『統計より観たる花柳病』(1923)",
+      "archive_ref": "info:ndljp/pid/934640 · 본문 검색의 그림 차례 144(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/934640/1/145",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "secondary_scholarship",
+      "target_building_ids": [],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_koa_1941_im",
+      "title": "흥아일본건국사(1941) — 한성의사회장 임명재",
+      "date_or_period": "1896～1941",
+      "summary": "1941년에 나온 책의 인물 소개다. 임명재가 1896년 11월 26일에 태어났고 한성의사회 회장이라고 적었다. 한성의사회는 서울에서 병원을 연 조선인 의사들의 단체다.",
+      "key_excerpt_or_fact": "「明治二十九年十一月二十六日に生れ」 / 「漢城醫師會々長」",
+      "source_title": "『興亜日本建国史』 5권(1941)",
+      "archive_ref": "info:ndljp/pid/1120873 · 본문 검색의 그림 차례 613(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1120873/1/614",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "퍼블릭 도메인(일본 국회도서관 인터넷 공개 자료)",
+      "record_id": "p4_nenpo7_1919_1920_staff",
+      "title": "조선총독부의원 제7회 연보 — 1919년과 1920년 말의 직원표",
+      "date_or_period": "1919-12, 1920-12",
+      "summary": "총독부의원이 두 해의 일을 묶어 펴낸 연보의 직원표다. 1919년 말 내과 과장은 모리야스 렌키치다. 임명재는 1919년 말의 표에는 없고 1920년 말의 표에 제1내과 의원으로 처음 나온다. 산부인과의 조선인 의원은 두 해 모두 김달환 한 사람이다.",
+      "key_excerpt_or_fact": "「第一內科 醫員 京城醫學士 任明宰」 / 「京城醫學士 金達煥」 / 「森安連吉」",
+      "source_title": "『朝鮮總督府醫院第七回年報』(1922) 1919년·1920년 말 직원표",
+      "archive_ref": "info:ndljp/pid/1901008",
+      "source_url": "https://dl.ndl.go.jp/pid/1901008/1/9",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "퍼블릭 도메인(일본 국회도서관 인터넷 공개 자료)",
+      "record_id": "p4_nenpo9_1922_staff",
+      "title": "조선총독부의원 제9회 연보 — 1922년 말의 직원표",
+      "date_or_period": "1922-12",
+      "summary": "1922년 말 총독부의원의 직원표다. 임명재는 제2내과 의원으로 자리를 옮겼다. 산부인과는 과장이 구지 나오타로이고, 조선인 의원은 이해에도 김달환 한 사람이다.",
+      "key_excerpt_or_fact": "「京城醫學士 金達煥」 / 「久慈直太郎」",
+      "source_title": "『朝鮮總督府醫院第九囘年報』(1923) 1922년 말 직원표",
+      "archive_ref": "info:ndljp/pid/1881310",
+      "source_url": "https://dl.ndl.go.jp/pid/1881310/1/7",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "일본 국회도서관 인터넷 공개 자료(공개 표시 「裁定」). 이용 조건은 소장처에 확인",
+      "record_id": "p4_ilan_1940_former_staff",
+      "title": "경성의학전문학교 일람 1940년판 — 옛 직원 명단의 임명재와 김달환",
+      "date_or_period": "1925～1931",
+      "summary": "학교를 떠난 직원의 이름과 재직한 날짜를 적은 명단이다. 임명재는 1925년 4월 1일부터 1931년 8월 31일까지 조교수였다. 김달환은 같은 날 조교수가 되어 1925년 7월 20일까지 있었다.",
+      "key_excerpt_or_fact": "「大正十四年四月一日」～「昭和六年八月卅一日」 「醫學博士 任明宰」 / 「大正十四年四月一日」～「大正十四年七月二十日」 (김달환)",
+      "source_title": "『朝鮮總督府京城醫學專門學校一覽』 昭和15年版 165～166쪽 옛 직원 명단",
+      "archive_ref": "info:ndljp/pid/1456663",
+      "source_url": "https://dl.ndl.go.jp/pid/1456663/1/89",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "일본 국회도서관 인터넷 공개 자료(공개 표시 「裁定」). 이용 조건은 소장처에 확인",
+      "record_id": "p4_ilan_1940_graduates_1919",
+      "title": "경성의학전문학교 일람 1940년판 — 1919년 졸업생 명부의 임명재",
+      "date_or_period": "1919",
+      "summary": "졸업생 이름을 해마다 적은 명부다. 1919년 졸업생은 40명이고 임명재가 경기 출신으로 실려 있다. 이름 앞의 「博」은 박사 학위를 받았다는 표시로 보인다.",
+      "key_excerpt_or_fact": "「大正八年卒業生(四十人)」 / 「(博)任明宰京畿」",
+      "source_title": "『朝鮮総督府京城医学専門学校一覧』 昭和15年版 졸업생 명부",
+      "archive_ref": "info:ndljp/pid/1456663 · 본문 검색의 그림 차례 95(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1456663/1/96",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "퍼블릭 도메인(일본 국회도서관 인터넷 공개 자료)",
+      "record_id": "p4_kanpo_19280608_im",
+      "title": "일본 관보 1928년 6월 8일 — 도 기사를 겸한 조교수 임명재",
+      "date_or_period": "1928-06-08",
+      "summary": "경성의학전문학교 조교수 임명재가 도 기사를 겸하게 되었다는 관보 기록이다. 기사는 기술 분야의 일을 맡는 관리다.",
+      "key_excerpt_or_fact": "임명재가 조교수로 있으면서 도 기사를 겸한 것으로 실려 있다.",
+      "source_title": "官報 1928년 6월 8일 서임 및 사령",
+      "archive_ref": "info:ndljp/pid/2956894",
+      "source_url": "https://dl.ndl.go.jp/pid/2956894",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "퍼블릭 도메인(일본 국회도서관 인터넷 공개 자료)",
+      "record_id": "p4_kanpo_1931_im",
+      "title": "일본 관보 1931년 8월과 9월 — 총독부 경무국으로 옮긴 임명재",
+      "date_or_period": "1931-08-31, 09-12",
+      "summary": "임명재가 경성의학전문학교 조교수를 떠나 총독부 기사가 되고 경무국에서 일하라는 명을 받은 기록이다. 그때 위생 행정은 경찰을 맡은 경무국의 일이었다. 기사를 그만둔 날은 확인되지 않았고, 1932년 8월의 신문에는 안국의원 원장으로 나온다.",
+      "key_excerpt_or_fact": "「任朝鮮總督府技師」 / 「朝鮮總督府技師 任明宰 警務局勤務ヲ命ス」",
+      "source_title": "官報 1931년 8월 31일·9월 12일 서임 및 사령",
+      "archive_ref": "info:ndljp/pid/2957881",
+      "source_url": "https://dl.ndl.go.jp/pid/2957881",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        5
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [],
+      "source_institution": "중앙일보",
+      "verification_method": "공개된 전문을 읽음",
+      "rights_and_usage": "중앙일보 누리집 공개 기사 (짧은 구절만 인용)",
+      "record_id": "p4_ja_19731013_im_obituary",
+      "title": "중앙일보 1973년 10월 13일 — 임명재 별세",
+      "date_or_period": "1973-10-12 별세, 10-13 보도",
+      "summary": "대한의학협회장을 지낸 임명재의 부고다. 10월 12일 낮 12시 50분에 숨졌고 일흔여덟이었다. 장례는 종로구 삼청동 집에서 떠나 경기도 시흥군 수암면 장상리의 선영으로 가는 것으로 적혀 있다.",
+      "key_excerpt_or_fact": "「대한의학협회회장 등을 역임한 의학계의 원로 임명재 박사(사진)가 12일 낮12시50분 숙환으로 별세했다. 향년 78세」",
+      "source_title": "중앙일보 1973년 10월 13일 「임명재 박사 별세」",
+      "archive_ref": "중앙일보 기사 1359557",
+      "source_url": "https://www.joongang.co.kr/article/1359557",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "real_figure",
+      "source_tier": "secondary_official",
+      "target_building_ids": [],
+      "source_institution": "한국학중앙연구원",
+      "verification_method": "공개된 전문을 읽음",
+      "rights_and_usage": "공공기관 공개 자료",
+      "record_id": "p4_ansan_im",
+      "title": "디지털안산문화대전 — 안산에 묻힌 의사 임명재",
+      "date_or_period": "1896～1983",
+      "summary": "임명재의 생애를 정리한 향토 사전 항목이다. 본관은 풍천, 호는 우봉이다. 제일고등보통학교와 경성의학전문학교를 졸업하고 모교의 조교수를 지냈으며, 안국동에 안동의원을 열고 한성의사회장을 맡았다. 광복 뒤에는 서울특별시 의사회장과 대한의학협회장을 지냈고, 1961년 11월 한 학회의 창립총회에서 초대 회장이 되었다. 묘는 안산시 상록구 장상동에 있고 묘비는 1983년에 세웠다고 한다.",
+      "key_excerpt_or_fact": "본관 풍천, 호 우봉(又峰). 안국동 안동의원 개업, 한성의사회장, 서울특별시 의사회장, 대한의학협회장. 묘는 안산시 상록구 장상동 138번지.",
+      "source_title": "한국향토문화전자대전 디지털안산문화대전 「임명재」(이지훈 집필)",
+      "archive_ref": "GC02500996",
+      "source_url": "https://www.grandculture.net/ansan/index/GC02500996",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "중앙일보",
+      "verification_method": "공개된 전문을 읽음",
+      "rights_and_usage": "중앙일보 누리집 공개 기사 (짧은 구절만 인용)",
+      "record_id": "p4_ja_19780814_famous_doctors",
+      "title": "김동익 「함춘원 시절 (11)」 — 장안의 명의로 꼽힌 사람들",
+      "date_or_period": "1920～1930년대 (1978-08-14 게재)",
+      "summary": "경성의학전문학교를 나온 김동익이 신문에 이어 쓴 회고의 한 회다. 그 시절 서울에서 이름난 내과 의사로 심호섭, 임명재, 고영순을, 외과 의사로 조한성, 박창훈, 정구충, 백인제를 들었다.",
+      "key_excerpt_or_fact": "「내과하면 심호섭·임명재·고영순씨가, 외과하면 조한성·박창훈·정구충·백인제씨 등이 꼽혔다」",
+      "source_title": "김동익, 「함춘원 시절 (11) 장안의 명의들」, 중앙일보 1978년 8월 14일",
+      "archive_ref": "중앙일보 기사 1489464",
+      "source_url": "https://www.joongang.co.kr/article/1489464",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음",
+      "rights_and_usage": "일본 국회도서관 디지털컬렉션 자료. 이용 조건은 소장처에 확인",
+      "record_id": "p4_iho_1916_sim",
+      "title": "조선휘보 1916년 5월 — 의학전문학교 조교수를 겸한 심호섭",
+      "date_or_period": "1916",
+      "summary": "총독부가 펴낸 잡지의 인사 기록이다. 총독부의원 조수 심호섭이 경성의학전문학교 조교수를 겸하게 되었다. 의학강습소가 의학전문학교로 바뀐 직후의 일이다. 심호섭은 1913년에 의학강습소를 졸업했고, 뒤에 서울대학교 의과대학의 초대 학장이 되었다.",
+      "key_excerpt_or_fact": "「朝鮮總督府醫院助手沈浩燮兼任京城醫學專門學校助敎授」",
+      "source_title": "『朝鮮彙報』 1916년 5월호",
+      "archive_ref": "info:ndljp/pid/1484601 · 본문 검색의 그림 차례 104(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1484601/1/105",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_ikai_19321015_shiga_eulogy",
+      "title": "의해시보 1932년 10월 15일 — 시가 기요시가 도쿄에서 유일준을 추도하다",
+      "date_or_period": "1932-10-12 강연, 10-15 보도",
+      "summary": "경성의학전문학교의 세균학 교수 유일준이 한강에서 숨진 지 두 달 뒤, 도쿄 게이오대학에서 추도회가 열렸다. 이 학교 교장이었던 시가 기요시가 강연했다. 11년 동안 경성에 있으면서 조선 사람의 처지를 이해한다고 여겼지만 조선 사람들이 자기들의 마음을 바로 받아 주었는지는 의문이었고, 유일준은 그 마음을 잘 알아주었다고 말했다. 부고를 듣고 남몰래 눈물을 삼켰다고도 했다. 기자는 목소리와 눈물이 함께 나오는 추억담이었다고 적었다.",
+      "key_excerpt_or_fact": "「私は十一年間京城に在職し私としては朝鮮人の立場を諒解し又朝鮮を知つたと思つて居た然し朝鮮の人は私共の心持を正しく受けて吳れたか疑問として居た」 / 「〓君は私共の心をよく諒解して呉れた〓君は學者で而して純眞なる人であつて、私は君の計を聞いて暗淚に咽んだ次第であります。前途ある三十八歲の學者が斯る不慮の死を遂げたことは誠に遺憾である」 / 「眞に聲淚共に下る態の追憶談」 (〓는 유일준의 성)",
+      "source_title": "『醫海時報』 1991호(1932년 10월 15일) 유일준 추도회 보도",
+      "archive_ref": "info:ndljp/pid/11184576 · 본문 검색의 그림 차례 12(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/11184576/1/13",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_ikai_19321015_yu_career",
+      "title": "의해시보 1932년 10월 15일 — 시가 기요시가 말한 유일준의 길",
+      "date_or_period": "1918～1932",
+      "summary": "시가 기요시가 추도 강연에서 말한 유일준의 약력이다. 1918년 경성의학전문학교를 졸업하고 교토제국대학에서 약 1년 배운 뒤 총독부의원 소아과에서 일했다. 1921년 4월 독일로 유학해 프라이부르크대학에서 세균학을 공부했고 1924년 9월에 돌아왔다. 10월부터 게이오대학 세균학교실에서 고바야시 로쿠조의 지도를 받아 1926년 1월 학위를 받았다. 그해 3월 모교의 강사, 10월 교수가 되었다. 시가는 그를 기억력이 좋고 아는 것이 많으며 공과 사를 엄하게 가리는 사람으로 평했다.",
+      "key_excerpt_or_fact": "「記憶のよい博學の人」 / 「公私の區別を忘るゝことなく極て嚴か」 / 「朝鮮人を指導すべき〓君が突如逝かれたのは朝鮮學界の爲めに惜む可きである」 (〓는 유일준의 성)",
+      "source_title": "『醫海時報』 1991호(1932년 10월 15일) 유일준 추도회 보도",
+      "archive_ref": "info:ndljp/pid/11184576 · 본문 검색의 그림 차례 12(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/11184576/1/13#2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_ikai_19321015_kobayashi_hall",
+      "title": "의해시보 1932년 10월 15일 — 추도회장을 손수 차린 스승 고바야시 로쿠조",
+      "date_or_period": "1932-10-12",
+      "summary": "유일준의 학위 연구를 지도한 게이오대학 세균학 교수 고바야시 로쿠조가 추도회를 준비한 모습이다. 막을 치고 책상을 치우며 손수 식장을 차렸고, 유일준의 학문 업적을 자세히 이야기했다. 식장은 게이오대학 의학부 병리세균학교실 뒤의 동강당이었고 오후 3시 반에 시작했다. 전 조선총독 사이토의 대리를 비롯해 약 300명이 모였다. 조선인 단체 상애회의 부회장 이기동이 보낸 과자도 놓였다.",
+      "key_excerpt_or_fact": "「幕を張るやら机を片付けるやら自ら世話を燒いて」 / 「主として俞博士の學問的功績に就て詳細に述べ」 / 「參會者は約三百名」",
+      "source_title": "『醫海時報』 1991호(1932년 10월 15일) 유일준 추도회 보도",
+      "archive_ref": "info:ndljp/pid/11184576 · 본문 검색의 그림 차례 12(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/11184576/1/13#3",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "real_figure",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_ikai_19251219_yu",
+      "title": "의해시보 1925년 12월 19일 — 학위를 앞둔 유일준의 약력",
+      "date_or_period": "1895～1925",
+      "summary": "유일준이 학위를 받을 무렵에 실린 약력이다. 1895년 2월 경기도 안성에서 태어났고, 1918년 9월 교토제국대학의 선과생이 되었다. 선과생은 과목을 골라 듣는 학생이다. 1921년 10월 독일로 건너가 괴팅겐대학에, 1922년 4월에는 브레슬라우대학에 있었다고 적었다. 시가 기요시는 추도 강연에서 유학한 곳을 프라이부르크대학으로 말해 두 기록의 대학 이름이 다르다.",
+      "key_excerpt_or_fact": "1895년 2월 경기도 안성 출생, 1918년 9월 교토제대 선과, 1921년 10월 독일 유학(괴팅겐대), 1922년 4월 브레슬라우대.",
+      "source_title": "『醫海時報』 1637호(1925년 12월 19일)",
+      "archive_ref": "info:ndljp/pid/11184221 · 본문 검색의 그림 차례 10(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/11184221/1/11",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1932년 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_ms_19320814_yu_iljun",
+      "title": "매일신보 1932년 8월 14일 — 한강에서 숨진 세균학자 유일준",
+      "date_or_period": "1932-08-12 사고, 08-14 보도",
+      "summary": "경성의학전문학교 교수 유일준이 가족과 한강에서 수영하다 숨졌다는 기사다. 오후 6시 20분 무렵 물에서 건졌으나 손을 쓰기에는 이미 늦었다. 서른여덟이었고, 예순에 가까운 어버이와 서른한 살의 부인 홍혜순을 남겼다. 한 해 후배인 안국의원 원장 임명재는, 임상의사가 되지 않고 큰 학자가 되어 조선의 학계를 이끌 사람으로 믿고 공경해 왔다고 기자에게 말했다. 유일준의 사진이 함께 실려 있다.",
+      "key_excerpt_or_fact": "「오후 六시 二十분경에 유씨의 신체를 수상으로 건저냇섯는데 이미 때가 느저서 응급수당을 가하얏스나 아모 효과 업시」 / 「유박사로 말하면 나보담 一년 우인 선배요 가튼 학위를 가지고 잇는 중에도 임상가(臨床家)가 되지 안코 장래에 큰 학자가 되야 우리 조선의 학계를 계획하야 줄 사람으로 밋고 공경하야 나려오든」",
+      "source_title": "每日申報 1932년 8월 14일 2면 「京城醫專敎授 兪日濬博士逝去」",
+      "archive_ref": "CNTS-00094546643",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00094546643",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_nihon_no_ikai_19320827_yu",
+      "title": "일본지의계 1932년 8월 27일 — 한강인도교 아래에서 실종된 유일준",
+      "date_or_period": "1932-08-12～13",
+      "summary": "도쿄에서 나온 의학 잡지가 전한 유일준의 사고 소식이다. 한강인도교 아래에서 헤엄치다 12일 5시 무렵 사라졌고, 여러 곳을 찾은 끝에 13일 아침에야 주검을 찾았다고 적었다. 《매일신보》는 12일 오후 6시 20분 무렵에 건져 냈다고 적어 시각이 다르다.",
+      "key_excerpt_or_fact": "「漢江人道橋下にて游泳中十二日五時頃行方知れずとなつた、百方搜索の結果、十三日朝に至り漸く博士の死體を發見」",
+      "source_title": "『日本之醫界』 1932년 8월 27일",
+      "archive_ref": "info:ndljp/pid/1619518 · 본문 검색의 그림 차례 7(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/1619518/1/8",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_taniguchi_1932_yu_letter",
+      "title": "일본의사신보 1932년 9월 — 숨지기 20일 전 유일준이 보낸 편지",
+      "date_or_period": "1932-07-23 편지, 09-24 게재",
+      "summary": "오사카제국대학의 다니구치 덴지 등이 천연두와 수두의 병원체를 다룬 논문이다. 고 유일준 교수가 자기들의 염색 방법을 써서 천연두 환자의 물집 속에서 작은 알갱이를 염색해 냈다고 7월 23일 편지로 알려 주었다고 적었다. 유일준이 숨지기 20일 전이다.",
+      "key_excerpt_or_fact": "「京城醫學專門學校の故兪日濬〓授は余等の染色方法を使用して、天然痘患者の疱內容に於て…小體を染色された事を本年七月二十三日私信を以て通知して下さつた」",
+      "source_title": "谷口腆二 등, 「天然痘及び水痘病原體の研究に於ける其の後の知見」, 『日本医事新報』 528호(1932년 9월 24일)",
+      "archive_ref": "info:ndljp/pid/3451400 · 본문 검색의 그림 차례 2(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/3451400/1/3",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "real_figure",
+      "source_tier": "secondary_official",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "한국학중앙연구원",
+      "verification_method": "공개된 전문을 읽음",
+      "rights_and_usage": "공공기관 공개 자료",
+      "record_id": "p4_encykorea_yu_iljun",
+      "title": "한국민족문화대백과사전 — 세균학자 유일준",
+      "date_or_period": "1895～1932",
+      "summary": "유일준의 생애를 정리한 사전 항목이다. 교토제국대학 병리학교실과 총독부병원 소아과를 거쳐 독일 프라이부르크대학에서 학위를 받았다고 적었다. 1924년 돌아와 게이오대학에서 연구했고, 1926년 학위를 받고 경성의학전문학교의 미생물학 교수가 되었다. 1927년부터 발진티푸스 연구에 힘을 쏟았다고 했다.",
+      "key_excerpt_or_fact": "「1927년부터는 발진티푸스에 관한 연구에 심혈을 기울여」",
+      "source_title": "한국민족문화대백과사전 「유일준」(송상용 집필, 1995)",
+      "archive_ref": "E0041771",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0041771",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "real_figure",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "동아일보 아카이브",
+      "verification_method": "기사 묶음의 제목과 요약을 읽음(기사 본문은 전부 읽지 못함)",
+      "rights_and_usage": "동아일보 아카이브 열람 자료 (짧은 구절만 인용)",
+      "record_id": "p4_da_yu_iljun_articles",
+      "title": "동아일보의 유일준 기사들 — 「연구만 할 수 있다면 지옥에라도」",
+      "date_or_period": "1928-12-14～1940-06-28",
+      "summary": "동아일보가 유일준을 다룬 기사 네 편을 모은 묶음이다. 1928년 12월에는 부인기자 최의순이 발진티푸스의 병원체를 연구하던 그를 찾아갔고, 1932년 8월에는 한강에서 숨진 소식을 의학계의 큰 손실이라고 전했다. 1935년 1월 1일 신년호는 주시경, 나철 등과 나란히 그를 다시 소개했다. 1940년 6월 기사는 안성의 산골에서 유생 유진영의 외아들로 태어났다고 적었다. 여기에는 묶음에 실린 제목과 요약만 옮겼다.",
+      "key_excerpt_or_fact": "「書齋人 訪問記 (2) 醫學博士 俞日濬氏 『발진지부스』의 病原體 연구에 진력 ―婦人記者 崔義順―」 / 「十二일 오후 六시경 한강에서 그 부인과 령식을 데리고 수영하다가」 / 「傳染病菌과 惡戰苦鬪 硏究室에 지새는 日月 硏究만 할 수 잇다면 地獄에라도 細菌學者·俞日濬氏」 / 「明治廿八年 乙未二月十六日 金光面玉井里 梅南이라는 山峽僻村에서 儒生 兪鎭英氏의 獨子로 出生」",
+      "source_title": "동아일보 1928년 12월 14일 3면, 1932년 8월 14일 2면, 1935년 1월 1일 21면, 1940년 6월 28일 3면",
+      "archive_ref": "동아일보 아카이브 「유일준 세균학자」",
+      "source_url": "https://www.donga.com/archive/newslibrary/interview?cid=4499464",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "중앙일보",
+      "verification_method": "공개된 전문을 읽음",
+      "rights_and_usage": "중앙일보 누리집 공개 기사 (짧은 구절만 인용)",
+      "record_id": "p4_ja_19780826_yu_and_ki",
+      "title": "김동익 「함춘원 시절 (21)」 — 유일준과 제자 기용숙",
+      "date_or_period": "1926～1932 (1978-08-26 게재)",
+      "summary": "경성의학전문학교를 나온 김동익이 모교의 교수 유일준을 돌아본 글이다. 세균학자이던 교장 시가 기요시의 총애와 신임을 받았고, 1926년 교수가 되어 후배들이 우러러보던 사람이었다고 적었다. 1929년에 졸업해 뒤에 서울대학교 의과대학 교수가 되고 콜레라 박사로 이름난 기용숙이 그의 제자라고 했다. 김동익은 유일준이 해수욕을 하다 숨졌다고 적었으나 그때의 신문은 한강이라고 전했다.",
+      "key_excerpt_or_fact": "「세균학의 세계적 대가인 「시가」교장의 총애와 신임을 한몸에 받은 유박사는 26년에 경의전교수로 임명되어 우리 후배들의 선망의 대상이었다」 / 「서울의대 교수였던 기용숙 박사(29년 졸·「콜레라」박사로 유명했었다)가 바로 유박사의 제자다」",
+      "source_title": "김동익, 「함춘원 시절 (21)」, 중앙일보 1978년 8월 26일",
+      "archive_ref": "중앙일보 기사 1490445",
+      "source_url": "https://www.joongang.co.kr/article/1490445",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        4
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_takai_1968_busan",
+      "title": "다카이 도시오 『세계의 소아과 순례』(1968) — 스무 해 만에 옛 교실 사람들을 만나다",
+      "date_or_period": "1966-05 (1968 간행)",
+      "summary": "경성제국대학 소아과교실의 조교수였던 다카이 도시오가 엮은 책이다. 한국 편은 경성제국대학을 나온 서울대학교 소아과 교수 이국주가 썼고, 다카이가 한국 소아과학회의 인상을 덧붙였다. 1966년 5월 부산에서 열린 봄 학회에 초대받아 옛 경성대학 소아과교실과 여러 대학의 소아과 사람들을 만났고, 마음이 따뜻해지는 즐거운 한 주를 보냈다고 적었다.",
+      "key_excerpt_or_fact": "「一昨年5月,韓国の春の小児科学会に御招待をうけ,数多い旧京城大学小児科教室ならびに各大学の小児科関係の方々に迎えられ,誠に心あたたまる楽しい1週間を過ごした」",
+      "source_title": "高井俊夫 편, 『世界の小児科めぐり』(診断と治療社, 1968) 「附記 韓国小児科学会の印象」",
+      "archive_ref": "info:ndljp/pid/2516762 · 본문 검색의 그림 차례 72～73(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2516762/1/73",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kitamura_1964_defeat",
+      "title": "기타무라 세이이치 회고(1964) — 패전 뒤 교실을 그대로 넘기는 일",
+      "date_or_period": "1945-08",
+      "summary": "경성제국대학 피부과 교수 기타무라 세이이치가 패전 소식을 대학 관사에서 들은 뒤의 일을 적었다. 먼저 할 일은 격앙된 조선인 학생과 교실 사람들을 진정시키는 것이었고, 그다음은 기초 교실과 임상 교실을 지금 모습 그대로 미군에 넘겨주는 것이었다고 했다. 조선인 학생들을 「無闇にいきりたつ」로 적은 것은 넘겨주는 쪽에 있던 일본인 교수의 눈으로 본 말이다.",
+      "key_excerpt_or_fact": "「敗戦を京城帝大の官舎に聞いてから苦難の旅路が始ま…先づ無闇にいきりたつ朝鮮人学生や教室員を鎮めることが第一、その次は何んとか基礎教室も臨床教室も現形の儘でアメリカ進駐軍当局に引き渡すこと」",
+      "source_title": "北村精一, 『憶稿雑記』(1964)",
+      "archive_ref": "info:ndljp/pid/2933271 · 본문 검색의 그림 차례 45(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2933271/1/46",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kitamura_1964_wartime_pupils",
+      "title": "기타무라 세이이치 회고(1964) — 전쟁으로 비어 간 피부과 교실",
+      "date_or_period": "1943년 무렵",
+      "summary": "1943년 무렵부터 일본인 교실 사람들이 잇따라 전선으로 갔다. 기타무라는 대학 밖 병원의 자리를 조선인 제자로 채우려 해도 사람이 모자랄 지경이었다고 적었다. 제자들의 이름은 나오지 않는다.",
+      "key_excerpt_or_fact": "「大学以外の病院を鮮人弟子を以て埋めるにも事欠く次第」",
+      "source_title": "北村精一, 『憶稿雑記』(1964)",
+      "archive_ref": "info:ndljp/pid/2933271 · 본문 검색의 그림 차례 120(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2933271/1/121",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_north_west"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_tanaka_1945_aug15",
+      "title": "다나카 마사시 일기 — 1945년 8월 15일, 휴강한 위생학 강의",
+      "date_or_period": "1945-08-15",
+      "summary": "경성제국대학 위생학 조교수 다나카 마사시의 일기다. 그날은 수요일이어서 오후 1시에 위생학 강의가 있었다. 학생이 강의가 있느냐고 물으러 오자 휴강한다고 돌려보냈다. 그러고 나서 이런 때 태연히 강의하는 것이 옳았을지 모른다고 다시 생각했다.",
+      "key_excerpt_or_fact": "「\"講義はありますか\"と聞きにきた」 / 「\"休講にします\"といって学生は帰した」",
+      "source_title": "田中正四, 『痩骨先生紙屑帖』(金剛社, 1961)",
+      "archive_ref": "info:ndljp/pid/2934951 · 본문 검색의 그림 차례 44(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2934951/1/45",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "keijo_med_north_west",
+          "name": "의학부 북서 해부·위생실습동",
+          "center_xz": [
+            162,
+            -326.5
+          ],
+          "ground_y": 42.41,
+          "height": 8.6,
+          "eras": [
+            3,
+            4
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 의학부 북서 해부·위생실습동",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_north_west"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_tanaka_1945_aug16",
+      "title": "다나카 마사시 일기 — 1945년 8월 16일, 목총을 들고 대학을 지킨 학생들",
+      "date_or_period": "1945-08-16",
+      "summary": "광복 이튿날 대학에 간 다나카는 조선 독립 만세와 대학자치위원회를 적은 종이가 곳곳에 붙은 것을 보았다. 곁에는 조선인 학생이 목총을 들고 서 있었고, 조선인 직원들은 맡은 일을 적은 완장을 차고 바쁘게 오갔다. 다나카는 자치위원장이던 친구에게 통행증을 받아 연구실에 들어갔고, 법의학교실 김 씨의 도움을 받아 짐을 꾸렸다. 며칠 뒤에는 책임을 모두 넘기겠다고 했다가 다시 찾으려 하는 일본인 교수들을 못마땅하게 적었다.",
+      "key_excerpt_or_fact": "「朝鮮独立万歳とか大学自治委員会とか書きなぐった紙を貼りまわし、その側に朝鮮人の学生が木銃をもって立ち、朝鮮人職員がいろんな役目をかいた腕章をまき、忙しそうに行ったり来たりしている」 / 「一度は腰を抜かして朝鮮人職員にすべての責任を譲り渡し円満な接収などといっておきながら、又何とか理屈をつけて取りもどそうとする」",
+      "source_title": "田中正四, 『痩骨先生紙屑帖』(金剛社, 1961)",
+      "archive_ref": "info:ndljp/pid/2934951 · 본문 검색의 그림 차례 44～46(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2934951/1/46",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "keijo_med_north_west",
+          "name": "의학부 북서 해부·위생실습동",
+          "center_xz": [
+            162,
+            -326.5
+          ],
+          "ground_y": 42.41,
+          "height": 8.6,
+          "eras": [
+            3,
+            4
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 의학부 북서 해부·위생실습동",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "keijo_med_north_west"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_tanaka_1945_handover",
+      "title": "다나카 마사시 일기 — 일본어 인사 한마디로 끝난 의학부 인계",
+      "date_or_period": "1945-09-29～가을",
+      "summary": "1945년 9월 29일 일기에는 새 의학부장이 윤일선으로 정해졌고, 자기가 맡던 위생학 강좌는 전 강사 최 씨가 맡을 것 같다고 적혀 있다. 뒤에 다나카는 교실을 넘기러 대학에 나갔다. 새 교수가 된 최 씨는 교실의 쓸 만한 물건이 모두 없어졌다고 불평했다. 조선인 교수들은 조선어와 일본어, 영어, 독일어를 섞어 이야기했고, 일본인 전 교수들은 돌아갈 배편을 걱정했다. 오래 기다린 끝에 윤일선이 전 의학부장 우에다와 함께 나와 고개를 숙였다. 잘 부탁한다는 일본어 인사가 오가고 인계는 싱겁게 끝났다.",
+      "key_excerpt_or_fact": "「京城大学の医学部長は京都帝大出身でセブランス医専の病理の教授をしている尹日善氏ときまった。自分のやっている衛生学の講座は前講師の崔義盈氏がなるらしい」 / 「衛生学の教授になった崔氏と会って話をする。教室の目ぼしいものは皆なくなっていると大いにこぼす」 / 「新医学部長の尹日善氏が上田前医学部長と一緒に出て来て頭を下げて、どちらからともなく\"よろしくお願いします\"などと日本語でいってあっけなく終わってしまった」",
+      "source_title": "田中正四, 『痩骨先生紙屑帖』(金剛社, 1961)",
+      "archive_ref": "info:ndljp/pid/2934951 · 본문 검색의 그림 차례 55, 59(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2934951/1/56",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "keijo_med_north_west",
+          "name": "의학부 북서 해부·위생실습동",
+          "center_xz": [
+            162,
+            -326.5
+          ],
+          "ground_y": 42.41,
+          "height": 8.6,
+          "eras": [
+            3,
+            4
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 의학부 북서 해부·위생실습동",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_tanaka_1945_relief_hospital",
+      "title": "다나카 마사시 일기 — 귀환자 병원의 원장 기타무라와 서무과장 다나카",
+      "date_or_period": "1945년 가을",
+      "summary": "일본으로 돌아가는 사람들을 치료할 병원을 세우던 때의 일기다. 이마무라 유타카 교수가 대표로 「元気者の北村教授」를 세우자고 해, 피부과 교수 기타무라 세이이치가 원장, 다나카가 서무과장이 되었다. 병원 이름은 「罹災民救済病院」으로 정했다. 병원으로 쓰려던 건물은 이미 다른 단체가 차지했고, 다나카는 기타무라의 가방을 들고 여러 곳을 돌았으나 모두 허사였다.",
+      "key_excerpt_or_fact": "「元気者の北村教授」 / 「罹災民救済病院」 / 「北村院長の鞄持をして廻わるが何れも駄目」",
+      "source_title": "田中正四, 『痩骨先生紙屑帖』(金剛社, 1961)",
+      "archive_ref": "info:ndljp/pid/2934951 · 본문 검색의 그림 차례 54～55(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/2934951/1/55",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_main",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_mru_1980_aug17",
+      "title": "귀환 의료의 기록(1980) — 조선어 구령을 들은 의학부 4학년",
+      "date_or_period": "1945-08-17",
+      "summary": "일본인의 귀환을 도운 의료진의 기록이다. 1945년 8월 17일 대학 정문에 태극기가 걸렸다고 적었다. 의학부 4학년이던 일본인 학생 요코미조는 국민학교 아이들의 체조를 보다가 하나, 둘, 셋, 넷 하는 구령이 조선어인 것을 듣고 일본이 졌다는 것을 실감했다고 썼다.",
+      "key_excerpt_or_fact": "「一・二・三・四の号令が朝鮮語であることを耳にしたとき、やはり日本は的けたんだ」",
+      "source_title": "『ある戦後史の序章 : MRU引揚医療の記録』(1980)",
+      "archive_ref": "info:ndljp/pid/12289048 · 본문 검색의 그림 차례 8～10(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/12289048/1/9",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_main",
+          "name": "의과대학행정관 (1926 경성제대 의학부 본관)",
+          "center_xz": [
+            216.22,
+            -234.78
+          ],
+          "ground_y": 42.38,
+          "height": 14.09,
+          "eras": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "의과대학행정관 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "literature_essay",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_physio_1920"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "본문 검색으로 읽은 발췌 (쪽 그림은 도서관 안에서만 열람)",
+      "record_id": "p4_kondo_1964_otsuka",
+      "title": "곤도 요시미 『청춘의 비』(1964) — 조선인 학생들을 가르치며 개구리를 실험한 교수",
+      "date_or_period": "전쟁 때로 보임 (1964 간행)",
+      "summary": "일본의 시인 곤도 요시미가 경성에서 만난 경성의학전문학교 생리학 교수 오쓰카를 그린 글이다. 오쓰카는 일본의 짧은 정형시인 단카를 짓는 사람이기도 했다. 곤도는 그가 옆방의 조선인 학생들을 지도하면서 자기들은 모르는 개구리의 생리학 실험을 이어 갔을 것이라고 적었다. 소집 영장을 받은 젊은 조교수에게 참으로 난처한 일이라고 말하는 장면도 나온다. 오쓰카 본인의 글이 아니라 곁에서 본 사람의 글이다.",
+      "key_excerpt_or_fact": "「隣室の朝鮮人の学生らを指導しながら、彼は私たちの知らない「蛙」の生理学の実験をつづけていたのかもしれない」 / 「迷惑なはなしですよねえ、本当に」",
+      "source_title": "近藤芳美, 『青春の碑』(초판 1964, 筑摩書房판 1979)",
+      "archive_ref": "info:ndljp/pid/12462726 · 본문 검색의 그림 차례 135～179(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/12462726/1/136",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_physio_1920",
+          "name": "경성의학전문학교 생리학교실 (生理學敎室)",
+          "center_xz": [
+            256.94,
+            139.23
+          ],
+          "ground_y": 40.46,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 생리학교실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1951_pyongyang",
+      "title": "사토 고조 「朝鮮医育史」(1951) — 평양에서 한번 가르쳐 본 일",
+      "date_or_period": "1907년 가을",
+      "summary": "평양 동인의원 원장으로 온 사토 고조가 의학교육에 발을 들인 계기를 적은 대목이다. 부임한 해 가을 병원에 딸린 의학교에서 잠깐 가르쳐 보니 학생들이 열심히 공부하고 잘 익혔다. 거기에 끌려 그만 진심으로 하게 되었다고 했다. 사토는 뒤에 총독부의원의 의학교육을 맡았고 1945년까지 조선에서 의학을 가르쳤다.",
+      "key_excerpt_or_fact": "「私は赴任の年の秋十月頃に何かの機会に一寸教へて見たところ生徒はなか〳〵よく勉強もするし又よく覚へ込むので、これにひかされつい本氣になつてやるやうになつた」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 1호(1951년 5월)",
+      "archive_ref": "info:ndljp/pid/13778088 · 본문 검색의 그림 차례 150(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778088/1/151",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1,
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1951_interpreters_end",
+      "title": "사토 고조 「朝鮮医育史」(1951) — 통역 수업을 끝내고 태워 버린 교재",
+      "date_or_period": "1910년 무렵",
+      "summary": "대한의원 부속 의학교에서는 일본인 교수가 통역을 두고 조선어로 가르쳤고, 조선어로 옮긴 등사물을 학생들에게 나누어 주었다. 사토가 학교를 넘겨받을 때 그 등사물은 모두 태워 버려 남아 있지 않았고, 조선어로 쓴 해부학책 몇 부만 있었다. 총독부의원의 첫 원장 후지타 쓰구아키는 수업을 일본어로 바꾸었다. 사토는 학생들의 배우려는 마음이 커서 강의 때마다 질문을 많이 받았다고 적었다.",
+      "key_excerpt_or_fact": "「日本人教授は通訳を介し朝鮮語で教へて居つた」 / 「これ等の刷りものは影も形も見られず皆燒いてしまつたといふ。たゞ朝鮮語で書いた解剖学の書物が印刷に附し製本せられたものが数部あつた」 / 「医学徒はなか〳〵〓心のもので、私も講義の度によく質問を受けたものであつた」 (〓는 읽히지 않은 글자)",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 2호(1951년 10월)",
+      "archive_ref": "info:ndljp/pid/13778083 · 본문 검색의 그림 차례 100(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778083/1/101",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1951_four_years",
+      "title": "사토 고조 「朝鮮医育史」(1951) — 2년 반이면 된다는 원장, 4년을 주장한 사토",
+      "date_or_period": "1910년 무렵",
+      "summary": "의학강습소의 수업 연한을 정하던 때의 이야기다. 원장 후지타 쓰구아키는 조선 사람들의 수준이 아직 낮으니 의학교육도 길어야 2년 반이나 3년으로 끝나게 생각해 보라고 했다. 사토는 평양에서 가르친 경험으로 3년으로도 의학 전체를 가르칠 수 없다며 4년제를 주장했고, 강습소는 4년제가 되었다. 원장의 말은 조선인을 낮추어 본 당시 관리의 시각을 그대로 담고 있다.",
+      "key_excerpt_or_fact": "「朝鮮の民度は未だ至つて低いから医学教育も精々二年半か三年位ですむやうに考へて見てくれぬか」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 2호(1951년 10월)",
+      "archive_ref": "info:ndljp/pid/13778083 · 본문 검색의 그림 차례 100(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778083/1/101#2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1951_square_caps",
+      "title": "사토 고조 「朝鮮医育史」(1951) — 각모를 빼앗긴 학생들의 휴학",
+      "date_or_period": "1910～1914년 무렵",
+      "summary": "각모는 네모난 윗판이 달린 대학생의 모자다. 데라우치 총독이 차 안에서 각모를 쓴 학생을 보고 건방지다며 둥근 모자로 바꾸게 하라고 했다. 원장 후지타가 모든 학생에게 이를 전하자 학생들은 진정서를 제출하고 수업을 쉬었다. 종로경찰서장이 나선 끝에 처벌받은 사람 없이 수습되었고 모자는 모두 둥근 모자가 되었다. 졸업생 양진홍도 각모를 둘러싼 동맹휴학을 적었는데, 해는 1916년, 교장은 하가로 되어 있다.",
+      "key_excerpt_or_fact": "「まだ角帽とは生意気の次第だ。早速丸帽に改むるやう注意せよ」 / 「医学徒は突然のことで頗る不満であり陳情書を藤田院長に出すやら学課を休むやら大騒ぎであつた」 / 「終に鐘路の警察署長が出馬して口を出しどうやら一名の処罰者も出さずに事件は治まり全部丸帽となつた」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 2호(1951년 10월) 「角帽から丸帽へ」",
+      "archive_ref": "info:ndljp/pid/13778083 · 본문 검색의 그림 차례 103(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778083/1/104",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "charity_ward_sw_1916",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1951_yurinhoe",
+      "title": "사토 고조 「朝鮮医育史」(1951) — 학생들이 만든 동창회 유린회",
+      "date_or_period": "1911～1914년 무렵",
+      "summary": "의학강습소에서 조선인 졸업생이 해마다 나오자 재학생들이 모두 의논해 동창회를 만들기로 했다. 회칙을 비롯한 일은 사토에게 맡겨 그가 썼다. 원장 후지타는 덕이 있으면 외롭지 않고 반드시 이웃이 있다는 『논어』의 구절에서 따 유린회라는 이름을 지었다.",
+      "key_excerpt_or_fact": "「在学生全員の相談で同窓会を創設するのがよいと衆議一決した。会則の制定其他は一切私に任せ私が筆を執つた」 / 「徳不孤必有隣」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 2호(1951년 10월)",
+      "archive_ref": "info:ndljp/pid/13778083 · 본문 검색의 그림 차례 106(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778083/1/107",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "charity_ward_sw_1916",
+          "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "center_xz": [
+            -124.47,
+            83.87
+          ],
+          "ground_y": 44.81,
+          "height": 12.9,
+          "eras": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 부속의학교 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1952_yu_iljun",
+      "title": "사토 고조 「朝鮮医育史」(1952) — 교수 유일준과 배웅하러 온 아버지",
+      "date_or_period": "1926～1945",
+      "summary": "사토는 시가 기요시와, 의학자로 자라는 조선인에게는 적어도 의학전문학교 교수 자리를 주어야 한다고 이야기한 적이 있다고 적었다. 유일준은 사람됨이 든든하고 제 돈으로 독일에 유학했으나 한강에서 수영하다 갑자기 숨졌다. 그의 아버지는 때때로 사토를 찾아왔고, 패전 뒤 사토가 일본으로 돌아가기 전에 일부러 배웅하러 왔다. 유일준의 맏딸은 경성여자의학전문학교를 나와 의사가 되었다고 했다.",
+      "key_excerpt_or_fact": "「志賀博士と私とは朝鮮人で、医学者として芽生えて居るものは少くとも医専教授の席を与ふべきであると話し合つた事があつた」 / 「人物もしつかりして私費で独逸に留学して居り…不幸にして漢江の水泳で急死した」 / 「父は時々私を訪ねてくれたが、終戦引揚の前に態々送別にやつて来たといふ律義者であつた。兪の長女は京城女子医専を卒業し医者となつて居る」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 3호(1952년 5월) 「朝鮮人の医専教授」",
+      "archive_ref": "info:ndljp/pid/13778085 · 본문 검색의 그림 차례 93(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778085/1/94",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old",
+        "daehan_main"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1952_paik_inje",
+      "title": "사토 고조 「朝鮮医育史」(1952) — 시가 기요시가 기른 외과 의사 백인제",
+      "date_or_period": "1919～1941년 무렵",
+      "summary": "백인제는 학생 때 3·1운동에 나섰다가 붙잡혔고, 풀려나 1921년 경성의학전문학교를 졸업했다. 원장이자 교장이던 시가 기요시는 그에게 도쿄와 만주를 돌아보게 하며 애썼다. 시가는 뒷날 사토에게 조선에서 한 일이 하나 있다면 백인제를 한 사람 몫으로 길러 준 것이고, 그것이 위안이라고 말했다. 사토는 백인제의 수술 솜씨가 이름나 수술은 백이라 할 정도였고 환자는 거의 일본인이었다고 적었다.",
+      "key_excerpt_or_fact": "「白は平安北道の出身で頭脳もよかつたが、学徒時代に万歳騒動に引つかゝり、幸に放釈になり大正十年京城医専を卒業した」 / 「志賀博士は其後私に自分も朝鮮でたつた一つ仕事をしたが、それは白を一人前に育てゝやつた事である。それが私のせめてもの慰めであると述懐された」 / 「白教授の手術は手に入つたものであるとの評判で、先づ手術は白といつたやうに患者は殆ど日本人であつた」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 3호(1952년 5월) 「朝鮮人の医専教授」",
+      "archive_ref": "info:ndljp/pid/13778085 · 본문 검색의 그림 차례 93(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778085/1/94#2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실 · 대한의원 본관",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1952_womens_college",
+      "title": "사토 고조 「朝鮮医育史」(1952) — 조선 사람의 돈으로 세운 여자의학전문학교",
+      "date_or_period": "1937～1938",
+      "summary": "사업가 김종익의 유언과 부인 박춘자의 부탁으로 경성여자의학전문학교의 설립을 맡은 일을 적은 대목이다. 사토는 조선 사람의 돈으로 이루어진 학교이니 될 수 있으면 교장은 물론 교수와 조교수, 사무원까지 모두 조선 사람에게 맡겨 보면 어떨까 생각했다고 적었다. 김탁원이 기르던 여자 의학도 십여 명은 조건 없이 1학년에 편입시켰다고 했다. 1938년 5월의 《동아일보》는 편입이 이루어지지 못했다고 적어 두 기록이 다르다.",
+      "key_excerpt_or_fact": "「朝鮮人の資金で出来上つた学校だから出来得れば校長は固より教授助教授事務員全部朝鮮人にやらして見てはどうかと考へた」 / 「無条件で第一学年に編入してやつた」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 3호(1952년 5월)",
+      "archive_ref": "info:ndljp/pid/13778085 · 본문 검색의 그림 차례 94～95(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778085/1/95",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_sato_1952_students_1926",
+      "title": "사토 고조 「朝鮮医育史」(1952) — 학교의 앞날을 걱정한 학생들에게 한 약속",
+      "date_or_period": "1926",
+      "summary": "1926년 경성제국대학 의학부가 문을 열자 경성의학전문학교의 교수와 잡지가 그쪽으로 옮겨 갔다. 학생들은 대회를 거듭 열었고 대표가 사토를 찾아왔다. 사토는 몸을 걸고 반드시 해결하도록 애쓸 테니 안심하고 공부하라고 말했다. 찾아온 대표는 일본인 학생이었다.",
+      "key_excerpt_or_fact": "「一身を賭して必ず之を解決するやう努力するから、全学徒は安心して勉強するやうに」",
+      "source_title": "佐藤剛蔵, 「朝鮮医育史」, 『朝鮮学報』 3호(1952년 5월)",
+      "archive_ref": "info:ndljp/pid/13778085 · 본문 검색의 그림 차례 88(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/13778085/1/89",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2,
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kim_hyeongik_1935_sato",
+      "title": "김형익 「今は昔」(1935) — 졸업생이 본 교장 사토 고조",
+      "date_or_period": "1916～1935",
+      "summary": "1918년에 경성의학전문학교를 졸업한 김형익이 사토 고조의 근속 25년에 맞추어 동창회지에 쓴 글이다. 사토를 자애롭고 고상한 인격자라고 적고, 3·1운동에 걸린 학생들을 모두 복교시켰으며 동맹휴학을 이끈 학생도 가장 가벼운 처분으로 끝냈다고 했다. 자기가 각모 동맹휴학에서 화를 면한 것도 사토의 온정 덕분일 것이라고 했다. 같은 글에서 학교를 대학으로 올리지 않은 데에는 불만을 밝혔다.",
+      "key_excerpt_or_fact": "「一言にし言へば「慈愛深き崇高なる人格者」なり」 / 「大正八年萬歳事件に連坐した多くの上海組學生も西大門組學生も悉く復校せしめ、又回数に至るストラキ事件の首脳者も總て最低處分を下し、一人も犠牲者を出さず」 / 「吾曹は抑も京城醫専を大學に昇格せしめなかった事に對して不満を以て居る」",
+      "source_title": "金衡翼, 「今は昔」, 『有隣』 100호(1935년 7월) — 『馬頭ヶ丘』(昭十二会, 1990)에 옮겨 실린 글",
+      "archive_ref": "info:ndljp/pid/14301141 · 본문 검색의 그림 차례 329～334(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14301141/1/330",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        3
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_kim_hyeongik_1935_shiga",
+      "title": "김형익 「今は昔」(1935) — 조선인도 박사가 될 수 있다는 희망",
+      "date_or_period": "1920～1935",
+      "summary": "졸업생 김형익이 시가 기요시를 돌아본 대목이다. 조선인도 공부하면 박사가 될 수 있다는 희망을 품게 이끈 것은 누가 뭐라 해도 시가 교장의 사라지지 않을 공이라고 적었다. 학위를 받은 사람으로 윤치형, 유일준, 박창훈, 심호섭, 임명재, 오원석, 윤일선을 들었다.",
+      "key_excerpt_or_fact": "「朝鮮人も勉強せば博士にもなり得ると言ふ種の謎の如き希望を懐かしむる様に導いたのは、何くと言ふても志賀校長の不滅の功績であらう」",
+      "source_title": "金衡翼, 「今は昔」, 『有隣』 100호(1935년 7월) — 『馬頭ヶ丘』(昭十二会, 1990)에 옮겨 실린 글",
+      "archive_ref": "info:ndljp/pid/14301141 · 본문 검색의 그림 차례 331(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14301141/1/332",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        2
+      ],
+      "reality_type": "real",
+      "source_check": "있음(일부 확인 못 함)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_record",
+      "target_building_ids": [
+        "keijo_med_1916_old"
+      ],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "일본 국회도서관 본문 검색에 나온 문장을 읽음(전문은 공개되지 않음)",
+      "rights_and_usage": "일본 국회도서관 송신 서비스 자료(전문은 등록 이용자만 열람)",
+      "record_id": "p4_yang_jinhong_cap_strike",
+      "title": "양진홍 「각모 스트라이크를 회상한다」 — 학생이 적은 1주일의 동맹휴학",
+      "date_or_period": "1916년 여름",
+      "summary": "1918년 졸업생 양진홍이 학생 쪽에서 적은 각모 사건이다. 1916년 여름 2학년과 3학년 학생들이 각모를 쓰게 해 달라고 교장 하가 에이지로에게 청했다가 거절되자 1주일 동안 동맹휴학을 했다. 사토 고조와 말투가 독특한 구지 나오타로의 훈계를 여러 번 들었으나 학생들은 더 굳어졌다. 주동자로 지목된 18명이 종로경찰서에 끌려갔고, 이배식과 김형익, 글쓴이가 과격파로 꼽혔다. 서장이 세 시간 동안 타이른 끝에 학생들은 모자를 쓰지 않고 학교에 다니게 되었다.",
+      "key_excerpt_or_fact": "「同盟休學を一週間も續けた。其間佐藤先生や固有音調を有せる久慈教授の訓戒を受ける事数回なりしも、學生側は愈々堅固となつた」 / 「過激派」",
+      "source_title": "梁珍鴻, 「角帽ストライキを回想す」 — 『馬頭ヶ丘』(昭十二会, 1990)에 실린 글",
+      "archive_ref": "info:ndljp/pid/14301141 · 본문 검색의 그림 차례 334(0부터 셈)",
+      "source_url": "https://dl.ndl.go.jp/pid/14301141/1/335",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "keijo_med_1916_old",
+          "name": "경성의학전문학교 의화학·약물 실습실 (醫化學藥物實習室)",
+          "center_xz": [
+            192.71,
+            140.7
+          ],
+          "ground_y": 42.17,
+          "height": 9.2,
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "spatial_anchor": "경성의학전문학교 의화학·약물 실습실",
+      "anchor_precision": "campus_zone",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "en",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [],
+      "source_institution": "국사편찬위원회 한국사데이터베이스",
+      "verification_method": "데이터베이스가 옮긴 전문 글자를 읽음",
+      "rights_and_usage": "국사편찬위원회 공개 자료 (이용 조건은 소장처에 확인)",
+      "record_id": "p4_jh_19090202_casati_rheumatism",
+      "title": "카사티의 편지 1909년 2월 2일 — 류머티즘으로 찾아가지 못한다는 말",
+      "date_or_period": "1909-02-02",
+      "summary": "이탈리아 영사 카사티가 통감부 외무부장 나베시마에게 보낸 영문 편지다. 평안북도 후창 광산의 특허 일을 다룬 문서에 붙어 있다. 카사티는 심한 류머티즘 때문에 찾아가지 못한다고 적었다. 대한의원에 입원하기 아홉 달 반 전의 일이고, 이 병과 11월의 병이 같은지를 적은 기록은 없다.",
+      "key_excerpt_or_fact": "「A dad attack of rheumatism prevents me to call upon you.」 (dad는 bad를 잘못 옮긴 글자로 보임)",
+      "source_title": "통감부문서 「伊太利鑛山特許ノ件」에 붙은 편지, 1909년 2월 2일",
+      "archive_ref": "jh_095_0050_0030",
+      "source_url": "https://db.history.go.kr/id/jh_095_0050_0030",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [],
+      "source_institution": "후버연구소 일본어 신문 디지털 컬렉션 (Hoji Shinbun)",
+      "verification_method": "기사 앞부분은 신문 원본 면의 그림에서, 뒷부분은 공개된 기사 글자에서 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 후버연구소 공개)",
+      "record_id": "p4_cs_19091110_italy_birthday",
+      "title": "조선신문 1909년 11월 10일 — 병으로 축하를 받지 못한 이탈리아 총영사",
+      "date_or_period": "1909-11-10",
+      "summary": "이튿날인 11월 11일은 이탈리아 국왕의 생일이었다. 서울의 이탈리아 총영사 카사티가 병으로 집에 들어앉아 있어, 일본과 한국 쪽, 각국 영사의 축하를 받지 않기로 했다는 기사다. 이때는 아직 병원에 들어가지 않았던 것으로 보인다. 기사는 국왕을 황제로 적었다.",
+      "key_excerpt_or_fact": "「明十一日は伊太利皇帝陛下の御誕辰に相當せるが京城駐在同國總領事は病氣引籠中なるを以て日韓及列國領事の祝賀は止むを得ず辭退する都合なる由」",
+      "source_title": "朝鮮新聞 1909년 11월 10일 2면 「伊國皇帝誕辰日」",
+      "archive_ref": "css19091110-01.1.2",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19091110-01.1.2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "후버연구소 일본어 신문 디지털 컬렉션 (Hoji Shinbun)",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 후버연구소 공개)",
+      "record_id": "p4_cs_19091120_casati_admitted",
+      "title": "조선신문 1909년 11월 20일 — 11월 17일 대한의원에 입원한 카사티",
+      "date_or_period": "1909-11-17 입원, 11-20 보도",
+      "summary": "서울의 이탈리아 총영사 카사티가 병으로 11월 17일 대한의원에 입원했다는 기사다. 입원한 날을 적은 기사이고, 《대한매일신보》의 11월 27일 기사보다 이레 먼저 나왔다. 병 이름은 자세히 알 수 없다고 적었다. 신문은 병원 이름을 「大韓病院」, 카사티의 이름을 「ガサッ」로 적었다.",
+      "key_excerpt_or_fact": "「京城駐劄伊太利總領事ガサッ氏は病氣（病名未詳）の爲め去る十七日大韓病院に入院したり」",
+      "source_title": "朝鮮新聞 1909년 11월 20일 2면 「伊國領事入院」",
+      "archive_ref": "css19091120-01.1.2",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19091120-01.1.2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "후버연구소 일본어 신문 디지털 컬렉션 (Hoji Shinbun)",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 후버연구소 공개)",
+      "record_id": "p4_cs_19091212_casati_death",
+      "title": "조선신문 1909년 12월 12일 — 카사티의 병상을 지킨 자녀와 통감의 문병",
+      "date_or_period": "1909-12-11 별세, 12-12 보도",
+      "summary": "이탈리아 영사 카사티가 대한의원에서 무거운 병을 치료받다가 12월 11일 오전 2시 반에 숨졌다는 기사다. 그 전에 위독하다는 말을 들은 통감이 외무부장 대리 고마쓰를 병원에 보내 문병했다. 병상에서는 안동현 세관에서 일하던 맏아들과 두 딸이 간호하고 있었다. 자녀들은 나을 가망이 없다며 슬퍼했고, 영사관에 공무를 정리할 직원이 없으니 도쿄의 이탈리아 대사에게 알려 달라고 부탁했다. 고마쓰는 통감이 할 수 있는 일은 힘껏 돕겠다고 답하고 돌아갔다.",
+      "key_excerpt_or_fact": "「先頃來重患に罹り大韓病院に入院治療中の處藥石効なく遂に十一日午前二時半を以て」 / 「病床には安東縣稅關に在勤せる同領事の長男及長女次女寄て看護に勉めつゝあるも到底回復の望なしとて悲嘆し居り」",
+      "source_title": "朝鮮新聞 1909년 12월 12일 2면 「伊太利領事長逝」",
+      "archive_ref": "css19091212-01.1.2",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19091212-01.1.2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "EN",
+      "original_language": "it",
+      "category": "historical_story",
+      "source_tier": "secondary_scholarship",
+      "target_building_ids": [],
+      "source_institution": "Sapienza Università Editrice (로마 사피엔차대학 출판부)",
+      "verification_method": "공개된 원문의 해당 쪽을 읽음",
+      "rights_and_usage": "CC BY-NC-ND 3.0 IT",
+      "record_id": "p4_denicola_2024_casati_typhoid",
+      "title": "주세피나 데 니콜라(2024) — 카사티의 사인을 장티푸스로 적은 각주",
+      "date_or_period": "2024 (1909년을 다룸)",
+      "summary": "이탈리아의 외교관이자 중국학자인 줄리아노 베르투촐리를 다룬 학술대회 책의 각주다. 첫 이탈리아 영사 프란체세티와 카사티가 콜레라가 아니라 장티푸스로 각각 1902년과 1909년에 숨졌다고 적었다. 각주에 근거가 되는 자료를 밝히지 않았고, 1909년의 신문과 문서 가운데 장티푸스를 적은 것은 찾지 못했다.",
+      "key_excerpt_or_fact": "「si ammalarono e morirono rispettivamente nel 1902 e nel 1909 di febbre tifoide e non di colera」",
+      "source_title": "Giuseppina De Nicola, 「Giuliano Bertuccioli e la Corea: gli anni ’69–’71」, 『Giuliano Bertuccioli diplomatico e sinologo』(Sapienza Università Editrice, 2024) 63쪽 각주 27",
+      "archive_ref": "DOI 10.13133/9788893773546",
+      "source_url": "https://doi.org/10.13133/9788893773546",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "후버연구소 일본어 신문 디지털 컬렉션 (Hoji Shinbun)",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 후버연구소 공개)",
+      "record_id": "p4_cs_19091103_boger_pneumonia",
+      "title": "조선신문 1909년 11월 3일 — 폐렴으로 위독한 영국 무관",
+      "date_or_period": "1909-11-03",
+      "summary": "도쿄의 영국대사관 무관 보저 중령이 폐렴으로 대한의원에 입원했고 병세가 좋지 않아 위독하다는 기사다. 영국의 키치너 원수를 맞으러 한국에 온 길이었다. 신문은 경성에 들어온 뒤 갑자기 병이 났다고 적었으나, 영국대사의 편지에는 만주를 여행하다 걸린 것으로 나온다. 이름은 「ポーザー」, 계급은 대좌로 적었다.",
+      "key_excerpt_or_fact": "「過般キ將軍出迎のため渡韓せる東京駐剳英國大使舘附武官陸軍大佐ポーザー氏は入京後俄に肺炎を病み大韓醫院に入院せるが目下の病狀不良にて重態なりといふ」",
+      "source_title": "朝鮮新聞 1909년 11월 3일 2면 「英國武官重態」",
+      "archive_ref": "css19091103-01.1.2",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19091103-01.1.2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "후버연구소 일본어 신문 디지털 컬렉션 (Hoji Shinbun)",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 후버연구소 공개)",
+      "record_id": "p4_cs_19091204_boger_recovered",
+      "title": "조선신문 1909년 12월 4일 — 다 나아 돌아갈 보저 중령",
+      "date_or_period": "1909-12-04",
+      "summary": "키치너 원수 일행의 보저 중령이 병 때문에 일행과 헤어져 대한의원에서 치료를 받아 왔는데, 이미 다 나아 며칠 안에 돌아간다는 기사다. 병원 이름은 「大韓病院」으로 적었다. 병원 청구서를 보면 실제로 퇴원한 날은 12월 15일이다.",
+      "key_excerpt_or_fact": "「キチナー元帥一行のボジヤー中佐は病氣の爲め一行に分れ當地大韓病院に入院治療中なりしが已に全快したるを以て近日內出發歸國の途に就ける」",
+      "source_title": "朝鮮新聞 1909년 12월 4일 2면 「ボジヤー中佐」",
+      "archive_ref": "css19091204-01.1.2",
+      "source_url": "https://hojishinbun.hoover.org/?a=d&d=css19091204-01.1.2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_hs_19091204_boger_recovered",
+      "title": "황성신문 1909년 12월 4일 — 영국 원수를 따라온 보저 중령의 귀국 소식",
+      "date_or_period": "1909-12-04",
+      "summary": "영국 육군 원수 키치너를 따라온 보저 중령이 병 때문에 함께 떠나지 못하고 대한의원에 입원해 치료를 받다가, 다 나아 곧 서울을 떠난다는 기사다. 병 이름은 적지 않았다.",
+      "key_excerpt_or_fact": "「曩者來韓ᄒᆞ얏든 英國陸軍元帥 킷듸너 將軍의 隨員 보쟈 中佐ᄂᆞᆫ 身病으로 因ᄒᆞ야 키 元帥와 仝行치 못ᄒᆞ고 大韓病院에 入院治療ᄒᆞ더니 近日에 全快되여 日間 發京歸國ᄒᆞᆯ 터이라더라」",
+      "source_title": "황성신문 1909년 12월 4일 2면 「英帥隨員歸國」",
+      "archive_ref": "CNTS-00093863600",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093863600",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko_hanja",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_dm_19091204_boger_recovered",
+      "title": "대한매일신보 1909년 12월 4일 — 보저 중령의 완쾌",
+      "date_or_period": "1909-12-04",
+      "summary": "영국 키치너 원수를 따라온 보저 중령이 대한의원에서 치료를 받다가 요사이 병이 나아 며칠 안에 돌아간다는 국한문판 기사다.",
+      "key_excerpt_or_fact": "「英國키치나元帥의 隨員보쟈中佐ᄂᆞᆫ 身病이 有ᄒᆞ야 大韓醫院에셔 治療ᄒᆞ더니 近日 身病이 快差ᄒᆞᆫ 故로 日間 發程歸國ᄒᆞᆫ다더라」",
+      "source_title": "대한매일신보(국한문) 1909년 12월 4일 2면 「中佐完快」",
+      "archive_ref": "CNTS-00093191229",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093191229",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "KR",
+      "original_language": "ko",
+      "category": "newspaper_article",
+      "source_tier": "primary_press",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
+      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
+      "rights_and_usage": "만료저작물 (1909년 신문, 국립중앙도서관 공개)",
+      "record_id": "p4_dmh_19091204_boger_recovered",
+      "title": "한글판 대한매일신보 1909년 12월 4일 — 「신병쾌차」",
+      "date_or_period": "1909-12-04",
+      "summary": "같은 날의 한글판에 실린 보저 중령의 완쾌 소식이다. 영국 키치너 원수 일행의 보저 중령이 대한의원에서 치료를 받다가 나아서 며칠 안에 돌아간다고 했다. 병원 이름을 국한문판은 「大韓醫院」, 한글판은 「대한병원」으로 적었다.",
+      "key_excerpt_or_fact": "「영국 키치나원슈의 일ᄒᆡᆼ즁의 보자즁좌ᄂᆞᆫ 신병으로 대한병원에셔 치료ᄒᆞ더니 근일 신병이 쾌차ᄒᆞ야 일간귀국ᄒᆞᆫ다더라」",
+      "source_title": "대한매일신보(한글) 1909년 12월 4일 3면 「신병쾌차」",
+      "archive_ref": "CNTS-00095722717",
+      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00095722717",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "verification_method": "문서 원본의 그림을 열어 읽음",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (출처·레퍼런스 코드 표기)",
+      "record_id": "p4_jacar_19091107_boger_condition",
+      "title": "육군성 전보 1909년 11월 7일 — 열이 잡힌 보저 중령",
+      "date_or_period": "1909-11-07",
+      "summary": "일본 육군성이 대연습에 나가 있던 야마다 대좌에게 보저 중령의 병세를 알린 전보다. 열과 맥, 잠, 식욕이 모두 좋아졌고, 앞으로 달라진 것이 없으면 따로 알리지 않겠다고 했다. 도쿄에서 와 있던 군의관 야마구치는 이튿날 떠난다고 적었다. 신문이 위독하다고 전한 지 나흘 뒤다.",
+      "key_excerpt_or_fact": "「ボ中佐熱、脈、睡眠、食氣佳良、凡テ輕快ニ就キ今後異變ナクバ報告セズ山口軍醫正明日立ツ」",
+      "source_title": "壹大日記 明治42年12月 「ポージャ中佐大韓病院入院中の表謝の件」 가운데 11월 7일 전보",
+      "archive_ref": "JACAR Ref. C04014573000, 24면",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014573000#p24",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "verification_method": "문서 원본의 그림을 열어 읽음",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (출처·레퍼런스 코드 표기)",
+      "record_id": "p4_jacar_19091126_boger_self_pay",
+      "title": "육군성의 답 1909년 11월 26일과 30일 — 입원비는 본인이 치르게 하라",
+      "date_or_period": "1909-11-26, 11-30",
+      "summary": "보저 중령의 입원비를 누가 치를지 묻는 한국주차군에 육군성이 보낸 답 두 건이다. 한국주차군은 한국에 머물던 일본군이다. 11월 26일 전보는 본인이 치르게 하라고 했다. 11월 30일 비서관 요시다의 편지는 까닭을 들었다. 보저는 나라의 손님인 키치너 원수의 일행이 아니라 영국대사관이 원수를 맞으라고 보낸 사람이어서 육군성이 치를 수 없다는 것이다. 이듬해 1월에는 육군이 접대비로 치러, 이 결정은 뒤집혔다.",
+      "key_excerpt_or_fact": "「ボウジア中佐入院ノ費用ハ本人ヨリ支出セシメラレ度」 / 「仝中佐ハ國賓タル吉元帥一行ノモノニハ無之大使舘ヨリ迎接ノ爲派遣セラレタルモノニ付其入院費用ヲ當省ヨリ支出候訳ニモ不相成」",
+      "source_title": "壹大日記 明治42年12月 「ポージャ中佐大韓病院入院中の表謝の件」 가운데 11월 26일 전보와 11월 30일 편지",
+      "archive_ref": "JACAR Ref. C04014573000, 10면·18면",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014573000#p10",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "source_tier": "primary_official",
+      "target_building_ids": [
+        "daehan_main"
+      ],
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "verification_method": "문서 원본의 그림을 열어 읽음",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (출처·레퍼런스 코드 표기)",
+      "record_id": "p4_jacar_19100106_boger_reception_fund",
+      "title": "한국주차군의 청구 1910년 1월 6일 — 접대비로 처리한 보저의 입원비",
+      "date_or_period": "1910-01-06",
+      "summary": "한국주차군 참모장 아카시 모토지로가 육군차관 이시모토 신로쿠에게 보낸 청구 문서다. 제목은 접대비를 늘려 달라는 것이다. 보저를 키치너 원수를 따라온 사람으로 적고, 입원비와 잡비 469원 41전을 주차군의 접대비로 먼저 치렀으니 미리 알려 준 뜻대로 그만큼 늘려 달라고 했다. 육군성은 11월에 보저가 키치너의 일행이 아니라고 했었다. 생각을 바꾼 까닭은 문서에 나오지 않는다.",
+      "key_excerpt_or_fact": "「接待費増額ノ件」 / 「過般英國キッチ子ル元帥隨員トシテ來京ノボーヂャー中佐ニ係ハル入院料其他雜費…當部接待費ヨリ繰替仕拂致置候條豫テ御內意ノ通右金額增額ノ御取計相成度」",
+      "source_title": "参大日記 明治43年5月～6月 「英国ボーヂャー中佐入院料及雑費送金の件」 가운데 1월 6일 청구",
+      "archive_ref": "JACAR Ref. C07042109800, 2～3면",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C07042109800#p2",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [
+        {
+          "id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "center_xz": [
+            0,
+            0
+          ],
+          "ground_y": 52.25,
+          "height": 14.13,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "spatial_anchor": "대한의원 본관",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "real_figure",
+      "source_tier": "primary_press",
+      "target_building_ids": [],
+      "source_institution": "Internet Archive",
+      "verification_method": "쪽 그림을 열어 읽음",
+      "rights_and_usage": "보호기간 만료 (Internet Archive 공개)",
+      "record_id": "p4_bystander_19070612_boger",
+      "title": "영국 주간지 바이스탠더 1907년 6월 12일 — 도쿄로 떠나는 보저의 사진",
+      "date_or_period": "1907-06-12",
+      "summary": "영국 주간지가 새로 임명된 도쿄 주재 무관 보저를 사진과 함께 소개한 글이다. 군복 차림의 옆얼굴 사진 아래에 이름과 직책이 적혀 있다. 보저는 지난주 주일 영국대사 클로드 맥도널드와 함께 시베리아를 지나는 새 길로 도쿄를 향해 떠났다. 인도 국경의 싸움에 오래 나갔고 보어전쟁 때 남아프리카에서 부대를 지휘했으며, 러일전쟁 때는 일본군을 따라다녔다고 했다. 대사와는 오랜 친구이고, 대사관에서 일하는 것은 처음이라고 적었다.",
+      "key_excerpt_or_fact": "「Colonel Boger. New British Military Attaché in Tokio, whither he is now proceeding in the company of his chief, Sir Claude Macdonald, the Ambassador」 / 「The Colonel and Sir Claude Macdonald are old and tried friends」",
+      "source_title": "The Bystander, 1907년 6월 12일 544쪽 「The Overland Route to Japan」",
+      "archive_ref": "뉴욕 공립도서관 소장본 (Internet Archive bystanderanillu00unkngoog), 사진 Dickinsons",
+      "source_url": "https://archive.org/details/bystanderanillu00unkngoog",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
+      "anchor_precision": "site_wide",
+      "relative_card_path": ""
+    },
+    {
+      "track": "p3_report_basis",
+      "collected_date": "2026-12-25",
+      "era_ids": [
+        1
+      ],
+      "reality_type": "real",
+      "source_check": "있음(직접 읽음)",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "media_visual_audio",
+      "source_tier": "primary_photo",
+      "target_building_ids": [],
+      "source_institution": "일본 국립국회도서관 디지털컬렉션",
+      "verification_method": "사진과 명단의 그림을 열어 읽고 얼굴을 견줌(보저인지는 추정)",
+      "rights_and_usage": "퍼블릭 도메인(일본 국회도서관 인터넷 공개 자료)",
+      "record_id": "p4_ndl_19071114_tochigi_attaches",
+      "title": "특별대연습 사진첩 — 1907년 도치기에 모인 외국 무관들",
+      "date_or_period": "1907-11-14 촬영",
+      "summary": "일본 육군의 특별대연습을 참관한 외국 무관과 접대 위원들이 1907년 11월 14일 도치기에서 찍은 단체 사진이다. 사람마다의 이름은 없다. 참관자 명단의 영국 장교는 두 명으로, 소장 브로드우드와 중령 보저다. 얼굴과 군복을 견주어 가운데 줄에 선 한 사람을 보저로 추정한다. 그림 가운데에서 조금 왼쪽, 위에서 넷째 줄쯤에 있는 콧수염을 기른 사람이다. 이름이 적힌 보저의 사진 두 장과 견주었을 때 마흔아홉 명 가운데 이 사람이 가장 비슷했고, 브로드우드의 사진과는 다른 사람이 가장 비슷했다. 깃을 접은 군복도 보저의 다른 사진과 같다. 사진에 이름이 적혀 있지 않아 확정할 수는 없다.",
+      "key_excerpt_or_fact": "「特別大演習陪觀外國武官及接待委員（十一月十四日栃木ニ於テ撮影）」 / 참관자 명단: 「砲兵 中佐大使館附武官 勳四等旭日章 アールダブルユー、ボージャー」",
+      "source_title": "『特別大演習写真帖 明治四十年』 54번 그림, 명단은 『明治四十年特別大演習茨城県記録』 112번 그림",
+      "archive_ref": "info:ndljp/pid/843751 (명단 info:ndljp/pid/843741)",
+      "source_url": "https://dl.ndl.go.jp/pid/843751/1/54",
+      "wave": "13차",
+      "era_scheme": "viewer8",
+      "resolved_anchors": [],
+      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
       "anchor_precision": "site_wide",
       "relative_card_path": ""
     }

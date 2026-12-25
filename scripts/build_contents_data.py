@@ -203,6 +203,20 @@ def add_image(full, stem, wanted):
     return f"assets/contents/{name}"
 
 
+def people_photo_names():
+    """인물 관계도(viewer/data/people_relations.json)가 사람 사진으로 쓰는 그림의 파일 이름.
+
+    이야기·기록 항목의 그림이 아니어서 아래의 「쓰지 않는 그림 지우기」에 걸린다. 여기서 이름을 모아 지우지 않게 한다.
+    """
+    path = os.path.join(ROOT, "viewer/data/people_relations.json")
+    if not os.path.isfile(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        people = json.load(f).get("people", [])
+    srcs = ((p.get("photo") or {}).get("src", "") for p in people)
+    return {os.path.basename(s) for s in srcs if s.startswith("assets/contents/")}
+
+
 def default_source():
     # 통합 목록 판이 가장 높은 곳을 쓴다: 옆 작업 폴더, T31 보관본, 저장소 안 contents/
     cands = [os.path.join(os.path.dirname(ROOT), "콘텐츠-수집", "contents"),
@@ -301,8 +315,9 @@ def main():
 
     reader_text.finish(problems)
 
+    keep = wanted | people_photo_names()
     for fn in os.listdir(OUT_IMG):
-        if fn.endswith(".jpg") and fn not in wanted:
+        if fn.endswith(".jpg") and fn not in keep:
             os.remove(os.path.join(OUT_IMG, fn))
     for fn in os.listdir(OUT_TXT):
         if fn not in wanted_txt:

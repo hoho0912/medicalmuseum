@@ -96,6 +96,7 @@ const state = {
   drawer: null, // 오른쪽 창: 'detail' | 'map' | 'photo' | 'help' | null
   selectedId: null,
   selectedContentId: null,
+  selectedPersonId: null,
   selectedInscriptionId: null,
   searchQuery: '',
   catFilter: 'all',
@@ -2788,10 +2789,11 @@ function resetInspectorHeader(title = '건물') {
 
 function clearSelection(skipListRender = false) {
   // 이야기·기록이나 표기·인장을 보는 중에 시대를 바꿔 건물이 사라지면 건물 표시만 지우고 읽던 글은 둔다
-  const keepDetail = skipListRender && Boolean(state.selectedContentId || state.selectedInscriptionId);
+  const keepDetail = skipListRender && Boolean(state.selectedContentId || state.selectedPersonId || state.selectedInscriptionId);
   state.selectedId = null;
   if (!keepDetail) {
     state.selectedContentId = null;
+    state.selectedPersonId = null;
     state.selectedInscriptionId = null;
   }
   state.selectedExcavationId = null;
@@ -2823,6 +2825,7 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   }
   state.selectedExcavationId = null;
   state.selectedContentId = null;
+  state.selectedPersonId = null;
   state.selectedInscriptionId = null;
   state.selectedId = bid;
   const item = buildingsSys.meshItems.find((m) => m.b.id === bid);
@@ -2951,10 +2954,12 @@ function goToBuilding(bid) {
 }
 
 // 이야기·기록에 이어진 건물들이 한눈에 들어오게 옮긴다. 건물이 확인된 자료만 그 건물에 테두리를 두른다.
+// 인물 칸도 이 함수로 옮긴다(personId 와 그 사람이 나오는 건물을 넘긴다).
 function focusContent(c) {
   state.selectedExcavationId = null;
   state.selectedInscriptionId = null;
-  state.selectedContentId = c.id;
+  state.selectedContentId = c.personId ? null : c.id;
+  state.selectedPersonId = c.personId || null;
   const linked = c.buildings.map((id) => buildingsData.find((x) => x.id === id)).filter(Boolean);
   const now = linked.filter((b) => isBuildingListedInEra(b));
   const targets = now.length ? now : linked;
@@ -2976,6 +2981,7 @@ function focusContent(c) {
 function focusInscription(item) {
   state.selectedExcavationId = null;
   state.selectedContentId = null;
+  state.selectedPersonId = null;
   state.selectedInscriptionId = item.id;
   const linked = (item.buildings || []).map((id) => buildingsData.find((x) => x.id === id)).filter(Boolean);
   const now = linked.filter((b) => isBuildingListedInEra(b));
@@ -3490,6 +3496,7 @@ function selectExcavationZone(zid, fly = false, keepPhoto = false) {
     highlightBox = null;
   }
   state.selectedContentId = null;
+  state.selectedPersonId = null;
   state.selectedInscriptionId = null;
   state.selectedExcavationId = z.id;
 
@@ -5694,7 +5701,7 @@ function rebuildSceneForExaggeration(mats = currentBuildingMats) {
       buildActivePhotographerBeacon(ap);
     }
   }
-  if (state.selectedContentId || state.selectedInscriptionId) syncHighlightBox();
+  if (state.selectedContentId || state.selectedPersonId || state.selectedInscriptionId) syncHighlightBox();
   else if (state.selectedId) selectBuilding(state.selectedId, false, true, true);
 }
 

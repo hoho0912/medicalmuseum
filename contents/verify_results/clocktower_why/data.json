@@ -1,0 +1,105 @@
+{
+  "target_count": 10,
+  "items": [
+    {
+      "record_id": "why_jeon2007_public_clock",
+      "claim_type": "why_built",
+      "source_file": "kh03",
+      "source_url": "https://www.koreanhistory.org/archive/view/3586",
+      "source_title": "[서울이야기] 시계탑(03)",
+      "source_institution": "한국역사연구회",
+      "date_or_period": "2007-03-27",
+      "key_excerpt_or_fact": "사람의 행동을 직접적이고도 강력하게 규제하는 공공시계는 1908년 대한의원 본관이 완공되었을 때 비로소 출현했다."
+    },
+    {
+      "record_id": "why_jeon2007_medical_time",
+      "claim_type": "why_built",
+      "source_file": "kh02",
+      "source_url": "https://www.koreanhistory.org/archive/view/3587",
+      "source_title": "[서울이야기] 시계탑(02)",
+      "source_institution": "한국역사연구회",
+      "date_or_period": "2007-02-27",
+      "key_excerpt_or_fact": "대한의원 시계탑은 병원 내부에서 이루어지는 의료행위의 기준 시간을 알렸을 뿐 아니라, 서울 주민들에게 시계의 존재를 알리는 구실을 하였다."
+    },
+    {
+      "record_id": "why_oh2014_king_and_modern",
+      "claim_type": "why_built",
+      "source_file": "yna",
+      "source_url": "https://www.yna.co.kr/view/AKR20140508138600017",
+      "source_title": "국내에서 가장 오래된 대한의원 탑 시계 복원",
+      "source_institution": "연합뉴스",
+      "date_or_period": "2014-05-08",
+      "key_excerpt_or_fact": "임금이 백성에게 시간을 나눠준다는 전통사회의 관념과, 서양과 같이 시계탑을 공간배치의 중심으로 삼고자 하는 근대적 지향이 함께 담겨있다"
+    },
+    {
+      "record_id": "why_kim2018_rare_watches",
+      "claim_type": "why_built",
+      "source_file": "kim",
+      "source_url": "https://webzine.medicine.snu.ac.kr/201801/menu6.php",
+      "source_title": "서울대학교병원 ‘시계탑’, 건립 110주년을 맞다",
+      "source_institution": "서울대학교 의과대학 함춘인사이드",
+      "date_or_period": "2018-01",
+      "key_excerpt_or_fact": "그래서 대한의원의 가장 높은 곳 3면에 대형시계를 설치해서 어디서든 볼 수 있도록 만든 것이다."
+    },
+    {
+      "record_id": "why_kim2018_imperial_time",
+      "claim_type": "why_built",
+      "source_file": "kim",
+      "source_url": "https://webzine.medicine.snu.ac.kr/201801/menu6.php",
+      "source_title": "서울대학교병원 ‘시계탑’, 건립 110주년을 맞다",
+      "source_institution": "서울대학교 의과대학 함춘인사이드",
+      "date_or_period": "2018-01",
+      "key_excerpt_or_fact": "황제의 나라 대한제국은 그런 전통에 근거해서 대한의원 본관에 시계를 설치한 것이다."
+    },
+    {
+      "record_id": "episode_1945_taegeuk",
+      "claim_type": "episode",
+      "source_file": "kim7",
+      "source_url": "https://webzine.medicine.snu.ac.kr/201707/menu6.html",
+      "source_title": "의사·의학생의 8.15 해방 맞이",
+      "source_institution": "서울대학교 의과대학 함춘인사이드",
+      "date_or_period": "1945-08-15",
+      "key_excerpt_or_fact": "시계탑 아래 4면의 일장기를 닦아냈다. 그 순간 놀라운 일이 벌어졌다. 거기에서 태극 문양이 모습을 드러낸 것이다."
+    },
+    {
+      "record_id": "episode_1979_east_wing",
+      "claim_type": "episode",
+      "source_file": "kim",
+      "source_url": "https://webzine.medicine.snu.ac.kr/201801/menu6.php",
+      "source_title": "서울대학교병원 ‘시계탑’, 건립 110주년을 맞다",
+      "source_institution": "서울대학교 의과대학 함춘인사이드",
+      "date_or_period": "1979-02",
+      "key_excerpt_or_fact": "하지만 정확한 것은 아니다. 불행 중 다행으로 동쪽 날개채의 해체는 막을 수 있었다."
+    },
+    {
+      "record_id": "object_museum_turret_clock",
+      "claim_type": "episode",
+      "source_file": "mm",
+      "source_url": "https://medicalmuseum.org/collection/46.html",
+      "source_title": "46 대한의원 탑시계",
+      "source_institution": "서울대학교병원 의학박물관",
+      "date_or_period": "1907-1908",
+      "key_excerpt_or_fact": "25kg의 추를 끌어올린 후 추가 천천히 낙하하는 에너지가 시계의 동력이다. 한 번 추를 올린 후 밑바닥까지 낙하하는 동안 시계는 약 102시간 작동한다."
+    },
+    {
+      "record_id": "episode_2014_restore_cost",
+      "claim_type": "episode",
+      "source_file": "yna",
+      "source_url": "https://www.yna.co.kr/view/AKR20140508138600017",
+      "source_title": "국내에서 가장 오래된 대한의원 탑 시계 복원",
+      "source_institution": "연합뉴스",
+      "date_or_period": "2014-05-08",
+      "key_excerpt_or_fact": "시계명장인 정윤호 타임서울 대표가 3개월간 복원 작업을 맡았고 복원에 소요된 비용은 전임 간부진이 모은 4천만원으로 충당했다."
+    },
+    {
+      "record_id": "context_hwang2010_designer",
+      "claim_type": "building_context",
+      "source_file": "press",
+      "source_url": "https://www.pressian.com/pages/articles/65367",
+      "source_title": "서울대병원 '시계탑 건물'의 진실은…",
+      "source_institution": "프레시안",
+      "date_or_period": "2010-09-02",
+      "key_excerpt_or_fact": "설계는 탁지부 건축소와 야바시(矢橋賢吉)에게, 실제 공사는 건축가 오쿠라"
+    }
+  ]
+}

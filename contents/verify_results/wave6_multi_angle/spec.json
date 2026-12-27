@@ -1,0 +1,56 @@
+{
+  "wave": "Wave 6 (Multi-Angle Visual & Commemorative Archive)",
+  "target_count": 50,
+  "target_breakdown": {
+    "KR": 41,
+    "JP": 9
+  },
+  "required_fields": [
+    "record_id",
+    "origin_region",
+    "original_language",
+    "category",
+    "media_type",
+    "reality_type",
+    "camera_angle_category",
+    "camera_azimuth_note",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "visual_description",
+    "key_excerpt_or_fact",
+    "storytelling_hook",
+    "cultural_content_application",
+    "korean_research_status",
+    "media_format_or_resolution",
+    "local_media_file",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "allowed_camera_angle_categories": [
+    "rear_courtyard",
+    "west_to_east",
+    "sw_to_ne",
+    "east_side_and_annex",
+    "elevated_and_aerial",
+    "frontal_wide_and_group",
+    "interior_and_ephemera"
+  ],
+  "allowed_media_types": [
+    "historic_postcard",
+    "photo_album_plate",
+    "archival_photo",
+    "glass_plate_negative",
+    "commemorative_group_photo",
+    "exhibition_leaflet_plate",
+    "aerial_elevated_photo"
+  ]
+}

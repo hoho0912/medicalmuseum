@@ -1,0 +1,2551 @@
+{
+  "version": "2026-12-15-v1034-synced",
+  "description": "대한의원 연건동 3D 지형복원 뷰어 실측 3D 특징점 사전 (Three.js 월드 좌표 [X East+, Y ASL, Z South+], exag=1.0 기준)",
+  "groups": [
+    {
+      "id": "daehan_main",
+      "name": "대한의원 본관 (사적 제248호)",
+      "buildingId": "daehan_main",
+      "eras": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "points": {
+        "spire_tip": {
+          "pos": [
+            0.922,
+            81.61,
+            -0.543
+          ],
+          "label": "시계탑 피뢰침 끝단",
+          "refGroundY": 52.25
+        },
+        "dome_crown": {
+          "pos": [
+            0.793,
+            79.195,
+            -0.539
+          ],
+          "label": "시계탑 돔 정상",
+          "refGroundY": 52.25
+        },
+        "south_clock_dial": {
+          "pos": [
+            0.946,
+            74.35,
+            1.21
+          ],
+          "label": "시계탑 남측 시계판 중심",
+          "refGroundY": 52.25
+        },
+        "east_clock_dial": {
+          "pos": [
+            2.682,
+            74.35,
+            -0.554
+          ],
+          "label": "시계탑 동측 시계판 중심",
+          "refGroundY": 52.25
+        },
+        "west_clock_dial": {
+          "pos": [
+            -0.817,
+            74.35,
+            -0.526
+          ],
+          "label": "시계탑 서측 시계판 중심",
+          "refGroundY": 52.25
+        },
+        "tier1_SW_balustrade": {
+          "pos": [
+            -2.262,
+            71.53,
+            2.705
+          ],
+          "label": "시계탑 전망대 난간 남서 모서리",
+          "refGroundY": 52.25
+        },
+        "tier1_SE_balustrade": {
+          "pos": [
+            4.178,
+            71.53,
+            2.655
+          ],
+          "label": "시계탑 전망대 난간 남동 모서리",
+          "refGroundY": 52.25
+        },
+        "tier1_NE_balustrade": {
+          "pos": [
+            4.127,
+            71.53,
+            -3.786
+          ],
+          "label": "시계탑 전망대 난간 북동 모서리",
+          "refGroundY": 52.25
+        },
+        "tier1_NW_balustrade": {
+          "pos": [
+            -2.313,
+            71.53,
+            -3.735
+          ],
+          "label": "시계탑 전망대 난간 북서 모서리",
+          "refGroundY": 52.25
+        },
+        "tier1_SW_cornice": {
+          "pos": [
+            -2.728,
+            70.27,
+            3.179
+          ],
+          "label": "시계탑 1단 하부 코니스 남서 모서리",
+          "refGroundY": 52.25
+        },
+        "tier1_SE_cornice": {
+          "pos": [
+            4.652,
+            70.27,
+            3.121
+          ],
+          "label": "시계탑 1단 하부 코니스 남동 모서리",
+          "refGroundY": 52.25
+        },
+        "tier1_NE_cornice": {
+          "pos": [
+            4.593,
+            70.27,
+            -4.259
+          ],
+          "label": "시계탑 1단 하부 코니스 북동 모서리",
+          "refGroundY": 52.25
+        },
+        "porte_center_top": {
+          "pos": [
+            0.99,
+            59.685,
+            6.779
+          ],
+          "label": "남측 현관 포르트코셰르 중앙 상단",
+          "refGroundY": 52.25
+        },
+        "porte_SW_parapet": {
+          "pos": [
+            -1.69,
+            58.99,
+            7.03
+          ],
+          "label": "현관 포르트코셰르 파라펫 남서 상단",
+          "refGroundY": 52.25
+        },
+        "porte_SE_parapet": {
+          "pos": [
+            3.67,
+            58.99,
+            6.99
+          ],
+          "label": "현관 포르트코셰르 파라펫 남동 상단",
+          "refGroundY": 52.25
+        },
+        "porte_SW_top": {
+          "pos": [
+            -1.69,
+            58.99,
+            7.03
+          ],
+          "label": "현관 포르트코셰르 장식돌기 남서 상단",
+          "refGroundY": 52.25
+        },
+        "porte_SE_top": {
+          "pos": [
+            3.67,
+            58.99,
+            6.99
+          ],
+          "label": "현관 포르트코셰르 장식돌기 남동 상단",
+          "refGroundY": 52.25
+        },
+        "porte_center_ground": {
+          "pos": [
+            0.99,
+            52.25,
+            7.03
+          ],
+          "label": "현관 포르트코셰르 중앙 기단 접지점",
+          "refGroundY": 52.25
+        },
+        "porte_SW_ground": {
+          "pos": [
+            -1.95,
+            52.25,
+            7.05
+          ],
+          "label": "현관 포르트코셰르 남서 기단 접지점",
+          "refGroundY": 52.25
+        },
+        "porte_SE_ground": {
+          "pos": [
+            3.93,
+            52.25,
+            7.01
+          ],
+          "label": "현관 포르트코셰르 남동 기단 접지점",
+          "refGroundY": 52.25
+        },
+        "east_pav_finial_tip": {
+          "pos": [
+            19.983,
+            65.929,
+            2.54
+          ],
+          "label": "동측 돌출익랑 박공 첨탑 끝단",
+          "refGroundY": 52.25
+        },
+        "east_pav_SW_eave": {
+          "pos": [
+            16.18,
+            62.919,
+            2.779
+          ],
+          "label": "동측 돌출익랑 남서 2층 백색 코니스",
+          "refGroundY": 52.25
+        },
+        "east_pav_SE_eave": {
+          "pos": [
+            23.858,
+            62.919,
+            2.718
+          ],
+          "label": "동측 돌출익랑 남동 2층 백색 코니스",
+          "refGroundY": 52.25
+        },
+        "east_pav_NE_eave": {
+          "pos": [
+            23.739,
+            62.919,
+            -12.43
+          ],
+          "label": "본관 북동 2층 백색 코니스",
+          "refGroundY": 52.25
+        },
+        "east_pav_SE_plinth": {
+          "pos": [
+            23.858,
+            53.19,
+            2.718
+          ],
+          "label": "동측 돌출익랑 남동 화강석 기단 상단",
+          "refGroundY": 52.25
+        },
+        "east_pav_NE_plinth": {
+          "pos": [
+            23.739,
+            53.19,
+            -12.43
+          ],
+          "label": "본관 북동 화강석 기단 상단",
+          "refGroundY": 52.25
+        },
+        "east_pav_SE_ground": {
+          "pos": [
+            23.86,
+            52.23,
+            2.72
+          ],
+          "label": "동측 돌출익랑 남동 지면 접지점",
+          "refGroundY": 52.25
+        },
+        "west_pav_finial_tip": {
+          "pos": [
+            -18.036,
+            65.929,
+            2.841
+          ],
+          "label": "서측 돌출익랑 박공 첨탑 끝단",
+          "refGroundY": 52.25
+        },
+        "west_pav_SW_eave": {
+          "pos": [
+            -21.939,
+            62.919,
+            3.08
+          ],
+          "label": "서측 돌출익랑 남서 2층 백색 코니스",
+          "refGroundY": 52.25
+        },
+        "west_pav_SE_eave": {
+          "pos": [
+            -14.261,
+            62.919,
+            3.019
+          ],
+          "label": "서측 돌출익랑 남동 2층 백색 코니스",
+          "refGroundY": 52.25
+        },
+        "west_pav_NW_eave": {
+          "pos": [
+            -22.059,
+            62.919,
+            -12.069
+          ],
+          "label": "본관 북서 2층 백색 코니스",
+          "refGroundY": 52.25
+        },
+        "west_pav_SW_ground": {
+          "pos": [
+            -21.94,
+            52.23,
+            3.08
+          ],
+          "label": "서측 돌출익랑 남서 지면 접지점",
+          "refGroundY": 52.25
+        },
+        "east_vent_top": {
+          "pos": [
+            17.379,
+            68.589,
+            -5.706
+          ],
+          "label": "동측 지붕 환기탑(큐폴라) 정상",
+          "refGroundY": 52.25
+        },
+        "west_vent_top": {
+          "pos": [
+            -15.619,
+            68.589,
+            -5.445
+          ],
+          "label": "서측 지붕 환기탑(큐폴라) 정상",
+          "refGroundY": 52.25
+        }
+      }
+    },
+    {
+      "id": "annex_east_west_wards",
+      "name": "동쪽 날개채·서쪽 날개채 및 창건기 병실군",
+      "buildingId": "annex_east",
+      "eras": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "points": {
+        "annex_east_gable_top": {
+          "pos": [
+            31.234,
+            60.859,
+            2.67
+          ],
+          "label": "동쪽 날개채 남측 바로크 박공 정상",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 52.2532
+        },
+        "annex_east_SW_plinth": {
+          "pos": [
+            28.05,
+            52.44,
+            2.93
+          ],
+          "label": "동쪽 날개채 남서 기단",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 52.2532
+        },
+        "annex_east_SE_plinth": {
+          "pos": [
+            34.22,
+            52.44,
+            2.93
+          ],
+          "label": "동쪽 날개채 남동 기단",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 52.2532
+        },
+        "turret_finial": {
+          "pos": [
+            47.01,
+            66.37,
+            2.705
+          ],
+          "label": "동쪽 날개채 남동 팔각포탑 첨탑",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "1911.3 준공, 지금도 있음(1958～2007년 사진, 2021년 수리보고서 준공도면)",
+          "refGroundY": 52.2532
+        },
+        "turret_S_pediment": {
+          "pos": [
+            47.01,
+            56.67,
+            6.22
+          ],
+          "label": "동쪽 날개채 팔각포탑 남측 페디먼트",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "1911.3 준공, 지금도 있음(1958～2007년 사진, 2021년 수리보고서 준공도면)",
+          "refGroundY": 52.2532
+        },
+        "turret_SW_cornice": {
+          "pos": [
+            43.64,
+            60.182,
+            4.93
+          ],
+          "label": "동쪽 날개채 팔각포탑 남서 코니스",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "1911.3 준공, 지금도 있음(1958～2007년 사진, 2021년 수리보고서 준공도면)",
+          "refGroundY": 52.2532
+        },
+        "turret_NE_cornice": {
+          "pos": [
+            49.25,
+            60.373,
+            -0.64
+          ],
+          "label": "동쪽 날개채 팔각포탑 북동 코니스",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "1911.3 준공, 지금도 있음(1958～2007년 사진, 2021년 수리보고서 준공도면)",
+          "refGroundY": 52.2532
+        },
+        "turret_SE_ground": {
+          "pos": [
+            49.279,
+            51.94,
+            5.878
+          ],
+          "label": "동쪽 날개채 팔각포탑 남동 접지점",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "1911.3 준공, 지금도 있음(1958～2007년 사진, 2021년 수리보고서 준공도면)",
+          "refGroundY": 52.2532
+        },
+        "annex_west_cupola": {
+          "pos": [
+            -48.165,
+            66.64,
+            0.9
+          ],
+          "label": "서쪽 날개채 임상강의실 지붕 환기탑 지붕 꼭대기",
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "buildingId": "annex_west",
+          "refGroundY": 52.25,
+          "note": "2026-12-25 임상강의실 설계도(nak_0000039437·39761·37714)의 자리와 높이"
+        },
+        "annex_west_SW_ground": {
+          "pos": [
+            -54.58,
+            52.2,
+            4.274
+          ],
+          "label": "서쪽 날개채 남서 기단 접지점",
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "buildingId": "annex_west",
+          "refGroundY": 52.25
+        },
+        "ward_w1_W_eave": {
+          "pos": [
+            -44.45,
+            55.693,
+            -31.519
+          ],
+          "label": "서 제1호 병실 서측 박공 처마",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_w1",
+          "note": "1908 창건 ~ 1939~1940 RC 제1병동 개축 시 철거(1~3기 존치)",
+          "refGroundY": 52.0092
+        },
+        "turret_S_pediment_apex": {
+          "pos": [
+            46.95,
+            57.49,
+            6.15
+          ],
+          "label": "동쪽 날개채 팔각포탑 남쪽 창 박공 꼭대기",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "2026-12-25 3차원 실측 자료(HS248)에서 읽음",
+          "refGroundY": 52.2532
+        },
+        "turret_S_window_base_W": {
+          "pos": [
+            45.73,
+            53.28,
+            6.19
+          ],
+          "label": "동쪽 날개채 팔각포탑 남쪽 창틀 왼쪽 아래 바깥 모서리",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "2026-12-25 3차원 실측 자료(HS248)에서 읽음",
+          "refGroundY": 52.2532
+        },
+        "annex_east_gable_belt_SW": {
+          "pos": [
+            28.01,
+            53.56,
+            2.94
+          ],
+          "label": "동쪽 날개채 박공 칸 돌띠 남서 끝",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "2026-12-25 3차원 실측 자료(HS248)에서 읽음",
+          "refGroundY": 52.2532
+        },
+        "annex_east_gable_quoin_SW": {
+          "pos": [
+            28.14,
+            53.0,
+            2.81
+          ],
+          "label": "동쪽 날개채 박공 칸 남서 모서리돌",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "2026-12-25 3차원 실측 자료(HS248)에서 읽음",
+          "refGroundY": 52.2532
+        },
+        "annex_east_gable_quoin_SE": {
+          "pos": [
+            34.25,
+            53.0,
+            2.81
+          ],
+          "label": "동쪽 날개채 박공 칸 남동 모서리돌",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": "annex_east",
+          "note": "2026-12-25 3차원 실측 자료(HS248)에서 읽음",
+          "refGroundY": 52.2532
+        },
+        "ward_e1_SE_wall": {
+          "pos": [
+            37.581,
+            52.897,
+            -29.56
+          ],
+          "label": "동 제1호 병실 본동 남동 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_e1",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.1165
+        },
+        "ward_e1_NW_wall": {
+          "pos": [
+            13.751,
+            52.897,
+            -38.99
+          ],
+          "label": "동 제1호 병실 본동 북쪽 변과 동쪽 복도 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_e1",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.1165
+        },
+        "ward_e2_SE_wall": {
+          "pos": [
+            37.42,
+            52.664,
+            -49.8
+          ],
+          "label": "동 제2호 병실 본동 남동 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_e2",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.0038
+        },
+        "ward_e2_NW_wall": {
+          "pos": [
+            13.78,
+            52.664,
+            -59.3
+          ],
+          "label": "동 제2호 병실 본동 북쪽 변과 동쪽 복도 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_e2",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.0038
+        },
+        "ward_e3_SE_wall": {
+          "pos": [
+            37.41,
+            52.541,
+            -70.02
+          ],
+          "label": "동 제3호 병실 본동 남동 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_e3",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.8815
+        },
+        "ward_e3_NW_wall": {
+          "pos": [
+            13.72,
+            52.541,
+            -79.59
+          ],
+          "label": "동 제3호 병실 본동 북쪽 변과 동쪽 복도 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_e3",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.8815
+        },
+        "ward_w1_SW_wall": {
+          "pos": [
+            -35.959,
+            52.669,
+            -29.251
+          ],
+          "label": "서 제1호 병실 본동 남서 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_w1",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.0092
+        },
+        "ward_w1_NE_wall": {
+          "pos": [
+            -11.83,
+            52.669,
+            -38.8
+          ],
+          "label": "서 제1호 병실 본동 북쪽 변과 서쪽 복도 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_w1",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.0092
+        },
+        "ward_w2_SW_wall": {
+          "pos": [
+            -36.241,
+            52.461,
+            -49.319
+          ],
+          "label": "서 제2호 병실 본동 남서 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_w2",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.8009
+        },
+        "corridor_w_W_wall_z59": {
+          "pos": [
+            -11.869,
+            53.479,
+            -58.845
+          ],
+          "label": "서 제2호 병실 본동 북쪽 변과 서쪽 복도 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "corridor_w",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.8492
+        },
+        "ward_w3_SW_wall": {
+          "pos": [
+            -36.14,
+            52.253,
+            -90.229
+          ],
+          "label": "서 제3호 병실 본동 남서 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "ward_w3",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.4729
+        },
+        "corridor_w_NW_wall": {
+          "pos": [
+            -11.87,
+            52.569,
+            -99.9
+          ],
+          "label": "서 제3호 병실 본동 북쪽 변과 서쪽 복도 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "corridor_w",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.8492
+        },
+        "corridor_x_mid_SW_wall": {
+          "pos": [
+            -9.24,
+            52.339,
+            -76.809
+          ],
+          "label": "병동 중앙 횡단복도 남쪽 변과 서쪽 복도 동쪽 변 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "corridor_x_mid_1916",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.7398
+        },
+        "corridor_x_mid_NE_wall": {
+          "pos": [
+            10.8,
+            52.339,
+            -79.38
+          ],
+          "label": "병동 중앙 횡단복도 북쪽 변과 동쪽 복도 서쪽 변 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "corridor_x_mid_1916",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.7398
+        },
+        "iso_1908_SW_wall": {
+          "pos": [
+            -16.36,
+            52.138,
+            -131.979
+          ],
+          "label": "북측 전염병실 본동 남서 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "iso_1908",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.2985
+        },
+        "iso_1908_NE_wall": {
+          "pos": [
+            17.3,
+            52.138,
+            -140.83
+          ],
+          "label": "북측 전염병실 본동 북동 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "buildingId": "iso_1908",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.2985
+        },
+        "kitchen_1908_NE_wall": {
+          "pos": [
+            -52.411,
+            52.346,
+            -71.711
+          ],
+          "label": "취사장 북동 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2
+          ],
+          "buildingId": "kitchen_1908",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.7867
+        },
+        "kitchen_1908_SW_wall": {
+          "pos": [
+            -63.3,
+            53.107,
+            -37.18
+          ],
+          "label": "취사장 남서 벽 모서리(벽 밑)",
+          "eras": [
+            1,
+            2
+          ],
+          "buildingId": "kitchen_1908",
+          "note": "1916년 부지평면도의 검증점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 51.7867
+        },
+        "annex_west_SE_link_wall": {
+          "pos": [
+            -29.79,
+            53.361,
+            -4.251
+          ],
+          "label": "서쪽 날개채 동쪽 변과 연결복도 남쪽 변 벽 모서리(벽 밑)",
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "buildingId": "annex_west",
+          "note": "1916년 부지평면도의 맞춤점으로 쓰는 점. 1:600 부지평면도로 위치를 확인한 건물",
+          "refGroundY": 52.25
+        }
+      }
+    },
+    {
+      "id": "keijo_campus_mountains",
+      "name": "경성제대 의학부·동숭동 캠퍼스 및 서울 산악 능선",
+      "buildingId": null,
+      "eras": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "points": {
+        "med_east_chimney_top": {
+          "pos": [
+            186.88,
+            70.489,
+            -219.5
+          ],
+          "label": "의학부 기관실 보일러 연돌 정상",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "lec_east_gable_peak": {
+          "pos": [
+            204.482,
+            51.982,
+            -196.428
+          ],
+          "label": "합동강의실 동측 박공 정상",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "lec_SE_eave": {
+          "pos": [
+            204.741,
+            47.949,
+            -188.957
+          ],
+          "label": "합동강의실 남동 처마",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "lec_SE_ground": {
+          "pos": [
+            204.64,
+            42.369,
+            -189.44
+          ],
+          "label": "합동강의실 남동 접지점",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "lec_SW_eave": {
+          "pos": [
+            186.92,
+            47.949,
+            -188.957
+          ],
+          "label": "합동강의실 남서 처마",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "lec_SW_ground": {
+          "pos": [
+            187.02,
+            42.369,
+            -189.44
+          ],
+          "label": "합동강의실 남서 접지점",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "wing2F_S_gable_peak": {
+          "pos": [
+            196.649,
+            54.151,
+            -208.425
+          ],
+          "label": "의학부 동측 2층 익부 남측 박공 정상",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "wing2F_N_gable_peak": {
+          "pos": [
+            203.279,
+            54.176,
+            -264.116
+          ],
+          "label": "의학부 동측 2층 익부 북측 박공 정상",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "wing2F_NE_ground": {
+          "pos": [
+            203.441,
+            42.369,
+            -269.96
+          ],
+          "label": "의학부 동측 2층 익부 북동 접지점",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_east_quad",
+          "refGroundY": 42.3892
+        },
+        "med_main_SE_top": {
+          "pos": [
+            203.22,
+            57.019,
+            -195.27
+          ],
+          "label": "경성제대 의학부 본관 남동 옥상 코니스 (1926 원형)",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_main_1926",
+          "refGroundY": 42.1404
+        },
+        "med_main_NE_top": {
+          "pos": [
+            203.22,
+            57.019,
+            -273.99
+          ],
+          "label": "경성제대 의학부 본관 북동 옥상 코니스 (1926 원형)",
+          "eras": [
+            3
+          ],
+          "buildingId": "keijo_med_main_1926",
+          "refGroundY": 42.1404
+        },
+        "south_hall_W_peak": {
+          "pos": [
+            408.08,
+            54.28,
+            -196.075
+          ],
+          "label": "법문학부 남쪽 강의동 서쪽 지붕 위",
+          "eras": [
+            3,
+            4,
+            5
+          ],
+          "buildingId": "keijo_univ_south_hall",
+          "refGroundY": 42.88
+        },
+        "south_hall_E_peak": {
+          "pos": [
+            433.17,
+            54.28,
+            -195.645
+          ],
+          "label": "법문학부 남쪽 강의동 동쪽 지붕 위",
+          "eras": [
+            3,
+            4,
+            5
+          ],
+          "buildingId": "keijo_univ_south_hall",
+          "refGroundY": 42.88
+        },
+        "sci_hall_SE_top": {
+          "pos": [
+            446.54,
+            55.22,
+            -253.76
+          ],
+          "label": "법문학부 심리학교실 남동 상단",
+          "eras": [
+            3,
+            4,
+            5
+          ],
+          "buildingId": "keijo_univ_science_hall",
+          "refGroundY": 43.02
+        },
+        "east_lib_top": {
+          "pos": [
+            371.04,
+            55.51,
+            -292.18
+          ],
+          "label": "경성제국대학 도서관 동쪽 날개 남동 상단",
+          "eras": [
+            3,
+            4,
+            5
+          ],
+          "buildingId": "keijo_univ_lib_e",
+          "refGroundY": 42.51
+        },
+        "kth_main_SE_top": {
+          "pos": [
+            421.64,
+            48.91,
+            33.87
+          ],
+          "label": "경성고등공업학교 교실동 남동 상단",
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "buildingId": "kth_main_wing_s",
+          "refGroundY": 40.51
+        },
+        "bugaksan_peak": {
+          "pos": [
+            -1734.8,
+            342.0,
+            -1903.9
+          ],
+          "label": "북악산(백악산) 정상 342m",
+          "buildingId": null
+        },
+        "inwangsan_peak": {
+          "pos": [
+            -3632.0,
+            338.0,
+            -717.0
+          ],
+          "label": "인왕산 정상 338m",
+          "buildingId": null
+        },
+        "bohyeonbong_peak": {
+          "pos": [
+            -1400.0,
+            714.0,
+            -5132.0
+          ],
+          "label": "북한산 보현봉 정상 714m",
+          "buildingId": null
+        },
+        "med_main_modern_SE_top": {
+          "pos": [
+            203.22,
+            57.161,
+            -195.27
+          ],
+          "label": "서울대 의과대학 행정관 남동 3층 옥상 코니스",
+          "eras": [
+            6,
+            7
+          ],
+          "buildingId": "keijo_med_main",
+          "refGroundY": 42.5124
+        },
+        "med_main_modern_NE_top": {
+          "pos": [
+            203.22,
+            57.161,
+            -273.99
+          ],
+          "label": "서울대 의과대학 행정관 북동 3층 옥상 코니스",
+          "eras": [
+            6,
+            7
+          ],
+          "buildingId": "keijo_med_main",
+          "refGroundY": 42.5124
+        }
+      }
+    },
+    {
+      "id": "yeonghuijeon_precinct",
+      "name": "영희전 일곽 (1900 이건 동향 36칸 정전·신문·어재실·외삼문 및 낙산 능선)",
+      "buildingId": "yonghuijeon_main",
+      "eras": [
+        1,
+        2,
+        3
+      ],
+      "points": {
+        "yhj_main_N_ridge": {
+          "pos": [
+            39.462,
+            56.321,
+            -231.933
+          ],
+          "label": "영희전 정전 팔작지붕 북측 용마루 끝단 취두 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_main_S_ridge": {
+          "pos": [
+            43.107,
+            56.321,
+            -210.115
+          ],
+          "label": "영희전 정전 팔작지붕 남측 용마루 끝단 취두 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_main_NE_eave": {
+          "pos": [
+            45.537,
+            51.941,
+            -238.058
+          ],
+          "label": "영희전 정전 북동 추녀 처마 끝단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_main_SE_eave": {
+          "pos": [
+            50.842,
+            51.941,
+            -206.298
+          ],
+          "label": "영희전 정전 남동 추녀 처마 끝단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_main_bay9_top": {
+          "pos": [
+            41.207,
+            50.54,
+            -233.624
+          ],
+          "label": "영희전 정전 정면 북단(제9칸) 분합문 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_main_bay7_top": {
+          "pos": [
+            42.231,
+            50.54,
+            -227.489
+          ],
+          "label": "영희전 정전 정면 북3째칸(제7칸) 분합문 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_woldae_NE": {
+          "pos": [
+            48.738,
+            46.752,
+            -237.256
+          ],
+          "label": "영희전 정전 전면 월대 북동 모서리 장대석 상단 (CAD EL 33.25+13.50=46.75m)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_woldae_SE": {
+          "pos": [
+            53.608,
+            46.752,
+            -208.097
+          ],
+          "label": "영희전 정전 전면 월대 남동 모서리 장대석 상단 (CAD EL 33.25+13.50=46.75m)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_ngate_ridge_W": {
+          "pos": [
+            58.111,
+            48.87,
+            -250.296
+          ],
+          "label": "영희전 정전 북소문(일각문) 팔작지붕 용마루 서단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_ngate_ridge_E": {
+          "pos": [
+            60.419,
+            48.87,
+            -250.682
+          ],
+          "label": "영희전 정전 북소문(일각문) 팔작지붕 용마루 동단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_ngate_W_base": {
+          "pos": [
+            58.421,
+            45.22,
+            -250.023
+          ],
+          "label": "영희전 정전 북소문 서측 문틀 기단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_ngate_E_base": {
+          "pos": [
+            60.216,
+            45.22,
+            -250.323
+          ],
+          "label": "영희전 정전 북소문 동측 문틀 기단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_nwall_NE_corner": {
+          "pos": [
+            78.934,
+            46.796,
+            -253.774
+          ],
+          "label": "영희전 정전 내담장 북동 모서리 기와마루",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_nwing_N_ridge": {
+          "pos": [
+            80.473,
+            48.778,
+            -244.55
+          ],
+          "label": "영희전 신문 북측 행각(5칸) 북단 용마루 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_nwing_NW_eave": {
+          "pos": [
+            77.97,
+            47.249,
+            -244.134
+          ],
+          "label": "영희전 신문 북측 행각 북서 처마 끝단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_nwing_NW_base": {
+          "pos": [
+            78.883,
+            44.781,
+            -243.88
+          ],
+          "label": "영희전 신문 북측 행각 북서 기단 모서리",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_nwing_SW_eave": {
+          "pos": [
+            79.831,
+            47.249,
+            -232.987
+          ],
+          "label": "영희전 신문 북측 행각 남서 처마 끝단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_S_ridge": {
+          "pos": [
+            85.35,
+            49.53,
+            -210.189
+          ],
+          "label": "영희전 신문 남측 행각(4칸) 남단 용마루 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_SW_eave": {
+          "pos": [
+            82.848,
+            47.34,
+            -209.77
+          ],
+          "label": "영희전 신문 남측 행각 남서 처마 끝단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_SW_base": {
+          "pos": [
+            83.63,
+            44.85,
+            -210.304
+          ],
+          "label": "영희전 신문 남측 행각 남서 기단 모서리",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_eodo_E_N": {
+          "pos": [
+            79.288,
+            44.704,
+            -230.861
+          ],
+          "label": "영희전 어도 동단(신문 앞) 북측 경계석 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_eodo_E_S": {
+          "pos": [
+            79.464,
+            44.704,
+            -229.804
+          ],
+          "label": "영희전 어도 동단(신문 앞) 남측 경계석 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_eodo_M_N": {
+          "pos": [
+            66.855,
+            45.081,
+            -228.784
+          ],
+          "label": "영희전 어도 중반부 북측 경계석 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_eodo_M_S": {
+          "pos": [
+            67.031,
+            45.081,
+            -227.727
+          ],
+          "label": "영희전 어도 중반부 남측 경계석 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sinmun_N_ridge": {
+          "pos": [
+            81.524,
+            50.367,
+            -233.086
+          ],
+          "label": "영희전 신문(함춘문) 북측 용마루 끝단",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_S_ridge": {
+          "pos": [
+            83.284,
+            50.367,
+            -222.543
+          ],
+          "label": "영희전 신문(함춘문) 남측 용마루 끝단",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NE_eave": {
+          "pos": [
+            84.508,
+            47.804,
+            -233.496
+          ],
+          "label": "영희전 신문(함춘문) 북동 처마 끝단",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SE_eave": {
+          "pos": [
+            86.241,
+            47.804,
+            -223.125
+          ],
+          "label": "영희전 신문(함춘문) 남동 처마 끝단",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NW_eave": {
+          "pos": [
+            78.583,
+            47.804,
+            -232.507
+          ],
+          "label": "영희전 신문(함춘문) 북서 처마 끝단",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SW_eave": {
+          "pos": [
+            80.314,
+            47.804,
+            -222.136
+          ],
+          "label": "영희전 신문(함춘문) 남서 처마 끝단",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NE_base": {
+          "pos": [
+            84.095,
+            44.66,
+            -233.399
+          ],
+          "label": "영희전 신문(함춘문) 북동 기단 접지점",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SE_base": {
+          "pos": [
+            85.818,
+            44.66,
+            -223.083
+          ],
+          "label": "영희전 신문(함춘문) 남동 기단 접지점",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NW_base": {
+          "pos": [
+            79.005,
+            44.66,
+            -232.549
+          ],
+          "label": "영희전 신문(함춘문) 북서 기단 접지점",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SW_base": {
+          "pos": [
+            80.729,
+            44.66,
+            -222.233
+          ],
+          "label": "영희전 신문(함춘문) 남서 기단 접지점",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "naksan_ridge_NW": {
+          "pos": [
+            703.0,
+            113.639,
+            -408.0
+          ],
+          "label": "낙산 북서 능선 마루 (해발 113.6m)",
+          "buildingId": null,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "naksan_ridge_N": {
+          "pos": [
+            800.0,
+            124.33,
+            -320.0
+          ],
+          "label": "낙산 북측 능선 마루 (해발 124.3m)",
+          "buildingId": null,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "naksan_ridge_C": {
+          "pos": [
+            860.0,
+            134.2,
+            -240.0
+          ],
+          "label": "낙산 중앙 주능선 마루 (해발 134.2m)",
+          "buildingId": null,
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "yhj_sinmun_N_ridge_cad": {
+          "pos": [
+            81.548,
+            50.68,
+            -232.985
+          ],
+          "label": "영희전 신문(함춘문) 북측 용마루 끝단 상단 (2023 KHIS 신문 수리보고서 p.40 횡단면도 GL+6,100mm, X1+890mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_S_ridge_cad": {
+          "pos": [
+            83.275,
+            50.68,
+            -222.647
+          ],
+          "label": "영희전 신문(함춘문) 남측 용마루 끝단 상단 (2023 KHIS 신문 수리보고서 p.40 횡단면도 GL+6,100mm, X4+890mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NW_eave_cad": {
+          "pos": [
+            78.483,
+            48.0,
+            -232.888
+          ],
+          "label": "영희전 신문(함춘문) 북서 처마 끝단 하단 (2023 KHIS 신문 수리보고서 p.38 좌우측면도·p.41 앙시도 Y1+1,460mm, GL+3,420mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SW_eave_cad": {
+          "pos": [
+            80.344,
+            48.0,
+            -221.743
+          ],
+          "label": "영희전 신문(함춘문) 남서 처마 끝단 하단 (2023 KHIS 신문 수리보고서 p.38 좌우측면도·p.41 앙시도 Y1+1,460mm, GL+3,420mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NE_eave_cad": {
+          "pos": [
+            84.479,
+            48.0,
+            -233.889
+          ],
+          "label": "영희전 신문(함춘문) 북동 처마 끝단 하단 (2023 KHIS 신문 수리보고서 p.38 좌우측면도·p.41 앙시도 Y3+1,460mm, GL+3,420mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SE_eave_cad": {
+          "pos": [
+            86.341,
+            48.0,
+            -222.744
+          ],
+          "label": "영희전 신문(함춘문) 남동 처마 끝단 하단 (2023 KHIS 신문 수리보고서 p.38 좌우측면도·p.41 앙시도 Y3+1,460mm, GL+3,420mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_NW_base_cad": {
+          "pos": [
+            79.005,
+            44.66,
+            -232.549
+          ],
+          "label": "영희전 신문(함춘문) 북서 기단 상단 모서리 (2023 KHIS p.40 기단 X1+870mm·GL+80mm, 2024 KHIS p.80 폭 5,160mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_SW_base_cad": {
+          "pos": [
+            80.729,
+            44.66,
+            -222.233
+          ],
+          "label": "영희전 신문(함춘문) 남서 기단 상단 모서리 (2023 KHIS p.40 기단 X4+870mm·GL+80mm, 2024 KHIS p.80 폭 5,160mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_W_X2_base_cad": {
+          "pos": [
+            80.596,
+            44.66,
+            -229.094
+          ],
+          "label": "영희전 신문(함춘문) 서측 X2 기둥 초석 하단 (2023 KHIS p.40 어간 북측 +1,560mm, p.41 서열 -1,580mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_sinmun_W_X4_base_cad": {
+          "pos": [
+            81.572,
+            44.66,
+            -223.255
+          ],
+          "label": "영희전 신문(함춘문) 서측 X4 기둥 초석 하단 (2023 KHIS p.40 남단 -4,360mm, p.41 서열 -1,580mm)",
+          "buildingId": "hamchunmun",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "refGroundY": 44.6143
+        },
+        "yhj_eodo_N_gate_cad": {
+          "pos": [
+            79.288,
+            44.58,
+            -230.858
+          ],
+          "label": "영희전 어도 북측 경계석 신문 서측 기단 접합점 (2024 KHIS 월대 수리보고서 p.74 부분배치도·p.80 단면도)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_eodo_N_curb1_cad": {
+          "pos": [
+            73.861,
+            44.66,
+            -229.952
+          ],
+          "label": "영희전 어도 북측 경계석 경계석1단 교차점 (2024 KHIS 월대 수리보고서 p.74·p.80 신문 서측 5,500mm)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_eodo_S_curb1_cad": {
+          "pos": [
+            74.039,
+            44.66,
+            -228.897
+          ],
+          "label": "영희전 어도 남측 경계석 경계석1단 교차점 (2024 KHIS 월대 수리보고서 p.74 어도폭 1,039mm·p.80 5,500mm)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_N_ridge": {
+          "pos": [
+            83.539,
+            49.53,
+            -221.034
+          ],
+          "label": "영희전 신문 남측 행각(4칸) 북단 용마루 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_NW_eave": {
+          "pos": [
+            81.036,
+            47.34,
+            -220.616
+          ],
+          "label": "영희전 신문 남측 행각 북서 처마 끝단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_NW_base": {
+          "pos": [
+            81.949,
+            44.85,
+            -220.365
+          ],
+          "label": "영희전 신문 남측 행각 북서 기단 모서리",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_door_N_top": {
+          "pos": [
+            81.949,
+            47.002,
+            -220.365
+          ],
+          "label": "영희전 신문 남측 행각 제1칸 문간 북측 기둥 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_door_S_top": {
+          "pos": [
+            82.393,
+            47.002,
+            -217.702
+          ],
+          "label": "영희전 신문 남측 행각 제1칸 문간 남측 기둥 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_sm_swing_chimney_top": {
+          "pos": [
+            83.444,
+            47.85,
+            -212.808
+          ],
+          "label": "영희전 신문 남측 행각 제3~4칸 벽돌 굴뚝 상단",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07
+        },
+        "yhj_main_NE_base": {
+          "pos": [
+            44.33,
+            46.07,
+            -236.33
+          ],
+          "label": "영희전 정전 기단 북동 모서리 (지금 남아 있는 기단)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07,
+          "note": "지금 남아 있는 기단을 영상에서 읽음(2026-12-25). 모양은 네이버 위성 21단계 캡처(1화소 0.059m, out/terrain_1600_refit_20261225/yhj_base/naver_sat_z21.png)의 네모 선 네 모서리에서 읽고, 놓는 곳은 2020년 정사영상(viewer/assets/maps/map_2020_ortho.jpg, 1화소 0.5m)에서 읽은 같은 네 모서리에 평행 이동으로 맞춤(네이버 캡처가 동쪽으로 2.01m, 남쪽으로 0.17m 달랐고 옮긴 뒤 두 영상의 차는 최대 0.85m). 네 모서리 모두 영상에서 읽음. 이 터가 영희전 정전 터라는 근거는 한울문화재연구원 2016 『서울 경모궁 궁지 유적』 50·52쪽의 글. 높이는 이 묶음의 땅 기준 높이(refGroundY)를 그대로 적은 것이고 실측이 아님. 기단은 지금도 남아 있으나 eras 는 이 건물(yonghuijeon_main)의 시대 칸 0～3기에 맞춰 적음(사전 검사가 건물 시대 밖의 점을 받지 않음)"
+        },
+        "yhj_main_SE_base": {
+          "pos": [
+            48.77,
+            46.07,
+            -207.46
+          ],
+          "label": "영희전 정전 기단 남동 모서리 (지금 남아 있는 기단)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07,
+          "note": "지금 남아 있는 기단을 영상에서 읽음(2026-12-25). 모양은 네이버 위성 21단계 캡처(1화소 0.059m, out/terrain_1600_refit_20261225/yhj_base/naver_sat_z21.png)의 네모 선 네 모서리에서 읽고, 놓는 곳은 2020년 정사영상(viewer/assets/maps/map_2020_ortho.jpg, 1화소 0.5m)에서 읽은 같은 네 모서리에 평행 이동으로 맞춤(네이버 캡처가 동쪽으로 2.01m, 남쪽으로 0.17m 달랐고 옮긴 뒤 두 영상의 차는 최대 0.85m). 네 모서리 모두 영상에서 읽음. 이 터가 영희전 정전 터라는 근거는 한울문화재연구원 2016 『서울 경모궁 궁지 유적』 50·52쪽의 글. 높이는 이 묶음의 땅 기준 높이(refGroundY)를 그대로 적은 것이고 실측이 아님. 기단은 지금도 남아 있으나 eras 는 이 건물(yonghuijeon_main)의 시대 칸 0～3기에 맞춰 적음(사전 검사가 건물 시대 밖의 점을 받지 않음)"
+        },
+        "yhj_main_SW_base": {
+          "pos": [
+            37.41,
+            46.07,
+            -205.39
+          ],
+          "label": "영희전 정전 기단 남서 모서리 (지금 남아 있는 기단)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07,
+          "note": "지금 남아 있는 기단을 영상에서 읽음(2026-12-25). 모양은 네이버 위성 21단계 캡처(1화소 0.059m, out/terrain_1600_refit_20261225/yhj_base/naver_sat_z21.png)의 네모 선 네 모서리에서 읽고, 놓는 곳은 2020년 정사영상(viewer/assets/maps/map_2020_ortho.jpg, 1화소 0.5m)에서 읽은 같은 네 모서리에 평행 이동으로 맞춤(네이버 캡처가 동쪽으로 2.01m, 남쪽으로 0.17m 달랐고 옮긴 뒤 두 영상의 차는 최대 0.85m). 네 모서리 모두 영상에서 읽음. 이 터가 영희전 정전 터라는 근거는 한울문화재연구원 2016 『서울 경모궁 궁지 유적』 50·52쪽의 글. 높이는 이 묶음의 땅 기준 높이(refGroundY)를 그대로 적은 것이고 실측이 아님. 기단은 지금도 남아 있으나 eras 는 이 건물(yonghuijeon_main)의 시대 칸 0～3기에 맞춰 적음(사전 검사가 건물 시대 밖의 점을 받지 않음)"
+        },
+        "yhj_main_NW_base": {
+          "pos": [
+            32.5,
+            46.07,
+            -234.32
+          ],
+          "label": "영희전 정전 기단 북서 모서리 (지금 남아 있는 기단)",
+          "buildingId": "yonghuijeon_main",
+          "eras": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "refGroundY": 46.07,
+          "note": "지금 남아 있는 기단을 영상에서 읽음(2026-12-25). 모양은 네이버 위성 21단계 캡처(1화소 0.059m, out/terrain_1600_refit_20261225/yhj_base/naver_sat_z21.png)의 네모 선 네 모서리에서 읽고, 놓는 곳은 2020년 정사영상(viewer/assets/maps/map_2020_ortho.jpg, 1화소 0.5m)에서 읽은 같은 네 모서리에 평행 이동으로 맞춤(네이버 캡처가 동쪽으로 2.01m, 남쪽으로 0.17m 달랐고 옮긴 뒤 두 영상의 차는 최대 0.85m). 네 모서리 모두 영상에서 읽음. 이 터가 영희전 정전 터라는 근거는 한울문화재연구원 2016 『서울 경모궁 궁지 유적』 50·52쪽의 글. 높이는 이 묶음의 땅 기준 높이(refGroundY)를 그대로 적은 것이고 실측이 아님. 기단은 지금도 남아 있으나 eras 는 이 건물(yonghuijeon_main)의 시대 칸 0～3기에 맞춰 적음(사전 검사가 건물 시대 밖의 점을 받지 않음)"
+        }
+      }
+    },
+    {
+      "id": "map_anchor_points",
+      "name": "지도 앵커 점(창경궁 동쪽 문 중심·본관 원점) — 사진 정합에 쓰지 않음",
+      "buildingId": null,
+      "eras": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "points": {
+        "honghwamun_center": {
+          "pos": [
+            -226.25,
+            43.26,
+            -46.29
+          ],
+          "label": "홍화문 중심(지도 앵커용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 43.26,
+          "sourceBuildingId": "w380863258"
+        },
+        "seoninmun_center": {
+          "pos": [
+            -195.0,
+            42.0,
+            69.39
+          ],
+          "label": "창경궁 선인문 중심(지도 앵커용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 42.0,
+          "sourceBuildingId": "w613371838"
+        },
+        "wolgeunmun_center": {
+          "pos": [
+            -213.1,
+            47.37,
+            -335.1
+          ],
+          "label": "월근문 중심(지도 앵커용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 47.37,
+          "sourceBuildingId": "w613392455"
+        },
+        "tonghwamun_center": {
+          "pos": [
+            -228.0,
+            43.63,
+            -153.0
+          ],
+          "label": "통화문 중심(지도 맞춤점용) — 지금 없는 문, 《궁궐지》 궁장 칸수 비례와 옛 지도 3장(1908·1922·1937)으로 정한 곳",
+          "eras": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "buildingId": null,
+          "refGroundY": 43.63,
+          "sourceBuildingId": null
+        },
+        "changgyeong_w788189948_center": {
+          "pos": [
+            -222.8,
+            43.64,
+            -86.48
+          ],
+          "label": "창경궁 전각 중심(지도 앵커용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 43.64,
+          "sourceBuildingId": "w788189948"
+        },
+        "daehan_main_origin": {
+          "pos": [
+            0.0,
+            52.25,
+            0.0
+          ],
+          "label": "대한의원 본관 원점 (0,0)(지도 앵커용)",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 52.25,
+          "sourceBuildingId": "daehan_main"
+        },
+        "myeongjeongjeon_center": {
+          "pos": [
+            -358.22,
+            46.81,
+            -36.46
+          ],
+          "label": "창경궁 명정전 중심(지도 앵커용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 46.81,
+          "sourceBuildingId": "w380863260"
+        },
+        "gongup_main_center": {
+          "pos": [
+            327.9,
+            39.07,
+            -1.3
+          ],
+          "label": "구 공업전습소 본관 중심(지도 앵커용)",
+          "eras": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 39.07,
+          "sourceBuildingId": "w776794476"
+        },
+        "tongmyeongjeon_center": {
+          "pos": [
+            -463.12,
+            52.75,
+            -140.13
+          ],
+          "label": "창경궁 통명전 중심(지도 정합·검증용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 52.75,
+          "sourceBuildingId": "w170199436"
+        },
+        "artists_house_center": {
+          "pos": [
+            351.75,
+            41.84,
+            -166.41
+          ],
+          "label": "예술가의 집(구 경성제대 본관) 중심(지도 외곽 정합용)",
+          "eras": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 41.84,
+          "sourceBuildingId": "w750371347"
+        },
+        "naksan_wall_ne_bend": {
+          "pos": [
+            748.5,
+            123.82,
+            -380.0
+          ],
+          "label": "낙산 한양도성 북측 꺾임각(지도 외곽 정합용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 123.82,
+          "sourceBuildingId": null
+        },
+        "naksan_wall_se_apex": {
+          "pos": [
+            834.0,
+            98.02,
+            285.0
+          ],
+          "label": "낙산 한양도성 남서 꼭짓점(지도 외곽 정합용)",
+          "eras": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 98.02,
+          "sourceBuildingId": null
+        },
+        "dongsung_ihwa_junction": {
+          "pos": [
+            484.18,
+            44.32,
+            -168.02
+          ],
+          "label": "동숭길×이화장길 교차로(지도 외곽 정합용)",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 44.32,
+          "sourceBuildingId": null
+        },
+        "ihwa_south_junction": {
+          "pos": [
+            497.0,
+            39.7,
+            177.0
+          ],
+          "label": "이화장길×이화동길 교차로(지도 외곽 정합용)",
+          "eras": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "buildingId": null,
+          "refGroundY": 39.7,
+          "sourceBuildingId": null
+        },
+        "annex_west_SW_line_cross": {
+          "pos": [
+            -54.58,
+            51.033,
+            6.05
+          ],
+          "label": "서쪽 날개채 서쪽 변과 남쪽 변을 이은 모서리(1916년 부지평면도 맞춤용)",
+          "eras": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "buildingId": null,
+          "refGroundY": 51.033,
+          "sourceBuildingId": "annex_west"
+        }
+      }
+    }
+  ]
+}

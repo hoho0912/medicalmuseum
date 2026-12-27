@@ -1,0 +1,1672 @@
+{
+ "rows": {
+  "preset_1908_front_saplings": {
+   "checkedAt": "2026-12-26 12:30",
+   "closed": "12-26 위 한도를 풀고 다시 맞춤(사용자 말씀: 한도에 걸리면 풀고 다시 맞춤). 답은 땅 위 8.34m, 높은 땅·건물·장비로 설명되지 않아 「설명되지 않음」으로 기록. 남은 차이: 뺀 점 road_bend_w32_78 51px",
+   "fails": [
+    "뺀 점 어긋남 최대 51px(3.16%, road_bend_w32_78)"
+   ],
+   "key": "396e25d3b9ff0532",
+   "pass": false,
+   "rmsPctW": 0.57,
+   "rmsPx": 9.09,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/upfree/preset_1908_front_saplings/qa_outline_upfree.png",
+    "key": "396e25d3b9ff0532",
+    "note": "12-26 위 한도를 풀고 다시 푼 값(땅 위 8.34m). 본관 시계탑·양쪽 박공·창 줄의 외곽선이 사진의 본관과 겹치고, 왼쪽 단층 병실의 지붕선도 겹침. 진입로는 위쪽 구간이 사진의 길에 가깝고 아래쪽 갈래는 사진에 없는 곳에 놓임",
+    "result": "맞음",
+    "sha256": "9fdbb8c17c0ddcacabb4598b45600e6584be1c606d4f06d4b75c49345ce05776"
+   },
+   "warns": [
+    "땅 위 +8.34m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1908_main_gate": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "2ffaabe1b647b4d9",
+   "pass": true,
+   "rmsPctW": 0.75,
+   "rmsPx": 8.44,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/preset_1908_main_gate/floor09/qa_outline_floor09.png",
+    "key": "2ffaabe1b647b4d9",
+    "note": "땅 위 하한 0.9m로 다시 푼 값(땅 위 1.25m). 문기둥 3개의 머리와 몸, 시계탑, 수위실 지붕, 오른쪽 담 윗선이 사진과 겹침. 문기둥 밑과 왼쪽 담 밑은 외곽선이 사진보다 위에서 끊김",
+    "result": "맞음",
+    "sha256": "ce1713d3ec3c54319c55bc6348726750053365390077af8d7397cc18123de2f3"
+   },
+   "warns": [
+    "주점 가로 0.415"
+   ]
+  },
+  "preset_1908_rear_wards": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "75ce8af45b42df82",
+   "pass": true,
+   "rmsPctW": 0.28,
+   "rmsPx": 1.58,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "ward_w1": "맞음"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1908_rear_wards.png",
+    "key": "75ce8af45b42df82",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 가운데 본관과 그 앞 병동들의 외곽선이 사진과 겹침, 왼쪽 앞 병동은 지붕선이 20～30px 위",
+    "result": "맞음",
+    "sha256": "98c4518a8d3b44f7e704096592a37ccebf4f0752f0d341742f8fd8f46390c9e0"
+   },
+   "warns": []
+  },
+  "preset_1908_rutgers": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [
+    "다시 풀면 카메라가 3.5m 옮겨 감"
+   ],
+   "key": "60b723bae9f54a1d",
+   "pass": false,
+   "rmsPctW": 0.77,
+   "rmsPx": 11.39,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1908_rutgers.png",
+    "key": "60b723bae9f54a1d",
+    "note": "공사 중인 본관의 동쪽 벽·창·처마와 비계 속 시계탑 자리에 외곽선이 놓임",
+    "result": "맞음",
+    "sha256": "72e5cef02b99a12fce9b695cc5d01a426e8ec8b760fad57ca341e5b16f33af47"
+   },
+   "warns": [
+    "주점 가로 0.400"
+   ]
+  },
+  "preset_1910_daehan": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [
+    "풀이 오차 37px(2.33%)",
+    "뺀 점 어긋남 최대 213px(13.3%, road_w48_90)"
+   ],
+   "key": "386bdef1dc97bc71",
+   "pass": false,
+   "rmsPctW": 2.33,
+   "rmsPx": 37.35,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1910_daehan.png",
+    "key": "386bdef1dc97bc71",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 본관 시계탑·지붕선·현관·창 줄의 외곽선이 사진의 본관과 겹침",
+    "result": "맞음",
+    "sha256": "56423b4e24594385bba98821db9a29cbaff421259a4d5fec878a709f9a4c1a22"
+   },
+   "warns": [
+    "주점 가로 0.400",
+    "땅 위 +4.06m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1910_field_front": {
+   "checkedAt": "2026-12-26 10:11",
+   "fails": [
+    "뺀 점 어긋남 최대 75px(4.66%, ward_w1_front_W_eave(ray))",
+    "다시 풀면 카메라가 15.0m 옮겨 감"
+   ],
+   "key": "29347fb6d482e4ed",
+   "pass": false,
+   "rmsPctW": 0.65,
+   "rmsPx": 10.4,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/terrain_1600_west_20261226/photo_qa/qa_outline_preset_1910_field_front.png",
+    "key": "29347fb6d482e4ed",
+    "note": "12-26 1:600 도면 서쪽을 다시 놓아 땅을 만든 뒤 다시 엶. 주요 건물 외곽선이 사진의 건물과 겹치는 것이 앞 기록과 같음: 본관의 시계탑·지붕선·창·현관 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "cb4a3d95dcb19df2076c314f1be9b5eb3dc5f666bd3a8bc7d0582e4d4e362d6c"
+   },
+   "warns": [
+    "주점 가로 0.238",
+    "땅 위 +7.54m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1911_annual1_wide": {
+   "checkedAt": "2026-12-26 11:42",
+   "fails": [
+    "다시 풀면 카메라가 7.3m 옮겨 감"
+   ],
+   "key": "40fa65c17a145b86",
+   "pass": false,
+   "rmsPctW": 0.48,
+   "rmsPx": 7.7,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "어긋남",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/preset_1911_annual1_wide/nofloor/qa_outline_nofloor.png",
+    "key": "40fa65c17a145b86",
+    "note": "12-26 하한을 풀면 땅 밑으로 내려가 하한 0.9m를 다시 건 값(남쪽 152m). 본관과 동쪽 탑의 외곽선이 사진과 겹침. 서쪽 날개채 환기탑은 사진보다 오른쪽으로 약 40화소 벗어남. 카메라 검사는 불통과",
+    "result": "맞음",
+    "sha256": "13e450883ebbb540638914ae1ea392e600371c007486a8e0d4194099f8aa26fb"
+   },
+   "warns": [
+    "주점 세로 0.920"
+   ]
+  },
+  "preset_1912_ggh_south": {
+   "checkedAt": "2026-12-26 10:11",
+   "fails": [
+    "점 5개(최소 6)",
+    "뺀 점 어긋남 가운데 값 25px(2.27%)"
+   ],
+   "key": "e70b6d1b28578ed8",
+   "pass": false,
+   "rmsPctW": 0.8,
+   "rmsPx": 8.74,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/terrain_1600_west_20261226/photo_qa/qa_outline_preset_1912_ggh_south.png",
+    "key": "e70b6d1b28578ed8",
+    "note": "12-26 1:600 도면 서쪽을 다시 놓아 땅을 만든 뒤 다시 엶. 주요 건물 외곽선이 사진의 건물과 겹치는 것이 앞 기록과 같음: 본관의 시계탑·박공·창 외곽선이 사진과 겹침, 오른쪽 동쪽 날개채도 사진의 건물에 놓임",
+    "result": "맞음",
+    "sha256": "c462c5f812881ce10ca38e5545a3c8f34a8af8ca6978aba3a9ab878b2f7acfa1"
+   },
+   "warns": [
+    "땅 위 +16.43m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1913_annual_honkan_3071_vol2": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "953753670b10fac7",
+   "pass": true,
+   "rmsPctW": 0.33,
+   "rmsPx": 5.24,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1913_annual_honkan_3071_vol2.png",
+    "key": "953753670b10fac7",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 시계탑, 본관 벽과 창, 오른쪽 동쪽 날개채의 돔·처마·창, 왼쪽 끝 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "1848635eb2716a73c0862a8ead5fcbb96bc9acb5e06397877dcf674fc752d5f3"
+   },
+   "warns": [
+    "땅 위 +2.63m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1913_panorama": {
+   "checkedAt": "2026-12-26 10:11",
+   "fails": [],
+   "key": "9282a713d7b84cd4",
+   "pass": true,
+   "rmsPctW": 0.72,
+   "rmsPx": 11.4,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/terrain_1600_west_20261226/photo_qa/qa_outline_preset_1913_panorama.png",
+    "key": "9282a713d7b84cd4",
+    "note": "12-26 1:600 도면 서쪽을 다시 놓아 땅을 만든 뒤 다시 엶. 주요 건물 외곽선이 사진의 건물과 겹치는 것이 앞 기록과 같음: 본관의 시계탑·지붕·창, 왼쪽 서쪽 날개채, 오른쪽 동쪽 날개채 외곽선이 사진의 건물과 겹침",
+    "result": "맞음",
+    "sha256": "d98acc7ac40cd0df44db1e5ea299cbdc27f604d6f1548b435115d444edce0360"
+   },
+   "warns": [
+    "주점 가로 0.600",
+    "주점 세로 0.220",
+    "땅 위 +37.48m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1915_gov_hosp": {
+   "checkedAt": "2026-12-26 11:42",
+   "fails": [],
+   "key": "76f06b630b25e0fd",
+   "pass": true,
+   "rmsPctW": 0.56,
+   "rmsPx": 9.0,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/p7/preset_1915_gov_hosp/nofloor/qa_outline_nofloor.png",
+    "key": "76f06b630b25e0fd",
+    "note": "12-26 높이 하한을 풀고 다시 푼 값(땅 위 0.89m). 시계탑·동쪽 날개채 돔과 처마·본관 벽과 창, 왼쪽 끝 서쪽 날개채의 외곽선이 사진의 건물과 겹침. 동쪽 날개채 기단 아랫부분은 외곽선이 사진보다 위에서 끊김",
+    "result": "맞음",
+    "sha256": "def9f28fe486db3dda6caaf0b025b61722709f445582404e6610e1827cff1780"
+   },
+   "warns": [
+    "땅 위 +0.89m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+   ]
+  },
+  "preset_1916_annual_honkan_3071_vol3": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "51fb91d5c3b1dea7",
+   "pass": true,
+   "rmsPctW": 0.32,
+   "rmsPx": 5.19,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1916_annual_honkan_3071_vol3.png",
+    "key": "51fb91d5c3b1dea7",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 시계탑, 본관 벽과 창, 동쪽 날개채의 돔·처마·창, 왼쪽 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "e9a430e453e25cb2f504b7005ea62782fd85abb5815abd015a864418811ae522"
+   },
+   "warns": [
+    "땅 위 +2.83m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1920s_gov_hosp_south": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [],
+   "key": "dae99fb46e09ac9d",
+   "pass": true,
+   "rmsPctW": 0.24,
+   "rmsPx": 3.89,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1920s_gov_hosp_south.png",
+    "key": "dae99fb46e09ac9d",
+    "note": "시계탑과 현관, 본관 동쪽 박공과 창, 왼쪽 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "b04c617fc2a264f6a6d542cd096860d2c75715b0a89d145fba7cede4827c6cce"
+   },
+   "warns": [
+    "땅 위 +3.13m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1920s_hinode": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "be0c3ae05ef15cb9",
+   "pass": true,
+   "rmsPctW": 0.52,
+   "rmsPx": 4.65,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1920s_hinode.png",
+    "key": "be0c3ae05ef15cb9",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 시계탑, 현관, 본관 벽과 창, 왼쪽 서쪽 날개채 돔 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "e249660b96ad514da75e40eaaa894822f3942cf17a1b36357d495fc90cf12a46"
+   },
+   "warns": [
+    "땅 위 +2.35m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+   ]
+  },
+  "preset_1920s_tower_top_snuh": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [
+    "다시 풀면 카메라가 4.2m 옮겨 감"
+   ],
+   "key": "b008360ea2b7de09",
+   "pass": false,
+   "rmsPctW": 0.8,
+   "rmsPx": 2.96,
+   "seen": {
+    "buildings": {
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1920s_tower_top_snuh.png",
+    "key": "b008360ea2b7de09",
+    "note": "시계탑의 돔·시계·처마와 현관, 왼쪽 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "eb7362ac6df7d07077b759da562ad78b2cd7b5da872bfd375e98e343c21cc2c2"
+   },
+   "warns": [
+    "주점 세로 0.920",
+    "땅 위 +3.78m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1921_panorama": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [],
+   "key": "cdee2f8806e7f915",
+   "pass": true,
+   "rmsPctW": 0.66,
+   "rmsPx": 8.14,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1921_panorama.png",
+    "key": "cdee2f8806e7f915",
+    "note": "본관의 시계탑·지붕·창과 왼쪽 서쪽 날개채, 오른쪽 동쪽 건물 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "f693c34b04179c0661895ac4c0827cc4235fd0b88089204503b7e482c043a4fb"
+   },
+   "warns": [
+    "주점 가로 0.400",
+    "땅 위 +8.01m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1923_annual8_sw": {
+   "checkedAt": "2026-12-26 11:29",
+   "closed": "12-25 오후 다시 풀이는 사진기가 남서쪽 건물 평면 안(-97.94, 75.0)으로 들어가 되돌림. 12-26 높이 하한을 0.9m로 낮춰 다시 풀어도 14.85m 옮겨 가고 땅 위 8.96m. 겹친 그림은 지금 값에서 시계탑·본관·서쪽 날개채 지붕이 겹침. 남은 차이: 뺀 점 turret_finial 59px, 다시 풀면 14.8m 옮겨 감",
+   "fails": [
+    "뺀 점 어긋남 최대 59px(3.71%, turret_finial)",
+    "다시 풀면 카메라가 14.8m 옮겨 감"
+   ],
+   "key": "1b65d4533f755a87",
+   "pass": false,
+   "rmsPctW": 0.66,
+   "rmsPx": 10.58,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1923_annual8_sw.png",
+    "key": "1b65d4533f755a87",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 시계탑·본관·오른쪽 동쪽 건물·가운데 서쪽 날개채 지붕·왼쪽 남서쪽 건물의 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "b2291f744beaa93d05a12cc35057928c6ccc20f3a00bd0a952e4a1889a9ed3b4"
+   },
+   "warns": [
+    "주점 가로 0.581",
+    "땅 위 +2.52m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+   ]
+  },
+  "preset_1924_outpatient_glass": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [],
+   "key": "fa6fe3747d9a72e4",
+   "pass": true,
+   "rmsPctW": 0.41,
+   "rmsPx": 6.6,
+   "seen": {
+    "buildings": {
+     "annex_west": "안 보임",
+     "outpatient_1924": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1924_outpatient_glass.png",
+    "key": "fa6fe3747d9a72e4",
+    "note": "12-26 높이를 고친 모델을 넣은 뒤 다시 엶. 외래진료소의 창·처마·지붕 선·현관 차양이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "72b84f276ea114aef6a3bb4ea2e6572aa581ea6c649dfe72f43d75a57a1a7448"
+   },
+   "warns": []
+  },
+  "preset_1924_outpatient_shisei": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [],
+   "key": "cc66978b1c420790",
+   "pass": true,
+   "rmsPctW": 0.48,
+   "rmsPx": 3.32,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "outpatient_1924": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1924_outpatient_shisei.png",
+    "key": "cc66978b1c420790",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 외래진료소 창과 지붕 비탈, 본관 시계탑·정면이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "7ed903217004604349167846e397fba1977b527282e78861ecf0ea1b418f8def"
+   },
+   "warns": [
+    "주점 가로 0.600",
+    "땅 위 +3.30m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1924_zenmen_s": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [],
+   "key": "a193dd4aa39345ad",
+   "pass": true,
+   "rmsPctW": 0.49,
+   "rmsPx": 7.92,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "안 보임",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "outpatient_1924": "맞음",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1924_zenmen_s.png",
+    "key": "a193dd4aa39345ad",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 왼쪽 끝 외래진료소의 처마·창, 본관, 오른쪽 날개채가 사진과 겹침. 사진기 땅 위 4.26m는 설명되지 않음으로 적혀 있음",
+    "result": "맞음",
+    "sha256": "67132d5e5d87f3775a1c34dd28c79857322c1f3ba3b6952b29474362fb72126b"
+   },
+   "warns": [
+    "땅 위 +4.26m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1925_nmk_gp7352": {
+   "checkedAt": "2026-12-27 08:09",
+   "fails": [],
+   "key": "75a2b6f884b38412",
+   "pass": true,
+   "rmsPctW": 0.26,
+   "rmsPx": 7.93,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "안 보임",
+     "corridor_w": "안 보임",
+     "corridor_x_mid_1916": "안 보임",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "kitchen_1908": "안 보임",
+     "ward_e1": "안 보임",
+     "ward_e2": "안 보임",
+     "ward_e3": "안 보임",
+     "ward_w1": "안 보임",
+     "ward_w2": "안 보임",
+     "ward_w3": "안 보임",
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7352.png",
+    "key": "75a2b6f884b38412",
+    "note": "2026-12-27 08:55 정전 일곽·수복청 일곽을 새 모델로 바꾼 뒤에도 정전·행각·외삼문·궁장·시계탑이 겹침",
+    "result": "맞음",
+    "sha256": "72d796fe9f1272c7a81d486b8b0fa5ae39b5d4014aca37d933ec045c0ac8cdb2"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7353": {
+   "checkedAt": "2026-12-27 08:09",
+   "fails": [],
+   "key": "ed69563f0cf4373e",
+   "pass": true,
+   "rmsPctW": 0.63,
+   "rmsPx": 19.04,
+   "seen": {
+    "buildings": {
+     "corridor_w": "안 보임",
+     "corridor_x_mid_1916": "안 보임",
+     "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "kitchen_1908": "안 보임",
+     "ward_e3": "안 보임",
+     "ward_w1": "안 보임",
+     "ward_w2": "안 보임",
+     "ward_w3": "안 보임",
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7353.png",
+    "key": "ed69563f0cf4373e",
+    "note": "2026-12-27 08:55 정전 일곽을 새 모델로 바꾼 뒤에도 정전·행각·외삼문·궁장이 겹침",
+    "result": "맞음",
+    "sha256": "906d5b97a0bd23b99eba7148535d6af6ca7d83e1b772945aeba413a234ad935c"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7354": {
+   "checkedAt": "2026-12-27 08:24",
+   "fails": [
+    "주점 가로 0.600",
+    "발판 +0.00m 위 사진기 +2.67m (설명되지 않음)"
+   ],
+   "key": "e9d371d074141c3f",
+   "pass": false,
+   "rmsPctW": 0.44,
+   "rmsPx": 13.13,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7354.png",
+    "key": "e9d371d074141c3f",
+    "note": "2026-12-27 08:55 정전 일곽·수복청 일곽을 새 모델로 바꾼 뒤에도 궁장·외삼문·정전 지붕이 겹침. 외삼문 앞의 벽돌 건물은 사진에 없음",
+    "result": "맞음",
+    "sha256": "938ef23f5961281ca20ff979c1badfd411c407cdfe0073870bff4ff9b0699dbd"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7355": {
+   "checkedAt": "2026-12-27 08:24",
+   "fails": [
+    "발판 +0.00m 위 사진기 +2.95m (설명되지 않음)"
+   ],
+   "key": "425f7e22d524d96d",
+   "pass": false,
+   "rmsPctW": 0.63,
+   "rmsPx": 18.89,
+   "seen": {
+    "buildings": {
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/yhj_wall_20261227/qa2/qa_outline_gp7355.png",
+    "key": "425f7e22d524d96d",
+    "note": "2026-12-27 08:26 새로 짚은 점 9개로 풂. 외삼문의 용마루·처마·기둥과 양옆 궁장의 기와선이 겹침",
+    "result": "맞음",
+    "sha256": "85dc80131e9f3c0b95cf0f78844c132a5bba7b3c800dbd11943c9b175d4a432d"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7356": {
+   "checkedAt": "2026-12-27 08:24",
+   "fails": [
+    "풀이 오차 31px(1.04%)",
+    "뺀 점 어긋남 가운데 값 57px(1.9%)",
+    "뺀 점 어긋남 최대 96px(3.18%, 용마루 끝 장식 북)"
+   ],
+   "key": "378e9e3d515c8564",
+   "pass": false,
+   "rmsPctW": 1.04,
+   "rmsPx": 31.22,
+   "seen": {
+    "buildings": {
+     "kth_main_wing_s": "안 보임"
+    },
+    "image": "out/yhj_wall_20261227/qa2/qa_outline_gp7356.png",
+    "key": "378e9e3d515c8564",
+    "note": "2026-12-27 08:26 새로 짚은 점 7개로 풂. 외삼문 북쪽 옆면의 지붕선·처마·기둥이 겹침. 북쪽 담은 사진에서 이미 헐린 상태",
+    "result": "맞음",
+    "sha256": "40c90b0d6348e6489df8631dbe3c278efa9707b3569da6fa7f2d5a9fad6611e2"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7357": {
+   "checkedAt": "2026-12-27 08:24",
+   "fails": [
+    "점 5개(최소 6)",
+    "풀이 오차 55px(2.45%)",
+    "뺀 점 어긋남 가운데 값 74px(3.32%)",
+    "뺀 점 어긋남 최대 125px(5.58%, 박공 기와 꼭대기)",
+    "주점 가로 0.600"
+   ],
+   "key": "58314468213673fa",
+   "pass": false,
+   "rmsPctW": 2.45,
+   "rmsPx": 54.89,
+   "seen": {
+    "buildings": {},
+    "image": "out/yhj_wall_20261227/qa2/qa_outline_gp7357.png",
+    "key": "58314468213673fa",
+    "note": "2026-12-27 08:26 새로 짚은 점 5개로 풂. 외삼문 남쪽 옆면의 처마 끝과 기둥은 겹치고 용마루 끝은 0.3m쯤 높이 놓임. 점이 적어 사진기가 정해지지 않음",
+    "result": "어긋남",
+    "sha256": "0307ec92cdaf3395734e9695b8e10af10df8b436efe4e33384e1a16f243737d6"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7359": {
+   "checkedAt": "2026-12-27 06:17",
+   "fails": [
+    "풀이 오차 45px(1.5%)",
+    "다시 풀면 카메라가 5.0m 옮겨 감"
+   ],
+   "key": "24f9478511651ec3",
+   "pass": false,
+   "rmsPctW": 1.5,
+   "rmsPx": 45.1,
+   "seen": {
+    "buildings": {
+     "annex_west": "안 보임",
+     "corridor_w": "안 보임",
+     "corridor_x_mid_1916": "안 보임",
+     "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "kitchen_1908": "안 보임",
+     "ward_e3": "안 보임",
+     "ward_w1": "안 보임",
+     "ward_w2": "안 보임",
+     "ward_w3": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/yhj_place_20261227/qa/qa_outline_gp7359.png",
+    "key": "24f9478511651ec3",
+    "note": "2026-12-27 중삼문 지붕선·기둥·문짝, 양옆 행각의 지붕, 오른쪽 뒤 재실 지붕이 사진과 겹침(원래 화소로 잘라 확인). 왼쪽 뒤 향대청 지붕은 약 30화소 다름",
+    "result": "맞음",
+    "sha256": "634b4f751b9b26076ecd57e8224a80ebf6bf8bfbc13e2cd2c07dfc5ccf88c51f"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7360": {
+   "checkedAt": "2026-12-27 06:17",
+   "fails": [
+    "풀이 오차 58px(1.94%)",
+    "뺀 점 어긋남 가운데 값 104px(3.46%)",
+    "뺀 점 어긋남 최대 135px(4.49%, 중삼문 4)",
+    "다시 풀면 카메라가 6.4m 옮겨 감"
+   ],
+   "key": "1c2f528315dc9601",
+   "pass": false,
+   "rmsPctW": 1.94,
+   "rmsPx": 58.27,
+   "seen": {
+    "buildings": {
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/yhj_place_20261227/qa/qa_outline_gp7360.png",
+    "key": "1c2f528315dc9601",
+    "note": "2026-12-27 중삼문 뒷면의 지붕선·기와골·기둥·문짝과 양옆 행각이 사진과 겹침(원래 화소로 잘라 확인)",
+    "result": "맞음",
+    "sha256": "7ff69625ba28a9f8bee9637a0f37c43a0d045f44efc88052f52886925dbb08bf"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7362": {
+   "checkedAt": "2026-12-27 08:46",
+   "fails": [
+    "뺀 점 어긋남 가운데 값 40px(1.32%)",
+    "뺀 점 어긋남 최대 92px(3.08%, 월대 북동 모서리)",
+    "주점 가로 0.411"
+   ],
+   "key": "d3249a6d94499f0b",
+   "pass": false,
+   "rmsPctW": 0.34,
+   "rmsPx": 10.09,
+   "seen": {
+    "buildings": {
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_gate_20261227/qa2/qa_outline_gp7362.png",
+    "key": "d3249a6d94499f0b",
+    "note": "2026-12-27 09:08 일각문을 옮긴 새 모델로 월대 변·어재실 지붕·일각문의 지붕과 문틀·양옆 담 끝이 겹침. 사진 왼쪽의 담(문에서 서쪽으로 약 13m부터)은 모델이 사진보다 0.4～1.0m 높고, 어재실 서쪽 처마는 모델이 약 0.5m 짧음",
+    "result": "맞음",
+    "sha256": "e20c0647803c2fcaf54114c7599938fce5e5db50366721da92e60e959b4e43f2"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7363": {
+   "checkedAt": "2026-12-27 06:17",
+   "fails": [],
+   "key": "656e6419abc25e0f",
+   "pass": true,
+   "rmsPctW": 0.29,
+   "rmsPx": 8.69,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7363.png",
+    "key": "656e6419abc25e0f",
+    "note": "2026-12-27 08:55 새 모델의 북쪽 담 윗선과 북동 모서리, 신문 북쪽 행각의 지붕·기둥·유리창이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "ae39ed99b1ff6ca64307ea9f77d03ea339cf5897742d562908ce13ce2def2dfb"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7364": {
+   "checkedAt": "2026-12-27 06:17",
+   "fails": [],
+   "key": "0b5c33efaf6622a2",
+   "pass": true,
+   "rmsPctW": 0.23,
+   "rmsPx": 7.03,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "kth_main_wing_s": "안 보임",
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7364.png",
+    "key": "0b5c33efaf6622a2",
+    "note": "2026-12-27 08:55 신문과 남쪽 행각의 지붕·기둥은 겹침. 남쪽 담은 3D의 땅이 높아 땅 위로 올린 것이어서 사진보다 높음",
+    "result": "맞음",
+    "sha256": "88ab3ab566b668f2449b00dbd9e66b32f05e0839fd60f89201c6d94a11351309"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7366": {
+   "checkedAt": "2026-12-27 06:17",
+   "fails": [],
+   "key": "4ff76845884fd5c9",
+   "pass": true,
+   "rmsPctW": 0.19,
+   "rmsPx": 5.72,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7366.png",
+    "key": "4ff76845884fd5c9",
+    "note": "2026-12-27 08:55 신문과 북쪽 행각의 지붕·유리창은 겹침. 왼쪽 남쪽 담은 땅 위로 올린 것이어서 사진보다 높음",
+    "result": "맞음",
+    "sha256": "a3ebe7fabeb4d55ef9f7f678c7eff152091041711675b7950818aaa58a5c1bb6"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7367": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "정합점 없음"
+   ],
+   "key": null,
+   "pass": false,
+   "rmsPctW": null,
+   "rmsPx": null,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "안 보임",
+     "corridor_w": "안 보임",
+     "corridor_x_mid_1916": "안 보임",
+     "daehan_main": "안 보임",
+     "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "kitchen_1908": "안 보임",
+     "ward_e1": "안 보임",
+     "ward_e2": "안 보임",
+     "ward_e3": "안 보임",
+     "ward_w1": "안 보임",
+     "ward_w2": "안 보임",
+     "ward_w3": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7367.png",
+    "key": "no-points",
+    "note": "2026-12-27 08:55 동행각 북쪽 끝은 겹침. 제관방·중삼문 지붕은 모델이 사진보다 작음(오늘 넣은 모델이 아님)",
+    "result": "어긋남",
+    "sha256": "6a7d72048b6848a2bcaa53aee9560e6a5dcb57de19bced3e746cb9f7ed764c89"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7370": {
+   "checkedAt": "2026-12-27 08:46",
+   "fails": [
+    "풀이 오차 41px(1.37%)",
+    "뺀 점 어긋남 가운데 값 54px(1.79%)",
+    "뺀 점 어긋남 최대 97px(3.22%, 어재실 용마루 동끝)"
+   ],
+   "key": "b9b4fd73a7e7dabc",
+   "pass": false,
+   "rmsPctW": 1.37,
+   "rmsPx": 41.21,
+   "seen": {
+    "buildings": {
+     "yonghuijeon_main": "맞음"
+    },
+    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7370.png",
+    "key": "b9b4fd73a7e7dabc",
+    "note": "2026-12-27 08:55 지붕 끝 6곳으로 다시 풂. 신문 북쪽 행각의 용마루 끝, 어재실 지붕, 예재실 용마루 끝이 겹침. 어재실 처마는 모델이 사진보다 양옆으로 짧고 예재실 용마루는 조금 높음",
+    "result": "맞음",
+    "sha256": "d2bdd8981628073ab016bcae87335cfbc420322eb3ae3c34ab65bcf27a88492f"
+   },
+   "warns": []
+  },
+  "preset_1925_pines_side": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [
+    "뺀 점 어긋남 최대 82px(5.14%, 탑 남서쪽 벽 모서리)"
+   ],
+   "key": "664a919d9c5fc971",
+   "pass": false,
+   "rmsPctW": 0.33,
+   "rmsPx": 5.23,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1925_pines_side.png",
+    "key": "664a919d9c5fc971",
+    "note": "시계탑의 돔·시계·처마, 현관, 본관 동쪽 박공과 창, 왼쪽 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "a57d2bbec0b8760989ad27364d0ef2f693cc7c99b99e6647369ddabead821976"
+   },
+   "warns": [
+    "땅 위 +3.32m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1926_zenmen_se": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [],
+   "key": "b0facf54642b6877",
+   "pass": true,
+   "rmsPctW": 0.32,
+   "rmsPx": 5.14,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "outpatient_1924": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1926_zenmen_se.png",
+    "key": "b0facf54642b6877",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 외래진료소 지붕·창, 서쪽 날개채 돔, 본관, 동쪽 날개채가 사진과 겹침",
+    "result": "맞음",
+    "sha256": "9b62e7224aa8dc6af6fb1fc327441f594033623d9063acbb70a71d3ef477604c"
+   },
+   "warns": [
+    "주점 가로 0.591",
+    "땅 위 +2.62m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1927_kcda_daigaku_byoin": {
+   "checkedAt": "2026-12-26 14:41",
+   "fails": [],
+   "key": "ecc10460726000eb",
+   "pass": true,
+   "rmsPctW": 0.53,
+   "rmsPx": 5.4,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "안 보임",
+     "daehan_main": "맞음",
+     "outpatient_1924": "어긋남",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/kcda/move/preset_1927_kcda_daigaku_byoin/qa_outline_moved.png",
+    "key": "ecc10460726000eb",
+    "note": "12-26 새로 등록. 본관의 용마루·환기탑·양쪽 박공·시계탑·창 줄이 사진과 겹침. 외래진료소는 옮긴 자리에서도 외곽선이 사진보다 오른쪽으로 약 16화소 벗어남(옮기기 전 약 70화소). 땅과 길의 선은 사진과 겹치지 않음",
+    "result": "맞음",
+    "sha256": "c037c773d56978569cefc9762dbc03b190eec43a082d537c86af744ca09e8e7d"
+   },
+   "warns": [
+    "땅 위 +23.45m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_1928_20yr_hist": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "2dcf8b94aa9e95c6",
+   "pass": true,
+   "rmsPctW": 0.28,
+   "rmsPx": 2.7,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1928_20yr_hist.png",
+    "key": "2dcf8b94aa9e95c6",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 시계탑의 돔·시계·처마와 현관, 본관 벽과 창 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "45fe4ea4374520d1f11121d5c45c36b51c7e19696d17123b69909331f13102dd"
+   },
+   "warns": []
+  },
+  "preset_1928_yoran_se": {
+   "checkedAt": "2026-12-26 17:31",
+   "closed": "12-26 외래진료소 점 7개를 +0.70m 옮긴 뒤 camMoveM 0.1 아래까지 되풀이해 풂(오차 10.11 → 8.00px, 땅 위 5.58m). 주점 가로가 범위 끝 0.40에 걸려 6m 옮겨 다시 풀면 3.7m 옮겨 감. modern 방식은 주점 0.457·땅 위 4.63m·8.41px이나 통과 여부로 방식을 고르지 않아 쓰지 않음. 겹친 그림은 외래진료소·서쪽 날개채·본관이 겹침",
+   "fails": [
+    "다시 풀면 카메라가 3.7m 옮겨 감"
+   ],
+   "key": "120a1d58bda25032",
+   "pass": false,
+   "rmsPctW": 0.5,
+   "rmsPx": 8.0,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "outpatient_1924": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1928_yoran_se.png",
+    "key": "120a1d58bda25032",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 외래진료소 지붕·창 줄, 서쪽 날개채 돔, 본관 시계탑이 사진과 겹침. 사진기 검사는 불통과(주점이 범위 끝)",
+    "result": "맞음",
+    "sha256": "79ce8e40fb59a4ebf5ea1564e58687dfc3060b89890a14db6fefb0ddff09c966"
+   },
+   "warns": [
+    "주점 가로 0.400",
+    "땅 위 +5.58m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1930s_hosp_postcard": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [],
+   "key": "e3202aad62b2bc29",
+   "pass": true,
+   "rmsPctW": 0.21,
+   "rmsPx": 3.31,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1930s_hosp_postcard.png",
+    "key": "e3202aad62b2bc29",
+    "note": "시계탑, 현관, 본관 벽과 창, 왼쪽 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "52ab5e09999cdcc940fabd5bd22aea5f02fde98180cfbba4a2d1ca6bb316a36e"
+   },
+   "warns": [
+    "땅 위 +3.38m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1930s_imperial_univ_hosp_se": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [],
+   "key": "fd2265176269913e",
+   "pass": true,
+   "rmsPctW": 0.22,
+   "rmsPx": 3.57,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1930s_imperial_univ_hosp_se.png",
+    "key": "fd2265176269913e",
+    "note": "시계탑, 본관 박공과 창, 오른쪽 동쪽 날개채 돔, 왼쪽 서쪽 날개채 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "800d1e87fe01dadafc442eb48fd9968f69e0605aa20ac10d029ae17267737670"
+   },
+   "warns": [
+    "주점 세로 0.851",
+    "땅 위 +5.03m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1930s_med_main": {
+   "checkedAt": "2026-12-25 20:23",
+   "fails": [
+    "다시 풀면 카메라가 3.5m 옮겨 감"
+   ],
+   "key": "86f65e00201e35e8",
+   "pass": false,
+   "rmsPctW": 0.21,
+   "rmsPx": 2.74,
+   "seen": {
+    "buildings": {
+     "keijo_med_north_lab": "맞음"
+    },
+    "image": "out/op_install_1225/qa_outline_med.png",
+    "key": "86f65e00201e35e8",
+    "note": "뷰어 화면에서 의화학교실과 왼쪽 뒤 강의실(1932 배치도의 講義室)의 벽·지붕·창이 엽서와 겹침. 강의실은 배치도보다 약 1.4m 남쪽. 3D에 없는 것: 굴뚝, 왼쪽 앞 헛간, 앞 벽의 흰 구조물, 박공 아랫줄 작은 창",
+    "result": "맞음",
+    "sha256": "fd76128094a28b51c850dd87ee4834060c7f50b762ebb9e2aa9241bdd3c59ea6"
+   },
+   "warns": [
+    "땅 위 +0.31m, 발판 높이(heightBasis.platformM) 없음 (사람 높이)"
+   ]
+  },
+  "preset_1930s_outpatient_cars": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [],
+   "key": "ab8df2dc7ff98979",
+   "pass": true,
+   "rmsPctW": 0.58,
+   "rmsPx": 4.4,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "안 보임",
+     "daehan_main": "안 보임",
+     "hamchunmun": "안 보임",
+     "keijo_med_east_quad": "안 보임",
+     "keijo_med_main_1926": "안 보임",
+     "keijo_univ_lib_e": "안 보임",
+     "outpatient_1924": "맞음",
+     "ward_w1": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1930s_outpatient_cars.png",
+    "key": "ab8df2dc7ff98979",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 창은 겹치고 지붕 선은 사진보다 조금 위(판정 숫자 1.30%, 한도 2%)",
+    "result": "맞음",
+    "sha256": "4bdbd75f532340e5898926d0b43138595c71c3eba22ee1de26061774a960d51f"
+   },
+   "warns": [
+    "땅 위 +4.06m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1930s_univ_aerial": {
+   "checkedAt": "2026-12-26 12:39",
+   "fails": [
+    "다시 풀면 카메라가 14.7m 옮겨 감"
+   ],
+   "key": "39dd2e56dec8b3ea",
+   "pass": false,
+   "rmsPctW": 0.7,
+   "rmsPx": 9.58,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "keijo_med_east_quad": "안 보임",
+     "keijo_med_main_1926": "안 보임",
+     "keijo_univ_lib_e": "안 보임",
+     "keijo_univ_science_hall": "안 보임",
+     "keijo_univ_south_hall": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/target/preset_1930s_univ_aerial/qa_outline_tgt.png",
+    "key": "39dd2e56dec8b3ea",
+    "note": "12-26 바라보는 점만 옮긴 뒤 다시 엶(사진기 값 그대로). 의학부 본관과 법문학부 본관·남쪽 강의동·도서관, 앞쪽 바위 비탈의 선이 사진과 겹침. 사진에는 의학부 본관의 동쪽 앞채가 아직 없는데 3D에는 있고, 앞의 돌담 2곳은 사진에 없음. 건물별 칸은 앞 기록 그대로 둠",
+    "result": "맞음",
+    "sha256": "825f893ef1de359e50a3429177d3def47226942d9d433e8cdd9ab5b7773b773e"
+   },
+   "warns": []
+  },
+  "preset_1934_keijo_univ": {
+   "checkedAt": "2026-12-26 12:39",
+   "fails": [
+    "풀이 오차 17px(1.31%)",
+    "뺀 점 어긋남 가운데 값 30px(2.26%)",
+    "뺀 점 어긋남 최대 170px(13.03%, inwangsan)",
+    "다시 풀면 카메라가 5.9m 옮겨 감"
+   ],
+   "key": "04a2d0aebff58b24",
+   "pass": false,
+   "rmsPctW": 1.31,
+   "rmsPx": 17.12,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "keijo_med_east_quad": "안 보임",
+     "keijo_med_main_1926": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/p7/target/preset_1934_keijo_univ/qa_outline_tgt.png",
+    "key": "04a2d0aebff58b24",
+    "note": "12-26 바라보는 점만 옮긴 뒤 다시 엶(사진기 값 그대로). 의학부 본관 동쪽 벽면의 양 끝·지붕선·바닥선·현관·창 줄이 사진과 겹침. 연돌은 사진보다 40화소쯤 오른쪽",
+    "result": "맞음",
+    "sha256": "07ed96889479a539132dd4ca20fd9fa9a92dce284831669f2e209acfb188c3ba"
+   },
+   "warns": [
+    "주점 가로 0.600",
+    "땅 위 +17.84m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1936_keijo_yiran": {
+   "checkedAt": "2026-12-26 11:29",
+   "fails": [],
+   "key": "099443de5759f697",
+   "pass": true,
+   "rmsPctW": 0.47,
+   "rmsPx": 6.1,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "ward_w1": "안 보임"
+    },
+    "image": "out/review_20261226/p7/floor09_same/qa_outline_preset_1936_keijo_yiran.png",
+    "key": "099443de5759f697",
+    "note": "12-26 풀이 높이 하한을 0.9m로 낮춘 뒤 다시 엶(사진기 값은 그대로). 시계탑, 현관, 본관 박공과 창, 왼쪽 서쪽 날개채 돔 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "ed28afb04e3869f8ade4e4375f9c62f8892b41c9bf497c01ca29d5e775338f65"
+   },
+   "warns": [
+    "주점 가로 0.301",
+    "주점 세로 0.220",
+    "땅 위 +3.51m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_1939_keijo_hosp_chimney": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "점 5개(최소 6)",
+    "뺀 점 어긋남 최대 181px(11.3%, kitchen_boiler_chimney_top)",
+    "다시 풀면 카메라가 3.5m 옮겨 감"
+   ],
+   "key": "d82f68eeeb2f3b17",
+   "pass": false,
+   "rmsPctW": 0.65,
+   "rmsPx": 10.36,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1939_keijo_hosp_chimney.png",
+    "key": "d82f68eeeb2f3b17",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "350c3cc4bfc5451cd0b527a3a6baa51593ad43b011e4d79f5435b201e6248b39"
+   },
+   "warns": [
+    "주점 가로 0.311",
+    "가로화각 92.3°",
+    "땅 위 +9.66m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1960_campus_aerial": {
+   "checkedAt": "2026-12-25 20:36",
+   "fails": [
+    "뺀 점 어긋남 최대 41px(4.25%, 행정관 남동 위)",
+    "다시 풀면 카메라가 74.1m 옮겨 감"
+   ],
+   "key": "c848f959a783b79f",
+   "pass": false,
+   "rmsPctW": 0.37,
+   "rmsPx": 3.61,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "안 보임",
+     "daehan_main": "안 보임",
+     "hamchunmun": "안 보임"
+    },
+    "image": "out/photo_fix_1225c/qa_outline_air.png",
+    "key": "c848f959a783b79f",
+    "note": "의대 행정관의 지붕선과 창 줄, 병동 4동의 지붕과 동쪽 끝이 사진과 겹침. 사진에 없는 3D 건물 3동(행정관 남쪽·서쪽과 의화학교실 상자 모델)과 북서쪽 건물의 모양은 모델 쪽이 다름",
+    "result": "맞음",
+    "sha256": "9a478be97fd82b80ad501b1b9b4085d161d8679036270885ab15a612f52b6dc9"
+   },
+   "warns": []
+  },
+  "preset_1960_campus_aerial_south": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [
+    "다시 풀면 카메라가 3.9m 옮겨 감"
+   ],
+   "key": "6bab3b4ae368819c",
+   "pass": false,
+   "rmsPctW": 0.49,
+   "rmsPx": 3.69,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "outpatient_1924": "맞음"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1960_campus_aerial_south.png",
+    "key": "6bab3b4ae368819c",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 외래진료소 지붕 테두리, 본관·두 날개채, 병동 줄이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "9f0dd2ea36d15fb601e77cb983e4c1d09a0483ba6a1b0bdffabae12d0e9eee01"
+   },
+   "warns": [
+    "주점 세로 0.220"
+   ]
+  },
+  "preset_1960_old_wards_aerial": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [
+    "다시 풀면 카메라가 2.6m 옮겨 감"
+   ],
+   "key": "ec7dd3730ff38093",
+   "pass": false,
+   "rmsPctW": 0.37,
+   "rmsPx": 5.89,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "맞음",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "outpatient_1924": "맞음"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1960_old_wards_aerial.png",
+    "key": "ec7dd3730ff38093",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 외래진료소 지붕 테두리와 본관·날개채가 사진과 겹침",
+    "result": "맞음",
+    "sha256": "f24a51aabeedecadc1a13e6ecb385b60fdfad25f522dd6e387d80ecd3cee5366"
+   },
+   "warns": [
+    "주점 가로 0.696",
+    "주점 세로 0.220"
+   ]
+  },
+  "preset_1968_main_gate": {
+   "checkedAt": "2026-12-26 17:31",
+   "fails": [],
+   "key": "c343babd0a6c37b2",
+   "pass": true,
+   "rmsPctW": 0.67,
+   "rmsPx": 6.45,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "annex_west": "안 보임",
+     "daehan_main": "안 보임",
+     "hamchunmun": "안 보임",
+     "keijo_univ_lib_e": "안 보임",
+     "keijo_univ_science_hall": "안 보임",
+     "keijo_univ_south_hall": "안 보임",
+     "outpatient_1924": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/review_20261226/op_model/qa_after/qa_outline_preset_1968_main_gate.png",
+    "key": "c343babd0a6c37b2",
+    "note": "12-26 고친 모델을 넣은 뒤 다시 엶. 정문 뒤 외래진료소의 지붕 선과 창 줄, 정문 기둥이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "df87635faf59258b04251db57d0266861e22b03b4399685151c39a60600acc9c"
+   },
+   "warns": []
+  },
+  "preset_1973_main_front": {
+   "checkedAt": "2026-12-25 16:07",
+   "fails": [
+    "뺀 점 어긋남 최대 42px(4.37%, flowerbed_W_curb)"
+   ],
+   "key": "3485ec2f67e5b056",
+   "pass": false,
+   "rmsPctW": 0.69,
+   "rmsPx": 6.69,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_1973_main_front.png",
+    "key": "3485ec2f67e5b056",
+    "note": "본관의 시계탑·지붕·창·현관과 뒤의 새 본관 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "a9b735f6f9c4c169f9a0363fc42eafd0dcccf9e16078c21cfd4d0849d7837ba2"
+   },
+   "warns": [
+    "땅 위 +4.04m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1973_ward3": {
+   "checkedAt": "2026-12-25 20:32",
+   "fails": [
+    "다시 풀면 카메라가 4.2m 옮겨 감"
+   ],
+   "key": "fc0043af41153ec2",
+   "pass": false,
+   "rmsPctW": 0.59,
+   "rmsPx": 5.66,
+   "seen": {
+    "buildings": {
+     "hamchunmun": "안 보임",
+     "keijo_univ_lib_e": "안 보임",
+     "keijo_univ_science_hall": "안 보임",
+     "keijo_univ_south_hall": "안 보임",
+     "ward_rc_r2_1939": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/op_install_1225/qa_outline_ward.png",
+    "key": "fc0043af41153ec2",
+    "note": "뷰어 화면에서 병동의 1·2층 창·환기구·빗물관·처마가 사진과 겹침. 뒤의 새 본관은 창 줄이 겹치고 오른쪽 끝 벽은 사진보다 오른쪽으로 더 나감(사진은 공사 중)",
+    "result": "맞음",
+    "sha256": "c25295dfc32383a1cc9088ffb821e23d91b1259d2fc8e6d84f6a2e0c256756af"
+   },
+   "warns": [
+    "땅 위 +5.80m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_1983_main_front": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "40e7ea7f1016bf6a",
+   "pass": true,
+   "rmsPctW": 0.29,
+   "rmsPx": 4.68,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_1983_main_front.png",
+    "key": "40e7ea7f1016bf6a",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "209d990036b816728a6a04810a49a26e16f12ac98327f3201288940b927a57af"
+   },
+   "warns": [
+    "땅 위 +3.77m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2002_main_aerial": {
+   "checkedAt": "2026-12-25 12:04",
+   "fails": [
+    "뺀 점 어긋남 가운데 값 34px(3.5%)",
+    "뺀 점 어긋남 최대 74px(7.61%, west_pav_NW_eave)",
+    "다시 풀면 카메라가 35.4m 옮겨 감"
+   ],
+   "key": "7911204b65f3c824",
+   "pass": false,
+   "rmsPctW": 0.65,
+   "rmsPx": 6.36,
+   "seen": {
+    "buildings": {
+     "annex_east": "어긋남",
+     "daehan_main": "맞음"
+    },
+    "image": "out/photo_recheck_20261225/final/qa_outline_preset_2002_main_aerial.png",
+    "key": "7911204b65f3c824",
+    "models": {
+     "annex_east": "5956a8bf9ae0",
+     "daehan_main": "baa1792c2658"
+    },
+    "note": "본관은 겹침. 동쪽 날개채는 탑이 약 9화소 왼쪽, 동쪽 끝이 약 37화소(가로의 3%) 왼쪽. 모델은 3차원 실측과 같고 이 사진은 카메라 검사 불통과",
+    "result": "맞음",
+    "sha256": "a764b41f23f154b90004513aa682247f8558d51e057549434e85b22232c1f0ef"
+   },
+   "warns": [
+    "주점 세로 0.900"
+   ]
+  },
+  "preset_2002_report_high_se": {
+   "checkedAt": "2026-12-25 09:27",
+   "fails": [],
+   "key": "1c765d5e9794a6df",
+   "pass": true,
+   "rmsPctW": 0.39,
+   "rmsPx": 6.26,
+   "seen": {
+    "image": "out/annex_move_20261225/overlay/qa_outline_preset_2002_report_high_se.png",
+    "key": "1c765d5e9794a6df",
+    "note": "본관과 동쪽 날개채의 외곽선이 사진과 겹친다(날개채를 0.49m 북쪽으로 옮긴 뒤, 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "f38068f2257d929760b4006202d91de49f526ac9f9d654336c2f19f07d059066"
+   },
+   "warns": [
+    "땅 위 +32.68m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_2002_report_night_sw": {
+   "checkedAt": "2026-12-25 17:49",
+   "fails": [],
+   "key": "9f05940f7779a159",
+   "pass": true,
+   "rmsPctW": 0.47,
+   "rmsPx": 7.5,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "keijo_med_main": "안 보임"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_2002_report_night_sw.png",
+    "key": "9f05940f7779a159",
+    "note": "확인되지 않는 점 3개를 빼고 다시 푼 뒤 시계탑의 돔·시계·처마, 본관 지붕선과 서쪽 박공, 뒤의 병원 건물 외곽선이 사진과 겹침",
+    "result": "맞음",
+    "sha256": "4c6f819155194c2960509560461ea2ad3ee69fbb663fec1e5f6db8121bb9f5a0"
+   },
+   "warns": [
+    "땅 위 +10.47m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2002_report_p012_a": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "4f00412fb26cb036",
+   "pass": true,
+   "rmsPctW": 0.37,
+   "rmsPx": 5.97,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_a.png",
+    "key": "4f00412fb26cb036",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "9cb0743e50a9c766aac364db8e9102b374f5023447092ffb716ef2e42114597c"
+   },
+   "warns": []
+  },
+  "preset_2002_report_p012_b": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "9d4d4f95b318dd80",
+   "pass": true,
+   "rmsPctW": 0.38,
+   "rmsPx": 6.1,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_b.png",
+    "key": "9d4d4f95b318dd80",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "ea3f0957c3dc2d9ec3392f0043aaed2e999448297fc81088c8257ffac5598fee"
+   },
+   "warns": [
+    "땅 위 +18.60m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_2002_report_p012_c": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 115px(7.21%, west_pav_SW_eave)"
+   ],
+   "key": "11bc3af9903c19aa",
+   "pass": false,
+   "rmsPctW": 0.27,
+   "rmsPx": 4.38,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "daehan_main": "맞음"
+    },
+    "image": "out/photo_recheck_1225b/qa_outline_2002_report_p012_c.png",
+    "key": "11bc3af9903c19aa",
+    "note": "시계탑의 돔·시계·처마와 서쪽 벽의 창·처마선 외곽선이 사진과 겹침(원래 크기로 엶. 앞 기록의 「지붕이 높다」는 줄인 그림에서 본 것)",
+    "result": "맞음",
+    "sha256": "08e9f697fa422374033b8041ec1b3d69433abfe3fee7092242d8bb8de8828194"
+   },
+   "warns": [
+    "땅 위 +5.54m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2002_report_p012_d": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "뺀 점 어긋남 최대 53px(3.3%, west_vent_top)",
+    "다시 풀면 카메라가 9.9m 옮겨 감"
+   ],
+   "key": "4ea7440309e545ff",
+   "pass": false,
+   "rmsPctW": 0.75,
+   "rmsPx": 11.99,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2002_report_p012_d.png",
+    "key": "4ea7440309e545ff",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "e5fbb617a7d07d3aa40760ed0c332e2befd52cbf3cfc2197c9fb5c71abb5c3aa"
+   },
+   "warns": [
+    "주점 가로 0.622"
+   ]
+  },
+  "preset_2007_high_se": {
+   "checkedAt": "2026-12-25 09:27",
+   "fails": [],
+   "key": "8e835b60c68de56f",
+   "pass": true,
+   "rmsPctW": 0.39,
+   "rmsPx": 6.26,
+   "seen": {
+    "image": "out/annex_move_20261225/overlay/qa_outline_preset_2007_high_se.png",
+    "key": "8e835b60c68de56f",
+    "note": "본관과 동쪽 날개채의 외곽선이 사진과 겹친다(날개채를 0.49m 북쪽으로 옮긴 뒤, 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "92b91e51ca793b00c9013e73c8c7208695cd12ada2f06aa984917205e89edff3"
+   },
+   "warns": [
+    "땅 위 +35.69m, 발판 높이(heightBasis.platformM) 없음 (건물)"
+   ]
+  },
+  "preset_2009_front_axis": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "810c2ba19e816f50",
+   "pass": true,
+   "rmsPctW": 0.21,
+   "rmsPx": 3.44,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2009_front_axis.png",
+    "key": "810c2ba19e816f50",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "02b72d914b6ca59d63d1193cb7bc3b8514ddeb4d019c5d43a6dcd63e007382a4"
+   },
+   "warns": [
+    "땅 위 +3.56m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2020_front_se": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [],
+   "key": "a67b2b1cffcf4bcc",
+   "pass": true,
+   "rmsPctW": 0.53,
+   "rmsPx": 8.54,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2020_front_se.png",
+    "key": "a67b2b1cffcf4bcc",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "449b2c0b995c5b707b4a67446740643728bc298e4e8f299b24d5abc1fdb4f770"
+   },
+   "warns": [
+    "땅 위 +4.39m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_2020_rear_north": {
+   "checkedAt": "2026-12-26 12:30",
+   "fails": [],
+   "key": "43e6c23772b62d6f",
+   "pass": true,
+   "rmsPctW": 0.2,
+   "rmsPx": 3.19,
+   "seen": {
+    "buildings": {
+     "daehan_main": "맞음"
+    },
+    "image": "out/review_20261226/p7/upfree/preset_2020_rear_north/qa_outline_upfree.png",
+    "key": "43e6c23772b62d6f",
+    "note": "12-26 위 한도를 풀고 다시 푼 값(땅 위 2.61m). 시계탑의 돔·시계·처마, 지붕 양쪽 환기탑, 처마선, 2층·1층 창 줄과 현관 아치의 외곽선이 사진과 겹침(원래 크기로 엶)",
+    "result": "맞음",
+    "sha256": "679fbae184cc1dc04ba49faa88d4574ddf482f3df3c7a83c9165a06548a91061"
+   },
+   "warns": [
+    "땅 위 +2.62m, 발판 높이(heightBasis.platformM) 없음 (높은 땅)"
+   ]
+  },
+  "preset_2020_side_entrance": {
+   "checkedAt": "2026-12-25 20:30",
+   "fails": [
+    "다시 풀면 카메라가 5.2m 옮겨 감"
+   ],
+   "key": "54bf0a10106058f7",
+   "pass": false,
+   "rmsPctW": 0.51,
+   "rmsPx": 8.21,
+   "seen": {
+    "buildings": {
+     "annex_east": "안 보임",
+     "daehan_main": "맞음"
+    },
+    "image": "out/photo_fix_1225c/qa_outline_side.png",
+    "key": "54bf0a10106058f7",
+    "note": "옆문의 아치와 양쪽 벽 모서리, 왼쪽 창과 오른쪽 창 2개의 모서리·아치가 사진과 겹침. 모델의 창 아래 끝과 돌띠는 사진보다 약 7cm 낮고 문짝과 창살 모양은 다름",
+    "result": "맞음",
+    "sha256": "95e0a4aeb71af8efcc9ac713337b0737768d0a3bb54bb838fed9137dbb0aa526"
+   },
+   "warns": []
+  },
+  "preset_2025_front": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 30px(2.33%)",
+    "뺀 점 어긋남 가운데 값 22px(1.76%)",
+    "뺀 점 어긋남 최대 112px(8.74%, west_pav_finial_tip)",
+    "다시 풀면 카메라가 2.2m 옮겨 감"
+   ],
+   "key": "28a61f70a30d4e15",
+   "pass": false,
+   "rmsPctW": 2.33,
+   "rmsPx": 29.79,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2025_front.png",
+    "key": "28a61f70a30d4e15",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "ef4f1eff8d952473270387278f7f34e9357d9c44fa9c9946a8a8ce025e188d77"
+   },
+   "warns": []
+  },
+  "preset_2026_tower_close": {
+   "checkedAt": "2026-12-18 05:56",
+   "fails": [
+    "풀이 오차 9px(0.86%)",
+    "뺀 점 어긋남 가운데 값 17px(1.62%)",
+    "뺀 점 어긋남 최대 44px(4.12%, dome_crown)",
+    "다시 풀면 카메라가 3.3m 옮겨 감"
+   ],
+   "key": "642c6d10b1f54d65",
+   "pass": false,
+   "rmsPctW": 0.86,
+   "rmsPx": 9.18,
+   "seen": {
+    "image": "out/photo_overlay_20261218/qa_outline_preset_2026_tower_close.png",
+    "key": "642c6d10b1f54d65",
+    "note": "주요 건물의 외곽선이 사진의 건물과 겹친다(약 900px로 줄인 그림에서 봄)",
+    "result": "맞음",
+    "sha256": "3b95e9faf59305c17935ff8568440a3de5e4b89fcc2c4e65f36e93fd653f138d"
+   },
+   "warns": [
+    "땅 위 +22.84m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  }
+ },
+ "schemaVersion": 1
+}

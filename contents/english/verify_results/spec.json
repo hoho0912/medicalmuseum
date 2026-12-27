@@ -1,0 +1,113 @@
+{
+  "target_count": 20,
+  "required_fields": [
+    "record_id",
+    "topic",
+    "category",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "summary",
+    "key_excerpt_or_fact",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "language",
+    "verification_method",
+    "rights_and_usage",
+    "exclusion_check",
+    "author_origin",
+    "local_primary_text_file"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "summary",
+    "key_excerpt_or_fact"
+  ],
+  "numeric_fields": [],
+  "field_specs": {
+    "record_id": {
+      "source": "의미 기반 고유 식별자",
+      "method": "en_<주제>_<핵심슬러그> 형식 생성 (순차 숫자 금지)"
+    },
+    "topic": {
+      "source": "주제 구분",
+      "method": "daehan_hospital | yeonghuijeon | both_site_connection 중 선택"
+    },
+    "category": {
+      "source": "사료 유형 분류",
+      "method": "western_primary_author | western_scholarship_context | western_university_archive | english_wikipedia_partial 중 선택"
+    },
+    "title": {
+      "source": "원본 영문 페이지·서지·소장품 제목",
+      "method": "직접 확인한 원문 제목 그대로 복사"
+    },
+    "date_or_period": {
+      "source": "원문 기재 발행·촬영·대상 시기",
+      "method": "원문 기재 연월일·시기 범위 그대로 기재"
+    },
+    "era_ids": {
+      "source": "7시대 체계 (+0기 조선)",
+      "method": "관련 시대 정수 배열 ([0]~[7])"
+    },
+    "spatial_anchor": {
+      "source": "대한의원·영희전·연건동 공간명",
+      "method": "원문이 지시하는 실존 건물·구역명 기재"
+    },
+    "target_building_ids": {
+      "source": "viewer/data/buildings.json 실존 id",
+      "method": "실존 id 배열 (구 훈도방 시기 영희전은 빈 배열 허용)"
+    },
+    "summary": {
+      "source": "직접 열람한 원문 텍스트·메타데이터",
+      "method": "확인된 사실만 2~4문장 평서문 요약"
+    },
+    "key_excerpt_or_fact": {
+      "source": "원문 영문 직접 발췌 또는 도판/서지 실증 사실",
+      "method": "직접 확인한 영문 발췌 구절 기재"
+    },
+    "source_title": {
+      "source": "원본 출처·간행물·컬렉션명",
+      "method": "확인된 서지·컬렉션명 그대로 복사"
+    },
+    "source_institution": {
+      "source": "발행·소장·제공 기관 또는 매체",
+      "method": "확인된 기관·매체명 그대로 기재"
+    },
+    "source_url": {
+      "source": "실제 접속·검증한 공식/영구 URL",
+      "method": "검증된 http/https URL 그대로 복사"
+    },
+    "language": {
+      "source": "원문 언어",
+      "method": "en 또는 en/ko"
+    },
+    "verification_method": {
+      "source": "수집·검증 경로",
+      "method": "api_direct_fetch | web_direct_fetch | browser_verified 중 선택"
+    },
+    "rights_and_usage": {
+      "source": "저작권 및 이용조건 확인",
+      "method": "퍼블릭도메인·CC·오픈액세스·저작권 보호 구분 기재"
+    },
+    "exclusion_check": {
+      "source": "의학정보 제외 확인",
+      "method": "서울대 의대 의학/임상 정보 배제 사유 명시"
+    },
+    "author_origin": {
+      "source": "저자·발행·소장 주체 국적 확인",
+      "method": "비한국·비일본 서구 영어권 필자·기관 여부 명시 (소장처와 원 촬영자 국적이 다르면 둘 다 병기)"
+    },
+    "local_primary_text_file": {
+      "source": "로컬 확보 원문 파일 경로",
+      "method": "contents/english/primary_texts/*.txt 실존 파일 경로 또는 비원문/저작권 보호 사유 표기"
+    }
+  }
+}

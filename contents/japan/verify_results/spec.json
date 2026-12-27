@@ -1,0 +1,114 @@
+{
+  "target_count": 40,
+  "required_fields": [
+    "record_id",
+    "origin_region",
+    "original_language",
+    "category",
+    "reality_type",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "key_excerpt_or_fact",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "summary",
+    "key_excerpt_or_fact",
+    "map_alignment_notes"
+  ],
+  "numeric_fields": [],
+  "field_specs": {
+    "record_id": {
+      "source": "의미 기반 고유 식별자",
+      "method": "jp_<접두어>_<핵심영문슬러그> 형식 생성 (순차 숫자 금지, 기존 국내 56건 ID와 중복 금지)"
+    },
+    "origin_region": {
+      "source": "수집 권역 구분",
+      "method": "JP 고정"
+    },
+    "original_language": {
+      "source": "원자료 언어",
+      "method": "ja | ja_ko 중 선택"
+    },
+    "category": {
+      "source": "콘텐츠 분류",
+      "method": "real_figure | historical_story | newspaper_article | literature_essay 중 선택"
+    },
+    "reality_type": {
+      "source": "실재·가상 구분",
+      "method": "real | fiction | nonfiction_essay 중 선택 (회고록·수필·기행문·안내기·시가는 nonfiction_essay, 소설·영화·드라마·만화는 fiction)"
+    },
+    "title": {
+      "source": "일본어 원제 및 한국어 병기 제목",
+      "method": "확인된 일본어 원명·기사원제·작품명에 한국어 설명 병기"
+    },
+    "date_or_period": {
+      "source": "원본 출처 기록 연도·일자·활동기",
+      "method": "원문 기재 연월일 또는 시기 범위 그대로 기재"
+    },
+    "era_ids": {
+      "source": "archive_version.json 시대 체계 (0~5기)",
+      "method": "관련 시대 정수 배열 ([0]~[5]; 1:1908 대한의원, 2:1910-1923 총독부의원, 3:1924-1977 경성제대 및 구 건물군 존치기, 4:1978-2001, 5:2004-현재)"
+    },
+    "spatial_anchor": {
+      "source": "대한의원·연건동 아카이브 지명·건물명",
+      "method": "콘텐츠가 직접 지시하는 건물·구역 명칭(일본어 구 명칭 병기 가능)"
+    },
+    "target_building_ids": {
+      "source": "viewer/data/buildings.json 실제 건물 id 목록",
+      "method": "실존하는 building id 배열 매핑 (era_ids와 건물 eras 교집합 필수 확인)"
+    },
+    "anchor_precision": {
+      "source": "공간 특정 정밀도 판정",
+      "method": "building_exact(단일 건물 특정) | campus_zone(복수 건물·구역 단위) | site_wide(캠퍼스 전역·제도 행위) 중 선택"
+    },
+    "summary": {
+      "source": "직접 확인한 일본 1차 사료·공신력 아카이브·학술 문헌",
+      "method": "확인된 사실만 한국어 평서문 2~4문장으로 요약 (추정·창작 금지)"
+    },
+    "key_excerpt_or_fact": {
+      "source": "일본어 원문 발췌(한국어 번역 병기) 또는 핵심 실증 기록",
+      "method": "직접 확인한 원문 구절·서지·핵심 사실 기록"
+    },
+    "source_title": {
+      "source": "원본 일본 문헌·기사·웹페이지 제목",
+      "method": "실제 확인한 원제목 그대로 복사"
+    },
+    "source_institution": {
+      "source": "발행·소장·제공 일본 기관·대학·아카이브·매체",
+      "method": "확인된 기관·매체명 그대로 기재"
+    },
+    "source_url": {
+      "source": "실제 검색·접속 확인한 공식·공신력 URL",
+      "method": "HTTP 200 응답 확인된 고유 URL 그대로 복사 (임의 생성 금지, 항목 간 중복 금지)"
+    },
+    "verification_method": {
+      "source": "수집·검증 경로",
+      "method": "web_direct_fetch | search_web_cross_checked 중 선택"
+    },
+    "rights_and_usage": {
+      "source": "저작권 및 이용조건 확인",
+      "method": "퍼블릭도메인·일본 국립국회도서관/고베대/JACAR 공개·저작권 보호(서지·요약만 수록) 구분 기재"
+    },
+    "map_alignment_notes": {
+      "source": "3D 지도 정합 설계 메모",
+      "method": "해당 건물·시대 레이어에 핀/스토리 카드로 정합할 위치·관점·국내 항목 연계 메모"
+    }
+  }
+}

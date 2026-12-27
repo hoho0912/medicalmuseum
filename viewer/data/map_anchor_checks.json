@@ -1,0 +1,3811 @@
+{
+  "schemaVersion": 1,
+  "layers": {
+    "1906_madeungsan": {
+      "mapFile": "viewer/assets/maps/map_1906_madeungsan.jpg",
+      "mapSha256": "b227bf870d59fa1d55675a42aeb0c2a8b85e33108e2838c91ac1fe9dc483f238",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/1906_madeungsan/overlay.png",
+      "overlaySha256": "8f6fac32c05f4cacd532d49a90bb5dd821d235b68825a8c824e45f6962bb496b",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "readKind": "선 위의 점",
+          "reason": "1906 마등산실형도 원도 弘化門 주기 옆 요입 궁장 직선(문각 기호·꺾임 없음, 북각 1011,1450~남각 1051,1730 중점)",
+          "on": "원도",
+          "texPx": [
+            1031.0,
+            1590.0
+          ],
+          "worldPos": [
+            -222.25,
+            -42.5
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 4.0,
+          "dzM": 3.79,
+          "offsetM": 5.51,
+          "note": "1906 마등산실형도 원도 弘化門 주기 옆 요입 궁장 직선(문각 기호·꺾임 없음, 북각 1011,1450~남각 1051,1730 중점)"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "1906년(0기)은 대한의원 건립 이전으로 본관 미존재"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "바깥 1907 최신경성전도에 영희전·경모궁 외곽 담장만 그려져 있고 함춘문(영희전 신문) 개별 문각 기호가 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1906 마등산실형도 원도에 창경궁 동측 궁장 선만 있고 선인문 개별 문각 기호·주기가 없음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "readKind": "선 위의 점",
+          "reason": "바깥 1907 최신경성전도에 문 기호·궁장 개구부가 없고 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류. 2026-12-27 고친 월근문 좌표(-213.10, -335.10)로 거리를 다시 계산(화소는 앞과 같음)",
+          "on": "바깥 지형도",
+          "texPx": [
+            1062.0,
+            410.0
+          ],
+          "worldPos": [
+            -214.5,
+            -337.5
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -1.4,
+          "dzM": -2.4,
+          "offsetM": 2.778,
+          "note": "바깥 1907 최신경성전도에 문 기호·궁장 개구부가 없고 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류. 2026-12-27 고친 월근문 좌표(-213.10, -335.10)로 거리를 다시 계산(화소는 앞과 같음)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "모서리·접속부",
+          "on": "원도",
+          "texPx": [
+            1025.0,
+            1426.5
+          ],
+          "worldPos": [
+            -223.75,
+            -83.375
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -0.95,
+          "dzM": 3.105,
+          "offsetM": 3.247,
+          "limitM": 6.0,
+          "note": "1906 마등산실형도 원도 홍화문 북동각 요입 궁장 90도 꺾임(외각 1038.5,1441.5~내각 1011,1450 중점 1024.8,1445.8 기준 북측 반폭 -19.2px)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            498.0,
+            1620.0
+          ],
+          "worldPos": [
+            -355.5,
+            -35.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.72,
+          "dzM": 1.46,
+          "offsetM": 3.087,
+          "limitM": 5.0,
+          "note": "바깥 1907 최신경성전도 明政殿 서측 전각 사각 윤곽 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "1906년(0기)은 구 공업전습소 본관(1908) 준공 이전으로 미존재"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "그 자리에 永禧殿 글자만 있고 정전이나 기단의 기호가 없음(out/anchor_checks/_yonghuijeon_main_zoom/1906_madeungsan.jpg)"
+        }
+      }
+    },
+    "1908_blueprint": {
+      "mapFile": "viewer/assets/maps/map_1908_blueprint.jpg",
+      "mapSha256": "713d46492a51c5ac3b4a22a9242d10a5ebd46d02eed905fa472b8d48315125ec",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/1908_blueprint/overlay.png",
+      "overlaySha256": "f6a4aebeaa1ae9ffe53b623480b89b8111921f2fcf04f3eaba712d22737d3aef",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1023.7,
+            1577.6
+          ],
+          "worldPos": [
+            -224.075,
+            -45.6
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 2.175,
+          "dzM": 0.69,
+          "offsetM": 2.282,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [1020.7, 1578.6]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1920.0,
+            1760.2
+          ],
+          "worldPos": [
+            0.0,
+            0.05
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.0,
+          "dzM": 0.05,
+          "offsetM": 0.05,
+          "limitM": 2.0,
+          "note": "1908 대한의원 배치도 본관 중심(1:1 크롭 확인)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "바깥 1907 최신경성전도에 영희전·경모궁 외곽 담장만 그려져 있고 함춘문 개별 문각 기호가 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1144.9,
+            2035.6
+          ],
+          "worldPos": [
+            -193.775,
+            68.9
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 1.225,
+          "dzM": -0.49,
+          "offsetM": 1.319,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [1146.9, 2034.9]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1067.9,
+            420.0
+          ],
+          "worldPos": [
+            -213.025,
+            -335.0
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.075,
+          "dzM": 0.1,
+          "offsetM": 0.125,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 문 기호의 가운데(맞춤점)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1037.3,
+            1406.7
+          ],
+          "worldPos": [
+            -220.675,
+            -88.325
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 2.125,
+          "dzM": -1.845,
+          "offsetM": 2.814,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [1029.7, 1409.6]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            490.1,
+            1614.0
+          ],
+          "worldPos": [
+            -357.475,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.745,
+          "dzM": -0.04,
+          "offsetM": 0.746,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [490.0, 1614.0]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "바깥 1907 최신경성전도에 1908년 준공 구 공업전습소 본관 건물 기호가 그려지지 않음"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "그 자리는 바깥 1907 지형도의 글자뿐이고 정전이나 기단의 기호가 없음(out/anchor_checks/_yonghuijeon_main_zoom/1908_blueprint.jpg)"
+        }
+      }
+    },
+    "1908_changgyeong": {
+      "mapFile": "viewer/assets/maps/map_1908_changgyeong.jpg",
+      "mapSha256": "008999a40cfaac2e1e213cd3bc6ba629d6090b0f14a036ca1605c5e13e482127",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1908_changgyeong/overlay.png",
+      "overlaySha256": "b1730fbe747b732f6731ab87bafb7511e193d14e3582dd240d7ef22dbb65fdc5",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            511.8,
+            788.8
+          ],
+          "worldPos": [
+            -224.1,
+            -45.6
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 2.15,
+          "dzM": 0.69,
+          "offsetM": 2.258,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [510.3, 789.3]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁·비원 단독 평면도(RD04548) 밖이며 바깥 1907 지형도에는 대한의원 본관 미건립"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁 평면도 밖이며 바깥 1907 지형도에 함춘문 문각 기호 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            572.5,
+            1017.8
+          ],
+          "worldPos": [
+            -193.75,
+            68.9
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 1.25,
+          "dzM": -0.49,
+          "offsetM": 1.343,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [573.5, 1017.5]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            534.0,
+            210.0
+          ],
+          "worldPos": [
+            -213.0,
+            -335.0
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.1,
+          "dzM": 0.1,
+          "offsetM": 0.141,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 문 기호의 가운데(맞춤점)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            518.7,
+            703.4
+          ],
+          "worldPos": [
+            -220.65,
+            -88.3
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 2.15,
+          "dzM": -1.82,
+          "offsetM": 2.817,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [514.9, 704.8]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            245.1,
+            807.0
+          ],
+          "worldPos": [
+            -357.45,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.77,
+          "dzM": -0.04,
+          "offsetM": 0.771,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [245.0, 807.0]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁 평면도 밖이며 바깥 1907 지형도에 구 공업전습소 본관 건물 기호 없음"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "창경궁 평면도 밖이고 바깥 1907 지형도에는 글자뿐임(out/anchor_checks/_yonghuijeon_main_zoom/1908_changgyeong.jpg)"
+        }
+      }
+    },
+    "1913_cadastral": {
+      "mapFile": "viewer/assets/maps/map_1913_cadastral.jpg",
+      "mapSha256": "256e7b47f933730c56d40e454138ad31bf7c458e970ce93cb1dd90cec8f9c77f",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/1913_cadastral/overlay.png",
+      "overlaySha256": "b9f50f42dee48fdd04c42f08782e5ba3969c27886ecddb1e77a0c9ce3b77650f",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1913 지적원도 원도 영역은 필지·도로 경계만 측량한 도면으로 홍화문 건물 기호가 없음"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1913 지적원도 원도 영역은 필지·도로 경계만 측량한 도면으로 대한의원 본관 건물 기호가 없음"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1913 지적원도 원도 영역은 필지·도로 경계만 측량한 도면으로 함춘문(영희전 신문) 건물 기호가 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1913 지적원도 원도 영역은 필지·도로 경계만 측량한 도면으로 선인문 건물 기호가 없음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1067.8,
+            419.7
+          ],
+          "worldPos": [
+            -213.05,
+            -335.075
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.05,
+          "dzM": 0.025,
+          "offsetM": 0.056,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 문 기호의 가운데(맞춤점)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1913 지적원도 원도 영역은 필지·도로 경계만 측량한 도면으로 창경궁 홍화문 북동각 건물 기호·궁장 꺾임이 없음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            468.3,
+            1628.5
+          ],
+          "worldPos": [
+            -362.925,
+            -32.875
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.705,
+          "dzM": 3.585,
+          "offsetM": 5.915,
+          "limitM": 7.5,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [467.0, 1629.1]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            3224.0,
+            1749.2
+          ],
+          "worldPos": [
+            326.0,
+            -2.7
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -1.9,
+          "dzM": -1.4,
+          "offsetM": 2.36,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 1922 경성도"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "지적원도는 필지와 길의 경계만 그린 도면이고 그 자리에 건물이나 기단의 선이 없음(out/anchor_checks/_yonghuijeon_main_zoom/1913_cadastral.jpg)"
+        }
+      },
+      "crossChecks": [
+        {
+          "anchorKey": "yonghuijeon_main",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "영희전 북쪽 경계선(x -90～160, z -345～-280)",
+          "dxM": 0.5,
+          "dzM": -1.0,
+          "offsetM": 1.12,
+          "method": "겹침이 가장 큰 이동량. 경계선의 꺾임 2곳(맞춤점 B3, 검증점 B4)을 따로 읽은 값은 1.58·1.65m",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_영희전정전기단.png"
+        },
+        {
+          "anchorKey": "yonghuijeon_main",
+          "withLayer": "1916_site",
+          "featureKo": "영희전 권역 북쪽 경계(x -90～145, z -335～-285)",
+          "dxM": 1.08,
+          "dzM": -1.25,
+          "offsetM": 1.65,
+          "method": "QGIS로 다시 맞춘 1916년 부지평면도(2026-12-27)와 겹침이 가장 큰 이동량. 0.125m 칸으로 옮겨 가며 견주고 봉우리는 이웃 칸으로 보간함. 봉우리 0.40",
+          "checkedAt": "2026-12-27",
+          "files": "out/refit_1916_20261226/v4/cross_fine.py"
+        },
+        {
+          "anchorKey": "wolgeunmun",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "월근문 앞 창경궁로의 길 선과 동 경계선(x -245～-170, z -375～-300)",
+          "dxM": 0.57,
+          "dzM": 0.49,
+          "offsetM": 0.75,
+          "method": "길과 동 경계선에 직각으로만 옮겨 겹침이 가장 큰 이동량(길 방향으로는 선이 곧아 정해지지 않음)",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_월근문.png"
+        },
+        {
+          "anchorKey": "wolgeunmun",
+          "withLayer": "1916_site",
+          "featureKo": "월근문 앞 길 서쪽 선(x -230～-194, z -342～-298)",
+          "dxM": null,
+          "dzM": null,
+          "offsetM": 1.34,
+          "method": "QGIS로 다시 맞춘 1916년 부지평면도의 길 선과 직각 거리를 5곳(z -342·-332·-321·-310·-299)에서 선 가운데끼리 구함: 1.85·1.75·1.05·0.68·0.96m의 제곱평균제곱근",
+          "checkedAt": "2026-12-27",
+          "files": "out/refit_1916_20261226/v4/wgline.py"
+        },
+        {
+          "anchorKey": "honghwamun_ne",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "홍화문 북동각 앞 창경궁로의 길 선과 동 경계선(x -240～-190, z -130～-50)",
+          "dxM": 0.25,
+          "dzM": -0.03,
+          "offsetM": 0.25,
+          "method": "길과 동 경계선에 직각으로만 옮겨 겹침이 가장 큰 이동량(길 방향으로는 선이 곧아 정해지지 않음)",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_홍화문북동각.png"
+        },
+        {
+          "anchorKey": "honghwamun",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "홍화문 남쪽 행각 끝, 길 서쪽 선의 꺾임(맞춤점 C3)",
+          "dxM": -0.23,
+          "dzM": -0.21,
+          "offsetM": 0.31,
+          "method": "모서리 1곳을 두 자료에서 읽음",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_홍화문.png"
+        },
+        {
+          "anchorKey": "seoninmun",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "선인문 앞 창경궁로의 길 선과 동 경계선(x -215～-160, z 30～103)",
+          "dxM": 0.97,
+          "dzM": -0.24,
+          "offsetM": 1.0,
+          "method": "길과 동 경계선에 직각으로만 옮겨 겹침이 가장 큰 이동량(길 방향으로는 선이 곧아 정해지지 않음). 겹침 봉우리 0.35, 둘째 0.32로 또렷하지 않음. 길 서쪽 선만 보면 지금 서 있는 창경궁 담 선보다 약 2.1m 동쪽이고, 동 경계선만 보면 지금보다 약 1.0m 서쪽임",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_선인문.png"
+        },
+        {
+          "anchorKey": "daehan_main",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "본관 동쪽 병원 터 경계선(x 95～205, z -140～60)",
+          "dxM": -0.75,
+          "dzM": 0.25,
+          "offsetM": 0.79,
+          "method": "겹침이 가장 큰 이동량",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_본관곁_병원터동쪽경계.png"
+        },
+        {
+          "anchorKey": "daehan_main",
+          "withLayer": "1916_site",
+          "featureKo": "본관 동쪽 연건동 113번지 서쪽 변(x 103～123, z -52～-28)",
+          "dxM": 1.12,
+          "dzM": -0.75,
+          "offsetM": 1.35,
+          "method": "다시 놓은 1916년 부지평면도의 경계선과 직각으로만 옮겨 겹침이 가장 큰 이동량(견준 기록일 뿐이고 맞춤점·검증점으로 쓰지 않음)",
+          "checkedAt": "2026-12-27",
+          "files": "out/refit_1916_20261226/cross.py"
+        },
+        {
+          "anchorKey": "gongup_main",
+          "withLayer": "지금의 지적도(네이버 지적편집도)",
+          "featureKo": "공업전습소 서쪽 대학천의 동 경계선(x 275～310, z -50～60)",
+          "dxM": -1.23,
+          "dzM": 0.22,
+          "offsetM": 1.25,
+          "method": "길과 동 경계선에 직각으로만 옮겨 겹침이 가장 큰 이동량(길 방향으로는 선이 곧아 정해지지 않음). 겹침 봉우리 0.33, 둘째 0.32로 또렷하지 않음. 꺾임 1곳(맞춤점 G4)을 따로 읽은 값은 1.30m",
+          "checkedAt": "2026-12-26",
+          "files": "out/refit_1913_20261226/fig/앵커_공업전습소쪽.png"
+        }
+      ]
+    },
+    "1916_site": {
+      "mapFile": "viewer/assets/maps/map_1916_site.jpg",
+      "mapSha256": "e0314ffd7b5393ef6472428307e5d48483d7611fe7ba2373457c2a21643cf578",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1916_site/overlay.png",
+      "overlaySha256": "d66f646e26bdf8328c6b28f9596a6807e4d1837d0ba32d1e4f59a94e547f9527",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            507.5,
+            786.0
+          ],
+          "worldPos": [
+            -226.25,
+            -47.0
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 0.0,
+          "dzM": -0.71,
+          "offsetM": 0.71,
+          "limitM": 2.0,
+          "note": "들어간 궁장 선 위, 弘化門 글자 칸의 남북 가운데(2026-12-27 QGIS 박막 스플라인으로 다시 놓은 판의 그림에서 읽음, out/refit_1916_20261227/fig/앵커_1916.png)"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "모서리·접속부",
+          "on": "원도",
+          "texPx": [
+            960.2,
+            880.3
+          ],
+          "worldPos": [
+            0.1,
+            0.15
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.1,
+          "dzM": 0.15,
+          "offsetM": 0.18,
+          "limitM": 2.0,
+          "note": "본관 몸채 네 모서리(u 917·1007, v 856.5·885.5)의 가운데 962.0,871.0에서 실측 평면 네 모서리의 가운데와 앵커 점(0,0)의 차이(동 0.92 m, 북 4.65 m)를 뺌(2026-12-27 QGIS 박막 스플라인으로 다시 놓은 판의 그림에서 읽음, out/refit_1916_20261227/fig/앵커_1916.png)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1121.0,
+            424.0
+          ],
+          "worldPos": [
+            80.5,
+            -228.0
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": -0.57,
+          "dzM": -0.71,
+          "offsetM": 0.91,
+          "limitM": 2.0,
+          "note": "조정 세션 판독: 영희전 북·남행각 사이 신문 빗금 기호 가운데"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1916 부지평면도 원도에는 창경원 동측 궁장 직선만 있고 선인문 건물 기호·주기가 없음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            534.0,
+            210.0
+          ],
+          "worldPos": [
+            -213.0,
+            -335.0
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.1,
+          "dzM": 0.1,
+          "offsetM": 0.141,
+          "limitM": 2.0,
+          "note": "궁장 위 월근문 사각 기호 네 모서리(527,212 · 530.5,217 · 537,202.5 · 542,208.5)의 가운데(2026-12-27 QGIS 박막 스플라인으로 다시 놓은 판의 그림에서 읽음, out/refit_1916_20261227/fig/앵커_1916.png)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "모서리·접속부",
+          "on": "원도",
+          "texPx": [
+            513.5,
+            707.1
+          ],
+          "worldPos": [
+            -223.25,
+            -86.45
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -0.45,
+          "dzM": 0.03,
+          "offsetM": 0.451,
+          "limitM": 2.0,
+          "note": "궁장이 꺾이는 바깥 모서리(523,715)를 북십자각 남동 모서리로 보고 건물 가운데까지의 차이(서 4.74 m, 북 3.97 m)를 더함(2026-12-27 QGIS 박막 스플라인으로 다시 놓은 판의 그림에서 읽음, out/refit_1916_20261227/fig/앵커_1916.png)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            234.1,
+            814.3
+          ],
+          "worldPos": [
+            -362.95,
+            -32.85
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.73,
+          "dzM": 3.61,
+          "offsetM": 5.95,
+          "limitM": 7.5,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [233.5, 814.6]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1612.0,
+            874.6
+          ],
+          "worldPos": [
+            326.0,
+            -2.7
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -1.9,
+          "dzM": -1.4,
+          "offsetM": 2.36,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 1922 경성도"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "맞음",
+          "readKind": "모서리·접속부",
+          "on": "원도",
+          "texPx": [
+            1041.6,
+            438.0
+          ],
+          "worldPos": [
+            40.8,
+            -221.0
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": 0.047,
+          "dzM": -0.125,
+          "offsetM": 0.134,
+          "limitM": 2.0,
+          "note": "정전 둘레에 점선으로 그린 정전 기단 네 모서리(1026,412 · 1049.5,406.5 · 1057.5,464.5 · 1033.5,469)의 가운데(2026-12-27 QGIS 박막 스플라인으로 다시 놓은 판의 그림에서 읽음, out/refit_1916_20261227/fig/앵커_1916.png)"
+        }
+      }
+    },
+    "1922_topo": {
+      "mapFile": "viewer/assets/maps/map_1922_topo.jpg",
+      "mapSha256": "c1468ba895ec76b1135e694ef11a148d6e84110a34dbaf0452e16ce99101916d",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1922_topo/overlay.png",
+      "overlaySha256": "254b33655f04de5058fd5463247a27af753408afb2801329ac8f1c4ee49fc5bf",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            512.9,
+            787.4
+          ],
+          "worldPos": [
+            -223.55,
+            -46.3
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 2.7,
+          "dzM": -0.01,
+          "offsetM": 2.7,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [512.3, 787.4]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            962.5,
+            878.5
+          ],
+          "worldPos": [
+            1.25,
+            -0.75
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 1.25,
+          "dzM": -0.75,
+          "offsetM": 1.458,
+          "limitM": 5.0,
+          "note": "1922 경성도(2조각 닮음) 總督府醫院 본관 중앙 현관 축(남측 벽선 v=884.5 기준 -6px, 중앙부 u=956~969)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1123.5,
+            425.5
+          ],
+          "worldPos": [
+            81.75,
+            -227.25
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 0.68,
+          "dzM": 0.04,
+          "offsetM": 0.681,
+          "limitM": 5.0,
+          "note": "1922 경성도(2조각 닮음) 永禧殿 동측 내신문 사선 채움 건물 중심(u=1116~1130.5, v=412~439)"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            572.5,
+            1024.5
+          ],
+          "worldPos": [
+            -193.75,
+            72.25
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 1.25,
+          "dzM": 2.86,
+          "offsetM": 3.121,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [572.1, 1024.5]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            533.9,
+            209.8
+          ],
+          "worldPos": [
+            -213.05,
+            -335.1
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.05,
+          "dzM": 0.0,
+          "offsetM": 0.05,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 문 기호의 가운데(맞춤점)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            512.1,
+            699.1
+          ],
+          "worldPos": [
+            -223.95,
+            -90.45
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -1.15,
+          "dzM": -3.97,
+          "offsetM": 4.133,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [511.4, 699.1]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            234.1,
+            814.3
+          ],
+          "worldPos": [
+            -362.95,
+            -32.85
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.73,
+          "dzM": 3.61,
+          "offsetM": 5.95,
+          "limitM": 7.5,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [233.5, 814.6]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1612.0,
+            874.6
+          ],
+          "worldPos": [
+            326.0,
+            -2.7
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -1.9,
+          "dzM": -1.4,
+          "offsetM": 2.36,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 네모 현관이 있는 빗금 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "어긋남",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1038.5,
+            422.5
+          ],
+          "worldPos": [
+            39.25,
+            -228.75
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -1.502,
+          "dzM": -7.875,
+          "offsetM": 8.017,
+          "limitM": 5.0,
+          "note": "永禧殿 글자 아래 빗금 건물 기호의 동쪽 큰 덩이(u 1027～1050, v 398～447) 가운데. 기단 선은 없음(out/anchor_checks/_yonghuijeon_main_zoom/1922_topo.jpg)"
+        }
+      }
+    },
+    "1937_topo": {
+      "mapFile": "viewer/assets/maps/map_1937_topo.jpg",
+      "mapSha256": "875229c7fcbd7f02f586bc82bc97fa5a4f32d4a48ba53e82d3c4cc0196f634a6",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1937_topo/overlay.png",
+      "overlaySha256": "3ef2f95e5709f7e8de1d28daf02cb4662b9bac1d7cd267c0c50165c82394c9eb",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            515.2,
+            786.3
+          ],
+          "worldPos": [
+            -222.4,
+            -46.85
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 3.85,
+          "dzM": -0.56,
+          "offsetM": 3.891,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [516.2, 785.9]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            957.4,
+            873.9
+          ],
+          "worldPos": [
+            -1.3,
+            -3.05
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": -1.3,
+          "dzM": -3.05,
+          "offsetM": 3.315,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [957.4, 873.9]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1133.0,
+            434.0
+          ],
+          "worldPos": [
+            86.5,
+            -223.0
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 5.43,
+          "dzM": 4.29,
+          "offsetM": 6.92,
+          "limitM": 7.5,
+          "note": "1937 스탠퍼드 외방도 京城其三 영희전 신문·함춘문 세로 문각 중심(1:1 크롭 확인, 원판 정전↔함춘문 11m 과장 인쇄 예외)"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            565.9,
+            1014.6
+          ],
+          "worldPos": [
+            -197.05,
+            67.3
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": -2.05,
+          "dzM": -2.09,
+          "offsetM": 2.928,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [565.7, 1014.7]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            532.9,
+            210.1
+          ],
+          "worldPos": [
+            -213.55,
+            -334.95
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -0.45,
+          "dzM": 0.15,
+          "offsetM": 0.474,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 문 기호의 가운데(맞춤점)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            519.4,
+            707.9
+          ],
+          "worldPos": [
+            -220.3,
+            -86.05
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 2.5,
+          "dzM": 0.43,
+          "offsetM": 2.537,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [521.2, 707.2]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            241.2,
+            813.3
+          ],
+          "worldPos": [
+            -359.4,
+            -33.35
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -1.18,
+          "dzM": 3.11,
+          "offsetM": 3.326,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [241.5, 813.2]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1612.3,
+            881.5
+          ],
+          "worldPos": [
+            326.15,
+            0.75
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -1.75,
+          "dzM": 2.05,
+          "offsetM": 2.695,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 꺾임을 빼고 월근문을 맞춤점에 넣어 다시 만든 그림. 앞 기록 [1612.4, 881.4]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1040.0,
+            440.8
+          ],
+          "worldPos": [
+            40.0,
+            -219.6
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -0.752,
+          "dzM": 1.275,
+          "offsetM": 1.481,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [1040.1, 440.8]과 같은 곳을 새 그림의 화소로 옮김"
+        }
+      }
+    },
+    "1936_parcel": {
+      "mapFile": "viewer/assets/maps/map_1936_parcel.jpg",
+      "mapSha256": "5d347722ab483f8dc3fbec9b9880c3192a338e0659b41b6962f26c3253b3a22f",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/1936_parcel/overlay.png",
+      "overlaySha256": "ce75d289c30da96d630be0b6b70667aa352b62939b299e4153b97df107c70195",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1025.5,
+            1574.0
+          ],
+          "worldPos": [
+            -223.625,
+            -46.5
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 2.625,
+          "dzM": -0.21,
+          "offsetM": 2.633,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 홍화문 조각 사선 채움 직사각형 중심(v=1574 좌우 1006~1045, u=1026 상하 1530~1619)"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1921.0,
+            1765.5
+          ],
+          "worldPos": [
+            0.25,
+            1.375
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.25,
+          "dzM": 1.375,
+          "offsetM": 1.398,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 大學病院 본관 daehan_main_origin 대응 위치(중앙 중정 대칭축 u=1924.5에서 서측 3.5px, 북벽 1718.5~남벽 1777.0의 0.812 비율)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            2243.0,
+            860.0
+          ],
+          "worldPos": [
+            80.75,
+            -225.0
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": -0.32,
+          "dzM": 2.29,
+          "offsetM": 2.312,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 함춘문 조각 사선 채움 직사각형 중심(u=2225~2260, v=817~903)"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1158.0,
+            2037.5
+          ],
+          "worldPos": [
+            -190.5,
+            69.375
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 4.5,
+          "dzM": -0.015,
+          "offsetM": 4.5,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 창경원 동측 선인문 사선 채움 직사각형 중심(v=2038 좌우 1141~1175, 상하 2005~2070)"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1060.0,
+            413.8
+          ],
+          "worldPos": [
+            -215.0,
+            -336.55
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -1.9,
+          "dzM": -1.45,
+          "offsetM": 2.39,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 북동 꺾임을 고쳐 다시 만든 그림에서 읽음. 바깥 1927 지형도 월근문 검은 사각 문 기호의 가운데"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1936 대경성정도 원도에 홍화문 북측 직선 궁장·도로 선만 표기되고 홍화문 북동각 건물 기호·궁장 꺾임이 그려지지 않음(crop_honghwamun_ne.png 확인)"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            497.0,
+            1598.0
+          ],
+          "worldPos": [
+            -355.75,
+            -40.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.47,
+          "dzM": -4.04,
+          "offsetM": 4.735,
+          "limitM": 5.0,
+          "note": "1936 대경성정도 제5호 明政殿 빗금 사각형 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            3236.8,
+            1773.2
+          ],
+          "worldPos": [
+            329.2,
+            3.3
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": 1.3,
+          "dzM": 4.6,
+          "offsetM": 4.78,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 빗금 건물 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "어긋남",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            2067.0,
+            844.0
+          ],
+          "worldPos": [
+            36.75,
+            -229.0
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -4.002,
+          "dzM": -8.125,
+          "offsetM": 9.057,
+          "limitM": 5.0,
+          "note": "그 자리의 빗금 건물 기호(u 2033～2102, v 822～866) 가운데. 기호가 동서로 긴 17×11m 네모여서 남북으로 긴 정전 기단(12×29m)과 모양이 다름 — 정전을 그린 것인지 확인하지 못함(out/anchor_checks/_yonghuijeon_main_zoom/1936_parcel.jpg)"
+        }
+      }
+    },
+    "1946_ams": {
+      "mapFile": "viewer/assets/maps/map_1946_ams.jpg",
+      "mapSha256": "6162f864730c738a29dbf76841bf64bd5746bbea0f5b302b045c4c03e3bc5d71",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1946_ams/overlay.png",
+      "overlaySha256": "b0270f8074dafbbfca06cbedef23a198c785fb6435f6bd8201a6c79fc80cc663",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1946 AMS L951(1:12,500) 원도에 창경원 동측 직선 담장 선과 (Myōsei-den) 문자·가로 격자선만 있고 홍화문 문각 기호·요입 꺾임이 그려지지 않음"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            958.1,
+            885.9
+          ],
+          "worldPos": [
+            -0.95,
+            2.95
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": -0.95,
+          "dzM": 2.95,
+          "offsetM": 3.099,
+          "limitM": 5.0,
+          "note": "1946 AMS L951 University hospital 본관 외벽(서 918.0·동 1006.4, 북 849.5·남 894.8) 기준 3D daehan_main_origin 비례 위치(u=47.9%·v=80.9%; 남벽-6px 검산 v=888.8·4.40m, 중심+9.35px 검산 v=881.5·0.78m) [2026-12-26 외래진료소 맞춤점을 고친 새 판에서 같은 기호의 같은 점을 다시 읽음. 앞 화소 [960.4, 886.1]]"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1116.5,
+            424.0
+          ],
+          "worldPos": [
+            78.25,
+            -228.0
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": -2.82,
+          "dzM": -0.71,
+          "offsetM": 2.908,
+          "limitM": 5.0,
+          "note": "1946 AMS L951 영희전 내정 동측 신문(함춘문) 문 기호(상단 경계 v=406·하단 v=442, 좌우 u=1106.5~1126.6; 상부 v=386~405 북행각 구간 분리) 위아래·좌우 끝 중간 [1116.5, 424.0]"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1946 AMS L951(1:12,500) 원도에 창경원 동측 직선 담장 선·도로·전차선만 있고 선인문 건물 기호·개구부가 그려지지 않음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1946 AMS L951(1:12,500) 원도에 창경원 북동 직선 담장 선과 외곽 도로만 있고 월근문 건물 기호·개구부가 그려지지 않음"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1946 AMS L951(1:12,500) 원도에 창경원 동측 직선 담장 선과 Myongjongjon 문자만 있고 홍화문 북동각 건물 기호·궁장 꺾임이 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            243.7,
+            819.6
+          ],
+          "worldPos": [
+            -358.15,
+            -30.2
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.07,
+          "dzM": 6.26,
+          "offsetM": 6.26,
+          "limitM": 7.5,
+          "note": "1946 AMS L951 명정전 사각 블록 중심(1:1 크롭 확인, 북반부 검은 격자선 중첩, 기존 기준선 6.8m) [2026-12-26 외래진료소 맞춤점을 고친 새 판에서 같은 기호의 같은 점을 다시 읽음. 앞 화소 [248.0, 820.0]]"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1624.3,
+            875.6
+          ],
+          "worldPos": [
+            332.15,
+            -2.2
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": 4.25,
+          "dzM": -0.9,
+          "offsetM": 4.344,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 세로 몸채 중심 [2026-12-26 외래진료소 맞춤점을 고친 새 판에서 같은 기호의 같은 점을 다시 읽음. 앞 화소 [1624.8, 875.8]]"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1038.4,
+            424.6
+          ],
+          "worldPos": [
+            39.2,
+            -227.7
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -1.552,
+          "dzM": -6.825,
+          "offsetM": 6.999,
+          "limitM": 10.6,
+          "note": "ㄷ자 건물 기호의 동쪽 남북 덩이(u 1033～1048, v 400～452) 가운데. 그림이 흐려 테두리 읽기 오차 약 2m(out/anchor_checks/_yonghuijeon_main_zoom/1946_ams.jpg) [2026-12-27 한도가 그 시기 규정 값으로 바뀌어 같은 화소로 다시 판정]"
+        }
+      }
+    },
+    "1951_ams_l952": {
+      "mapFile": "viewer/assets/maps/map_1951_ams_l952.jpg",
+      "mapSha256": "4312c484ab88f0e2652b07249d0bd3a616548e874112defb5f4e7bcdaf9d26ca",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1951_ams_l952/overlay.png",
+      "overlaySha256": "00ca32698f02f76089a8601f4ba8a69c61dbc3bda51dd317e7bb0dafe5abe85d",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            507.0,
+            781.0
+          ],
+          "worldPos": [
+            -226.5,
+            -49.5
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": -0.25,
+          "dzM": -3.21,
+          "offsetM": 3.22,
+          "limitM": 5.0,
+          "note": "1951 AMS L952 창경궁 동측 홍화문 흑색 직사각형 중심"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            964.0,
+            883.0
+          ],
+          "worldPos": [
+            2.0,
+            1.5
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 2.0,
+          "dzM": 1.5,
+          "offsetM": 2.5,
+          "limitM": 5.0,
+          "note": "1951 AMS L952 본관 중앙 원형 로터리 진입축(남측 벽선 v=890 기준 -7px)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1951 AMS L952(1:12,500)에는 영희전 정전만 표기되고 함춘문(영희전 신문) 건물 기호가 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1951 AMS L952(1:12,500)에는 창경궁로 도로선만 표기되고 선인문 건물 기호가 그려지지 않음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1951 AMS L952(1:12,500)에는 도로·전차선만 표기되고 월근문 건물 기호가 그려지지 않음"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1951 AMS L952(1:12,500)에는 홍화문과 창경궁로·전차선만 표기되고 홍화문 북동각 건물 기호가 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            237.0,
+            814.5
+          ],
+          "worldPos": [
+            -361.5,
+            -32.75
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -3.28,
+          "dzM": 3.71,
+          "offsetM": 4.952,
+          "limitM": 5.0,
+          "note": "1951 AMS L952 명정전 사각 블록 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1614.4,
+            883.0
+          ],
+          "worldPos": [
+            327.2,
+            1.5
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -0.7,
+          "dzM": 2.8,
+          "offsetM": 2.886,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 검은 건물 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1040.0,
+            436.0
+          ],
+          "worldPos": [
+            40.0,
+            -222.0
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -0.752,
+          "dzM": -1.125,
+          "offsetM": 1.353,
+          "limitM": 5.0,
+          "note": "검은 네모 건물 기호(u 1020～1060, v 402～470) 가운데(out/anchor_checks/_yonghuijeon_main_zoom/1951_ams_l952.jpg)"
+        }
+      }
+    },
+    "1968_seoul": {
+      "mapFile": "viewer/assets/maps/map_1968_seoul.jpg",
+      "mapSha256": "702cfdd62e79d7d9d3a666334e1d263b2cde9971225a771ba1029490cc6f2596",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1968_seoul/overlay.png",
+      "overlaySha256": "8a6777f27c982319890f0d26f0791ed3f7f688bf4ab115f9fe747767bd018ed4",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 최신서울특별시가도(1:9,000 상업 시가도)에는 명정전·도로·하천 선과 원형 기호만 표기되고 홍화문 건물 기호가 그려지지 않음"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            960.4,
+            879.7
+          ],
+          "worldPos": [
+            0.2,
+            -0.15
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.2,
+          "dzM": -0.15,
+          "offsetM": 0.25,
+          "limitM": 5.0,
+          "note": "1968 최신서울특별시가도 大學病院 본관 원점(daehan_main_origin 대응: 남측 벽선 v=885.7 기준 -6px=879.7, 북측 벽선 v=854.7과의 비례 원점 879.9와 일치; 중앙 복도축 v=825~845 서벽 950.1~동벽 970.6 중심 u=960.4)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 최신서울특별시가도에는 의과대학·약대 대형 건물 윤곽만 표기되고 함춘문(영희전 신문) 건물 기호가 그려지지 않음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 최신서울특별시가도에는 창경궁로 도로·전차·하천 선과 원내 통로 선만 표기되고 선인문 건물 기호가 그려지지 않음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 최신서울특별시가도에는 식물원 온실과 도로·통로 선만 표기되고 월근문 건물 기호가 그려지지 않음"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 최신서울특별시가도에는 직선 도로·하천 선만 표기되고 홍화문 북동각 건물 기호나 궁장 꺾임 모서리가 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            280.0,
+            820.0
+          ],
+          "worldPos": [
+            -340.0,
+            -30.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 18.22,
+          "dzM": 6.46,
+          "offsetM": 19.331,
+          "limitM": 20.0,
+          "note": "1968 최신서울특별시가도 창경원 명정전 사각 기호 중심(1:1 크롭 확인, 기존 fallback 동편위 기준선 19.3m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1968 상업 시가도에서 中央工業研究所 글자와 세로 약식 막대만 표기되어 구 공업전습소 가로 본관 기호가 그려지지 않음"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "그 자리가 비어 있고 정전이나 기단의 기호가 없음(out/anchor_checks/_yonghuijeon_main_zoom/1968_seoul.jpg)"
+        }
+      }
+    },
+    "1970_ams_l952": {
+      "mapFile": "viewer/assets/maps/map_1970_ams_l952.jpg",
+      "mapSha256": "619e1f52d766bed0d9069e012b7d312624e0447155e238b8533ca5252bab324b",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1970_ams_l952/overlay.png",
+      "overlaySha256": "f7b3769dda331ce2e91876ef98112afd0f2d591bbdcba13d27e64bbddb56e9a9",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1970년대 AMS L952(1:20,000) 1:1 크롭(out/anchor_checks/1970_ams_l952/crop_honghwamun.png)에 창경궁로 적색 도로·전차선과 직선 궁장 경계선만 표기되고 홍화문 건물·문 기호가 그려지지 않음"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            963.9,
+            875.0
+          ],
+          "worldPos": [
+            1.95,
+            -2.5
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 1.95,
+          "dzM": -2.5,
+          "offsetM": 3.171,
+          "limitM": 5.0,
+          "note": "1970년대 AMS L952 병원 본관 동서동 원점(북측 벽선 v=847.7·남측 벽선 v=881.3, 남측 벽선 기준 -6px=875.3 및 북남 비례 0.812 원점 v=875.0 일치; 중앙 복도축 v=826~844 서벽 947.6~동벽 980.2 중심 u=963.9)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1970년대 AMS L952(1:20,000) 1:1 크롭(out/anchor_checks/1970_ams_l952/crop_hamchunmun.png)에 의과대학·약학대학 건물군과 적색 구역번호 917만 표기되고 함춘문(영희전 신문) 건물·문 기호가 그려지지 않음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1970년대 AMS L952(1:20,000) 1:1 크롭(out/anchor_checks/1970_ams_l952/crop_seoninmun.png)에 창경궁로 적색 도로·전차선과 직선 공원 경계선만 표기되고 선인문 건물·문 기호가 그려지지 않음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1970년대 AMS L952(1:20,000) 1:1 크롭(out/anchor_checks/1970_ams_l952/crop_wolgeunmun.png)에 곡선 창경궁로 적색 도로·전차선과 적색 구역번호 428만 표기되고 월근문 건물·문 기호가 그려지지 않음"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1970년대 AMS L952(1:20,000) 1:1 크롭(out/anchor_checks/1970_ams_l952/crop_honghwamun_ne.png)에 창경궁로 적색 도로·전차선과 평행한 직선 궁장 선만 표기되고 홍화문 북동각 건물 기호나 궁장 꺾임 모서리가 그려지지 않음"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            219.0,
+            818.0
+          ],
+          "worldPos": [
+            -370.5,
+            -31.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -12.28,
+          "dzM": 5.46,
+          "offsetM": 13.439,
+          "limitM": 14.0,
+          "note": "1970 AMS L952 1:20,000 명정전 검정 사각 기호 중심(1:1 크롭 확인, 기존 서편위 기준선 13.4m)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1617.8,
+            877.8
+          ],
+          "worldPos": [
+            328.9,
+            -1.1
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": 1.0,
+          "dzM": 0.2,
+          "offsetM": 1.02,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 검은 ㄴ자의 세로 부분 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1040.0,
+            432.5
+          ],
+          "worldPos": [
+            40.0,
+            -223.75
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -0.752,
+          "dzM": -2.875,
+          "offsetM": 2.972,
+          "limitM": 5.0,
+          "note": "검은 네모 건물 기호(u 1030～1050, v 403～462) 가운데(out/anchor_checks/_yonghuijeon_main_zoom/1970_ams_l952.jpg)"
+        }
+      }
+    },
+    "1989_era6_map": {
+      "mapFile": "viewer/assets/maps/map_1989_era6_map.jpg",
+      "mapSha256": "7a66c436f3c1c767a22bc976c984643217e655f1c10ed806b9bbe313456ab61b",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/1989_era6_map/overlay.png",
+      "overlaySha256": "329cb93ab2b5851ea7c4bffe739ab5fe163a696903e1ce5cb5f53ff80b616847",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1015.0,
+            1574.8
+          ],
+          "worldPos": [
+            -226.25,
+            -46.3
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 0.0,
+          "dzM": -0.01,
+          "offsetM": 0.01,
+          "limitM": 2.0
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1920.0,
+            1760.0
+          ],
+          "worldPos": [
+            0.0,
+            0.0
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "limitM": 2.0
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            2244.3,
+            850.8
+          ],
+          "worldPos": [
+            81.075,
+            -227.3
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 0.005,
+          "dzM": -0.01,
+          "offsetM": 0.011,
+          "limitM": 2.0
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1140.0,
+            2037.6
+          ],
+          "worldPos": [
+            -195.0,
+            69.4
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 0.0,
+          "dzM": 0.01,
+          "offsetM": 0.01,
+          "limitM": 2.0
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1067.0,
+            420.0
+          ],
+          "worldPos": [
+            -213.25,
+            -335.0
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -0.15,
+          "dzM": 0.1,
+          "offsetM": 0.18,
+          "limitM": 2.0,
+          "note": "월근문 평면 네 모서리의 가운데(2026-12-27 고친 좌표로 다시 그린 지도에서 읽음)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1028.8,
+            1414.1
+          ],
+          "worldPos": [
+            -222.8,
+            -86.475
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 0.0,
+          "dzM": 0.005,
+          "offsetM": 0.005,
+          "limitM": 2.0,
+          "note": "1989 6기 전용 디지털 지도 창경궁 홍화문 북동각 벡터 건물 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            487.1,
+            1614.2
+          ],
+          "worldPos": [
+            -358.225,
+            -36.45
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.005,
+          "dzM": 0.01,
+          "offsetM": 0.011,
+          "limitM": 2.0,
+          "note": "6기 전용 디지털 지도 명정전 벡터 평면 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            3231.6,
+            1754.8
+          ],
+          "worldPos": [
+            327.9,
+            -1.3
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": 0.0,
+          "dzM": -0.0,
+          "offsetM": 0.0,
+          "limitM": 2.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 윤곽 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "지금 지도 바탕에 기단이 그려져 있지 않음(out/anchor_checks/_yonghuijeon_main_zoom/1989_era6_map.jpg)"
+        }
+      }
+    },
+    "1989_ortho": {
+      "mapFile": "viewer/assets/maps/map_1989_ortho.jpg",
+      "mapSha256": "529120167c847369059f48ba990588b6580e83e292f58d7a609e11ce326acb0e",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1989_ortho/overlay.png",
+      "overlaySha256": "96f2b0c2dc135bd7a5af25fc5cfa7bb6c211b917e5efaa66fbc6d0008cf41542",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            507.0,
+            787.0
+          ],
+          "worldPos": [
+            -226.5,
+            -46.5
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": -0.25,
+          "dzM": -0.21,
+          "offsetM": 0.326,
+          "limitM": 2.0
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            960.0,
+            880.0
+          ],
+          "worldPos": [
+            0.0,
+            0.0
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "limitM": 2.0
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1122.5,
+            425.0
+          ],
+          "worldPos": [
+            81.25,
+            -227.5
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 0.18,
+          "dzM": -0.21,
+          "offsetM": 0.277,
+          "limitM": 2.0
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            569.5,
+            1018.5
+          ],
+          "worldPos": [
+            -195.25,
+            69.25
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": -0.25,
+          "dzM": -0.14,
+          "offsetM": 0.287,
+          "limitM": 2.0
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            534.0,
+            211.5
+          ],
+          "worldPos": [
+            -213.0,
+            -334.25
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.1,
+          "dzM": 0.85,
+          "offsetM": 0.856,
+          "limitM": 2.0,
+          "note": "월근문 지붕 네 모서리의 가운데(2026-12-27 다시 읽음, out/refit_1916_20261227/fig/앵커_월근문_지금지도.png)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            513.5,
+            707.0
+          ],
+          "worldPos": [
+            -223.25,
+            -86.5
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -0.45,
+          "dzM": -0.02,
+          "offsetM": 0.45,
+          "limitM": 2.0,
+          "note": "1989 정사영상 창경궁 홍화문 북동각 모서리 지붕 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            243.5,
+            807.0
+          ],
+          "worldPos": [
+            -358.25,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.03,
+          "dzM": -0.04,
+          "offsetM": 0.05,
+          "limitM": 2.0,
+          "note": "1989 정사영상 명정전 지붕 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1616.4,
+            873.2
+          ],
+          "worldPos": [
+            328.2,
+            -3.4
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": 0.3,
+          "dzM": -2.1,
+          "offsetM": 2.121,
+          "limitM": 2.5,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 모임지붕 네 모서리의 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "나무와 풀에 가려 기단의 선을 읽지 못함(out/anchor_checks/_yonghuijeon_main_zoom/1989_ortho.jpg)"
+        }
+      }
+    },
+    "1996_ortho": {
+      "mapFile": "viewer/assets/maps/map_1996_ortho.jpg",
+      "mapSha256": "7bd0b42b9257c0f2c62a4b04b6773775c0459770ba59ed15c77a5fa67a4243c3",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/1996_ortho/overlay.png",
+      "overlaySha256": "da335aff6658798ee48a41c56fa401c6d0f5fa6faad56a6e2a7858d64b5099cd",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            509.5,
+            787.5
+          ],
+          "worldPos": [
+            -225.25,
+            -46.25
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 1.0,
+          "dzM": 0.04,
+          "offsetM": 1.001,
+          "limitM": 2.0
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            958.0,
+            882.5
+          ],
+          "worldPos": [
+            -1.0,
+            1.25
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": -1.0,
+          "dzM": 1.25,
+          "offsetM": 1.601,
+          "limitM": 2.0
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1122.5,
+            424.5
+          ],
+          "worldPos": [
+            81.25,
+            -227.75
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 0.18,
+          "dzM": -0.46,
+          "offsetM": 0.494,
+          "limitM": 2.0
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            570.0,
+            1018.5
+          ],
+          "worldPos": [
+            -195.0,
+            69.25
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 0.0,
+          "dzM": -0.14,
+          "offsetM": 0.14,
+          "limitM": 2.0
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1996년 정사영상에서 월근문 둘레가 그늘과 나무로 흐려 지붕의 모서리를 읽을 수 없음(2026-12-27 다시 읽음, out/refit_1916_20261227/fig/앵커_월근문_지금지도.png)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            514.0,
+            707.0
+          ],
+          "worldPos": [
+            -223.0,
+            -86.5
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -0.2,
+          "dzM": -0.02,
+          "offsetM": 0.201,
+          "limitM": 2.0,
+          "note": "1996 정사영상 창경궁 홍화문 북동각 모서리 지붕 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            244.5,
+            806.0
+          ],
+          "worldPos": [
+            -357.75,
+            -37.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 0.47,
+          "dzM": -0.54,
+          "offsetM": 0.716,
+          "limitM": 2.0,
+          "note": "1996 정사영상 명정전 지붕 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1614.6,
+            877.4
+          ],
+          "worldPos": [
+            327.3,
+            -1.3
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -0.6,
+          "dzM": -0.0,
+          "offsetM": 0.6,
+          "limitM": 2.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 모임지붕 네 모서리의 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "나무에 가려 기단의 선을 읽지 못함(out/anchor_checks/_yonghuijeon_main_zoom/1996_ortho.jpg)"
+        }
+      }
+    },
+    "present_osm": {
+      "mapFile": "viewer/assets/maps/map_present_osm.jpg",
+      "mapSha256": "5e58af305b0eb20ccc2bc6afdf4fdc3c66b0f4a2f6bb35dcb5af768d731f657f",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/present_osm/overlay.png",
+      "overlaySha256": "f6e1d09ccc36caae27c7a3300ca091f133d152db37b06fa35a775ee6c11682f8",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1015.0,
+            1574.8
+          ],
+          "worldPos": [
+            -226.25,
+            -46.3
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 0.0,
+          "dzM": -0.01,
+          "offsetM": 0.01,
+          "limitM": 2.0
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1920.0,
+            1760.0
+          ],
+          "worldPos": [
+            0.0,
+            0.0
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "limitM": 2.0
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            2244.3,
+            850.8
+          ],
+          "worldPos": [
+            81.075,
+            -227.3
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 0.005,
+          "dzM": -0.01,
+          "offsetM": 0.011,
+          "limitM": 2.0
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1140.0,
+            2037.6
+          ],
+          "worldPos": [
+            -195.0,
+            69.4
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 0.0,
+          "dzM": 0.01,
+          "offsetM": 0.01,
+          "limitM": 2.0
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1067.0,
+            420.0
+          ],
+          "worldPos": [
+            -213.25,
+            -335.0
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -0.15,
+          "dzM": 0.1,
+          "offsetM": 0.18,
+          "limitM": 2.0,
+          "note": "월근문 평면 네 모서리의 가운데(2026-12-27 고친 좌표로 다시 그린 지도에서 읽음)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1028.8,
+            1414.1
+          ],
+          "worldPos": [
+            -222.8,
+            -86.475
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 0.0,
+          "dzM": 0.005,
+          "offsetM": 0.005,
+          "limitM": 2.0,
+          "note": "2023 현대 디지털 지도 창경궁 홍화문 북동각 벡터 건물 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            487.1,
+            1614.2
+          ],
+          "worldPos": [
+            -358.225,
+            -36.45
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.005,
+          "dzM": 0.01,
+          "offsetM": 0.011,
+          "limitM": 2.0,
+          "note": "2023 현대 디지털 지도 명정전 벡터 평면 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            3231.6,
+            1754.8
+          ],
+          "worldPos": [
+            327.9,
+            -1.3
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": 0.0,
+          "dzM": -0.0,
+          "offsetM": 0.0,
+          "limitM": 2.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 윤곽 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "지금 지도 바탕에 기단이 그려져 있지 않음(out/anchor_checks/_yonghuijeon_main_zoom/present_osm.jpg)"
+        }
+      }
+    },
+    "2020_ortho": {
+      "mapFile": "viewer/assets/maps/map_2020_ortho.jpg",
+      "mapSha256": "071eb8883b2f7f0b058d8c11e55acf55632218bbe9576ee17d959426f8118be4",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/2020_ortho/overlay.png",
+      "overlaySha256": "5a547bc67b7b87ec6fe922641e5fb51adb7a8b5d6b94bc828f6e31ff3da5501e",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            506.0,
+            788.0
+          ],
+          "worldPos": [
+            -227.0,
+            -46.0
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": -0.75,
+          "dzM": 0.29,
+          "offsetM": 0.804,
+          "limitM": 2.0
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            960.0,
+            880.0
+          ],
+          "worldPos": [
+            0.0,
+            0.0
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "limitM": 2.0
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1122.0,
+            425.5
+          ],
+          "worldPos": [
+            81.0,
+            -227.25
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": -0.07,
+          "dzM": 0.04,
+          "offsetM": 0.081,
+          "limitM": 2.0
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            569.0,
+            1018.5
+          ],
+          "worldPos": [
+            -195.5,
+            69.25
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": -0.5,
+          "dzM": -0.14,
+          "offsetM": 0.519,
+          "limitM": 2.0
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            533.2,
+            209.3
+          ],
+          "worldPos": [
+            -213.4,
+            -335.35
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -0.3,
+          "dzM": -0.25,
+          "offsetM": 0.391,
+          "limitM": 2.0,
+          "note": "월근문 용마루의 가운데(2026-12-27 다시 읽음, out/refit_1916_20261227/fig/앵커_월근문_지금지도.png)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            514.5,
+            707.5
+          ],
+          "worldPos": [
+            -222.75,
+            -86.25
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 0.05,
+          "dzM": 0.23,
+          "offsetM": 0.235,
+          "limitM": 2.0,
+          "note": "2020 정사영상 창경궁 홍화문 북동각 기와 지붕 중심"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            243.5,
+            807.0
+          ],
+          "worldPos": [
+            -358.25,
+            -36.5
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -0.03,
+          "dzM": -0.04,
+          "offsetM": 0.05,
+          "limitM": 2.0,
+          "note": "2020 정사영상 명정전 지붕 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1615.2,
+            874.6
+          ],
+          "worldPos": [
+            327.6,
+            -2.7
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -0.3,
+          "dzM": -1.4,
+          "offsetM": 1.432,
+          "limitM": 2.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 모임지붕 네 모서리의 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "원도",
+          "texPx": [
+            1041.5,
+            438.25
+          ],
+          "worldPos": [
+            40.75,
+            -220.875
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -0.002,
+          "dzM": 0.0,
+          "offsetM": 0.002,
+          "limitM": 2.0,
+          "note": "정사영상에 찍힌 남아 있는 기단의 네 모서리(1025,411·1049,409·1058,465·1034,468) 가운데. 앵커 좌표를 이 영상에 맞춰 놓았으므로 따로 확인한 값이 아님(out/anchor_checks/_yonghuijeon_main_zoom/2020_ortho_x10.jpg)"
+        }
+      }
+    },
+    "outer:1907_keijo_10k_affine_outer": {
+      "mapFile": "viewer/data/outer_maps/outer_1907_keijo_6400.jpg",
+      "mapSha256": "3534b6448e2cc4a14eaff9ff7c7d6b714e8745ab877bd142273df7a14f1a916a",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/outer_1907_keijo_10k_affine_outer/overlay.png",
+      "overlaySha256": "2eb1b1cd567fbf2b81c3776f835864161c370e23d37612bf2ee0c89352662fae",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "readKind": "선 위의 점",
+          "reason": "1907 최신경성전도 弘化門 마당 동측 궁장(개울 서변) 직선 중앙(개별 문각 기호 없음)",
+          "on": "바깥 지형도",
+          "texPx": [
+            1024.0,
+            1580.0
+          ],
+          "worldPos": [
+            -224.0,
+            -45.0
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 2.25,
+          "dzM": 1.29,
+          "offsetM": 2.594,
+          "note": "1907 최신경성전도 弘化門 마당 동측 궁장(개울 서변) 직선 중앙(개별 문각 기호 없음)"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "1907년 지도 제작 당시 대한의원 본관 미건립"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1907 최신경성전도에 영희전·경모궁 외곽 담장만 그려져 있고 함춘문(영희전 신문) 개별 문각 기호가 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1907 최신경성전도에 창경궁 동측 궁장·개울 선만 있고 선인문 개별 문각 기호·주기가 없음"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "readKind": "선 위의 점",
+          "reason": "1907 최신경성전도에 문 기호·궁장 개구부가 없고 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류. 2026-12-27 고친 월근문 좌표(-213.10, -335.10)로 거리를 다시 계산(화소는 앞과 같음)",
+          "on": "바깥 지형도",
+          "texPx": [
+            1062.0,
+            410.0
+          ],
+          "worldPos": [
+            -214.5,
+            -337.5
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -1.4,
+          "dzM": -2.4,
+          "offsetM": 2.778,
+          "note": "1907 최신경성전도에 문 기호·궁장 개구부가 없고 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류. 2026-12-27 고친 월근문 좌표(-213.10, -335.10)로 거리를 다시 계산(화소는 앞과 같음)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "모서리·접속부",
+          "on": "바깥 지형도",
+          "texPx": [
+            1015.5,
+            1424.0
+          ],
+          "worldPos": [
+            -226.125,
+            -84.0
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -3.325,
+          "dzM": 2.48,
+          "offsetM": 4.148,
+          "limitM": 5.0,
+          "note": "1907 최신경성전도 弘化門 북측 행각 중심선(북선 1410·남선 1438)과 동측 궁장(u=1015.5) T자 접속부"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            498.0,
+            1620.0
+          ],
+          "worldPos": [
+            -355.5,
+            -35.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": 2.72,
+          "dzM": 1.46,
+          "offsetM": 3.087,
+          "limitM": 5.0,
+          "note": "1907 최신경성전도 明政殿 서측 전각 사각 윤곽 중심(1:1 크롭 확인)"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "0기 바깥 지형도 기준 구 공업전습소 본관(1908) 준공 이전"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "그 자리에 글자만 있고 정전이나 기단의 기호가 없음(out/anchor_checks/_yonghuijeon_main_zoom/outer_1907_keijo_10k_affine_outer.jpg)"
+        }
+      }
+    },
+    "outer:map_1922_topo_outer": {
+      "mapFile": "viewer/assets/maps/map_1922_topo.jpg",
+      "mapSha256": "c1468ba895ec76b1135e694ef11a148d6e84110a34dbaf0452e16ce99101916d",
+      "imageSizePx": [
+        3200,
+        1760
+      ],
+      "overlayImage": "out/anchor_checks/outer_map_1922_topo_outer/overlay.png",
+      "overlaySha256": "b5eb478ae1f972d845fb451ff22ff091fecfe790b0e6eb337123781adece3a6c",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            512.9,
+            787.4
+          ],
+          "worldPos": [
+            -223.55,
+            -46.3
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 2.7,
+          "dzM": -0.01,
+          "offsetM": 2.7,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [512.3, 787.4]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            962.5,
+            878.5
+          ],
+          "worldPos": [
+            1.25,
+            -0.75
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": 1.25,
+          "dzM": -0.75,
+          "offsetM": 1.458,
+          "limitM": 5.0,
+          "note": "1922 경성도(2조각 닮음) 단독 바깥 그림 총독부의원 본관 중앙 현관 축(남측 벽선 v=884.5 기준 -6px)"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1123.5,
+            425.5
+          ],
+          "worldPos": [
+            81.75,
+            -227.25
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": 0.68,
+          "dzM": 0.04,
+          "offsetM": 0.681,
+          "limitM": 5.0,
+          "note": "1922 경성도(2조각 닮음) 단독 바깥 그림 영희전 동측 내신문 중심(u=1116~1130.5, v=412~439)"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            572.5,
+            1024.5
+          ],
+          "worldPos": [
+            -193.75,
+            72.25
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": 1.25,
+          "dzM": 2.86,
+          "offsetM": 3.121,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [572.1, 1024.5]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            533.9,
+            209.8
+          ],
+          "worldPos": [
+            -213.05,
+            -335.1
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": 0.05,
+          "dzM": 0.0,
+          "offsetM": 0.05,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 문 기호의 가운데(맞춤점)"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            512.1,
+            699.1
+          ],
+          "worldPos": [
+            -223.95,
+            -90.45
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -1.15,
+          "dzM": -3.97,
+          "offsetM": 4.133,
+          "limitM": 5.0,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [511.4, 699.1]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            234.1,
+            814.3
+          ],
+          "worldPos": [
+            -362.95,
+            -32.85
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.73,
+          "dzM": 3.61,
+          "offsetM": 5.95,
+          "limitM": 7.5,
+          "note": "2026-12-27 통화문을 맞춤점에 더해 다시 만든 그림. 앞 기록 [233.5, 814.6]과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1612.0,
+            874.6
+          ],
+          "worldPos": [
+            326.0,
+            -2.7
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -1.9,
+          "dzM": -1.4,
+          "offsetM": 2.36,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 네모 현관이 있는 빗금 중심"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "어긋남",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1038.5,
+            422.5
+          ],
+          "worldPos": [
+            39.25,
+            -228.75
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -1.502,
+          "dzM": -7.875,
+          "offsetM": 8.017,
+          "limitM": 5.0,
+          "note": "1922 경성도 바깥 그림의 같은 빗금 건물 기호(u 1027～1050, v 398～447) 가운데(out/anchor_checks/_yonghuijeon_main_zoom/outer_map_1922_topo_outer.jpg)"
+        }
+      }
+    },
+    "outer:1927_daehakro_7500_similarity_outer_6400x3520": {
+      "mapFile": "viewer/data/outer_maps/outer_1927_6400.jpg",
+      "mapSha256": "83c130c52d95786455d58285c9df3f3beec5928fe8ea305824ea97cbf4367830",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/outer_1927_daehakro_7500_similarity_outer_6400x3520/overlay.png",
+      "overlaySha256": "4a6a3dce38b07d8654d11a967c4c65499e65dee04768c3f1884139825a68df09",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1019.7,
+            1573.0
+          ],
+          "worldPos": [
+            -225.075,
+            -46.75
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": 1.175,
+          "dzM": -0.46,
+          "offsetM": 1.262,
+          "limitM": 5.0,
+          "note": "1927 바깥 지형도(창경궁 동측 조각 분할 재제작) 창경원 동측 궁장 홍화문 흑색 문각 기호 중심(u=1008~1035, v=1544~1605; 가중중심) [2026-12-26 외래진료소 맞춤점을 고친 새 판에서 같은 기호의 같은 점을 다시 읽음. 앞 화소 [1021.3, 1574.3]]"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1916.2,
+            1776.9
+          ],
+          "worldPos": [
+            -0.95,
+            4.225
+          ],
+          "expectedWorldPos": [
+            0.0,
+            0.0
+          ],
+          "dxM": -0.95,
+          "dzM": 4.225,
+          "offsetM": 4.33,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 북동 꺾임을 고쳐 다시 만든 그림에서 읽음. 앞 기록과 같은 곳을 새 그림의 화소로 옮김"
+        },
+        "hamchunmun": {
+          "buildingId": "hamchunmun",
+          "nameKo": "영희전 신문·함춘문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            2234.8,
+            835.9
+          ],
+          "worldPos": [
+            78.7,
+            -231.025
+          ],
+          "expectedWorldPos": [
+            81.07,
+            -227.29
+          ],
+          "dxM": -2.37,
+          "dzM": -3.735,
+          "offsetM": 4.423,
+          "limitM": 5.0,
+          "note": "1927 바깥 지형도(창경궁 동측 조각 분할 재제작) 영희전 동측 신문·행각 흑색 직사각형 중심(u=2218~2253, v=774~904; 가중중심)"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1135.4,
+            2040.6
+          ],
+          "worldPos": [
+            -196.15,
+            70.15
+          ],
+          "expectedWorldPos": [
+            -195.0,
+            69.39
+          ],
+          "dxM": -1.15,
+          "dzM": 0.76,
+          "offsetM": 1.378,
+          "limitM": 5.0,
+          "note": "1927 바깥 지형도(창경궁 동측 조각 분할 재제작) 창경원 동측 궁장 선인문 흑색 문각 기호 중심(u=1126~1149, v=2021~2060; 가중중심) [2026-12-26 외래진료소 맞춤점을 고친 새 판에서 같은 기호의 같은 점을 다시 읽음. 앞 화소 [1137.8, 2041.7]]"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1060.6,
+            412.6
+          ],
+          "worldPos": [
+            -214.85,
+            -336.85
+          ],
+          "expectedWorldPos": [
+            -213.1,
+            -335.1
+          ],
+          "dxM": -1.75,
+          "dzM": -1.75,
+          "offsetM": 2.475,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 북동 꺾임을 고쳐 다시 만든 그림에서 읽음. 월근문 검은 사각 문 기호의 가운데"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1018.8,
+            1406.4
+          ],
+          "worldPos": [
+            -225.3,
+            -88.4
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": -2.5,
+          "dzM": -1.92,
+          "offsetM": 3.152,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 북동 꺾임을 고쳐 다시 만든 그림에서 읽음. 홍화문 북동각 검은 네모 기호의 가운데"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            469.2,
+            1620.0
+          ],
+          "worldPos": [
+            -362.7,
+            -35.0
+          ],
+          "expectedWorldPos": [
+            -358.22,
+            -36.46
+          ],
+          "dxM": -4.48,
+          "dzM": 1.46,
+          "offsetM": 4.712,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 북동 꺾임을 고쳐 다시 만든 그림에서 읽음. 명정전 검은 네모 몸채(남서쪽으로 뻗은 행각을 뺌)의 가운데. 앞 기록(474.4, 1624.8)은 몸채 가운데보다 동쪽"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            3228.4,
+            1758.0
+          ],
+          "worldPos": [
+            327.1,
+            -0.5
+          ],
+          "expectedWorldPos": [
+            327.9,
+            -1.3
+          ],
+          "dxM": -0.8,
+          "dzM": 0.8,
+          "offsetM": 1.131,
+          "limitM": 5.0,
+          "note": "2026-12-22 실제 본관(OSM w776794475)으로 바꿔 다시 읽음. 검은 건물 중심 [2026-12-26 외래진료소 맞춤점을 고친 새 판에서 같은 기호의 같은 점을 다시 읽음. 앞 화소 [3231.6, 1754.8]]"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "어긋남",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            2071.3,
+            858.9
+          ],
+          "worldPos": [
+            37.825,
+            -225.275
+          ],
+          "expectedWorldPos": [
+            40.752,
+            -220.875
+          ],
+          "dxM": -2.927,
+          "dzM": -4.4,
+          "offsetM": 5.285,
+          "limitM": 5.0,
+          "note": "2026-12-27 궁장 북동 꺾임을 고쳐 다시 만든 그림에서 읽음. 앞 기록과 같은 곳(건물 기호의 동쪽 몸채)을 새 그림의 화소로 옮김"
+        }
+      }
+    }
+  }
+}

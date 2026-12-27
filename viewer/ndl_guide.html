@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일본 국립국회도서관(NDL) 검색·열람 안내 — 대한의원 일대 3D 지도</title>
+<style>
+  :root {
+    --bg: #141715;
+    --panel: #202422;
+    --panel-2: rgba(255, 255, 255, 0.03);
+    --ink: #f4efe3;
+    --dim: #b9b2a1;
+    --brass: #deb266;
+    --terra: #d47152;
+    --line: rgba(214, 178, 114, 0.28);
+    --line-soft: rgba(240, 234, 216, 0.12);
+    --serif: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: rgba(20, 23, 21, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .top a {
+    color: var(--brass);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .top a:hover { text-decoration: underline; }
+  .top .brand { color: var(--dim); font-size: 12.5px; }
+  main {
+    max-width: 820px;
+    margin: 28px auto 64px;
+    padding: 0 20px;
+  }
+  .sheet {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 32px 34px 36px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    color: var(--brass);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .sub {
+    color: var(--dim);
+    font-size: 13.5px;
+    margin: 0 0 20px;
+  }
+  .lead {
+    background: rgba(222, 178, 102, 0.10);
+    border-left: 3px solid var(--brass);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 26px;
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 0 0 28px;
+  }
+  .stat {
+    background: var(--panel-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .stat .k { font-size: 11.5px; color: var(--dim); }
+  .stat .v { font-family: var(--mono); font-size: 19px; color: var(--brass); margin-top: 2px; }
+  .stat.warn .v { color: var(--terra); }
+  h2 {
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  p { margin: 10px 0; }
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .tier {
+    background: var(--panel-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tier-label { font-weight: 600; color: var(--ink); }
+  .tier-btn {
+    font-size: 11.5px;
+    color: var(--brass);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: var(--sans);
+  }
+  .tier p { margin: 0; color: var(--dim); font-size: 13.5px; }
+  ul.cautions {
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+  ul.cautions li { margin: 8px 0; }
+  .foot {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 12px;
+    color: var(--dim);
+  }
+  @media (max-width: 640px) {
+    .sheet { padding: 22px 18px 26px; }
+    h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="./index.html">← 대한의원 3D 뷰어로 돌아가기</a>
+  <span class="brand">자료 출처·검색 참고 안내</span>
+</header>
+<main>
+  <article class="sheet" id="root">불러오는 중...</article>
+</main>
+<script type="module">
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const root = document.getElementById('root');
+try {
+  const [guide, contents] = await Promise.all([
+    fetch('./data/ndl_search_guide.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('./data/contents.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  const items = (contents && contents.items) || [];
+  const ndl = items.filter((c) => c.isNdl);
+  const internetCnt = ndl.filter((c) => c.ndlAccess === 'internet' || c.ndlAccess === 'web_public').length;
+  const oocCnt = ndl.filter((c) => c.ndlAccess === 'ooc').length;
+  const inlibCnt = ndl.filter((c) => c.ndlAccess === 'ndl_only').length;
+  const snippetCnt = ndl.filter((c) => c.excerptMode === 'ndl_snippet').length;
+
+  const statsHtml = ndl.length ? `<div class="stats">
+    <div class="stat"><div class="k">NDL 자료 전체</div><div class="v">${ndl.length}건</div></div>
+    <div class="stat"><div class="k">인터넷 공개</div><div class="v">${internetCnt}건</div></div>
+    <div class="stat warn"><div class="k">송신·관내 한정</div><div class="v">${oocCnt + inlibCnt}건</div></div>
+    <div class="stat warn"><div class="k">본문 검색 발췌 확인</div><div class="v">${snippetCnt}건</div></div>
+  </div>` : '';
+
+  const sectionsHtml = (guide.sections || []).map((sec) => {
+    const paras = (sec.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
+    const tiers = (sec.items || []).length
+      ? `<div class="tier-list">${sec.items.map((it) => `<div class="tier"><div class="tier-head"><span class="tier-label">${esc(it.label)}</span><span class="tier-btn">버튼 표시: ${esc(it.buttonLabel)}</span></div><p>${esc(it.description)}</p></div>`).join('')}</div>`
+      : '';
+    const bullets = (sec.bullets || []).length
+      ? `<ul class="cautions">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
+      : '';
+    return `<h2>${esc(sec.heading)}</h2>${paras}${tiers}${bullets}`;
+  }).join('');
+
+  root.innerHTML = `<div class="eyebrow">아카이브 출처·열람 기준</div>
+    <h1>${esc(guide.title)}</h1>
+    <p class="sub">${esc(guide.subtitle || '')}</p>
+    <p class="lead">${esc(guide.lead || '')}</p>
+    ${statsHtml}
+    ${sectionsHtml}
+    <div class="foot">갱신일: ${esc(guide.updatedAt || '')} · 이 안내는 뷰어의 모든 일본 국립국회도서관(NDL) 자료 카드 하단에서도 펼쳐 볼 수 있습니다.</div>`;
+} catch (err) {
+  root.textContent = '안내 데이터를 불러오지 못했습니다.';
+}
+</script>
+</body>
+</html>

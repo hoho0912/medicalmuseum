@@ -1,0 +1,408 @@
+{
+  "description": "연건동 일대 발굴·시굴·수리보고서 22건 원문 해발표고(EL + 13.50m = 뷰어 표고) 및 시기별 층위 깊이 구속 벡터",
+  "offset_added_m": 13.5,
+  "ex2017_daehan_wards": {
+    "source_pdf": "영희전/영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2017_한강_서울대한의원부속병동유적_1.pdf (p.63·80·94·105)",
+    "photo_ref": "viewer/assets/photos/photo_1908_rear_wards_p188.jpg",
+    "weathered_rock_original_ground": {
+      "zone1_ward_w1": {
+        "x_range": [
+          -47.5,
+          -7.0
+        ],
+        "z_range": [
+          -44.0,
+          -26.0
+        ],
+        "el_m": [
+          37.75,
+          37.8
+        ],
+        "viewer_m": [
+          51.25,
+          51.3
+        ]
+      },
+      "zone2_ward_e1": {
+        "x_range": [
+          8.0,
+          51.0
+        ],
+        "z_range": [
+          -42.5,
+          -29.0
+        ],
+        "el_m": [
+          38.2,
+          38.25
+        ],
+        "viewer_m": [
+          51.7,
+          51.75
+        ]
+      },
+      "zone3_ward_w4_r2": {
+        "x_range": [
+          -50.5,
+          -9.0
+        ],
+        "z_range": [
+          -81.0,
+          -67.0
+        ],
+        "el_m": [
+          37.9,
+          38.0
+        ],
+        "viewer_m": [
+          51.4,
+          51.5
+        ]
+      }
+    },
+    "strip_footing_top_viewer_m": [
+      51.25,
+      51.6
+    ],
+    "ward_1f_floor_est_viewer_m": [
+      52.0,
+      52.25
+    ],
+    "era1_to_4_continuous_yard_profile": {
+      "polygon": [
+        [
+          -54.0,
+          -152.0
+        ],
+        [
+          52.0,
+          -152.0
+        ],
+        [
+          56.0,
+          -18.0
+        ],
+        [
+          -54.0,
+          -18.0
+        ]
+      ],
+      "south_main_rear_z_m": -18.0,
+      "south_elev_m": 52.2,
+      "mid_yard_z_m": -75.0,
+      "mid_elev_m": 51.6,
+      "north_iso_yard_z_m": -142.0,
+      "north_elev_m": 51.25,
+      "west_pine_hill_boundary_x_m": -58.0,
+      "rear_camera_pos": [
+        -49.18,
+        62.35,
+        -167.55
+      ],
+      "rear_camera_ground_m": 59.35
+    },
+    "era6_parking_lot_asphalt_subbase": {
+      "years": [
+        1978,
+        2001
+      ],
+      "polygon": [
+        [
+          -55.0,
+          -85.0
+        ],
+        [
+          95.0,
+          -85.0
+        ],
+        [
+          95.0,
+          -20.0
+        ],
+        [
+          -55.0,
+          -20.0
+        ]
+      ],
+      "el_m": [
+        38.3,
+        38.45
+      ],
+      "viewer_m": [
+        51.8,
+        51.95
+      ]
+    }
+  },
+  "ex2010_khis2024_yeonghuijeon": {
+    "source_pdf": "영희전/영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2024_KHIS_서울경모궁지_월대및복도각주변정비공사_수리보고서.pdf (p.70·78·80 CAD)",
+    "jeongjeon_plinth_viewer_m": [
+      47.07,
+      47.16
+    ],
+    "woldae_viewer_m": [
+      46.74,
+      46.76
+    ],
+    "courtyard_viewer_m": 46.07,
+    "iancheong_terrace": {
+      "x_range": [
+        16.0,
+        27.0
+      ],
+      "z_range": [
+        -238.0,
+        -215.0
+      ],
+      "viewer_m": 47.08
+    },
+    "sinmun_hamchunmun": {
+      "x": 81.07,
+      "z": -227.29,
+      "viewer_m": 44.68
+    },
+    "era1_3_courtyard_profile_1925": {
+      "source_ref": "1925 국립중앙박물관 유리건판 7364 풀이 · 2024 KHIS 수리보고서 자문 의견(현 신도가 1925년 유리건판보다 낮게 설치됨) · 현존 신문 기단 상단(44.66m)",
+      "local_origin_xz": [
+        39.91,
+        -220.7
+      ],
+      "rotation_rad": 0.1606,
+      "extent_en": {
+        "e_min_m": 11.0,
+        "e_max_m": 42.0,
+        "n_min_m": -20.0,
+        "n_max_m": 21.0,
+        "stair_foot_e_min_m": 10.5,
+        "ns_wall_transition_m": 2.0,
+        "east_wall_transition_m": 1.5
+      },
+      "profile_points": [
+        {
+          "name": "월대 동측 계단 끝",
+          "e_m": 11.71,
+          "viewer_m": 45.25,
+          "uncertainty_m": 0.15,
+          "kind": "유리건판 7364 풀이 추정(±0.15m)"
+        },
+        {
+          "name": "경계석 1단",
+          "e_m": 33.6,
+          "viewer_m": 44.88,
+          "uncertainty_m": 0.15,
+          "kind": "유리건판 7364 풀이 추정(±0.15m)"
+        },
+        {
+          "name": "신문 서쪽 끝",
+          "e_m": 39.1,
+          "viewer_m": 44.6,
+          "uncertainty_m": null,
+          "kind": "가정(남아 있는 신문 기단 윗면 44.66m에 닿게 설정)"
+        }
+      ],
+      "east_continuation_slope": -0.03,
+      "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
+    },
+    "contour_1600_north_datum_bias_m": 3.73,
+    "contour_1600_north_datum_correction": {
+      "cause": "nak_0000039947.jpg(1:600 2매) 북동 시트 모서리의 비선형 신축·접합 왜곡과 영희전 남서 축대 단절선(x>12, z<-190) 너머 등고선 추적이 겹쳐 1910 54-1 대비 선마다 +1.23~+5.92m(평균 +2.80m, 영희전 마당 #21 +3.45m vs 2024 CAD 46.07m, 구 전체 평균 +3.73m) 불균일 편차가 발생함",
+      "applied_shift_lines": {
+        "polyline_9_ne": -8.0,
+        "polyline_21_courtyard": -6.0,
+        "polyline_22_ne": -9.5,
+        "polyline_24_ne": -5.0,
+        "polyline_25_ne": -3.5,
+        "polyline_26_ne_inside_only": -7.0,
+        "polyline_27_ne": -5.0,
+        "polyline_29_ne_inside_only": -2.0,
+        "polyline_30_ne": -5.0,
+        "polyline_31_ne": -5.0
+      },
+      "residual_vs_1910_54_1_mean_abs_m": 0.1,
+      "residual_vs_2024_cad_courtyard_m": 0.18
+    },
+    "era4_5_postwar_fill": {
+      "years": [
+        1946,
+        1977
+      ],
+      "source_ref": "2016 한울 보고서 p.52(ex2010 공식요약: 1950년대 이후 근대층·1900년 영희전층 구분) · 2024 KHIS 수리보고서 CAD(p.70·78·80)",
+      "courtyard_viewer_m": 46.75,
+      "iancheong_viewer_m": 47.68,
+      "sinmun_viewer_m": 44.78,
+      "delta_from_era1_3_m": {
+        "courtyard": 0.68,
+        "iancheong": 0.6,
+        "sinmun": 0.1
+      },
+      "note": "ex2010 단행본 원문 미공개로 1950년대 근대층 절대 표고·두께가 문헌에 미기재되어, 1~3기 실측 원지반(마당 46.07m·이안청 47.08m·신문 44.68m)과 6~7기 실측 현대 지반(47.41m·48.29m·44.90m) 사이의 선형 중간 단계 가정값(마당 46.75m·이안청 47.68m·신문 44.78m)으로 4~5기 1차 성토를 분리 적용함"
+    }
+  },
+  "ex2021_yeongeon_28_2": {
+    "source_pdf": "영희전/영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2023_수도문물_서울연건동28-2번지유적.pdf (p.55·63 도면22·p.83 도면34·p.96 도면48)",
+    "sub3_corrected_poly": [
+      [
+        191.9,
+        -188.5
+      ],
+      [
+        208.4,
+        -188.5
+      ],
+      [
+        208.4,
+        -182.7
+      ],
+      [
+        191.9,
+        -182.7
+      ]
+    ],
+    "sub3_center": [
+      200.1,
+      -185.6
+    ],
+    "modern_layer_depth_1908_1920_m": -1.7,
+    "transition_depth_1921_1934_m": -0.85,
+    "post_1935_depth_m": 0.0
+  },
+  "ex2014a_gyeongmogung_pond": {
+    "source_pdf": "영희전/영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf (p.95·112·120)",
+    "polygon": [
+      [
+        181.0,
+        -360.0
+      ],
+      [
+        202.0,
+        -360.0
+      ],
+      [
+        202.0,
+        -340.0
+      ],
+      [
+        181.0,
+        -340.0
+      ]
+    ],
+    "era1_2_pond_viewer_m": 40.75,
+    "era3_5_boiler_room_viewer_m": 41.55,
+    "era6_basketball_court_viewer_m": 41.35,
+    "era7_preserved_backfill_viewer_m": 42.57
+  },
+  "ex2014b_med_main_courtyard": {
+    "source_pdf": "영희전/영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf (p.55)",
+    "polygon": [
+      [
+        194.0,
+        -263.0
+      ],
+      [
+        206.0,
+        -263.0
+      ],
+      [
+        206.0,
+        -249.0
+      ],
+      [
+        194.0,
+        -249.0
+      ]
+    ],
+    "note": "비닐 혼입 2.0m 현대 성토층은 1950년대 이후 매립이므로 1928·1936(3기)은 매립 전 경성제대 의학부 조성면(~41.35m)으로 통일하고 해방 후(4~7기, 42.34m)에 반영",
+    "era1_2_viewer_m": 40.85,
+    "era3_1921_1945_viewer_m": 41.35,
+    "era4_7_postwar_fill_viewer_m": 42.34
+  },
+  "ex2011b_innovation_center": {
+    "source_pdf": "영희전/영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf (p.36·57~58)",
+    "polygon": [
+      [
+        132.0,
+        64.0
+      ],
+      [
+        188.0,
+        46.0
+      ],
+      [
+        262.0,
+        46.0
+      ],
+      [
+        262.0,
+        102.0
+      ],
+      [
+        132.0,
+        102.0
+      ]
+    ],
+    "era1_2_hill_offset_m": 3.0,
+    "era3_5_koica_terrace_offset_m": 0.45,
+    "era6_pre2015_koica_offset_m": 0.45
+  },
+  "ex2022_wonnam_20_dotori_house": {
+    "source_ref": "영희전/영희전_조사_20261213/사_발굴보고서_원본/조사보고.md (#14 e-minwon #202401002222)",
+    "polygon": [
+      [
+        -41.0,
+        210.0
+      ],
+      [
+        -17.0,
+        210.0
+      ],
+      [
+        -17.0,
+        234.0
+      ],
+      [
+        -41.0,
+        234.0
+      ]
+    ],
+    "pre2024_ground_viewer_m": 43.87,
+    "era7_2023_viewer_m": 44.71
+  },
+  "interpolated_ne_terrace_zones": {
+    "description": "원문 PDF 미공개 또는 보고서 미간행으로 해발표고 미기재되어 북동 대지(NE_TERRACE) 다각형 시기별 층위로 내삽 처리되는 3구역",
+    "zones": [
+      {
+        "id": "ex2006",
+        "title": "서울대병원 증축부지 함춘원지 주변 발굴 (2006, 고려문화재연구원)",
+        "status": "pdf: false, 2016 한울 p.54 공식요약 표고 미기재 -> 북동 대지 다각형 내삽",
+        "bounds_xz": [
+          86.0,
+          111.0,
+          -186.0,
+          -151.0
+        ]
+      },
+      {
+        "id": "ex2011c",
+        "title": "경모궁지 외대문 안 (추정)제정·건물지 발굴 (2011~12, 동방문화재연구원)",
+        "status": "pdf: false, 2016 한울 p.55~56 공식요약 표고 미기재 -> 북동 대지 다각형 내삽",
+        "bounds_xz": [
+          108.0,
+          160.0,
+          -268.0,
+          -196.0
+        ]
+      },
+      {
+        "id": "ex2025",
+        "title": "서울대 의과대학 행정관 증축부지 내 유적 (2025, 수도문물연구원)",
+        "status": "pdf: false, 보고서 미간행 표고 미기재 -> 북동 대지 다각형 내삽",
+        "bounds_xz": [
+          194.0,
+          212.0,
+          -238.0,
+          -218.0
+        ]
+      }
+    ]
+  }
+}

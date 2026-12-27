@@ -1,0 +1,135 @@
+{
+  "target_count": 15,
+  "required_fields": [
+    "record_id",
+    "origin_region",
+    "original_language",
+    "category",
+    "media_type",
+    "reality_type",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "visual_description",
+    "key_excerpt_or_fact",
+    "media_format_or_resolution",
+    "local_media_file",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "summary",
+    "visual_description",
+    "key_excerpt_or_fact",
+    "map_alignment_notes"
+  ],
+  "numeric_fields": [],
+  "field_specs": {
+    "record_id": {
+      "source": "의미 기반 식별자",
+      "method": "jp_media_<유형약칭>_<영문슬러그> 형식 (기존 111건과 중복 금지)"
+    },
+    "origin_region": {
+      "source": "수집 권역",
+      "method": "JP 고정"
+    },
+    "original_language": {
+      "source": "원자료 언어",
+      "method": "ja | ja_en 중 선택"
+    },
+    "category": {
+      "source": "통합 아카이브 대분류",
+      "method": "media_visual_audio 고정"
+    },
+    "media_type": {
+      "source": "비텍스트 미디어 유형",
+      "method": "historic_postcard | photo_album_plate | birdseye_map_illustration | magazine_illustration_ad | historical_audio | archival_film_video | museum_artifact_photo 중 선택"
+    },
+    "reality_type": {
+      "source": "실재·가상 구분",
+      "method": "real | nonfiction_essay | fiction 중 선택"
+    },
+    "title": {
+      "source": "원본 도판·엽서·음원·영상 표제 + 한국어 병기",
+      "method": "실물 표제·캡션 확인 후 기재"
+    },
+    "date_or_period": {
+      "source": "판권기·발행·녹음·촬영 연도",
+      "method": "1차 메타데이터·판권기 실물 확인값"
+    },
+    "era_ids": {
+      "source": "archive_version.json 0~5기",
+      "method": "관련 시대 정수 배열"
+    },
+    "spatial_anchor": {
+      "source": "연건동·대한의원 공간 지점",
+      "method": "도판·엽서·영상·음원이 지시하는 구체적 건물·시점·구역"
+    },
+    "target_building_ids": {
+      "source": "viewer/data/buildings.json 실존 ID",
+      "method": "실존 ID 배열 (era_ids와 건물 eras 교집합 필수)"
+    },
+    "anchor_precision": {
+      "source": "공간 정밀도",
+      "method": "building_exact(단일 건물) | campus_zone(복수 건물·구역) | site_wide(전역)"
+    },
+    "summary": {
+      "source": "자료 개요 및 역사적·콘텐츠적 가치",
+      "method": "직접 확인한 사실만 2~4문장 평서문"
+    },
+    "visual_description": {
+      "source": "실물 이미지·영상·음원 직접 확인 묘사",
+      "method": "구도, 보이는 건물·인물·장비·인쇄 캡션(불확실 시 (??) 표기) 실측 서술"
+    },
+    "key_excerpt_or_fact": {
+      "source": "인쇄 캡션·도판 제목·음원/영상 서지 원문 + 한국어 번역",
+      "method": "직접 판독한 일본어 원문 캡션·서지·쪽수/코마번호"
+    },
+    "media_format_or_resolution": {
+      "source": "실측 픽셀 크기(가로×세로 px) 또는 음원/영상 포맷·시간",
+      "method": "다운로드 파일 실측 크기 또는 공식 페이지 메타데이터"
+    },
+    "local_media_file": {
+      "source": "로컬 저장 상대경로 또는 스트리밍 표기",
+      "method": "downloads/<파일명> (PDM/오픈 이미지 직접 저장 시) 또는 external_stream_only"
+    },
+    "source_title": {
+      "source": "원본 사진첩·엽서·음반·영상·유물 서지",
+      "method": "판권기·공식 아카이브 제목 그대로 기재"
+    },
+    "source_institution": {
+      "source": "소장·제공 일본 기관",
+      "method": "확인된 공식 기관명 기재"
+    },
+    "source_url": {
+      "source": "직접 접속 HTTP 200 확인된 고유 URL",
+      "method": "리다이렉트 없는 최종 URL (기존 111건과 중복 금지)"
+    },
+    "verification_method": {
+      "source": "검증 방법",
+      "method": "web_direct_fetch 고정"
+    },
+    "rights_and_usage": {
+      "source": "저작권 및 이용조건",
+      "method": "PDM/퍼블릭도메인(로컬 저장 가능) 또는 기관 열람 전용(링크·서지만 수록) 구분"
+    },
+    "map_alignment_notes": {
+      "source": "3D 지도 정합 활용 메모",
+      "method": "카메라 시점, 건물 매핑, 기존 111건 텍스트 항목 및 프리셋 11종과의 연계 방안"
+    }
+  }
+}

@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""수집 콘텐츠(콘텐츠-수집 폴더의 contents/manifest_combined.json)를 뷰어가 읽는 자료로 바꾼다.
+
+만드는 것
+- viewer/data/contents.json        뷰어의 통합 검색과 상세 화면이 읽는 자료
+- viewer/assets/contents/*.jpg     수집 폴더에 저장된 그림과 sources/contents_images/ 에 따로 받아 둔 그림을 화면 크기로 줄인 것
+- viewer/assets/contents/texts/    수집 폴더에 저장된 원문 글 파일
+- out/contents/era_map.csv  시대를 옮긴 결과(확인용)
+
+지키는 것
+- 수집 폴더는 읽기만 한다. 통합 목록의 항목을 줄이지 않는다.
+- 이 뷰어는 내부 연구용이어서 이용 조건과 관계없이 조사한 자료를 모두 싣는다. 이용 조건은 칸에 그대로 적어 두고,
+  논문 등으로 공개할 때 쓸지는 사용자가 그때 정한다(2026-12-18 사용자 말씀).
+- 수집 자료의 시대 번호는 1~9차의 옛 6개 시대(0～5)와 10~12차의 뷰어 8개 시대(era_scheme="viewer8", 0～7)를 모두 지원한다.
+  옛 6개 시대는 뷰어의 8개 시대(0～7)로 옮긴다: 0·1·2는 그대로, 4→6, 5→7, 옛 3(1924～1977)은 OLD3_TO 참조(나머지는 3).
+  era_scheme="viewer8" 항목은 0～7기 번호를 변환 없이 그대로 쓴다.
+- 건물의 좌표와 높이는 싣지 않는다. 뷰어가 buildings.json 에서 건물 id로 읽는다(수집 자료의 좌표는 v1.0.21 값).
+- 사진 정합에 이미 쓴 그림은 SAME_AS_PRESET 에 적고, 뷰어가 그 옛 사진 항목에 설명을 합쳐 한 번만 보인다.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
+import unicodedata
+
+import reader_text
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_JSON = os.path.join(ROOT, "viewer/data/contents.json")
+OUT_IMG = os.path.join(ROOT, "viewer/assets/contents")
+ERA_CSV = os.path.join(ROOT, "out/contents/era_map.csv")
+MAX_PX = 1600
+
+# 옛 3기(1924～1977)가 붙은 항목 가운데 3기(1926～1945)가 아니거나 여러 시대에 걸치는 것. 근거는 date_or_period 칸.
+OLD3_TO = {
+    # 1924～1925년은 2기(1910～1925)다(2026-12-21 시대 구분 변경)
+    "jp_media_plate_ndl_shisei_1924_west_annex": [2], "jp_story_jvms_1925_kawata_elephant_cartilage": [2],
+    "kr_media_nmk_20012_outpatient_glass": [2, 3], "kr_media_suwon_51086_athletic_field": [2, 3],
+    "fig_sim_hoseop": [3, 4], "fig_paik_inje": [3, 4], "fig_yun_ilseon": [3, 4], "fig_chang_keeryo": [3, 4],
+    "fig_myung_juwan": [3, 4], "fig_lyuh_woonhyung": [4],
+    "story_clocktower_restoration": [3, 4, 5], "story_liberation_snuh_founding": [4],
+    "story_korean_war_snuh_massacre": [4], "news_chosun_202504_massacre": [4], "en_wiki_snuh_massacre_1950": [4],
+    "story_wartime_refuge_minnesota_project": [4], "story_1978_main_hospital_modernization": [5],
+    # 1992년 개관과 2007년 통합 이야기여서 1924～1977년에 드는 일이 없다. 옛 4·5에서 온 6·7기만 남긴다.
+    "story_historic_site_248_medical_museum": [],
+    "lit_oh_byeongdeun_seoul": [4], "lit_ju_hamchunwon_memoir": [3, 4, 5], "lit_snucmaa_sigyetap": [5],
+    "lit_kim_sigyetap_essay": [3, 4, 5], "lit_park_kim_sigyetap_book": [3, 4, 5],
+    "jp_story_sugihara_kampo_pharmacology": [3, 4], "jp_story_konpeki_alumni_postwar_memory": [4, 5],
+    "jp_story_ggc_nurse_midwife_training_postwar": [3, 4], "story_kim2014_colonial_doctors_phd_careers": [3, 4],
+    "kr_media_mm2014_1963_west_rooftop": [4], "kr_media_snuh_1959_outpatient_jeep": [4],
+    "kr_media_mm2015_1950s_aerial_and_1979_demo": [4], "kr_media_snuh_1946_urology_portico": [4],
+    "kr_media_snuh_1947_nurses_forecourt": [4], "kr_media_snuh_1958_surgery_portico": [4],
+    "kr_media_snuh_1959_intern1_portico": [4], "kr_media_snuh_1973_obgyn_newbldg": [5],
+    "kr_media_snuh_1973_clinical_skybridge": [5], "kr_media_snuh_1970s_old_ward_rooftops": [5],
+    "kr_media_snuh_1979_snowy_courtyard": [],
+    "en_west_umn_1955_report1": [4], "en_west_maloney_1956_snu_medicine": [4], "en_west_mitchell_1958_snuh": [4],
+    "en_west_schimert_1959_snu_medicine": [4], "en_west_gault_1961_snuh": [4],
+    "en_west_umn_1962_final_report15": [4], "en_west_gault_1999_oral_history": [4],
+}
+
+# 사진 정합에 이미 쓴 그림. 2026-12-18 두 그림을 나란히 열어 같은 사진임을 보았다(out/contents_20261218/pairs.jpg).
+# 1908 배면 사진은 소장처 번호(cid=11001)가 같다.
+SAME_AS_PRESET = {
+    "jp_media_plate_ggc_hosp_panorama_1913": "preset_1913_panorama",
+    "jp_media_plate_keijo_univ_campus_1934": "preset_1934_keijo_univ",
+    "jp_media_plate_ndl_annual8_1923_sw_ne": "preset_1923_annual8_sw",
+    "jp_media_plate_ndl_shisei_1924_west_annex": "preset_1924_outpatient_shisei",
+    "jp_media_plate_ndl_yoran_1928_sw_panorama": "preset_1928_yoran_se",
+    "jp_media_plate_ndl_album_1921_frontal_wide": "preset_1921_panorama",
+    "jp_media_plate_ndl_keijou_1939_chimney": "preset_1939_keijo_hosp_chimney",
+    "kr_media_nmk_20012_outpatient_glass": "preset_1924_outpatient_glass",
+    "kr_media_snuh_1908_rear_wards_original": "preset_1908_rear_wards",
+}
+
+# 작업 폴더를 지운 뒤 콘텐츠 원본은 외장 디스크 T31에 보관했다(2026-12-18). 저장소에 없으면 보관본을 쓴다.
+T31_BACKUP = "/Volumes/T31/daehan_uiwon_보관_20261218/orca/workspaces/daehan_uiwon"
+
+
+def first_dir(*paths):
+    return next((p for p in paths if os.path.isdir(p)), paths[0])
+
+
+EXTRA_IMG = first_dir(os.path.join(ROOT, "sources/contents_images"),
+                      "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon/sources/contents_images",
+                      "/Volumes/T31/daehan_uiwon_보관_20261226/orca/workspaces/daehan_uiwon/자료조사/sources/contents_images",
+                      os.path.join(T31_BACKUP, "지도수정작업/sources/contents_images"))
+OUT_TXT = os.path.join(OUT_IMG, "texts")
+HANGUL = re.compile(r"[가-힣]")
+LETTER = re.compile(r"[가-힣぀-ヿ一-鿿々A-Za-z]")
+
+
+def hangul_ratio(s):
+    n = len(LETTER.findall(s))
+    return len(HANGUL.findall(s)) / n if n else 0.0
+
+
+def last_group(s):
+    """맨 끝 괄호 묶음의 시작 위치. 괄호가 글 끝에서 닫히지 않으면 None."""
+    if not s.endswith(")"):
+        return None
+    depth = 0
+    for i in range(len(s) - 1, -1, -1):
+        if s[i] == ")":
+            depth += 1
+        elif s[i] == "(":
+            depth -= 1
+            if depth == 0:
+                return i
+    return None
+
+
+def split_title(raw):
+    """외국어 제목 뒤에 적힌 한국어 제목을 앞에 보이고 원래 제목을 아래에 적는다. 글자는 바꾸지 않는다."""
+    s = raw.strip()
+    m = re.match(r"^([一-鿿々]+) \(([가-힣 ]+)(, [^)]*)?\) — (.+)$", s)
+    if m:
+        return f"{m[2]} ({m[1]}{m[3] or ''}) — {m[4]}", ""
+    i = last_group(s)
+    if i:
+        head, tail = s[:i].strip(), s[i + 1:-1].strip()
+        if hangul_ratio(tail) >= 0.4 and hangul_ratio(head) < 0.25:
+            return tail, head
+    if " — " in s:
+        head, tail = s.split(" — ", 1)
+        if hangul_ratio(tail) >= 0.6 and hangul_ratio(head) < 0.2:
+            return tail.strip(), head.strip()
+    return s, ""
+
+
+def clean(v):
+    return unicodedata.normalize("NFC", str(v or "")).replace("**", "").strip()
+
+
+DROP_SENTENCE = re.compile(r"원문 미확인\(열지 못함|로컬 저장|JPEG 파일\(.*직접 확인했다|육안 판독했다|중복 배제했다")
+SENT_SPLIT = re.compile(r"(?<=[.다요)])\s+")
+
+
+def plain_ending(t):
+    """「-습니다/-ㅂ니다」로 끝난 문장을 다른 항목과 같은 「-다」로 맞춘다."""
+    t = t.replace("아닙니다", "아니다").replace("입니다", "이다").replace("습니다", "다")
+
+    def fix(m):
+        code = ord(m.group(1)) - 0xAC00
+        if code % 28 != 17:  # 받침 ㅂ
+            return m.group(0)
+        return chr(0xAC00 + code - 17 + 4) + "다"  # 받침 ㄴ + 다
+
+    return re.sub(r"([가-힣])니다", fix, t)
+
+
+def refine(text, fixes):
+    """설명 글에서 작업용 표현을 걷어 낸다. 사실은 더하지도 빼지도 않는다."""
+    t = text
+    for old, new in fixes:
+        t = t.replace(old, new)
+    t = re.sub(r"별도 (?:항목|출처) no\.\d+ ", "", t)
+    t = re.sub(r" 및 no\.\d+ ", " 및 ", t)
+    t = re.sub(r" ?\(`[^`]+`\)", "", t)
+    t = re.sub(r" ?\((?:[a-z0-9]+_)+[a-z0-9]+\)", "", t)
+    t = re.sub(r" ?\([^()\s]*\.(?:jpe?g|png)\)", "", t)
+    t = re.sub(r"`([^`]+)`", r"「\1」", t).replace("확인하지 못한 글자이다", "확인하지 못했다")
+    kept = [x for x in SENT_SPLIT.split(t) if x and not DROP_SENTENCE.search(x)]
+    return plain_ending(" ".join(kept)).strip()
+
+
+READER_FIELDS = ("title", "original", "date", "place", "summary", "excerpt", "excerptKo", "look", "source", "institution", "ref", "rights", "check")
+# 위치 칸의 괄호 속 건물 id. 건물 이름은 상세 화면의 「이어진 건물」에 나온다.
+PLACE_ID = re.compile(r" ?\((?=[^)]*[a-z]_)(?:[a-z0-9_~/ ,→·]|측)+\)")
+NDL_PID_RE = re.compile(r"(?:dl\.ndl\.go\.jp/pid/|ndljp/pid/|R100000039-I)(\d+)")
+
+
+def load_ndl_access_map():
+    path = os.path.join(ROOT, "contents/ndl_access_map.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f).get("pids", {})
+
+
+def load_excerpt_translations():
+    path = os.path.join(ROOT, "contents/excerpt_translations.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f).get("translations", {})
+
+
+def ndl_fields(it, ndl_pids):
+    url = str(it.get("source_url") or "")
+    inst = clean(it.get("source_institution"))
+    ref = clean(it.get("archive_ref"))
+    src_title = clean(it.get("source_title"))
+    blob = " ".join((url, inst, ref, src_title))
+    if not any(k in blob for k in ("ndl.go.jp", "ndljp", "국립국회도서관", "국회도서관")):
+        return {}
+    if "nanet.go.kr" in blob and not any(k in blob for k in ("ndl.go.jp", "ndljp", "일본")):
+        return {}
+    out = {"isNdl": True}
+    is_ndl_url = "ndl.go.jp" in url
+    if is_ndl_url:
+        m = NDL_PID_RE.search(url) or NDL_PID_RE.search(ref) or NDL_PID_RE.search(blob)
+        pid = m.group(1) if m else None
+        if pid and pid in ndl_pids:
+            out["ndlAccess"] = ndl_pids[pid]
+        elif any(h in url for h in ("crd.ndl.go.jp", "ndl.go.jp/portrait", "ndl.go.jp/kaleido")):
+            out["ndlAccess"] = "web_public"
+        else:
+            rt_raw = clean(it.get("rights_and_usage"))
+            if "도서관 안에서만" in rt_raw or "관내 한정" in rt_raw:
+                out["ndlAccess"] = "ndl_only"
+            elif "송신 서비스" in rt_raw or "송신 한정" in rt_raw:
+                out["ndlAccess"] = "ooc"
+            elif "인터넷 공개" in rt_raw:
+                out["ndlAccess"] = "internet"
+    vm = clean(it.get("verification_method"))
+    rt = clean(it.get("rights_and_usage"))
+    if (
+        ("본문 검색" in vm and "NDL Lab 전문 OCR 색인" not in vm)
+        or ("검색 발췌" in vm)
+        or ("본문 검색으로 읽은 발췌" in rt)
+        or ("검색 발췌" in rt and is_ndl_url)
+    ):
+        out["excerptMode"] = "ndl_snippet"
+    return out
+
+
+def viewer_eras(item):
+    if item.get("era_scheme") == "viewer8":
+        out = sorted(set(item["era_ids"]))
+        for e in out:
+            if not (0 <= e <= 7):
+                raise SystemExit(f"모르는 8시대 번호 {e}: {item['record_id']}")
+        return out
+    out = set()
+    for e in item["era_ids"]:
+        if e in (0, 1, 2):
+            out.add(e)
+        elif e == 3:
+            out.update(OLD3_TO.get(item["record_id"], [3]))
+        elif e == 4:
+            out.add(6)
+        elif e == 5:
+            out.add(7)
+        else:
+            raise SystemExit(f"모르는 시대 번호 {e}: {item['record_id']}")
+    return sorted(out)
+
+
+def add_image(full, stem, wanted):
+    name = stem + ".jpg"
+    im = Image.open(full).convert("RGB")
+    im.thumbnail((MAX_PX, MAX_PX), Image.LANCZOS)
+    im.save(os.path.join(OUT_IMG, name), "JPEG", quality=84, optimize=True)
+    wanted.add(name)
+    return f"assets/contents/{name}"
+
+
+def people_photo_names():
+    """인물 관계도(viewer/data/people_relations.json)가 사람 사진으로 쓰는 그림의 파일 이름.
+
+    이야기·기록 항목의 그림이 아니어서 아래의 「쓰지 않는 그림 지우기」에 걸린다. 여기서 이름을 모아 지우지 않게 한다.
+    """
+    path = os.path.join(ROOT, "viewer/data/people_relations.json")
+    if not os.path.isfile(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        people = json.load(f).get("people", [])
+    srcs = ((p.get("photo") or {}).get("src", "") for p in people)
+    return {os.path.basename(s) for s in srcs if s.startswith("assets/contents/")}
+
+
+def default_source():
+    # 통합 목록 판이 가장 높은 곳을 쓴다: 옆 작업 폴더, T31 보관본, 저장소 안 contents/
+    cands = [os.path.join(os.path.dirname(ROOT), "콘텐츠-수집", "contents"),
+             os.path.join(T31_BACKUP, "콘텐츠-수집", "contents"),
+             os.path.join(ROOT, "contents")]
+    def ver(d):
+        try:
+            return tuple(int(x) for x in json.load(open(os.path.join(d, "manifest_combined.json"), encoding="utf-8"))["collectionVersion"].split("."))
+        except Exception:
+            return (-1,)
+    return max(cands, key=ver)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=default_source(), help="contents 폴더")
+    args = ap.parse_args()
+    src = os.path.abspath(args.source)
+    manifest = os.path.join(src, "manifest_combined.json")
+    raw = open(manifest, "rb").read()
+    doc = json.loads(raw)
+    items = doc["items"]
+
+    bids = {b["id"] for b in json.load(open(os.path.join(ROOT, "viewer/data/buildings.json"), encoding="utf-8"))}
+    pids = {p["id"] for p in json.load(open(os.path.join(ROOT, "viewer/data/photo_presets.json"), encoding="utf-8"))}
+    ids = {i["record_id"] for i in items}
+    for name, table in (("OLD3_TO", OLD3_TO), ("SAME_AS_PRESET", SAME_AS_PRESET)):
+        gone = set(table) - ids
+        if gone:
+            raise SystemExit(f"{name}에 적힌 항목이 수집 자료에 없습니다: {sorted(gone)}")
+    if set(SAME_AS_PRESET.values()) - pids:
+        raise SystemExit(f"없는 사진 프리셋: {sorted(set(SAME_AS_PRESET.values()) - pids)}")
+
+    fixes_all = json.load(open(os.path.join(ROOT, "scripts/contents_text_fixes.json"), encoding="utf-8"))
+    ndl_pids = load_ndl_access_map()
+    excerpt_ko_map = load_excerpt_translations()
+    os.makedirs(OUT_TXT, exist_ok=True)
+    out, era_rows, wanted, wanted_txt = [], [], set(), set()
+    problems = []
+    for no, it in enumerate(items, 1):
+        rid = it["record_id"]
+        missing = [b for b in it["target_building_ids"] if b not in bids]
+        if missing:
+            raise SystemExit(f"{rid}: 뷰어에 없는 건물 {missing}")
+        title, original = split_title(clean(it["title"]))
+        fixes = fixes_all.get(str(no), [])
+        raw_text = " ".join(clean(it.get(k)) for k in ("summary", "visual_description"))
+        for old, _new in fixes:
+            if old not in raw_text:
+                raise SystemExit(f"고침표 {no}번: 수집 글에 없는 글자입니다 — {old[:40]}")
+        images = []
+        preset = SAME_AS_PRESET.get(rid)
+        texts = []
+        rels = [x.strip() for x in str(it.get("relative_media_path") or "").split(";")]
+        rels += [("" if x.startswith(("contents/", "english/", "japan/", "media/")) else os.path.dirname(rels[0]) + "/../") + x for x in (it.get("additional_local_files") or [])]
+        if it.get("local_primary_text_file"):
+            rels.append(it["local_primary_text_file"].replace("contents/", "", 1))
+        for rel in dict.fromkeys(os.path.normpath(x) for x in rels if x):
+            full = os.path.join(src, rel)
+            if not os.path.isfile(full):
+                continue
+            if re.search(r"\.(jpe?g|png|webp)$", rel, re.I) and not preset:
+                images.append(add_image(full, os.path.splitext(os.path.basename(rel))[0], wanted))
+            elif rel.endswith(".txt"):
+                name = os.path.basename(rel)
+                with open(full, "rb") as fi, open(os.path.join(OUT_TXT, name), "wb") as fo:
+                    fo.write(fi.read())
+                wanted_txt.add(name)
+                texts.append(f"assets/contents/texts/{name}")
+        # 수집 폴더에 저장하지 않았던 그림은 sources/contents_images/<항목 id>[_2…].jpg 로 따로 받아 둔다
+        if not preset and os.path.isdir(EXTRA_IMG):
+            for fn in sorted(os.listdir(EXTRA_IMG)):
+                if re.fullmatch(re.escape(rid) + r"(_\d+)?\.(jpe?g|png|webp)", fn, re.I):
+                    images.append(add_image(os.path.join(EXTRA_IMG, fn), os.path.splitext(fn)[0], wanted))
+        eras = viewer_eras(it)
+        era_rows.append([no, rid, it["era_ids"], eras, it["date_or_period"], it["title"]])
+        rec = {
+            "no": no, "id": rid, "category": it["category"], "reality": it["reality_type"],
+            "title": title, "original": original, "date": clean(it["date_or_period"]), "eras": eras,
+            "place": clean(it["spatial_anchor"]), "precision": it["anchor_precision"],
+            "buildings": it["target_building_ids"],
+            "summary": refine(clean(it["summary"]), fixes), "excerpt": clean(it["key_excerpt_or_fact"]),
+            "excerptKo": clean(it.get("key_excerpt_ko") or excerpt_ko_map.get(rid) or ""),
+            "look": refine(clean(it.get("visual_description")), fixes),
+            "source": clean(it["source_title"]), "institution": clean(it["source_institution"]), "ref": clean(it.get("archive_ref")), "url": it["source_url"],
+            "rights": clean(it["rights_and_usage"]), "check": clean(it["source_check"]), "onlineAccess": clean(it.get("online_access")),
+            "region": it["origin_region"], "wave": clean(it.get("wave")), "images": list(dict.fromkeys(images)), "texts": texts,
+        }
+        if preset:
+            rec["presetId"] = preset
+        rec.update(ndl_fields(it, ndl_pids))
+        # 독자가 읽는 글로 맞추고, 작업 경위를 적은 말이 남았으면 멈춘다(scripts/reader_text.py)
+        rec["place"] = PLACE_ID.sub("", rec["place"])
+        for fk in READER_FIELDS:
+            if rec.get(fk):
+                rec[fk] = reader_text.clean(rec[fk])
+        reader_text.apply_fixes("contents", no, rec, READER_FIELDS)
+        problems += reader_text.check("이야기·기록", f"{no} {rid}", rec, READER_FIELDS)
+        out.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings")})
+
+    reader_text.finish(problems)
+
+    keep = wanted | people_photo_names()
+    for fn in os.listdir(OUT_IMG):
+        if fn.endswith(".jpg") and fn not in keep:
+            os.remove(os.path.join(OUT_IMG, fn))
+    for fn in os.listdir(OUT_TXT):
+        if fn not in wanted_txt:
+            os.remove(os.path.join(OUT_TXT, fn))
+    payload = {
+        "source": {"file": "contents/manifest_combined.json", "collectionVersion": doc["collectionVersion"],
+                   "updatedAt": doc["updatedAt"], "sha256": hashlib.sha256(raw).hexdigest(),
+                   "itemsSha256": hashlib.sha256(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()},
+        "count": len(out), "items": out,
+    }
+    with open(OUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.makedirs(os.path.dirname(ERA_CSV), exist_ok=True)
+    with open(ERA_CSV, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["번호", "항목", "수집 자료의 시대", "뷰어의 시대", "시기", "제목"])
+        w.writerows(era_rows)
+    print(json.dumps({"항목": len(out), "정합 사진과 합친 항목": len(SAME_AS_PRESET), "그림": len(wanted), "원문 글 파일": len(wanted_txt), "그림이 있는 항목": sum(bool(r.get("images")) for r in out),
+                      "건물 연결 없음": sum(not r["buildings"] for r in out), "시대 없음": sum(not r["eras"] for r in out)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

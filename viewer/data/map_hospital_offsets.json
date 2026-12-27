@@ -1,0 +1,2171 @@
+{
+  "generatedBy": "scripts/check_map_overlay.py",
+  "layers": {
+    "1908_blueprint": {
+      "mapSha256": "713d46492a51c5ac3b4a22a9242d10a5ebd46d02eed905fa472b8d48315125ec",
+      "year": 1908,
+      "grade": "A",
+      "limitM": 2.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "pharm_1908",
+        "ward_w1",
+        "ward_w2",
+        "ward_w3",
+        "ward_e1",
+        "ward_e2",
+        "ward_e3",
+        "kitchen_1908",
+        "iso_1908",
+        "west_clinic_w1_1916",
+        "west_clinic_s1_1916",
+        "daehan_main_gate_1908"
+      ],
+      "groupShiftM": {
+        "dxM": 0.0,
+        "dzM": 0.0,
+        "offsetM": 0.0,
+        "lowConfidence": false
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "nameKo": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "dxM": 0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "pharm_1908",
+          "nameKo": "대한의원 약국 (28×35척)",
+          "dxM": -6.0,
+          "dzM": 5.5,
+          "offsetM": 8.14,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w1",
+          "nameKo": "서 제1호 병실",
+          "dxM": -1.0,
+          "dzM": 0.0,
+          "offsetM": 1.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w2",
+          "nameKo": "서 제2호 병실",
+          "dxM": 0.5,
+          "dzM": -1.0,
+          "offsetM": 1.12,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w3",
+          "nameKo": "서 제3호 병실 (1등병실)",
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e1",
+          "nameKo": "동 제1호 병실",
+          "dxM": 0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e2",
+          "nameKo": "동 제2호 병실",
+          "dxM": -0.5,
+          "dzM": 0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e3",
+          "nameKo": "동 제3호 병실",
+          "dxM": -0.5,
+          "dzM": 0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_1908",
+          "nameKo": "취사장 · 회실",
+          "dxM": 0.5,
+          "dzM": -1.0,
+          "offsetM": 1.12,
+          "lowConfidence": false
+        },
+        {
+          "id": "iso_1908",
+          "nameKo": "북측 전염병실 (격리병실)",
+          "dxM": 1.5,
+          "dzM": 0.5,
+          "offsetM": 1.58,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_clinic_w1_1916",
+          "nameKo": "대한의원 부속의학교 해부실 (解剖室)",
+          "dxM": -1.0,
+          "dzM": -5.5,
+          "offsetM": 5.59,
+          "lowConfidence": true
+        },
+        {
+          "id": "west_clinic_s1_1916",
+          "nameKo": "대한의원 부속의학교 변소·탕비소",
+          "dxM": -6.0,
+          "dzM": -6.0,
+          "offsetM": 8.49,
+          "lowConfidence": true
+        },
+        {
+          "id": "daehan_main_gate_1908",
+          "nameKo": "대한의원 정문·벽돌담",
+          "dxM": 2.0,
+          "dzM": 6.0,
+          "offsetM": 6.32,
+          "lowConfidence": false
+        }
+      ],
+      "hospitalRmsM": 3.22,
+      "hospitalMaxM": 8.14,
+      "roadDxM": 1.0,
+      "roadDzM": -1.5,
+      "roadOffsetM": 1.8,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/1908_blueprint.png"
+    },
+    "1916_site": {
+      "mapSha256": "e0314ffd7b5393ef6472428307e5d48483d7611fe7ba2373457c2a21643cf578",
+      "year": 1916,
+      "grade": "A",
+      "limitM": 2.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "pharm_1908",
+        "ward_w1",
+        "ward_w2",
+        "ward_w3",
+        "ward_e1",
+        "ward_e2",
+        "ward_e3",
+        "kitchen_1908",
+        "iso_1908",
+        "annex_west",
+        "ward_w_1911_3",
+        "ward_w_1911_5",
+        "ward_e_1911_4",
+        "ward_e_1912_5",
+        "ward_aux_ne_1916",
+        "kitchen_coal_1916",
+        "nurses_dorm_1911",
+        "inf_ward_ne_1911",
+        "psych_ward_1913",
+        "psych_aux_e1_1913",
+        "autopsy_1916",
+        "west_ward_aux2_1916",
+        "west_boiler_main_1916",
+        "west_clinic_spine_1916",
+        "west_clinic_w1_1916",
+        "kitchen_sw_hut_1916",
+        "west_link_l_1916",
+        "west_block_l_1916",
+        "west_block_u_s_1916",
+        "west_block_u_e_1916",
+        "west_block_h_1916",
+        "nurse_dorm_s_link_1916",
+        "nurse_dorm_s_wc_1916",
+        "nurse_dorm_s_hall_1916",
+        "nurse_dorm_s_1916",
+        "autopsy_wc_1916",
+        "autopsy_wc_link_1916",
+        "autopsy_annex_1916",
+        "west_clinic_s1_1916",
+        "charity_ward_sw_1916"
+      ],
+      "groupShiftM": {
+        "dxM": 0.0,
+        "dzM": -0.5,
+        "offsetM": 0.5,
+        "lowConfidence": false
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "nameKo": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_east",
+          "nameKo": "동쪽 날개채 (현 의학박물관 별관)",
+          "dxM": -1.5,
+          "dzM": -0.5,
+          "offsetM": 1.58,
+          "lowConfidence": false
+        },
+        {
+          "id": "pharm_1908",
+          "nameKo": "대한의원 약국 (28×35척)",
+          "dxM": -0.5,
+          "dzM": -2.0,
+          "offsetM": 2.06,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w1",
+          "nameKo": "서 제1호 병실",
+          "dxM": -0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w2",
+          "nameKo": "서 제2호 병실",
+          "dxM": -0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w3",
+          "nameKo": "서 제3호 병실 (1등병실)",
+          "dxM": 0.0,
+          "dzM": -1.0,
+          "offsetM": 1.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e1",
+          "nameKo": "동 제1호 병실",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e2",
+          "nameKo": "동 제2호 병실",
+          "dxM": -2.0,
+          "dzM": 0.0,
+          "offsetM": 2.0,
+          "lowConfidence": true
+        },
+        {
+          "id": "ward_e3",
+          "nameKo": "동 제3호 병실",
+          "dxM": -2.0,
+          "dzM": 0.0,
+          "offsetM": 2.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_1908",
+          "nameKo": "취사장 · 회실",
+          "dxM": 0.0,
+          "dzM": -1.5,
+          "offsetM": 1.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "iso_1908",
+          "nameKo": "북측 전염병실 (격리병실)",
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_west",
+          "nameKo": "서쪽 날개채 (1911~1980 철거)",
+          "dxM": 0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w_1911_3",
+          "nameKo": "서 제4호 증축병실 (서3열, 1910.11 신축)",
+          "dxM": -6.0,
+          "dzM": 3.0,
+          "offsetM": 6.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w_1911_5",
+          "nameKo": "서 제5호 증축병실 (서5열, 1910.11 신축)",
+          "dxM": 4.5,
+          "dzM": -1.0,
+          "offsetM": 4.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e_1911_4",
+          "nameKo": "동 제4호 증축병실 (동4열, 1911.3 준공)",
+          "dxM": -4.5,
+          "dzM": -0.5,
+          "offsetM": 4.53,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e_1912_5",
+          "nameKo": "동 제5호 증축병실 (동5열, 1912 증축)",
+          "dxM": -4.0,
+          "dzM": 0.0,
+          "offsetM": 4.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_aux_ne_1916",
+          "nameKo": "북측 격리병실 동편 소독실",
+          "dxM": -0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_coal_1916",
+          "nameKo": "취사장 서측 석탄·보일러고",
+          "dxM": -0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurses_dorm_1911",
+          "nameKo": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "dxM": 6.0,
+          "dzM": 5.5,
+          "offsetM": 8.14,
+          "lowConfidence": false
+        },
+        {
+          "id": "inf_ward_ne_1911",
+          "nameKo": "동북측 제7호 전염병동 (1911.3 준공)",
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "psych_ward_1913",
+          "nameKo": "제생원 정신병실 · 동 제8호 병실 (精神病室, 1913~1926)",
+          "dxM": 0.5,
+          "dzM": -5.5,
+          "offsetM": 5.52,
+          "lowConfidence": false
+        },
+        {
+          "id": "psych_aux_e1_1913",
+          "nameKo": "정신병실 동측 도로변 부속사 1",
+          "dxM": 5.5,
+          "dzM": 4.0,
+          "offsetM": 6.8,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_1916",
+          "nameKo": "해부실 (解剖室)",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_ward_aux2_1916",
+          "nameKo": "취부합숙소 (炊夫合宿所)",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_boiler_main_1916",
+          "nameKo": "간호부숙사 북쪽 동 (看護婦宿舍)",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_clinic_spine_1916",
+          "nameKo": "시료병실 터의 북쪽 동 (1920년대 헐림)",
+          "dxM": -0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_clinic_w1_1916",
+          "nameKo": "대한의원 부속의학교 해부실 (解剖室)",
+          "dxM": -0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_sw_hut_1916",
+          "nameKo": "취사장 서남쪽 동 (이름 확인하지 못함)",
+          "dxM": -0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_link_l_1916",
+          "nameKo": "시료병실 터의 짧은 복도",
+          "dxM": 2.0,
+          "dzM": -1.0,
+          "offsetM": 2.24,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_block_l_1916",
+          "nameKo": "시료병실 터의 남쪽 동 (1920년대 헐림)",
+          "dxM": -0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_block_u_s_1916",
+          "nameKo": "시료병실 터의 복도",
+          "dxM": -1.0,
+          "dzM": -3.0,
+          "offsetM": 3.16,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_block_u_e_1916",
+          "nameKo": "시료병실 터의 동쪽 복도",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_block_h_1916",
+          "nameKo": "간호부숙사 남쪽 동의 옆 동 (이름 확인하지 못함)",
+          "dxM": -0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_link_1916",
+          "nameKo": "간호부숙사 복도",
+          "dxM": 1.0,
+          "dzM": 2.5,
+          "offsetM": 2.69,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_wc_1916",
+          "nameKo": "간호부숙사 변소 복도",
+          "dxM": -0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_hall_1916",
+          "nameKo": "간호부숙사 식당·취사장",
+          "dxM": 0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_1916",
+          "nameKo": "간호부숙사 남쪽 동 (看護婦宿舍)",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_wc_1916",
+          "nameKo": "해부실 변소 (便所)",
+          "dxM": -0.5,
+          "dzM": 0.0,
+          "offsetM": 0.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_wc_link_1916",
+          "nameKo": "해부실 변소 복도",
+          "dxM": -0.5,
+          "dzM": 0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_annex_1916",
+          "nameKo": "해부실 부속실 (附屬室)",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_clinic_s1_1916",
+          "nameKo": "대한의원 부속의학교 변소·탕비소",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "charity_ward_sw_1916",
+          "nameKo": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "dxM": 0.0,
+          "dzM": 0.0,
+          "offsetM": 0.0,
+          "lowConfidence": false
+        }
+      ],
+      "hospitalRmsM": 2.65,
+      "hospitalMaxM": 8.14,
+      "roadDxM": 0.5,
+      "roadDzM": -1.5,
+      "roadOffsetM": 1.58,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/1916_site.png"
+    },
+    "1922_topo": {
+      "mapSha256": "c1468ba895ec76b1135e694ef11a148d6e84110a34dbaf0452e16ce99101916d",
+      "year": 1922,
+      "grade": "B",
+      "limitM": 5.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "pharm_1908",
+        "ward_w1",
+        "ward_w2",
+        "ward_w3",
+        "ward_e1",
+        "ward_e2",
+        "ward_e3",
+        "kitchen_1908",
+        "iso_1908",
+        "annex_west",
+        "ward_w_1911_3",
+        "ward_w_1911_5",
+        "ward_e_1911_4",
+        "ward_e_1912_5",
+        "ward_aux_ne_1916",
+        "kitchen_coal_1916",
+        "nurses_dorm_1911",
+        "inf_ward_ne_1911",
+        "psych_ward_1913",
+        "psych_aux_e1_1913",
+        "autopsy_1916",
+        "west_ward_aux2_1916",
+        "west_boiler_main_1916",
+        "west_clinic_w1_1916",
+        "kitchen_sw_hut_1916",
+        "west_block_h_1916",
+        "nurse_dorm_s_link_1916",
+        "nurse_dorm_s_wc_1916",
+        "nurse_dorm_s_hall_1916",
+        "nurse_dorm_s_1916",
+        "autopsy_wc_1916",
+        "autopsy_wc_link_1916",
+        "autopsy_annex_1916",
+        "charity_ward_sw_1916",
+        "charity_ward_rear_1924",
+        "pathology_lab_1919",
+        "psych_ward_north_1919",
+        "psych_clinic_east_1919"
+      ],
+      "groupShiftM": {
+        "dxM": 2.0,
+        "dzM": -0.5,
+        "offsetM": 2.06,
+        "lowConfidence": true
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "nameKo": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "dxM": 1.5,
+          "dzM": 2.0,
+          "offsetM": 2.5,
+          "lowConfidence": true
+        },
+        {
+          "id": "annex_east",
+          "nameKo": "동쪽 날개채 (현 의학박물관 별관)",
+          "dxM": 3.0,
+          "dzM": -2.5,
+          "offsetM": 3.91,
+          "lowConfidence": false
+        },
+        {
+          "id": "pharm_1908",
+          "nameKo": "대한의원 약국 (28×35척)",
+          "dxM": 0.0,
+          "dzM": 2.5,
+          "offsetM": 2.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w1",
+          "nameKo": "서 제1호 병실",
+          "dxM": 2.5,
+          "dzM": -5.5,
+          "offsetM": 6.04,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w2",
+          "nameKo": "서 제2호 병실",
+          "dxM": 0.5,
+          "dzM": -6.5,
+          "offsetM": 6.52,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w3",
+          "nameKo": "서 제3호 병실 (1등병실)",
+          "dxM": 2.0,
+          "dzM": -5.5,
+          "offsetM": 5.85,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e1",
+          "nameKo": "동 제1호 병실",
+          "dxM": -1.0,
+          "dzM": 3.0,
+          "offsetM": 3.16,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e2",
+          "nameKo": "동 제2호 병실",
+          "dxM": 3.0,
+          "dzM": 2.0,
+          "offsetM": 3.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e3",
+          "nameKo": "동 제3호 병실",
+          "dxM": -4.0,
+          "dzM": -6.5,
+          "offsetM": 7.63,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_1908",
+          "nameKo": "취사장 · 회실",
+          "dxM": 2.0,
+          "dzM": -4.5,
+          "offsetM": 4.92,
+          "lowConfidence": false
+        },
+        {
+          "id": "iso_1908",
+          "nameKo": "북측 전염병실 (격리병실)",
+          "dxM": -4.0,
+          "dzM": 5.5,
+          "offsetM": 6.8,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_west",
+          "nameKo": "서쪽 날개채 (1911~1980 철거)",
+          "dxM": 5.0,
+          "dzM": -6.5,
+          "offsetM": 8.2,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w_1911_3",
+          "nameKo": "서 제4호 증축병실 (서3열, 1910.11 신축)",
+          "dxM": -2.0,
+          "dzM": 0.5,
+          "offsetM": 2.06,
+          "lowConfidence": true
+        },
+        {
+          "id": "ward_w_1911_5",
+          "nameKo": "서 제5호 증축병실 (서5열, 1910.11 신축)",
+          "dxM": 4.0,
+          "dzM": 3.5,
+          "offsetM": 5.32,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e_1911_4",
+          "nameKo": "동 제4호 증축병실 (동4열, 1911.3 준공)",
+          "dxM": 2.0,
+          "dzM": -1.0,
+          "offsetM": 2.24,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e_1912_5",
+          "nameKo": "동 제5호 증축병실 (동5열, 1912 증축)",
+          "dxM": 1.0,
+          "dzM": -0.5,
+          "offsetM": 1.12,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_aux_ne_1916",
+          "nameKo": "북측 격리병실 동편 소독실",
+          "dxM": 4.0,
+          "dzM": 0.5,
+          "offsetM": 4.03,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_coal_1916",
+          "nameKo": "취사장 서측 석탄·보일러고",
+          "dxM": 1.0,
+          "dzM": -3.0,
+          "offsetM": 3.16,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurses_dorm_1911",
+          "nameKo": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "dxM": 2.0,
+          "dzM": 3.0,
+          "offsetM": 3.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "inf_ward_ne_1911",
+          "nameKo": "동북측 제7호 전염병동 (1911.3 준공)",
+          "dxM": -4.0,
+          "dzM": -6.5,
+          "offsetM": 7.63,
+          "lowConfidence": false
+        },
+        {
+          "id": "psych_ward_1913",
+          "nameKo": "제생원 정신병실 · 동 제8호 병실 (精神病室, 1913~1926)",
+          "dxM": 2.0,
+          "dzM": -1.0,
+          "offsetM": 2.24,
+          "lowConfidence": false
+        },
+        {
+          "id": "psych_aux_e1_1913",
+          "nameKo": "정신병실 동측 도로변 부속사 1",
+          "dxM": -1.5,
+          "dzM": 0.5,
+          "offsetM": 1.58,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_1916",
+          "nameKo": "해부실 (解剖室)",
+          "dxM": -3.0,
+          "dzM": 5.5,
+          "offsetM": 6.26,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_ward_aux2_1916",
+          "nameKo": "취부합숙소 (炊夫合宿所)",
+          "dxM": 0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_boiler_main_1916",
+          "nameKo": "간호부숙사 북쪽 동 (看護婦宿舍)",
+          "dxM": 4.5,
+          "dzM": -1.0,
+          "offsetM": 4.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_clinic_w1_1916",
+          "nameKo": "대한의원 부속의학교 해부실 (解剖室)",
+          "dxM": 1.5,
+          "dzM": -2.5,
+          "offsetM": 2.92,
+          "lowConfidence": false
+        },
+        {
+          "id": "kitchen_sw_hut_1916",
+          "nameKo": "취사장 서남쪽 동 (이름 확인하지 못함)",
+          "dxM": 0.0,
+          "dzM": -1.5,
+          "offsetM": 1.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_block_h_1916",
+          "nameKo": "간호부숙사 남쪽 동의 옆 동 (이름 확인하지 못함)",
+          "dxM": 5.0,
+          "dzM": -0.5,
+          "offsetM": 5.02,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_link_1916",
+          "nameKo": "간호부숙사 복도",
+          "dxM": -1.0,
+          "dzM": -4.5,
+          "offsetM": 4.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_wc_1916",
+          "nameKo": "간호부숙사 변소 복도",
+          "dxM": 5.0,
+          "dzM": 3.5,
+          "offsetM": 6.1,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_hall_1916",
+          "nameKo": "간호부숙사 식당·취사장",
+          "dxM": 3.5,
+          "dzM": -3.5,
+          "offsetM": 4.95,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurse_dorm_s_1916",
+          "nameKo": "간호부숙사 남쪽 동 (看護婦宿舍)",
+          "dxM": 2.0,
+          "dzM": -1.0,
+          "offsetM": 2.24,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_wc_1916",
+          "nameKo": "해부실 변소 (便所)",
+          "dxM": -3.5,
+          "dzM": -2.0,
+          "offsetM": 4.03,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_wc_link_1916",
+          "nameKo": "해부실 변소 복도",
+          "dxM": -4.0,
+          "dzM": 5.5,
+          "offsetM": 6.8,
+          "lowConfidence": false
+        },
+        {
+          "id": "autopsy_annex_1916",
+          "nameKo": "해부실 부속실 (附屬室)",
+          "dxM": -1.5,
+          "dzM": -6.5,
+          "offsetM": 6.67,
+          "lowConfidence": false
+        },
+        {
+          "id": "charity_ward_sw_1916",
+          "nameKo": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+          "dxM": 5.5,
+          "dzM": 0.0,
+          "offsetM": 5.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "charity_ward_rear_1924",
+          "nameKo": "분병실 (分病室)",
+          "dxM": -4.0,
+          "dzM": -5.5,
+          "offsetM": 6.8,
+          "lowConfidence": false
+        },
+        {
+          "id": "pathology_lab_1919",
+          "nameKo": "총독부의원 병리연구실 (病理硏究室)",
+          "dxM": 0.0,
+          "dzM": -6.5,
+          "offsetM": 6.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "psych_ward_north_1919",
+          "nameKo": "총독부의원 정신병실 북측 증축병동 (1919~1926)",
+          "dxM": -4.0,
+          "dzM": 5.5,
+          "offsetM": 6.8,
+          "lowConfidence": false
+        },
+        {
+          "id": "psych_clinic_east_1919",
+          "nameKo": "총독부의원 정신병실 동측 증축 진찰실 (1919~1926)",
+          "dxM": 1.0,
+          "dzM": -6.5,
+          "offsetM": 6.58,
+          "lowConfidence": false
+        }
+      ],
+      "hospitalRmsM": 5.11,
+      "hospitalMaxM": 8.2,
+      "roadDxM": 0.0,
+      "roadDzM": -1.5,
+      "roadOffsetM": 1.5,
+      "roadLowConfidence": false,
+      "overlayImage": "out/map_overlay/1922_topo.png"
+    },
+    "1936_parcel": {
+      "mapSha256": "5d347722ab483f8dc3fbec9b9880c3192a338e0659b41b6962f26c3253b3a22f",
+      "year": 1936,
+      "grade": "B",
+      "limitM": 5.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "pharm_1908",
+        "ward_w1",
+        "ward_w2",
+        "ward_e1",
+        "ward_e2",
+        "ward_e3",
+        "annex_west",
+        "ward_w_1911_3",
+        "ward_e_1911_4",
+        "nurses_dorm_1911",
+        "west_ward_aux2_1916",
+        "outpatient_1924",
+        "keijo_hosp_surg_1930",
+        "keijo_kitchen_1930",
+        "outpatient_rc_1932",
+        "keijo_psych_1927",
+        "charity_ward_1930s",
+        "charity_ward_rear_1924",
+        "keijo_res_e1_1929",
+        "keijo_animal_1930",
+        "pathology_lab_1919",
+        "keijo_inf_ne_1931",
+        "keijo_inf_w_1931",
+        "west_aux1_1936",
+        "west_aux2_1936",
+        "west_aux3_1936",
+        "west_boiler_1936",
+        "ward_rc_r3_1936",
+        "ward_rc_r4_1935"
+      ],
+      "groupShiftM": {
+        "dxM": 1.0,
+        "dzM": 1.0,
+        "offsetM": 1.41,
+        "lowConfidence": false
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "nameKo": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "dxM": -2.5,
+          "dzM": 2.0,
+          "offsetM": 3.2,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_east",
+          "nameKo": "동쪽 날개채 (현 의학박물관 별관)",
+          "dxM": -5.0,
+          "dzM": 1.0,
+          "offsetM": 5.1,
+          "lowConfidence": false
+        },
+        {
+          "id": "pharm_1908",
+          "nameKo": "대한의원 약국 (28×35척)",
+          "dxM": -2.0,
+          "dzM": 1.5,
+          "offsetM": 2.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w1",
+          "nameKo": "서 제1호 병실",
+          "dxM": 4.5,
+          "dzM": -0.5,
+          "offsetM": 4.53,
+          "lowConfidence": true
+        },
+        {
+          "id": "ward_w2",
+          "nameKo": "서 제2호 병실",
+          "dxM": -4.0,
+          "dzM": 7.0,
+          "offsetM": 8.06,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e1",
+          "nameKo": "동 제1호 병실",
+          "dxM": -5.0,
+          "dzM": 0.0,
+          "offsetM": 5.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e2",
+          "nameKo": "동 제2호 병실",
+          "dxM": -5.0,
+          "dzM": -3.0,
+          "offsetM": 5.83,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e3",
+          "nameKo": "동 제3호 병실",
+          "dxM": 0.0,
+          "dzM": 3.0,
+          "offsetM": 3.0,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_west",
+          "nameKo": "서쪽 날개채 (1911~1980 철거)",
+          "dxM": -4.5,
+          "dzM": -2.5,
+          "offsetM": 5.15,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_w_1911_3",
+          "nameKo": "서 제4호 증축병실 (서3열, 1910.11 신축)",
+          "dxM": -5.0,
+          "dzM": 3.0,
+          "offsetM": 5.83,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_e_1911_4",
+          "nameKo": "동 제4호 증축병실 (동4열, 1911.3 준공)",
+          "dxM": -2.5,
+          "dzM": 1.0,
+          "offsetM": 2.69,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurses_dorm_1911",
+          "nameKo": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "dxM": 0.5,
+          "dzM": 3.0,
+          "offsetM": 3.04,
+          "lowConfidence": true
+        },
+        {
+          "id": "west_ward_aux2_1916",
+          "nameKo": "취부합숙소 (炊夫合宿所)",
+          "dxM": 0.5,
+          "dzM": -4.0,
+          "offsetM": 4.03,
+          "lowConfidence": true
+        },
+        {
+          "id": "outpatient_1924",
+          "nameKo": "조선총독부의원 외래본관 (1924 완공)",
+          "dxM": 1.5,
+          "dzM": -3.5,
+          "offsetM": 3.81,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_hosp_surg_1930",
+          "nameKo": "경성제대 부속의원 수술실 · 외과처치병동 (手術室)",
+          "dxM": 1.0,
+          "dzM": 5.5,
+          "offsetM": 5.59,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_kitchen_1930",
+          "nameKo": "경성제대 부속의원 개축 취사장 · 식당",
+          "dxM": 1.0,
+          "dzM": 0.5,
+          "offsetM": 1.12,
+          "lowConfidence": false
+        },
+        {
+          "id": "outpatient_rc_1932",
+          "nameKo": "부속의원 동남 신관 · 경성의전 외래진료동 (1932 완공)",
+          "dxM": 6.5,
+          "dzM": -2.5,
+          "offsetM": 6.96,
+          "lowConfidence": true
+        },
+        {
+          "id": "keijo_psych_1927",
+          "nameKo": "경성제대 부속의원 신축 정신병동 (1927.4 준공)",
+          "dxM": 0.0,
+          "dzM": -2.5,
+          "offsetM": 2.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "charity_ward_1930s",
+          "nameKo": "조선총독부의원 시료 외래 진료실 (1923년 개축, 2층 벽돌)",
+          "dxM": -4.0,
+          "dzM": 2.5,
+          "offsetM": 4.72,
+          "lowConfidence": false
+        },
+        {
+          "id": "charity_ward_rear_1924",
+          "nameKo": "분병실 (分病室)",
+          "dxM": 3.5,
+          "dzM": 3.0,
+          "offsetM": 4.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_res_e1_1929",
+          "nameKo": "부속의원 동측 임상연구동 (研究室, 1929 준공)",
+          "dxM": 3.0,
+          "dzM": 2.0,
+          "offsetM": 3.61,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_animal_1930",
+          "nameKo": "부속의원 동물실 (動物室)",
+          "dxM": 7.0,
+          "dzM": -1.5,
+          "offsetM": 7.16,
+          "lowConfidence": true
+        },
+        {
+          "id": "pathology_lab_1919",
+          "nameKo": "총독부의원 병리연구실 (病理硏究室)",
+          "dxM": -4.5,
+          "dzM": 2.5,
+          "offsetM": 5.15,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_inf_ne_1931",
+          "nameKo": "부속의원 북동 전염병실 (1931.12 준공)",
+          "dxM": 2.0,
+          "dzM": -1.0,
+          "offsetM": 2.24,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_inf_w_1931",
+          "nameKo": "부속의원 서북 전염병실 (傳染病室)",
+          "dxM": -5.0,
+          "dzM": -5.0,
+          "offsetM": 7.07,
+          "lowConfidence": true
+        },
+        {
+          "id": "west_aux1_1936",
+          "nameKo": "부속의원 서측 부속처치실 1",
+          "dxM": 0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_aux2_1936",
+          "nameKo": "부속의원 서측 부속병실 2",
+          "dxM": -0.5,
+          "dzM": 5.0,
+          "offsetM": 5.02,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_aux3_1936",
+          "nameKo": "부속의원 서측 부속병실 3",
+          "dxM": -1.0,
+          "dzM": 3.0,
+          "offsetM": 3.16,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_boiler_1936",
+          "nameKo": "부속의원 서측 기관실 · 보일러동",
+          "dxM": -0.5,
+          "dzM": -0.5,
+          "offsetM": 0.71,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_rc_r3_1936",
+          "nameKo": "서울대학교 의과대학 부속병원 구 제3병동 (제2외과·제2내과, 1936 신축 2층 RC)",
+          "dxM": -2.0,
+          "dzM": 5.0,
+          "offsetM": 5.39,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_rc_r4_1935",
+          "nameKo": "서울대학교 의과대학 부속병원 구 제4병동 (소아과·제1내과, 1935 신축 2층 RC)",
+          "dxM": -4.5,
+          "dzM": 1.5,
+          "offsetM": 4.74,
+          "lowConfidence": true
+        }
+      ],
+      "hospitalRmsM": 4.33,
+      "hospitalMaxM": 8.06,
+      "roadDxM": 6.5,
+      "roadDzM": 25.5,
+      "roadOffsetM": 26.32,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/1936_parcel.png"
+    },
+    "1946_ams": {
+      "mapSha256": "6162f864730c738a29dbf76841bf64bd5746bbea0f5b302b045c4c03e3bc5d71",
+      "year": 1946,
+      "grade": "B",
+      "limitM": 5.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "annex_west",
+        "nurses_dorm_1911",
+        "west_ward_aux2_1916",
+        "outpatient_1924",
+        "keijo_hosp_surg_1930",
+        "keijo_kitchen_1930",
+        "outpatient_rc_1932",
+        "keijo_psych_1927",
+        "charity_ward_1930s",
+        "charity_ward_rear_1924",
+        "keijo_res_e1_1929",
+        "keijo_animal_1930",
+        "pathology_lab_1919",
+        "keijo_inf_ne_1931",
+        "keijo_inf_w_1931",
+        "west_aux1_1936",
+        "west_aux2_1936",
+        "west_aux3_1936",
+        "west_boiler_1936",
+        "ward_rc_r1_1940",
+        "ward_rc_r2_1939",
+        "ward_rc_r3_1936",
+        "ward_rc_r4_1935",
+        "snuh_gate_brick"
+      ],
+      "groupShiftM": {
+        "dxM": -32.0,
+        "dzM": -34.0,
+        "offsetM": 46.69,
+        "lowConfidence": true
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "nameKo": "대한의원 본관 (현 서울대병원 의학박물관)",
+          "dxM": -30.0,
+          "dzM": -34.5,
+          "offsetM": 45.72,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_east",
+          "nameKo": "동쪽 날개채 (현 의학박물관 별관)",
+          "dxM": -33.5,
+          "dzM": -33.5,
+          "offsetM": 47.38,
+          "lowConfidence": false
+        },
+        {
+          "id": "annex_west",
+          "nameKo": "서쪽 날개채 (1911~1980 철거)",
+          "dxM": -36.0,
+          "dzM": -40.0,
+          "offsetM": 53.81,
+          "lowConfidence": false
+        },
+        {
+          "id": "nurses_dorm_1911",
+          "nameKo": "조선총독부의원 간호부기숙사 (看護婦寄宿舎, 1911.12 신축)",
+          "dxM": -27.5,
+          "dzM": -33.0,
+          "offsetM": 42.96,
+          "lowConfidence": true
+        },
+        {
+          "id": "west_ward_aux2_1916",
+          "nameKo": "취부합숙소 (炊夫合宿所)",
+          "dxM": -37.5,
+          "dzM": -39.0,
+          "offsetM": 54.1,
+          "lowConfidence": false
+        },
+        {
+          "id": "outpatient_1924",
+          "nameKo": "조선총독부의원 외래본관 (1924 완공)",
+          "dxM": -26.0,
+          "dzM": -31.5,
+          "offsetM": 40.84,
+          "lowConfidence": true
+        },
+        {
+          "id": "keijo_hosp_surg_1930",
+          "nameKo": "경성제대 부속의원 수술실 · 외과처치병동 (手術室)",
+          "dxM": -26.0,
+          "dzM": -32.0,
+          "offsetM": 41.23,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_kitchen_1930",
+          "nameKo": "경성제대 부속의원 개축 취사장 · 식당",
+          "dxM": -32.5,
+          "dzM": -36.0,
+          "offsetM": 48.5,
+          "lowConfidence": false
+        },
+        {
+          "id": "outpatient_rc_1932",
+          "nameKo": "부속의원 동남 신관 · 경성의전 외래진료동 (1932 완공)",
+          "dxM": -38.0,
+          "dzM": -36.5,
+          "offsetM": 52.69,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_psych_1927",
+          "nameKo": "경성제대 부속의원 신축 정신병동 (1927.4 준공)",
+          "dxM": -31.0,
+          "dzM": -32.5,
+          "offsetM": 44.91,
+          "lowConfidence": true
+        },
+        {
+          "id": "charity_ward_1930s",
+          "nameKo": "조선총독부의원 시료 외래 진료실 (1923년 개축, 2층 벽돌)",
+          "dxM": -26.0,
+          "dzM": -36.0,
+          "offsetM": 44.41,
+          "lowConfidence": false
+        },
+        {
+          "id": "charity_ward_rear_1924",
+          "nameKo": "분병실 (分病室)",
+          "dxM": -37.0,
+          "dzM": -38.0,
+          "offsetM": 53.04,
+          "lowConfidence": true
+        },
+        {
+          "id": "keijo_res_e1_1929",
+          "nameKo": "부속의원 동측 임상연구동 (研究室, 1929 준공)",
+          "dxM": -30.0,
+          "dzM": -31.0,
+          "offsetM": 43.14,
+          "lowConfidence": true
+        },
+        {
+          "id": "keijo_animal_1930",
+          "nameKo": "부속의원 동물실 (動物室)",
+          "dxM": -29.0,
+          "dzM": -40.0,
+          "offsetM": 49.41,
+          "lowConfidence": false
+        },
+        {
+          "id": "pathology_lab_1919",
+          "nameKo": "총독부의원 병리연구실 (病理硏究室)",
+          "dxM": -34.0,
+          "dzM": -34.5,
+          "offsetM": 48.44,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_inf_ne_1931",
+          "nameKo": "부속의원 북동 전염병실 (1931.12 준공)",
+          "dxM": -31.5,
+          "dzM": -38.0,
+          "offsetM": 49.36,
+          "lowConfidence": false
+        },
+        {
+          "id": "keijo_inf_w_1931",
+          "nameKo": "부속의원 서북 전염병실 (傳染病室)",
+          "dxM": -34.5,
+          "dzM": -28.5,
+          "offsetM": 44.75,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_aux1_1936",
+          "nameKo": "부속의원 서측 부속처치실 1",
+          "dxM": -31.5,
+          "dzM": -31.0,
+          "offsetM": 44.2,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_aux2_1936",
+          "nameKo": "부속의원 서측 부속병실 2",
+          "dxM": -27.0,
+          "dzM": -28.5,
+          "offsetM": 39.26,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_aux3_1936",
+          "nameKo": "부속의원 서측 부속병실 3",
+          "dxM": -26.5,
+          "dzM": -38.5,
+          "offsetM": 46.74,
+          "lowConfidence": false
+        },
+        {
+          "id": "west_boiler_1936",
+          "nameKo": "부속의원 서측 기관실 · 보일러동",
+          "dxM": -31.5,
+          "dzM": -29.0,
+          "offsetM": 42.82,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_rc_r1_1940",
+          "nameKo": "서울대학교 의과대학 부속병원 구 제1병동 (정형외과·이비인후과·안과·부인과, 1940 개축 2층 RC)",
+          "dxM": -33.5,
+          "dzM": -39.0,
+          "offsetM": 51.41,
+          "lowConfidence": true
+        },
+        {
+          "id": "ward_rc_r2_1939",
+          "nameKo": "서울대학교 의과대학 부속병원 구 제2병동 · 1973 제3병동 (피부과·제1외과·제3내과, 1937–1939 개축 2층 RC)",
+          "dxM": -29.0,
+          "dzM": -40.0,
+          "offsetM": 49.41,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_rc_r3_1936",
+          "nameKo": "서울대학교 의과대학 부속병원 구 제3병동 (제2외과·제2내과, 1936 신축 2층 RC)",
+          "dxM": -32.5,
+          "dzM": -28.0,
+          "offsetM": 42.9,
+          "lowConfidence": false
+        },
+        {
+          "id": "ward_rc_r4_1935",
+          "nameKo": "서울대학교 의과대학 부속병원 구 제4병동 (소아과·제1내과, 1935 신축 2층 RC)",
+          "dxM": -31.0,
+          "dzM": -34.0,
+          "offsetM": 46.01,
+          "lowConfidence": false
+        },
+        {
+          "id": "snuh_gate_brick",
+          "nameKo": "서울대학교 의과대학 부속병원 정문 (벽돌 기둥)",
+          "dxM": -34.5,
+          "dzM": -28.0,
+          "offsetM": 44.43,
+          "lowConfidence": false
+        }
+      ],
+      "hospitalRmsM": 46.94,
+      "hospitalMaxM": 54.1,
+      "roadDxM": -1.0,
+      "roadDzM": 1.0,
+      "roadOffsetM": 1.41,
+      "roadLowConfidence": false,
+      "overlayImage": "out/review_20261226/maps_op/overlay_after/1946_ams.png"
+    },
+    "1951_ams_l952": {
+      "mapSha256": "4312c484ab88f0e2652b07249d0bd3a616548e874112defb5f4e7bcdaf9d26ca",
+      "year": 1951,
+      "grade": "B",
+      "limitM": 5.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "annex_west",
+        "nurses_dorm_1911",
+        "west_ward_aux2_1916",
+        "outpatient_1924",
+        "keijo_hosp_surg_1930",
+        "keijo_kitchen_1930",
+        "outpatient_rc_1932",
+        "keijo_psych_1927",
+        "charity_ward_1930s",
+        "charity_ward_rear_1924",
+        "keijo_res_e1_1929",
+        "keijo_animal_1930",
+        "pathology_lab_1919",
+        "keijo_inf_ne_1931",
+        "keijo_inf_w_1931",
+        "west_aux1_1936",
+        "west_aux2_1936",
+        "west_aux3_1936",
+        "west_boiler_1936",
+        "ward_rc_r1_1940",
+        "ward_rc_r2_1939",
+        "ward_rc_r3_1936",
+        "ward_rc_r4_1935",
+        "snuh_gate_brick"
+      ],
+      "groupShiftM": {
+        "dxM": -6.0,
+        "dzM": 20.5,
+        "offsetM": 21.36,
+        "lowConfidence": true
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "drawn": true,
+          "offsetM": 3.81,
+          "dxM": -3.5,
+          "dzM": -1.5,
+          "note": "남쪽 가로 막대의 서쪽 부분과 짝지었습니다. 막대의 서쪽 끝과 북쪽 변에 맞습니다."
+        },
+        {
+          "id": "annex_east",
+          "drawn": true,
+          "offsetM": 3.0,
+          "dxM": -3.0,
+          "dzM": 0.0,
+          "note": "본관과 한 막대로 이어 그려져 경계선이 없습니다. 2026-12-16과 같이 제자리에서 3 m 안으로만 찾은 값입니다."
+        },
+        {
+          "id": "annex_west",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 본관 막대와 수술실 기호 사이가 빈 종이입니다."
+        },
+        {
+          "id": "nurses_dorm_1911",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 분홍 칠 안이고 건물 기호가 없습니다."
+        },
+        {
+          "id": "west_ward_aux2_1916",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 건물이 놓이는 곳이 빈 종이입니다."
+        },
+        {
+          "id": "outpatient_1924",
+          "drawn": true,
+          "offsetM": 5.59,
+          "dxM": 5.0,
+          "dzM": 2.5,
+          "note": "로터리 남서쪽 E자 모양 기호와 짝지었습니다. 건물 윤곽이 2026-12-16 뒤에 바뀌어 값이 달라졌습니다."
+        },
+        {
+          "id": "keijo_hosp_surg_1930",
+          "drawn": true,
+          "offsetM": 5.02,
+          "dxM": 0.5,
+          "dzM": -5.0,
+          "note": "본관 서쪽 F자 모양 기호와 짝지었습니다. 기호가 모델보다 서쪽과 남쪽으로 크게 그려져 있어 북쪽 변에 맞춘 값입니다."
+        },
+        {
+          "id": "keijo_kitchen_1930",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 제2병동 막대 서쪽 끝의 남쪽이 빈 종이입니다."
+        },
+        {
+          "id": "outpatient_rc_1932",
+          "drawn": true,
+          "offsetM": 6.4,
+          "dxM": -4.0,
+          "dzM": 5.0,
+          "note": "분홍 칠 남동쪽 가장자리의 비스듬한 사각형과 짝지었습니다. 기호가 모델보다 짧아 북동쪽 끝에 맞춘 값입니다."
+        },
+        {
+          "id": "keijo_psych_1927",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 작은 사각형 두 개가 있으나 모델의 H자 모양과 다릅니다."
+        },
+        {
+          "id": "charity_ward_1930s",
+          "drawn": true,
+          "offsetM": 3.81,
+          "dxM": -3.5,
+          "dzM": 1.5,
+          "note": "H자 모양 기호의 남쪽 막대와 짝지었습니다. 2026-12-16에는 H자 전체를 이 건물 하나로 보았고, 그 뒤 건물 자료가 앞동과 뒷동으로 나뉘었습니다."
+        },
+        {
+          "id": "charity_ward_rear_1924",
+          "drawn": true,
+          "offsetM": 9.92,
+          "dxM": -6.5,
+          "dzM": 7.5,
+          "note": "H자 모양 기호의 북쪽 막대와 짝지었습니다. 기호가 모델보다 짧아 동쪽 끝에 맞춘 값입니다. 2026-12-16에는 없던 행입니다."
+        },
+        {
+          "id": "keijo_res_e1_1929",
+          "drawn": true,
+          "offsetM": 10.3,
+          "dxM": 9.0,
+          "dzM": -5.0,
+          "note": "동쪽 굽은 길 건너 비스듬한 사각형과 짝지었습니다. 기호가 모델보다 커서 2026-12-16과 같이 북서쪽 변과 남서쪽 끝에 맞춘 값입니다. 겹침 점수가 가장 좋은 곳은 (+17.0, -3.0) 17.26 m입니다."
+        },
+        {
+          "id": "keijo_animal_1930",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 2026-12-16에는 본관 막대의 동쪽 끝과 짝지었으나, 그 뒤 건물이 길 건너 동쪽으로 옮겨졌고 그곳은 분홍 칠만 있습니다."
+        },
+        {
+          "id": "pathology_lab_1919",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "따로 그린 기호가 없어 뺐습니다. 본관 막대의 동쪽 끝이 이 건물의 서쪽 7.5 m와 겹치지만, 막대에 이 건물이 들어 있는지는 가르지 못했습니다. 2026-12-16에는 없던 행입니다."
+        },
+        {
+          "id": "keijo_inf_ne_1931",
+          "drawn": true,
+          "offsetM": 25.24,
+          "dxM": 25.0,
+          "dzM": 3.5,
+          "note": "Isolation Hospital 글자 아래 가로 사각형과 짝지었습니다. 기호가 동쪽에 그려져 있습니다."
+        },
+        {
+          "id": "keijo_inf_w_1931",
+          "drawn": true,
+          "offsetM": 12.0,
+          "dxM": 0.0,
+          "dzM": 12.0,
+          "note": "Hospital 글자 아래 가로 기호와 짝지었습니다. 기호가 남쪽에 더 크게 그려져 있고, 북쪽 변에 맞춘 값입니다."
+        },
+        {
+          "id": "west_aux1_1936",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 건물이 놓이는 곳에 건물 기호가 없습니다."
+        },
+        {
+          "id": "west_aux2_1936",
+          "drawn": true,
+          "offsetM": 5.1,
+          "dxM": -1.0,
+          "dzM": -5.0,
+          "note": "서쪽 작은 사각형 두 개 가운데 위쪽과 짝지었습니다(2026-12-16과 같음)."
+        },
+        {
+          "id": "west_aux3_1936",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 건물이 놓이는 곳이 빈 종이입니다."
+        },
+        {
+          "id": "west_boiler_1936",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "건물이 놓이는 곳이 빈 종이여서 뺐습니다(2026-12-16과 같음). 남서쪽 약 17 m에 크기가 비슷한 세로 사각형(화소 702-720 / 904-940)이 있으나 이 건물인지는 가르지 못했습니다."
+        },
+        {
+          "id": "ward_rc_r1_1940",
+          "drawn": true,
+          "offsetM": 4.03,
+          "dxM": 4.0,
+          "dzM": -0.5,
+          "note": "아래에서 두 번째 가로 막대와 짝지었습니다. 기호가 모델보다 짧습니다."
+        },
+        {
+          "id": "ward_rc_r2_1939",
+          "drawn": true,
+          "offsetM": 1.5,
+          "dxM": -1.5,
+          "dzM": 0.0,
+          "note": "아래에서 세 번째 가로 막대와 짝지었습니다. 북쪽 변에 맞춘 값이고, 남쪽 변에 맞추면 (-1.5, +6.5)입니다."
+        },
+        {
+          "id": "ward_rc_r3_1936",
+          "drawn": true,
+          "offsetM": 4.03,
+          "dxM": 3.5,
+          "dzM": 2.0,
+          "note": "아래에서 네 번째 가로 막대와 짝지었습니다."
+        },
+        {
+          "id": "ward_rc_r4_1935",
+          "drawn": true,
+          "offsetM": 6.58,
+          "dxM": -1.0,
+          "dzM": -6.5,
+          "note": "깃발이 달린 맨 북쪽 가로 막대와 짝지었습니다. 기호가 모델보다 두꺼워 북쪽 변에 맞춘 값입니다."
+        },
+        {
+          "id": "snuh_gate_brick",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "그려져 있지 않습니다. 정문이 놓이는 곳에는 길 선만 있습니다. 2026-12-16에는 없던 행입니다."
+        }
+      ],
+      "hospitalRmsM": 9.04,
+      "hospitalMaxM": 25.24,
+      "roadDxM": -1.5,
+      "roadDzM": -1.0,
+      "roadOffsetM": 1.8,
+      "roadLowConfidence": true,
+      "overlayImage": "out/review_20261227/item4_1951/overlay_auto.png",
+      "verifiedBy": "out/map_overlay/verify/1951_ams_l952.json",
+      "verifyJudgement": "2026-12-27에 지금 지도 그림과 겹친 그림을 열어 대조해 다시 적었습니다. 대상 26동 가운데 기호와 짝지은 15동의 값이 9.04 m입니다. 본관·동쪽 날개채·4개 병동·외래·수술실·동남 신관 9동은 4.70 m이고, 북동 전염병실 25.24 m, 서북 전염병실 12.00 m, 동측 임상연구동 10.30 m, 분병실 9.92 m가 큽니다. 길의 값은 자동 계산값이고 신뢰도가 낮다고 나왔습니다. 자동 계산이 건물 묶음을 (-6.0, +20.5) m 옮겨 계산한 21.35 m는 병동이 한 줄 아래 막대에 걸린 값이어서 쓰지 않았습니다. 합격·불합격에 쓰지 않는 참고치입니다."
+    },
+    "1968_seoul": {
+      "mapSha256": "3860ea5fc51b9b1db6c3cc4734d96c75ec8d29f14f303df7329567007462d2f6",
+      "year": 1968,
+      "grade": "B",
+      "limitM": 5.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "annex_west",
+        "outpatient_1924",
+        "keijo_hosp_surg_1930",
+        "keijo_kitchen_1930",
+        "outpatient_rc_1932",
+        "keijo_psych_1927",
+        "keijo_res_e1_1929",
+        "keijo_animal_1930",
+        "keijo_inf_w_1931",
+        "west_aux2_1936",
+        "west_boiler_1936",
+        "r19282599_1977_const",
+        "ward_rc_r1_1940",
+        "ward_rc_r2_1939"
+      ],
+      "groupShiftM": {
+        "dxM": 10.0,
+        "dzM": 26.0,
+        "offsetM": 27.86,
+        "lowConfidence": true
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "drawn": true,
+          "offsetM": 9.39,
+          "dxM": 4.0,
+          "dzM": 8.5,
+          "note": "남측 동서 주건물 띠 중앙에 그려짐; 기존값(+16,+26)은 오탐 groupShift에 끌려 도로·마당으로 벗어남; 남측 띠에 맞춰 재산출"
+        },
+        {
+          "id": "annex_east",
+          "drawn": true,
+          "offsetM": 10.31,
+          "dxM": 2.5,
+          "dzM": 10.0,
+          "note": "남측 동서 주건물 띠 동단에 그려짐; 기존값(+13,+28)은 남쪽 도로 밖으로 벗어남; 동단 빗금 위에 맞춰 재산출"
+        },
+        {
+          "id": "annex_west",
+          "drawn": true,
+          "offsetM": 4.95,
+          "dxM": 3.5,
+          "dzM": 3.5,
+          "note": "서측 수술실동과 본관 사이 남측 연결 띠로 그려짐; 기존값(+6.5,+20)은 남쪽 빈터로 밀림; 연결 띠 위에 맞춰 재산출"
+        },
+        {
+          "id": "outpatient_1924",
+          "drawn": true,
+          "offsetM": 8.32,
+          "dxM": -4.5,
+          "dzM": -7.0,
+          "note": "서남측 ㄷ자형(중정 포함) 빗금 건물로 뚜렷이 그려짐; 기존값(+16,+20)은 동남쪽 빈터로 벗어남; ㄷ자 중정 정합 후보 채택"
+        },
+        {
+          "id": "keijo_hosp_surg_1930",
+          "drawn": true,
+          "offsetM": 2.24,
+          "dxM": -2.0,
+          "dzM": -1.0,
+          "note": "서측 F자형 세로 본동으로 뚜렷이 그려짐; 기존값(+16,+20.5)은 오탐 groupShift에 끌려 벗어남; 원위치 인근 정합"
+        },
+        {
+          "id": "keijo_kitchen_1930",
+          "drawn": true,
+          "offsetM": 2.5,
+          "dxM": 0.0,
+          "dzM": -2.5,
+          "note": "수술실동 북측 돌출 사각형으로 그려짐; 기존값(+16,+20.5)은 동남쪽 다른 동으로 벗어남; 원위치 인근 정합"
+        },
+        {
+          "id": "outpatient_rc_1932",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "1968 시가도에서 미기재(연건동 116·121 지번 주택지·골목으로만 표시)"
+        },
+        {
+          "id": "keijo_psych_1927",
+          "drawn": true,
+          "offsetM": 15.63,
+          "dxM": 15.5,
+          "dzM": -2.0,
+          "note": "大學病院 글자 북측의 독립 H자형 빗금 건물로 뚜렷이 그려짐; 기존값(+11,+24)은 글자 위치로 끌림; 동쪽 빗금 건물에 재정합"
+        },
+        {
+          "id": "keijo_res_e1_1929",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "1968 시가도에서 미기재(蓮 글자 남측 공백)"
+        },
+        {
+          "id": "keijo_animal_1930",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "1968 1:9,000 시가도에서 소형 단독 부속동 생략(동쪽 날개채 동단과 도로 사이 공백)"
+        },
+        {
+          "id": "keijo_inf_w_1931",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "1968 시가도에서 미기재(정신병동 서측 공백)"
+        },
+        {
+          "id": "west_aux2_1936",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "1968 시가도에서 미기재(서측 소형 띠와 土자 건물 사이 공백)"
+        },
+        {
+          "id": "west_boiler_1936",
+          "drawn": true,
+          "offsetM": 7.38,
+          "dxM": -6.5,
+          "dzM": 3.5,
+          "note": "서측 土자형 복합건물 동측 세로 날개로 그려짐; 기존값(+8.5,+26)은 남쪽 도로로 벗어남; 도로선 오흡착(+6.5,0)을 피해 건물 빗금에 재정합"
+        },
+        {
+          "id": "r19282599_1977_const",
+          "drawn": false,
+          "offsetM": null,
+          "dxM": null,
+          "dzM": null,
+          "note": "1968년 착공 초기라 시가도 미반영(지도에는 착공 전 구 북측 병동과 도로가 그대로 그려짐)"
+        },
+        {
+          "id": "ward_rc_r1_1940",
+          "drawn": true,
+          "offsetM": 7.16,
+          "dxM": -1.5,
+          "dzM": -7.0,
+          "note": "중앙 빗살형 병동군 중간 가로축(동단 약식 축소)으로 그려짐; 기존값(+6.5,+31)은 남쪽 본관열에 붙음; 제1병동 축에 재정합"
+        },
+        {
+          "id": "ward_rc_r2_1939",
+          "drawn": true,
+          "offsetM": 3.35,
+          "dxM": -1.5,
+          "dzM": 3.0,
+          "note": "중앙 빗살형 병동군 상단 가로축(동단 약식 축소)으로 그려짐; 기존값(+5,+28.5)은 남쪽 제1병동에 붙음; 제2병동 축에 재정합"
+        }
+      ],
+      "hospitalRmsM": 8.13,
+      "hospitalMaxM": 15.63,
+      "roadDxM": -3.5,
+      "roadDzM": 2.5,
+      "roadOffsetM": 3.91,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/verify/1968_seoul.png",
+      "verifiedBy": "out/map_overlay/verify/1968_seoul.json",
+      "verifyJudgement": "그려진 병원 건물 10동의 개별 재정합 RMS는 8.13m(최대 15.63m)로 B급 한도(5.0m) 초과(상업 1:9,000 시가도의 약식 도식·본관 남측 편위·정신병동 동측 편위), 병원 둘레길 어긋남은 3.91m(dx=-3.0m, dz=+2.5m)로 B급 한도(5.0m) 안; 기존 자동값(27.07m)은 미기재 6동과 병동 반복에 의한 groupShift(+10,+26) 오탐 때문임"
+    },
+    "1989_ortho": {
+      "mapSha256": "529120167c847369059f48ba990588b6580e83e292f58d7a609e11ce326acb0e",
+      "year": 1989,
+      "grade": "A",
+      "limitM": 2.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "r19282599_1978",
+        "w415939728"
+      ],
+      "groupShiftM": {
+        "dxM": 0.0,
+        "dzM": -0.5,
+        "offsetM": 0.5,
+        "lowConfidence": false
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "drawn": true,
+          "offsetM": 1.12,
+          "dxM": -0.5,
+          "dzM": -1.0,
+          "note": "1989 정사영상에 촬영됨. 스크립트 값(-0.5, -1.0)=1.12m가 건물 지붕 윤곽 위에 정확히 겹침(유지)."
+        },
+        {
+          "id": "annex_east",
+          "drawn": true,
+          "offsetM": 0.5,
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "note": "1989 정사영상에 촬영됨. 스크립트 값(+0.0, -0.5)=0.50m가 별관 윤곽 위에 정확히 겹침(유지)."
+        },
+        {
+          "id": "r19282599_1978",
+          "drawn": true,
+          "offsetM": 0.5,
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "note": "1989 정사영상에 촬영됨. 스크립트 값(-6.0, -6.5)=8.85m(lowConfidence)는 비진정정사 항공사진의 13층(42.9m) 지붕 기복변위(-7.0, -11.0)=13.04m와 1989년 이후 동·서 포디움 증축분 영향으로 탐색 경계에 걸린 값. 남측 곡면 현관 포디움·서측 저층 기단·남서/남동 익동 기저부를 겹침 그림으로 대조하면 지면 기저부는 그룹 옮김(+0.0, -0.5)=0.50m에 겹침."
+        },
+        {
+          "id": "w415939728",
+          "drawn": true,
+          "offsetM": 1.12,
+          "dxM": -0.5,
+          "dzM": -1.0,
+          "note": "1989 정사영상에 촬영됨. 스크립트 값(+6.0, 0.0)=6.00m(lowConfidence)는 8층(26.4m) 지붕 북서 기복변위(약 -3.5, -6.5m; 12m 탐색 -1.0, -11.5)와 1989년 당시 미존재 북동 별관 윤곽 영향으로 동측 경계에 걸려 건물 밖 숲 쪽으로 벗어난 값. 남동 외벽·남서 곡면 기저부를 겹침 그림으로 대조하면 (-0.5, -1.0)=1.12m에 겹침."
+        }
+      ],
+      "hospitalRmsM": 0.87,
+      "hospitalMaxM": 1.12,
+      "roadDxM": 11.0,
+      "roadDzM": 0.0,
+      "roadOffsetM": 1.0,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/verify/1989_ortho.png",
+      "verifiedBy": "out/map_overlay/verify/1989_ortho.json",
+      "verifyJudgement": "1989 정사영상은 지면 기준 병원 4동 RMS 0.87m(최대 1.12m)·병원 둘레 길 1.00m로 A급 한도(2.0m) 이내이며, 고층 2동(본관 13층·어린이병원 8층)의 스크립트 오차는 지붕 기복변위와 주차차량 에지 간섭 때문."
+    },
+    "1996_ortho": {
+      "mapSha256": "7bd0b42b9257c0f2c62a4b04b6773775c0459770ba59ed15c77a5fa67a4243c3",
+      "year": 1996,
+      "grade": "A",
+      "limitM": 2.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "old_dental",
+        "r19282599_1978",
+        "w415939728"
+      ],
+      "groupShiftM": {
+        "dxM": -1.5,
+        "dzM": 1.5,
+        "offsetM": 2.12,
+        "lowConfidence": false
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "drawn": true,
+          "offsetM": 3.35,
+          "dxM": -3.0,
+          "dzM": 1.5,
+          "note": "1908년 준공 2층 본관으로 영상에 존재. (-3.0,+1.5, 3.35m)가 서측 지붕 단부(-2.7m)·남북 중심(+1.6m)·중앙 현관 포치와 겹침(스크립트 값 유지)"
+        },
+        {
+          "id": "annex_east",
+          "drawn": true,
+          "offsetM": 1.8,
+          "dxM": -1.5,
+          "dzM": 1.0,
+          "note": "1911년 준공 2층 동쪽 날개채로 영상에 존재. (-1.5,+1.0, 1.80m)가 네 벽면과 남동 돌출부 지붕에 밀착(스크립트 값 유지)"
+        },
+        {
+          "id": "old_dental",
+          "drawn": true,
+          "offsetM": 5.1,
+          "dxM": -5.0,
+          "dzM": -1.0,
+          "note": "1993.5 준공 8층 치과병원으로 영상에 존재. (-5.0,-1.0, 5.10m)가 8층 지붕 윤곽에 정확히 겹침(동·남측 지표면 기단부는 (-1.5,+1.5) 부근이며 8층 지붕 서북향 기복 변위 포함, 스크립트 값 유지)"
+        },
+        {
+          "id": "r19282599_1978",
+          "drawn": true,
+          "offsetM": 3.61,
+          "dxM": -3.0,
+          "dzM": -2.0,
+          "note": "1978년 준공 13층 신본관으로 영상에 존재. 스크립트 값(-3.0,-2.0, 3.61m)은 13층 X자 상층 지붕과 겹치며(2층 저층 기단부는 (-1.5,+1.5) 부근), 스크립트에서 저신뢰로 제외됐으나 영상에 그려진 건물이므로 RMS에 포함"
+        },
+        {
+          "id": "w415939728",
+          "drawn": true,
+          "offsetM": 4.53,
+          "dxM": -4.5,
+          "dzM": -0.5,
+          "note": "1985년 준공 어린이병원(8층)으로 영상에 존재. 스크립트 값(+1.0,-4.5, 4.61m, 저신뢰 제외)은 대각선 장변을 따라 북동쪽으로 미끄러져 서측 곡면 단부 안쪽을 파고들고 동측 사각 별동을 도로 쪽으로 4.5m 벗어나게 함. 실제 건물 서측 곡면과 동측 별동·중앙 요철 위에 놓이는 국소 최소 후보(-4.5,-0.5, 4.53m; 8층 지붕 서북향 기복 변위 포함)로 수정하고 RMS에 포함"
+        }
+      ],
+      "hospitalRmsM": 3.85,
+      "hospitalMaxM": 5.1,
+      "roadDxM": 0.5,
+      "roadDzM": -4.5,
+      "roadOffsetM": 2.12,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/verify/1996_ortho.png",
+      "verifiedBy": "out/map_overlay/verify/1996_ortho.json",
+      "verifyJudgement": "5동 모두 1996 정사영상에 촬영되어 있으며, 지표면 기준 이동(-1.5,+1.5, 2.12m)에 더해 8~13층 고층 건물 지붕의 서북향 기복 변위가 반영되어 hospitalRmsM=3.85m(최대 5.10m), 병원 둘레 도로 roadOffsetM=2.12m로 모두 A급 한도(2.0m)를 초과함"
+    },
+    "2020_ortho": {
+      "mapSha256": "071eb8883b2f7f0b058d8c11e55acf55632218bbe9576ee17d959426f8118be4",
+      "year": 2020,
+      "grade": "A",
+      "limitM": 2.0,
+      "selectedBuildingIds": [
+        "daehan_main",
+        "annex_east",
+        "r19282599",
+        "w415939728",
+        "w304259111",
+        "w380863263",
+        "w1027666925",
+        "w613332355",
+        "w1027666926",
+        "w1409124974",
+        "w1556492545"
+      ],
+      "groupShiftM": {
+        "dxM": 2.0,
+        "dzM": -0.5,
+        "offsetM": 2.06,
+        "lowConfidence": false
+      },
+      "buildings": [
+        {
+          "id": "daehan_main",
+          "drawn": true,
+          "offsetM": 2.0,
+          "dxM": 2.0,
+          "dzM": 0.0,
+          "note": "스크립트 값(+2.0,+5.5, 5.85m)이 남쪽 광장 단차·그림자 경계로 이탈해 건물 지붕 위의 국소 최소(+2.0,0.0) 선택"
+        },
+        {
+          "id": "annex_east",
+          "drawn": true,
+          "offsetM": 1.58,
+          "dxM": 1.5,
+          "dzM": -0.5,
+          "note": "스크립트 값(-4.0,+5.5, 6.80m, lowConfidence)이 남서쪽 마당으로 이탈해 건물 지붕 위의 국소 최소(+1.5,-0.5) 선택"
+        },
+        {
+          "id": "r19282599",
+          "drawn": true,
+          "offsetM": 2.69,
+          "dxM": 2.5,
+          "dzM": -1.0,
+          "note": "정사영상에 13층 본관 촬영됨. 스크립트 값(+2.5,-1.0)이 X자 지붕 윤곽과 일치(고층 기복 변위 포함)"
+        },
+        {
+          "id": "w415939728",
+          "drawn": true,
+          "offsetM": 0.5,
+          "dxM": 0.0,
+          "dzM": -0.5,
+          "note": "정사영상에 어린이병원 촬영됨. 스크립트 값(0.0,-0.5)이 지붕 윤곽과 일치"
+        },
+        {
+          "id": "w304259111",
+          "drawn": true,
+          "offsetM": 2.83,
+          "dxM": 2.0,
+          "dzM": 2.0,
+          "note": "정사영상에 의생명연구원 촬영됨. 스크립트 값(+2.0,+2.0)이 11층 지붕 윤곽과 일치"
+        },
+        {
+          "id": "w380863263",
+          "drawn": true,
+          "offsetM": 2.0,
+          "dxM": 2.0,
+          "dzM": 0.0,
+          "note": "정사영상에 암병원 촬영됨. 스크립트 값(+2.0,0.0)이 동·서 지붕 외벽과 일치(기존 lowConfidence는 원위치 점수가 낮아 발생)"
+        },
+        {
+          "id": "w1027666925",
+          "drawn": true,
+          "offsetM": 1.0,
+          "dxM": 0.0,
+          "dzM": 1.0,
+          "note": "정사영상에 치과병원 촬영됨. 스크립트 값(0.0,+1.0)이 지붕 윤곽과 일치"
+        },
+        {
+          "id": "w613332355",
+          "drawn": true,
+          "offsetM": 3.0,
+          "dxM": -3.0,
+          "dzM": 0.0,
+          "note": "정사영상에 의학연구혁신센터 촬영됨. 동측 그림자 영향으로 (-3.0,0.0) 단일 최소값 산출, 동일 건물 범위 내 유지"
+        },
+        {
+          "id": "w1027666926",
+          "drawn": true,
+          "offsetM": 2.12,
+          "dxM": 1.5,
+          "dzM": -1.5,
+          "note": "정사영상에 중앙장애인구강진료센터 촬영됨. 스크립트 값(+1.5,-1.5)이 지붕 윤곽과 일치"
+        },
+        {
+          "id": "w1409124974",
+          "drawn": true,
+          "offsetM": 1.0,
+          "dxM": -1.0,
+          "dzM": 0.0,
+          "note": "스크립트 값(-4.0,0.0, 4.00m)이 서쪽 도로 차선 경계로 이탈해 건물 지붕 위의 국소 최소(-1.0,0.0) 선택"
+        },
+        {
+          "id": "w1556492545",
+          "drawn": true,
+          "offsetM": 3.16,
+          "dxM": -3.0,
+          "dzM": -1.0,
+          "note": "정사영상에 치과병원 증축동 촬영됨. 내부 중정·태양광 열 영향으로 (-3.0,-1.0) 최소값 산출, 동일 건물 범위 내 유지"
+        }
+      ],
+      "hospitalRmsM": 2.16,
+      "hospitalMaxM": 3.16,
+      "roadDxM": 1.5,
+      "roadDzM": 19.5,
+      "roadOffsetM": 2.06,
+      "roadLowConfidence": true,
+      "overlayImage": "out/map_overlay/verify/2020_ortho.png",
+      "verifiedBy": "out/map_overlay/verify/2020_ortho.json",
+      "verifyJudgement": "11동 모두 2020 정사영상에 촬영되어 있으며 건물 윤곽·병원 둘레 길이 실물과 대체로 일치하나, 고층 건물 지붕 기복 변위와 그림자 영향으로 hospitalRmsM 2.16m·roadOffsetM 2.06m가 A급 한도(2.0m)를 소폭 초과함"
+    }
+  }
+}

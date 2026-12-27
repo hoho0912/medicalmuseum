@@ -1,0 +1,4120 @@
+{
+  "about": "용량이 커서 저장소에 넣지 않은 원본 파일의 구글 드라이브 링크입니다(계정 unrealmuseum1909, 공유: 링크가 있는 모든 사용자 · 뷰어). files의 열쇠는 viewer/data/excavation_zones.json의 pdfFiles 값과 같고, 뷰어의 발굴조사 상세 창 「보고서 원문」 줄이 url을 읽습니다. url이 비어 있으면 파일 이름과 크기만 보입니다.",
+  "folders": {
+    "대한의원_원본자료": "https://drive.google.com/drive/folders/1TsdAuDgbz_JODt3RDDnqcIsBz2EbF-RE?usp=sharing",
+    "발굴보고서_원문": "https://drive.google.com/drive/folders/1YfpgU_WcewUwzNMLI1XUDiyI8J7L9ooh?usp=sharing",
+    "지도_원본_확정": "https://drive.google.com/drive/folders/19OheG7f4Ba4QDfGhS2iZMNm8Wij2PVkJ?usp=sharing",
+    "지도_원본_검증기록없음": "https://drive.google.com/drive/folders/1_WbaB6lXwytMZ2TtUJaqGEFmx9M3Yp1G?usp=sharing",
+    "콘텐츠_원본": "https://drive.google.com/drive/folders/1zqcQr4DNiHVpAuSjk53tqtpjfN6DLlWj?usp=sharing"
+  },
+  "files": {
+    "원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf": {
+      "url": "https://drive.google.com/file/d/1-P6W-riF4KMidMVsPTCQSqy4KJGRi7H1/view?usp=sharing",
+      "bytes": 18393126,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2016_한울_서울경모궁궁지유적_1.pdf"
+    },
+    "원문/pdfs/2017_한강_서울대한의원부속병동유적_1.pdf": {
+      "url": "https://drive.google.com/file/d/1tnRSHHy-CsymR_qmFuLEW21SWzjmyHqU/view?usp=sharing",
+      "bytes": 86789462,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2017_한강_서울대한의원부속병동유적_1.pdf"
+    },
+    "원문/pdfs/2017_한강_서울대한의원부속병동유적_2.pdf": {
+      "url": "https://drive.google.com/file/d/1YfP5R5JhpiViPuWSa_JTgiQk4R8jlRj4/view?usp=sharing",
+      "bytes": 53968511,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2017_한강_서울대한의원부속병동유적_2.pdf"
+    },
+    "원문/pdfs/2023_수도문물_서울연건동28-2번지유적.pdf": {
+      "url": "https://drive.google.com/file/d/1m0aS5qeVQUuDUKh5haucpv-TCCC1XO-i/view?usp=sharing",
+      "bytes": 152532931,
+      "localPath": "영희전_조사_20261213/사_발굴보고서_원본/원문/pdfs/2023_수도문물_서울연건동28-2번지유적.pdf"
+    }
+  },
+  "contents": {
+    "jp_news_kanpo_191009_govgen_hosp_edict": [
+      {
+        "name": "05_일본_국회도서관/ndl_2951536_f19.jpg",
+        "url": "https://drive.google.com/file/d/1RMq0r0qHmmimj63FmGXJl4ZGPsTSCbcD/view?usp=sharing",
+        "bytes": 2873655
+      }
+    ],
+    "jp_media_plate_ggc_hosp_interior_1913": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ggc_hosp_interior_1913.jpg",
+        "url": "https://drive.google.com/file/d/1UoSImXQ27bpmZlTPaxbAGqCKerVr_vGC/view?usp=sharing",
+        "bytes": 1115854
+      }
+    ],
+    "jp_media_plate_ggc_hosp_panorama_1913": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ggc_hosp_panorama_1913.jpg",
+        "url": "https://drive.google.com/file/d/1SCV_myBd_1hXe8qFtnHPDJxW9lkqzkeP/view?usp=sharing",
+        "bytes": 1637932
+      }
+    ],
+    "jp_media_plate_keijo_univ_campus_1934": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_keijo_univ_campus_1934.jpg",
+        "url": "https://drive.google.com/file/d/1jgaR2acvtegwAcXTneRtkIdS1y4gDIZO/view?usp=sharing",
+        "bytes": 3718676
+      }
+    ],
+    "jp_media_map_ggc_hospital_plan_1924": [
+      {
+        "name": "01_옛사진·그림/jp_media_map_ggc_hospital_plan_1924.jpg",
+        "url": "https://drive.google.com/file/d/1YLc6UekbcYK5PX8dRNOtGpdB9neH5cWX/view?usp=sharing",
+        "bytes": 1806650
+      }
+    ],
+    "jp_media_illus_sato_gozo_keijo_medical_ads_1929": [
+      {
+        "name": "01_옛사진·그림/jp_media_illus_sato_gozo_keijo_medical_ads_1929.jpg",
+        "url": "https://drive.google.com/file/d/1MGgzP42nVM_zgN3EqwHYCS-8Q1n5iuQ2/view?usp=sharing",
+        "bytes": 1726832
+      }
+    ],
+    "jp_media_illus_sakura_taxi_hosp_front_ad_1933": [
+      {
+        "name": "01_옛사진·그림/jp_media_illus_sakura_taxi_hosp_front_ad_1933.jpg",
+        "url": "https://drive.google.com/file/d/15V_g-soV9A_58iAzJrsjpQZ5U1UCZgRZ/view?usp=sharing",
+        "bytes": 1674824
+      }
+    ],
+    "jp_media_map_keijo_univ_site_plan_1934": [
+      {
+        "name": "01_옛사진·그림/jp_media_map_keijo_univ_site_plan_1934.jpg",
+        "url": "https://drive.google.com/file/d/1PPWrlo0KD0t9Dply6L-UoyA-ovlv5V53/view?usp=sharing",
+        "bytes": 2230657
+      }
+    ],
+    "jp_media_map_keijo_electric_tram_1935": [
+      {
+        "name": "01_옛사진·그림/jp_media_map_keijo_electric_tram_1935.jpg",
+        "url": "https://drive.google.com/file/d/1oDpYj2j8g1zeUny9vWS_C-mUJ3X3Hy6f/view?usp=sharing",
+        "bytes": 1395195
+      }
+    ],
+    "jp_media_map_keijo_bus_birdseye_1940": [
+      {
+        "name": "01_옛사진·그림/jp_media_map_keijo_bus_birdseye_1940.jpg",
+        "url": "https://drive.google.com/file/d/1v4Nxcy0oWdIr5v6GEL__Cw-k_jwI8FZT/view?usp=sharing",
+        "bytes": 2519337
+      }
+    ],
+    "jp_media_artifact_utokyo_daehan_ume_report": [
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report.jpg",
+        "url": "https://drive.google.com/file/d/1kE5AU6sO8dnq3shoeJHSAFbgbkSTI2QH/view?usp=sharing",
+        "bytes": 1115342
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_fulltext.txt",
+        "url": "https://drive.google.com/file/d/13ouTIUhXoZRkFWm1udwdeJQpX7mJLM4N/view?usp=sharing",
+        "bytes": 17608
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p1.jpg",
+        "url": "https://drive.google.com/file/d/1Jryt1HdRCGfXx3S3nBk-6K0sxTlpnCwm/view?usp=sharing",
+        "bytes": 1157488
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p2.jpg",
+        "url": "https://drive.google.com/file/d/1T2wQaDcQJ0ZyO64Si0XmIEgrcBW_ojbx/view?usp=sharing",
+        "bytes": 1061718
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p3.jpg",
+        "url": "https://drive.google.com/file/d/1OUi0KOmrXdlmAORFnHcmL5KdtOyq5hy4/view?usp=sharing",
+        "bytes": 1148953
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p4.jpg",
+        "url": "https://drive.google.com/file/d/1zYFNQ8dvx_VbmyVtEHIwxQ7tx23DfyBH/view?usp=sharing",
+        "bytes": 1152742
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p6.jpg",
+        "url": "https://drive.google.com/file/d/1W0TURJUKNk0FbYRFYa3jX-QYs0srB_8c/view?usp=sharing",
+        "bytes": 1012103
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_utokyo_daehan_ume_report_p7.jpg",
+        "url": "https://drive.google.com/file/d/1rRtKQkXtwTLL7_fVRUz0BVasAofIhQ-1/view?usp=sharing",
+        "bytes": 957880
+      }
+    ],
+    "jp_media_artifact_naj_ggc_hospital_edict_original": [
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_naj_ggc_hospital_edict_original.jpg",
+        "url": "https://drive.google.com/file/d/16jr8Sbku0WymZi5xsaQPygD686VdrEVY/view?usp=sharing",
+        "bytes": 458572
+      }
+    ],
+    "jp_media_artifact_ndl_portrait_sato_susumu": [
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_ndl_portrait_sato_susumu.jpg",
+        "url": "https://drive.google.com/file/d/1bGZcR2dP0yF0Q0D90nsDHX4r8o1WQi-W/view?usp=sharing",
+        "bytes": 164837
+      }
+    ],
+    "jp_media_artifact_ndl_portrait_shiga_kiyoshi": [
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_ndl_portrait_shiga_kiyoshi.jpg",
+        "url": "https://drive.google.com/file/d/15P3Gpom5UqofeK3JIsajhnYu9gf8IjID/view?usp=sharing",
+        "bytes": 611546
+      }
+    ],
+    "jp_media_postcard_fukuoka_keijo_120views_14893": [
+      {
+        "name": "01_옛사진·그림/jp_media_postcard_fukuoka_keijo_120views_14893.jpg",
+        "url": "https://drive.google.com/file/d/17ettfo0vbMiOkQYS3oWMB2nihHFAwOOG/view?usp=sharing",
+        "bytes": 412635
+      }
+    ],
+    "jp_media_postcard_fukuoka_keijo_120views_14884": [
+      {
+        "name": "01_옛사진·그림/jp_media_postcard_fukuoka_keijo_120views_14884.jpg",
+        "url": "https://drive.google.com/file/d/1oHXMvqaJwqHDsEBpsFtqTFQE5rrbdXU6/view?usp=sharing",
+        "bytes": 314700
+      }
+    ],
+    "jp_media_artifact_juntendo_sato_uniform_portrait": [
+      {
+        "name": "01_옛사진·그림/jp_media_artifact_juntendo_sato_uniform_portrait.jpg",
+        "url": "https://drive.google.com/file/d/16-GyqpuNhMYVJ3zDqv6yGizJ4hs7c-tF/view?usp=sharing",
+        "bytes": 271209
+      }
+    ],
+    "jp_media_catalog_ggc_cinema_1936": [
+      {
+        "name": "01_옛사진·그림/jp_media_catalog_ggc_cinema_1936.jpg",
+        "url": "https://drive.google.com/file/d/1AnfCfDEyzqJhafrMPB_dMBcGp6q6Ec6u/view?usp=sharing",
+        "bytes": 2656880
+      }
+    ],
+    "jp_media_map_ggc_hospital_plan_1923": [
+      {
+        "name": "01_옛사진·그림/jp_media_map_ggc_hospital_plan_1923.jpg",
+        "url": "https://drive.google.com/file/d/10lh0NJCoV2CyezXp5yfI0BcM4N06KXhN/view?usp=sharing",
+        "bytes": 4635447
+      }
+    ],
+    "jp_media_song_keijo_univ_prep_1930": [
+      {
+        "name": "01_옛사진·그림/jp_media_song_keijo_univ_prep_1930.jpg",
+        "url": "https://drive.google.com/file/d/1llqToJG7X_67GjWXQJK6_ftmUx3GzcMJ/view?usp=sharing",
+        "bytes": 888270
+      }
+    ],
+    "jp_media_plate_sato_susumu_bust_biography_1935": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_sato_susumu_bust_biography_1935.jpg",
+        "url": "https://drive.google.com/file/d/1PAkIebtKtYExEdVBY-BN0CbGOqhB29oQ/view?usp=sharing",
+        "bytes": 1237415
+      }
+    ],
+    "jp_lit_yanagi_shinto_bi_sister": [
+      {
+        "name": "01_옛사진·그림/jp_lit_yanagi_shinto_bi_sister.jpg",
+        "url": "https://drive.google.com/file/d/1eUbefYT2htqVd0srkzwUH3f8o2z4hkyq/view?usp=sharing",
+        "bytes": 300216
+      }
+    ],
+    "jp_lit_yamazaki_nosei_keijo_hosp": [
+      {
+        "name": "01_옛사진·그림/jp_lit_yamazaki_nosei_keijo_hosp.jpg",
+        "url": "https://drive.google.com/file/d/1OUOaNvwCu11QPKma6I9MSbtx4bQvrlgm/view?usp=sharing",
+        "bytes": 536649
+      }
+    ],
+    "jp_lit_haga_yaichi_nipponjin_hosp": [
+      {
+        "name": "01_옛사진·그림/jp_lit_haga_yaichi_nipponjin_hosp.jpg",
+        "url": "https://drive.google.com/file/d/1jCWN-_ymkkOUZoLBSjnausN0dj63K3Bf/view?usp=sharing",
+        "bytes": 736968
+      }
+    ],
+    "jp_story_yamashita_okagebanashi_daehan": [
+      {
+        "name": "01_옛사진·그림/jp_story_yamashita_okagebanashi_daehan.jpg",
+        "url": "https://drive.google.com/file/d/1GUwUv2jAMiWudCmuZTResvPWvk1L8Iyp/view?usp=sharing",
+        "bytes": 531104
+      }
+    ],
+    "jp_lit_matano_ashikui_yuki_daehan": [
+      {
+        "name": "01_옛사진·그림/jp_lit_matano_ashikui_yuki_daehan.jpg",
+        "url": "https://drive.google.com/file/d/1IDV7cQm-w0UStuZW9dyCSJ_wUThNz5aK/view?usp=sharing",
+        "bytes": 641657
+      }
+    ],
+    "jp_story_kankoku_boeki_daehan_1908": [
+      {
+        "name": "01_옛사진·그림/jp_story_kankoku_boeki_daehan_1908.jpg",
+        "url": "https://drive.google.com/file/d/10Qh61fZp_WS_rpD0FWq1rtc3JGO0O1yt/view?usp=sharing",
+        "bytes": 2378852
+      }
+    ],
+    "jp_story_kashida_ggc_psychiatry_1913": [
+      {
+        "name": "01_옛사진·그림/jp_story_kashida_ggc_psychiatry_1913.jpg",
+        "url": "https://drive.google.com/file/d/1uz13Vtuad70cvoeUOfW6I2YWj72daOgF/view?usp=sharing",
+        "bytes": 1280001
+      }
+    ],
+    "jp_story_cholera_1919_ggc_quarantine": [
+      {
+        "name": "01_옛사진·그림/jp_story_cholera_1919_ggc_quarantine.jpg",
+        "url": "https://drive.google.com/file/d/1cUXaEIOqZGyeXdSY08HHUy2KG-U5fREj/view?usp=sharing",
+        "bytes": 1323102
+      }
+    ],
+    "jp_media_plate_jacar_kyuryo_1912_courtyard": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_jacar_kyuryo_1912_courtyard.jpg",
+        "url": "https://drive.google.com/file/d/1fiXsezBs_0vd-KzZlOF1kTP3KMC-sQdB/view?usp=sharing",
+        "bytes": 1873397
+      }
+    ],
+    "jp_media_plate_ndl_annual8_1923_sw_ne": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_annual8_1923_sw_ne.jpg",
+        "url": "https://drive.google.com/file/d/1IB2GnCsV01QJ1wUICcOsdMJO9J4mkSFM/view?usp=sharing",
+        "bytes": 2060874
+      }
+    ],
+    "jp_media_plate_ndl_shisei_1924_west_annex": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_shisei_1924_west_annex.jpg",
+        "url": "https://drive.google.com/file/d/1ayanyTCDBA5pVbsKcAAsmd4dOHHqaa1Y/view?usp=sharing",
+        "bytes": 499275
+      }
+    ],
+    "jp_media_plate_ndl_yoran_1928_sw_panorama": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_yoran_1928_sw_panorama.jpg",
+        "url": "https://drive.google.com/file/d/1b7htc_jwFpWd0WwaESvMKJphLwAZW3FT/view?usp=sharing",
+        "bytes": 939812
+      }
+    ],
+    "jp_media_plate_ndl_album_1921_frontal_wide": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_album_1921_frontal_wide.jpg",
+        "url": "https://drive.google.com/file/d/1g5m4BnIpKruttEv7ozVFpJdngUSPB-46/view?usp=sharing",
+        "bytes": 1140685
+      }
+    ],
+    "jp_media_plate_ndl_keijou_1939_chimney": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_keijou_1939_chimney.jpg",
+        "url": "https://drive.google.com/file/d/1WeOg3qMRxUPnqtZu2c1zrhfW487FB3Et/view?usp=sharing",
+        "bytes": 2243159
+      }
+    ],
+    "kr_media_snuh_1908_rear_wards_original": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1908_rear_wards_original.jpg",
+        "url": "https://drive.google.com/file/d/1eiDufbXdLDy-l4iA07BKHaijUvrNhpFK/view?usp=sharing",
+        "bytes": 103999
+      }
+    ],
+    "kr_media_dongeun_1908_rear_postcard": [
+      {
+        "name": "01_옛사진·그림/kr_media_dongeun_1908_rear_postcard.jpg",
+        "url": "https://drive.google.com/file/d/1KeDH7DVKTecZ6Dhl2JhBRp4HGgSqvSDY/view?usp=sharing",
+        "bytes": 85294
+      }
+    ],
+    "kr_media_snuh_2000s_west_elevated": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_2000s_west_elevated.jpg",
+        "url": "https://drive.google.com/file/d/1sCNxnZFzVDhUmGWpaylix60d6e-MJYe8/view?usp=sharing",
+        "bytes": 156392
+      }
+    ],
+    "kr_media_nmk_16518_changgyeong_east_glass": [
+      {
+        "name": "01_옛사진·그림/kr_media_nmk_16518_changgyeong_east_glass.jpg",
+        "url": "https://drive.google.com/file/d/1DA0E3t174LQCZHlPyjjyk1tk7Tyt9gFW/view?usp=sharing",
+        "bytes": 874778
+      }
+    ],
+    "kr_media_nmk_20012_outpatient_glass": [
+      {
+        "name": "01_옛사진·그림/kr_media_nmk_20012_outpatient_glass.jpg",
+        "url": "https://drive.google.com/file/d/1fdpInAQVosCl_YIZCF9G6cUmbnwfTPu2/view?usp=sharing",
+        "bytes": 1118415
+      }
+    ],
+    "kr_media_snuh_1916_soccer_sw_ne": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1916_soccer_sw_ne.jpg",
+        "url": "https://drive.google.com/file/d/1zvxigyNPQg-7eMqMnA7_kKKjyKlwDpUR/view?usp=sharing",
+        "bytes": 143014
+      }
+    ],
+    "kr_media_snuh_1927_wide_panorama": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1927_wide_panorama.jpg",
+        "url": "https://drive.google.com/file/d/1lmN29N0Hap2pgXvkIbZC-zY8fibuzNrF/view?usp=sharing",
+        "bytes": 100807
+      }
+    ],
+    "kr_media_snuh_1959_outpatient_jeep": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1959_outpatient_jeep.jpg",
+        "url": "https://drive.google.com/file/d/1e6PcuUb_FwR6p12d6A-M-d3Aq6PWIPZ6/view?usp=sharing",
+        "bytes": 157707
+      }
+    ],
+    "kr_media_hangeul_18933_1908_album": [
+      {
+        "name": "01_옛사진·그림/kr_media_hangeul_18933_1908_album.jpg",
+        "url": "https://drive.google.com/file/d/1Zf6Iv8Cr8ouUssQwGyHd8OmddRJsgPud/view?usp=sharing",
+        "bytes": 743522
+      },
+      {
+        "name": "01_옛사진·그림/kr_media_hangeul_18933_1908_album_p3_sports.jpg",
+        "url": "https://drive.google.com/file/d/1Md64SlASt625u5eJ_dPmxtgpDzkYwZNq/view?usp=sharing",
+        "bytes": 685421
+      },
+      {
+        "name": "01_옛사진·그림/kr_media_hangeul_18933_1908_album_p4_grad.jpg",
+        "url": "https://drive.google.com/file/d/1r2-anzcQnSEmzenDdtKqw7YeeV6ycv11/view?usp=sharing",
+        "bytes": 674422
+      }
+    ],
+    "kr_media_snuh_1908_opening_postcard_set": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1908_opening_postcard_set.jpg",
+        "url": "https://drive.google.com/file/d/1xcVrHKx0Afl8ecjfg9R-Sab7jvR35Arr/view?usp=sharing",
+        "bytes": 426318
+      }
+    ],
+    "kr_media_waks_04053_1908_ward_interior": [
+      {
+        "name": "01_옛사진·그림/kr_media_waks_04053_1908_ward_interior.jpg",
+        "url": "https://drive.google.com/file/d/13Y0w_5K4RKH7op2Hc5oM7uAkEIcTKSZ8/view?usp=sharing",
+        "bytes": 209419
+      },
+      {
+        "name": "01_옛사진·그림/kr_media_waks_04053_1908_ward_interior_2.jpg",
+        "url": "https://drive.google.com/file/d/17eq3P-R0BOEzOxoKvo4lJITn1U8xKrXZ/view?usp=sharing",
+        "bytes": 91921
+      }
+    ],
+    "kr_media_waks_04484_east_dome_foreground": [
+      {
+        "name": "01_옛사진·그림/kr_media_waks_04484_east_dome_foreground.jpg",
+        "url": "https://drive.google.com/file/d/1K-kSuLQFNpYklRC5cdj7yzyhGHLFrzNb/view?usp=sharing",
+        "bytes": 194058
+      },
+      {
+        "name": "01_옛사진·그림/kr_media_waks_04484_east_dome_foreground_2.jpg",
+        "url": "https://drive.google.com/file/d/1RuNNdZM6BpcS-tXkXaebk1jqaUgiDtf7/view?usp=sharing",
+        "bytes": 85284
+      }
+    ],
+    "kr_media_sha_80582_1921_wide_panorama": [
+      {
+        "name": "01_옛사진·그림/kr_media_sha_80582_1921_wide_panorama.jpg",
+        "url": "https://drive.google.com/file/d/152lIymvvx_ayMBB_NZRsKAE4-OEGjjpD/view?usp=sharing",
+        "bytes": 6098245
+      }
+    ],
+    "kr_media_ppa_124266_1925_stamp_wide": [
+      {
+        "name": "01_옛사진·그림/kr_media_ppa_124266_1925_stamp_wide.jpg",
+        "url": "https://drive.google.com/file/d/1S07lKUeOtgzaieBX3lgGsyrLLcdIR9bs/view?usp=sharing",
+        "bytes": 751673
+      }
+    ],
+    "kr_media_waks_1274_naksan_overview": [
+      {
+        "name": "01_옛사진·그림/kr_media_waks_1274_naksan_overview.jpg",
+        "url": "https://drive.google.com/file/d/1TWpmMlf03RXChAk16mveHgP-wul6j8eK/view?usp=sharing",
+        "bytes": 378949
+      },
+      {
+        "name": "01_옛사진·그림/kr_media_waks_1274_naksan_overview_2.jpg",
+        "url": "https://drive.google.com/file/d/1RnW0ThNKGNIU2r3iiQGkQ4-h7qOBKpAW/view?usp=sharing",
+        "bytes": 150081
+      }
+    ],
+    "kr_media_snuh_1927_east_dome_group": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1927_east_dome_group.jpg",
+        "url": "https://drive.google.com/file/d/1CPIrZt2a4kOJPD6T4rMePkS6QSYPdKmz/view?usp=sharing",
+        "bytes": 181176
+      }
+    ],
+    "kr_media_snuh_1930_med1_outpatient_steps": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1930_med1_outpatient_steps.jpg",
+        "url": "https://drive.google.com/file/d/1akgDKvu0r-Dg8x564YTB-MSv2Wg1Sare/view?usp=sharing",
+        "bytes": 197715
+      }
+    ],
+    "kr_media_snuh_1932_psych_ward": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1932_psych_ward.jpg",
+        "url": "https://drive.google.com/file/d/1m1xf_YJ89de8k119MDbvUEQyyKSo0kIk/view?usp=sharing",
+        "bytes": 212681
+      }
+    ],
+    "kr_media_snuh_1935_charity_clinic": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1935_charity_clinic.jpg",
+        "url": "https://drive.google.com/file/d/1sPuwtItmv5CaqLmlmOWgcRF30Lpa9amr/view?usp=sharing",
+        "bytes": 240026
+      }
+    ],
+    "kr_media_snuh_1946_urology_portico": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1946_urology_portico.jpg",
+        "url": "https://drive.google.com/file/d/1cgpCU7VUI6wd8NtAcfTdfHjcjAXjz6Ql/view?usp=sharing",
+        "bytes": 202840
+      }
+    ],
+    "kr_media_snuh_1947_nurses_forecourt": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1947_nurses_forecourt.jpg",
+        "url": "https://drive.google.com/file/d/1Ay4OJvWDrnhqaaIMlL74fhLBbxZXcfWz/view?usp=sharing",
+        "bytes": 138105
+      }
+    ],
+    "kr_media_snuh_1958_surgery_portico": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1958_surgery_portico.jpg",
+        "url": "https://drive.google.com/file/d/1dZ447N3gqm65h_bMkQiY39CxQDufBh9Y/view?usp=sharing",
+        "bytes": 172171
+      }
+    ],
+    "kr_media_snuh_1959_intern1_portico": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1959_intern1_portico.jpg",
+        "url": "https://drive.google.com/file/d/1WGVujwAYMyDCHj5JI8f41_qbrMA7cltV/view?usp=sharing",
+        "bytes": 215937
+      }
+    ],
+    "kr_media_snuh_1973_obgyn_newbldg": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1973_obgyn_newbldg.jpg",
+        "url": "https://drive.google.com/file/d/1Dai52AcEgN1Go_pLbNFRGgUOTz2NzG0Y/view?usp=sharing",
+        "bytes": 171719
+      }
+    ],
+    "kr_media_snuh_1973_clinical_skybridge": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1973_clinical_skybridge.jpg",
+        "url": "https://drive.google.com/file/d/1xQA-ZikOCG7P5rM7gZQqiysDkaTBBQ1L/view?usp=sharing",
+        "bytes": 172140
+      }
+    ],
+    "kr_media_snuh_1970s_old_ward_rooftops": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1970s_old_ward_rooftops.jpg",
+        "url": "https://drive.google.com/file/d/16vemVaOW2__k_yPeuca1uR6DRKI3mumh/view?usp=sharing",
+        "bytes": 132003
+      }
+    ],
+    "kr_media_snuh_1979_snowy_courtyard": [
+      {
+        "name": "01_옛사진·그림/kr_media_snuh_1979_snowy_courtyard.jpg",
+        "url": "https://drive.google.com/file/d/1ODONCqchSvvYiQ8a9k0e8bj9msYYIemU/view?usp=sharing",
+        "bytes": 172723
+      }
+    ],
+    "jp_media_plate_ndl_keijou_1939_med_career_table": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_keijou_1939_med_career_table.jpg",
+        "url": "https://drive.google.com/file/d/1yTaZRDJHAItOKNREaKpGdK1QSDx8jHxH/view?usp=sharing",
+        "bytes": 809425
+      }
+    ],
+    "jp_media_plate_ndl_keijou_1939_gakuyukai_clubs": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_keijou_1939_gakuyukai_clubs.jpg",
+        "url": "https://drive.google.com/file/d/1hyZtGw8a2n1a3veHPyiCJBWc4FPJGgdt/view?usp=sharing",
+        "bytes": 488524
+      },
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_keijou_1939_gakuyukai_clubs_p2.jpg",
+        "url": "https://drive.google.com/file/d/18UcPRBktZZ-G4pYDIATzx7M_uN5hV03U/view?usp=sharing",
+        "bytes": 490235
+      }
+    ],
+    "jp_media_plate_ndl_keijou_1939_med_specialists": [
+      {
+        "name": "01_옛사진·그림/jp_media_plate_ndl_keijou_1939_med_specialists.jpg",
+        "url": "https://drive.google.com/file/d/1dKv7GuIxJ-nRkN4p9cpCVpkTuuLaBfmU/view?usp=sharing",
+        "bytes": 519553
+      }
+    ],
+    "en_west_kr_1892_kyengmokung": [
+      {
+        "name": "09_영문_원문_글/01_1892_korean_repository_v1_kyengmokung.txt",
+        "url": "https://drive.google.com/file/d/1-endHPLBoA0rPzveSeHrp06l2hIJMirW/view?usp=sharing",
+        "bytes": 1508
+      }
+    ],
+    "en_west_allen_1895_yungheichun_kyungmohkung": [
+      {
+        "name": "09_영문_원문_글/02_1895_allen_korean_repository_v2_yungheichun_kyungmohkung.txt",
+        "url": "https://drive.google.com/file/d/1coGNFPRpc2uQmWHmviBqVfNU_t3YQTr1/view?usp=sharing",
+        "bytes": 6882
+      }
+    ],
+    "en_west_gale_1902_hanyang": [
+      {
+        "name": "09_영문_원문_글/03_1902_gale_ras_hanyang_kyungmokung_yungheuijun.txt",
+        "url": "https://drive.google.com/file/d/1qEWtXnh3HnyoKGYD91NnUvo6WV-pLf2l/view?usp=sharing",
+        "bytes": 3183
+      },
+      {
+        "name": "09_영문_원문_글/12_1902_gale_ras_hanyang_fulltext.txt",
+        "url": "https://drive.google.com/file/d/100FAWQCiWdiebQw5eymSdpcjadhVThJm/view?usp=sharing",
+        "bytes": 93772
+      }
+    ],
+    "en_west_scranton_1908_kmf_taihan": [
+      {
+        "name": "09_영문_원문_글/04_1908_scranton_kmf_v4_taihanuiwon.txt",
+        "url": "https://drive.google.com/file/d/1yWpI0vAHeixj48Ke957pxfpsXp7COTt6/view?usp=sharing",
+        "bytes": 18617
+      }
+    ],
+    "en_west_ladd_1908_ito": [
+      {
+        "name": "09_영문_원문_글/05_1908_ladd_in_korea_with_marquis_ito_p331_333.txt",
+        "url": "https://drive.google.com/file/d/1xLnL3rgkBbdK3xecI6-IQMlizpQkFLUJ/view?usp=sharing",
+        "bytes": 3124
+      }
+    ],
+    "en_west_fer_1910_taihan": [
+      {
+        "name": "09_영문_원문_글/06_1910_far_eastern_review_taihan_hospital.txt",
+        "url": "https://drive.google.com/file/d/1cJOtQMzcUWxEwc9wZRMtUuth20VO1sX-/view?usp=sharing",
+        "bytes": 2160
+      }
+    ],
+    "en_west_kmf_1913_govhosp": [
+      {
+        "name": "09_영문_원문_글/07_1913_kmf_v9_government_hospital_seoul.txt",
+        "url": "https://drive.google.com/file/d/1TdG7ame90w3o5FoZVtaCoIrsaJAYbKQq/view?usp=sharing",
+        "bytes": 2470
+      }
+    ],
+    "en_west_scidmore_1914_fer_govgen": [
+      {
+        "name": "09_영문_원문_글/08_1914_scidmore_far_eastern_review_govgen_hospital.txt",
+        "url": "https://drive.google.com/file/d/1iA6uooR7qUn_J_x-Efhyjye6m-yIhe45/view?usp=sharing",
+        "bytes": 3073
+      }
+    ],
+    "en_west_ireland_1926_newkorea": [
+      {
+        "name": "09_영문_원문_글/09_1926_ireland_new_korea_taihan_govgen_hospital.txt",
+        "url": "https://drive.google.com/file/d/1sP9RbS7iLi-KLxUMB4vaZ2936Npt5lJM/view?usp=sharing",
+        "bytes": 4695
+      }
+    ],
+    "en_west_grajdanzev_1944_modernkorea": [
+      {
+        "name": "09_영문_원문_글/10_1944_grajdanzev_modern_korea_gov_hospital_keijo_univ.txt",
+        "url": "https://drive.google.com/file/d/13DnZ4A7vKt1HiqpOQK6Mgk_Rrve8tnp6/view?usp=sharing",
+        "bytes": 5271
+      }
+    ],
+    "en_west_neff_2017_casati_1909": [
+      {
+        "name": "09_영문_원문_글/11_2017_robert_neff_casati_1909_taihan_hospital.txt",
+        "url": "https://drive.google.com/file/d/1VHBn4jSzMzRwqlHASP9qkN3xorgSnxqF/view?usp=sharing",
+        "bytes": 1067
+      }
+    ],
+    "en_west_bowman_1915_korean_medicine": [
+      {
+        "name": "09_영문_원문_글/13_1915_bowman_raskb_v6_korean_medicine.txt",
+        "url": "https://drive.google.com/file/d/1ktGLo6J1vGuTtFUxKKhE8Zbr4AI72v2b/view?usp=sharing",
+        "bytes": 40533
+      }
+    ],
+    "en_west_chapin_1951_palaces_in_seoul": [
+      {
+        "name": "09_영문_원문_글/14_1951_chapin_raskb_v32_palaces_in_seoul.txt",
+        "url": "https://drive.google.com/file/d/1wexq8phXqsnl-N7EASJnnkPNzpamrbAE/view?usp=sharing",
+        "bytes": 68565
+      }
+    ],
+    "en_west_umn_1955_report1": [
+      {
+        "name": "09_영문_원문_글/15_1955_umn_report1_snu_rehabilitation.txt",
+        "url": "https://drive.google.com/file/d/1Q0D0ad9Mq7QstVbbV8cD7TRwtprrpLAI/view?usp=sharing",
+        "bytes": 443439
+      }
+    ],
+    "en_west_maloney_1956_snu_medicine": [
+      {
+        "name": "09_영문_원문_글/16_1956_maloney_umn_snu_college_of_medicine.txt",
+        "url": "https://drive.google.com/file/d/1Blkpo78TcZ_bPWGi2vxxAFr0RYXEsheh/view?usp=sharing",
+        "bytes": 111026
+      }
+    ],
+    "en_west_mitchell_1958_snuh": [
+      {
+        "name": "09_영문_원문_글/17_1958_mitchell_umn_snu_hospital.txt",
+        "url": "https://drive.google.com/file/d/1hYBYV0_UjL0oiIQQ0mFHkV5lv66Ss0xM/view?usp=sharing",
+        "bytes": 142647
+      }
+    ],
+    "en_west_schimert_1959_snu_medicine": [
+      {
+        "name": "09_영문_원문_글/18_1959_schimert_umn_snu_college_of_medicine.txt",
+        "url": "https://drive.google.com/file/d/1vlHfwnerU9oqblNgyYCePn536Lv0JZ6B/view?usp=sharing",
+        "bytes": 65327
+      }
+    ],
+    "en_west_gault_1961_snuh": [
+      {
+        "name": "09_영문_원문_글/19_1961_gault_umn_snu_medicine_hospital.txt",
+        "url": "https://drive.google.com/file/d/1pQ8RaOn60UTEGnDr6pMlsLG7HtqR48yF/view?usp=sharing",
+        "bytes": 253529
+      }
+    ],
+    "en_west_umn_1962_final_report15": [
+      {
+        "name": "09_영문_원문_글/20_1962_umn_final_report15_snu.txt",
+        "url": "https://drive.google.com/file/d/1D5Uk5oJCbJWkEFjcQhXKIiHTznKYJ3sc/view?usp=sharing",
+        "bytes": 165677
+      }
+    ],
+    "en_west_clark_1989_seoul_1937": [
+      {
+        "name": "09_영문_원문_글/21_1989_clark_raskb_v64_seoul_1937.txt",
+        "url": "https://drive.google.com/file/d/1cm7Y3a3f_iHsPX0XKPeVOQjzZg-OdAzZ/view?usp=sharing",
+        "bytes": 50541
+      }
+    ],
+    "en_west_gault_1999_oral_history": [
+      {
+        "name": "09_영문_원문_글/22_1999_gault_umn_oral_history.txt",
+        "url": "https://drive.google.com/file/d/1GVXVL1vbK1dj4JBM6xYqQqY9tZZYD0gr/view?usp=sharing",
+        "bytes": 117723
+      }
+    ],
+    "en_west_kendall_2017_changgyeonggung": [
+      {
+        "name": "09_영문_원문_글/23_2017_kendall_raskb_v92_changgyeonggung.txt",
+        "url": "https://drive.google.com/file/d/1iWs-SI0nJYaIW_46exk0tAbzujuufzPu/view?usp=sharing",
+        "bytes": 40235
+      }
+    ],
+    "en_west_kornegay_2019_daegu_hospital": [
+      {
+        "name": "09_영문_원문_글/24_2019_kornegay_raskb_v94_daegu_hospital.txt",
+        "url": "https://drive.google.com/file/d/1iJ9rt_O8V4g0vvDjBNOYO3FITTNYMa6G/view?usp=sharing",
+        "bytes": 30830
+      }
+    ],
+    "boger_jacar_C04014562200": [
+      {
+        "name": "02_보저중령/JACAR_C04014562200_19091103_acting_attache.pdf",
+        "url": "https://drive.google.com/file/d/1tTXAuhzSIOwpFHToHGt3HG0UOBQwVQKF/view?usp=sharing",
+        "bytes": 170698
+      }
+    ],
+    "boger_jacar_C04014573000": [
+      {
+        "name": "02_보저중령/JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf",
+        "url": "https://drive.google.com/file/d/1tIv1IgeB_yo7LBLyFlUS9m29Wur6ZO-G/view?usp=sharing",
+        "bytes": 1298561
+      }
+    ],
+    "boger_jacar_C07042109800": [
+      {
+        "name": "02_보저중령/JACAR_C07042109800_19100106_hospital_bill.pdf",
+        "url": "https://drive.google.com/file/d/1ifZOIvOr5nQ6F6pBlC8YuaodD-sSGFqT/view?usp=sharing",
+        "bytes": 1339726
+      }
+    ],
+    "boger_jacar_C02031308900": [
+      {
+        "name": "02_보저중령/JACAR_C02031308900_19101228_19110314_funeral.pdf",
+        "url": "https://drive.google.com/file/d/1AuT2bnmY6mPbj5rvElQUb9yrcS0jSakF/view?usp=sharing",
+        "bytes": 3507171
+      }
+    ],
+    "boger_news_jwm_1910_12_31": [
+      {
+        "name": "02_보저중령/IA_JapanWeeklyMail_19101231_leaf800.jpg",
+        "url": "https://drive.google.com/file/d/1dWcjiV5GXuBzK5VtipCD6RRrQ5ODbB9Y/view?usp=sharing",
+        "bytes": 3211405
+      },
+      {
+        "name": "02_보저중령/IA_JapanWeeklyMail_191012_leaf806.jpg",
+        "url": "https://drive.google.com/file/d/1WEbjva-Opzicw7KoB7MAEuG215fG_nVx/view?usp=sharing",
+        "bytes": 3163898
+      }
+    ],
+    "boger_news_japantimes_1910_12_29_30": [
+      {
+        "name": "02_보저중령/IA_JapanTimes_19101229.pdf",
+        "url": "https://drive.google.com/file/d/1RIHhuvZnhcd71qY2JevylzB-KZpcF0ej/view?usp=sharing",
+        "bytes": 7112795
+      }
+    ],
+    "boger_news_hkdp_1910_12_29": [
+      {
+        "name": "02_보저중령/IA_HongKongDailyPress_19101229_leaf1.jpg",
+        "url": "https://drive.google.com/file/d/1k7_o4p6xpqn2Ipl3Y5te0c6UfeI595Eh/view?usp=sharing",
+        "bytes": 4823768
+      }
+    ],
+    "supp_ukus_ar_1907_taihan_fees_stats": [
+      {
+        "name": "03_영국·미국_자료/ar1907_fees_n105.jpg",
+        "url": "https://drive.google.com/file/d/1WZlKkj1Wx5NTWqFxGkqMbRtl1Gvmj_hb/view?usp=sharing",
+        "bytes": 446905
+      },
+      {
+        "name": "03_영국·미국_자료/ar1907_fees_n106.jpg",
+        "url": "https://drive.google.com/file/d/1r5MBYEhQNfGYWYPz_AeHGXhT-95e9BM2/view?usp=sharing",
+        "bytes": 515362
+      },
+      {
+        "name": "03_영국·미국_자료/ar1907_fees_n107.jpg",
+        "url": "https://drive.google.com/file/d/1CJQ_e3pak7j5QsDB5x62joabM6r4eRZO/view?usp=sharing",
+        "bytes": 502232
+      },
+      {
+        "name": "03_영국·미국_자료/ar1907_fees_n108.jpg",
+        "url": "https://drive.google.com/file/d/1e-CnPfuq1zblto40z0iHMDPldVxM0JpL/view?usp=sharing",
+        "bytes": 515877
+      },
+      {
+        "name": "03_영국·미국_자료/ar1907_fees_n109.jpg",
+        "url": "https://drive.google.com/file/d/1ZMc2iNbcGuGKQcotmnbFcN3SV3A8Mvj3/view?usp=sharing",
+        "bytes": 480439
+      },
+      {
+        "name": "03_영국·미국_자료/ar1907_fees_n110.jpg",
+        "url": "https://drive.google.com/file/d/10F4aLVU2y98sM_O0ngf8kPb7u5dQXidT/view?usp=sharing",
+        "bytes": 509485
+      }
+    ],
+    "supp_ukus_ar_1908_09_taihan_budget": [
+      {
+        "name": "03_영국·미국_자료/ar1908_09_budget_n210.jpg",
+        "url": "https://drive.google.com/file/d/1w-6wmCiSC1ZtKcQ0-Zt4i-XESsrnG60c/view?usp=sharing",
+        "bytes": 4054984
+      },
+      {
+        "name": "03_영국·미국_자료/ar1908_09_budget_n211.jpg",
+        "url": "https://drive.google.com/file/d/1ER-RcmPGRJGarkPKcZI6dbaJWRtV1heX/view?usp=sharing",
+        "bytes": 4058572
+      }
+    ],
+    "supp_ukus_ar_1909_10_taihan_receipts_plates": [
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n183.jpg",
+        "url": "https://drive.google.com/file/d/1aI1Wp0zywACDkfkeSCbrV47eDui0gcS3/view?usp=sharing",
+        "bytes": 406357
+      },
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n184.jpg",
+        "url": "https://drive.google.com/file/d/1dBfOfVicDMxPb3PdktkJphMb0NnEnnQC/view?usp=sharing",
+        "bytes": 66942
+      },
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n185.jpg",
+        "url": "https://drive.google.com/file/d/1mOuB49mehjPRkMDOYUKtgREJvt_DTMub/view?usp=sharing",
+        "bytes": 82970
+      },
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n186.jpg",
+        "url": "https://drive.google.com/file/d/1zIFNjbv4t2Jm_KxGkKL_zYtqybtdGRij/view?usp=sharing",
+        "bytes": 499478
+      },
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n187.jpg",
+        "url": "https://drive.google.com/file/d/1KhoOVlPEShhCKxsbp7uOecP7TXIu3uQS/view?usp=sharing",
+        "bytes": 422644
+      },
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n188.jpg",
+        "url": "https://drive.google.com/file/d/1xku8vJQ7ctIMGFecZ8DtGjPDJs6JVlK3/view?usp=sharing",
+        "bytes": 74271
+      },
+      {
+        "name": "03_영국·미국_자료/ar1909_10_receipts_n189.jpg",
+        "url": "https://drive.google.com/file/d/17cATyWa7PESce5nbUQc3wMT5laWVBWTB/view?usp=sharing",
+        "bytes": 83533
+      }
+    ],
+    "supp_ukus_ar_1910_11_taikan_transition": [
+      {
+        "name": "03_영국·미국_자료/ar1910_11_transition_n283.jpg",
+        "url": "https://drive.google.com/file/d/1aFbJAclPfMiY5GrC7Est7bZMXH922b7Q/view?usp=sharing",
+        "bytes": 446414
+      },
+      {
+        "name": "03_영국·미국_자료/ar1910_11_transition_n284.jpg",
+        "url": "https://drive.google.com/file/d/1pDchWeTfDVvRdMe3myNluyNBcCApIPDN/view?usp=sharing",
+        "bytes": 571260
+      },
+      {
+        "name": "03_영국·미국_자료/ar1910_11_transition_n285.jpg",
+        "url": "https://drive.google.com/file/d/17RWif-BS01AWTHBmOscW5p5S7Kgn7rw4/view?usp=sharing",
+        "bytes": 475230
+      }
+    ],
+    "supp_ukus_ar_1911_12_fee_reduction_expansion": [
+      {
+        "name": "03_영국·미국_자료/ar1911_12_feereduction_n290.jpg",
+        "url": "https://drive.google.com/file/d/1Y_F7O1K_otaRq6xhVuOgsv78gR0N4-jO/view?usp=sharing",
+        "bytes": 486769
+      },
+      {
+        "name": "03_영국·미국_자료/ar1911_12_feereduction_n291.jpg",
+        "url": "https://drive.google.com/file/d/1D2uFUojrTkt595_nE2JI6KMOntjciQRy/view?usp=sharing",
+        "bytes": 395420
+      }
+    ],
+    "supp_ukus_ar_1912_13_gratis_rule_foreigners": [
+      {
+        "name": "03_영국·미국_자료/ar1912_13_gratis_n270.jpg",
+        "url": "https://drive.google.com/file/d/12_z8rowggbOa2h-byshkgex9dKXwE2mV/view?usp=sharing",
+        "bytes": 461517
+      },
+      {
+        "name": "03_영국·미국_자료/ar1912_13_gratis_n271.jpg",
+        "url": "https://drive.google.com/file/d/1V-DqBbF2jLlZTYyrwMFF31XQ6vaPgQR6/view?usp=sharing",
+        "bytes": 474834
+      }
+    ],
+    "supp_ukus_ar_1914_15_foreign_patients_haga": [
+      {
+        "name": "03_영국·미국_자료/ar1914_15_foreign_n191.jpg",
+        "url": "https://drive.google.com/file/d/1VXejx6gPgMH1jv1vvdrU7u5KGCcYlps6/view?usp=sharing",
+        "bytes": 387592
+      },
+      {
+        "name": "03_영국·미국_자료/ar1914_15_foreign_n202.jpg",
+        "url": "https://drive.google.com/file/d/1rfXCasNaziUiTRMJZRy7bBJICxwSEZQj/view?usp=sharing",
+        "bytes": 487256
+      },
+      {
+        "name": "03_영국·미국_자료/ar1914_15_p154_n203.jpg",
+        "url": "https://drive.google.com/file/d/11oA9hHO2HjMSMxA6loUi0c62ak_BTHyE/view?usp=sharing",
+        "bytes": 506011
+      }
+    ],
+    "supp_ukus_kr_1906_korean_hospital_loan": [
+      {
+        "name": "03_영국·미국_자료/kr1906_p358_n366.jpg",
+        "url": "https://drive.google.com/file/d/1CKrnsbD54lJDhH-2kfqBSeftJZrqmbkz/view?usp=sharing",
+        "bytes": 134577
+      },
+      {
+        "name": "03_영국·미국_자료/kr1906_p358_n367.jpg",
+        "url": "https://drive.google.com/file/d/1hlxA30LFMPBZ_-vMIIZ25EoDs0NbDVtW/view?usp=sharing",
+        "bytes": 113976
+      },
+      {
+        "name": "03_영국·미국_자료/kr1906_p358_n368.jpg",
+        "url": "https://drive.google.com/file/d/1LTltqamvKy5OBqI6T0C4WIFFDMeTAdra/view?usp=sharing",
+        "bytes": 127531
+      }
+    ],
+    "supp_ukus_jwm_1908_sato_taikan_iin": [
+      {
+        "name": "03_영국·미국_자료/jwm_1908h1_sato_n111.jpg",
+        "url": "https://drive.google.com/file/d/1ipUYa5SRnjYwDfZJFwVLHfErPWHeR_Ey/view?usp=sharing",
+        "bytes": 3824085
+      }
+    ],
+    "supp_ukus_jt_1908_06_05_ito_sammons_taikan": [
+      {
+        "name": "03_영국·미국_자료/jt_19080605_ito_sammons_n5.jpg",
+        "url": "https://drive.google.com/file/d/1vgJBb3npoFIrJLKmeuH-sz5S8Z6apXUo/view?usp=sharing",
+        "bytes": 8189060
+      }
+    ],
+    "supp_ukus_jwm_1908_yang_kitak_transfer": [
+      {
+        "name": "03_영국·미국_자료/jwm_1908h2_yangkitak_n187.jpg",
+        "url": "https://drive.google.com/file/d/10HZtOU__Lf6LnjHXsOpjit8fdsCdl27r/view?usp=sharing",
+        "bytes": 3113989
+      }
+    ],
+    "supp_ukus_jt_1908_10_25_inauguration": [
+      {
+        "name": "03_영국·미국_자료/jt_19081025_inauguration_n5.jpg",
+        "url": "https://drive.google.com/file/d/1XstrG5vLarBrgsoggJR93hfbOgLjW6H0/view?usp=sharing",
+        "bytes": 5741619
+      }
+    ],
+    "supp_ukus_jt_1908_10_29_imperial_edict": [
+      {
+        "name": "03_영국·미국_자료/jt_19081029_edict_n1.jpg",
+        "url": "https://drive.google.com/file/d/1NBwmNf50daqf4kKGGRqdMWYPhh0x8JyL/view?usp=sharing",
+        "bytes": 5543438
+      }
+    ],
+    "supp_ukus_jt_1909_04_20_oka_chief": [
+      {
+        "name": "03_영국·미국_자료/jt_19090420_oka_n1.jpg",
+        "url": "https://drive.google.com/file/d/1yjGTllviginpETroDOC-zNRD0YYcRNIZ/view?usp=sharing",
+        "bytes": 6110916
+      }
+    ],
+    "supp_ukus_hkwp_1909_05_10_emperor_vaccine": [
+      {
+        "name": "03_영국·미국_자료/hkwp_19090510_vaccine_n1.jpg",
+        "url": "https://drive.google.com/file/d/1Z8Npgmi0a42Gi5m5NQA2K7B1QV5a5Quv/view?usp=sharing",
+        "bytes": 2826277
+      }
+    ],
+    "supp_ukus_hkwp_1909_11_kikuchi_manchuria": [
+      {
+        "name": "03_영국·미국_자료/hkwp_19091113_kikuchi_n10.jpg",
+        "url": "https://drive.google.com/file/d/1-dBXjKY6er9MaeiSduyh8wgEQZbJiciR/view?usp=sharing",
+        "bytes": 3051060
+      }
+    ],
+    "supp_ukus_jt_1909_11_18_med_school_ceremony": [
+      {
+        "name": "03_영국·미국_자료/jt_19091118_school_n5.jpg",
+        "url": "https://drive.google.com/file/d/1B7kFjSuQ51lmkhYnOHymFcP1k7Xs7k0O/view?usp=sharing",
+        "bytes": 6193999
+      }
+    ],
+    "supp_ukus_jwm_1909_12_casati_death": [
+      {
+        "name": "03_영국·미국_자료/jwm_1909h2_casati_n760.jpg",
+        "url": "https://drive.google.com/file/d/15mJz2KdWRaO7zsXq7DOLKteRTgsH40JG/view?usp=sharing",
+        "bytes": 3244487
+      }
+    ],
+    "supp_ukus_jt_1909_1910_yi_wanyong": [
+      {
+        "name": "03_영국·미국_자료/jt_19091225_yiwanyong_n1.jpg",
+        "url": "https://drive.google.com/file/d/1tKu1zjKTkLbfR1l21BL2oY6y7fwe1yRt/view?usp=sharing",
+        "bytes": 5796354
+      },
+      {
+        "name": "03_영국·미국_자료/jt_19100216_yiwanyong_out_n5.jpg",
+        "url": "https://drive.google.com/file/d/1J-r7ONt6o7EJxGeRgM1aYGKts575s3lN/view?usp=sharing",
+        "bytes": 7217810
+      }
+    ],
+    "supp_ukus_jt_1910_08_27_ume_kenjiro_death": [
+      {
+        "name": "03_영국·미국_자료/jt_19100827_ume_n2.jpg",
+        "url": "https://drive.google.com/file/d/1mz6zznMvl4APN_K9ma_kGGO2tlYsFAwP/view?usp=sharing",
+        "bytes": 6722646
+      }
+    ],
+    "supp_ukus_jt_1911_04_27_med_assoc_fujita": [
+      {
+        "name": "03_영국·미국_자료/jt_19110427_fujita_assoc_n4.jpg",
+        "url": "https://drive.google.com/file/d/1b_fWKsKQbjGS_tek3glZAhnZ21sMHl84/view?usp=sharing",
+        "bytes": 6054721
+      }
+    ],
+    "supp_ukus_jt_1915_11_16_hospital_fire": [
+      {
+        "name": "03_영국·미국_자료/jt_19151116_fire_n7.jpg",
+        "url": "https://drive.google.com/file/d/1CQzTmd7JwLozkMuFFImVMohlbgZtt0BX/view?usp=sharing",
+        "bytes": 6324322
+      }
+    ],
+    "supp_ukus_buffalo_med_1908_11_opening": [
+      {
+        "name": "03_영국·미국_자료/buffalo_1908_p232_n241.jpg",
+        "url": "https://drive.google.com/file/d/1haNssML46G3EWQ_67PcC1WRjQrOTgKDm/view?usp=sharing",
+        "bytes": 467780
+      }
+    ],
+    "supp_ukus_usphs_1909_11_seoul_cholera": [
+      {
+        "name": "03_영국·미국_자료/phr_1909_cholera_n659.jpg",
+        "url": "https://drive.google.com/file/d/1T57Je7vO1tnnm46RFKfmRFSYEKsNPW4U/view?usp=sharing",
+        "bytes": 1998501
+      }
+    ],
+    "supp_ukus_cd_1910_pharmacy_course": [
+      {
+        "name": "03_영국·미국_자료/cd_1910_p50_n50.jpg",
+        "url": "https://drive.google.com/file/d/1MQwWTAaF4sq0VMSvZQRXHmnVrl_gDjW6/view?usp=sharing",
+        "bytes": 1355919
+      },
+      {
+        "name": "03_영국·미국_자료/cd_1910_pharmacy_n49.jpg",
+        "url": "https://drive.google.com/file/d/1Sh-M5A6beSnhXa-rpBODl45MTAAnJUc7/view?usp=sharing",
+        "bytes": 1705158
+      }
+    ],
+    "supp_ukus_usphs_1917_08_polio_seoul": [
+      {
+        "name": "03_영국·미국_자료/phr_1917_polio_n1.jpg",
+        "url": "https://drive.google.com/file/d/1ogyoePbbx0kqNcISFSoQDrn2fkxT8wX9/view?usp=sharing",
+        "bytes": 534416
+      }
+    ],
+    "supp_ukus_jama_jp_1920_kobayashi_seoul": [
+      {
+        "name": "03_영국·미국_자료/jp1920_kobayashi_n1.jpg",
+        "url": "https://drive.google.com/file/d/1_Fub68fGmWUYm6Fi9MjfTRK4pEcWt8AW/view?usp=sharing",
+        "bytes": 1777823
+      },
+      {
+        "name": "03_영국·미국_자료/jp1920_kobayashi_n2.jpg",
+        "url": "https://drive.google.com/file/d/1Z6_D_ilzI2RA28gsZWq8ka5Q9xkmnjRd/view?usp=sharing",
+        "bytes": 1952133
+      }
+    ],
+    "supp_ukus_uk_parasitology_1920_1923": [
+      {
+        "name": "03_영국·미국_자료/helminth1923_kobayashi_n105.jpg",
+        "url": "https://drive.google.com/file/d/1UuKMA5EmytS6-xIuvAdkpFTyjEPqmY30/view?usp=sharing",
+        "bytes": 326787
+      },
+      {
+        "name": "03_영국·미국_자료/para1920_kobayashi_n87.jpg",
+        "url": "https://drive.google.com/file/d/1bYCKEVvKJWk5sIBEyVdzCAi6gs4bHofw/view?usp=sharing",
+        "bytes": 389522
+      }
+    ],
+    "supp_ukus_img_1926_shiga_watabiki": [
+      {
+        "name": "03_영국·미국_자료/pmc_PMC5232114.xml",
+        "url": "https://drive.google.com/file/d/1-0ZGuaqwbVoYgGwXGQWE_CWceveekLwV/view?usp=sharing",
+        "bytes": 61478
+      }
+    ],
+    "supp_ukus_biometrika_1928_kubo_taihan": [
+      {
+        "name": "03_영국·미국_자료/biometrika_1928_kubo_n0.jpg",
+        "url": "https://drive.google.com/file/d/1kgnGJ9bXaEiCzyGjvItMAM_NdqeNJh5Y/view?usp=sharing",
+        "bytes": 537956
+      }
+    ],
+    "supp_ukus_kmf_1911_1913_fujita_scidmore": [
+      {
+        "name": "03_영국·미국_자료/kmf191108_fujita_n5.jpg",
+        "url": "https://drive.google.com/file/d/1hlvlQCppSTeK7oV1Q1gH-VD4mTs_6Wry/view?usp=sharing",
+        "bytes": 785591
+      },
+      {
+        "name": "03_영국·미국_자료/kmf_191308_fujita_n4.jpg",
+        "url": "https://drive.google.com/file/d/11qlyMSMC3rlVtNlKkrLV3xVyCczzJ_PO/view?usp=sharing",
+        "bytes": 644224
+      },
+      {
+        "name": "03_영국·미국_자료/kmf_191308_p214_n5.jpg",
+        "url": "https://drive.google.com/file/d/1KA5jZBgwcydQ_H6E6T1ElrLzhU4HPBeS/view?usp=sharing",
+        "bytes": 775002
+      }
+    ],
+    "supp_ukus_rcw_1914_04_budget_comparison": [
+      {
+        "name": "03_영국·미국_자료/rcw_1914_budget_n12.jpg",
+        "url": "https://drive.google.com/file/d/1Uym_oTsqe3mocBJhY2RfCMcYTLJZGcLY/view?usp=sharing",
+        "bytes": 845411
+      },
+      {
+        "name": "03_영국·미국_자료/rcw_1914_p206_n13.jpg",
+        "url": "https://drive.google.com/file/d/1uHPYG-oiIMpk0Iai7MFI8aD6YyfQQM3q/view?usp=sharing",
+        "bytes": 822118
+      }
+    ],
+    "supp_jp_ndl_1920_ggc_hospital_shuka_kitei": [
+      {
+        "name": "05_일본_국회도서관/ndl_1621991_1926_shuka_kitei_p0543.jpg",
+        "url": "https://drive.google.com/file/d/16ugMVhOtgh13cN0t7cumiQZvLCDMXcjm/view?usp=sharing",
+        "bytes": 2475647
+      }
+    ],
+    "supp_jp_ndl_1922_shuka_kitei_amendment": [
+      {
+        "name": "05_일본_국회도서관/ndl_1621989_1923_shuka_kitei_rev_p0078.jpg",
+        "url": "https://drive.google.com/file/d/1h3Umd9DdDKBaMxGwN6D14pDEMHow4LKy/view?usp=sharing",
+        "bytes": 2828416
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_1621989_1923_shuka_kitei_rev_p0079.jpg",
+        "url": "https://drive.google.com/file/d/1tjWLRVUdOAZRE7Q-33aCrG-T_5ma9Pgg/view?usp=sharing",
+        "bytes": 2325733
+      }
+    ],
+    "supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees": [
+      {
+        "name": "05_일본_국회도서관/ndl_784420_1907_shisei_nenpo1_p0216.jpg",
+        "url": "https://drive.google.com/file/d/1G4tH9afqWqQnGPy0FD6xQErqX3Dv6-8l/view?usp=sharing",
+        "bytes": 3142349
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_784420_1907_shisei_nenpo1_p0217.jpg",
+        "url": "https://drive.google.com/file/d/18ss3DJmupnKp2TjgWeldfWJuRE2id3VZ/view?usp=sharing",
+        "bytes": 3379726
+      }
+    ],
+    "supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening": [
+      {
+        "name": "05_일본_국회도서관/ndl_784421_1908_shisei_nenpo2_p0107.jpg",
+        "url": "https://drive.google.com/file/d/1WP35hkVhzK7og2aJzEXzmzifqLtffqzA/view?usp=sharing",
+        "bytes": 3506418
+      }
+    ],
+    "supp_jp_ndl_1909_kankoku_shisei_nenpo3_stats": [
+      {
+        "name": "05_일본_국회도서관/ndl_784422_1909_shisei_nenpo3_p0123.jpg",
+        "url": "https://drive.google.com/file/d/1-W2dCkp7c30kKH1pUQSJRBJmcfNtOyfT/view?usp=sharing",
+        "bytes": 3226287
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_784422_1909_shisei_nenpo3_p0124.jpg",
+        "url": "https://drive.google.com/file/d/1K4KTGP8AFzULtWB-0xbDHQtjLtECjbu2/view?usp=sharing",
+        "bytes": 3213684
+      }
+    ],
+    "supp_jp_ndl_1909_tokanfu_toukei_nenpo4_daehan": [
+      {
+        "name": "05_일본_국회도서관/ndl_805853_1909_toukei_nenpo4_p0137.jpg",
+        "url": "https://drive.google.com/file/d/19Az0arL80lj5X5dLPrlShcXOFC008yb5/view?usp=sharing",
+        "bytes": 4003295
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_805853_1909_toukei_nenpo4_p0143.jpg",
+        "url": "https://drive.google.com/file/d/15f1ne6EtuS4jxe_CKqpDagcrzPOvWl9q/view?usp=sharing",
+        "bytes": 2907507
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_805853_1909_toukei_nenpo4_p0144.jpg",
+        "url": "https://drive.google.com/file/d/1IZZjurTqIe-LE6YxjFKu7VS5oDvfb9x0/view?usp=sharing",
+        "bytes": 3879087
+      }
+    ],
+    "supp_jp_ndl_1910_ggc_shisei_nenpo_m43": [
+      {
+        "name": "05_일본_국회도서관/ndl_784478_1910_ggc_shisei_m43_p0184.jpg",
+        "url": "https://drive.google.com/file/d/1C6tgjaP1qI0f8FoRnyrFRBBypoybWNWs/view?usp=sharing",
+        "bytes": 3733597
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_784478_1910_ggc_shisei_m43_p0185.jpg",
+        "url": "https://drive.google.com/file/d/1-f9tXH5qyxJNfvlIXSXCGJ7hVc2_7AMW/view?usp=sharing",
+        "bytes": 3664425
+      }
+    ],
+    "supp_jp_ndl_1911_ggc_shisei_nenpo_m44_fee_reform": [
+      {
+        "name": "05_일본_국회도서관/ndl_975045_1911_ggc_shisei_m44_p0192.jpg",
+        "url": "https://drive.google.com/file/d/1JvukbAHZ8YWwqPjUnCmaAxx-73SCzZ66/view?usp=sharing",
+        "bytes": 1375873
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_975045_1911_ggc_shisei_m44_p0193.jpg",
+        "url": "https://drive.google.com/file/d/10cUSo_o37YDvkkINJR8hqzWFLu15veKY/view?usp=sharing",
+        "bytes": 1219334
+      }
+    ],
+    "supp_jp_ndl_1912_ggc_shisei_nenpo_t01_foreigners": [
+      {
+        "name": "05_일본_국회도서관/ndl_975046_1912_ggc_shisei_t01_p0208.jpg",
+        "url": "https://drive.google.com/file/d/1gDf1m3_Zkzvk9np1PrSWyEZiVKmZPJQJ/view?usp=sharing",
+        "bytes": 1290966
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_975046_1912_ggc_shisei_t01_p0209.jpg",
+        "url": "https://drive.google.com/file/d/1MCa86dHWCAv5A-nCQBzFbmR-MVRM7CxI/view?usp=sharing",
+        "bytes": 1283816
+      }
+    ],
+    "supp_jp_ndl_1911_kanpo_oshin_kango_fee": [
+      {
+        "name": "05_일본_국회도서관/ndl_788080_1911_oshin_kango_fee_p0174.jpg",
+        "url": "https://drive.google.com/file/d/1U7EKkablRu0oKZ7yxqOB6a8mXGyqNpBb/view?usp=sharing",
+        "bytes": 1867259
+      }
+    ],
+    "supp_jp_ndl_1910_kanpo_vaccine_price": [
+      {
+        "name": "05_일본_국회도서관/ndl_788071_1910_vaccine_price_p0634.jpg",
+        "url": "https://drive.google.com/file/d/1co6jYbSiGah68TjUrWt9u7imVrcE3Hjz/view?usp=sharing",
+        "bytes": 2311226
+      }
+    ],
+    "supp_jp_jacar_1906_residency_army_hosp_fees": [
+      {
+        "name": "04_일본_공문서/JACAR_C03027150800_190606_residency_army_hosp_fees.pdf",
+        "url": "https://drive.google.com/file/d/1A0MEMmGE6Q7VzPBoDPzhFXYwi_ky7NS3/view?usp=sharing",
+        "bytes": 344233
+      }
+    ],
+    "supp_jp_jacar_1909_casati_daehan_hospital": [
+      {
+        "name": "04_일본_공문서/JACAR_B18010529800_190912_casati_daehan_hospital.pdf",
+        "url": "https://drive.google.com/file/d/1HkMPpPPDpp7HgiEjmZK0vCbVUMa2Jlfi/view?usp=sharing",
+        "bytes": 1632619
+      }
+    ],
+    "supp_jp_jacar_1922_na_yeonghwan_mukden": [
+      {
+        "name": "04_일본_공문서/JACAR_B12083275600_1922_na_yeonghwan_mukden.pdf",
+        "url": "https://drive.google.com/file/d/1_2YTwgBZ0YAcy2X27MX7phd6Pxu9beXA/view?usp=sharing",
+        "bytes": 9820966
+      }
+    ],
+    "supp_jp_jacar_1909_kikuchi_director_contract": [
+      {
+        "name": "04_일본_공문서/JACAR_C04014528700_190907_kikuchi_director_daehan.pdf",
+        "url": "https://drive.google.com/file/d/1VRKzCs6USzerhVl-RETnepdrrEjZxnqw/view?usp=sharing",
+        "bytes": 1016796
+      }
+    ],
+    "supp_jp_jacar_1907_kotake_edu_director_contract": [
+      {
+        "name": "04_일본_공문서/JACAR_C06084320500_190706_kotake_daehan_edu_contract.pdf",
+        "url": "https://drive.google.com/file/d/1WAWLbseMNXm8DNTkA3FEkXhVPIkYmEmA/view?usp=sharing",
+        "bytes": 596000
+      }
+    ],
+    "supp_jp_jacar_1910_kotake_daehan_abolition": [
+      {
+        "name": "04_일본_공문서/JACAR_C07072904000_191012_kotake_daehan_abolition.pdf",
+        "url": "https://drive.google.com/file/d/1kcdl4mib8q9tWDWrkPFngbqaHw9u3JCn/view?usp=sharing",
+        "bytes": 527780
+      }
+    ],
+    "supp_jp_naj_1907_kubo_takeshi_daehan_appointment": [
+      {
+        "name": "04_일본_공문서/NAJ_A04010140600_190707_kubo_takeshi_daehan.pdf",
+        "url": "https://drive.google.com/file/d/1UGi7hibMi2stzO9i_EkvVi1QXDezdQX1/view?usp=sharing",
+        "bytes": 1438739
+      }
+    ],
+    "supp_jp_jacar_1909_fujii_daehan_assistant": [
+      {
+        "name": "04_일본_공문서/JACAR_C04014491400_190904_fujii_daehan_assistant.pdf",
+        "url": "https://drive.google.com/file/d/1_yQOVqnb3nx6b6i7atLxttFgCxiQI5qL/view?usp=sharing",
+        "bytes": 460092
+      }
+    ],
+    "supp_jp_jacar_1910_tatami_daehan_resign": [
+      {
+        "name": "04_일본_공문서/JACAR_C04014586600_191001_tatami_daehan_resign.pdf",
+        "url": "https://drive.google.com/file/d/1Fe_Ifl4YC_pUxOesvYPr7Pt25uuNADcH/view?usp=sharing",
+        "bytes": 173902
+      }
+    ],
+    "supp_jp_ndl_1911_ggc_shokuinroku_staff": [
+      {
+        "name": "05_일본_국회도서관/ndl_779900_1911_shokuinroku_p0081.jpg",
+        "url": "https://drive.google.com/file/d/1wU_d5VtLThuZYdyDF3wGp_BjYesJtER8/view?usp=sharing",
+        "bytes": 1940021
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_779900_1911_shokuinroku_p0082.jpg",
+        "url": "https://drive.google.com/file/d/1QN-W1ogK4sw_bGJrCrqg6e74X3n4PRg3/view?usp=sharing",
+        "bytes": 1752683
+      }
+    ],
+    "supp_jp_naj_1912_law6_special_account": [
+      {
+        "name": "04_일본_공문서/NAJ_A03020922700_191203_law6_special_account.pdf",
+        "url": "https://drive.google.com/file/d/1IuZxZWfr3cPr3u2q1dZiRtsktHz_nw5f/view?usp=sharing",
+        "bytes": 333501
+      }
+    ],
+    "supp_jp_ndl_1910_bunsho_kitei": [
+      {
+        "name": "05_일본_국회도서관/ndl_788072_1910_bunsho_kitei_p0181.jpg",
+        "url": "https://drive.google.com/file/d/1wzzJC5dOb_rhW1J5Eyn515vNxrv65W-u/view?usp=sharing",
+        "bytes": 1646309
+      }
+    ],
+    "supp_jp_jacar_1910_charity_hosp_surgeons": [
+      {
+        "name": "04_일본_공문서/JACAR_C06084998100_191008_charity_hosp_surgeons.pdf",
+        "url": "https://drive.google.com/file/d/1TgxhzPORg0eshU3eqskpPRvmxXPEH2Nd/view?usp=sharing",
+        "bytes": 359876
+      }
+    ],
+    "supp_jp_ndl_1907_tokanfu_shisei_ippan": [
+      {
+        "name": "05_일본_국회도서관/ndl_784479_1907_shisei_ippan_p0087.jpg",
+        "url": "https://drive.google.com/file/d/1D_qna9RXpZrvCNzSiuaClR3rp-8ihd8A/view?usp=sharing",
+        "bytes": 4338889
+      }
+    ],
+    "supp_jp_ndl_1909_kankoku_kyoiku_medschool": [
+      {
+        "name": "05_일본_국회도서관/ndl_1083312_1909_kankoku_kyoiku_p0022.jpg",
+        "url": "https://drive.google.com/file/d/1eouIq5eT5BsRZJlIr6KysOG4E160s2LO/view?usp=sharing",
+        "bytes": 1504560
+      }
+    ],
+    "supp_jp_jstage_1906_pjmj_daehan_design": [
+      {
+        "name": "06_일본_논문/pjmj_M39_405.pdf",
+        "url": "https://drive.google.com/file/d/1olPE09gWkCNjmMwEj7ej7G1OOkp1njzl/view?usp=sharing",
+        "bytes": 124559
+      }
+    ],
+    "supp_jp_jstage_1907_pjmj_daehan_edict": [
+      {
+        "name": "06_일본_논문/pjmj_M40_412.pdf",
+        "url": "https://drive.google.com/file/d/1yjfz2cWREN3WUpGD6zn8Q8dH_oL8a0ZE/view?usp=sharing",
+        "bytes": 104195
+      }
+    ],
+    "supp_jp_jstage_1908_pjmj_daehan_opening": [
+      {
+        "name": "06_일본_논문/pjmj_M41_431.pdf",
+        "url": "https://drive.google.com/file/d/1zX-MRrM5Sip3h55-91XICeqGzXgtPSw_/view?usp=sharing",
+        "bytes": 126104
+      }
+    ],
+    "supp_jp_jstage_1912_yakushi_annual1_donation": [
+      {
+        "name": "06_일본_논문/yakushi_1912_364.pdf",
+        "url": "https://drive.google.com/file/d/1E4IV74-crWKVDI8THw_mdaP4ePIa-yRv/view?usp=sharing",
+        "bytes": 3070644
+      }
+    ],
+    "supp_jp_jstage_2021_cheon_redcross_daehan": [
+      {
+        "name": "06_일본_논문/aakj_258_115.pdf",
+        "url": "https://drive.google.com/file/d/1B7JWlO2V5c6rk9e_sGOLULABuA3shIkr/view?usp=sharing",
+        "bytes": 6467099
+      }
+    ],
+    "supp_jp_jstage_2018_ono_kitanomaru_org": [
+      {
+        "name": "06_일본_논문/kitanomaru_50_93.pdf",
+        "url": "https://drive.google.com/file/d/1HTwU3YK9ZP9yv0Q4Tk34SlmHlJdnll1q/view?usp=sharing",
+        "bytes": 1174000
+      }
+    ],
+    "supp_jisy_ggk_19110329_shokutaku_dismiss": [
+      {
+        "name": "07_관보/ggk_19110329_171_p3.jpg",
+        "url": "https://drive.google.com/file/d/1jQgZYizPmEj3oB0keH575_LkII6zXcjk/view?usp=sharing",
+        "bytes": 220797
+      }
+    ],
+    "supp_jisy_ggk_19121107_jaedong_school_member": [
+      {
+        "name": "07_관보/ggk_19121107_082_p2.jpg",
+        "url": "https://drive.google.com/file/d/1WY0jYXqnz8Ur_BRy4A-mtKWeebLo2ZuJ/view?usp=sharing",
+        "bytes": 266415
+      }
+    ],
+    "supp_jisy_ggk_19140213_uisaeng_license6": [
+      {
+        "name": "07_관보/ggk_19140213_460_p10.jpg",
+        "url": "https://drive.google.com/file/d/1rfIn_PnHb5aXO1r_U0x27Q4Q69zmxADV/view?usp=sharing",
+        "bytes": 225903
+      }
+    ],
+    "supp_jisy_ggk_19350318_license_return_death": [
+      {
+        "name": "07_관보/ggk_19350318_2452_p9.jpg",
+        "url": "https://drive.google.com/file/d/1TUuy92boono5SP9HUxwWCeE8dH7lDRwQ/view?usp=sharing",
+        "bytes": 199304
+      }
+    ],
+    "supp_jisy_chosun_donga_19350203_obituary": [
+      {
+        "name": "08_신문/chosun_19350203_obit.png",
+        "url": "https://drive.google.com/file/d/1l1zjIIEEkTnDwDrrtDrqLwp9MCTMmR4-/view?usp=sharing",
+        "bytes": 717004
+      },
+      {
+        "name": "08_신문/donga_19350203_obit.png",
+        "url": "https://drive.google.com/file/d/1EaFYIpDBzNneYivrdhE_84iMNRVhugNS/view?usp=sharing",
+        "bytes": 739167
+      }
+    ],
+    "supp_krstaff_ndl_1911_choi_gukhyeon_shinshimeikan": [
+      {
+        "name": "05_일본_국회도서관/ndl_994444_p153_choi_gukhyeon.jpg",
+        "url": "https://drive.google.com/file/d/1m2EbZzu9lf9p8JOhE27nWxJfeJcEZ_TI/view?usp=sharing",
+        "bytes": 3891880
+      }
+    ],
+    "supp_krstaff_ndl_1929_isekiroku_leegyuseon_yubyeongpil_parkgyeyang": [
+      {
+        "name": "05_일본_국회도서관/ndl_1050590_p881_lee_gyuseon_park_gyeyang_yu_byeongpil.jpg",
+        "url": "https://drive.google.com/file/d/1RHDxBCFZarpUpQFd8yU0ziaHcY1esM6w/view?usp=sharing",
+        "bytes": 1985942
+      }
+    ],
+    "supp_krstaff_ndl_1911_oh_seonggeun_shinshimeikan": [
+      {
+        "name": "05_일본_국회도서관/ndl_994444_p141_oh_seonggeun.jpg",
+        "url": "https://drive.google.com/file/d/1naK2LW6klz4s8gZ24_PlmvfgPSEhpc5T/view?usp=sharing",
+        "bytes": 3774974
+      }
+    ],
+    "supp_krstaff_ndl_1912_ggc_roster_korean_assistants": [
+      {
+        "name": "05_일본_국회도서관/ndl_779802_p485_ggc_hosp_1912.jpg",
+        "url": "https://drive.google.com/file/d/12sW3bErx6DDAFCJqJmra07GcGmhrF-wK/view?usp=sharing",
+        "bytes": 2778405
+      }
+    ],
+    "supp_krstaff_ndl_1915_ggc_roster_medofficers_assistants": [
+      {
+        "name": "05_일본_국회도서관/ndl_927660_p552_ggc_hosp_1915.jpg",
+        "url": "https://drive.google.com/file/d/1or4AzNe7bZhKJbyYh5OCnvR2RCGhah2W/view?usp=sharing",
+        "bytes": 1722835
+      }
+    ],
+    "p2_shok_ndl_19100829_edict319_ggc_setup": [
+      {
+        "name": "05_일본_국회도서관/ndl_2951509_f14.jpg",
+        "url": "https://drive.google.com/file/d/1rnVNv1_DPSY29Kem4XgCu7YcDe9MWLHJ/view?usp=sharing",
+        "bytes": 2783069
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_2951509_f15.jpg",
+        "url": "https://drive.google.com/file/d/1jMj6k56gkXDr_kERijRmbSFTW3JWFWTq/view?usp=sharing",
+        "bytes": 3254064
+      }
+    ],
+    "p2_shok_ggk_19100907_haikan_notice": [
+      {
+        "name": "07_관보/ggk_19100907_009_p3_haikan.jpg",
+        "url": "https://drive.google.com/file/d/167gouMIqSKY_yzWJ1FpXibwU81lK1eCX/view?usp=sharing",
+        "bytes": 215455
+      }
+    ],
+    "p2_shok_ggk_19100908_fujita_daehan_shokutaku": [
+      {
+        "name": "07_관보/ggk_19100908_010_p2_fujita_shokutaku.jpg",
+        "url": "https://drive.google.com/file/d/17f2DV0xsLd_GjdUdqN0gO-rrSCjVQoS_/view?usp=sharing",
+        "bytes": 191624
+      }
+    ],
+    "p2_shok_ggk_19101014_oldkr_officials_shokutaku": [
+      {
+        "name": "07_관보/ggk_19101014_040_p2_oldkr_shokutaku.jpg",
+        "url": "https://drive.google.com/file/d/1UJRRG7ABtaT3aYSR6tRLP0EjoyQLcTDB/view?usp=sharing",
+        "bytes": 235071
+      }
+    ],
+    "p2_shok_ggk_19101019_matsubayashi_hosp_shokutaku": [
+      {
+        "name": "07_관보/ggk_19101019_043_p2_matsubayashi.jpg",
+        "url": "https://drive.google.com/file/d/17faecHoYiOGtn0SbMpfSSxrOgmjJUrgZ/view?usp=sharing",
+        "bytes": 253834
+      }
+    ],
+    "p2_shok_ggk_19101031_hosp_oct1_panim_roster": [
+      {
+        "name": "07_관보/ggk_19101031_053_p8_hosp_oct1.jpg",
+        "url": "https://drive.google.com/file/d/17ruyL8kiCEed0xzKDGLrHphLjnX2qj9D/view?usp=sharing",
+        "bytes": 128874
+      }
+    ],
+    "p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats": [
+      {
+        "name": "05_일본_국회도서관/ndl_784478_f35.jpg",
+        "url": "https://drive.google.com/file/d/1geyhv8MA3B1kjzI-ePR_H1zGipeIW7zG/view?usp=sharing",
+        "bytes": 2016792
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_784478_f36.jpg",
+        "url": "https://drive.google.com/file/d/1x19CY4BV_jDr7o9ExpvMekPcQzLXE1J9/view?usp=sharing",
+        "bytes": 2986698
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_784478_f37.jpg",
+        "url": "https://drive.google.com/file/d/1N0dstk7WbOzJHjC7IirXghQSJyDBbpsm/view?usp=sharing",
+        "bytes": 2809830
+      }
+    ],
+    "p2_shok_ggk_19110317_kantsucho33_shokutaku_leave": [
+      {
+        "name": "07_관보/ggk_19110317_162_p1_shokutaku_leave.jpg",
+        "url": "https://drive.google.com/file/d/1As7Oe2DkrRJa5WkBMXX5j0dG-M64IAeQ/view?usp=sharing",
+        "bytes": 241236
+      }
+    ],
+    "p2_shok_ggk_19110327_zanmu_shokutaku_10_dismiss": [
+      {
+        "name": "07_관보/ggk_19110327_169_p4_zanmu_dismiss.jpg",
+        "url": "https://drive.google.com/file/d/1fBu0rTLQ_7VJUKkT2zMsvXjrUszWayYS/view?usp=sharing",
+        "bytes": 192815
+      }
+    ],
+    "p2_shok_ggk_19110408_yoshida_hosp_shokutaku_to_clerk": [
+      {
+        "name": "07_관보/ggk_19110408_179_p6_yoshida_shokutaku.jpg",
+        "url": "https://drive.google.com/file/d/17Mx6Dp22rcHHOkAmvQTtHxrq7S3hbqgA/view?usp=sharing",
+        "bytes": 248202
+      }
+    ],
+    "p2_shok_ndl_19110414_kunrei35_shokutaku_teate_rule": [
+      {
+        "name": "05_일본_국회도서관/ndl_2951701_f3.jpg",
+        "url": "https://drive.google.com/file/d/1WPTGR-mH9kuFaAz9EkBluWycxaowpMqz/view?usp=sharing",
+        "bytes": 3284215
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_2951701_f4.jpg",
+        "url": "https://drive.google.com/file/d/11IOrGjw45CEV105jGYwCOYDl06Z8Xacc/view?usp=sharing",
+        "bytes": 3408915
+      }
+    ],
+    "p2_shok_ggk_19110415_zanmu_shokutaku_15_m43end": [
+      {
+        "name": "07_관보/ggk_19110415_185_p4_zanmu_m43end.jpg",
+        "url": "https://drive.google.com/file/d/1TlsxOI2myHyeEds3FsltVsjUlSMK1Z0x/view?usp=sharing",
+        "bytes": 146520
+      }
+    ],
+    "p2_shok_ggk_19110715_pibyeongjun_hosp_shokutaku_28yen": [
+      {
+        "name": "07_관보/ggk_19110715_263_p5_pibyeongjun.jpg",
+        "url": "https://drive.google.com/file/d/1SmjdbXKA8g3tv5bAZ5CPZdSijBRCqy5T/view?usp=sharing",
+        "bytes": 163340
+      }
+    ],
+    "p2_shok_ggk_19110901_kantsucho256_shokutaku_tiers": [
+      {
+        "name": "07_관보/ggk_19110901_304_p3_shokutaku_housing.jpg",
+        "url": "https://drive.google.com/file/d/1Hph_iNO9Ri_lgFrJUC2Xh1Esdk1soqBK/view?usp=sharing",
+        "bytes": 215602
+      }
+    ],
+    "p2_shok_ggk_19141015_kantsucho378_shokutaku_dismiss_pay": [
+      {
+        "name": "07_관보/ggk_19141015_662_p1_shokutaku_teate.jpg",
+        "url": "https://drive.google.com/file/d/1KK7uW3U0KQ81CTSt5SeGm-w8DXqO9Yee/view?usp=sharing",
+        "bytes": 237562
+      }
+    ],
+    "p2_futei_jacar_1899_choi_gyuik_senju": [
+      {
+        "name": "04_일본_공문서/JACAR_C04013618800_1899_choi_gyuik_senju.pdf",
+        "url": "https://drive.google.com/file/d/16-WkIhIRS48PKkR1mXfKi6e0WDbyjusO/view?usp=sharing",
+        "bytes": 485625
+      }
+    ],
+    "p2_futei_donga_19281212_park_jahye_midwife_visit": [
+      {
+        "name": "08_신문/p2_futei_donga_19281212_park_jahye_midwife_visit.txt",
+        "url": "https://drive.google.com/file/d/1dCOrX6I-h5i7kWsWXdqzMtgbVKk0hXWR/view?usp=sharing",
+        "bytes": 4524
+      }
+    ],
+    "p2_futei_jacar_1920_bominhoe_korean_med_doctors": [
+      {
+        "name": "04_일본_공문서/JACAR_B03041643900_1920_bominhoe_korean_med_doctors.pdf",
+        "url": "https://drive.google.com/file/d/1Sxtd5nQQsvmXghhsQVuRVEZCJs0-bnlS/view?usp=sharing",
+        "bytes": 4267381
+      }
+    ],
+    "p2_futei_jacar_1923_na_yeonghwan_manchuria_doctors": [
+      {
+        "name": "04_일본_공문서/JACAR_B03041644000_1922_pi_huitae_bominhoe.pdf",
+        "url": "https://drive.google.com/file/d/1QEQ_W70gSri-uPECVcscyJvfHozACp8q/view?usp=sharing",
+        "bytes": 2396372
+      },
+      {
+        "name": "04_일본_공문서/JACAR_B03041644200_1923_na_yeonghwan_manchuria_doctors.pdf",
+        "url": "https://drive.google.com/file/d/1glhK1514j53xwHBd8635ix6TU0QRYVkL/view?usp=sharing",
+        "bytes": 618825
+      }
+    ],
+    "p2_futei_jacar_1919_1921_futei_korean_doctors": [
+      {
+        "name": "04_일본_공문서/JACAR_C06031088400_1921_hamheung_samseong_hosp_futei.pdf",
+        "url": "https://drive.google.com/file/d/1-Q36-KXFX4mQcPLspOfL9y9g57G4bPY1/view?usp=sharing",
+        "bytes": 1730157
+      },
+      {
+        "name": "04_일본_공문서/JACAR_C06031116600_1919_army_doctor_counterfeit_futei.pdf",
+        "url": "https://drive.google.com/file/d/1Sov7H1toeOQppvmZfiKqlV-ifkwbS3v1/view?usp=sharing",
+        "bytes": 524174
+      }
+    ],
+    "p2_biz_ggk_19110531_35graduates_licenses": [
+      {
+        "name": "07_관보/gb_19110531_0224_p03.png",
+        "url": "https://drive.google.com/file/d/1KxWjBkYvev5NEvE-GRaH8k2xGbySVdOM/view?usp=sharing",
+        "bytes": 163197
+      }
+    ],
+    "p2_biz_ggk_19110810_pibyeongjun_yusehwan_registry": [
+      {
+        "name": "07_관보/gb_19110810_0285_p02.png",
+        "url": "https://drive.google.com/file/d/1HcUHsc8saxqAIgtExl4KQLikBKiQtu1y/view?usp=sharing",
+        "bytes": 129279
+      }
+    ],
+    "p2_biz_ggk_19150611_pibyeongjun_parkgyeyang_open": [
+      {
+        "name": "07_관보/gb_19150611_0856_p10.png",
+        "url": "https://drive.google.com/file/d/1msjvxnt8oAH0-5OXGaUS-kY7Nu3sJ5s8/view?usp=sharing",
+        "bytes": 216345
+      }
+    ],
+    "p2_biz_ggk_19170314_yusehwan_license_return": [
+      {
+        "name": "07_관보/gb_19170314_1381_p11.png",
+        "url": "https://drive.google.com/file/d/1LtuocOu3P1wQNGIWqXRuMX8ZU2FuTZu6/view?usp=sharing",
+        "bytes": 212777
+      }
+    ],
+    "p2_biz_ggk_19190414_choigukhyeon_license_return": [
+      {
+        "name": "07_관보/gb_19190414_2001_p16.png",
+        "url": "https://drive.google.com/file/d/12TO4oGfiwN9NPDqP1rd8ZhSnLma_OEtl/view?usp=sharing",
+        "bytes": 258832
+      }
+    ],
+    "p2_biz_ggk_19200216_tongyang_dyeing_founding": [
+      {
+        "name": "07_관보/gb_19200216_2251_p13.png",
+        "url": "https://drive.google.com/file/d/1hP0DXjZzu4_opXIWCXMLzKneprgD_jNk/view?usp=sharing",
+        "bytes": 335440
+      }
+    ],
+    "p2_biz_ggk_19210115_pibyeongjun_license_return": [
+      {
+        "name": "07_관보/gb_19210115_2526_p14.png",
+        "url": "https://drive.google.com/file/d/1VQYAGYEg_1eSspcGG616IIjOmnNXN2vf/view?usp=sharing",
+        "bytes": 285405
+      }
+    ],
+    "p2_biz_ggk_19230430_tongyang_dyeing_board_change": [
+      {
+        "name": "07_관보/gb_19230430_3213_p17.png",
+        "url": "https://drive.google.com/file/d/1bUPSGUI8EZ1LY-YhkHNUSWspkbp1UCPi/view?usp=sharing",
+        "bytes": 438841
+      }
+    ],
+    "p2_biz_ggk_19280202_yubyeongpil_death_notice": [
+      {
+        "name": "07_관보/gb_19280202_0326_p02.png",
+        "url": "https://drive.google.com/file/d/1gEqJOEvLp07p7Tn2d1GP5L_D4bHGKB7t/view?usp=sharing",
+        "bytes": 272661
+      }
+    ],
+    "p2_biz_ggk_19280509_yubyeongpil_license_return": [
+      {
+        "name": "07_관보/gb_19280509_0406_p06.png",
+        "url": "https://drive.google.com/file/d/1ZQtTZSLu-L8VDvpqiQIinNzfC2v_RHhq/view?usp=sharing",
+        "bytes": 229819
+      }
+    ],
+    "p2_biz_ggk_19290615_leegyuseon_license_return": [
+      {
+        "name": "07_관보/gb_19290615_0735_p07.png",
+        "url": "https://drive.google.com/file/d/14sCUT2rgvlb3qkhfIGpBaBm_h_wanaYQ/view?usp=sharing",
+        "bytes": 267723
+      }
+    ],
+    "p2_biz_ggk_19320205_kimyongchae_license_return": [
+      {
+        "name": "07_관보/gb_19320205_1522_p02.png",
+        "url": "https://drive.google.com/file/d/1t00tu7IjPMyvGerYEZg-8s_B7z9l1fJa/view?usp=sharing",
+        "bytes": 158575
+      }
+    ],
+    "p2_biz_ggk_19360525_naseongyeon_suspension": [
+      {
+        "name": "07_관보/gb_19360525_2807_p13.png",
+        "url": "https://drive.google.com/file/d/10jysDcxSmU2436r1c2CxxYpnBm7TOZ-Y/view?usp=sharing",
+        "bytes": 268317
+      }
+    ],
+    "p2_biz_ggk_19390708_jeongyunhae_license_return": [
+      {
+        "name": "07_관보/gb_19390708_3739_p07.png",
+        "url": "https://drive.google.com/file/d/19pQD9j7c3aq_Hhyp4ExBsCa0Mn9mzo_x/view?usp=sharing",
+        "bytes": 254974
+      }
+    ],
+    "p2_biz_ggk_19420220_parkgyeyang_baehwa_board": [
+      {
+        "name": "07_관보/gb_19420220_4518_p06.png",
+        "url": "https://drive.google.com/file/d/1NMskD6xJHBJqO2co4tyBpzZf5PwqjL0k/view?usp=sharing",
+        "bytes": 419055
+      }
+    ],
+    "p2_biz_ndl_1921_yakuinroku_tongyang_choigyuik": [
+      {
+        "name": "05_일본_국회도서관/ndl_936470_p0918_yakuinroku1921_tongyang.jpg",
+        "url": "https://drive.google.com/file/d/1rdU4DLyBsy724hapmZiJud-hJqyVV1hL/view?usp=sharing",
+        "bytes": 2070869
+      }
+    ],
+    "p2_biz_ndl_1921_chosen_kaishacho_tongyang": [
+      {
+        "name": "05_일본_국회도서관/ndl_959807_p0017_chosen_kaishacho1921_tongyang.jpg",
+        "url": "https://drive.google.com/file/d/1AbrQfs3PSJE0xG1pRmYrE_i-q2XwbLi-/view?usp=sharing",
+        "bytes": 1453485
+      }
+    ],
+    "p2_biz_ndl_1921_tokusanhin_choigyuik_textile": [
+      {
+        "name": "05_일본_국회도서관/ndl_961862_p0082_tokusanhin1921_choi_gyuik.jpg",
+        "url": "https://drive.google.com/file/d/1AC57MYKCR-SpXCSCeefACWOlSTykR9c7/view?usp=sharing",
+        "bytes": 1136545
+      }
+    ],
+    "p2_biz_ndl_1931_chosen_kaishahyo_tongyang": [
+      {
+        "name": "05_일본_국회도서관/ndl_1138559_p0054_kaishahyo1931_tongyang.jpg",
+        "url": "https://drive.google.com/file/d/1amzOqYsBMEadxkPSDyM-1PzPHDScLtz2/view?usp=sharing",
+        "bytes": 2958995
+      }
+    ],
+    "p2_biz_ndl_1934_chosen_kojomeibo_tongyang": [
+      {
+        "name": "05_일본_국회도서관/ndl_1906228_p0011_kojomeibo1934_tongyang.jpg",
+        "url": "https://drive.google.com/file/d/1oUDcqFKrL5xgU4-19nqlp1l9_G4IUKib/view?usp=sharing",
+        "bytes": 3240578
+      }
+    ],
+    "p2_biz_ndl_1925_isekiroku_kwonyeongjik": [
+      {
+        "name": "05_일본_국회도서관/ndl_935301_p1198_iseki1925_kwon_yeongjik.jpg",
+        "url": "https://drive.google.com/file/d/1GgHGBNq8OoJUOZT24Hlat550511TKJPL/view?usp=sharing",
+        "bytes": 1859371
+      }
+    ],
+    "p2_biz_ndl_1929_isekiroku_kimgyochang": [
+      {
+        "name": "05_일본_국회도서관/ndl_1050590_p0891_iseki1929_kim_gyochang.jpg",
+        "url": "https://drive.google.com/file/d/1VAsHH8-oCWPv-DfrfuoOhRuRNk_wMJKn/view?usp=sharing",
+        "bytes": 1878579
+      }
+    ],
+    "p2_biz_ndl_1936_isekiroku_parkgyeyang": [
+      {
+        "name": "05_일본_국회도서관/ndl_1048198_p1072_iseki1936_park_gyeyang.jpg",
+        "url": "https://drive.google.com/file/d/1LXw3R14a35Ry2q3XJkbi-o2tJhMBo1Jo/view?usp=sharing",
+        "bytes": 2077775
+      }
+    ],
+    "p2_biz_ndl_1936_isekiroku_naseongyeon": [
+      {
+        "name": "05_일본_국회도서관/ndl_1048198_p1073_iseki1936_na_seongyeon.jpg",
+        "url": "https://drive.google.com/file/d/1YdqtdP62rgZwSq-2dZ7zc9aQ9J2-B2f2/view?usp=sharing",
+        "bytes": 2057647
+      }
+    ],
+    "p2_biz_ndl_1936_isekiroku_leegyuchan_jeongyunhae": [
+      {
+        "name": "05_일본_국회도서관/ndl_1048198_p1088_iseki1936_jeong_yunhae.jpg",
+        "url": "https://drive.google.com/file/d/1jC2tj25HMnxqHxNOLOcaOY9YHArsr1qJ/view?usp=sharing",
+        "bytes": 2070123
+      }
+    ],
+    "p2_biz_naver_19220905_tongyang_training_choigyuik": [
+      {
+        "name": "08_신문/p2_biz_naver_19220905_tongyang_training_choigyuik.txt",
+        "url": "https://drive.google.com/file/d/1iz8LWTJXyJlOs619XyFWCJ205igYb_QB/view?usp=sharing",
+        "bytes": 633
+      }
+    ],
+    "p2_biz_naver_19230421_tongyang_capital_reduction": [
+      {
+        "name": "08_신문/p2_biz_naver_19230421_tongyang_capital_reduction.txt",
+        "url": "https://drive.google.com/file/d/1dFnJgBSo2POnaU47Jutfygch0tEGc1Pp/view?usp=sharing",
+        "bytes": 892
+      }
+    ],
+    "p2_biz_naver_19240402_yubyeongpil_provincial_council": [
+      {
+        "name": "08_신문/p2_biz_naver_19240402_yubyeongpil_provincial_council.txt",
+        "url": "https://drive.google.com/file/d/1sHb605TJvX7vzCZsnPu--giep5WTWUF2/view?usp=sharing",
+        "bytes": 1263
+      }
+    ],
+    "p2_biz_naver_19241130_leegyuseon_cheongjindong": [
+      {
+        "name": "08_신문/p2_biz_naver_19241130_leegyuseon_cheongjindong.txt",
+        "url": "https://drive.google.com/file/d/1WKbB0HpLqG94nRYRII4VPl3Xis8OA8Ud/view?usp=sharing",
+        "bytes": 940
+      }
+    ],
+    "p2_biz_naver_19260326_leeminchang_itinerant_clinic": [
+      {
+        "name": "08_신문/p2_biz_naver_19260326_leeminchang_itinerant_clinic.txt",
+        "url": "https://drive.google.com/file/d/1IRRPLcoSGZz5PU-LRlfbwlIyhwDLVmp-/view?usp=sharing",
+        "bytes": 935
+      }
+    ],
+    "p2_biz_naver_19260728_parkgyeyang_hanyang_charity": [
+      {
+        "name": "08_신문/p2_biz_naver_19260728_parkgyeyang_hanyang_charity.txt",
+        "url": "https://drive.google.com/file/d/1ozRnUaDeglj-Zun5emBvXKzxwkdPyjtF/view?usp=sharing",
+        "bytes": 645
+      }
+    ],
+    "p2_biz_naver_19280118_yubyeongpil_obituary": [
+      {
+        "name": "08_신문/p2_biz_naver_19280118_yubyeongpil_obituary.txt",
+        "url": "https://drive.google.com/file/d/1iuOAp4qRXXUyuhOV7BP2qk7NAtH-s8qS/view?usp=sharing",
+        "bytes": 437
+      }
+    ],
+    "p2_biz_naver_19400529_naseongyeon_unlicensed_case": [
+      {
+        "name": "08_신문/p2_biz_naver_19400529_naseongyeon_unlicensed_case.txt",
+        "url": "https://drive.google.com/file/d/1VA5AJg48h-SfvWqKcUqKGPXExE6643c4/view?usp=sharing",
+        "bytes": 1763
+      }
+    ],
+    "p2_soc_ggk_19140225_kang_daesik_resign": [
+      {
+        "name": "07_관보/kang_19140225_GB_19140225_BA0470_p04.gif",
+        "url": "https://drive.google.com/file/d/1C9AcSfA5nnYn3fVH0ApxpKY08DCB3IpI/view?usp=sharing",
+        "bytes": 187085
+      }
+    ],
+    "p2_soc_chosun_19260812_kang_daesik_osan_gongui": [
+      {
+        "name": "08_신문/p2_soc_chosun_19260812_kang_daesik_osan_gongui.txt",
+        "url": "https://drive.google.com/file/d/1tNrugYUpLLQDgxDfB-m7RsIK73XDUcZR/view?usp=sharing",
+        "bytes": 886
+      }
+    ],
+    "p2_soc_chosun_19400224_kang_daesik_myeonjang": [
+      {
+        "name": "08_신문/p2_soc_chosun_19400224_kang_daesik_myeonjang.txt",
+        "url": "https://drive.google.com/file/d/1vQAFhjAWpFyoKZOXHvLyVlOJ105BlykX/view?usp=sharing",
+        "bytes": 1761
+      }
+    ],
+    "p2_soc_ggk_19110816_lee_eunjeup_clerk": [
+      {
+        "name": "07_관보/lee_eunjeup_19110816_GB_19110816_AA0290_p01.gif",
+        "url": "https://drive.google.com/file/d/1qvj2BbvjeFR-AThVj2mwEH8jkkvepQd3/view?usp=sharing",
+        "bytes": 242121
+      }
+    ],
+    "p2_soc_ggk_19220911_lee_eunjeup_gunsu": [
+      {
+        "name": "05_일본_국회도서관/ndl_986605_R0182.jpg",
+        "url": "https://drive.google.com/file/d/1wjpH9a35vLzN65qkvLjDAPxMQAb_hYYa/view?usp=sharing",
+        "bytes": 2738641
+      },
+      {
+        "name": "07_관보/lee_eunjeup_19220911_GB_19220911_BA3025_p01.gif",
+        "url": "https://drive.google.com/file/d/1_5KEYo8-EXpIf7ssv8Mhohoz4zY6t8of/view?usp=sharing",
+        "bytes": 257876
+      },
+      {
+        "name": "07_관보/lee_eunjeup_19280117_GB_19280117_CA0312_p02.gif",
+        "url": "https://drive.google.com/file/d/1Fw2hqLKxtPqbU7Q9hCXYe0Z90WOkebPU/view?usp=sharing",
+        "bytes": 215489
+      }
+    ],
+    "p2_soc_ggk_19111212_lee_eungwon_homonym_split": [
+      {
+        "name": "07_관보/lee_eungwon_19111212_GB_19111212_AA0388_p02.gif",
+        "url": "https://drive.google.com/file/d/11v9wYhOQ9bM7zFRnjNcyVpU1dX3RCcdj/view?usp=sharing",
+        "bytes": 228084
+      }
+    ],
+    "p2_soc_ndl_1917_yuntaeha_grade6_tenure": [
+      {
+        "name": "05_일본_국회도서관/ndl_927662_R0570.jpg",
+        "url": "https://drive.google.com/file/d/1HSA6_w7UIMEDtp4xYJmC802RCQ0VYueT/view?usp=sharing",
+        "bytes": 1728262
+      }
+    ],
+    "p2_soc_donga_19240901_kim_yongchae_hygiene_column": [
+      {
+        "name": "08_신문/p2_soc_donga_19240901_kim_yongchae_hygiene_column.txt",
+        "url": "https://drive.google.com/file/d/1jLzkMKEZvSAyU_DcXuBKku3aKmayVveh/view?usp=sharing",
+        "bytes": 1944
+      }
+    ],
+    "p2_soc_donga_19270327_yeongheung_kim_yongchae_hanseong": [
+      {
+        "name": "08_신문/p2_soc_donga_19270327_yeongheung_kim_yongchae_hanseong.txt",
+        "url": "https://drive.google.com/file/d/10Ktv7vF8kaBlma4nrrApSK1TSrV7c5-n/view?usp=sharing",
+        "bytes": 2594
+      }
+    ],
+    "p2_soc_donga_19320115_kim_yongchae_obituary": [
+      {
+        "name": "08_신문/p2_soc_donga_19320115_kim_yongchae_obituary.txt",
+        "url": "https://drive.google.com/file/d/17_bcOapTnUephU84fP67A2lZjJa4evky/view?usp=sharing",
+        "bytes": 999
+      }
+    ],
+    "p2_soc_ndl_1925_okayama_ji_seongyun_kang_wonyeong": [
+      {
+        "name": "05_일본_국회도서관/ndl_940616_R0072.jpg",
+        "url": "https://drive.google.com/file/d/1U_2hI1FA63MIMO0ig1fzhssB-ydLdkjR/view?usp=sharing",
+        "bytes": 1225928
+      }
+    ],
+    "p2_soc_donga_19221102_kang_wonyeong_hanseong_manchuria_obit": [
+      {
+        "name": "08_신문/p2_soc_donga_19221102_kang_wonyeong_hanseong_manchuria_obit.txt",
+        "url": "https://drive.google.com/file/d/1PFCxm6oOOsdrO9UB5zpaxN_P3tX3szlM/view?usp=sharing",
+        "bytes": 655
+      }
+    ],
+    "p2_soc_donga_19300201_ji_seongyun_icheon_career": [
+      {
+        "name": "08_신문/p2_soc_donga_19300201_ji_seongyun_icheon_career.txt",
+        "url": "https://drive.google.com/file/d/15Ydn8ED4QLY9t_-XA0oK3mu54OXf40cy/view?usp=sharing",
+        "bytes": 1279
+      }
+    ],
+    "p2_soc_chosun_19260404_oh_ilsang_mukden_circle": [
+      {
+        "name": "08_신문/p2_soc_chosun_19260404_oh_ilsang_mukden_circle.txt",
+        "url": "https://drive.google.com/file/d/1uJjfTtKuChm3EEwggpFsC7UpTjCcG24Y/view?usp=sharing",
+        "bytes": 1325
+      }
+    ],
+    "p2_soc_donga_19250424_cho_dongwon_miwon_yeoju": [
+      {
+        "name": "08_신문/p2_soc_donga_19250424_cho_dongwon_miwon_yeoju.txt",
+        "url": "https://drive.google.com/file/d/1i9VnESZvVvEM9sRy4LKXvk6GD2M9l6Kh/view?usp=sharing",
+        "bytes": 1284
+      }
+    ],
+    "p2_soc_jungoe_19261203_sim_hoseop_phd_radio_column": [
+      {
+        "name": "08_신문/p2_soc_jungoe_19261203_sim_hoseop_phd_radio_column.txt",
+        "url": "https://drive.google.com/file/d/1cASI4576i5o0pwAw9XHpEW3uaGLAzoJF/view?usp=sharing",
+        "bytes": 4488
+      }
+    ],
+    "p2_soc_donga_19460712_sim_hoseop_postliberation_education": [
+      {
+        "name": "08_신문/p2_soc_donga_19460712_sim_hoseop_postliberation_education.txt",
+        "url": "https://drive.google.com/file/d/1FaeWblE89ZNsSzA90HcvWLx0naLWncos/view?usp=sharing",
+        "bytes": 1956
+      }
+    ],
+    "p2_soc_chosun_19250526_han_jeonghye_pyeongwon_nursery": [
+      {
+        "name": "08_신문/p2_soc_chosun_19250526_han_jeonghye_pyeongwon_nursery.txt",
+        "url": "https://drive.google.com/file/d/1yz_KuzqYynWoZVTboftQtwE9PXvidnme/view?usp=sharing",
+        "bytes": 887
+      }
+    ],
+    "p2_soc_donga_19210527_night_hygiene_campaign": [
+      {
+        "name": "08_신문/p2_soc_donga_19210527_night_hygiene_campaign.txt",
+        "url": "https://drive.google.com/file/d/1wVTJ28D4bcb04mUYHBaa5ToapF42-r9I/view?usp=sharing",
+        "bytes": 1314
+      }
+    ],
+    "p2_soc_donga_19210615_kubo_strike_alumni_mediation": [
+      {
+        "name": "08_신문/p2_soc_donga_19210615_kubo_strike_alumni_mediation.txt",
+        "url": "https://drive.google.com/file/d/193nll8vFWFpLXLUTfitZ4SH5b_Vn_IXn/view?usp=sharing",
+        "bytes": 3299
+      }
+    ],
+    "p2_soc_donga_19211121_hanseong_yu_park_officers": [
+      {
+        "name": "08_신문/p2_soc_donga_19211121_hanseong_yu_park_officers.txt",
+        "url": "https://drive.google.com/file/d/1dUH-n_WuYKi7oL-83ssxEPzcyoqcJG_B/view?usp=sharing",
+        "bytes": 611
+      }
+    ],
+    "p2_soc_donga_19240709_summer_free_clinic_ggc": [
+      {
+        "name": "08_신문/p2_soc_donga_19240709_summer_free_clinic_ggc.txt",
+        "url": "https://drive.google.com/file/d/1X0nA-Utiv-lDWGOwqVOogCB7WX6-9hlS/view?usp=sharing",
+        "bytes": 2531
+      }
+    ],
+    "p2_soc_chosun_19330223_hanseong_free_vaccination": [
+      {
+        "name": "08_신문/p2_soc_chosun_19330223_hanseong_free_vaccination.txt",
+        "url": "https://drive.google.com/file/d/14Z8V-R9G-XQofgCgvwxvSF2pyWmto4zx/view?usp=sharing",
+        "bytes": 1417
+      }
+    ],
+    "p2_soc_chosun_19351004_choseon_med_assoc_officers": [
+      {
+        "name": "08_신문/p2_soc_chosun_19351004_choseon_med_assoc_officers.txt",
+        "url": "https://drive.google.com/file/d/16MCjs7IsBtC59CWc0l5gG4Xg9jgix2Sm/view?usp=sharing",
+        "bytes": 865
+      }
+    ],
+    "p2_soc_chosun_19240403_yu_byeongpil_school_provincial_council": [
+      {
+        "name": "08_신문/p2_soc_chosun_19240403_yu_byeongpil_school_provincial_council.txt",
+        "url": "https://drive.google.com/file/d/16CV4wFXkQGg-OeWhI2NC9AnHUV2wKa60/view?usp=sharing",
+        "bytes": 5475
+      }
+    ],
+    "p3_jwm_19100903_ume_death": [
+      {
+        "name": "03_영국·미국_자료/jwm_19100903_p289_n296.jpg",
+        "url": "https://drive.google.com/file/d/1N68mu_Wza8b28VlbhnZaEn-hBPex8hgI/view?usp=sharing",
+        "bytes": 2904843
+      },
+      {
+        "name": "03_영국·미국_자료/jwm_19100903_p298_n305.jpg",
+        "url": "https://drive.google.com/file/d/1Jk63Tf1aV21bdZabLxFd0HUKgYX4Q5Mt/view?usp=sharing",
+        "bytes": 3062642
+      }
+    ],
+    "p3_hs_19091110_casati_sick": [
+      {
+        "name": "08_신문/황성신문_19091110_2면.jpg",
+        "url": "https://drive.google.com/file/d/1K6jTqpjUDl3MSiv4rkKeDG7mOlqxTHz1/view?usp=sharing",
+        "bytes": 1359393
+      }
+    ],
+    "p3_dm_19091127_casati_hospitalized": [
+      {
+        "name": "08_신문/대한매일신보_19091127_2면.jpg",
+        "url": "https://drive.google.com/file/d/1vose2OtN8-4LVms_8KDn7DtZZWYyk7yG/view?usp=sharing",
+        "bytes": 488024
+      }
+    ],
+    "p3_hs_19091212_casati_death": [
+      {
+        "name": "08_신문/황성신문_19091212_2면.jpg",
+        "url": "https://drive.google.com/file/d/1IeWbjKnxDnrBjx54CnYV0wYSSbcWnoIy/view?usp=sharing",
+        "bytes": 1354336
+      }
+    ],
+    "p3_dm_19091212_casati_death": [
+      {
+        "name": "08_신문/대한매일신보_19091212_2면.jpg",
+        "url": "https://drive.google.com/file/d/1awX155DSMaMCzwhORf5AvotnCOuDqaCr/view?usp=sharing",
+        "bytes": 453699
+      }
+    ],
+    "p3_hs_19091214_casati_funeral": [
+      {
+        "name": "08_신문/대한매일신보_19091214_2면.jpg",
+        "url": "https://drive.google.com/file/d/1dhKpxAWrnTWirWUi68iaFuiQ-6pwyryD/view?usp=sharing",
+        "bytes": 417952
+      },
+      {
+        "name": "08_신문/황성신문_19091214_3면.jpg",
+        "url": "https://drive.google.com/file/d/1W0WBosbbFl_rmHMphxpDfL-SKoD01R3v/view?usp=sharing",
+        "bytes": 1362511
+      }
+    ],
+    "p3_neff_2018_casati_korea": [
+      {
+        "name": "12_카사티_논문·명단/neff_2018_luigi_casati.pdf",
+        "url": "https://drive.google.com/file/d/1D5RKE56EX4mE4ocQ6YEDxdaUMxvJ0-ZH/view?usp=sharing",
+        "bytes": 2278835
+      }
+    ],
+    "p3_caroli_2018_casati_japan": [
+      {
+        "name": "12_카사티_논문·명단/caroli_2018_regia_scuola_giappone.pdf",
+        "url": "https://drive.google.com/file/d/1Bhu_kY_yco4raa_cHazPel_EjndRJO98/view?usp=sharing",
+        "bytes": 605370
+      }
+    ],
+    "p3_dm_19100112_casati_daughter_wedding": [
+      {
+        "name": "08_신문/대한매일신보_19100112_2면.jpg",
+        "url": "https://drive.google.com/file/d/1SMAjxZ-1lW10zHS1XWzjJCHJsxHYy9jj/view?usp=sharing",
+        "bytes": 470062
+      }
+    ],
+    "p3_hs_19100514_myeongdong_french_church": [
+      {
+        "name": "08_신문/황성신문_19100514_2면.jpg",
+        "url": "https://drive.google.com/file/d/1j5FoEDkTHEM7rq6C6cufsZJ2OtcAbLHU/view?usp=sharing",
+        "bytes": 1574404
+      }
+    ],
+    "p3_kr_190210_italian_consul_funeral": [
+      {
+        "name": "03_영국·미국_자료/korea_review_190210_p459_n474.jpg",
+        "url": "https://drive.google.com/file/d/1hN18dSiR_-gDNGIV6_t6L7Wwi_lv5kJC/view?usp=sharing",
+        "bytes": 104136
+      },
+      {
+        "name": "03_영국·미국_자료/korea_review_190210_p460_n475.jpg",
+        "url": "https://drive.google.com/file/d/1Qs07gOmjWQoA1PT_lZabbqK8Te6joVP8/view?usp=sharing",
+        "bytes": 111407
+      }
+    ],
+    "p3_directory_1906_rondon": [
+      {
+        "name": "03_영국·미국_자료/directory_chronicle_1906_p582_n676.jpg",
+        "url": "https://drive.google.com/file/d/1epRTHc8Jag-9Tbnin3Zsy2xCdlYqlNIA/view?usp=sharing",
+        "bytes": 1616602
+      },
+      {
+        "name": "03_영국·미국_자료/directory_chronicle_1906_p586_n680.jpg",
+        "url": "https://drive.google.com/file/d/1sSmUi3nFIe03c2XoXmrdVhrPQ7qNGPRX/view?usp=sharing",
+        "bytes": 2154551
+      }
+    ],
+    "p3_yanghwajin_burial_list_2024": [
+      {
+        "name": "12_카사티_논문·명단/양화진_묘원_내_안장자_20240827.pdf",
+        "url": "https://drive.google.com/file/d/1Hy8VO2JXKmTNGLqaKK2eyurZAUkd60ST/view?usp=sharing",
+        "bytes": 7448878
+      }
+    ],
+    "p3_bmc_190912_casati_funeral": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_bmc_1909_emilia_joseph_rondon": [
+      {
+        "name": "10_서울_선교회보/1908_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1PC50qqXsgPqCDXU9j6v6-wWBnP4hJulB/view?usp=sharing",
+        "bytes": 60593968
+      },
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_tg_19080810_ito_orders_hospital": [
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0260.txt",
+        "url": "https://drive.google.com/file/d/1Wsy4p6jszkh-UAl6WjuDOSOSZt9W6Szq/view?usp=sharing",
+        "bytes": 1691
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0270.txt",
+        "url": "https://drive.google.com/file/d/19LLoUM7vj1Snrcgilg39DSBybS00Higp/view?usp=sharing",
+        "bytes": 1884
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0280.txt",
+        "url": "https://drive.google.com/file/d/1R-6jJNtAeitfsXjyipcnuNlvVO6R41e5/view?usp=sharing",
+        "bytes": 2090
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0290.txt",
+        "url": "https://drive.google.com/file/d/1k1pDsFYdXu8vDwNyepgjt0ZuW_NyAEsj/view?usp=sharing",
+        "bytes": 663
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0300.txt",
+        "url": "https://drive.google.com/file/d/1Jthe8S5883O3SM1G1-KdaENaPy-jnbOw/view?usp=sharing",
+        "bytes": 1224
+      }
+    ],
+    "p3_tg_19080811_yang_released_by_mistake": [
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0380.txt",
+        "url": "https://drive.google.com/file/d/1WirW10eaI4vYL6EBebXfCwvlnxHPt4mt/view?usp=sharing",
+        "bytes": 1500
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_098r_0060_0340.txt",
+        "url": "https://drive.google.com/file/d/1Lsl3QPy2B0PjQN8XImM07cpXkWG2GsJK/view?usp=sharing",
+        "bytes": 2031
+      }
+    ],
+    "p3_tg_190808_britain_japan_yang": [
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0340.txt",
+        "url": "https://drive.google.com/file/d/1YG4eSHludEKAAjigLQgvya5A26W_JINk/view?usp=sharing",
+        "bytes": 1482
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0480.txt",
+        "url": "https://drive.google.com/file/d/1s2cgF36gi-jwL17PdCpCYQ6MSnQdjou-/view?usp=sharing",
+        "bytes": 2539
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0500.txt",
+        "url": "https://drive.google.com/file/d/1GNVSpZ-BNbvy_kN2Cw6UwCb7-zvTTC_-/view?usp=sharing",
+        "bytes": 3138
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0520.txt",
+        "url": "https://drive.google.com/file/d/1CHmO8b3aRGSTQAMObN5PYxGcs6tATCBi/view?usp=sharing",
+        "bytes": 1167
+      }
+    ],
+    "p3_tg_19080821_yang_admitted": [
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0600.txt",
+        "url": "https://drive.google.com/file/d/1dOQyCyGGwkMsSw8V-79y6vKltY7TUair/view?usp=sharing",
+        "bytes": 1517
+      },
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_095r_0090_0710.txt",
+        "url": "https://drive.google.com/file/d/1Ad-Al071GaGERw09GBkF_d3rh5Bu9ax2/view?usp=sharing",
+        "bytes": 1552
+      }
+    ],
+    "p3_hs_19080814_yang_released": [
+      {
+        "name": "08_신문/황성신문_19080814_2면.jpg",
+        "url": "https://drive.google.com/file/d/1dD6pTUkluNpZwi5PcPcFZY7TdQLwp-LL/view?usp=sharing",
+        "bytes": 1256011
+      }
+    ],
+    "p3_dmh_19080822_yang_company_account": [
+      {
+        "name": "08_신문/대한매일신보_한글판_19080822_1면.jpg",
+        "url": "https://drive.google.com/file/d/1rdKd8E6yFixORXjRkU79ztVAuc49cEZy/view?usp=sharing",
+        "bytes": 3932108
+      }
+    ],
+    "p3_hs_19080822_yang_transfer": [
+      {
+        "name": "08_신문/황성신문_19080822_2면.jpg",
+        "url": "https://drive.google.com/file/d/1HAbVqkLXG7ZvtxTJVVJs04XBmwyfztic/view?usp=sharing",
+        "bytes": 1182312
+      }
+    ],
+    "p3_cs_19080826_yang_diagnosis": [
+      {
+        "name": "08_신문/조선신보_19080826_2면.png",
+        "url": "https://drive.google.com/file/d/1H2tJLh_TbQYHQXtnl3OQdlOMfaoX4b2s/view?usp=sharing",
+        "bytes": 986131
+      }
+    ],
+    "p3_nch_19080905_sato_examines_yang": [
+      {
+        "name": "03_영국·미국_자료/northchinaherald_19080905_n9.png",
+        "url": "https://drive.google.com/file/d/1qmLBwkcI3Euafbb4tieunzx9QSHmETok/view?usp=sharing",
+        "bytes": 2001312
+      }
+    ],
+    "p3_jt_19080816_british_flag": [
+      {
+        "name": "03_영국·미국_자료/japantimes_19080816_n2.jpg",
+        "url": "https://drive.google.com/file/d/1_MtMbs1GmsxBnaGo0_ResfjhqtZYVN1-/view?usp=sharing",
+        "bytes": 6022978
+      }
+    ],
+    "p3_dm_19080930_yang_acquitted": [
+      {
+        "name": "08_신문/대한매일신보_19080930_2면.jpg",
+        "url": "https://drive.google.com/file/d/1jBLEQsFgwrUjFQEYuDYUNL_duXj8y63A/view?usp=sharing",
+        "bytes": 3204523
+      }
+    ],
+    "p3_gonghun_yang_gitak": [
+      {
+        "name": "11_통감부문서·실록·사전/독립유공자공훈록_양기탁.txt",
+        "url": "https://drive.google.com/file/d/1uA3STN2E4y9XRmk6mh7G5TLRkFj9cTmR/view?usp=sharing",
+        "bytes": 13934
+      }
+    ],
+    "p3_mhs_19090615_sone_appointed": [
+      {
+        "name": "05_일본_국회도서관/ndl_1920445_078.jpg",
+        "url": "https://drive.google.com/file/d/18iCk1qg4NixghzOt1Bpf6BCvLNFIXTJS/view?usp=sharing",
+        "bytes": 3315937
+      }
+    ],
+    "p3_cs_19090721_sone_nephritis": [
+      {
+        "name": "08_신문/조선신문_19090721_2면.png",
+        "url": "https://drive.google.com/file/d/16hNOa3mJBKasQkLFhX4AgiA5Mex66wtS/view?usp=sharing",
+        "bytes": 972192
+      }
+    ],
+    "p3_jt_19090724_kikuchi_statement": [
+      {
+        "name": "03_영국·미국_자료/japantimes_19090724_n1.jpg",
+        "url": "https://drive.google.com/file/d/1gldR_gaG6KyimOI1T7VYkbDWE4BOPCc1/view?usp=sharing",
+        "bytes": 5954059
+      }
+    ],
+    "p3_hs_19090724_sone_hemorrhoids": [
+      {
+        "name": "08_신문/황성신문_19090724_2면.jpg",
+        "url": "https://drive.google.com/file/d/1yUAAk1M_eu2XNV-T-rPKrTrK4II2hxVn/view?usp=sharing",
+        "bytes": 1269143
+      }
+    ],
+    "p3_hs_19090727_kikuchi_appointed": [
+      {
+        "name": "08_신문/황성신문_19090727_2면.jpg",
+        "url": "https://drive.google.com/file/d/15mUDEoY_0Y4_RG93ZS9lOX_hDKu_hT4X/view?usp=sharing",
+        "bytes": 1158342
+      }
+    ],
+    "p3_cs_19090826_kikuchi_talk": [
+      {
+        "name": "08_신문/조선신문_19090826_2면.png",
+        "url": "https://drive.google.com/file/d/1Sjb5uItO96-noGOufDp2Ar2T1fhT1DxB/view?usp=sharing",
+        "bytes": 604366
+      }
+    ],
+    "p3_hs_19090827_attending_doctor": [
+      {
+        "name": "08_신문/황성신문_19090827_2면.jpg",
+        "url": "https://drive.google.com/file/d/1Zs-hF0R1U6g4lnulJBSQheJVUiJc4Tmb/view?usp=sharing",
+        "bytes": 1200246
+      }
+    ],
+    "p3_jt_19090831_cancer_denial": [
+      {
+        "name": "03_영국·미국_자료/japantimes_19090831_n2.jpg",
+        "url": "https://drive.google.com/file/d/1i9YLlSjwzPxI18ch0f5WGQzOJepAl1oY/view?usp=sharing",
+        "bytes": 5722991
+      }
+    ],
+    "p3_cs_19090901_sone_interview": [
+      {
+        "name": "08_신문/조선신문_19090901_2면.png",
+        "url": "https://drive.google.com/file/d/1ApSo5B1ZXhMinjGo_A1iCMmVT5K6QPAs/view?usp=sharing",
+        "bytes": 907767
+      }
+    ],
+    "p3_mnn_19100424_keijo_shimpo_suspended": [
+      {
+        "name": "08_신문/만주일일신문_19100424_2면.png",
+        "url": "https://drive.google.com/file/d/1-sF7WK3a_7H1nsUGwZ7i1HDHrYFzrbpY/view?usp=sharing",
+        "bytes": 903446
+      }
+    ],
+    "p3_keijo_19100429_after_suspension": [
+      {
+        "name": "08_신문/경성신보_19100429_2면.png",
+        "url": "https://drive.google.com/file/d/1tXkaamgamoumJSPLmmU_U1MWiLqQAptN/view?usp=sharing",
+        "bytes": 1870301
+      }
+    ],
+    "p3_hs_19100429_keijo_shimpo_resumed": [
+      {
+        "name": "08_신문/황성신문_19100429_2면.jpg",
+        "url": "https://drive.google.com/file/d/1ULRy4qzwlSzfx22RjmO7naEow1HqqY5e/view?usp=sharing",
+        "bytes": 1420260
+      }
+    ],
+    "p3_mhs_19100531_terauchi_appointed": [
+      {
+        "name": "05_일본_국회도서관/ndl_1920445_152.jpg",
+        "url": "https://drive.google.com/file/d/1Jq7hs8GKOOCk5hH_4W5c8mGe2yN40RXP/view?usp=sharing",
+        "bytes": 3106881
+      }
+    ],
+    "p3_cs_19100707_rectal_cancer": [
+      {
+        "name": "08_신문/조선신문_19100707_2면.png",
+        "url": "https://drive.google.com/file/d/1nFqmrDvtPbmoymfkjM_R_DZddLtvJvfk/view?usp=sharing",
+        "bytes": 936705
+      }
+    ],
+    "p3_mhs_19100829_annexation_edict": [
+      {
+        "name": "05_일본_국회도서관/ndl_1920445_168.jpg",
+        "url": "https://drive.google.com/file/d/1lG1bFiX80IDN6HRNGvjH3IfDDF0FDTbr/view?usp=sharing",
+        "bytes": 3063432
+      }
+    ],
+    "p3_mhs_19100915_sone_death": [
+      {
+        "name": "05_일본_국회도서관/ndl_1920445_175.jpg",
+        "url": "https://drive.google.com/file/d/1bkWrE7emISDgiAltmCpB3aRgQYXeTDaG/view?usp=sharing",
+        "bytes": 1582798
+      }
+    ],
+    "p3_saikinshi_1912_sone_resignation": [
+      {
+        "name": "05_일본_국회도서관/ndl_946463_143.jpg",
+        "url": "https://drive.google.com/file/d/1T8dtYhnIOluvafrX28SosolWsDWZ-gjl/view?usp=sharing",
+        "bytes": 515291
+      }
+    ],
+    "p3_bmc_190809_ottilien_accepts": [
+      {
+        "name": "10_서울_선교회보/1908_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1PC50qqXsgPqCDXU9j6v6-wWBnP4hJulB/view?usp=sharing",
+        "bytes": 60593968
+      }
+    ],
+    "p3_bmc_190903_benedictines_arrive": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_bmc_190907_enshoff_hospital": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_bmc_19090814_paiktong_land": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_bmc_190909_paiktong_groundwork": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_bmc_191001_martin_huber": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      },
+      {
+        "name": "10_서울_선교회보/1910_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/18weEZh3jzpHU9C0U5x2ZouOoem8D4h9z/view?usp=sharing",
+        "bytes": 71677843
+      }
+    ],
+    "p3_bmc_1910_paiktong_construction": [
+      {
+        "name": "10_서울_선교회보/1910_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/18weEZh3jzpHU9C0U5x2ZouOoem8D4h9z/view?usp=sharing",
+        "bytes": 71677843
+      },
+      {
+        "name": "10_서울_선교회보/1910_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1TkO-5f5GRYfeUyVisdUvctaLKUYH_bmz/view?usp=sharing",
+        "bytes": 506267
+      }
+    ],
+    "p3_encykorea_sungsin_school": [
+      {
+        "name": "11_통감부문서·실록·사전/한국민족문화대백과사전_숭신학교.txt",
+        "url": "https://drive.google.com/file/d/1bxMIt7tSTSZKF3Z3SBoG2Ppojrvp0x_L/view?usp=sharing",
+        "bytes": 8658
+      }
+    ],
+    "p3_encykorea_deokwon_seminary": [
+      {
+        "name": "11_통감부문서·실록·사전/한국민족문화대백과사전_덕원신학교.txt",
+        "url": "https://drive.google.com/file/d/14Q4E0ygueGv_b_BwEVpcqnHPwFLfLUZ4/view?usp=sharing",
+        "bytes": 9581
+      }
+    ],
+    "p3_cathency_benedictines_korea": [
+      {
+        "name": "11_통감부문서·실록·사전/한국가톨릭대사전_베네딕도회.txt",
+        "url": "https://drive.google.com/file/d/1-OqXZsZ3bebAbIKM8-85lw5QQtVTHy04/view?usp=sharing",
+        "bytes": 39821
+      }
+    ],
+    "p3_cpbc_2024_paiktong_monastery": [
+      {
+        "name": "11_통감부문서·실록·사전/가톨릭평화신문_20241211_백동수도원.txt",
+        "url": "https://drive.google.com/file/d/1c6FImClVMZVZzGX_zJYJAoqS84UMOLo4/view?usp=sharing",
+        "bytes": 13270
+      }
+    ],
+    "p3_nak_myeongdong_cathedral": [
+      {
+        "name": "11_통감부문서·실록·사전/국가기록원_명동성당.txt",
+        "url": "https://drive.google.com/file/d/1DTFwgLRCvlo5VWirvSwezGjYUwIc7Ddp/view?usp=sharing",
+        "bytes": 16764
+      }
+    ],
+    "p3_bmc_19091222_leopold_mass_yi_attack": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      }
+    ],
+    "p3_hs_19091224_yi_wanyong_admitted": [
+      {
+        "name": "08_신문/황성신문_19091224_2면.jpg",
+        "url": "https://drive.google.com/file/d/1VVPe1jA_JU1qpQouQAURi9VoaQusHzuF/view?usp=sharing",
+        "bytes": 1417440
+      }
+    ],
+    "p3_hs_19080426_gojong_nogyong": [
+      {
+        "name": "08_신문/황성신문_19080426_2면.jpg",
+        "url": "https://drive.google.com/file/d/1IPVMvjo6s93QHVdd4SlWCQ6qDSqoA8bg/view?usp=sharing",
+        "bytes": 1479596
+      }
+    ],
+    "p3_jt_19080501_ex_emperor_bounty": [
+      {
+        "name": "03_영국·미국_자료/japantimes_19080501_n2.jpg",
+        "url": "https://drive.google.com/file/d/1HkQx6TWA3BbwQ1AopNsyrHdkPKNActB1/view?usp=sharing",
+        "bytes": 6757725
+      }
+    ],
+    "p3_dm_19080327_gojong_ill": [
+      {
+        "name": "08_신문/대한매일신보_19080327_2면.jpg",
+        "url": "https://drive.google.com/file/d/1Lb5Ws1WTrFD_YS0seDzwQdnovAOGQC4R/view?usp=sharing",
+        "bytes": 547314
+      }
+    ],
+    "p3_hs_19080329_daehan_doctor_visit": [
+      {
+        "name": "08_신문/황성신문_19080329_2면.jpg",
+        "url": "https://drive.google.com/file/d/1hVI1q72BdcBW6BQWeqsEARqIGIOftzLh/view?usp=sharing",
+        "bytes": 1299686
+      }
+    ],
+    "p3_cs_19080417_suzuki_treats_gojong": [
+      {
+        "name": "08_신문/조선신보_19080417_2면.png",
+        "url": "https://drive.google.com/file/d/18Zvw8pt6AjFokNNdDvXuiePMugfpvSpJ/view?usp=sharing",
+        "bytes": 1247794
+      }
+    ],
+    "p3_jt_19080409_sato_lecture": [
+      {
+        "name": "03_영국·미국_자료/japantimes_19080409_n2.jpg",
+        "url": "https://drive.google.com/file/d/1jvvKxjcYWFCxHIrMVM3yGQ6xzcRGfcim/view?usp=sharing",
+        "bytes": 6545782
+      }
+    ],
+    "p3_jt_19070720_gojong_abdication": [
+      {
+        "name": "03_영국·미국_자료/japantimes_19070720_n1.jpg",
+        "url": "https://drive.google.com/file/d/1MnlG8zrmYAPA9sYDUZ0mS6jl3o_gdoqX/view?usp=sharing",
+        "bytes": 6323468
+      }
+    ],
+    "p3_hs_19090916_palace_worker_cholera": [
+      {
+        "name": "08_신문/황성신문_19090916_2면.jpg",
+        "url": "https://drive.google.com/file/d/1we_WfWXeWj7LT5zInrtY5F7-RcaKoKhE/view?usp=sharing",
+        "bytes": 1095044
+      }
+    ],
+    "p3_cs_19090916_palace_cholera": [
+      {
+        "name": "08_신문/조선신문_19090916_3면.png",
+        "url": "https://drive.google.com/file/d/19J24KufdaGrz-npRs9XUswUEO43s4L1G/view?usp=sharing",
+        "bytes": 1205670
+      }
+    ],
+    "p3_dm_19090917_palace_committee": [
+      {
+        "name": "08_신문/대한매일신보_19090917_2면.jpg",
+        "url": "https://drive.google.com/file/d/1wpmNn_BN44WPI7xGSW3AXrPSBFamAqPF/view?usp=sharing",
+        "bytes": 546371
+      }
+    ],
+    "p3_dm_19090918_ceremony_stopped": [
+      {
+        "name": "08_신문/대한매일신보_19090918_2면.jpg",
+        "url": "https://drive.google.com/file/d/1d10ISiP7_eU8xV4pObDqdX7eFe8WKzBn/view?usp=sharing",
+        "bytes": 594953
+      }
+    ],
+    "p3_hs_19090921_women_examined": [
+      {
+        "name": "08_신문/황성신문_19090921_2면.jpg",
+        "url": "https://drive.google.com/file/d/1ZgA0N6wEggKY-nqJtzI3DrhfFlMcFGdO/view?usp=sharing",
+        "bytes": 1145512
+      }
+    ],
+    "p3_dm_19090921_two_palaces": [
+      {
+        "name": "08_신문/대한매일신보_19090921_2면.jpg",
+        "url": "https://drive.google.com/file/d/1Gv3ty_XW6k7LMZ0LuAHBn4BWr69_x543/view?usp=sharing",
+        "bytes": 570799
+      }
+    ],
+    "p3_hs_19090926_daeanmun_clinic": [
+      {
+        "name": "08_신문/황성신문_19090926_2면.jpg",
+        "url": "https://drive.google.com/file/d/1WsTNidqFhKAZF5RiPn0-CIQ4qWcmDf9o/view?usp=sharing",
+        "bytes": 1369838
+      }
+    ],
+    "p3_dm_19090930_palace_cost": [
+      {
+        "name": "08_신문/대한매일신보_19090930_2면.jpg",
+        "url": "https://drive.google.com/file/d/1NCASAm5mmhSxt-sC7te2YG6SZ__5QtBG/view?usp=sharing",
+        "bytes": 535434
+      }
+    ],
+    "p3_hs_19091006_flies_reward": [
+      {
+        "name": "08_신문/황성신문_19091006_2면.jpg",
+        "url": "https://drive.google.com/file/d/1DQPomCS-nuYdpFd-tkMcQ6Y_34HKDLUo/view?usp=sharing",
+        "bytes": 1266830
+      }
+    ],
+    "p3_hs_19091009_fly_prize": [
+      {
+        "name": "08_신문/황성신문_19091009_3면.jpg",
+        "url": "https://drive.google.com/file/d/1OjZR0msEftrAq2MTy7TbbMpwR8YxcSw7/view?usp=sharing",
+        "bytes": 1362522
+      }
+    ],
+    "p3_hs_19091009_worker_death": [
+      {
+        "name": "08_신문/황성신문_19091009_3면.jpg",
+        "url": "https://drive.google.com/file/d/1OjZR0msEftrAq2MTy7TbbMpwR8YxcSw7/view?usp=sharing",
+        "bytes": 1362522
+      }
+    ],
+    "p3_hs_19090901_zoo_october": [
+      {
+        "name": "08_신문/황성신문_19090901_2면.jpg",
+        "url": "https://drive.google.com/file/d/1IcPuc-MDWnAMTTwe2ng5dH9b9hScw8dQ/view?usp=sharing",
+        "bytes": 1088432
+      }
+    ],
+    "p3_dm_19091102_garden_open": [
+      {
+        "name": "08_신문/대한매일신보_19091102_2면.jpg",
+        "url": "https://drive.google.com/file/d/1LM22U6uU0mYEPn7y7WvYyDGlHEG6mpg9/view?usp=sharing",
+        "bytes": 502053
+      }
+    ],
+    "p3_jh_190405_nam_attached_japan_army": [
+      {
+        "name": "11_통감부문서·실록·사전/주한일본공사관기록_jh_022r_0140_0120.txt",
+        "url": "https://drive.google.com/file/d/1ZtYb_HHQwo1Jc3pjj4oW7v8tjwuPqOPJ/view?usp=sharing",
+        "bytes": 8348
+      },
+      {
+        "name": "11_통감부문서·실록·사전/주한일본공사관기록_jh_023r_0020_4060.txt",
+        "url": "https://drive.google.com/file/d/1H2iwfpONh3f4jl5WsBzXIZkH7GhCVtlz/view?usp=sharing",
+        "bytes": 2860
+      },
+      {
+        "name": "11_통감부문서·실록·사전/주한일본공사관기록_jh_024r_0020_0410.txt",
+        "url": "https://drive.google.com/file/d/1D0fogbBEk2WZa61wxOQoggXMb9K6oM_e/view?usp=sharing",
+        "bytes": 9459
+      }
+    ],
+    "p3_hs_19070706_nam_battalion_commander": [
+      {
+        "name": "08_신문/황성신문_19070706_1면.jpg",
+        "url": "https://drive.google.com/file/d/1PF4a1_BC9FZOR7vpDGaR8PAVbJw-LC2Y/view?usp=sharing",
+        "bytes": 1249588
+      }
+    ],
+    "p3_hs_19070722_nam_false_report": [
+      {
+        "name": "08_신문/황성신문_19070722_1면.jpg",
+        "url": "https://drive.google.com/file/d/1wJlJruA0NhBgFfMDcnVG3bOyDxYdXKTE/view?usp=sharing",
+        "bytes": 1144374
+      },
+      {
+        "name": "08_신문/황성신문_19070723_2면.jpg",
+        "url": "https://drive.google.com/file/d/1Niglgzw0OieDlAvfK7iwd_LRTwSyENyL/view?usp=sharing",
+        "bytes": 1371663
+      }
+    ],
+    "p3_sillok_19070731_army_disbandment": [
+      {
+        "name": "11_통감부문서·실록·사전/순종실록_kzb_10007031_001.txt",
+        "url": "https://drive.google.com/file/d/11EzogyebaditSFtlkSyRA9lksIHsGvjY/view?usp=sharing",
+        "bytes": 4083
+      }
+    ],
+    "p3_dm_19070802_one_battalion_left": [
+      {
+        "name": "08_신문/대한매일신보_19070802_2면.jpg",
+        "url": "https://drive.google.com/file/d/1ytjmbF4c3z7FyyQwvv48ZV82qIj1hUDZ/view?usp=sharing",
+        "bytes": 729313
+      }
+    ],
+    "p3_hs_19070829_nam_aide_de_camp": [
+      {
+        "name": "08_신문/황성신문_19070829_1면.jpg",
+        "url": "https://drive.google.com/file/d/1HYEigf1nOZTsUWjfUQJMKq_YiuHG9YA8/view?usp=sharing",
+        "bytes": 1059253
+      }
+    ],
+    "p3_aks_sijong_mugwanbu": [
+      {
+        "name": "11_통감부문서·실록·사전/한국민족문화대백과사전_시종무관부.txt",
+        "url": "https://drive.google.com/file/d/1Ke5g9j1NtE48kITjMPREYohqSazc2qhT/view?usp=sharing",
+        "bytes": 4092
+      }
+    ],
+    "p3_hs_19081009_nam_critical": [
+      {
+        "name": "08_신문/황성신문_19081009_2면.jpg",
+        "url": "https://drive.google.com/file/d/1haHLYpGWbKWS5w0F5NUJWMbHuceHXjAx/view?usp=sharing",
+        "bytes": 1090987
+      }
+    ],
+    "p3_hs_19081017_nam_imperial_gift": [
+      {
+        "name": "08_신문/황성신문_19081017_2면.jpg",
+        "url": "https://drive.google.com/file/d/1FCZZjvJifA2ISDaUalgwoswJrm3ZTOKJ/view?usp=sharing",
+        "bytes": 1234777
+      }
+    ],
+    "p3_hs_19081111_nam_death": [
+      {
+        "name": "08_신문/황성신문_19081111_2면.jpg",
+        "url": "https://drive.google.com/file/d/1XInWU05u2HD2pKUE-b4vVBGT4dV09Op7/view?usp=sharing",
+        "bytes": 1210607
+      }
+    ],
+    "p3_dm_19081111_nam_obituary": [
+      {
+        "name": "08_신문/대한매일신보_19081111_3면.jpg",
+        "url": "https://drive.google.com/file/d/1QSzTEh1VRoMDshmePD7_xCFxA6K458FW/view?usp=sharing",
+        "bytes": 574687
+      }
+    ],
+    "p3_hs_19081112_nam_condolence_funeral": [
+      {
+        "name": "08_신문/황성신문_19081112_2면.jpg",
+        "url": "https://drive.google.com/file/d/1J8cidyG-o7XnGaRIsRWf6mlqUQ6K478P/view?usp=sharing",
+        "bytes": 1215464
+      }
+    ],
+    "p3_hs_19090129_nam_monument": [
+      {
+        "name": "08_신문/황성신문_19090129_2면.jpg",
+        "url": "https://drive.google.com/file/d/17sOwIV3JwaAT3a0lTNV-sVi-u-46K4c1/view?usp=sharing",
+        "bytes": 1294106
+      }
+    ],
+    "p3_sillok_19060703_kang_dismissed": [
+      {
+        "name": "11_통감부문서·실록·사전/고종실록_kza_14307003_001.txt",
+        "url": "https://drive.google.com/file/d/1ynv3AnQ4tTC21uhjnTMkn2siyRsKx9QO/view?usp=sharing",
+        "bytes": 4274
+      }
+    ],
+    "p3_dm_19060704_kang_ito_demand": [
+      {
+        "name": "08_신문/대한매일신보_19060704_2면.jpg",
+        "url": "https://drive.google.com/file/d/1LpyOp323912ORlCpHXgbe1YKUQbkpB7A/view?usp=sharing",
+        "bytes": 647563
+      }
+    ],
+    "p3_dm_19060705_kang_wife_taken": [
+      {
+        "name": "08_신문/대한매일신보_19060705_2면.jpg",
+        "url": "https://drive.google.com/file/d/1_WIf0-tA67MRfs-XhVIV4Cb7UQwplpF4/view?usp=sharing",
+        "bytes": 651908
+      }
+    ],
+    "p3_hs_19070501_kang_surrender_release": [
+      {
+        "name": "08_신문/황성신문_19070501_2면.jpg",
+        "url": "https://drive.google.com/file/d/1-_wS9CHpE1O8ufXA7gdqga19Ee5EfgMI/view?usp=sharing",
+        "bytes": 1139719
+      }
+    ],
+    "p3_hs_19090709_kang_land_suit": [
+      {
+        "name": "08_신문/황성신문_19090707_3면.jpg",
+        "url": "https://drive.google.com/file/d/185O8mBfAA0REB4DnyyquV1xg8CTCEmSk/view?usp=sharing",
+        "bytes": 1272701
+      },
+      {
+        "name": "08_신문/황성신문_19090709_3면.jpg",
+        "url": "https://drive.google.com/file/d/1bPcedkwD9UnUZAHN63VSzufHvEI60yK9/view?usp=sharing",
+        "bytes": 1211536
+      }
+    ],
+    "p3_hs_19091019_kang_yi_rumor": [
+      {
+        "name": "08_신문/황성신문_19091019_2면.jpg",
+        "url": "https://drive.google.com/file/d/1lpxDzsXp5nyRNkn5GxUzQMUWiQZ7uLC1/view?usp=sharing",
+        "bytes": 1388903
+      }
+    ],
+    "p3_hs_19091126_kang_sentence": [
+      {
+        "name": "08_신문/황성신문_19091126_2면.jpg",
+        "url": "https://drive.google.com/file/d/1SMgJAB54GXaDsetkIqcBtZe772ONDovf/view?usp=sharing",
+        "bytes": 1189374
+      },
+      {
+        "name": "08_신문/황성신문_19091126_3면.jpg",
+        "url": "https://drive.google.com/file/d/1DhC-QlT4tZx_q4RwMYKRlJIzvsCEyk0K/view?usp=sharing",
+        "bytes": 1146724
+      }
+    ],
+    "p3_hs_19091229_kang_returned_prison": [
+      {
+        "name": "08_신문/황성신문_19091229_2면.jpg",
+        "url": "https://drive.google.com/file/d/1kFLl8-_bl-ON8XnGvYiV1_tteQSbpnZr/view?usp=sharing",
+        "bytes": 1179924
+      }
+    ],
+    "p3_hs_19100312_kang_hospital": [
+      {
+        "name": "08_신문/황성신문_19100312_2면.jpg",
+        "url": "https://drive.google.com/file/d/1lVCTt0DAV8b1Z_Huom7iDrMhwOhqGrBq/view?usp=sharing",
+        "bytes": 1283502
+      }
+    ],
+    "p3_hs_19100412_kang_discharge": [
+      {
+        "name": "08_신문/황성신문_19100412_2면.jpg",
+        "url": "https://drive.google.com/file/d/1Zj5JFNQqVjqcuZtiise_pAc52q2P43DK/view?usp=sharing",
+        "bytes": 1379837
+      }
+    ],
+    "p3_dmk_19100722_kang_satire": [
+      {
+        "name": "08_신문/대한매일신보_한글판_19100722_1면.jpg",
+        "url": "https://drive.google.com/file/d/1yTtF1-jD4zeQg3eS1ZJs_WGKAwxmmfvI/view?usp=sharing",
+        "bytes": 3965364
+      }
+    ],
+    "p3_kn_19270113_na_seokju_extra": [
+      {
+        "name": "08_신문/19270113_경성일보호외_4시20분사망.png",
+        "url": "https://drive.google.com/file/d/1gYtGeAm_YI9cswmxko9X2FP91KMukMb6/view?usp=sharing",
+        "bytes": 6310132
+      },
+      {
+        "name": "08_신문/19270113_경성일보호외_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1vWZyeUvRn_4IBZ8FimSomAJKFFDmFpgp/view?usp=sharing",
+        "bytes": 8233634
+      },
+      {
+        "name": "08_신문/19270113_경성일보호외_피해자상처와시신인도.png",
+        "url": "https://drive.google.com/file/d/157WnFA52SOrSM9lzHka8bJ6VLlahq4bG/view?usp=sharing",
+        "bytes": 5586428
+      }
+    ],
+    "p3_ms_19270113_na_seokju_list": [
+      {
+        "name": "08_신문/19270113_매일신보호외_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1E3sPG3BvgOqIr1PbkruvPZi9aKnc8Ckd/view?usp=sharing",
+        "bytes": 6838516
+      },
+      {
+        "name": "08_신문/19270113_매일신보호외_사상자명단_총독부의원서1호실.png",
+        "url": "https://drive.google.com/file/d/1LEg8rYmafucdcoK_FmeKpt4C_abV0TAH/view?usp=sharing",
+        "bytes": 3762619
+      }
+    ],
+    "p3_cs_19270114_na_seokju_bedside": [
+      {
+        "name": "08_신문/19270114_조선신문2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1ktKtgvvOk21WdpW-AU9bWL_yzY7_HO4c/view?usp=sharing",
+        "bytes": 11342512
+      },
+      {
+        "name": "08_신문/19270114_조선신문2면_임상신문_물을달라.png",
+        "url": "https://drive.google.com/file/d/1_ePDA8q1-u-UVzOIh1EMARgCwrQBGRpH/view?usp=sharing",
+        "bytes": 8970777
+      },
+      {
+        "name": "08_신문/19270114_조선신문2면_총독부의원_수술대.png",
+        "url": "https://drive.google.com/file/d/1NsOsDo8FZo1WXV0nOfWWIMCc0MAO-pRC/view?usp=sharing",
+        "bytes": 5015605
+      }
+    ],
+    "p3_jo_19270114_na_seokju_body": [
+      {
+        "name": "08_신문/19270114_중외일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1cYC4gr91yqTZdC4b63dD1imp95FdSsmB/view?usp=sharing",
+        "bytes": 3848737
+      },
+      {
+        "name": "08_신문/19270114_중외일보2면_병원에서절명.png",
+        "url": "https://drive.google.com/file/d/1bO8jL7fGYmsGCfKjV3bClIclcqRVl8R0/view?usp=sharing",
+        "bytes": 2145942
+      },
+      {
+        "name": "08_신문/19270114_중외일보2면_시신인도.png",
+        "url": "https://drive.google.com/file/d/1rDdDO8al9lSIn3bT9j0wceVSY7Z6JmQT/view?usp=sharing",
+        "bytes": 2008550
+      }
+    ],
+    "p3_kn_19370508_kim_jongik_will": [
+      {
+        "name": "08_신문/19370508_경성일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1hd-HDhcqPFqQjiwlwgcwqYG5XgoZ9zLw/view?usp=sharing",
+        "bytes": 12308014
+      },
+      {
+        "name": "08_신문/19370508_경성일보2면_유언.png",
+        "url": "https://drive.google.com/file/d/1UylDWnwDf2ok0NS2tKo5iAW5BHs8R6kY/view?usp=sharing",
+        "bytes": 9863858
+      }
+    ],
+    "p3_ms_19370508_kim_jongik_daughter": [
+      {
+        "name": "08_신문/19370508_매일신보석간2면_175만원유언.png",
+        "url": "https://drive.google.com/file/d/1LS_enSB4AZmT4LInAQDGBZluhhI561nw/view?usp=sharing",
+        "bytes": 4932166
+      },
+      {
+        "name": "08_신문/19370508_매일신보석간2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1mz4KfdwIxxK6PGGUepuzhm63rZf-tsJO/view?usp=sharing",
+        "bytes": 5867561
+      },
+      {
+        "name": "08_신문/19370508_매일신보석간2면_정구충담.png",
+        "url": "https://drive.google.com/file/d/1lddGezaN6qhMB2dbDRkHnMLXLm6QmTLR/view?usp=sharing",
+        "bytes": 2063381
+      }
+    ],
+    "p3_da_19330830_womens_clinic": [
+      {
+        "name": "08_신문/19330830_동아일보2면_여자의강부속의원_네이버화면.png",
+        "url": "https://drive.google.com/file/d/1Y3awJ3gFIPMKHCKvf3S4ENejiRvJki2k/view?usp=sharing",
+        "bytes": 714015
+      }
+    ],
+    "p3_court_19170731_gauze_judgment": [
+      {
+        "name": "13_판결록/19170731_高等法院判決録4권민사_0808.jpg",
+        "url": "https://drive.google.com/file/d/1jQp6NFzcT-XYF2J3ksQSMpKFrLqLfBkR/view?usp=sharing",
+        "bytes": 240683
+      },
+      {
+        "name": "13_판결록/19170731_高等法院判決録4권민사_0812.jpg",
+        "url": "https://drive.google.com/file/d/1iKsRWt5EXRmzPjTMq1FxQinp8iFSmktA/view?usp=sharing",
+        "bytes": 274045
+      },
+      {
+        "name": "13_판결록/19170731_高等法院判決録4권민사_0813.jpg",
+        "url": "https://drive.google.com/file/d/1G-BueRMoKrzO3x67rNqgl5QOWwDtMfUI/view?usp=sharing",
+        "bytes": 278773
+      }
+    ],
+    "p3_ms_19170803_gauze_suit": [
+      {
+        "name": "08_신문/19170803_매일신보3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/19x_ERe67Jrilf4l8hpvSTekKnirQOuVv/view?usp=sharing",
+        "bytes": 7731904
+      },
+      {
+        "name": "08_신문/19170803_매일신보3면_의사상대위자료청구_1.png",
+        "url": "https://drive.google.com/file/d/10tH9_p3PRYX95kEX-W6_6134m8YBfUSq/view?usp=sharing",
+        "bytes": 1811299
+      }
+    ],
+    "p3_cj_19170804_gauze_suit": [
+      {
+        "name": "08_신문/19170804_朝鮮時報5면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1Wrh4WwBNmRaQu0rcfYYml9AoAghqrjq1/view?usp=sharing",
+        "bytes": 6445253
+      },
+      {
+        "name": "08_신문/19170804_朝鮮時報5면_원장의실수_1.png",
+        "url": "https://drive.google.com/file/d/1VW6Sqt7UN_vRrwQ2cdFlDcj81C9KTpWR/view?usp=sharing",
+        "bytes": 1659841
+      }
+    ],
+    "p3_kn_19280129_anatomy_student": [
+      {
+        "name": "08_신문/19280129_京城日報7면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1Nz54nSNB4Cva8T-fFKld2kMuMwM2tkFg/view?usp=sharing",
+        "bytes": 7937240
+      },
+      {
+        "name": "08_신문/19280129_京城日報7면_해부용메스_전체.png",
+        "url": "https://drive.google.com/file/d/14De0nnGUs95nB64gLrbWVUq0e8wyCGfK/view?usp=sharing",
+        "bytes": 8713820
+      }
+    ],
+    "p3_kn_19280129_anatomy_first_report": [
+      {
+        "name": "08_신문/19280129_京城日報2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1pBxC4llSWo5rbiI_QCstXPDQ6UEVoQH7/view?usp=sharing",
+        "bytes": 7627627
+      },
+      {
+        "name": "08_신문/19280129_京城日報2면_의전생자살기도.png",
+        "url": "https://drive.google.com/file/d/1cBEotZsqWX3JCmY0wMWqQ1tDxxEOU96O/view?usp=sharing",
+        "bytes": 3223168
+      }
+    ],
+    "p3_cs_19280129_anatomy_friends": [
+      {
+        "name": "08_신문/19280129_朝鮮新聞5면_교실자살미수.png",
+        "url": "https://drive.google.com/file/d/1Lv-cdtJ3V9jxMA3gDpuUKAS6wVO5pX-o/view?usp=sharing",
+        "bytes": 4061865
+      },
+      {
+        "name": "08_신문/19280129_朝鮮新聞5면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1b0BhlIIR_bQL-eoayVo4oGhmXF-xRzPh/view?usp=sharing",
+        "bytes": 11850391
+      }
+    ],
+    "p3_kn_19261017_anatomy_memorial": [
+      {
+        "name": "08_신문/19261017_京城日報3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/18dvW6zbL6pryTuDeKKX007E6FKr9glhK/view?usp=sharing",
+        "bytes": 8648905
+      },
+      {
+        "name": "08_신문/19261017_京城日報3면_해부제구백체.png",
+        "url": "https://drive.google.com/file/d/1bzy6dpTvKyxsU23ZlEz-zuyApkZ9CJo6/view?usp=sharing",
+        "bytes": 1764229
+      }
+    ],
+    "p3_ms_19201003_jukdonggung_1": [
+      {
+        "name": "08_신문/19201003_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1VlY6uzZsvNdwAXK_ZTnaBjfw6U9BUVOA/view?usp=sharing",
+        "bytes": 7291998
+      },
+      {
+        "name": "08_신문/19201003_매일신보_죽동궁怪事1.png",
+        "url": "https://drive.google.com/file/d/1UHfC_BPwmZVt3Ex9yHX7czdKufIjD8W1/view?usp=sharing",
+        "bytes": 5086361
+      }
+    ],
+    "p3_ms_19210116_divorce_hearing": [
+      {
+        "name": "08_신문/19210116_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1jGIsjgv1-teJ74mjy3V_3rfXoFY0y83A/view?usp=sharing",
+        "bytes": 7242862
+      },
+      {
+        "name": "08_신문/19210116_매일신보_판결앞둔이혼소송.png",
+        "url": "https://drive.google.com/file/d/1OsJm0VWIRl0IXHH9Xm1t4eGqJg7sZjkh/view?usp=sharing",
+        "bytes": 5864183
+      }
+    ],
+    "p3_ms_19210120_divorce_verdict": [
+      {
+        "name": "08_신문/19210120_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1CLYNFeK1wwdl9jEoXvYI5neoUf8apf6u/view?usp=sharing",
+        "bytes": 7182155
+      },
+      {
+        "name": "08_신문/19210120_매일신보_죽동궁이혼판결.png",
+        "url": "https://drive.google.com/file/d/112cf14c0AN3BPG6X5koX7x0amLgwhxPH/view?usp=sharing",
+        "bytes": 1147397
+      }
+    ],
+    "p3_cs_19210120_divorce_verdict": [
+      {
+        "name": "08_신문/19210120_朝鮮新聞_閔廷植離婚.png",
+        "url": "https://drive.google.com/file/d/1_DWM2rt9xLV65b3hyv5VTvlm4g4TgBOr/view?usp=sharing",
+        "bytes": 308712
+      }
+    ],
+    "p3_ms_19210128_expelled_mourner": [
+      {
+        "name": "08_신문/19210128_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1ZbU8oFlq_vC-QwOOeunKWUA9rKIf47Uv/view?usp=sharing",
+        "bytes": 7309587
+      },
+      {
+        "name": "08_신문/19210128_매일신보_상가에서쫓겨남.png",
+        "url": "https://drive.google.com/file/d/1Wnmom3p029Al2TEw1NHU6oKTCP_7lzJ7/view?usp=sharing",
+        "bytes": 2387602
+      }
+    ],
+    "p3_ms_19170328_cho_hansung_valedictorian": [
+      {
+        "name": "08_신문/19170328_매일신보_경성의전1회졸업식.png",
+        "url": "https://drive.google.com/file/d/1TyIAj2UMhFrvcRXylviTdcVJSxwiaFJV/view?usp=sharing",
+        "bytes": 1653742
+      },
+      {
+        "name": "08_신문/19170328_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1xVXsyky-Cja60pu2o1AMTLQxOsnfRcBU/view?usp=sharing",
+        "bytes": 7042381
+      }
+    ],
+    "p3_cs_19260704_kobue_yongsan": [
+      {
+        "name": "08_신문/19260704_朝鮮新聞_小笛용산시절.png",
+        "url": "https://drive.google.com/file/d/1oRgGU6rSgSGfTr7bnTzlIuqw9vDu4539/view?usp=sharing",
+        "bytes": 2627641
+      },
+      {
+        "name": "08_신문/19260704_朝鮮新聞_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1mCNT8OsFHy9Y8SVNT4eM7outdGO5dOoR/view?usp=sharing",
+        "bytes": 13286976
+      }
+    ],
+    "p3_kn_19260705_hirokawa_arrest": [
+      {
+        "name": "08_신문/19260705_京城日報_四人殺し.png",
+        "url": "https://drive.google.com/file/d/1S_d4s51I3RtrtlHh9GsXMq5i7S7w0pW8/view?usp=sharing",
+        "bytes": 1577160
+      },
+      {
+        "name": "08_신문/19260705_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1XaUvgyejsO4lW5Kxme4yHgHQ9J47W6jp/view?usp=sharing",
+        "bytes": 8901210
+      }
+    ],
+    "p3_cs_19271213_first_acquittal": [
+      {
+        "name": "08_신문/19271213_朝鮮新聞_1심무죄.png",
+        "url": "https://drive.google.com/file/d/17aQ2g_JxUOh-7B-QLOjk84xw-q4qrMbg/view?usp=sharing",
+        "bytes": 1286294
+      },
+      {
+        "name": "08_신문/19271213_朝鮮新聞_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1JkPuZrCa8B1UnzlFEh0MgxheUmt3jbkH/view?usp=sharing",
+        "bytes": 14834197
+      }
+    ],
+    "p3_cs_19280925_forensic_debate": [
+      {
+        "name": "08_신문/19280925_朝鮮新聞_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1lp6xUptj6V9eXPrf6zX3699kp_uuKSx5/view?usp=sharing",
+        "bytes": 8966673
+      },
+      {
+        "name": "08_신문/19280925_朝鮮新聞_법의학총회논쟁.png",
+        "url": "https://drive.google.com/file/d/1mfMMliTwUZzs6AicFrM_cBjt20nnPT_O/view?usp=sharing",
+        "bytes": 3803791
+      }
+    ],
+    "p3_cs_19281206_final_acquittal": [
+      {
+        "name": "08_신문/19281206_朝鮮新聞_小笛공소심무죄.png",
+        "url": "https://drive.google.com/file/d/1A6LRevdU_qee0Li7LnhK1nrwhoP_bKvV/view?usp=sharing",
+        "bytes": 2827872
+      },
+      {
+        "name": "08_신문/19281206_朝鮮新聞_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1eAOIwfQN7u1LK-d3NyBFBjFWOAdZbzDW/view?usp=sharing",
+        "bytes": 9107530
+      }
+    ],
+    "p3_cs_19170825_medicine_mixup": [
+      {
+        "name": "08_신문/19170825_朝鮮新聞_medicine.png",
+        "url": "https://drive.google.com/file/d/1qYx__zRT3Z5bJ2HqZuB5KsURmeqG0pYo/view?usp=sharing",
+        "bytes": 359031
+      }
+    ],
+    "p3_ms_19180402_kim_dongwan": [
+      {
+        "name": "08_신문/19180402_매일신보_kimdongwan.jpg",
+        "url": "https://drive.google.com/file/d/1xFkmkQvBSkrugF6xjVGncDOhr3IzwrqJ/view?usp=sharing",
+        "bytes": 305438
+      },
+      {
+        "name": "08_신문/19180402_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1bNSu9jSFaP79Q4KDTE2jis8iDa7zW526/view?usp=sharing",
+        "bytes": 6848214
+      }
+    ],
+    "p3_hh_19180419_kim_dongwan": [
+      {
+        "name": "08_신문/19180419_布哇報知_kimdongwan.png",
+        "url": "https://drive.google.com/file/d/1K3frey-pn2KejkG68Omn-MJbJu7Hxzxh/view?usp=sharing",
+        "bytes": 107210
+      }
+    ],
+    "p3_cs_19190326_moriyasu_interview": [
+      {
+        "name": "08_신문/19190326_朝鮮新聞_moriyasu.png",
+        "url": "https://drive.google.com/file/d/1ppJj5gGzemLplkxRXWypJBVw7OdSHIeF/view?usp=sharing",
+        "bytes": 113038
+      }
+    ],
+    "p3_cs_19210108_haeundae": [
+      {
+        "name": "08_신문/19210108_朝鮮新聞_haeundae.png",
+        "url": "https://drive.google.com/file/d/1syQbuwdbfxeU7GYmXTwRCcBZL74J8sOe/view?usp=sharing",
+        "bytes": 196282
+      }
+    ],
+    "p3_kn_19260616_sato_discharged": [
+      {
+        "name": "08_신문/19260616_京城日報_sato_taiin.jpg",
+        "url": "https://drive.google.com/file/d/1XC5w3nPEHiHa2ii-fhfe6Fq9RJafAVPk/view?usp=sharing",
+        "bytes": 116296
+      },
+      {
+        "name": "08_신문/19260616_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1FjKV5sOaWlvTCTV1hvVLsL6_v75zz9AZ/view?usp=sharing",
+        "bytes": 8105626
+      }
+    ],
+    "p3_kn_19280122_egawa": [
+      {
+        "name": "08_신문/19280122_京城日報_egawa.jpg",
+        "url": "https://drive.google.com/file/d/1UFWwf0qurvxJ-xee70Th-IRRDylXbax8/view?usp=sharing",
+        "bytes": 328994
+      },
+      {
+        "name": "08_신문/19280122_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1n73IdaJce-Ll8dQJ07_Fsq59YCl9vx15/view?usp=sharing",
+        "bytes": 7898454
+      }
+    ],
+    "p3_kn_19330607_child_autopsy": [
+      {
+        "name": "08_신문/19330607_京城日報_kaibou.jpg",
+        "url": "https://drive.google.com/file/d/1yR6vMsfNxQK2PzQT-rUyg9J8Vg0nAgbX/view?usp=sharing",
+        "bytes": 379466
+      },
+      {
+        "name": "08_신문/19330607_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1_bPdvsrOyKG4Z1mN60MPMLiH6VIZWyJG/view?usp=sharing",
+        "bytes": 13091531
+      }
+    ],
+    "p3_ms_19330628_child_indicted": [
+      {
+        "name": "08_신문/19330628_매일신보_songguk.jpg",
+        "url": "https://drive.google.com/file/d/1brMMwnIAWJ4-bcK_HYy92QY642rKvV72/view?usp=sharing",
+        "bytes": 215248
+      },
+      {
+        "name": "08_신문/19330628_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1TSi2cwqFguZpu2hYdyvm1EWI0VJRpLq1/view?usp=sharing",
+        "bytes": 6862615
+      }
+    ],
+    "p3_kn_19370407_kim_yongju": [
+      {
+        "name": "08_신문/19370407_京城日報_kimyongju.jpg",
+        "url": "https://drive.google.com/file/d/1QpBEujoKIuRhJAxG-g8wfbD4v3mv39hn/view?usp=sharing",
+        "bytes": 451764
+      },
+      {
+        "name": "08_신문/19370407_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1iy8CSydpyRatmzRkaNEesgNC-h7FgHSf/view?usp=sharing",
+        "bytes": 12695969
+      }
+    ],
+    "p3_sd_19241106_inner_story_6": [
+      {
+        "name": "08_신문/19241106_시대일보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1f_VfO4jl1LdRjEbNGm2lItmcBJub8INP/view?usp=sharing",
+        "bytes": 3899168
+      },
+      {
+        "name": "08_신문/19241106_시대일보_죽동궁주인내막6.png",
+        "url": "https://drive.google.com/file/d/1cJpIawG_o4IUfqwazaRfRxapGjKdhTp8/view?usp=sharing",
+        "bytes": 1562627
+      }
+    ],
+    "p3_cs_19250115_shanghai_rescue": [
+      {
+        "name": "08_신문/19250115_朝鮮新聞_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1aAgNYR6pRnKe69SjspsANcj-vNVoNwd4/view?usp=sharing",
+        "bytes": 5817747
+      },
+      {
+        "name": "08_신문/19250115_朝鮮新聞_상해구출자동차.png",
+        "url": "https://drive.google.com/file/d/1vF-oP3l7POA95NZf7f-Lm_67WqLDbRGO/view?usp=sharing",
+        "bytes": 1233031
+      }
+    ],
+    "p3_ms_19250921_min_returns": [
+      {
+        "name": "08_신문/19250921_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1CD5ZmBZ5C8i0MxZG2I1ScG2bzRayltXK/view?usp=sharing",
+        "bytes": 7512075
+      },
+      {
+        "name": "08_신문/19250921_매일신보_민정식귀국.png",
+        "url": "https://drive.google.com/file/d/1rnR3ZXI3RLujmhnzL6fWM4_CCfN3zAc1/view?usp=sharing",
+        "bytes": 1854553
+      }
+    ],
+    "p3_ms_19310602_min_dream_end": [
+      {
+        "name": "08_신문/19310602_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1tRDl3HVRKwMGPRCrcjlJ03-zOqzTva7A/view?usp=sharing",
+        "bytes": 7937258
+      },
+      {
+        "name": "08_신문/19310602_매일신보_민정식사진과백만원극.png",
+        "url": "https://drive.google.com/file/d/10QBtUC4vKmRNsSjRzhnYlYYZ_6M8L-m9/view?usp=sharing",
+        "bytes": 2052885
+      }
+    ],
+    "p3_ndl_cho_hansung_registry_1930": [
+      {
+        "name": "05_일본_국회도서관/1930_日本医籍録_조한성.png",
+        "url": "https://drive.google.com/file/d/1jIkSD7HFZq5bXejqQw7iAI3sGPv4GnGS/view?usp=sharing",
+        "bytes": 490929
+      }
+    ],
+    "p3_ms_19441230_cho_night_duty": [
+      {
+        "name": "08_신문/19441230_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1wf38Wr24OA1zHPQwQP9ihm1pG2loyXTm/view?usp=sharing",
+        "bytes": 9906273
+      },
+      {
+        "name": "08_신문/19441230_매일신보_조한성외과야간당번.png",
+        "url": "https://drive.google.com/file/d/1VrRImxhjJ603uOEbIpVxrM3pS58MlXD_/view?usp=sharing",
+        "bytes": 370060
+      }
+    ],
+    "p3_ms_19130504_kudo_half_price": [
+      {
+        "name": "08_신문/19130504_매일신보3면_구도원장.png",
+        "url": "https://drive.google.com/file/d/1hyFuzpiQCAwz4nbKvLVXa2z7raNFZT3M/view?usp=sharing",
+        "bytes": 457967
+      },
+      {
+        "name": "08_신문/19130504_매일신보3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1QwHgHJ43EX7GnPb90LkJQxHvjqbEi3FV/view?usp=sharing",
+        "bytes": 6347341
+      }
+    ],
+    "p3_ms_19210627_kuji_doctorate": [
+      {
+        "name": "08_신문/19210627_매일신보2면_구지박사.png",
+        "url": "https://drive.google.com/file/d/1L6X9-ZUbjMMyEdG0svuBXbGvLXN8zGd1/view?usp=sharing",
+        "bytes": 904952
+      },
+      {
+        "name": "08_신문/19210627_매일신보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1x-P0gfhS5gbaXcYZ7HUmOWJyRe9JYvcs/view?usp=sharing",
+        "bytes": 7815751
+      }
+    ],
+    "p3_cs_19330922_midwives_assembly": [
+      {
+        "name": "08_신문/19330922_朝鮮新聞2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1X2d-vkVleBb1fA4tknH5taMame5UYnQU/view?usp=sharing",
+        "bytes": 9843864
+      },
+      {
+        "name": "08_신문/19330922_朝鮮新聞2면_산파회총회.png",
+        "url": "https://drive.google.com/file/d/1-SdB7Xoi4zw3-n2CRvAE7FbK_hYUFn-3/view?usp=sharing",
+        "bytes": 889622
+      }
+    ],
+    "p3_cs_19330922_kuji_returns": [
+      {
+        "name": "08_신문/19330922_朝鮮新聞2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1X2d-vkVleBb1fA4tknH5taMame5UYnQU/view?usp=sharing",
+        "bytes": 9843864
+      },
+      {
+        "name": "08_신문/19330922_朝鮮新聞2면_부인과학회.png",
+        "url": "https://drive.google.com/file/d/1Nz6qJvizQsVrrmFFFRJs1MD3t4xN1iRN/view?usp=sharing",
+        "bytes": 1483062
+      }
+    ],
+    "p3_kn_19311228_kawamura_again": [
+      {
+        "name": "08_신문/19311228_京城日報2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1d-ID6zXdH7i81pFNAwHlIaqKPowrJUXu/view?usp=sharing",
+        "bytes": 13162212
+      },
+      {
+        "name": "08_신문/19311228_京城日報2면_의학생.png",
+        "url": "https://drive.google.com/file/d/1jXEcr4mnk7ek7mfy231x8Cvl_Y10R1Z0/view?usp=sharing",
+        "bytes": 822376
+      }
+    ],
+    "p3_cs_19311228_kawamura_inn": [
+      {
+        "name": "08_신문/19311228_朝鮮新聞2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1A2HFaAg-NdAV1txocPN38NBkSjbutpeL/view?usp=sharing",
+        "bytes": 7489151
+      },
+      {
+        "name": "08_신문/19311228_朝鮮新聞2면_의전3학년.png",
+        "url": "https://drive.google.com/file/d/1ANyRPl5HVjYcvhY0E9vC0bQ_fwopnzkm/view?usp=sharing",
+        "bytes": 737351
+      }
+    ],
+    "p3_ms_19310401_medical_entrants": [
+      {
+        "name": "08_신문/19310401_매일신보7면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1vLi_EyOue_p-BNEmDCTdysBt8wTidb0N/view?usp=sharing",
+        "bytes": 8011338
+      },
+      {
+        "name": "08_신문/19310401_매일신보7면_의전합격자.png",
+        "url": "https://drive.google.com/file/d/1n4U17YIlkFqWPYM9zn-aqg6UPrTXzpWN/view?usp=sharing",
+        "bytes": 422345
+      }
+    ],
+    "p3_ms_19410125_paik_opens": [
+      {
+        "name": "08_신문/19410125_매일신보3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1kxY-4cALxx7hfYFOfu4Y1Oo7ec_HGThe/view?usp=sharing",
+        "bytes": 4895890
+      },
+      {
+        "name": "08_신문/19410125_매일신보3면_백인제개업.png",
+        "url": "https://drive.google.com/file/d/1DBh3g3rDTCceQe0iBOgQwEF24eSFiRoz/view?usp=sharing",
+        "bytes": 790849
+      }
+    ],
+    "p3_ms_19280129_anatomy_age": [
+      {
+        "name": "08_신문/19280129_매일신보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/15jPn20D-aC969757H0bcuoDchxp41jZW/view?usp=sharing",
+        "bytes": 6630312
+      },
+      {
+        "name": "08_신문/19280129_매일신보2면_의전생자살기도.png",
+        "url": "https://drive.google.com/file/d/1R7SeUBJfykEW1AU7cc2w5XSQ9CYR4kfO/view?usp=sharing",
+        "bytes": 2757872
+      }
+    ],
+    "p3_cs_19240709_uemura_opens": [
+      {
+        "name": "08_신문/19240709_朝鮮新聞3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1JjzsTbHSQ-wCPNAWWBmJQjMVN-OP33P_/view?usp=sharing",
+        "bytes": 6776176
+      },
+      {
+        "name": "08_신문/19240709_朝鮮新聞3면_우에무라개업.png",
+        "url": "https://drive.google.com/file/d/1iqYVHNuCU9Gkqm0WwQeHU8msdOedZkkJ/view?usp=sharing",
+        "bytes": 638472
+      }
+    ],
+    "p3_ndl_hirokawa_church_1934": [
+      {
+        "name": "05_일본_국회도서관/1934_日本基督教会年鑑_小千谷廣川條太郎.png",
+        "url": "https://drive.google.com/file/d/1Qw_-CIkBKg45251X6mrfocb7Ud5TAfdZ/view?usp=sharing",
+        "bytes": 124761
+      }
+    ],
+    "p3_kn_19300816_adachi_seoul": [
+      {
+        "name": "08_신문/19300816_京城日報_足立氏も來る.png",
+        "url": "https://drive.google.com/file/d/1CUWwlgOjgaTZ29TMosOMlZKHi1IFDBBf/view?usp=sharing",
+        "bytes": 1940940
+      },
+      {
+        "name": "08_신문/19300816_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1WCJF2-LAElIeo9kQqZ5XVNsqsiN8-aEP/view?usp=sharing",
+        "bytes": 8079887
+      }
+    ],
+    "p3_ms_19220811_takayama_blood": [
+      {
+        "name": "08_신문/19220811_매일신보_내선인혈액.png",
+        "url": "https://drive.google.com/file/d/1-G_g23R510Zzkc0NYZzZurMHWQ6bSxu2/view?usp=sharing",
+        "bytes": 329891
+      },
+      {
+        "name": "08_신문/19220811_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1D7Eu6_v-BGFudCjgyy79pP--HU7eimNx/view?usp=sharing",
+        "bytes": 7881113
+      }
+    ],
+    "p3_ms_19230217_takayama_seal": [
+      {
+        "name": "08_신문/19230217_매일신보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1yMsemDWXuEowZlcyhUjjwi-X9q9Ksnpy/view?usp=sharing",
+        "bytes": 6765540
+      },
+      {
+        "name": "08_신문/19230217_매일신보_민영찬도장감정.png",
+        "url": "https://drive.google.com/file/d/1t3Fsk4MT2viyTnce3Wul53qphCTdf6gg/view?usp=sharing",
+        "bytes": 1028782
+      }
+    ],
+    "p3_kn_19351206_takayama_president": [
+      {
+        "name": "08_신문/19351206_京城日報_城大후임총장五里霧中.png",
+        "url": "https://drive.google.com/file/d/1LVLl68asrYxzp1gKzBFT458PlGdIYnL1/view?usp=sharing",
+        "bytes": 3352896
+      },
+      {
+        "name": "08_신문/19351206_京城日報_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1ItF-nvIjYC1b7trE9qruy8OMK9NnIYjJ/view?usp=sharing",
+        "bytes": 12760956
+      }
+    ],
+    "p3_kn_19260918_ogawa_surgery": [
+      {
+        "name": "08_신문/19260918_경성일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/191AbEno0iW5uCR4DADNZuF3_T5Kq3_yU/view?usp=sharing",
+        "bytes": 8396825
+      },
+      {
+        "name": "08_신문/19260918_경성일보2면_총독부의원외과부장오가와.png",
+        "url": "https://drive.google.com/file/d/1IoX0yMMAik-pl6_6dm2SGvU1SkhqN7-c/view?usp=sharing",
+        "bytes": 760771
+      }
+    ],
+    "p3_kn_19261230_sudden_deaths": [
+      {
+        "name": "08_신문/19261230_경성일보7면_급사자장례.png",
+        "url": "https://drive.google.com/file/d/1Pb_ci5Jsy_SHQuJvdcKe-IRc5bWDH9wY/view?usp=sharing",
+        "bytes": 524789
+      },
+      {
+        "name": "08_신문/19261230_경성일보7면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1BVRu5XMDiMYAEEHNTMW7xzZtSqEh6Pl7/view?usp=sharing",
+        "bytes": 8378373
+      }
+    ],
+    "p3_kn_19270114_wounded_recover": [
+      {
+        "name": "08_신문/19270114_경성일보2면_동척사원경과양호.png",
+        "url": "https://drive.google.com/file/d/1lEdsiRHqG_Zx2JKGs2qV9tBBAIPsm1e5/view?usp=sharing",
+        "bytes": 590951
+      },
+      {
+        "name": "08_신문/19270114_경성일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1FaeDJcVEmHIKROHMX8ZHesJTRET1GthL/view?usp=sharing",
+        "bytes": 8322080
+      }
+    ],
+    "p3_md_19270625_na_eungseop": [
+      {
+        "name": "08_신문/19270625_중외일보2면_나응섭안동현사진.png",
+        "url": "https://drive.google.com/file/d/15GpnjJkPXF0w5O6H1xBkhZXr0VLuxNqK/view?usp=sharing",
+        "bytes": 300465
+      },
+      {
+        "name": "08_신문/19270625_중외일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1kGEGj1PcqPS90-VBjZq2P1969rZRnVxH/view?usp=sharing",
+        "bytes": 3601470
+      }
+    ],
+    "p3_ms_19280629_yi_hwaik_trial": [
+      {
+        "name": "08_신문/19280629_매일신보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1DCM2mLrAq6EtnOVNDc0mWnDhjnQyGUzH/view?usp=sharing",
+        "bytes": 7752038
+      },
+      {
+        "name": "08_신문/19280629_매일신보2면_이화익최천호공판.png",
+        "url": "https://drive.google.com/file/d/1vhf8cnDngwrEraMXKT-VpISegfh2wRlN/view?usp=sharing",
+        "bytes": 2079975
+      }
+    ],
+    "p3_cs_19281228_tabata_memorial": [
+      {
+        "name": "08_신문/19281228_조선신문5면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/14YpOufuvFCw8eQm12KZLI0PVIFXTLbRi/view?usp=sharing",
+        "bytes": 8964791
+      },
+      {
+        "name": "08_신문/19281228_조선신문5면_희생경관추도회.png",
+        "url": "https://drive.google.com/file/d/1mr-iJDryj7WMgBtSwDn3krRdGL6um4PD/view?usp=sharing",
+        "bytes": 1748857
+      }
+    ],
+    "p3_kn_19441108_takagi_obituary": [
+      {
+        "name": "08_신문/19441108_경성일보2면_다카기요시에부고.png",
+        "url": "https://drive.google.com/file/d/1-fo_1X5QZ5ffnfaYJr1JLaCPMX6zpwqe/view?usp=sharing",
+        "bytes": 619572
+      },
+      {
+        "name": "08_신문/19441108_경성일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1PVfK_0hp3YiZ8VCo1B-2Fc1E8b5QZtRI/view?usp=sharing",
+        "bytes": 10640607
+      }
+    ],
+    "p3_cs_19370508_kim_portrait": [
+      {
+        "name": "08_신문/19370508_조선신문2면_김종익유언과사진.png",
+        "url": "https://drive.google.com/file/d/1vJYoT_R_iudeXIHhOX3I96IOHbMjH8j9/view?usp=sharing",
+        "bytes": 2137875
+      },
+      {
+        "name": "08_신문/19370508_조선신문2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/10lkntDsFf-xU5NEWiaquqXY098s8KvPS/view?usp=sharing",
+        "bytes": 12466057
+      }
+    ],
+    "p3_ms_19380403_directors_resign": [
+      {
+        "name": "08_신문/19380403_매일신보3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1j9sCnMrTJOFE2meN-_A-XNYDhIAbhg4r/view?usp=sharing",
+        "bytes": 7711804
+      },
+      {
+        "name": "08_신문/19380403_매일신보3면_이사셋사임.png",
+        "url": "https://drive.google.com/file/d/1NOlJMOotYjuS91lq2_E50Q94DaB-VNH1/view?usp=sharing",
+        "bytes": 692749
+      }
+    ],
+    "p3_cs_19380403_four_object": [
+      {
+        "name": "08_신문/19380403_조선신문7면_네사람의반대.png",
+        "url": "https://drive.google.com/file/d/1P8L2fVvbrJ2vxcTIfrzdfKRIfeG9-f4N/view?usp=sharing",
+        "bytes": 1649842
+      },
+      {
+        "name": "08_신문/19380403_조선신문7면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1eiUgx7uSOJ4SVSiLYXCn4PsgpjLoMjuv/view?usp=sharing",
+        "bytes": 12142402
+      }
+    ],
+    "p3_cs_19380410_school_approved": [
+      {
+        "name": "08_신문/19380410_조선신문3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1mSsMmn76STljBFWcAbUXO09KGMVQHIoo/view?usp=sharing",
+        "bytes": 12537299
+      },
+      {
+        "name": "08_신문/19380410_조선신문3면_여의전인가.png",
+        "url": "https://drive.google.com/file/d/1CKKATJ1ZCYr_S-xnzvd-DuzSSuh-Y2Mn/view?usp=sharing",
+        "bytes": 1330883
+      }
+    ],
+    "p3_kn_19451114_jeong_gucheung": [
+      {
+        "name": "08_신문/19451114_경성일보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/18dUFPJ2dhNGrimyP2s6VtChDEY1BaQey/view?usp=sharing",
+        "bytes": 5137301
+      },
+      {
+        "name": "08_신문/19451114_경성일보2면_정구충교장담.png",
+        "url": "https://drive.google.com/file/d/1aVN3jne4a6sbhuWNDDPVJOHqeRoZH0JM/view?usp=sharing",
+        "bytes": 1504921
+      }
+    ],
+    "p3_kn_19270607_kim_takwon_clinic": [
+      {
+        "name": "08_신문/19270607_경성일보_김탁원정신과개업.png",
+        "url": "https://drive.google.com/file/d/1luK4RqUTHucEY4zb3rm9jWC5jaxwtR_M/view?usp=sharing",
+        "bytes": 263886
+      },
+      {
+        "name": "08_신문/19270607_경성일보_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1fkZd9rB85v6OZ-LVfy87izgiRJYMBmsd/view?usp=sharing",
+        "bytes": 7555691
+      }
+    ],
+    "p3_ms_19400317_kim_takwon_funeral": [
+      {
+        "name": "08_신문/19400317_매일신보3면_김탁원영결식.png",
+        "url": "https://drive.google.com/file/d/1gnkYFFTtcOxsWJFvVUSEAJbtu7VFm1pf/view?usp=sharing",
+        "bytes": 119724
+      },
+      {
+        "name": "08_신문/19400317_매일신보3면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1MhnsPGEvcd73WoRWc8qsfZtbr4TP4I_K/view?usp=sharing",
+        "bytes": 5147274
+      }
+    ],
+    "p3_ms_19411027_school_ceremony": [
+      {
+        "name": "08_신문/19411027_매일신보2면_면전체.jpg",
+        "url": "https://drive.google.com/file/d/1QUOSxUIYBuFK6sIYFj0kf7gwreAGw4Aw/view?usp=sharing",
+        "bytes": 4851593
+      },
+      {
+        "name": "08_신문/19411027_매일신보2면_여의전개교식.png",
+        "url": "https://drive.google.com/file/d/1siYfsOvOfhzcuLYMlQuU6x4qybubwP2E/view?usp=sharing",
+        "bytes": 573888
+      }
+    ],
+    "p3_ndl_keijo_isen_1927_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1447278_f53.png",
+        "url": "https://drive.google.com/file/d/1eeEyicFySQulwDncPnN-felDp9PHLtGJ/view?usp=sharing",
+        "bytes": 2406806
+      }
+    ],
+    "p3_ndl_keijo_isen_1928_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1447280_f60.png",
+        "url": "https://drive.google.com/file/d/1MH0cbitd5G2TNg6cTpqjZgetflEPsjda/view?usp=sharing",
+        "bytes": 2282369
+      }
+    ],
+    "p3_ndl_keijo_isen_1929_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1447282_f67.png",
+        "url": "https://drive.google.com/file/d/117l5by5bFUoUHoDjciEB9MXmU5ohqFyc/view?usp=sharing",
+        "bytes": 2408238
+      }
+    ],
+    "p3_ndl_keijo_isen_1932_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1447290_f84.png",
+        "url": "https://drive.google.com/file/d/1XmyJqWjXvBraurRnUH2tb128YcYJCoHi/view?usp=sharing",
+        "bytes": 2726191
+      }
+    ],
+    "p3_ndl_keijo_isen_1933_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1447298_f85.png",
+        "url": "https://drive.google.com/file/d/1AyDHh9rXiRUEuxzTrHvW129g3XFJLJRI/view?usp=sharing",
+        "bytes": 2798978
+      }
+    ],
+    "p3_ndl_keijo_isen_1934_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1453093_f86.png",
+        "url": "https://drive.google.com/file/d/1KfxgAZKOOPmP0vEGu-sKVMLBTKVx8B4R/view?usp=sharing",
+        "bytes": 3421508
+      }
+    ],
+    "p3_ndl_keijo_isen_1940_roster": [
+      {
+        "name": "05_일본_국회도서관/ndl_1456663_f107.png",
+        "url": "https://drive.google.com/file/d/1TLDJMj0fQV21KE87Fcm_-1cPEqL7elC-/view?usp=sharing",
+        "bytes": 3450737
+      }
+    ],
+    "p3_ndl_keijo_isen_1927_rules": [
+      {
+        "name": "05_일본_국회도서관/ndl_1447278_f19.png",
+        "url": "https://drive.google.com/file/d/1VPGQ_NWmCmnadr-lStuvF7IFwl51Xgcn/view?usp=sharing",
+        "bytes": 646225
+      }
+    ],
+    "p4_ms_19160325_graduation": [
+      {
+        "name": "08_신문/매일신보_19160325_2면.jpg",
+        "url": "https://drive.google.com/file/d/1RA6rWBbFEx0YCVqr3WcYjkpDb6ALm4YH/view?usp=sharing",
+        "bytes": 8095224
+      }
+    ],
+    "p4_ms_19291214_im_myeongjae": [
+      {
+        "name": "08_신문/매일신보_19291214_2면.jpg",
+        "url": "https://drive.google.com/file/d/1lRT6LJhIjjItuNYYWAz-G8LU7EtseQ8T/view?usp=sharing",
+        "bytes": 8170967
+      }
+    ],
+    "p4_nenpo7_1919_1920_staff": [
+      {
+        "name": "05_일본_국회도서관/ndl_1901008_1919년말_직원표_1.png",
+        "url": "https://drive.google.com/file/d/1v9vg-0GzsmkbPbxrKkW9bKCvO_8o5xAv/view?usp=sharing",
+        "bytes": 3433471
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_1901008_1919년말_직원표_2.png",
+        "url": "https://drive.google.com/file/d/1RiwYJRsO77u0TNfqkU339v9sQKAdoyZO/view?usp=sharing",
+        "bytes": 3065738
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_1901008_1920년말_직원표.png",
+        "url": "https://drive.google.com/file/d/1eNfbRMu55z1bPPoAk9mbOl205b9gCsd5/view?usp=sharing",
+        "bytes": 3126028
+      }
+    ],
+    "p4_nenpo9_1922_staff": [
+      {
+        "name": "05_일본_국회도서관/ndl_1881310_1922년말_직원표.png",
+        "url": "https://drive.google.com/file/d/143sIz0iavqygvRU4rVrVDjTiMIffkacz/view?usp=sharing",
+        "bytes": 2289620
+      }
+    ],
+    "p4_ilan_1940_former_staff": [
+      {
+        "name": "05_일본_국회도서관/ndl_1456663_f88_165쪽.png",
+        "url": "https://drive.google.com/file/d/1MNA1gwWA-Dlx0636GA4a0q6BLH2Een9m/view?usp=sharing",
+        "bytes": 866213
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_1456663_f89.png",
+        "url": "https://drive.google.com/file/d/1-kPX47-ZQN6Bq-uJVbKTYAhTCwtfmEAW/view?usp=sharing",
+        "bytes": 2267874
+      }
+    ],
+    "p4_ms_19320814_yu_iljun": [
+      {
+        "name": "08_신문/매일신보_19320814_2면.jpg",
+        "url": "https://drive.google.com/file/d/1EylsQUN6rxCEV45PEy-2Q3hxypPdfyoQ/view?usp=sharing",
+        "bytes": 6860681
+      }
+    ],
+    "p4_da_yu_iljun_articles": [
+      {
+        "name": "08_신문/동아일보_19281214_3면.jpg",
+        "url": "https://drive.google.com/file/d/1gAx7eBbmbRIqaGpqPl3gSYghyrR6uJDH/view?usp=sharing",
+        "bytes": 508188
+      },
+      {
+        "name": "08_신문/동아일보_19320814_2면.jpg",
+        "url": "https://drive.google.com/file/d/1iTaimTTdq08w9BaR-q3_Zh7VZyElogzI/view?usp=sharing",
+        "bytes": 509977
+      },
+      {
+        "name": "08_신문/동아일보_19350101_21면.jpg",
+        "url": "https://drive.google.com/file/d/1pUvUkYgSvqGWEq_FAmmgh59MZLjgxnvS/view?usp=sharing",
+        "bytes": 440396
+      },
+      {
+        "name": "08_신문/동아일보_19400628_3면.jpg",
+        "url": "https://drive.google.com/file/d/1oSgzYpoukkpMYKDg_UuPy6xoeZB_MEuC/view?usp=sharing",
+        "bytes": 605965
+      }
+    ],
+    "p4_cs_19091110_italy_birthday": [
+      {
+        "name": "08_신문/조선신문_19091110_2면_카사티기사.png",
+        "url": "https://drive.google.com/file/d/1-c0LocWuHs1nIIdPorONkZ-PTWt3Diz1/view?usp=sharing",
+        "bytes": 639109
+      }
+    ],
+    "p4_cs_19091120_casati_admitted": [
+      {
+        "name": "08_신문/조선신문_19091120_2면_카사티기사.png",
+        "url": "https://drive.google.com/file/d/1YPfaRszA0fGXmKgjDA_kG2w8OfyXqj_K/view?usp=sharing",
+        "bytes": 1053646
+      }
+    ],
+    "p4_cs_19091212_casati_death": [
+      {
+        "name": "08_신문/조선신문_19091212_2면.png",
+        "url": "https://drive.google.com/file/d/1f79cjThWZ9zcHj4DtdpeKoULJLBW1RWy/view?usp=sharing",
+        "bytes": 6900420
+      }
+    ],
+    "p4_denicola_2024_casati_typhoid": [
+      {
+        "name": "12_카사티_논문·명단/denicola_2024_bertuccioli.pdf",
+        "url": "https://drive.google.com/file/d/1jUNOLTRLMUm-oE6ZqPkbvx6a6aKw8CxX/view?usp=sharing",
+        "bytes": 8522854
+      }
+    ],
+    "p4_cs_19091103_boger_pneumonia": [
+      {
+        "name": "08_신문/조선신문_19091103_2면_보저기사.png",
+        "url": "https://drive.google.com/file/d/1OkL65WzUW6Oxafc35W8VjVFEtrO2y8zg/view?usp=sharing",
+        "bytes": 156885
+      }
+    ],
+    "p4_cs_19091204_boger_recovered": [
+      {
+        "name": "08_신문/조선신문_19091204_2면_보저기사.png",
+        "url": "https://drive.google.com/file/d/14CU6ev9JQCm7VKgJMpo_wWZVgGhDZomT/view?usp=sharing",
+        "bytes": 123151
+      }
+    ],
+    "p4_hs_19091204_boger_recovered": [
+      {
+        "name": "08_신문/황성신문_19091204_2면.jpg",
+        "url": "https://drive.google.com/file/d/1XOBdtSqHUOtDcEaPpQ63tivMbZkt5RMh/view?usp=sharing",
+        "bytes": 1344203
+      }
+    ],
+    "p4_dm_19091204_boger_recovered": [
+      {
+        "name": "08_신문/대한매일신보_19091204_2면_보저기사.png",
+        "url": "https://drive.google.com/file/d/1HMJXoDgP94VpK0xuDSXHqcqB72Pa7feM/view?usp=sharing",
+        "bytes": 54930
+      }
+    ],
+    "p4_dmh_19091204_boger_recovered": [
+      {
+        "name": "08_신문/대한매일신보_한글판_19091204_3면_보저기사_1.png",
+        "url": "https://drive.google.com/file/d/12lms9KmuXHQab_1Jjav1Nl7Ui91XJbPW/view?usp=sharing",
+        "bytes": 15824
+      },
+      {
+        "name": "08_신문/대한매일신보_한글판_19091204_3면_보저기사_2.png",
+        "url": "https://drive.google.com/file/d/1Hbjzf016TxemadE5q-hHJWGQfMzpUYOA/view?usp=sharing",
+        "bytes": 25431
+      }
+    ],
+    "p4_jacar_19091107_boger_condition": [
+      {
+        "name": "02_보저중령/JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf",
+        "url": "https://drive.google.com/file/d/1tIv1IgeB_yo7LBLyFlUS9m29Wur6ZO-G/view?usp=sharing",
+        "bytes": 1298561
+      }
+    ],
+    "p4_jacar_19091126_boger_self_pay": [
+      {
+        "name": "02_보저중령/JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf",
+        "url": "https://drive.google.com/file/d/1tIv1IgeB_yo7LBLyFlUS9m29Wur6ZO-G/view?usp=sharing",
+        "bytes": 1298561
+      }
+    ],
+    "p4_jacar_19100106_boger_reception_fund": [
+      {
+        "name": "02_보저중령/JACAR_C07042109800_19100106_hospital_bill.pdf",
+        "url": "https://drive.google.com/file/d/1ifZOIvOr5nQ6F6pBlC8YuaodD-sSGFqT/view?usp=sharing",
+        "bytes": 1339726
+      }
+    ],
+    "p4_bystander_19070612_boger": [
+      {
+        "name": "02_보저중령/IA_Bystander_19070612_p544.pdf",
+        "url": "https://drive.google.com/file/d/1Okd1hUcPVGaTrRWHmTPDrT9oGgKpfCXB/view?usp=sharing",
+        "bytes": 186470
+      }
+    ],
+    "p4_ndl_19071114_tochigi_attaches": [
+      {
+        "name": "05_일본_국회도서관/ndl_843741_f112.jpg",
+        "url": "https://drive.google.com/file/d/18D0_pAS1woCBC-Y6QNit34cjG3_7lszs/view?usp=sharing",
+        "bytes": 4707652
+      },
+      {
+        "name": "05_일본_국회도서관/ndl_843751_f54.jpg",
+        "url": "https://drive.google.com/file/d/1GIOVqjrhHB3QVKJkfnS9AEvXFZEL9xFK/view?usp=sharing",
+        "bytes": 2114580
+      }
+    ],
+    "p4_kankoku_shisei_19060712_site": [
+      {
+        "name": "11_통감부문서·실록·사전/통감부문서_jh_091_0060_0080_제8회시정개선협의회_대한의원부지.txt",
+        "url": "https://drive.google.com/file/d/1Jrj0WWUQ63FD3foqsA-S3RBkan3Nj3pv/view?usp=sharing",
+        "bytes": 3587
+      }
+    ],
+    "p4_jsg_190607_madeungsan_map": [
+      {
+        "name": "01_옛사진·그림/jsg_1906_madeungsan_RD04549.jpg",
+        "url": "https://drive.google.com/file/d/1JngAq7SlkhMLzZ-zkd0gMGzwXU0GpZZV/view?usp=sharing",
+        "bytes": 1003983
+      }
+    ],
+    "p4_lee_2016_daehan_main_plan": [
+      {
+        "name": "14_국내_논문/이규철_2016_대한의원본관의건축과정과건축계획적특성_의사학25권1호.pdf",
+        "url": "https://drive.google.com/file/d/1Q1XBJpNHmNkF6NIWSZbLGLnb6UQixP3d/view?usp=sharing",
+        "bytes": 3581880
+      }
+    ],
+    "p4_lee_2026_daehan_layout": [
+      {
+        "name": "14_국내_논문/이규철_2026_대한의원건축공사의과정과배치계획적특성연구_건축역사연구35권2호.pdf",
+        "url": "https://drive.google.com/file/d/1B8EC9xt5N59V2zmXoBsJtE8kC1fHFicY/view?usp=sharing",
+        "bytes": 4425975
+      }
+    ],
+    "p4_hwangseong_1902_gyeonghuigung_bridge": [
+      {
+        "name": "08_신문/19020728_19021112_황성신문_경운궁_서궐_홍교.txt",
+        "url": "https://drive.google.com/file/d/1dS7DMltbuFjXJ4J6BqXgqrDSuiqVJYxX/view?usp=sharing",
+        "bytes": 1998
+      }
+    ],
+    "p4_sillok_18830310_gyeonghuigung_jachoso": [
+      {
+        "name": "11_통감부문서·실록·사전/고종실록_kza_12003010_12003014_경희궁자초소화재.txt",
+        "url": "https://drive.google.com/file/d/1gdIQ4Q5oOHDj3G2HIx0SMnl6IfNZ0iG-/view?usp=sharing",
+        "bytes": 4376
+      }
+    ],
+    "p4_allen_1904_powder_mill_viaduct": [
+      {
+        "name": "09_영문_원문_글/1904_allen_korea_fact_and_fancy_p174_p228.txt",
+        "url": "https://drive.google.com/file/d/1kavKb7IfUppz-7SoYUHsBGhw9LRDhtGk/view?usp=sharing",
+        "bytes": 2600
+      }
+    ],
+    "p4_kcda_authority_enshoff": [
+      {
+        "name": "11_통감부문서·실록·사전/KCDA_01-PE_0368_엔스호프_도미니코.txt",
+        "url": "https://drive.google.com/file/d/1tMlzdt8CVmxs4ErtTuaIZ7M0Ur7y7SSu/view?usp=sharing",
+        "bytes": 2174
+      }
+    ],
+    "p4_kcda_paiktong_lageplan": [
+      {
+        "name": "01_옛사진·그림/KCDA_00005221_paiktong_lageplan.jpg",
+        "url": "https://drive.google.com/file/d/1Bgz7BmTtVZH1hYxrLi-grlhrh9Bd1yu-/view?usp=sharing",
+        "bytes": 251933
+      }
+    ],
+    "p4_kcda_1930_daigaku_byoin_r45166": [
+      {
+        "name": "01_옛사진·그림/KCDA_00042515_daigaku_byoin_r45166.jpg",
+        "url": "https://drive.google.com/file/d/1c5X-Gg--G6uxIiRu4HSOj-ESOskhdWn0/view?usp=sharing",
+        "bytes": 207217
+      }
+    ],
+    "p4_kcda_daigaku_byoin_film_p1111": [
+      {
+        "name": "01_옛사진·그림/KCDA_00044844_daigaku_byoin_P1111_02.jpg",
+        "url": "https://drive.google.com/file/d/1HTeV8Urpoc_tsuRvwIC7k1B9kDXBrbvv/view?usp=sharing",
+        "bytes": 208268
+      }
+    ],
+    "p4_kcda_1930_keijo_univ_r45219": [
+      {
+        "name": "01_옛사진·그림/KCDA_00042568_keijo_univ_r45219.jpg",
+        "url": "https://drive.google.com/file/d/1nnC5_AmmPFARfxq_XBpv_FsxCh0dWuZK/view?usp=sharing",
+        "bytes": 195914
+      }
+    ],
+    "p4_kcda_keijo_univ_film_p1109": [
+      {
+        "name": "01_옛사진·그림/KCDA_00044834_keijo_univ_P1109_04.jpg",
+        "url": "https://drive.google.com/file/d/1bg0gjbn8LVeqHwVJ7REH5vs-Az5ohoUr/view?usp=sharing",
+        "bytes": 175635
+      }
+    ],
+    "p4_kcda_paiktong_view_changgyeong": [
+      {
+        "name": "01_옛사진·그림/KCDA_00056375_paiktong_view_changgyeong.jpg",
+        "url": "https://drive.google.com/file/d/1T-Rg35nmjftMTwvsBkpA7vW28aZPvNt1/view?usp=sharing",
+        "bytes": 162578
+      }
+    ],
+    "p4_bmc_19091204_boger_taihan": [
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul.pdf",
+        "url": "https://drive.google.com/file/d/1ulcFgJ_LunB2MxqvngTo6GFRNmlPrthI/view?usp=sharing",
+        "bytes": 156404192
+      },
+      {
+        "name": "10_서울_선교회보/1909_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/19-kcjsLJX2YFC2RPNTfFft48YSoCwpVJ/view?usp=sharing",
+        "bytes": 684988
+      }
+    ],
+    "p4_bmc_191112_bodin_gov_hospital": [
+      {
+        "name": "10_서울_선교회보/1911_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1q5fOG2RQbcrj9hhnHBv57zD3RzkIUpoQ/view?usp=sharing",
+        "bytes": 497195
+      },
+      {
+        "name": "10_서울_선교회보/1912_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1PoslvpBrm0X57a1DXb-03fwKc6xRFFsW/view?usp=sharing",
+        "bytes": 526960
+      }
+    ],
+    "p4_bmc_1912_1915_paiktong_gov_hospital": [
+      {
+        "name": "10_서울_선교회보/1912_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1PoslvpBrm0X57a1DXb-03fwKc6xRFFsW/view?usp=sharing",
+        "bytes": 526960
+      },
+      {
+        "name": "10_서울_선교회보/1915_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1vZIPwzGllTDpuOXED6ar5vmjiSn0JTIX/view?usp=sharing",
+        "bytes": 1623430
+      }
+    ],
+    "p4_bmc_1915_1921_korean_priests_grand_hopital": [
+      {
+        "name": "10_서울_선교회보/1915_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1vZIPwzGllTDpuOXED6ar5vmjiSn0JTIX/view?usp=sharing",
+        "bytes": 1623430
+      },
+      {
+        "name": "10_서울_선교회보/1920_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1Xa2GrzRIJx_FHfpjlOY53K3QVm7ErMUc/view?usp=sharing",
+        "bytes": 196750
+      },
+      {
+        "name": "10_서울_선교회보/1921_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1h0s4Z3vzZxAXxWEv5zjZ2xeHWSpXsBOz/view?usp=sharing",
+        "bytes": 331038
+      }
+    ],
+    "p4_bmc_192102_bodin_xray": [
+      {
+        "name": "10_서울_선교회보/1921_BMC-Seoul_texte.pdf",
+        "url": "https://drive.google.com/file/d/1h0s4Z3vzZxAXxWEv5zjZ2xeHWSpXsBOz/view?usp=sharing",
+        "bytes": 331038
+      }
+    ]
+  }
+}

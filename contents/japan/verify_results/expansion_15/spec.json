@@ -1,0 +1,125 @@
+{
+  "target_count": 15,
+  "required_fields": [
+    "record_id",
+    "origin_region",
+    "original_language",
+    "category",
+    "reality_type",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "key_excerpt_or_fact",
+    "storytelling_hook",
+    "korean_research_status",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "url_fields": [
+    "source_url"
+  ],
+  "id_fields": [
+    "record_id"
+  ],
+  "text_fields": [
+    "summary",
+    "key_excerpt_or_fact",
+    "storytelling_hook",
+    "map_alignment_notes"
+  ],
+  "numeric_fields": [],
+  "field_specs": {
+    "record_id": {
+      "source": "의미 기반 고유 식별자",
+      "method": "jp_lit_* | jp_story_* | jp_news_* 형식 (기존 국내 56건·일본 40건 총 96건과 중복 금지)"
+    },
+    "origin_region": {
+      "source": "수집 권역",
+      "method": "JP 고정"
+    },
+    "original_language": {
+      "source": "원자료 언어",
+      "method": "ja 고정"
+    },
+    "category": {
+      "source": "4대 유형 분류",
+      "method": "literature_essay | historical_story | newspaper_article | real_figure 중 선택"
+    },
+    "reality_type": {
+      "source": "실재·가상 구분",
+      "method": "fiction | nonfiction_essay | real 중 선택"
+    },
+    "title": {
+      "source": "일본어 원제 및 한국어 설명 병기",
+      "method": "원본 표제·판본 연도 확인 후 그대로 기재"
+    },
+    "date_or_period": {
+      "source": "원본 판권기·발행일 직접 확인값",
+      "method": "NDL 판권기·고베대 기사 발행일 등 1차 확인 연월일 기록 (대표 범위 끝연도 오독 금지)"
+    },
+    "era_ids": {
+      "source": "archive_version.json 시대 체계 (0~5기)",
+      "method": "관련 시대 정수 배열 ([1]~[5])"
+    },
+    "spatial_anchor": {
+      "source": "작품·기사 속 연건동 공간 지점",
+      "method": "대한의원·총독부의원·경성제대병원 내 구체적 공간·병동·장면 명칭"
+    },
+    "target_building_ids": {
+      "source": "viewer/data/buildings.json 실존 건물 ID",
+      "method": "실존 ID 배열 (era_ids와 건물 eras 교집합 필수)"
+    },
+    "anchor_precision": {
+      "source": "공간 특정 수준",
+      "method": "building_exact(단일 건물) | campus_zone(복수 건물·구역) | site_wide(캠퍼스 전역)"
+    },
+    "summary": {
+      "source": "원문 OCR·기사 본문 직접 열람 내용",
+      "method": "장면·인물·사건이 생생하게 드러나도록 사실 기반 2~4문장 평서문 요약"
+    },
+    "key_excerpt_or_fact": {
+      "source": "실제 원문 일본어 인용 + 정확한 한국어 직역 + 쪽수/NDL 코마번호",
+      "method": "NDL OCR·고베대 번각 원문에서 직접 추출한 구절과 쪽수/코마번호 병기"
+    },
+    "storytelling_hook": {
+      "source": "콘텐츠·3D 지도 스토리 카드 활용 포인트",
+      "method": "해당 자료가 영상·전시·지도 핀 콘텐츠로 왜 흥미롭고 시각적/서사적 가치가 높은지 1~2문장 기술"
+    },
+    "korean_research_status": {
+      "source": "국내 학술·웹 교차검색 결과",
+      "method": "unintroduced_in_kr_daehan_studies | rarely_cited_in_kr 중 선택 (실제 한국어 검색 대조 후 판정)"
+    },
+    "source_title": {
+      "source": "원본 도서·잡지·신문 서지 (저자, 출판사, 간행연도 실물 판권기 확인)",
+      "method": "실물 표지·판권기 기준 정확 기재"
+    },
+    "source_institution": {
+      "source": "소장·제공 아카이브 기관",
+      "method": "확인된 공식 기관명 기재"
+    },
+    "source_url": {
+      "source": "직접 접속 HTTP 200 확인된 고유 URL",
+      "method": "리다이렉트 없는 최종 URL (기존 96건 URL과 중복 금지)"
+    },
+    "verification_method": {
+      "source": "검증 방식",
+      "method": "web_direct_fetch 고정 (원문 OCR/기사 직접 열람 확인)"
+    },
+    "rights_and_usage": {
+      "source": "저작권 및 이용조건",
+      "method": "퍼블릭도메인·NDL 인터넷 공개·고베대 공개·저작권 보호 구분 기재"
+    },
+    "map_alignment_notes": {
+      "source": "3D 지도 정합 설계 메모",
+      "method": "해당 건물·시점·카메라 각도 및 기존 96건 항목과의 연계 활용 방안"
+    }
+  }
+}

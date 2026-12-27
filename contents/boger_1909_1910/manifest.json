@@ -1,0 +1,1078 @@
+{
+  "collectionTitle": "대한의원 외국인 입원 환자 1차 자료군 — 주일 영국대사관 무관 리처드 워튼 보저 중령 (Lt.-Col. Richard Wharton Boger, 1909~1911)",
+  "collectionScope": "신규 발굴 보완 자료군 (기존 contents/manifest_combined.json 220건·viewer/data/contents.json 252건 미수록)",
+  "collectionVersion": "1.0.1-carbon-verified",
+  "createdAt": "2026-12-21",
+  "verificationStatus": "CARBON_3TRACK_AUDITED_AND_REMEDIATED (2026-12-21)",
+  "subject": {
+    "fullName": "Richard Wharton Boger",
+    "rank": "Major and Brevet Lieutenant-Colonel, Royal Artillery (왕립포병 소령·명예중령)",
+    "post": "Military Attaché, British Embassy, Tokyo (주일 영국대사관 육군무관, 1907.6.9 ~ 1910.12.28)",
+    "birthDate": "1868-09-04",
+    "deathDate": "1910-12-28T10:30+09:00",
+    "deathPlace": "15 Daimachi, Akasaka, Tokyo (도쿄 아카사카 다이마치 15번지 자택)",
+    "burialPlace": "Zoshigaya Cemetery, Tokyo (도쿄 조시가야 묘지, 1910-12-31 영결식)",
+    "daehanHospitalStay": "1909-10-30 ~ 1909-12-15 (47일간, 경성 대한의원)",
+    "illness1909": "만주 여행 중 발병한 중증 폐렴 (a very severe attack of pneumonia contracted while travelling in Manchuria)",
+    "causeOfDeath1910": "양측성 폐렴 (double pneumonia, 1910-12-22 오후 발병 → 48시간 의식불명 → 12-28 오전 10:30 사망)"
+  },
+  "summary": {
+    "totalVerifiedRecords": 23,
+    "byGroup": {
+      "A_JACAR_일본공문서": 11,
+      "B_영국공식관보_아카이브": 6,
+      "C_동시대신문_정기간행물": 6
+    },
+    "byOriginRegion": {
+      "JP": 11,
+      "EN": 12
+    },
+    "localRawFiles": 8,
+    "localPlateFiles": 11,
+    "unverifiedFollowupItems": 4
+  },
+  "rawFiles": {
+    "IA_HongKongDailyPress_19101229_leaf1.jpg": {
+      "rel_path": "sources/boger_1909_1910/IA_HongKongDailyPress_19101229_leaf1.jpg",
+      "bytes": 4823768,
+      "sha256": "5d96cdf820210fa130b05887c9c8d4224fda585a53bc9d4f706903538c35019a"
+    },
+    "IA_JapanTimes_19101229.pdf": {
+      "rel_path": "sources/boger_1909_1910/IA_JapanTimes_19101229.pdf",
+      "bytes": 7112795,
+      "sha256": "3a58902b0b00ddb9ac1e69c1b22e53dcfdc7cb21d36bdb5b558b43aa9528026d"
+    },
+    "IA_JapanWeeklyMail_19101231_leaf800.jpg": {
+      "rel_path": "sources/boger_1909_1910/IA_JapanWeeklyMail_19101231_leaf800.jpg",
+      "bytes": 3211405,
+      "sha256": "840866b9004cb71a1df3af7af9db392b44c7b0496a6c72ab5c696767bf672b40"
+    },
+    "IA_JapanWeeklyMail_191012_leaf806.jpg": {
+      "rel_path": "sources/boger_1909_1910/IA_JapanWeeklyMail_191012_leaf806.jpg",
+      "bytes": 3163898,
+      "sha256": "a02de305eb3a650b9d70cded929e65275efd92c316d57f8fa32bf2cd41c0556c"
+    },
+    "JACAR_C02031308900_19101228_19110314_funeral.pdf": {
+      "rel_path": "sources/boger_1909_1910/JACAR_C02031308900_19101228_19110314_funeral.pdf",
+      "bytes": 3507171,
+      "sha256": "65fb67e89de38ac328995bcb85c74120b5ff92ce8bf7a46f8b8c1ee3ed99c862"
+    },
+    "JACAR_C04014562200_19091103_acting_attache.pdf": {
+      "rel_path": "sources/boger_1909_1910/JACAR_C04014562200_19091103_acting_attache.pdf",
+      "bytes": 170698,
+      "sha256": "25fd88e6fbff7cc79df172aadd706d8e318cf275da7d7984c5c955cc40d34d61"
+    },
+    "JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf": {
+      "rel_path": "sources/boger_1909_1910/JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf",
+      "bytes": 1298561,
+      "sha256": "c447ae7f1214e30dc16993145bb1462833897ce4ec8bd57b3afb590f953c12e6"
+    },
+    "JACAR_C07042109800_19100106_hospital_bill.pdf": {
+      "rel_path": "sources/boger_1909_1910/JACAR_C07042109800_19100106_hospital_bill.pdf",
+      "bytes": 1339726,
+      "sha256": "4c18e2b3489b732dbc7d115f355c2fca48d0230cd83bc9e9722efd9dba3955c6"
+    }
+  },
+  "plateFiles": {
+    "01_JACAR_C04014562200_p02_acting_attache_19091103.png": {
+      "rel_path": "contents/boger_1909_1910/plates/01_JACAR_C04014562200_p02_acting_attache_19091103.png",
+      "bytes": 352955,
+      "dimensions": "1490x2106",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "0de536983660c61174ae373ceefe7211441f49327620dfd5fcbe7a3d1b6875d6"
+    },
+    "02_JACAR_C04014573000_p07_macdonald_en_19091127_p1.png": {
+      "rel_path": "contents/boger_1909_1910/plates/02_JACAR_C04014573000_p07_macdonald_en_19091127_p1.png",
+      "bytes": 264977,
+      "dimensions": "1242x1755",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "a51701dafa1b97309d2645429f6efc666f52c06d76e5a366459a0aeb0a940511"
+    },
+    "03_JACAR_C04014573000_p08_macdonald_en_19091127_p2.png": {
+      "rel_path": "contents/boger_1909_1910/plates/03_JACAR_C04014573000_p08_macdonald_en_19091127_p2.png",
+      "bytes": 302877,
+      "dimensions": "1242x1755",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "41497f9e7b53fc2aac1fe1372f08a2681bb36935f875e03aeddf0f3191bfc35a"
+    },
+    "04_JACAR_C04014573000_p15_daehan_interim_bill_19091122.png": {
+      "rel_path": "contents/boger_1909_1910/plates/04_JACAR_C04014573000_p15_daehan_interim_bill_19091122.png",
+      "bytes": 292649,
+      "dimensions": "1242x1755",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "3630b326b20425e753eb2c0a4a124581a039afb2b6df15890df4c346947a63e8"
+    },
+    "05_JACAR_C07042109800_p07_daehan_final_bill_19091215.png": {
+      "rel_path": "contents/boger_1909_1910/plates/05_JACAR_C07042109800_p07_daehan_final_bill_19091215.png",
+      "bytes": 370713,
+      "dimensions": "1490x2106",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "6e9ab515e08f61d1191e058f4b0453ebbf14347a66741cbbff5c57e44493c384"
+    },
+    "06_JACAR_C02031308900_p06_death_notice_pneumonia_19101228.png": {
+      "rel_path": "contents/boger_1909_1910/plates/06_JACAR_C02031308900_p06_death_notice_pneumonia_19101228.png",
+      "bytes": 391999,
+      "dimensions": "1242x1755",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "ae11672030a3f462b1b49f67b44c2f1924f0e1cbb4c2c1044c93fead5386b264"
+    },
+    "07_JACAR_C02031308900_p34_macdonald_en_19110101.png": {
+      "rel_path": "contents/boger_1909_1910/plates/07_JACAR_C02031308900_p34_macdonald_en_19110101.png",
+      "bytes": 181413,
+      "dimensions": "1242x1755",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "6bc6f3fe501ec606d9f55d642853e1ee372403efd4966b8c318d12b415cdfb4f"
+    },
+    "08_JACAR_C02031308900_p44_macdonald_grey_en_19110303.png": {
+      "rel_path": "contents/boger_1909_1910/plates/08_JACAR_C02031308900_p44_macdonald_grey_en_19110303.png",
+      "bytes": 187175,
+      "dimensions": "1242x1755",
+      "render_note": "JACAR 400dpi PDF 축소 전체 면 렌더링",
+      "sha256": "3c370f7fb12dd97ef401deafbffc0c27b9b8c6d8da3418cc36c649eddaaf5a75"
+    },
+    "09_IA_JWM_19101231_obituary_double_pneumonia.png": {
+      "rel_path": "contents/boger_1909_1910/plates/09_IA_JWM_19101231_obituary_double_pneumonia.png",
+      "bytes": 4195358,
+      "dimensions": "1600x2900",
+      "render_note": "신문 원본 1:1 크롭",
+      "sha256": "0354055badcd5242171448876a94924fbd5ab73a1bf6a544e400a5f186f6a45f"
+    },
+    "10_IA_JapanTimes_19101229_obituary_pneumonia.png": {
+      "rel_path": "contents/boger_1909_1910/plates/10_IA_JapanTimes_19101229_obituary_pneumonia.png",
+      "bytes": 132812,
+      "dimensions": "1137x740",
+      "render_note": "신문 원본 1:1 크롭",
+      "sha256": "41f39b322d028d52eb94ac1521e2dad2834183f3a2cb5587efbc702862814d27"
+    },
+    "11_IA_HKDP_19101229_reuters_pneumonia.png": {
+      "rel_path": "contents/boger_1909_1910/plates/11_IA_HKDP_19101229_reuters_pneumonia.png",
+      "bytes": 309178,
+      "dimensions": "893x784",
+      "render_note": "신문 원본 1:1 크롭",
+      "sha256": "aed0662142320c9582b354f66eadb71f351069416e40a887ddc358869e80e128"
+    }
+  },
+  "items": [
+    {
+      "no": 1,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014562200",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "英国大使館付武官代理の件 (영국대사관 부속 무관 대리의 건 — 보저 중령 경성 발병·입원 통보)",
+      "date_or_period": "1909-11-03 (메이지 42년 11월 3일)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 (경성 연건동, 보저 중령 입원) 및 도쿄 주일 영국대사관",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "일본 외무대신 고무라 주타로가 육군대신 데라우치 마사타케에게 보낸 공문(送第301号, pp.2~3)과 육군성 참모총장 앞 이첩안(p.1, 총 3면)이다. 주일 영국대사관 육군무관 R. W. 보저 중령이 경성에서 발병해 입원 중(p.1 病気入院中)이므로 도쿄 복귀 시까지 주일 해군무관 찰스 던다스 대좌(Charles Dundas of Dundas)가 육군무관 직무를 겸임한다는 영국대사 통보를 전달했다.",
+      "key_excerpt_or_fact": "p.2~3 원문: 「今般在本邦英国大使館附陸軍武官中佐『アール、ダブルユー、ボーヂャー』氏京城ニ於テ病氣ニ罹リ候ニ付テハ同中佐帰京迄同大使館附陸軍武官ノ職務ハ同大使館附海軍武官大佐『チャールス、ダンダス、オブ、ダンダス』(행간 영문 Charles Dundas of Dundas)氏ニ於テ兼任可致旨在本邦同國大使ヨリ通牒有之」",
+      "source_title": "壹大日記 明治42年11月 (陸軍省-壹大日記-M42-13-22)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014562200",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014562200",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "원본 PDF(3면, 400dpi 내장 스캔) 다운로드 및 전 면 판독 완료",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "sources/boger_1909_1910/JACAR_C04014562200_19091103_acting_attache.pdf",
+      "local_raw_files": [
+        "sources/boger_1909_1910/JACAR_C04014562200_19091103_acting_attache.pdf"
+      ],
+      "local_raw_sha256": "25fd88e6fbff7cc79df172aadd706d8e318cf275da7d7984c5c955cc40d34d61",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/01_JACAR_C04014562200_p02_acting_attache_19091103.png"
+      ],
+      "visual_description": "1909년 11월 3일자 일본 외무대신 고무라 주타로 발 육군대신 앞 공문 제2면(도판 01, 1490x2106 px 축소 렌더링).",
+      "map_alignment_notes": "1기(1908) 대한의원 입원 사실과 주일 영국대사관 무관 신분을 1차 공문으로 교차 확정.",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)"
+        },
+        {
+          "building_id": "ward_w1",
+          "name": "서 제1호 병실"
+        },
+        {
+          "building_id": "ward_e1",
+          "name": "동 제1호 병실"
+        }
+      ],
+      "relative_media_path": "boger_1909_1910/plates/01_JACAR_C04014562200_p02_acting_attache_19091103.png"
+    },
+    {
+      "no": 2,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014573000",
+      "origin_region": "JP",
+      "original_language": "ja_en",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "ポージャ中佐大韓病院入院中の表謝の件 (보저 중령 대한의원 입원 중 우대 사의 표명 — 주일 영국대사 영문 공한 및 대한의원 11월 22일자 중간 추산 내역서)",
+      "date_or_period": "1909-11-07 ~ 1909-12-10 (주요 문건: 11.20~22 중간 추산, 11.27 영국대사 공한, 12.2 외무성 송부, 12.10 육군성 결재)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관·입원 병동 (경성 연건동)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "보저 중령의 대한의원 입원 사유·담당 의료진·입원비 분담 논의·11월 20~22일자 중간 추산 내역서를 수록한 25면 문서철이다. 주일 영국대사 클로드 맥도널드 경의 1909년 11월 27일자 영문 공한(pp.7~8)은 보저가 만주 여행 중 중증 폐렴(a very severe attack of pneumonia)에 걸려 신의주–경성 열차에서 우지이에 1등군의의 간호를 받으며 이동한 뒤, 한국주차군 사령관 오쿠보 남작 지시로 10월 말 대한의원에 입원했다고 밝혔다. 개별 사의 대상으로 오쿠보 남작, 육군대신 비서관 요시다 중좌(Colonel Yoshida), 대한의원장 기쿠치·부원장 다카시나·특파 군의정 야마구치·군의감 후지타·우지이에 1등군의·원내의사 무라카미·간호사 4명(오쓰카·고가네가와·우스이·고키타)이 등재되었다. 12월 10일 퇴원을 가정해 11월 22일 작성된 대한의원 중간 추산 내역서(p.15, 합계 351원 90전)에는 입원료(42일×5원=210원), 손탁호텔 배달 양식(11.12~12.10, 29일×3원=87원), 양주(11.15~12.10, 15병×1원10전=16원50전), 간병인 식대(41일+7일×80전=38원40전)가 기재되었고, 11월 20일자 전보료 추산서(p.16, 78원 13전) 및 11월 7일 야마구치 군의정 전보·11월 26일 아다치 부관 전보(pp.17~25)가 함께 철해져 있다.",
+      "key_excerpt_or_fact": "영문 원문(p.7): \"Lieutenant-Colonel R.W.Boger, Military Attaché to this Embassy, who is now recovering from a very severe attack of pneumonia contracted while travelling in Manchuria, for which disease he has since the end of October been treated... at the Tai Han Hospital, Seoul\" / 11월 22일자(隆煕参年十一月廿二日) 대한의원 중간 추산 내역서(p.15): 합계 351円90銭(入院料 42日間×5円=210円, 食料 29日間 ソンタックホテルヨリ運搬×3円=87円, 洋酒 15瓶×1円10銭=16円50銭, 附添人食料 41日+7日×80銭=38円40銭) + p.16(11월 20일자) 전보료 추산 78円13銭.",
+      "source_title": "壹大日記 明治42年12月 (陸軍省-壹大日記-M42-14-23)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014573000",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014573000",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "원본 PDF(25면, 400dpi 내장 스캔) 다운로드 및 핵심 면 1:1 크롭·전체 면 판독 완료",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "sources/boger_1909_1910/JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf",
+      "local_raw_files": [
+        "sources/boger_1909_1910/JACAR_C04014573000_19091202_daehan_thanks_and_bill.pdf"
+      ],
+      "local_raw_sha256": "c447ae7f1214e30dc16993145bb1462833897ce4ec8bd57b3afb590f953c12e6",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/02_JACAR_C04014573000_p07_macdonald_en_19091127_p1.png",
+        "contents/boger_1909_1910/plates/03_JACAR_C04014573000_p08_macdonald_en_19091127_p2.png",
+        "contents/boger_1909_1910/plates/04_JACAR_C04014573000_p15_daehan_interim_bill_19091122.png"
+      ],
+      "visual_description": "주일 영국대사 맥도널드 경의 1909년 11월 27일자 영문 감사 공한(도판 02~03) 및 1909년 11월 22일자 대한의원 중간 추산 내역서(도판 04, 1242x1755 px 축소 렌더링).",
+      "map_alignment_notes": "1909년 대한의원 입원 병명(중증 폐렴)·진료진·입원료 단가(1일 5원)·손탁호텔 배달 식대 실태를 입증하는 핵심 1차 사료.",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)"
+        },
+        {
+          "building_id": "ward_w1",
+          "name": "서 제1호 병실"
+        },
+        {
+          "building_id": "ward_e1",
+          "name": "동 제1호 병실"
+        }
+      ],
+      "relative_media_path": "boger_1909_1910/plates/02_JACAR_C04014573000_p07_macdonald_en_19091127_p1.png;boger_1909_1910/plates/03_JACAR_C04014573000_p08_macdonald_en_19091127_p2.png;boger_1909_1910/plates/04_JACAR_C04014573000_p15_daehan_interim_bill_19091122.png"
+    },
+    {
+      "no": 3,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C07042109800",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "英国ボーヂャー中佐入院料及雑費送金の件 (영국 보저 중령 대한의원 최종 입원료 및 잡비 469원 41전 정산·송금)",
+      "date_or_period": "1909-10-30 ~ 1909-12-15 입원 / 1910-01-06 보전 의뢰 · 1910-01-21 송금 · 1910-06-30 결료",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "대한의원 본관·입원 병동 (경성 연건동) → 손탁호텔 (정동)",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "한국주차군 참모장 아카시 모토지로가 1910년 1월 6일 육군차관 이시모토 신로쿠에게 보저 중령 입원·잡비 체당금 보전을 의뢰(韓副會第3号, pp.2~3)하고, 이에 대해 육군차관 이시모토 신로쿠가 1910년 1월 21일 현금 469원 41전을 송금 정산(陸普第181号, p.1; 수령증 회수 결료 6월 30일, p.8)한 문서(8면)이다. 첨부된 1909년 12월 15일자 대한의원 수입관리 주사 이치카와 쓰루마쓰 명의 청구서 사본 4매(pp.4~7)는 각각 p.4 전보료·수수료 62원 91전(전보료 72매분 62원 55전 + 영수증 사본 수수료 36전), p.5 손탁호텔 청구서분 121원 50전(12월 10일 이후 차액 18원의 세부 품목은 별지 미첨부로 미확인), p.6 퇴원 시 손탁호텔 이동 운반비 7원 60전(야마구치 쓰루지로 청구), p.7 대한의원 입원료·간병인 식대 277원 40전(10.30~12.15 47일×5원=235원, 간병인 식대 7일+46일×80전=42원 40전)으로 구성된다.",
+      "key_excerpt_or_fact": "1909-12-15자 청구서 사본 4매 합계 469円41銭 = p.4 電報料·手数料 62円91銭(62.55+0.36) + p.5 ソンタックホテル 121円50銭 + p.6 退院運搬費 7円60銭 + p.7 入院料 47日間×5円(235円)·附添人食料 42円40銭(소계 277円40銭).",
+      "source_title": "参大日記 明治43年5月～6月 (大日記-陸軍省-参大日記-M43-3-49)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C07042109800",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C07042109800",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "원본 PDF(8면, 400dpi 내장 스캔) 다운로드 및 1:1 크롭·전체 면 판독 완료",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "sources/boger_1909_1910/JACAR_C07042109800_19100106_hospital_bill.pdf",
+      "local_raw_files": [
+        "sources/boger_1909_1910/JACAR_C07042109800_19100106_hospital_bill.pdf"
+      ],
+      "local_raw_sha256": "4c18e2b3489b732dbc7d115f355c2fca48d0230cd83bc9e9722efd9dba3955c6",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/05_JACAR_C07042109800_p07_daehan_final_bill_19091215.png"
+      ],
+      "visual_description": "1909년 12월 15일자 대한의원 수입관리 주사 이치카와 쓰루마쓰 명의 입원료·간병인 식대 청구서 사본(p.7, 277원 40전, 도판 05, 1490x2106 px 축소 렌더링).",
+      "map_alignment_notes": "대한의원 운영기(1909년) 실제 최종 입원료 청구서 1차 원문(47일×1일 5원)과 퇴원일(12월 15일)을 실증.",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)"
+        },
+        {
+          "building_id": "ward_w1",
+          "name": "서 제1호 병실"
+        },
+        {
+          "building_id": "ward_e1",
+          "name": "동 제1호 병실"
+        }
+      ],
+      "relative_media_path": "boger_1909_1910/plates/05_JACAR_C07042109800_p07_daehan_final_bill_19091215.png"
+    },
+    {
+      "no": 4,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014594000",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "英国大使館附武官ボウヂァ中佐台湾視察の件 (보저 중령 1910년 2월 대만 시찰 — 경성 퇴원 후 도쿄 복귀·정상 직무 증빙)",
+      "date_or_period": "1910-02 (메이지 43년 2월)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관 → 고베 → 대만 (지룽·타이베이·타이중·타이난·펑산·화롄)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "대한의원 퇴원(1909년 12월 15일) 두 달 뒤인 1910년 2월, 보저 중령이 18일 고베 출항 기선으로 대만 각지 병영과 포대를 시찰하도록 일본 육군성이 대만총독부 육군참모장에게 편의 제공을 통달한 문서(8면)이다. 1909년 중증 폐렴 완치 후 정상 복귀했음을 보여준다.",
+      "key_excerpt_or_fact": "JACAR 카탈로그 초록 요약: 보저 중령(Boger)이 2월 18일 고베 출항 기선으로 대만 지룽·타이베이·타이중·타이난·펑산·화롄 등 각지 부대·포대 시찰을 위해 출발함에 따라 편의 제공을 통달(원본 스캔 미확보로 초록 OCR 상 기선명 원문 한자는 미확인).",
+      "source_title": "壹大日記 明治43年2月 (陸軍省-壹大日記-M43-2-10)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014594000",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014594000",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "JACAR 공식 검색 목록·초록 확인 (원본 PDF 미확보)",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1909년 대한의원 입원 후 완치·정상 활동 타임라인 연결 근거(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 5,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014619500",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "レデー中尉騎兵実施学校参観の件 (1910년 4월 11일 보저 중령의 영국 장교 참관 신청 공문)",
+      "date_or_period": "1910-04-11 (메이지 43년 4월 11일)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관 및 일본 육군성",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "1910년 4월 11일 주일 영국대사관 부속 무관 보저 중령이 영국 육군 기병 중위 레디의 일본 육군 기병실시학교 참관을 신청하고 육군대신 인가를 받은 문서(4면)이다.",
+      "key_excerpt_or_fact": "JACAR 카탈로그 초록 확인: 1910년 4월 11일 주일 영국대사관 부속 무관 육군중좌 보저(ボージャー) 명의로 레디 중위의 기병실시학교 참관 인가 접수.",
+      "source_title": "壹大日記 明治43年4月 (陸軍省-壹大日記-M43-4-12)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014619500",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014619500",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "JACAR 공식 검색 목록·초록 확인 (원본 PDF 미확보)",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 봄 도쿄 정상 근무 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 6,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014620000",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "プライス大尉重砲兵第1聨隊隊付終了礼状の件 (1910년 4월 11일 보저 중령의 일본 육군성 사의 전달 공문)",
+      "date_or_period": "1910-04-11 (메이지 43년 4월 11일)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관 및 일본 육군성",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "영국 육군 O. L. 프라이스 대위의 일본 중포병 제1연대 배속 종료에 대해 1910년 4월 11일 보저 중령이 영국 참모본부 사의를 일본 육군대신 비서관 요시다 도요히코 중좌에게 전달한 문서(4면)이다.",
+      "key_excerpt_or_fact": "JACAR 카탈로그 초록 요약: 1910년 4월 11일 보저 중령이 프라이스 대위 배속 종료 사의 전달 공문을 요시다 도요히코 중좌 앞으로 송부(초록 내 OCR 오식 陸軍大佐秘書官은 원본 스캔 미확보).",
+      "source_title": "壹大日記 明治43年4月 (陸軍省-壹大日記-M43-4-12)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014620000",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014620000",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "JACAR 공식 검색 목록·초록 확인 (원본 PDF 미확보)",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 봄 도쿄 정상 근무 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 7,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C06084986300",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "英国大使館付武官軍馬補充部支部参観の件 (1910년 7월 보저 중령 홋카이도 여행·군마보충부 산본기 지부 시찰)",
+      "date_or_period": "1910-07-05 (메이지 43년 7월 5일 / 7월 10~15일 시찰)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 → 아오모리 산본기·홋카이도",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "1910년 7월 보저 중령이 통역 1명을 대동해 홋카이도로 여행하는 길에 일본 육군 군마보충부 산본기 지부를 시찰하도록 허가한 문서(3면)이다.",
+      "key_excerpt_or_fact": "JACAR 카탈로그 초록 확인: 1910년 7월 10~15일경 홋카이도 여행 도중 통역 1명 동반 군마보충부 산본기 지부(三本木支部) 참관 허가.",
+      "source_title": "貳大日記 明治43年7月 (陸軍省-貳大日記-M43-9-29)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C06084986300",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C06084986300",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "JACAR 공식 검색 목록·초록 확인 (원본 PDF 미확보)",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 여름 장거리 출장 수행 등 건강 회복 상태 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 8,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014669554",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "朝鮮憲兵に関し問合の件 (1910년 9월 강제병합 직후 보저 중령의 조선 헌병 병력 질의)",
+      "date_or_period": "1910-09-13 (메이지 43년 9월 13일 / 9월 1일 질의)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관 (질의 대상: 조선 전역)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "한일병합 직후인 1910년 9월 1일 보저 중령이 조선 주둔 일본 헌병과 조선인 헌병보조원 총수 및 추가 파견 계획을 일본 육군성에 질의하고 9월 13일 회신받은 문서(4면)이다.",
+      "key_excerpt_or_fact": "JACAR 카탈로그 초록 확인: 일본 헌병 장교·하사졸 총수 3,415명, 조선인 보조헌병 4,406명 회신.",
+      "source_title": "壹大日記 明治43年9月 (陸軍省-壹大日記-M43-9-17)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014669554",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014669554",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "JACAR 공식 검색 목록·초록 확인 (원본 PDF 미확보)",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 9월 대한의원 개편 직전 조선 정세 정보수집 활동 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 9,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C04014704300",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "電信隊演習報告請求の件 (1910년 11월 2일 보저 중령의 전신대 연습 보고서 청구 — 사망 7주 전 공문)",
+      "date_or_period": "1910-11-02 ~ 1910-12 (메이지 43년 11월~12월)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관 및 일본 육군성",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "사망 약 7주 전인 1910년 11월 2일 보저 중령이 일본 육군 전신대 연습(Field Telegraph Corps Maneuvers) 보고서를 청구해 12월 개요를 회신받은 문서(11면)이다.",
+      "key_excerpt_or_fact": "JACAR 카탈로그 초록 확인: 1910년 11월 2일 주일 영국대사관 부속 무관 육군중좌 보저 명의로 전신대 연습 보고 청구.",
+      "source_title": "壹大日記 明治43年12月 (陸軍省-壹大日記-M43-12-20)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C04014704300",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C04014704300",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "JACAR 공식 검색 목록·초록 확인 (원본 PDF 미확보)",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 12월 22일 발병 직전까지 정상 집무 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 10,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_C02031308900",
+      "origin_region": "JP",
+      "original_language": "ja_en",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "故英国大使館附武官ボージャー中佐葬儀の件 (보저 중령 1910년 12월 28일 폐렴 사망 통지·군장 의장대 파견·영국대사 및 외무상 에드워드 그레이 감사 영문 공한)",
+      "date_or_period": "1910-12-28 ~ 1911-03-14 (메이지 43년 12월 28일~44년 3월 14일)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 아카사카 다이마치 15번지 자택 → 쓰키지 삼일교회당 → 조시가야 묘지",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "보저 중령의 사망과 장례 전 과정을 담은 56면 공문서철이다. 1910년 12월 28일자 외무대신 고무라 주타로 발 공문(p.6, 送第385号)은 주일 영국대사 통지에 따라 보저 중령이 당일 오전 10시 30분 폐렴으로 사망했음을 명시한다. 이어 내각총리대신 가쓰라 다로의 12월 30일자 특지 의장대 파견 훈령(p.9, 内閣送第5号), 12월 31일 쓰키지 삼일교회당(築地三一教會堂) 영결식 및 조시가야 묘지 안장 계획, 자택 주소(赤坂台町一五番地, pp.23·26), 주일 영국대사 클로드 맥도널드 경의 1911년 1월 1일자 영문 사의 공한(pp.34~35)과 3월 3일자 영국 외무상 에드워드 그레이 경·육군평의회 공식 감사 전달 공한(pp.44~45)이 수록되어 있다.",
+      "key_excerpt_or_fact": "사망 통지(p.6): 「在京英國大使館附陸軍武官野戰砲兵中佐『アール、ダブリュー、ボージャー』氏本日午前十時三十分肺炎ニテ致死去候旨在京同國大使ヨリ通知有之」 / 영문 공한(p.44, 1911.3.3): Sir Edward Grey 및 British Army Council의 공식 감사 전달.",
+      "source_title": "永存書類乙輯第1類 明治44年 (陸軍省-大日記乙輯-M44-1-9)",
+      "source_institution": "방위성 방위연구소 / 국립공문서관 아시아역사자료센터(JACAR)",
+      "archive_ref": "JACAR Ref. C02031308900",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/C02031308900",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "원본 PDF(56면, 400dpi 내장 스캔) 다운로드 및 핵심 면(pp.1~15, 23, 26, 34~35, 44~45) 판독 완료",
+      "rights_and_usage": "방위성 방위연구소 소장 · JACAR 공개 열람 (학술 인용 시 출처·레퍼런스 코드 표기, 출판·재배포 등 2차 이용은 소장관 이용 규정 확인)",
+      "local_raw_file": "sources/boger_1909_1910/JACAR_C02031308900_19101228_19110314_funeral.pdf",
+      "local_raw_files": [
+        "sources/boger_1909_1910/JACAR_C02031308900_19101228_19110314_funeral.pdf"
+      ],
+      "local_raw_sha256": "65fb67e89de38ac328995bcb85c74120b5ff92ce8bf7a46f8b8c1ee3ed99c862",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/06_JACAR_C02031308900_p06_death_notice_pneumonia_19101228.png",
+        "contents/boger_1909_1910/plates/07_JACAR_C02031308900_p34_macdonald_en_19110101.png",
+        "contents/boger_1909_1910/plates/08_JACAR_C02031308900_p44_macdonald_grey_en_19110303.png"
+      ],
+      "visual_description": "1910년 12월 28일자 폐렴 사망 통지 공문(도판 06) 및 주일 영국대사 맥도널드 경의 1911년 1월 1일·3월 3일자 영문 감사 공한(도판 07~08, 1242x1755 px 축소 렌더링).",
+      "map_alignment_notes": "1910년 도쿄 사망 원인(폐렴)과 영국 정부·군 수뇌부의 공식 대응을 1차 원문으로 확정(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": "boger_1909_1910/plates/06_JACAR_C02031308900_p06_death_notice_pneumonia_19101228.png;boger_1909_1910/plates/07_JACAR_C02031308900_p34_macdonald_en_19110101.png;boger_1909_1910/plates/08_JACAR_C02031308900_p44_macdonald_grey_en_19110303.png"
+    },
+    {
+      "no": 11,
+      "group": "A_JACAR_일본공문서",
+      "record_id": "boger_jacar_A15113766000",
+      "origin_region": "JP",
+      "original_language": "ja",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "在本邦英国大使館附陸軍武官野砲兵中佐アール、ダブリュー、ボーヂャー葬送ノ節儀仗兵ヲ附セラル (공문류취 — 일본 내각 의장대 파견 상주 기록)",
+      "date_or_period": "1910-12-30 (메이지 43년 12월 30일)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 (내각·외무성·쓰키지·조시가야)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "일본 국립공문서관 소장 『공문류취』 제34편(4면)으로, 외무대신 고무라 주타로의 청의에 따라 내각총리대신 가쓰라 다로가 보저 중령 장례식에 의장병 파견을 상주·재가한 내각 공식 기록이다.",
+      "key_excerpt_or_fact": "제1면 원문: 「在本邦英國大使館附陸軍武官故野砲兵中佐アール、ダブリュー、ボーヂャー葬送ノ節儀仗兵附従ノ件 右謹テ奏ス 明治四十三年十二月三十日 内閣總理大臣侯爵桂太郎」",
+      "source_title": "公文類聚・第34編・明治43年・第8巻 (類01095100)",
+      "source_institution": "일본 국립공문서관 / JACAR",
+      "archive_ref": "JACAR Ref. A15113766000",
+      "source_url": "https://www.jacar.archives.go.jp/das/meta/A15113766000",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "국립공문서관 디지털아카이브 제1면 원문 스캔 대조 및 C02031308900 p.9(제3면 내각 훈령 대응문건) 교차 확인",
+      "rights_and_usage": "일본 국립공문서관 소장 · JACAR 공개 열람 (출처·레퍼런스 코드 표기, 2차 이용은 국립공문서관 이용 규정 준수)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "내각 차원의 특지 의장대 파견 교차 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 12,
+      "group": "B_영국공식관보_아카이브",
+      "record_id": "boger_uk_gazette_25790",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "The London Gazette, Issue 25790, Page 1225 — Richard Wharton Boger 왕립포병(Royal Artillery) 임관 공고",
+      "date_or_period": "1888-02-24 (발령일 1888-02-17)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 영국 (왕립포병 임관, 정식 성명 1차 확정)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "영국 공식 관보에 등재된 왕립포병 소위 임관 공고(p.1224~1225, 발령일 1888년 2월 17일)로, 보저 중령의 공식 정식 성명이 Richard Wharton Boger임을 1차 관보로 확정한다. 웹 검색 요약에 혼입된 William·Wellesley·Wellington·Weld 표기를 배제하는 기준 문헌이다.",
+      "key_excerpt_or_fact": "\"Dated 17th February, 1888 ... Richard Wharton Boger, vice J. Lewes, promoted.\" (Royal Artillery, 24 Feb 1888).",
+      "source_title": "The London Gazette, Issue 25790, p. 1225",
+      "source_institution": "The National Archives / The Gazette (UK Official Public Record)",
+      "archive_ref": "London Gazette Issue 25790, p. 1225",
+      "source_url": "https://www.thegazette.co.uk/London/issue/25790/page/1225",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "The Gazette 공식 Open Data JSON·원본 지면 PDF 직접 조회 확인",
+      "rights_and_usage": "UK Open Government Licence v3.0 / Crown Copyright 기간 만료",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1기 대한의원 입원 인물 보저 중령의 공식 전체 성명 1차 전거(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 13,
+      "group": "B_영국공식관보_아카이브",
+      "record_id": "boger_uk_gazette_27895",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "The London Gazette, Issue 27895, Page 1882 — Major R. W. Boger 명예중령(Brevet Lieutenant-Colonel) 진급 공고",
+      "date_or_period": "1906-03-16 (발령일 1906-03-17)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 영국 육군성 (러일전쟁 관전 무관 복무 후 진급)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "러일전쟁 영국군 관전 무관으로 만주·일본에서 복무한 R. W. 보저 소령의 명예중령 진급(1906년 3월 17일자) 공고이다. 《The Japan Weekly Mail》 1910년 12월 31일자 부고의 '1908'이 신문 오식임을 바로잡는다.",
+      "key_excerpt_or_fact": "\"To be Lieutenant-Colonel. Major R. W. Boger, Royal Artillery. Dated 17th March, 1906.\"",
+      "source_title": "The London Gazette, Issue 27895, p. 1882",
+      "source_institution": "The National Archives / The Gazette (UK)",
+      "archive_ref": "London Gazette Issue 27895, p. 1882",
+      "source_url": "https://www.thegazette.co.uk/London/issue/27895/page/1882",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "The Gazette 공식 Open Data JSON·원본 지면 PDF 직접 조회 확인",
+      "rights_and_usage": "UK Open Government Licence v3.0",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "보저의 공식 계급(Major and Brevet Lieutenant-Colonel) 확정(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 14,
+      "group": "B_영국공식관보_아카이브",
+      "record_id": "boger_uk_gazette_28033",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "The London Gazette, Issue 28033, Page 4346 — Richard W. Boger 주일 영국대사관 무관 임명 공고",
+      "date_or_period": "1907-06-25 (발령일 1907-06-09)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 영국 육군성 → 도쿄 주일 영국대사관",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "C. V. 흄 대령 후임으로 왕립포병 R. W. 보저 소령(명예중령)을 주일 영국대사관 무관으로 임명(1907년 6월 9일자)한 공식 관보 공고이다. 후속 Issue 28036(1907.7.2, p.4522)·28037(1907.7.5, p.4613)에 참모 파견(seconded) 발령이 함께 실렸다.",
+      "key_excerpt_or_fact": "\"Major and Brevet Lieutenant-Colonel Richard W. Boger, Royal Artillery, to be a Military Attaché, vice Brevet Colonel C. V. Hume, M.V.O., D.S.O., whose tenure is about to expire. Dated 9th June, 1907.\"",
+      "source_title": "The London Gazette, Issue 28033, p. 4346",
+      "source_institution": "The National Archives / The Gazette (UK)",
+      "archive_ref": "London Gazette Issue 28033, p. 4346",
+      "source_url": "https://www.thegazette.co.uk/London/issue/28033/page/4346",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "The Gazette 공식 Open Data JSON·원본 지면 PDF 직접 조회 확인",
+      "rights_and_usage": "UK Open Government Licence v3.0",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "주일 무관 재임 시작일 확정(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 15,
+      "group": "B_영국공식관보_아카이브",
+      "record_id": "boger_uk_gazette_28466",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "The London Gazette, Issue 28466, Page 1238 — R. W. Boger 명예중령 사망에 따른 후임 주일 무관 임명 공고",
+      "date_or_period": "1911-02-17 (발령일 1911-02-10)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 영국 육군성 → 도쿄 주일 영국대사관",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "1910년 12월 28일 도쿄에서 재임 중 사망한 R. W. 보저 명예중령의 후임 주일 무관(John A. C. Somerville 소령)을 1911년 2월 10일자로 임명한 영국 공식 관보 공고이다.",
+      "key_excerpt_or_fact": "\"Major John A. C. Somerville ... to be a Military Attaché, vice Brevet Lieutenant-Colonel R. W. Boger, deceased. Dated 10th February, 1911.\"",
+      "source_title": "The London Gazette, Issue 28466, p. 1238",
+      "source_institution": "The National Archives / The Gazette (UK)",
+      "archive_ref": "London Gazette Issue 28466, p. 1238",
+      "source_url": "https://www.thegazette.co.uk/London/issue/28466/page/1238",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "The Gazette 공식 Open Data JSON·원본 지면 PDF 직접 조회 확인",
+      "rights_and_usage": "UK Open Government Licence v3.0",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "보저 중령 재임 중 사망 및 임기 종료의 영국 정부 공식 기록(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 16,
+      "group": "B_영국공식관보_아카이브",
+      "record_id": "boger_uk_tna_FO371_85_3",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "real_figure",
+      "reality_type": "real",
+      "title": "TNA FO 371/85/3 — 1906년 러일전쟁 관전 무관 보저 소령 영국 귀국 보고 (주일 영국대사 발 외무성 전문)",
+      "date_or_period": "1906-01-13",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "영국 국립문서보관소(TNA) Discovery 공식 목록(고유 ID C14579618)에 개별 건으로 등재된 외무성 문서로, 주일 영국대사 클로드 맥도널드 경이 러일전쟁 관전을 마친 버크벡 대령·포크 대령과 보저 소령의 영국 출항을 육군성에 알린 기록이다.",
+      "key_excerpt_or_fact": "\"Folios 10-11, Japan, Code 23, File 1626, Paper 1626. Sent by Sir Claude M MacDonald, British Embassy, Tokyo. Inform War Office that Colonels Birkbeck and Fowke and Major Boger have sailed for England.\"",
+      "source_title": "Foreign Office: Political Departments: General Correspondence (FO 371/85/3)",
+      "source_institution": "The National Archives, Kew (UK)",
+      "archive_ref": "TNA FO 371/85/3 (Discovery ID C14579618)",
+      "source_url": "https://discovery.nationalarchives.gov.uk/details/r/C14579618",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "TNA Discovery 공식 REST API 조회 확인 (카탈로그 초록·고유 ID 대조 완료)",
+      "rights_and_usage": "TNA Discovery 카탈로그 메타데이터 Open Government Licence v3.0 (원문은 Kew 열람·복사)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "주일 무관 부임 이전 러일전쟁 관전 경력 교차 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 17,
+      "group": "B_영국공식관보_아카이브",
+      "record_id": "boger_uk_bl_IOR_L_MIL_7_12308",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "historical_story",
+      "reality_type": "real",
+      "title": "British Library IOR/L/MIL/7/12308 — 일본 내 고 보저 중령 장례식 참석 영국 장교 여비 청구 철",
+      "date_or_period": "1911",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 일본 도쿄 (보저 중령 장례식)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "영국도서관 아시아·아프리카 자료실 소장 인도사무성 군무국 문서철(Collection 269/74, TNA Discovery 고유 ID 534aafd1-8412-4b9c-8977-9822d4a9f1ba)로, N. C. 낭글 대위와 P. 우드 대위가 고 보저 주일 무관 장례식 참석 여비를 청구한 기록이다.",
+      "key_excerpt_or_fact": "\"Collection 269/74 Claim of Captains N.C. Nangle and P. Wood for travelling expenses incurred in attending funeral in Japan of late military attaché Lieutenant Colonel Boger.\"",
+      "source_title": "India Office Records, Military Collections (IOR/L/MIL/7/12308)",
+      "source_institution": "British Library: Asian and African Studies (TNA Discovery 수록)",
+      "archive_ref": "IOR/L/MIL/7/12308",
+      "source_url": "https://discovery.nationalarchives.gov.uk/details/r/534aafd1-8412-4b9c-8977-9822d4a9f1ba",
+      "source_check": "있음(목록·초록 확인)",
+      "verification_method": "TNA Discovery 공식 REST API 조회 확인 (카탈로그 초록·고유 ID 대조 완료)",
+      "rights_and_usage": "카탈로그 메타데이터 Open Government Licence v3.0 (원문은 영국도서관 열람·복사)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 12월 31일 도쿄 장례식에 영국 인도군 장교들이 참석했음을 교차 확인(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 18,
+      "group": "C_동시대신문_정기간행물",
+      "record_id": "boger_news_jwm_1909_h2",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "The Japan Weekly Mail (1909년 하반기 합본) — 키치너 원수 순방 동선·보저 중령 산해관 출국(10.10)·대한의원 입원(10.30)·완치(12.4·12.8 서울프레스 전재)",
+      "date_or_period": "1909-10-09 ~ 1909-12-18 (leaf 422, 571, 716, 748)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "요코하마 → 산해관·만주 → 경성 대한의원 → 도쿄",
+      "target_building_ids": [
+        "daehan_main",
+        "ward_w1",
+        "ward_e1"
+      ],
+      "anchor_precision": "campus_zone",
+      "summary": "요코하마 발행 주간 영자지 《The Japan Weekly Mail》 1909년 7~12월 합본으로, 키치너 원수의 인도 퇴임·중국·만주·조선·일본·호주 전체 순방 일정과 보저 중령의 10월 10일 가가마루편 요코하마 출국(10.9자 p.447), 경성 대한의원(Dai Han Hospital) 입원 보도(11.6자 p.596), 12월 4일·8일자 《The Seoul Press》 전재 기사(12.11자 p.741, 12.18자 p.773 — 완치 및 영국 총영사 경유 대한의원 의료진 감사 서한 발송)를 모두 수록한다.",
+      "key_excerpt_or_fact": "1909.10.9 p.447: \"Colonel Boger... is to leave Yokohama on the 10th instant by the Kaga Maru for the purpose of meeting Lord Kitchener... at Shanhaikwan\" / 11.6 p.596: \"taken to-day to the Dai Han Hospital, owing to illness\" / 12.18 p.773(The Seoul Press 12.8 전재): \"completely recovered from his illness and has addressed, through the British Consul-General here, a letter to the staff of the Tai Han Hospital expressive of his thanks for the kind treatment given him during the past five weeks.\"",
+      "source_title": "The Japan Weekly Mail, July–December 1909 (University of Illinois / Internet Archive)",
+      "source_institution": "Internet Archive (원소장처: University of Illinois at Urbana-Champaign)",
+      "archive_ref": "IA jwm-bound-1909.7-12 (leaf 422, 571, 716, 748)",
+      "source_url": "https://archive.org/details/jwm-bound-1909.7-12",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "Internet Archive 원본 스캔 이미지(4개 면) 직접 대조 확인",
+      "rights_and_usage": "Public Domain (1909년 발행)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1909년 키치너 원수·보저 중령 일별 동선 및 대한의원 5주 치료·완치의 핵심 신문 1차 자료.",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [
+        {
+          "building_id": "daehan_main",
+          "name": "대한의원 본관 (현 서울대병원 의학박물관)"
+        },
+        {
+          "building_id": "ward_w1",
+          "name": "서 제1호 병실"
+        },
+        {
+          "building_id": "ward_e1",
+          "name": "동 제1호 병실"
+        }
+      ],
+      "relative_media_path": ""
+    },
+    {
+      "no": 19,
+      "group": "C_동시대신문_정기간행물",
+      "record_id": "boger_news_jwm_1910_12_31",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "The Japan Weekly Mail (1910년 12월 31일자) — DEATH OF COLONEL BOGER (양측성 폐렴 발병·경과·사망 상세 부고 및 1910년 활동 기사)",
+      "date_or_period": "1910-07-30 ~ 1910-12-31 (부고 p.813 / leaf 800, 부록 투병 단신 Supplement p.I / leaf 806)",
+      "era_ids": [
+        1,
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 아카사카 다이마치 자택",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "《The Japan Weekly Mail》 1910년 7~12월 합본 중 12월 31일자 본지 부고(p.813, leaf 800)와 같은 호 부록 투병 단신(Supplement p.I, leaf 806)이다. 1910년 7월 벨기에 공사 장례 운구, 9월 도쿄클럽 만찬, 10월 29일자 지면(leaf 524)에 사전 보도된 11월 13~16일 오카야마 일본 육군 특별대연습 외국 무관 참관 허가 명단, 12월 영일협회 만찬 등 정상 활동 기록과 함께, 12월 22일 오후 양측성 폐렴(double pneumonia)이 발병해 마지막 48시간 의식불명 끝에 28일 오전 10시 30분 도쿄 자택에서 향년 42세(1868.9.4생)로 숨진 경과를 상세히 전했다.",
+      "key_excerpt_or_fact": "\"death of Lieutenant Colonel Richard Wharton Boger, R.A., in his 43rd year. The sad event was due to an attack of double pneumonia, which declared itself on the afternoon of the 22nd instant, and quickly developed dangerous symptoms. During the last 48 hours of his life he lay unconscious and passed away peacefully at half past ten in the forenoon of the 28th instant in his Tokyo residence.\"",
+      "source_title": "The Japan Weekly Mail, July–December 1910 (Dec. 31, 1910 issue, p.813 leaf 800 & Supplement p.I leaf 806)",
+      "source_institution": "Internet Archive (원소장처: University of Illinois at Urbana-Champaign)",
+      "archive_ref": "IA jwm-bound-1910.7-12 (leaf 800, 806)",
+      "source_url": "https://archive.org/details/jwm-bound-1910.7-12",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "Internet Archive 원본 고해상도 스캔 2면(4959x7017 px, leaf 800·806) 다운로드 및 1:1 크롭 판독 완료",
+      "rights_and_usage": "Public Domain (1910년 발행)",
+      "local_raw_file": "sources/boger_1909_1910/IA_JapanWeeklyMail_19101231_leaf800.jpg;sources/boger_1909_1910/IA_JapanWeeklyMail_191012_leaf806.jpg",
+      "local_raw_files": [
+        "sources/boger_1909_1910/IA_JapanWeeklyMail_19101231_leaf800.jpg",
+        "sources/boger_1909_1910/IA_JapanWeeklyMail_191012_leaf806.jpg"
+      ],
+      "local_raw_sha256": "840866b9004cb71a1df3af7af9db392b44c7b0496a6c72ab5c696767bf672b40",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/09_IA_JWM_19101231_obituary_double_pneumonia.png"
+      ],
+      "visual_description": "《The Japan Weekly Mail》 1910년 12월 31일자 p.813(leaf 800) DEATH OF COLONEL BOGER 1:1 크롭(도판 09, 1600x2900 px). 로컬 원본에 leaf 806 부록 투병 단신(IA_JapanWeeklyMail_191012_leaf806.jpg) 함께 보관.",
+      "map_alignment_notes": "1910년 사망 원인(양측성 폐렴)·발병일(12.22)·사망 시각(12.28 10:30)·생년월일(1868.9.4)을 1:1 스캔으로 확인(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": "boger_1909_1910/plates/09_IA_JWM_19101231_obituary_double_pneumonia.png"
+    },
+    {
+      "no": 20,
+      "group": "C_동시대신문_정기간행물",
+      "record_id": "boger_news_japantimes_1910_12_29_30",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "The Japan Times (1910년 12월 29~30일자) — 보저 중령 폐렴 사망 부고·영국대사관 신년 리셉션 취소·쓰키지 삼일교회 영결식 공고",
+      "date_or_period": "1910-12-29 ~ 1910-12-30",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 아카사카 다이마치 자택 및 쓰키지 삼일교회",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "도쿄 일간 영자지 《The Japan Times》 1910년 12월 29일자 2면 5단 사망 단신 공고(DEATH.)와 3면 기사(2단 맥도널드 대사 부인 리셉션 취소 공고 · 4단 OBITUARY 폐렴 사망 부고), 그리고 익일 12월 30일자 3면 기사(제국호텔 가장무도회 연기 · 12월 31일 오전 10시 쓰키지 삼일교회 영결식 안내, 보조 URL https://archive.org/details/japan-times-1910-12-30)이다.",
+      "key_excerpt_or_fact": "1910.12.29 3면 4단: \"We regret to announce the death of Lieut-Col. R. W. Boger, the Military Attaché to the British Embassy, the sad event taking place at his residence at Dai-machi, Akasaka, at 10.30 a.m. on the 28th inst., after having suffered from pneumonia for some time.\"",
+      "source_title": "The Japan Times, Dec. 29 (pp.2~3) & Dec. 30 (p.3), 1910",
+      "source_institution": "Internet Archive",
+      "archive_ref": "IA japan-times-1910-12-29 / japan-times-1910-12-30",
+      "source_url": "https://archive.org/details/japan-times-1910-12-29",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "12월 29일자 원본 PDF 다운로드 및 2~3면 확인·3면 1:1 크롭 판독 완료, 12월 30일자 원문 대조",
+      "rights_and_usage": "Public Domain (1910년 발행)",
+      "local_raw_file": "sources/boger_1909_1910/IA_JapanTimes_19101229.pdf",
+      "local_raw_files": [
+        "sources/boger_1909_1910/IA_JapanTimes_19101229.pdf"
+      ],
+      "local_raw_sha256": "3a58902b0b00ddb9ac1e69c1b22e53dcfdc7cb21d36bdb5b558b43aa9528026d",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/10_IA_JapanTimes_19101229_obituary_pneumonia.png"
+      ],
+      "visual_description": "《The Japan Times》 1910년 12월 29일자 3면 4단 OBITUARY 1:1 크롭(도판 10, 1137x740 px).",
+      "map_alignment_notes": "도쿄 현지 일간지 익일 보도 및 사망 주소(아카사카 다이마치) 확인(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": "boger_1909_1910/plates/10_IA_JapanTimes_19101229_obituary_pneumonia.png"
+    },
+    {
+      "no": 21,
+      "group": "C_동시대신문_정기간행물",
+      "record_id": "boger_news_hkdp_1910_12_29",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "Hong Kong Daily Press (1910년 12월 29일자 1면) — 로이터 도쿄전: 보저 중령 폐렴 사망 속보",
+      "date_or_period": "1910-12-29 (도쿄발 1910-12-28)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 (홍콩 영자지 로이터 전보 보도)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "홍콩 영자지 《Hong Kong Daily Press》 1910년 12월 29일자 1면에 실린 로이터 도쿄발 전보로, 보저 중령이 폐렴 발작으로 사망했음을 동아시아 영미권 전역에 타전한 기록이다.",
+      "key_excerpt_or_fact": "\"OBITUARY. TOKYO, December 28th. Lieut.-Colonel R. W. Boger, R.A., British Military Attaché at Tokyo, is dead, having succumbed to an attack of pneumonia.\"",
+      "source_title": "Hong Kong Daily Press, Dec. 29, 1910, p. 1",
+      "source_institution": "Internet Archive",
+      "archive_ref": "IA NPDP19101229 (leaf 1)",
+      "source_url": "https://archive.org/details/NPDP19101229",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "원본 전체 지면 스캔(3605x4652 px) 다운로드 및 1:1 크롭 판독 완료",
+      "rights_and_usage": "Public Domain (1910년 발행)",
+      "local_raw_file": "sources/boger_1909_1910/IA_HongKongDailyPress_19101229_leaf1.jpg",
+      "local_raw_files": [
+        "sources/boger_1909_1910/IA_HongKongDailyPress_19101229_leaf1.jpg"
+      ],
+      "local_raw_sha256": "5d96cdf820210fa130b05887c9c8d4224fda585a53bc9d4f706903538c35019a",
+      "local_plate_files": [
+        "contents/boger_1909_1910/plates/11_IA_HKDP_19101229_reuters_pneumonia.png"
+      ],
+      "visual_description": "《Hong Kong Daily Press》 1910년 12월 29일자 1면 로이터 도쿄전 1:1 크롭(도판 11, 893x784 px).",
+      "map_alignment_notes": "로이터 국제통신 전보 교차 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": "boger_1909_1910/plates/11_IA_HKDP_19101229_reuters_pneumonia.png"
+    },
+    {
+      "no": 22,
+      "group": "C_동시대신문_정기간행물",
+      "record_id": "boger_news_nch_1910_1911",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "The North-China Herald (1910.12.30 & 1911.01.06) — 보저 중령 약력 부고 및 영일동맹 예우 군장 보도",
+      "date_or_period": "1910-12-30 ~ 1911-01-06 (12.30 p.752 leaf 5 · 1.6 p.4 leaf 5)",
+      "era_ids": [
+        2
+      ],
+      "spatial_anchor": "경성 밖 맥락: 도쿄 (상하이 영자지 보도)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "상하이 영자지 《The North-China Herald》 1910년 12월 30일자(p.752, 보조 URL https://archive.org/details/north-china-herald-1910.12.30 — 임관·진급 연혁: 1888.2.17 임관, 1891 중위, 1898 대위, 1900 소령, 1906 명예중령)와 1911년 1월 6일자(p.4 — 영일동맹 예우로 장성급 의장대·재경 전 장성 참석 보도)이다.",
+      "key_excerpt_or_fact": "1911.01.06 p.4: \"The Army will send guards of honour under a Major and afford the honours due to a General. Representatives of every corps and all the Generals in Tokio will attend. These unprecedented honours are in consideration of the Anglo-Japanese Alliance.\"",
+      "source_title": "The North-China Herald, Dec. 30, 1910 (p.752) & Jan. 6, 1911 (p.4)",
+      "source_institution": "Internet Archive (원소장처: University of Michigan)",
+      "archive_ref": "IA north-china-herald-1910.12.30 / north-china-herald-1911.01.06",
+      "source_url": "https://archive.org/details/north-china-herald-1911.01.06",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "Internet Archive 2개 호 원본 스캔 이미지 직접 대조 확인",
+      "rights_and_usage": "Public Domain (1910~1911년 발행)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "임관 연혁 및 일본 육군 특지 예우 성격 교차 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    },
+    {
+      "no": 23,
+      "group": "C_동시대신문_정기간행물",
+      "record_id": "boger_news_anj_1910_09_10",
+      "origin_region": "EN",
+      "original_language": "en",
+      "category": "newspaper_article",
+      "reality_type": "real",
+      "title": "Army and Navy Journal (1910년 9월 10일자) — 1910년 8월 5일 가루이자와 미국 무관 부인 영결식 운구자 보저 중령 기록",
+      "date_or_period": "1910-09-10 (사망 1910-08-03 · 영결식 1910-08-05)",
+      "era_ids": [
+        1
+      ],
+      "spatial_anchor": "경성 밖 맥락: 나가노현 가루이자와 (주일 미국대사 오브라이언 여름 별장)",
+      "target_building_ids": [],
+      "anchor_precision": "site_wide",
+      "summary": "미국 군사지 《Army and Navy Journal》 제48권 제2호(p.36, leaf 7) `RECENT DEATHS.` 보도로, 1910년 8월 3일 가루이자와 만페이 호텔에서 별세한 주일 미국 육군무관 H. L. 호손 소령(Major H. L. Hawthorne, C.A.C.)의 부인 애니 클랩 호손 여사(Mrs. Annie Clapp Hawthorne)의 8월 5일 오전 9시 영결식(주일 미국대사 오브라이언 가루이자와 여름 별장)에서 보저 중령이 운구자를 맡았음을 기록해 1910년 여름 일본 체류·외교단 활동 사실을 교차 확인해 준다.",
+      "key_excerpt_or_fact": "p.36: \"Mrs. Annie Clapp Hawthorne, wife of Major H. L. Hawthorne, C.A.C., Military Attaché, American Embassy, Tokyo, Japan, who died at the Mampei Hotel, Karuizawa [Aug. 3] ... on Aug. 5, at nine a.m. The pallbearers were Colonel Boger, Military Attaché, British Embassy...\"",
+      "source_title": "Army and Navy Journal, Vol. 48, Issue 2, Sept. 10, 1910, p. 36",
+      "source_institution": "Internet Archive",
+      "archive_ref": "IA sim_armed-forces-journal_1910-09-10_48_2 (p.36 / leaf 7)",
+      "source_url": "https://archive.org/details/sim_armed-forces-journal_1910-09-10_48_2",
+      "source_check": "있음(직접 읽음)",
+      "verification_method": "Internet Archive p.36(leaf 7) 1:1 스캔 판독 완료",
+      "rights_and_usage": "Public Domain (1910년 발행)",
+      "local_raw_file": "",
+      "local_raw_files": [],
+      "local_raw_sha256": "",
+      "local_plate_files": [],
+      "map_alignment_notes": "1910년 8월 가루이자와 외교단 활동 교차 증빙(경성 밖 사건).",
+      "relative_card_path": "boger_1909_1910/보저중령_자료목록.md",
+      "resolved_anchors": [],
+      "relative_media_path": ""
+    }
+  ],
+  "unverifiedFollowup": [
+    {
+      "id": "followup_tna_FO262_FO371",
+      "title": "영국 국립문서보관소(TNA) FO 262(주일 영국대사관 왕복문서), FO 371(일본편), FO 566/816(외교문서 등록대장) 원문",
+      "archive_ref": "TNA FO 262/1038~1039(1909 서울), FO 262/1065~1066(1910 서울), FO 262/1474~1479(1909~1911 일본 당국 수발신), FO 371/684~692(1909)·918~925(1910)·1136~1145(1911), FO 566/816(1909~1911 등록대장)",
+      "status": "미열람 (Discovery 목록에 권 단위 실존 확인, 온라인 원문 미공개)",
+      "note": "단, 주일 영국대사 클로드 맥도널드 경과 영국 외무상 에드워드 그레이 경의 공식 영문 서한 사본 3건은 JACAR C04014573000·C02031308900에서 이미 직접 확보함."
+    },
+    {
+      "id": "followup_seoul_press_1909",
+      "title": "《The Seoul Press》 1909년 10월 30~31일·12월 4일·12월 8일자 원본 지면",
+      "archive_ref": "The Seoul Press (1909.10~12)",
+      "status": "전재 확인 (원본 지면 미확보, 《The Japan Weekly Mail》 1909.12.11·18 전재 기사 확인)",
+      "note": "1909년 10월 말~11월 초 경성 현지 입원 보도 원문은 국내 도서관 마이크로필름·원본 열람 필요."
+    },
+    {
+      "id": "followup_medical_autopsy_1909_1910",
+      "title": "1909년 대한의원 병상일지 및 1910년 도쿄 사망진단서·영국 해외사망등록부(GRO Overseas Death Indices)",
+      "archive_ref": "GRO Consular/Army Death Returns (1910)",
+      "status": "미확보",
+      "note": "1909년 중증 폐렴 후유증과 1910년 양측성 폐렴 발병 간 의학적 인과관계 규명에 필요한 자료."
+    },
+    {
+      "id": "followup_zoshigaya_grave_photo",
+      "title": "도쿄 조시가야 영원(雑司ヶ谷霊園) 보저 중령 묘비 원문 사진 1차 대조",
+      "archive_ref": "雑司ヶ谷霊園 外国人墓地 (Richard Wharton Boger)",
+      "status": "2차 웹 기록만 존재 (생몰일 1868.9.4~1910.12.28은 JWM 1910.12.31 1차 스캔으로 교차 확인됨)",
+      "note": "묘비명(\"If love could save thou hadst not died\") 자체의 현장 원본 사진은 미확보."
+    }
+  ]
+}

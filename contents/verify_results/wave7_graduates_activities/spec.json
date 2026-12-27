@@ -1,0 +1,47 @@
+{
+  "wave": "Wave 7 (Graduates, Careers & Non-Independence Activities in Japanese Records)",
+  "target_count": 22,
+  "target_breakdown": {
+    "JP": 17,
+    "KR": 5
+  },
+  "required_fields": [
+    "record_id",
+    "origin_region",
+    "original_language",
+    "category",
+    "media_type",
+    "reality_type",
+    "title",
+    "date_or_period",
+    "era_ids",
+    "spatial_anchor",
+    "target_building_ids",
+    "anchor_precision",
+    "summary",
+    "visual_description",
+    "key_excerpt_or_fact",
+    "storytelling_hook",
+    "cultural_content_application",
+    "korean_research_status",
+    "media_format_or_resolution",
+    "local_media_file",
+    "source_title",
+    "source_institution",
+    "source_url",
+    "verification_method",
+    "rights_and_usage",
+    "map_alignment_notes"
+  ],
+  "allowed_categories": [
+    "historical_story",
+    "media_visual_audio"
+  ],
+  "allowed_media_types": [
+    "photo_album_plate",
+    "text_primary_source"
+  ],
+  "allowed_reality_types": [
+    "real"
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "editionCode": "DAU-3D-v1.0.65",
-  "version": "1.0.65",
-  "generatedAt": "2026-12-25T09:26:54+09:00",
+  "editionCode": "DAU-3D-v1.0.66",
+  "version": "1.0.66",
+  "generatedAt": "2026-12-28T06:03:04+09:00",
   "scope": "viewer/ (excluding node_modules & archive_version/archive_files), scripts/*, blender/*.py",
-  "fileCount": 1122,
-  "totalBytes": 347436233,
+  "fileCount": 1150,
+  "totalBytes": 352012555,
   "files": [
     {
       "path": "blender/arch_lib.py",
@@ -138,8 +138,8 @@
     },
     {
       "path": "scripts/auto_matcher.py",
-      "bytes": 64666,
-      "sha256": "cabc8531ee4d073d98c0533b78e2470cbde1a0bcdb0deb27dc1b83ffac572eb6"
+      "bytes": 64751,
+      "sha256": "a1423dfad7366d7cfae6f7443c022c3dac345c2b51b055645f045da3b3f78148"
     },
     {
       "path": "scripts/blend_export.py",
@@ -153,8 +153,8 @@
     },
     {
       "path": "scripts/build_catalog_and_presets.py",
-      "bytes": 173695,
-      "sha256": "d66e07ffc0dd55e8a775b4b1f3782ed8326dd1d065dad67aaf5c0697e60c0e62"
+      "bytes": 179240,
+      "sha256": "98d5efa22f263c96a6caac1c6d191374938137dd59bf191ea8b2785c134742c4"
     },
     {
       "path": "scripts/build_clock_visibility_data.py",
@@ -163,8 +163,8 @@
     },
     {
       "path": "scripts/build_contents_data.py",
-      "bytes": 17720,
-      "sha256": "82498fc66796253adf41d53c02f61caefb681573bf12083792ff249b6826fb7e"
+      "bytes": 20537,
+      "sha256": "27cf7c0d692c1c8f911d10dcd4fd572b2c2c6177dbd75b12b91c5f11b22050e0"
     },
     {
       "path": "scripts/build_era_source_table.py",
@@ -173,18 +173,18 @@
     },
     {
       "path": "scripts/build_geodata.py",
-      "bytes": 65504,
-      "sha256": "d07932aae1acde330f945afde9025682296099344e0dc4c100f1c29ef1112887"
+      "bytes": 78272,
+      "sha256": "cc17ab593eba7475dfba909ec76d1c339d8df5b84dd6d0c0f2b6683ded1107e5"
     },
     {
       "path": "scripts/build_houses_1913.py",
-      "bytes": 40953,
-      "sha256": "266dd4936bb5865dd5b92ea234980c62d8f95d073c11043f0a0ca0626d249e1f"
+      "bytes": 44650,
+      "sha256": "c8a52f3d5c4358ab30531fd6db69b43d0ee998f41b5a21e215f1c2cf5039f8be"
     },
     {
       "path": "scripts/build_inscriptions_data.py",
-      "bytes": 14728,
-      "sha256": "37f7e55954b1aa9eed97e37847c16a549836ff677b7054b5d12ba7f64692c5ca"
+      "bytes": 14983,
+      "sha256": "d2744784417443a019d1e3e85fc7b60f6ef55a1efec3beaddc7bf5356394896b"
     },
     {
       "path": "scripts/build_madeungsan_1906_overlay.py",
@@ -193,8 +193,8 @@
     },
     {
       "path": "scripts/build_map_spec_table.py",
-      "bytes": 12760,
-      "sha256": "57bab9063c90fe268fc46b2a15070c3105ed41970463088151a1b9894d67160c"
+      "bytes": 13333,
+      "sha256": "0b5ba1a3ab5eb6eed91cf8a66d23481a0207b799c8e33adf36fdcc0236719d16"
     },
     {
       "path": "scripts/build_reports_data.py",
@@ -202,24 +202,29 @@
       "sha256": "5c3d51d9eee3253218cae7972589311a1422fbdf569010f0ad098fefa8435dd0"
     },
     {
+      "path": "scripts/build_search_names.py",
+      "bytes": 3340,
+      "sha256": "b2ce5b046ee6a786e1553fd366b4bf9c471e15e6eb7fc70fb6cdbd0744f782a4"
+    },
+    {
       "path": "scripts/build_terrain_periods.py",
-      "bytes": 17748,
-      "sha256": "b45b5eba565d0eeb327bd469787ee027839528af814b179dd11f087a292314f3"
+      "bytes": 18971,
+      "sha256": "9405bdc7a494dc1a2c0e2e5eaf88de4fe4f20d5634a7f004a24e6d7863cc4447"
     },
     {
       "path": "scripts/build_version_manifest.py",
-      "bytes": 87047,
-      "sha256": "003eba96475516590a6e6426048408529d6915c793597ffe5f457fb1d178909f"
+      "bytes": 89182,
+      "sha256": "bf4225b8d84de04104f4ebf1c5eccfd5b22643ba1fdb47dade9ad95be3b30459"
     },
     {
       "path": "scripts/buildings_from_drawings.json",
-      "bytes": 176390,
-      "sha256": "827fed195a5f9a8926ee074b5d9783eb33eb395043ba4b3cfe4dc16616599c1a"
+      "bytes": 237134,
+      "sha256": "6d46b78fa97c78473eab8edcb8d206757230242a948228f549f7453a5e5ad1d1"
     },
     {
       "path": "scripts/check_after_change.py",
-      "bytes": 176852,
-      "sha256": "ce56c8407398932174ca8443fd2f9afd2ae0a8111607bb17bc5900c089e8c5eb"
+      "bytes": 179011,
+      "sha256": "da81a06047a4a5d032e4787cdc84d2aa9313c91ad0b726441efd1d3566e1a194"
     },
     {
       "path": "scripts/check_era_consistency.py",
@@ -233,8 +238,8 @@
     },
     {
       "path": "scripts/check_map_overlay.py",
-      "bytes": 26913,
-      "sha256": "e10c12a32fd3c98d0ffbd661a1063964eabe8636f8582a20624e09e15f021b8f"
+      "bytes": 26865,
+      "sha256": "9e620016dd9237d8f4b25abd2aea1ffbf19a431e1eccab467d8057efb6dc6212"
     },
     {
       "path": "scripts/consolidate_contents_catalog.py",
@@ -250,6 +255,16 @@
       "path": "scripts/contents_text_fixes.json",
       "bytes": 7083,
       "sha256": "f5b278317025de3ec8bba6059d813559362b5db139444f325521b1f85dd9b604"
+    },
+    {
+      "path": "scripts/drive_originals.py",
+      "bytes": 13830,
+      "sha256": "7c69f123877426cf31161060b3da1f9b0f8aa2835f9313accde917e62fbdb85a"
+    },
+    {
+      "path": "scripts/find_material.py",
+      "bytes": 21025,
+      "sha256": "5a76d1e23ad6c97a21a6db60a65f36ecbcd3775d0ad024d55c0b6d8f996eefbd"
     },
     {
       "path": "scripts/glb_mesh_snap_helper.cjs",
@@ -268,8 +283,8 @@
     },
     {
       "path": "scripts/map_builders/base_and_early.py",
-      "bytes": 58831,
-      "sha256": "b4ea2f0115666a607774d50fe71988a8d8177534e40d6863a5bfd9f37d89f040"
+      "bytes": 58863,
+      "sha256": "775cc44031748adfff577c6b8983e113dbcb2aad60cf5272ea4db33a7b0a2816"
     },
     {
       "path": "scripts/map_builders/east_fix.py",
@@ -278,43 +293,53 @@
     },
     {
       "path": "scripts/map_builders/era2_3_maps.py",
-      "bytes": 60176,
-      "sha256": "d60c28a00aea9b9243d1425be16913e1109e78200fc0759e7433c229a08771bb"
+      "bytes": 56325,
+      "sha256": "7d8fe15451d3eb13ac1714e775a6c73cbefab598b16910280726aa9834b30326"
     },
     {
       "path": "scripts/map_builders/era4_5_maps.py",
-      "bytes": 47483,
-      "sha256": "a45fb5ef498a58b4cd7a6078b15206ce2b6d9fd01ff9aad11366ce6b09f6bdda"
+      "bytes": 47704,
+      "sha256": "3c3adb99d77f1201867ed6bd72a6d359d987fa81c0b9f5db78e6d583aa2cbc29"
     },
     {
       "path": "scripts/map_builders/era6_7_maps.py",
-      "bytes": 74768,
-      "sha256": "ffae3c2914b6a439eee543a9a83452596bf5075100e8e852e8775118269b717c"
+      "bytes": 74880,
+      "sha256": "f9c367caac316c2b82362c3eba1c187c80764d47c4a92ceec5b6f7fc907649bc"
     },
     {
       "path": "scripts/map_standards.py",
-      "bytes": 71393,
-      "sha256": "8aa54b20e2903e61e548f7b66316af00267d4f3cfc6eae2cb0b9b47f9929857e"
+      "bytes": 75959,
+      "sha256": "76c80ecd9755e30bff84d044aad7d50283a95038bb09ee4bf27c551d388fea94"
     },
     {
       "path": "scripts/match_photo.py",
-      "bytes": 45794,
-      "sha256": "1e2ee81bca5f4ab6bfb2690ebba0a74da89b254cc16a20fd5834169c9bca5bad"
+      "bytes": 49194,
+      "sha256": "10ac60438523f78759e0f6949fb27a83406718bc94ce55649f9de27d8008baf8"
     },
     {
       "path": "scripts/measure_plan_corners.py",
-      "bytes": 14248,
-      "sha256": "f6e641f0962f0aa791260c4909c8e3a5fa039b128cc9c396c087a05414e97855"
+      "bytes": 26046,
+      "sha256": "f7183a817125dc521a92671304874aa43952c824f5b0b5fe80e683ed5bbdb9a9"
     },
     {
       "path": "scripts/model_swap.py",
-      "bytes": 33539,
-      "sha256": "5abc16834c54a3d78e1eb8cf2a46481a3c509ced2b448ab47026ccafe455a5ae"
+      "bytes": 33589,
+      "sha256": "3d481312c7aa0de8ee3c356a6ae3bf20f595fcd3aeaae0f3f8e047465ec0b259"
+    },
+    {
+      "path": "scripts/names.py",
+      "bytes": 9901,
+      "sha256": "73bddd019ca1cc470b89face7b86352a7978e49ab86c402a9359554c2e636e74"
     },
     {
       "path": "scripts/optimize_non_context_glbs.py",
       "bytes": 32523,
       "sha256": "9514e5da4a22b89d7c825208e2cef490b12cd7611a04df528778cb37b46921a8"
+    },
+    {
+      "path": "scripts/originals.py",
+      "bytes": 3545,
+      "sha256": "8e0c024935f60e3f19a9e5606dd03e4c88650f4269e935328e1c921ca2250342"
     },
     {
       "path": "scripts/pack_context_glbs.mjs",
@@ -333,13 +358,13 @@
     },
     {
       "path": "scripts/photo_style_solve.py",
-      "bytes": 7651,
-      "sha256": "026ba6254bb5c2f2c12e951c66878835bebd0a8f484528aa80e9bffa6b4455df"
+      "bytes": 8080,
+      "sha256": "73340b5dda68fa9ba44d250d205de8d7e04bc470d1e75ce28e18a8fdcd3fd1fe"
     },
     {
       "path": "scripts/publish_github.py",
-      "bytes": 7025,
-      "sha256": "b1c6c7f50ae4a745368d407c7e2bfe4b069180d70ac09779018b51cea324fb9a"
+      "bytes": 7415,
+      "sha256": "d4e44166c47b72115677b73608aac154a1c36c3f3c80db2b37bb2ddb0f01a2a5"
     },
     {
       "path": "scripts/qa_zfighting.mjs",
@@ -348,13 +373,13 @@
     },
     {
       "path": "scripts/reader_text.py",
-      "bytes": 9106,
-      "sha256": "b8e4c344a9c51936370d1eb4533d6450fa6883686ad60fa1ba333f11bcbee7dd"
+      "bytes": 11686,
+      "sha256": "773fb72cd45935b62a56043be5c49107b24598b20bb60f2e10f883100ab7ec8e"
     },
     {
       "path": "scripts/reader_text_fixes.json",
-      "bytes": 48273,
-      "sha256": "4b241c58d785527c173b6744c9139ded5df0816ac8bfeb64d2b260db184a1051"
+      "bytes": 746887,
+      "sha256": "9da4ae1f03f0c09744228dc0bfad2be040315dd2e27296a67d5fbcfc3b86b1b4"
     },
     {
       "path": "scripts/reader_text_rules.json",
@@ -363,8 +388,8 @@
     },
     {
       "path": "scripts/realign_presets.py",
-      "bytes": 39641,
-      "sha256": "176782b8f1a4161332bd5b53f1c76bab80b455cb689993e28d9949a57d58d385"
+      "bytes": 46565,
+      "sha256": "35c3274c70a604122e859364ed4ae5e2af0d16236d98a73af5b5d9349c2a1342"
     },
     {
       "path": "scripts/serve_viewer.sh",
@@ -378,8 +403,8 @@
     },
     {
       "path": "scripts/shared_files.txt",
-      "bytes": 832,
-      "sha256": "f2565a20466d661221403ce207d4728aeff7494208c237dce917cd9496c41800"
+      "bytes": 905,
+      "sha256": "4cc0dc4592bb2f72d8f696eebfb1f398034788254d37d9869f96d5b9aa87cdf5"
     },
     {
       "path": "scripts/sync_landmarks_3d.py",
@@ -393,8 +418,8 @@
     },
     {
       "path": "scripts/test_viewer_logic.mjs",
-      "bytes": 155731,
-      "sha256": "e8e7472e0aafbf4b3d6a00853205388870e9e42f5f51008c08274eef5b2373e0"
+      "bytes": 161397,
+      "sha256": "3013d211ae6314bee69bb4c229e4f584006953468efccb349677c99f57bd6282"
     },
     {
       "path": "scripts/topic_report.py",
@@ -403,8 +428,8 @@
     },
     {
       "path": "scripts/worklog_sync.py",
-      "bytes": 10364,
-      "sha256": "7225e1e057a660de0bd8db5297c92d8709cde9cbdfcd25bd10002c007d48ba14"
+      "bytes": 10964,
+      "sha256": "0078f96e547e2d88f2396ecbded12cdb83568601f02d325bbe3c5b32a7a46f30"
     },
     {
       "path": "viewer/assets/contents/01_JACAR_C04014562200_p02_acting_attache_19091103.jpg",
@@ -1585,6 +1610,36 @@
       "path": "viewer/assets/contents/AMS1909_4_date.jpg",
       "bytes": 43519,
       "sha256": "3f5d72e1401b00915ec7493753ce004ff5d3c0ca2c5fcae83a5a84d7428e4898"
+    },
+    {
+      "path": "viewer/assets/contents/KCDA_00005221_paiktong_lageplan.jpg",
+      "bytes": 196909,
+      "sha256": "721fbb4e48e01290bea36cba21077db693637bb64c9a234eeef76123ac332682"
+    },
+    {
+      "path": "viewer/assets/contents/KCDA_00042515_daigaku_byoin_r45166.jpg",
+      "bytes": 181806,
+      "sha256": "8c904c9df639f201516f38f135d60b6e9dc1f498a792cb27ab4046475981b59b"
+    },
+    {
+      "path": "viewer/assets/contents/KCDA_00042568_keijo_univ_r45219.jpg",
+      "bytes": 171263,
+      "sha256": "8819f77d8198361f0104bac2f67e435f6974dfb09a195559bb5f0cf22cafffd0"
+    },
+    {
+      "path": "viewer/assets/contents/KCDA_00044834_keijo_univ_P1109_04.jpg",
+      "bytes": 139530,
+      "sha256": "b3a4530e6cf9994dc754971197b84daa3b07e967a3c5ba349917060636a869c5"
+    },
+    {
+      "path": "viewer/assets/contents/KCDA_00044844_daigaku_byoin_P1111_02.jpg",
+      "bytes": 167134,
+      "sha256": "48b737d880cf8003439f14a5c1feb8c45cc0b42ef0d2bcf9777e2ba9b7c54fdf"
+    },
+    {
+      "path": "viewer/assets/contents/KCDA_00056375_paiktong_view_changgyeong.jpg",
+      "bytes": 125144,
+      "sha256": "40d95fc3878cb90fd6eab13942e8bb90889a9c0ba8060e6a0ad26f2df0858c65"
     },
     {
       "path": "viewer/assets/contents/KG19080630_kanai_medal.jpg",
@@ -3223,43 +3278,43 @@
     },
     {
       "path": "viewer/assets/maps/map_1908_blueprint.jpg",
-      "bytes": 3453539,
-      "sha256": "d313bc9d66b62b6b5cd4612675e31a7a499f123feb38c521d30b76271d8d2aa5"
+      "bytes": 3454878,
+      "sha256": "713d46492a51c5ac3b4a22a9242d10a5ebd46d02eed905fa472b8d48315125ec"
     },
     {
       "path": "viewer/assets/maps/map_1908_changgyeong.jpg",
-      "bytes": 928260,
-      "sha256": "ca5cadf6420a4e42684c620d13954a98442692f67656c0dec70987e082fab243"
+      "bytes": 928813,
+      "sha256": "008999a40cfaac2e1e213cd3bc6ba629d6090b0f14a036ca1605c5e13e482127"
     },
     {
       "path": "viewer/assets/maps/map_1913_cadastral.jpg",
-      "bytes": 5793758,
-      "sha256": "9c182a8ce619596e8580482808849db4a3bb0033dc63be0f2b87962cfc29073b"
+      "bytes": 5778547,
+      "sha256": "256e7b47f933730c56d40e454138ad31bf7c458e970ce93cb1dd90cec8f9c77f"
     },
     {
       "path": "viewer/assets/maps/map_1916_site.jpg",
-      "bytes": 1773853,
-      "sha256": "cd5c59459a44256299ceb404d5b47660f168edc35b2b8111ca001c51106e2e3e"
+      "bytes": 1773957,
+      "sha256": "e0314ffd7b5393ef6472428307e5d48483d7611fe7ba2373457c2a21643cf578"
     },
     {
       "path": "viewer/assets/maps/map_1922_topo.jpg",
-      "bytes": 1903902,
-      "sha256": "013e964e613e27fd91972a5ca1cd803d84d3940762ef345a9c730eb8bb484818"
+      "bytes": 1902043,
+      "sha256": "c1468ba895ec76b1135e694ef11a148d6e84110a34dbaf0452e16ce99101916d"
     },
     {
       "path": "viewer/assets/maps/map_1936_parcel.jpg",
-      "bytes": 4317079,
-      "sha256": "0f56c02dc923c5486c4d3b81e31ebe664887be2a86c9817f21f126eacbd90e6d"
+      "bytes": 4316200,
+      "sha256": "5d347722ab483f8dc3fbec9b9880c3192a338e0659b41b6962f26c3253b3a22f"
     },
     {
       "path": "viewer/assets/maps/map_1937_topo.jpg",
-      "bytes": 1569540,
-      "sha256": "5eae9f0ce3a49d9975cad92b9f99d6dc8dbe66d1a9b516164deed29cbc95b57f"
+      "bytes": 1570029,
+      "sha256": "875229c7fcbd7f02f586bc82bc97fa5a4f32d4a48ba53e82d3c4cc0196f634a6"
     },
     {
       "path": "viewer/assets/maps/map_1946_ams.jpg",
-      "bytes": 1202464,
-      "sha256": "9885c23ceecad404311524247d6fed1aa2580a9e438c981a50d71ab3dbdebf5b"
+      "bytes": 1199938,
+      "sha256": "6162f864730c738a29dbf76841bf64bd5746bbea0f5b302b045c4c03e3bc5d71"
     },
     {
       "path": "viewer/assets/maps/map_1951_ams_l952.jpg",
@@ -3278,8 +3333,8 @@
     },
     {
       "path": "viewer/assets/maps/map_1989_era6_map.jpg",
-      "bytes": 3959624,
-      "sha256": "300c43d96493f1853b327dea8467292d79f4b5a83e7d8bdcc53c3e42dc6f2710"
+      "bytes": 3962030,
+      "sha256": "7a66c436f3c1c767a22bc976c984643217e655f1c10ed806b9bbe313456ab61b"
     },
     {
       "path": "viewer/assets/maps/map_1989_ortho.jpg",
@@ -3298,8 +3353,8 @@
     },
     {
       "path": "viewer/assets/maps/map_present_osm.jpg",
-      "bytes": 4078309,
-      "sha256": "7cd43157df642beb05a9d90b6db8ebc1ea120322c12a4deff559242884ed92ec"
+      "bytes": 4080242,
+      "sha256": "5e58af305b0eb20ccc2bc6afdf4fdc3c66b0f4a2f6bb35dcb5af768d731f657f"
     },
     {
       "path": "viewer/assets/maps/overlay_contours.png",
@@ -3313,13 +3368,13 @@
     },
     {
       "path": "viewer/assets/models/annex_east.glb",
-      "bytes": 117984,
-      "sha256": "c450dcf9bd81b84792dd6c4310da029861cbb64bf24c53241fe2356822b98bee"
+      "bytes": 111352,
+      "sha256": "16e540cbec25b93d9c6fdc23df6640d7544471ea46e954d8b0a328b17946071b"
     },
     {
       "path": "viewer/assets/models/annex_west.glb",
-      "bytes": 141384,
-      "sha256": "8468825071be71decadc07b0c166d3168596c16822c820ff12afc5af5adbcc3b"
+      "bytes": 152936,
+      "sha256": "c313ccd7c2e21462c798ae5ac3b8ac4da4c00c53b59eee6da77292bd526dc77c"
     },
     {
       "path": "viewer/assets/models/charity_ward_1930s.glb",
@@ -3542,6 +3597,11 @@
       "sha256": "42d5b8f9da6e9f6466c0f6fbdcafc8b92af62f184091cbc790ef2e3bbc771e3f"
     },
     {
+      "path": "viewer/assets/models/keijo_animal_1930.glb",
+      "bytes": 23676,
+      "sha256": "a016acf8b13bb68fb9335d556b5ec0caf61df2005f40b550f2f7cc11a0eab263"
+    },
+    {
       "path": "viewer/assets/models/keijo_hosp_surg_1930.glb",
       "bytes": 355800,
       "sha256": "1d1f05bd91abb34d0131e231f82f76356ac46b8db2553dc47c2cbe741e0a8bba"
@@ -3563,8 +3623,8 @@
     },
     {
       "path": "viewer/assets/models/keijo_med_north_lab.glb",
-      "bytes": 320840,
-      "sha256": "9df8aa08b7772904d8d7c4ea8a724708e37ee91b674adbca1234affe9457946c"
+      "bytes": 501112,
+      "sha256": "210b0ae34e7b7dcdf1dea199ee5065feeeb888187c80b9916d4956afa90231f5"
     },
     {
       "path": "viewer/assets/models/keijo_med_west_basic.glb",
@@ -3603,8 +3663,8 @@
     },
     {
       "path": "viewer/assets/models/manifest.json",
-      "bytes": 3373488,
-      "sha256": "af403c9a12b25a3f4496109b0f87298e2e9750ff170e2e35526c7f68ccade855"
+      "bytes": 3373539,
+      "sha256": "a08ce9fe2ddaa5f536f4e76761d1d8b822f17531b6b3ebdb87f81671ac63151a"
     },
     {
       "path": "viewer/assets/models/med_dorm.glb",
@@ -3663,13 +3723,18 @@
     },
     {
       "path": "viewer/assets/models/outpatient_1924.glb",
-      "bytes": 177492,
-      "sha256": "81850c50c52ef69b56a1d2d5c9a296407ec25af6a064a092e26d4692db421c62"
+      "bytes": 267288,
+      "sha256": "bf8a7b0ffd06f232da30ec02fdfd00375f815b136faa0d04aae6193904928886"
     },
     {
       "path": "viewer/assets/models/outpatient_rc_1932.glb",
       "bytes": 92788,
       "sha256": "35e8398336d2903fcadba269701ba9265ef7675de906ce3c8dfffac6440ad467"
+    },
+    {
+      "path": "viewer/assets/models/pathology_lab_1919.glb",
+      "bytes": 55044,
+      "sha256": "6f23507354e5d7f3ef644d25678e22d35bf448fca392dcf1b5e2de4e54d6b0b3"
     },
     {
       "path": "viewer/assets/models/pharm_1908.glb",
@@ -4373,8 +4438,8 @@
     },
     {
       "path": "viewer/assets/models/ward_rc_r2_1939.glb",
-      "bytes": 233612,
-      "sha256": "4160bc145428b32536e56155a97bede5530fbc32db08d0840ac319003de00f4c"
+      "bytes": 196536,
+      "sha256": "e250b390c1d8a6ec88f759943e8e2fc730b1fc7630e6821ecb7ae1645eca0126"
     },
     {
       "path": "viewer/assets/models/ward_rc_r3_1936.glb",
@@ -4398,8 +4463,8 @@
     },
     {
       "path": "viewer/assets/models/yonghuijeon_east_gate.glb",
-      "bytes": 242540,
-      "sha256": "d97e74bf1e484199bf4b5c57eade1764fbb3d909aa95882de62766da2952a75a"
+      "bytes": 484660,
+      "sha256": "8a1cbc805ef109fcfab2baa33ef21aad40f3b126ee16e16a004a51a8a006b34f"
     },
     {
       "path": "viewer/assets/models/yonghuijeon_eoro_1908.glb",
@@ -4418,8 +4483,8 @@
     },
     {
       "path": "viewer/assets/models/yonghuijeon_guard_s.glb",
-      "bytes": 146884,
-      "sha256": "a939cf5bd876ded4ab6dc4a3a088e48460c4a2bf711adf1fc8714061d9dca54a"
+      "bytes": 148372,
+      "sha256": "de287e900915232ab535397d0933203ddf8ae6ff569d1c719784427031e4d10f"
     },
     {
       "path": "viewer/assets/models/yonghuijeon_jungsammun.glb",
@@ -4428,8 +4493,8 @@
     },
     {
       "path": "viewer/assets/models/yonghuijeon_main.glb",
-      "bytes": 236644,
-      "sha256": "bbb20ef576c1f20cd07183d193492963b4109534ce23616d02bd0c48f53955f0"
+      "bytes": 242688,
+      "sha256": "0ae0fd7f0a553650652044e2cf07be7e21fcaca9e87e7a082a996158c00f062a"
     },
     {
       "path": "viewer/assets/models/yonghuijeon_wing_glass_1925.glb",
@@ -4532,6 +4597,11 @@
       "sha256": "d33edd36f2a5e19c10ae0cf94ab162749f43a2ab9eb573507e46e0c3874f79aa"
     },
     {
+      "path": "viewer/assets/photos/photo_1924_outpatient_shisei_right.jpg",
+      "bytes": 120574,
+      "sha256": "f9e7d0466c4e2913ed8a40d68481aaee6faa2bf11d80769924860ecdb1c27170"
+    },
+    {
       "path": "viewer/assets/photos/photo_1924_zenmen_s.jpg",
       "bytes": 525755,
       "sha256": "ff811a648476f0dabcfc92aedee02a4a802ba57d7cd34b806a3c28ecdd5d6330"
@@ -4617,6 +4687,11 @@
       "sha256": "cfee32aa403a0f4549110212301b189e2e64b523c5109e860b63d9b9d0f9955f"
     },
     {
+      "path": "viewer/assets/photos/photo_1927_kcda_daigaku_byoin.jpg",
+      "bytes": 207217,
+      "sha256": "e0469d6e87ad09d0b08d82c4428aa1b1481f0791251072ec822d4592d1559ed2"
+    },
+    {
       "path": "viewer/assets/photos/photo_1928_gov_hosp_20yr.jpg",
       "bytes": 210296,
       "sha256": "b9bd83c7c6094a01f77b493a16f7bcecd1c23986604b2c0c9dcd2cfd2e4f854f"
@@ -4645,11 +4720,6 @@
       "path": "viewer/assets/photos/photo_1930s_outpatient_cars.jpg",
       "bytes": 84969,
       "sha256": "2de3e02e5a9f76c32c7c879490c5cff0542f5edc5a1876d2e565a3ceb9d7d24a"
-    },
-    {
-      "path": "viewer/assets/photos/photo_1930s_rc_annex_1932.jpg",
-      "bytes": 75106,
-      "sha256": "92153459bce05586793e2972c1ef5aacbf8713cc5b3ae6a693698c2c4cdf62b3"
     },
     {
       "path": "viewer/assets/photos/photo_1930s_univ_aerial.jpg",
@@ -5323,23 +5393,23 @@
     },
     {
       "path": "viewer/data/building_years.csv",
-      "bytes": 109261,
-      "sha256": "3b1e4ad1637cb9ef338f938385b30f73ac048e5adfb6f120ad270778d547088a"
+      "bytes": 110709,
+      "sha256": "7714c79bae1c652255765b72accfcca879b1545cb0886c38a740953482b99d09"
     },
     {
       "path": "viewer/data/buildings.json",
-      "bytes": 5675762,
-      "sha256": "9ff0280c3f0f0d43789d74f7c4c7c8cb714327ccb33d478b848b8227e5b79834"
+      "bytes": 5796320,
+      "sha256": "2f4d2a87dbf3cba07495b16f429d6c67c8e584e4f0fd7eaeafa11bb53cf16d2e"
     },
     {
       "path": "viewer/data/clock_visibility_1908.json",
-      "bytes": 37464,
-      "sha256": "310a78619cdeb365edb09ab4856c732b0fcbe36cde74f9e6319d175abd950061"
+      "bytes": 37426,
+      "sha256": "e3e8079cf039d712553290d5e128c3d0998502d13b15bf41ac48141c62e5f4ef"
     },
     {
       "path": "viewer/data/contents.json",
-      "bytes": 1831926,
-      "sha256": "9bf1a7216f7f7432de5919435597cf2d7b2cd8b8696f287d28464dd1a6c7d0cc"
+      "bytes": 2155052,
+      "sha256": "d74d4a9f4dbf313ffd4973fb686c80e1cb6e82b41f68e3e6a8d543850aac1443"
     },
     {
       "path": "viewer/data/dem_grid.json",
@@ -5353,13 +5423,13 @@
     },
     {
       "path": "viewer/data/download_links.json",
-      "bytes": 157099,
-      "sha256": "c5fedb7a633308175b7e07662505a676355966db38b033aa1baef2b613be626f"
+      "bytes": 163427,
+      "sha256": "8815ab12b1d62be9de2ac877f7daaa1acfc57674a2f4175d45a7116250752209"
     },
     {
       "path": "viewer/data/excavation_zones.json",
-      "bytes": 32840,
-      "sha256": "6a2255875b0292e93d7152641e5310286eca41d19a221b19678059117859901a"
+      "bytes": 35025,
+      "sha256": "cf72721b708d8196e9f949bcf5394569891338d88e9e9fa73de60b0a4d2bdd34"
     },
     {
       "path": "viewer/data/glb_plinth_baselines.json",
@@ -5368,18 +5438,18 @@
     },
     {
       "path": "viewer/data/houses_1913.json",
-      "bytes": 202044,
-      "sha256": "69434384501b2a9b705196644b1257e9e0c475194cf283196d60ebb05b656d0f"
+      "bytes": 202166,
+      "sha256": "3023a7da3826e03f412b887dd9a5667123cce0b4e03cc42ce01b88e3659191e0"
     },
     {
       "path": "viewer/data/inscriptions.json",
-      "bytes": 220763,
-      "sha256": "d424838423880f1521ffbde0d148cdb47caa4ae314d3ff979526c2b1a0f27558"
+      "bytes": 222065,
+      "sha256": "054db0e8079b7d128ae5917bb041302fbc534381f10994b603424f703ae62282"
     },
     {
       "path": "viewer/data/landmarks_3d.json",
-      "bytes": 49107,
-      "sha256": "604dc301d602e1b3455706b9f5debeb71856fecde9076c743b8283c2beb998fc"
+      "bytes": 67552,
+      "sha256": "b590fb4db455ed3322979fde3d938fbd673fa5f5dbac57ccb2c3a7aa3ca435ff"
     },
     {
       "path": "viewer/data/madeungsan_1906_legend.json",
@@ -5388,18 +5458,23 @@
     },
     {
       "path": "viewer/data/map_anchor_checks.json",
-      "bytes": 102998,
-      "sha256": "53bf526fff0d7d9e48d13e658eeb33a776d9d46e3b7aad63ce92ff2eefc14a85"
+      "bytes": 123644,
+      "sha256": "3e7b94c21ff562a7ad48a9aaee74b6ffcbdcf42e18d4aa0873fbc849816ad7f9"
     },
     {
       "path": "viewer/data/map_calibration_metrics.json",
-      "bytes": 46902,
-      "sha256": "b42686db01db7ca386b9f99ce0c2d59c898c91ad3186d6045798a47cb09a497f"
+      "bytes": 59763,
+      "sha256": "01821baeb8730ae0a8c73b79d44353124eb2b0447c2c98cf8709c787570d659b"
     },
     {
       "path": "viewer/data/map_hospital_offsets.json",
-      "bytes": 61432,
-      "sha256": "6f05bcfffe66ecd09aeb11a66843c087c0291348cc37d65c56cb94c648bffab8"
+      "bytes": 68852,
+      "sha256": "c81d896ed2f12cf0fcb58d1aef994226fbe47f914aaf9321a100389a97468c5b"
+    },
+    {
+      "path": "viewer/data/ndl_search_guide.json",
+      "bytes": 3776,
+      "sha256": "42be3965e45cd1a3e084f1b97cbfe813e9411ecc67ec5bb4ebfa9201ed4fff29"
     },
     {
       "path": "viewer/data/outer_maps/outer_1907_keijo_6400.jpg",
@@ -5408,28 +5483,33 @@
     },
     {
       "path": "viewer/data/outer_maps/outer_1927_6400.jpg",
-      "bytes": 4016677,
-      "sha256": "2f2fbb6725eaf4bf35d279b787888e8c9e8e405a35f1fb782b201717cdc92474"
+      "bytes": 4302601,
+      "sha256": "83c130c52d95786455d58285c9df3f3beec5928fe8ea305824ea97cbf4367830"
     },
     {
       "path": "viewer/data/people_relations.json",
-      "bytes": 271511,
-      "sha256": "f82d0456e9253d407eda37b680a5d0d9279e75d91972a5d9811af2211365008e"
+      "bytes": 276756,
+      "sha256": "c9bc505f71b9088d3b9195c6de0504a603707d80c03eac5358145363ca80680c"
     },
     {
       "path": "viewer/data/photo_presets.json",
-      "bytes": 182411,
-      "sha256": "86434a24f38dc25577927c793deaf4775c27742b743019f4191d44f3004da7e9"
+      "bytes": 214166,
+      "sha256": "5925eae013609ea7775a0b064a3b3ed9354429860097fd6b799013cffe1f5c43"
     },
     {
       "path": "viewer/data/reports.json",
-      "bytes": 726734,
-      "sha256": "af652ef45e4f942be7942d778b3759e6bf8871e338b928eba57d45ef9abf06ed"
+      "bytes": 912273,
+      "sha256": "91b229fdd137e0244dce892a3008bb91ee5fe5a5bf81a580f4e0dd011543c2a4"
     },
     {
       "path": "viewer/data/road_overlap_baseline.json",
       "bytes": 8741,
       "sha256": "5a90e6281ba2abdcb0c90c7edd6c5a599695cb40d5f6f5f06120ddc6fc8e4a57"
+    },
+    {
+      "path": "viewer/data/search_names.json",
+      "bytes": 117751,
+      "sha256": "247c3ff9d7a275004a5e4c7c2bb8028d06cfc4d29df242ccb7074778c5851e77"
     },
     {
       "path": "viewer/data/terrain_now_2023.json",
@@ -5438,28 +5518,83 @@
     },
     {
       "path": "viewer/data/terrain_periods.json",
-      "bytes": 1520646,
-      "sha256": "a2b0dc4309912edf5219ae8801bbb553be6d04deebc1cc8fcf7dff2dd1773424"
+      "bytes": 1603423,
+      "sha256": "93433647bfdf2efa212d7d5658d7238acc1294e99decb2dff1007e32866f4a3e"
     },
     {
       "path": "viewer/data/terrain_sources_used.json",
-      "bytes": 715025,
-      "sha256": "426d923cfe8a9673e7213ce77f12432fcb75487a06bf85b67dc656ebae8c7950"
+      "bytes": 755649,
+      "sha256": "ac41ad3a9996a7d6b4c316540e6d6421648f70471a5bb281376a13e21003e5be"
     },
     {
       "path": "viewer/data/vectors.json",
-      "bytes": 1182220,
-      "sha256": "8208a19fa523ff10698be286d1e8b9dc379b7d8d84ccaf09fac18d547fb41669"
+      "bytes": 1186435,
+      "sha256": "a331ca49f09be017302f98891130cd541c82afdc845736e16150811b15a89068"
     },
     {
       "path": "viewer/index.html",
-      "bytes": 46965,
-      "sha256": "718b4d74f69e6048b2e7057fb460ce50c7c829bc8a97340f219f6b6882e7c0d1"
+      "bytes": 49049,
+      "sha256": "aae325478e708797e15e2e31ae961e71d3512e45d4de5b9837ad23867c168b86"
+    },
+    {
+      "path": "viewer/intro/amb.webp",
+      "bytes": 54620,
+      "sha256": "45615b3b9d5aa9dcc5aa27c74118d06314b7cb50cefce7175ec04aa267f9b01f"
+    },
+    {
+      "path": "viewer/intro/intro.css",
+      "bytes": 3876,
+      "sha256": "8c6854fd2e99e61033883bbcff747d54e2e4fb1fc08e3ce2b7a28bb4c48060e7"
+    },
+    {
+      "path": "viewer/intro/intro.js",
+      "bytes": 22907,
+      "sha256": "3e6c26937d9b92bc2e1a7e8a3a3ed326dc286b93b3f3232094e6f66166413021"
+    },
+    {
+      "path": "viewer/intro/lights.webp",
+      "bytes": 56122,
+      "sha256": "39eae0f7acc4994df88abbf36f09c13f7e7f07979407a4c83b4e17c103541d80"
+    },
+    {
+      "path": "viewer/intro/mask.webp",
+      "bytes": 67422,
+      "sha256": "6a2f6500c33ed188426ec1ea0458e9d3191fc374e28856a2b2b706542a30f7f5"
+    },
+    {
+      "path": "viewer/intro/sun1.webp",
+      "bytes": 67684,
+      "sha256": "37ffadd4514f8ea20c612948fb10295a6dec5fbd8dd770265756e1413cda6ffd"
+    },
+    {
+      "path": "viewer/intro/sun2.webp",
+      "bytes": 82216,
+      "sha256": "89afb630030d3da618e079f4249adc38405dae6362e49dc2bc6ed612d6459abd"
+    },
+    {
+      "path": "viewer/intro/sun3.webp",
+      "bytes": 68424,
+      "sha256": "90db74ab82cc1de2b9a6ecb43f894da53493e5325c84ca803d9ac6c2258764d5"
+    },
+    {
+      "path": "viewer/intro/sun4.webp",
+      "bytes": 84590,
+      "sha256": "acaabb49ab674dc670919806c82d7fb0604499e6bb9a5433b20d16d168f261c5"
+    },
+    {
+      "path": "viewer/intro/sun5.webp",
+      "bytes": 84682,
+      "sha256": "05e7f1d385d78f4b59c568af1324e9354a16a8accd82437e7bc2f86a5051aab3"
+    },
+    {
+      "path": "viewer/intro/walkers.js",
+      "bytes": 17496,
+      "sha256": "1dd6bf6a2b0d96ebe15fe58b524ca06cbadb3ea13e941d91c3024b4050dcbff5"
     },
     {
       "path": "viewer/js/app.js",
-      "bytes": 297512,
-      "sha256": "8e6de67b964a1ac727e4aa6fadd4caa525056eebaf715b09ac66419d371cb693"
+      "bytes": 301500,
+      "sha256": "602e57dbe75f03831ab12b939a99ac09c0d3083e7e61e64ff3a6b222e6eb7f04"
     },
     {
       "path": "viewer/js/buildings.js",
@@ -5478,8 +5613,8 @@
     },
     {
       "path": "viewer/js/explore.js",
-      "bytes": 71522,
-      "sha256": "3f3057bed7a8bf30bb8162de6fa15b60f1a6cc09ac2fcd5713a34e6f1d329bb0"
+      "bytes": 86357,
+      "sha256": "3cd2124d011f525ce8157e2d1dfcbda884d8012915dc32f8def629d6b8680935"
     },
     {
       "path": "viewer/js/madeungsan_overlay.js",
@@ -5507,6 +5642,11 @@
       "sha256": "170d68e421814687b1dbf1b458f3c8ab2fc6bd8f6efd3e20c695404b56606a33"
     },
     {
+      "path": "viewer/ndl_guide.html",
+      "bytes": 6884,
+      "sha256": "99d10f9bd856721f33cd3f7570236efa4c6968e66dc0122ba2ca9a9f8be11fd2"
+    },
+    {
       "path": "viewer/package-lock.json",
       "bytes": 514,
       "sha256": "d091fd5cbfec75d430521fee6be0e0d777d2632ba3fc217594961a68d5473df2"
@@ -5518,13 +5658,13 @@
     },
     {
       "path": "viewer/people.html",
-      "bytes": 24967,
-      "sha256": "1b914f3057938b1b352dbc093f6b8103bd1df24c099a90e86fdadabf86b98d45"
+      "bytes": 26252,
+      "sha256": "08f6471f8ccb39a70247d04da919fa07795791188aab88ee8f1fa2acbeb0272a"
     },
     {
       "path": "viewer/style.css",
-      "bytes": 87832,
-      "sha256": "3d6ce2d9c0095bbf2e16d6fda957571fa1465c1801a0a5e4643fe902e8894da7"
+      "bytes": 90677,
+      "sha256": "d3094b27a96249535a6e06399d36faac42dc1bf923429fcdfb44568aebea9917"
     },
     {
       "path": "viewer/vendor/three/LICENSE",

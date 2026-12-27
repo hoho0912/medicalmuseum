@@ -64,24 +64,74 @@ const HAN_FOLD = {
   楽: '樂', 伝: '傳', 写: '寫', 真: '眞', 実: '實', 検: '檢', 鉄: '鐵', 竜: '龍', 沢: '澤', 経: '經', 済: '濟',
   啚: '圖', 舘: '館',
 };
-const HAN_RE = new RegExp(`[${Object.keys(HAN_FOLD).join('')}]`, 'g');
+let hanRe = new RegExp(`[${Object.keys(HAN_FOLD).join('')}]`, 'g');
+// 이름 사전(scripts/names.py)의 약자 표를 더한다. 사전과 뷰어가 같은 표로 견준다.
+export function extendHan(pairs) {
+  for (const p of String(pairs || '').split(' ')) { const [a, b] = [...p]; if (a && b) HAN_FOLD[a] = b; }
+  hanRe = new RegExp(`[${Object.keys(HAN_FOLD).join('')}]`, 'g');
+}
 
 export function foldText(s) {
-  return String(s || '').normalize('NFC').toLowerCase()
-    .replace(HAN_RE, (c) => HAN_FOLD[c])
-    .replace(/[\s·・‧,.'’‘"“”()（）「」『』《》〈〉[\]]/g, '');
+  let t = String(s || '').normalize('NFC');
+  if (/[À-ɏḀ-ỿ]/.test(t)) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+  return t.toLowerCase()
+    .replace(hanRe, (c) => HAN_FOLD[c])
+    .replace(/[\s·・‧,.'’‘"“”()（）「」『』《》〈〉[\]\-‐–—]/g, '');
 }
 
 export function queryTokens(q) {
   return String(q || '').trim().split(/\s+/).map(foldText).filter(Boolean);
 }
 
-// 모든 낱말이 들어 있어야 찾은 것으로 본다. 제목에 있으면 앞에 놓는다.
-export function scoreEntry(entry, tokens) {
+// 이름 사전에서 이름 → 대상. 여러 뜻이 있는 이름(vague)으로도 대상을 찾지만, 다른 이름으로 찾을 때 그 이름까지 넓히지는 않는다.
+export function buildNameLookup(entries) {
+  const map = new Map();
+  for (const e of entries || []) {
+    for (const n of [...e.names, ...e.vague]) {
+      const k = foldText(n);
+      if (!k) continue;
+      if (!map.has(k)) map.set(k, []);
+      if (!map.get(k).includes(e)) map.get(k).push(e);
+    }
+  }
+  return map;
+}
+
+// 찾는 말을 묶음으로 나눈다. 띄어 쓴 이름(「사토 스스무」)은 사전에 있으면 한 묶음이다.
+// 묶음 1개는 any 가운데 하나가 들어 있거나, ids 가 가리키는 대상에 이어진 자료면 맞는다.
+export function queryGroups(q, lookup = new Map(), exact = false) {
+  const words = String(q || '').trim().split(/\s+/).map((raw) => ({ raw, k: foldText(raw) })).filter((w) => w.k);
+  const out = [];
+  for (let i = 0; i < words.length;) {
+    let n = 1;
+    let entries = [];
+    if (!exact) {
+      for (n = words.length - i; n >= 1; n--) {
+        entries = lookup.get(words.slice(i, i + n).map((w) => w.k).join('')) || [];
+        if (entries.length) break;
+      }
+      n = Math.max(n, 1);
+    }
+    const part = words.slice(i, i + n);
+    const key = part.map((w) => w.k).join('');
+    out.push({
+      text: part.map((w) => w.raw).join(' '), entries,
+      any: [...new Set([key, ...entries.flatMap((e) => e.names.map(foldText))])].filter(Boolean),
+      ids: new Set(entries.map((e) => e.id)),
+    });
+    i += n;
+  }
+  return out;
+}
+
+// 모든 묶음이 맞아야 찾은 것으로 본다. 제목에 있으면 앞에 놓는다.
+export function scoreEntry(entry, groups) {
   let score = 0;
-  for (const t of tokens) {
-    if (entry.head.includes(t)) score += 3;
-    else if (entry.body.includes(t)) score += 1;
+  for (const g of groups) {
+    const { any, ids = null } = typeof g === 'string' ? { any: [g] } : g;
+    if (any.some((t) => entry.head.includes(t))) score += 3;
+    else if (ids && entry.refs?.some((r) => ids.has(r))) score += 2;
+    else if (any.some((t) => entry.body.includes(t))) score += 1;
     else return 0;
   }
   return score;
@@ -126,6 +176,16 @@ export function createExplorer(api) {
   const { state, escapeHtml: esc } = api;
   const $ = (id) => document.getElementById(id);
   const contents = api.contents?.items || [];
+  // 이름 사전과 분야 14개(scripts/build_search_names.py). 읽지 못하면 넣은 낱말만으로 찾는다.
+  const dict = api.searchNames || { names: [], fields: [], fieldGroups: [], contents: {} };
+  extendHan(dict.han);
+  const fieldEntries = dict.fields.map((name, n) => ({ id: `field:${n}`, kind: '분야', name, desc: '', names: [name], vague: [], links: [] }));
+  const nameLookup = buildNameLookup([...dict.names, ...fieldEntries]);
+  const entriesByLink = new Map();
+  for (const e of dict.names) for (const l of e.links) entriesByLink.set(l, [...(entriesByLink.get(l) || []), e.id]);
+  const fieldsOf = (c) => dict.contents[c.id]?.f || [];
+  const fieldText = (c) => fieldsOf(c).map((n) => dict.fields[n]).join(' · ');
+  let exactOnly = false; // 「넣은 낱말만 찾기」를 누른 상태
   const contentById = new Map(contents.map((c) => [c.id, c]));
   // 인물 관계도(people.html)의 사람. 소개 글과 사진은 이 자료 한 곳의 것을 쓴다.
   const people = api.people?.people || [];
@@ -185,12 +245,14 @@ export function createExplorer(api) {
     item: r,
     head: foldText(`${r.title} ${r.shortTitle} ${r.keywords || ''}`),
     body: foldText(`${r.summary || ''} ${r.period || ''} ${r.searchText || ''} 보고서 종합 연구`),
+    refs: entriesByLink.get(`report:${r.id}`),
   }));
 
   const contentIndex = listed.map((c) => ({
     item: c,
     head: foldText(`${c.title} ${c.original || ''} ${personByCard.has(c.id) ? contentTitle(c) : ''}`),
     body: foldText(`${c.date} ${c.place} ${c.summary} ${c.excerpt} ${c.source} ${c.institution} ${c.ref || ''} ${c.wave || ''} ${CATEGORY_KO[c.category]} ${REGION_KO[c.region]} ${ONLINE_ACCESS_KO[c.onlineAccess] || ''} ${ONLINE_ACCESS_SHORT[c.onlineAccess] || ''}`),
+    refs: [...(dict.contents[c.id]?.r || []), ...fieldsOf(c).map((n) => `field:${n}`), ...(entriesByLink.get(`people:${personByCard.get(c.id)?.id}`) || [])],
   }));
   const inscriptionIndex = inscriptions.map((x) => ({
     item: x,
@@ -226,8 +288,9 @@ export function createExplorer(api) {
 
   // ---------- 찾기 ----------
   const hasQuery = () => queryTokens(state.searchQuery).length > 0;
+  const groups = () => queryGroups(state.searchQuery, nameLookup, exactOnly);
   function find(index, inEra) {
-    const tokens = queryTokens(state.searchQuery);
+    const tokens = groups();
     const rows = [];
     for (const entry of index) {
       if (state.searchScope === 'era' && !inEra(entry.item)) continue;
@@ -237,11 +300,12 @@ export function createExplorer(api) {
     if (tokens.length) rows.sort((a, b) => b.score - a.score);
     return rows.map((r) => r.item);
   }
-  function findContents(filtered = true) {
+  function findContents(filtered = true, withField = true) {
     const cat = filtered ? ($('sel-content-cat')?.value || 'all') : 'all';
     const region = filtered ? ($('sel-content-region')?.value || 'all') : 'all';
+    const field = filtered && withField ? ($('sel-content-field')?.value || 'all') : 'all';
     return find(contentIndex, (c) => c.eras.includes(state.era))
-      .filter((c) => (cat === 'all' || c.category === cat) && (region === 'all' || c.region === region));
+      .filter((c) => (cat === 'all' || c.category === cat) && (region === 'all' || c.region === region) && (field === 'all' || fieldsOf(c).includes(Number(field))));
   }
   const findReports = () => find(reportIndex, (r) => r.eras.includes(state.era));
   function findInscriptions(filtered = true) {
@@ -304,7 +368,7 @@ export function createExplorer(api) {
   // ---------- 지금 목록을 표 파일로 ----------
   // 줄마다 이 사이트에서 그 항목을 바로 여는 주소를 넣어, 받은 표에서 다시 화면으로 올 수 있게 한다.
   const CSV_COLS = {
-    content: [['번호', (c) => c.id], ['제목', (c) => c.title], ['원제', (c) => c.original], ['종류', (c) => CATEGORY_KO[c.category]],
+    content: [['번호', (c) => c.id], ['제목', (c) => c.title], ['원제', (c) => c.original], ['종류', (c) => CATEGORY_KO[c.category]], ['분야', fieldText],
       ['날짜', (c) => c.date], ['시대', (c) => eraText(c.eras)], ['장소', (c) => c.place], ['출처', (c) => c.source],
       ['제공', (c) => c.institution], ['관리번호', (c) => c.ref], ['나온 곳', (c) => REGION_KO[c.region]], ['원문 확인', (c) => c.check],
       ['온라인 공개', (c) => ONLINE_ACCESS_KO[c.onlineAccess] || NDL_ACCESS_KO[c.ndlAccess] || ''],
@@ -639,10 +703,56 @@ export function createExplorer(api) {
     $(id).innerHTML = rows.length ? shown.map(toHtml).join('') + more : emptyRow();
   }
 
+  // 분야 고르기: 고른 시대·찾는 말·종류에 맞는 자료 수를 분야마다 적는다
+  function renderFieldSelect() {
+    const sel = $('sel-content-field');
+    if (!sel || !dict.fields.length) return;
+    const rows = findContents(true, false);
+    const n = dict.fields.map(() => 0);
+    for (const c of rows) for (const f of fieldsOf(c)) n[f]++;
+    for (const o of sel.options) o.textContent = o.value === 'all' ? `모든 분야 (${rows.length})` : `${dict.fields[o.value]} (${n[o.value]})`;
+  }
+  function setField(n) {
+    // 분야를 고르면 그 분야의 자료를 모두 보인다. 앞에 넣은 찾는 말과 다른 거르기는 푼다
+    $('inp-bldg-search').value = '';
+    state.searchQuery = '';
+    exactOnly = false;
+    for (const id of ['sel-content-cat', 'sel-content-region']) $(id).value = 'all';
+    $('sel-content-field').value = String(n);
+    state.searchScope = 'all';
+    contentMode = 'items';
+    openList('contents');
+    render();
+  }
+
+  // 이름 사전으로 넓혀 찾았으면 무엇을 함께 찾았는지 목록 위에 보인다
+  function renderNameNote() {
+    const box = $('name-note');
+    if (!box) return;
+    const found = queryGroups(state.searchQuery, nameLookup).filter((g) => g.entries.length);
+    const lines = found.map((g) => {
+      const typed = foldText(g.text);
+      const field = g.entries.find((e) => e.kind === '분야');
+      const named = g.entries.filter((e) => e.kind !== '분야');
+      const others = [...new Map(named.flatMap((e) => e.names).filter((n) => foldText(n) !== typed).map((n) => [foldText(n), n])).values()];
+      const vague = named.length > 1 || named.some((e) => !e.names.some((n) => foldText(n) === typed));
+      const more = others.length > 8 ? ` 외 ${others.length - 8}개` : '';
+      return [
+        !exactOnly && others.length ? `<div>「${esc(g.text)}」의 다른 이름도 함께 찾았습니다: ${others.slice(0, 8).map(esc).join(' · ')}${more}</div>` : '',
+        vague ? `<div class="chip-row">${named.map((e) => `<button type="button" class="chip-btn" data-name-query="${esc(e.name)}" title="이 이름으로 다시 찾습니다">${esc(e.name)}${e.desc ? ` — ${esc(e.desc)}` : ''}</button>`).join('')}</div>` : '',
+        field ? `<div class="chip-row"><button type="button" class="chip-btn" data-field="${esc(field.id.slice(6))}" title="이 분야의 자료를 모두 봅니다">분야 「${esc(field.name)}」 모두 보기</button></div>` : '',
+      ].join('');
+    }).join('');
+    const canWiden = found.some((g) => g.any.length > 1 || g.ids.size);
+    box.innerHTML = canWiden ? `${lines}<button type="button" class="link-btn" data-name-exact>${exactOnly ? '다른 이름도 함께 찾기' : '넣은 낱말만 찾기'}</button>` : '';
+    box.classList.toggle('hidden', !canWiden);
+  }
+
   function render() {
     if (!api.ready() || !isListOpen()) return;
+    renderNameNote();
     const filterSig = [
-      state.leftIndexTab, state.era, state.searchScope, state.searchQuery, state.catFilter, contentMode, listSort,
+      state.leftIndexTab, state.era, state.searchScope, state.searchQuery, state.catFilter, contentMode, listSort, exactOnly, $('sel-content-field')?.value,
       $('sel-content-cat')?.value, $('sel-content-region')?.value,
       $('sel-insc-scope')?.value, $('sel-insc-kind')?.value, $('sel-insc-theme')?.value,
     ].join('|');
@@ -677,6 +787,7 @@ export function createExplorer(api) {
     } else if (tab === 'contents') {
       const rptRows = sorted('report', findReports());
       const itemRows = sorted('content', findContents());
+      renderFieldSelect();
       const btnRpt = $('btn-content-mode-reports');
       const btnItm = $('btn-content-mode-items');
       if (btnRpt) {
@@ -688,6 +799,7 @@ export function createExplorer(api) {
         btnItm.textContent = `개별 자료 (${itemRows.length})`;
       }
       $('content-item-filters')?.classList.toggle('hidden', contentMode === 'reports');
+      $('content-field-row')?.classList.toggle('hidden', contentMode === 'reports' || !dict.fields.length);
       if (contentMode === 'reports') {
         fill('content-list', rptRows, reportRow);
         pill.textContent = `${rptRows.length}편`;
@@ -812,12 +924,12 @@ export function createExplorer(api) {
   function ndlSnippetNoteHtml(c) {
     if (c.excerptMode !== 'ndl_snippet') return '';
     if (c.ndlAccess === 'ndl_only') {
-      return '<div class="ndl-snippet-note"><strong>부분 발췌 조각 확인 · 관내 한정 (누락 없는 원문 아님)</strong><p>원문 쪽 전체를 열어 본 자료가 아니며, NDL 본문 검색에서 반환된 OCR 발췌 조각만 이어 확인했습니다. 앞뒤·중간 누락 구간과 OCR 오인식이 포함될 수 있으며, 관내 한정 자료여서 외부에서는 원문 쪽이 열리지 않습니다.</p></div>';
+      return '<div class="ndl-snippet-note"><strong>부분 발췌 조각 확인 · 관내 한정 (누락 없는 원문 아님)</strong><p>원문 쪽 전체를 열어 본 자료가 아니며, NDL 본문 검색에서 반환된 OCR 발췌 조각만 이어 확인했다. 앞뒤와 중간에 빠진 부분이나 OCR 오인식이 있을 수 있다. 관내 한정 자료여서 외부에서는 원문 쪽이 열리지 않는다.</p></div>';
     }
     if (c.ndlAccess === 'ooc') {
-      return '<div class="ndl-snippet-note"><strong>부분 발췌 조각 확인 · 송신 서비스 한정 (누락 없는 원문 아님)</strong><p>원문 쪽 전체를 열어 본 자료가 아니며, NDL 본문 검색에서 반환된 OCR 발췌 조각만 이어 확인했습니다. 앞뒤·중간 누락 구간과 OCR 오인식이 포함될 수 있으며, 등록 이용자·참여 도서관 로그인 전용 자료여서 일반 접속에서는 원문 쪽이 열리지 않습니다.</p></div>';
+      return '<div class="ndl-snippet-note"><strong>부분 발췌 조각 확인 · 송신 서비스 한정 (누락 없는 원문 아님)</strong><p>원문 쪽 전체를 열어 본 자료가 아니며, NDL 본문 검색에서 반환된 OCR 발췌 조각만 이어 확인했다. 앞뒤와 중간에 빠진 부분이나 OCR 오인식이 있을 수 있다. 등록 이용자와 참여 도서관만 볼 수 있는 자료여서 일반 접속에서는 원문 쪽이 열리지 않는다.</p></div>';
     }
-    return '<div class="ndl-snippet-note is-public"><strong>부분 발췌 조각 확인 · 인터넷 공개 (누락 없는 원문 아님)</strong><p>아래 인용은 원문 전문이 아니라 NDL 본문 검색의 OCR 발췌 조각을 옮긴 것으로, 앞뒤·중간 생략이나 OCR 오인식이 포함될 수 있습니다. 인터넷 공개 자료이므로 아래 버튼으로 원문 쪽 전체를 직접 열 수 있습니다.</p></div>';
+    return '<div class="ndl-snippet-note is-public"><strong>부분 발췌 조각 확인 · 인터넷 공개 (누락 없는 원문 아님)</strong><p>아래 인용은 원문 전문이 아니라 NDL 본문 검색의 OCR 발췌 조각을 옮긴 것으로, 앞뒤·중간 생략이나 OCR 오인식이 있을 수 있다. 인터넷 공개 자료이므로 아래 단추로 원문 쪽 전체를 열 수 있다.</p></div>';
   }
 
   function ndlGuideHtml(c) {
@@ -835,7 +947,7 @@ export function createExplorer(api) {
             </div>`).join('')}
           <a class="ndl-guide-page-link" href="./ndl_guide.html" target="_blank" rel="noopener noreferrer">NDL 검색·열람 안내 별도 페이지로 보기 →</a>
         </div>`
-      : '<div class="ndl-guide-body"><p>일본 국립국회도서관(NDL) 비공개·송신 한정 자료는 원문 쪽 열람이 제한되며, 본문 검색에서 반환되는 50~100자 OCR 발췌 조각을 이어 붙여 확인했습니다.</p><a class="ndl-guide-page-link" href="./ndl_guide.html" target="_blank" rel="noopener noreferrer">NDL 검색·열람 안내 별도 페이지로 보기 →</a></div>';
+      : '<div class="ndl-guide-body"><p>일본 국립국회도서관(NDL) 비공개·송신 한정 자료는 원문 쪽 열람이 제한되어, 본문 검색에서 나오는 50~100자 OCR 발췌 조각을 이어 확인했다.</p><a class="ndl-guide-page-link" href="./ndl_guide.html" target="_blank" rel="noopener noreferrer">NDL 검색·열람 안내 별도 페이지로 보기 →</a></div>';
     return folded('일본 국립국회도서관(NDL) 검색·열람 안내', body, 'ndl-guide');
   }
 
@@ -844,10 +956,10 @@ export function createExplorer(api) {
 
   function onlineAccessNoteHtml(c) {
     if (c.onlineAccess === 'metadata_only') {
-      return `<div class="ndl-snippet-note"><strong>온라인 서지 공개 · 원문 미공개 사료</strong><p>${esc(c.institution)}에 사료 제목·생산자·생산일자·사료번호 등 서지 기록만 온라인 공개되어 있고 원문 스캔 이미지는 비공개 상태입니다. 공개된 기록대로 제목과 내용 요약·출처(${esc(c.source)})를 반영했습니다.</p></div>`;
+      return `<div class="ndl-snippet-note"><strong>온라인 서지 공개 · 원문 미공개 사료</strong><p>${esc(c.institution)}에 사료 제목·생산자·생산일자·사료번호 등 서지 기록만 온라인 공개되어 있고 원문 스캔은 비공개다. 제목과 요약, 출처(${esc(c.source)})는 공개된 기록을 따랐다.</p></div>`;
     }
     if (c.onlineAccess === 'public') {
-      return `<div class="ndl-snippet-note is-public"><strong>온라인 공개 사료</strong><p>${esc(c.institution)}에서 온라인으로 공개한 원문·도판 기록을 확인해 제목·내용·출처(${esc(c.source)})를 반영했습니다.</p></div>`;
+      return `<div class="ndl-snippet-note is-public"><strong>온라인 공개 사료</strong><p>${esc(c.institution)}에서 온라인으로 공개한 원문과 도판에서 제목, 내용, 출처(${esc(c.source)})를 확인했다.</p></div>`;
     }
     return '';
   }
@@ -866,7 +978,7 @@ export function createExplorer(api) {
       ['시대', eraText(c.eras)], ['이용 조건', c.rights],
     ].filter((f) => f[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
     const koHtml = hasKo
-      ? `<div class="excerpt-ko-box"><div class="excerpt-ko-head">해석 (자체번역)</div><p class="excerpt-ko-text">${esc(c.excerptKo)}</p><p class="excerpt-ko-note">다른 연구자의 이해를 돕기 위해 덧붙인 자체번역입니다. 학술 인용 시 위 원문을 기준으로 확인하십시오.</p></div>`
+      ? `<div class="excerpt-ko-box"><div class="excerpt-ko-head">해석 (자체번역)</div><p class="excerpt-ko-text">${esc(c.excerptKo)}</p><p class="excerpt-ko-note">다른 연구자의 이해를 돕기 위해 덧붙인 자체번역이다. 학술 인용은 위 원문을 기준으로 한다.</p></div>`
       : '';
     const excerptTextHtml = c.excerpt
       ? (isSnippet
@@ -908,7 +1020,7 @@ export function createExplorer(api) {
     const zoneOnly = items.some((c) => c.buildings.length && c.precision !== 'building_exact');
     return `${personHeadHtml(p)}
       <a class="btn-secondary detail-link" href="./people.html?p=${encodeURIComponent(p.id)}">인물 관계도에서 약력과 이어진 사람 보기</a>
-      ${buildings.length ? `<div class="sub-head">이어진 건물 <strong>${buildings.length}</strong></div>${buildingChips(buildings)}${zoneOnly ? '<p class="person-note">이 사람이 나오는 자료에 이어진 건물입니다. 구역까지만 확인된 자료에는 그 구역의 건물이 이어져 있습니다.</p>' : ''}` : ''}
+      ${buildings.length ? `<div class="sub-head">이어진 건물 <strong>${buildings.length}</strong></div>${buildingChips(buildings)}${zoneOnly ? '<p class="person-note">이 사람이 나오는 자료에 이어진 건물이다. 구역까지만 확인된 자료에는 그 구역의 건물을 이었다.</p>' : ''}` : ''}
       ${reps.length ? `<div class="sub-head">이 사람이 나오는 주제 연구 보고서 <strong>${reps.length}</strong></div>${reps.map((r) => reportBanner(r, '보고서 읽기')).join('')}` : ''}
       ${block('이 사람이 나오는 이야기·기록', items.filter((c) => c !== card), contentRow, 3, '건')}
       ${card ? sourceHtml(card) : ''}`;
@@ -928,13 +1040,14 @@ export function createExplorer(api) {
       <div class="detail-date">${esc(c.date)}${c.onlineAccess ? ` · ${esc(ONLINE_ACCESS_SHORT[c.onlineAccess])} · ${esc(c.institution)}` : ''}</div>
       ${named.length ? `<div class="sub-head">이 자료에 나오는 사람</div><div class="chip-row">${named.map((p) => `<button type="button" class="chip-btn" data-kind="person" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>` : ''}
       ${relReports.map((r) => reportBanner(r, `이 자료가 나오는 ${inReport ? '다른 ' : ''}보고서 읽기`)).join('')}
-      ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 지어낸 이야기입니다.</div>' : ''}
+      ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 허구다.</div>' : ''}
       ${onlineAccessNoteHtml(c)}
       ${imgs}
       ${para(c.summary)}
+      ${fieldsOf(c).length && !inReport ? `<div class="sub-head">분야</div><div class="chip-row">${fieldsOf(c).map((n) => `<button type="button" class="chip-btn" data-field="${n}" title="이 분야의 자료를 모두 봅니다">${esc(dict.fields[n])}</button>`).join('')}</div>` : ''}
       ${linked.length
     ? `<div class="sub-head">이어진 건물</div>${buildingChips(linked)}`
-    : '<div class="detail-original">지도에 이어진 건물이 없는 자료입니다.</div>'}
+    : '<div class="detail-original">지도에 이어진 건물이 없는 자료다.</div>'}
       ${relInscs.length
     ? `<div class="sub-head">관련 실물 표기·인장</div><div class="chip-row">${relInscs.map((x) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(x.id)}">${esc(x.id)} · ${esc(x.inscription.slice(0, 22))}${x.inscription.length > 22 ? '…' : ''}</button>`).join('')}</div>`
     : ''}
@@ -1183,7 +1296,7 @@ export function createExplorer(api) {
       : '<p class="empty-hint">수록된 도판이 없습니다.</p>';
 
     $('rpt-pane-unverified').innerHTML = (r.unverified || []).length
-      ? `<p class="rpt-pane-hint">자료를 찾아보았지만 답하지 못한 물음입니다.</p>
+      ? `<p class="rpt-pane-hint">자료에서 답을 찾지 못한 물음이다.</p>
          <div class="rpt-unv-list">${r.unverified.map((u) => `
           <div class="rpt-unv-card">
             <div class="rpt-unv-head"><span class="rpt-unv-badge">${esc(u.status || '미확인')}</span><strong>${esc(u.title)}</strong></div>
@@ -1191,7 +1304,7 @@ export function createExplorer(api) {
             ${u.note ? `<p class="rpt-unv-note">${esc(u.note)}</p>` : ''}
             ${/^https?:\/\//.test(u.url || '') ? `<a class="link-btn" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">관련 목록 열기 ↗</a>` : ''}
           </div>`).join('')}</div>`
-      : '<p class="empty-hint">별도 분리된 미확인 항목이 없습니다.</p>';
+      : '<p class="empty-hint">확인하지 못한 항목이 없습니다.</p>';
 
     setReportTab(tabName);
     $('report-reader').classList.remove('hidden');
@@ -1218,6 +1331,11 @@ export function createExplorer(api) {
       $('lightbox').classList.remove('hidden');
       return;
     }
+    const fieldBtn = e.target.closest('[data-field]');
+    if (fieldBtn) { setField(fieldBtn.dataset.field); return; }
+    const nameBtn = e.target.closest('[data-name-query]');
+    if (nameBtn) { $('inp-bldg-search').value = nameBtn.dataset.nameQuery; state.searchQuery = nameBtn.dataset.nameQuery; exactOnly = false; render(); return; }
+    if (e.target.closest('[data-name-exact]')) { exactOnly = !exactOnly; render(); return; }
     const go = e.target.closest('[data-go-tab]');
     if (go) {
       if (go.dataset.goTab === 'reports') {
@@ -1276,11 +1394,16 @@ export function createExplorer(api) {
 
   function wire() {
     populateInscriptionFilters();
+    if ($('sel-content-field')) {
+      $('sel-content-field').innerHTML = '<option value="all">모든 분야</option>' + dict.fieldGroups.map((g) => `<optgroup label="${esc(g.name)}">${g.fields.map((n) => `<option value="${n}">${esc(dict.fields[n])}</option>`).join('')}</optgroup>`).join('');
+      $('sel-content-field').addEventListener('change', render);
+    }
     const inp = $('inp-bldg-search');
     let scopeChosen = false;
     const setScope = (scope) => { state.searchScope = scope; scopeChosen = true; render(); };
     inp.addEventListener('input', () => {
       state.searchQuery = inp.value;
+      exactOnly = false;
       // 낱말을 넣으면 모든 시대에서 찾고, 지우면 지금 시대 목록으로 돌아간다. 사용자가 고른 범위는 바꾸지 않는다.
       if (!scopeChosen) state.searchScope = hasQuery() ? 'all' : 'era';
       if (hasQuery() && !isListOpen()) openList('all');

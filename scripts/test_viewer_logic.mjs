@@ -165,22 +165,13 @@ function testHeightBasisAndGhostInvariants() {
   const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
   assert.ok(!appSrc.includes('촬영 지점의 어긋남과 까닭:'), 'Legacy misleading heightBasis prefix still present');
 
-  const formatPresetHeightBasis = (p) => {
-    const hb = p?.heightBasis;
-    if (!hb || !hb.kind) return '';
-    const aglVal = Number.isFinite(hb.aglM) ? `${hb.aglM >= 0 ? '+' : ''}${hb.aglM.toFixed(1)}m` : '';
-    if (hb.kind === '설명되지 않음' || hb.kind === '하한에 걸림') {
-      const tag = aglVal ? `${hb.kind}, ${aglVal}` : hb.kind;
-      const why = hb.reason ? ` — ${hb.reason}` : '';
-      return `촬영 높이 미확정 [${tag}]${why}`;
-    }
-    const aglTxt = aglVal ? ` (${aglVal})` : '';
-    return `촬영 높이: ${hb.kind}${aglTxt}`;
-  };
+  // 화면이 쓰는 함수를 그대로 가져와 시험한다
+  const formatPresetHeightBasis = new Function(`return (${extractJsFunction(appSrc, 'formatPresetHeightBasis')})`)();
 
   for (const p of presets) {
     const out = formatPresetHeightBasis(p);
     assert.ok(out.length > 0, `Empty heightBasis text for ${p.id}`);
+    assert.ok(!/검토 때의 글|맞바꿈|하한에 걸림|니다/.test(out), `Work-note wording in height text: ${p.id} -> ${out}`);
     if (['사람 높이', '높은 땅', '건물', '장비'].includes(p.heightBasis.kind)) {
       assert.ok(!out.includes('어긋남') && !out.includes('미확정'), `Normal preset mislabeled: ${p.id} -> ${out}`);
     }
@@ -2054,7 +2045,7 @@ async function testContentsSearchAndLinks() {
 
   const src = fs.readFileSync(path.join(VIEWER, 'js', 'explore.js'), 'utf8');
   const asDataUrl = (code) => `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
-  const { foldText, queryTokens, scoreEntry, contentEraFor, contentSubYear } = await import(asDataUrl(src.replace("'./person_card.js'", `'${asDataUrl(fs.readFileSync(path.join(VIEWER, 'js', 'person_card.js'), 'utf8'))}'`)));
+  const { foldText, queryTokens, scoreEntry, contentEraFor, contentSubYear, extendHan, buildNameLookup, queryGroups } = await import(asDataUrl(src.replace("'./person_card.js'", `'${asDataUrl(fs.readFileSync(path.join(VIEWER, 'js', 'person_card.js'), 'utf8'))}'`)));
   assert.equal(foldText('朝鮮総督府 医院'), foldText('朝鮮總督府醫院'));
   const entry = { head: foldText('대한의원 본관'), body: foldText('1908년 준공, 시계탑') };
   assert.ok(scoreEntry(entry, queryTokens('대한 의원')) > scoreEntry(entry, queryTokens('시계탑')));
@@ -2071,6 +2062,30 @@ async function testContentsSearchAndLinks() {
   assert.equal(contentSubYear({ date: '1942-06-10' }, 3), 1945);
   assert.equal(contentSubYear({ date: '1908-10-25' }, 1), null);
   assert.equal(foldText('大韓醫院本舘配置啚'), foldText('大韓醫院本館配置圖'));
+  // 이름 사전과 분야(scripts/build_search_names.py)
+  const dict = JSON.parse(fs.readFileSync(path.join(DATA, 'search_names.json'), 'utf8'));
+  assert.equal(dict.fields.length, 14, '분야는 14개다(2026-12-27 확정)');
+  assert.deepEqual(dict.fieldGroups.flatMap((g) => g.fields).sort((x, y) => x - y), dict.fields.map((_, n) => n), '분야마다 묶음이 1개여야 한다');
+  const nameIds = new Set(dict.names.map((e) => e.id));
+  for (const c of doc.items) {
+    const d = dict.contents[c.id];
+    assert.ok(d?.f.length >= 1 && d.f.length <= 3 && d.f.every((n) => dict.fields[n]), `${c.id}: 분야가 없다. 자료목록/콘텐츠_분야분류.csv 에 적고 scripts/build_search_names.py 를 돌린다`);
+    assert.ok(d.r.every((r) => nameIds.has(r)), `${c.id}: 사전에 없는 번호`);
+  }
+  extendHan(dict.han);
+  const lookup = buildNameLookup(dict.names);
+  const rows = doc.items.map((c) => ({ head: foldText(c.title), body: foldText(`${c.summary} ${c.excerpt || ''}`), refs: dict.contents[c.id].r }));
+  const count = (q, exact) => { const g = queryGroups(q, lookup, exact); return rows.filter((r) => scoreEntry(r, g)).length; };
+  for (const e of dict.names) {
+    const [first, ...rest] = e.names;
+    if (!/\s/.test(first)) assert.ok(count(first, false) >= count(first, true), `${e.id} ${first}: 넓혀 찾은 결과가 더 적다`);
+    // 이 대상만 가리키는 이름은 어느 것으로 찾아도 결과가 같다
+    if ([first, ...rest].every((n) => lookup.get(foldText(n)).length === 1)) for (const n of rest) assert.equal(count(n, false), count(first, false), `${e.id}: 「${n}」과 「${first}」의 결과가 다르다`);
+  }
+  assert.ok(count('간호사', false) > count('간호사', true), '「간호사」로 찾으면 간호부 자료도 나와야 한다');
+  assert.equal(queryGroups('사토 스스무 훈장', lookup).length, 2, '띄어 쓴 이름은 한 묶음이다');
+  assert.ok(queryGroups('사토', lookup)[0].entries.length > 1 || queryGroups('Kikuchi', lookup)[0].entries.length, '여러 뜻이 있는 이름은 대상을 알려 준다');
+  assert.equal(queryGroups('사토 스스무', lookup, true).length, 2, '넣은 낱말만 찾을 때는 사전을 쓰지 않는다');
   const originals = JSON.parse(fs.readFileSync(path.join(DATA, 'download_links.json'), 'utf8')).contents || {};
   const allIds = new Set(doc.items.map((c) => c.id));
   for (const [id, files] of Object.entries(originals)) {
@@ -2407,6 +2422,42 @@ function testClockVisibility1908Layer() {
   console.log(`PASS: Era 1 clock visibility info layer (352,000 cells, 6 zones, default OFF, SHA-256 ${sha.slice(0, 12)})`);
 }
 
+// 설명 글은 「-다」체로 쓴다(기준문서/설명글_작성기준.md 1절). 낫표와 따옴표 안에 옮긴 원문은 보지 않는다.
+// 「아니다」·「다니다」와 가리려고 글자를 자모로 풀어 「-ㅂ니다·-세요·-십시오」만 찾는다.
+function testDescriptionStyle() {
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
+  const polite = (t) => t.replace(/<[^>]+>/g, ' ').replace(/「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"|'[^']*'/g, '')
+    .normalize('NFD').match(/[\u1100-\u11ff]*(?:\u11b8\u1102\u1175\u1103\u1161|\u1109\u1166\u110b\u116d|\u1109\u1175\u11b8\u1109\u1175\u110b\u1169)(?![\u1100-\u11ff])/)?.map((m) => m.normalize('NFC'));
+  assert.ok(!polite('원문이 아니다.') && polite('대한의원 의관이었습니다.') && !polite('「모셨습니다」라고 적었다.') && !polite('의관으로 임명되었다.'), '문체 검사가 보기 글을 가리지 못함');
+  const texts = [];
+  const add = (where, t) => { if (typeof t === 'string' && t) texts.push([where, t]); };
+  const walk = (where, o, skip = []) => {
+    if (typeof o === 'string') add(where, o);
+    else if (Array.isArray(o)) o.forEach((v, i) => walk(`${where}[${i}]`, v, skip));
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (!skip.includes(k)) walk(`${where}.${k}`, v, skip);
+  };
+  for (const c of read('contents.json').items) for (const k of ['summary', 'look']) add(`contents ${c.no}.${k}`, c[k]);
+  for (const r of read('inscriptions.json').items) for (const k of ['readingNote', 'story']) add(`inscriptions ${r.id}.${k}`, r[k]);
+  walk('reports', read('reports.json'), ['source']);
+  walk('people', read('people_relations.json'), ['sources']);
+  walk('ndl_search_guide', read('ndl_search_guide.json'));
+  walk('excavation_zones', read('excavation_zones.json'));
+  walk('clock_visibility', read('clock_visibility_1908.json').assumptions);
+  for (const b of read('buildings.json')) add(`buildings ${b.id}.note`, b.note);
+  for (const p of read('photo_presets.json')) for (const k of ['shotBasis', 'positionNote']) add(`photo ${p.id}.${k}`, p[k]);
+  // 건물의 출처 글은 화면에서 readableSource 를 거친다. 파일 이름이 남거나 빈 글이 되면 걸린다
+  const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
+  const from = appSrc.indexOf('const SOURCE_FILE_LABELS');
+  const readableSource = new Function(`${appSrc.slice(from, appSrc.indexOf('\n}\n', appSrc.indexOf('function readableSource(')) + 2)}; return readableSource`)();
+  const models = JSON.parse(fs.readFileSync(path.join(VIEWER, 'assets', 'models', 'manifest.json'), 'utf8')).models;
+  const sources = [...read('buildings.json').map((b) => [b.id, b.source]), ...Object.entries(models).map(([k, m]) => [k, m.source])].filter(([, t]) => t);
+  const badSource = sources.filter(([, t]) => { const r = readableSource(t); return !r || /\.(?:jpe?g|png|json|dwg|obj|glb|js)\b|seoul_ortho|tl_spbd|\(\)/.test(r); });
+  assert.equal(badSource.length, 0, `출처 글에 파일 이름이 남음 ${badSource.length}곳: ${badSource.slice(0, 5).map(([k, t]) => `${k} ${readableSource(t)}`).join(' / ')}`);
+  const bad = texts.filter(([, t]) => polite(t)).map(([w, t]) => `${w}: ${polite(t)[0]}`);
+  assert.equal(bad.length, 0, `설명 글에 존댓말이 섞임 ${bad.length}곳\n${bad.slice(0, 20).join('\n')}`);
+  console.log(`PASS: description style (${texts.length} texts, no polite endings outside quotations)`);
+}
+
 async function main() {
   await testPnpSolverAndProjectionParity();
   testJsPythonTerrainParity();
@@ -2429,6 +2480,7 @@ async function main() {
   testInscriptionsDataAndWiring();
   testReportsDataAndWiring();
   testEveryScreenHasWayBack();
+  testDescriptionStyle();
   await testBuildingViewpoint();
   console.log('ALL VIEWER LOGIC TESTS PASSED');
 }

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "daehan_main",
+  "name": "대한의원 본관 (현 서울대병원 의학박물관)",
+  "blend": "daehan_main",
+  "layer": 146,
+  "ground": 52.25,
+  "loc": [
+   0,
+   0,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "daehan_main_side_ramps_1908",
+  "name": "대한의원 본관 좌우 측면 부출입구 경사로",
+  "blend": "daehan_main_side_ramps_1908",
+  "layer": 146,
+  "ground": 52.25,
+  "loc": [
+   1.01,
+   5.435,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "pharm_1908",
+  "name": "대한의원 약국 (28×35척)",
+  "blend": "pharm_1908",
+  "layer": 146,
+  "ground": 52.24,
+  "loc": [
+   1.11,
+   16.51,
+   52.1288
+  ],
+  "rot": 0.008,
+  "scale": [
+   0.965,
+   1,
+   0.764
+  ]
+ },
+ {
+  "id": "ward_aux_se_1916",
+  "name": "본관 동북측 소사실 · 탕비소 · 공중변소",
+  "blend": "ne_aux_1908",
+  "layer": 146,
+  "ground": 52.23,
+  "loc": [
+   22.275,
+   18.255,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "ward_w1",
+  "name": "서 제1호 병실",
+  "blend": "ward_1908_t1_w",
+  "layer": 146,
+  "ground": 52.01,
+  "loc": [
+   -28.48,
+   35.36,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "ward_w2",
+  "name": "서 제2호 병실",
+  "blend": "ward_1908_t2_w",
+  "layer": 146,
+  "ground": 51.8,
+  "loc": [
+   -27.8,
+   55.44,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "ward_w3",
+  "name": "서 제3호 병실 (1등병실)",
+  "blend": "ward_1908_t3_w",
+  "layer": 146,
+  "ground": 51.47,
+  "loc": [
+   -29.63,
+   96.4,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "ward_e1",
+  "name": "동 제1호 병실",
+  "blend": "ward_1908_t1_e",
+  "layer": 146,
+  "ground": 52.12,
+  "loc": [
+   30.21,
+   35.6,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "ward_e2",
+  "name": "동 제2호 병실",
+  "blend": "ward_1908_t2_e",
+  "layer": 146,
+  "ground": 52.0,
+  "loc": [
+   29.62,
+   55.91,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "ward_e3",
+  "name": "동 제3호 병실",
+  "blend": "ward_1908_t3_e",
+  "layer": 146,
+  "ground": 51.88,
+  "loc": [
+   31.12,
+   76.13,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "kitchen_1908",
+  "name": "취사장 · 회실",
+  "blend": "kitchen_1908",
+  "layer": 146,
+  "ground": 51.79,
+  "loc": [
+   -57.855,
+   54.445,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "iso_1908",
+  "name": "북측 전염병실 (격리병실)",
+  "blend": "iso_1908_orig",
+  "layer": 146,
+  "ground": 51.3,
+  "loc": [
+   -4.005,
+   137.25,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "corridor_w",
+  "name": "서쪽 연결복도",
+  "blend": "corridor_w_1908",
+  "layer": 146,
+  "ground": 51.85,
+  "loc": [
+   -10.535,
+   56.085,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "corridor_e",
+  "name": "동쪽 연결복도",
+  "blend": "corridor_e_1908",
+  "layer": 146,
+  "ground": 52.02,
+  "loc": [
+   12.295,
+   45.85,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "corridor_kitchen_1908",
+  "name": "취사장 연결복도 (1908 원위치)",
+  "blend": "corridor_kitchen_1908",
+  "layer": 146,
+  "ground": 51.66,
+  "loc": [
+   -32.15,
+   70.845,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "corridor_x_mid_1916",
+  "name": "병동 중앙 동서 횡단복도",
+  "blend": "corridor_x_mid_1908",
+  "layer": 146,
+  "ground": 51.74,
+  "loc": [
+   0.79,
+   78.12,
+   52.1288
+  ],
+  "rot": 0,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "charity_ward_sw_1916",
+  "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
+  "blend": "daehan_med_school_1909",
+  "layer": 118,
+  "ground": 43.09,
+  "loc": [
+   -123.89,
+   -79.81,
+   43.6439
+  ],
+  "rot": 0.2806,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "charity_ward_corridor",
+  "name": "대한의원 부속의학교 연결복도",
+  "blend": "corridor_w",
+  "layer": 118,
+  "ground": 43.04,
+  "loc": [
+   -126.59,
+   -64.57,
+   43.6439
+  ],
+  "rot": 0.2629,
+  "scale": [
+   0.854,
+   1,
+   0.191
+  ]
+ },
+ {
+  "id": "west_clinic_s1_1916",
+  "name": "대한의원 부속의학교 변소·탕비소",
+  "blend": "hosp_branch_ward_wood",
+  "layer": 118,
+  "ground": 43.04,
+  "loc": [
+   -126.62,
+   -57.85,
+   43.6439
+  ],
+  "rot": 0.2766,
+  "scale": [
+   1.011,
+   1,
+   0.733
+  ]
+ },
+ {
+  "id": "west_clinic_w1_1916",
+  "name": "대한의원 부속의학교 해부실 (解剖室)",
+  "blend": "hosp_branch_ward_wood",
+  "layer": 114,
+  "ground": 42.52,
+  "loc": [
+   -172.73,
+   9.23,
+   42.4318
+  ],
+  "rot": 0.2501,
+  "scale": [
+   0.647,
+   0.964,
+   0.762
+  ]
+ },
+ {
+  "id": "official_res_1",
+  "name": "총독부의원 관사 1호 (대한의원 제1호 관사 설계도와 같은 모양)",
+  "blend": "daehan_residence_no1",
+  "layer": 134,
+  "ground": 48.37,
+  "loc": [
+   -41.86,
+   -148.21,
+   48.4924
+  ],
+  "rot": -1.3677,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "official_res_2",
+  "name": "총독부의원 관사 2호 (대한의원 제2호 관사 설계도와 같은 모양, 서쪽 줄 북쪽)",
+  "blend": "daehan_residence_no2",
+  "layer": 118,
+  "ground": 44.09,
+  "loc": [
+   -95.06,
+   -158.75,
+   43.6439
+  ],
+  "rot": 1.8214,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "official_res_3",
+  "name": "총독부의원 관사 3호 (대한의원 제2호 관사 설계도와 같은 모양, 서쪽 줄 남쪽)",
+  "blend": "daehan_residence_no2",
+  "layer": 122,
+  "ground": 44.57,
+  "loc": [
+   -90.23,
+   -178.68,
+   44.8561
+  ],
+  "rot": 1.7572,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "official_res_4",
+  "name": "총독부의원 관사 4호 (대한의원 제2호 관사를 좌우로 뒤집은 모양, 남쪽)",
+  "blend": "daehan_residence_no2",
+  "layer": 126,
+  "ground": 46.12,
+  "loc": [
+   -65.23,
+   -185.2,
+   46.0682
+  ],
+  "rot": -2.8343,
+  "scale": [
+   -1,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "daehan_main_gate_1908",
+  "name": "대한의원 정문·벽돌담",
+  "blend": "daehan_main_gate_1908",
+  "layer": 106,
+  "ground": 40.01,
+  "loc": [
+   -16.649,
+   8.129,
+   40.0076
+  ],
+  "rot": 0.2356,
+  "scale": [
+   1,
+   1,
+   1
+  ]
+ }
+]

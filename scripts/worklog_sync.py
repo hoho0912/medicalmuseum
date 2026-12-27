@@ -219,6 +219,14 @@ def main():
         except (RuntimeError, OSError, ValueError) as e:
             print(f"[작업일지] 커밋하지 못함: {e}", file=sys.stderr)
             sys.exit(1)
+    # 작업 폴더에만 있는 원본은 폴더를 지우면 없어진다. 알리기만 한다(기준문서/원본자료_보관기준.md)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import drive_originals
+        if left := drive_originals.folder_only():
+            print(f"[원본] 드라이브에 올리지 않고 작업 폴더에만 있는 원본 {len(left)}개: {', '.join(left[:3])} … python3 scripts/drive_originals.py add 로 올립니다")
+    except Exception as e:
+        print(f"[원본] 작업 폴더의 원본을 견주지 못함: {e}")
 
 
 if __name__ == "__main__":

@@ -27,8 +27,10 @@ EXCLUDE_PATTERNS = (
     "작업일지/*",  # 모든 작업 폴더의 일지 사본(scripts/worklog_sync.py)
     "작업일지-archive-*.md",
     "지시대장.md",
+    "지시대장/*",  # 모든 작업 폴더의 지시대장 사본(scripts/directive_sync.py)
     "지시대장*보관*.md",
     "지시대장-archive-*.md",
+    "자료목록/*",  # 공개하지 않는 드라이브 폴더의 파일 목록(scripts/drive_originals.py)
     "CLAUDE.md",
     "GEMINI.md",
     "AGENTS.md",
@@ -38,6 +40,8 @@ EXCLUDE_PATTERNS = (
     "코드검토_*.md",
     "회신검토_*.md",
     "배경지도_수정계획_*.md",
+    # 블렌더 원본 파일. 페이지는 여기서 내보낸 GLB만 읽는다. 원본은 작업 저장소에서만 관리한다(2026-12-27 사용자 말씀).
+    "blender/*.blend",
     # 블렌더 작업 공통 기준과 그 기록(에이전트에게 주는 기준과 세션 기록·말씀이 든 기록). 2026-12-21 사용자가 질문 창에서 빼고 올리는 안을 고르심.
     "블렌더_지시문_합격기준*.md",
 )

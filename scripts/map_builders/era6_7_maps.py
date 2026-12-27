@@ -214,6 +214,10 @@ def find_source_file(rel_candidates):
             p = os.path.join(root, rel)
             if os.path.exists(p):
                 return p
+    import originals
+    for rel in rel_candidates:
+        if p := originals.locate(rel):
+            return p
     raise FileNotFoundError(f"Source file not found: {rel_candidates}")
 
 

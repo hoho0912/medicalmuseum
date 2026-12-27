@@ -3056,3 +3056,9 @@ a.detail-link:hover { background: var(--selection-bg); }
 /* 창 안에 남아 있던 11px 아래 글자 */
 .insc-kind-dot, .map-usage thead th, .map-role, .pnp-range-note, .label-legend-text, .label-legend-role { font-size: 11px; }
 .insc-kind-dot.is-meta-only { color: var(--ivory-dim); background: var(--bg-control); border-color: var(--border-strong); font-weight: 500; line-height: 1.25; }
+
+/* 이름 사전으로 넓혀 찾은 이름 */
+.name-note { font-size: 12px; line-height: 1.55; color: var(--ivory-dim); margin-bottom: 8px; }
+.name-note.hidden { display: none; }
+.name-note .chip-row { margin: 5px 0; max-height: 116px; overflow-y: auto; }
+.name-note .chip-btn { text-align: left; white-space: normal; }

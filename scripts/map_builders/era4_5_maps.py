@@ -47,7 +47,8 @@ def resolve_era4_source(filename):
         p = os.path.join(d, filename)
         if os.path.exists(p):
             return p
-    return os.path.join(PROMOTED_DIR, filename)
+    import originals
+    return originals.locate(filename) or os.path.join(PROMOTED_DIR, filename)
 
 
 def measure_coverage_pct(src_size, gcps, mode, tps_reg=0.0):
@@ -233,7 +234,7 @@ def get_w4_specs():
         },
         "1970_ams_l952": {
             "era": "5기 (1968-1977)",
-            "sourceFile": os.path.join(BASE, "sources", "external_staging", "nara_ams_l952_1970", "nara_350914482_yeongeon_crop.jpg"),
+            "sourceFile": resolve_era4_source("nara_350914482_yeongeon_crop.jpg"),
             "fullSheetSizePx": [22952, 33783],
             "iiifRegion": "14300,16400,2500,1500",
             "outFile": os.path.join(OUT_MAPS, "map_1970_ams_l952.jpg"),

@@ -283,14 +283,54 @@ function formatPresetYearFull(p) {
   return shot;
 }
 
+// 앞선 땅과 사진기 값으로 적은 까닭은 지금 값의 설명이 아니므로 화면에 보이지 않는다
+// 출처 글의 파일 이름과 작업 표시를 문헌·사진 이름으로 바꿔 보인다. 자료 파일의 글은 등급을 매기는 데 쓰므로 고치지 않는다.
+const SOURCE_FILE_LABELS = [
+  [/^(?:commons_1968_seoul|map_1968_seoul)/, '1968 서울특별시가도'],
+  [/^(?:webzine201709_)?menu6-/, '서울대학교병원 웹진 2017년 9월호 사진'],
+  [/^snuh_/, '서울대학교병원 누리집 사진'],
+  [/배치도\.dwg$/, '사적 서울 대한의원 배치도'],
+  [/daehan_1910\.jpg$|commons_1910_daehan/, '1910년 대한의원 사진'],
+  [/daehan_2025\.jpg$/, '2025년 대한의원 사진'],
+  [/user_tower_photo/, '시계탑 현장 사진'],
+  [/keijo_univ|med_main|keijo_med/, '경성제국대학 의학부 사진'],
+  [/^seoularchive_/, '1983년 본관 사진'],
+  [/commons/, '위키미디어 공용 사진'],
+  [/^dem_/, '지형 자료'],
+];
+function readableSource(text) {
+  const file = String.raw`[\w가-힣./\-]+\.(?:jpe?g|png|json|dwg|obj|js)`;
+  return String(text || '')
+    .replace(/《대한의원본관 실측조사보고서》\(2002\)/g, 'report3')
+    .replace(/\breport3\b/g, '《대한의원본관 실측조사보고서》(2002)')
+    .replace(/ \+ (?:menu6-5\.jpg )?[^+(;]*높이 기준\([^;)]*; 바닥 윤곽 \w+\)/g, '. 층수는 추정')
+    .replace(/ 개별 대조\(2020 \d+층 미존재 → \d+층 교체; 바닥 윤곽 \w+\)/g, '')
+    .replace(/tile_map:tl_spbd_buld #\d+, /g, '').replace(/\(gro_flo_co\)/g, '')
+    .replace(/(?:공식 )?tl_spbd_buld (#\d+)/g, '건물 자료 $1')
+    .replace(/같은 모델 [\w]+\.glb(?:를)? ?/g, '같은 모델을 ').replace(/공용 모델 [\w]+\.glb/g, '공용 모델')
+    .replace(/같은 모델을 (\d+동)에 공용/g, '같은 모델을 $1에 씀').replace(/같은 모델을 공용/g, '같은 모델을 씀')
+    .replace(/, 20\d\d-\d\d-\d\d(?=[,)])/g, '').replace(/\(20\d\d-\d\d-\d\d, /g, '(')
+    .replace(/, category=campus 분류/g, '').replace(/daehan_timelapse\.js \/ /g, '')
+    .replace(/(p-\d+)\.png/g, '$1').replace(/·(\d+)\.png/g, '·$1')
+    .replace(new RegExp(` ?\\((?:${file}|HS248_[^()]*\\.obj|seoul_ortho_[\\d/]+)\\)`, 'g'), '')
+    .replace(/seoul_ortho_(\d{4})\/(\d{4})/g, '$1·$2 정사영상').replace(/seoul_ortho_(\d{4})/g, '$1 정사영상')
+    .replace(new RegExp(file, 'g'), (m) => (SOURCE_FILE_LABELS.find(([rx]) => rx.test(m)) || [null, '사진'])[1])
+    .replace(/(서울대학교병원 누리집 사진|위키미디어 공용 사진)[·,] ?\1/g, '$1')
+    .replace(/\bphoto_\w+(?:·\w+)*/g, '').replace(/tl_spbd_buld/g, '서울시 건물 자료').replace(/ ?[\w]+\.glb/g, '')
+    .replace(/\(\)/g, '').replace(/ {2,}/g, ' ').trim();
+}
+
+function currentHeightReason(hb) {
+  const r = (hb?.reason || '').trim();
+  return /^\d{4}-\d\d-\d\d 검토 때의 글/.test(r) ? '' : r;
+}
+
 function formatPresetHeightBasis(p) {
   const hb = p?.heightBasis;
   if (!hb || !hb.kind) return '';
   const aglVal = Number.isFinite(hb.aglM) ? `${hb.aglM >= 0 ? '+' : ''}${hb.aglM.toFixed(1)}m` : '';
   if (hb.kind === '설명되지 않음' || hb.kind === '하한에 걸림') {
-    const tag = aglVal ? `${hb.kind}, ${aglVal}` : hb.kind;
-    const why = hb.reason ? ` — ${hb.reason}` : '';
-    return `촬영 높이 미확정 [${tag}]${why}`;
+    return `촬영 높이 미확정${aglVal ? ` (계산값 ${aglVal})` : ''}`;
   }
   const aglTxt = aglVal ? ` (${aglVal})` : '';
   return `촬영 높이: ${hb.kind}${aglTxt}`;
@@ -977,9 +1017,9 @@ function applyTerrainExaggeration() {
   terrainGeom.computeVertexNormals();
 }
 
-const ERA0_GUIDE_HTML = '<strong>0기 (1906 대한의원 착공 이전 · 마등산·함춘원):</strong> 광무 10년(1906) 7월 한성부 기수 김한표가 축척 1:1,200으로 측도한 《마등산실형도(馬登山實形圖)》(한국학중앙연구원 장서각 RD04549)를 창경궁 궁장·함춘원·영희전·신작로 기준점 7점 유사변환으로 정합해 표시합니다. 대한의원 착공(1907) 이전의 함춘원(含春苑)·마등산(馬登山)·책응소(策應所)·관유 원야·민유 경지 분포와 창경궁·영희전 기존 전각을 대조할 수 있습니다. <span class="era-quote-cite">(3D 지형 높이는 원도에 표고 수치 등고선이 없어 1기 1908~1910 원지형 기반 격자를 함께 사용합니다)</span>';
+const ERA0_GUIDE_HTML = '<strong>0기 (1906 대한의원 착공 이전 · 마등산·함춘원):</strong> 광무 10년(1906) 7월 한성부 기수 김한표가 축척 1:1,200으로 측도한 《마등산실형도(馬登山實形圖)》(한국학중앙연구원 장서각 RD04549)를 창경궁 궁장·함춘원·영희전·신작로 기준점 7점 유사변환으로 정합했다. 대한의원 착공(1907) 이전의 함춘원(含春苑)·마등산(馬登山)·책응소(策應所)·관유 원야·민유 경지 분포와 창경궁·영희전 기존 전각을 대조할 수 있다. <span class="era-quote-cite">(3D 지형 높이는 원도에 표고 수치 등고선이 없어 1기 1908~1910 원지형 기반 격자를 함께 쓴다)</span>';
 
-const ERA2_GUIDE_HTML = '<strong>2기 (1910–1925 조선총독부의원 · 경성의학전문학교):</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1916. 4 경성의학전문학교 승격 · 1917. 12 총독부의원 마등산 동남 기슭 교사 신축」 · 남서쪽 부속의학교 건물은 그 뒤 총독부의원 시료(무료) 외래 진료실로 쓰임(총독부의원 제9회 연보 1쪽) · 「1923. 8 남서측 시료외래·시료병실 개축」 · 「1924. 2 보통 외래진료소(외래본관) 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62~63쪽 · 『京城醫學專門學校一覽』 大正14年판 沿革略 6쪽)</span><br/>2기 기본 바탕 지도는 1913 연건·원남·동숭 지적원도 12도엽으로 단일 유지하며(1922 경성도는 비교 지도), 화면 하단 세부 시점 막대에서 ① 1910–16 경성의전 이전(1916) ② 1917–23 경성의전 건립(1922) ③ 1924–25 외래본관 완공(1925 · 기본)을 전환해 볼 수 있습니다. 1926년 경성제국대학 의학부 출범부터는 3기이며, 조선총독부의원의 경성제대 의학부 부속의원 정식 이관은 1928년 5월 28일입니다.';
+const ERA2_GUIDE_HTML = '<strong>2기 (1910–1925 조선총독부의원 · 경성의학전문학교):</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1916. 4 경성의학전문학교 승격 · 1917. 12 총독부의원 마등산 동남 기슭 교사 신축」 · 남서쪽 부속의학교 건물은 그 뒤 총독부의원 시료(무료) 외래 진료실로 쓰였다(총독부의원 제9회 연보 1쪽) · 「1923. 8 남서측 시료외래·시료병실 개축」 · 「1924. 2 보통 외래진료소(외래본관) 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62~63쪽 · 『京城醫學專門學校一覽』 大正14年판 沿革略 6쪽)</span><br/>2기 기본 바탕 지도는 1913 연건·원남·동숭 지적원도 12도엽으로 단일 유지하며(1922 경성도는 비교 지도), 화면 하단 세부 시점 막대에서 ① 1910–16 경성의전 이전(1916) ② 1917–23 경성의전 건립(1922) ③ 1924–25 외래본관 완공(1925 · 기본)을 바꿔 볼 수 있다. 1926년 경성제국대학 의학부 출범부터는 3기이며, 조선총독부의원의 경성제대 의학부 부속의원 경성제국대학 부속의원 관제는 1928년 5월 28일 칙령 제96호로 정해져 6월 1일 시행되었다.';
 
 const ERA4_GUIDE_HTML = '<strong>4기 (1946–1967 서울대 의대 부속병원):</strong> 「1946년 8월 22일 \'국립서울대학교 설립에 관한 법령\'에 의거하여 서울대학교 의학부와 경성의학전문학교가 통합, 국립서울대학교 의과대학이 출범하였다. 이에 따라 경성대학 의학부 부속병원(연건동)은 제1부속병원으로, 경성의학전문학교 부속병원은 제2부속병원으로 새로이 출범하였다.」 · 「종전 후 서울대학교 의과대학 및 부속병원은 미네소타 프로젝트, UNKRA, China Medical Board(미국 록펠러 재단) 등 선진국의 원조 및 기술지원과 내외의 학문적 열정을 바탕으로 눈부신 발전을 거듭하였다. 이후 6.25동란 시 피해를 입어 개수하였으나, 창호와 천장, 난간 등은 원래의 모습을 그대로 지니고 있어, 복구되면서 서울에서의 중추적 종합병원으로서의 기능을 하게 되었다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span> · 「건평6백여평의 4층콘크리트 본관을 짓게된것이다… 제2호관(학생관)을 가교사(음대가 쓰던)자리에다신축… 다시 제3관을신축… 서울대학교 생약연구소의 청사가 바로 잇대어지어져서」 <span class="era-quote-cite">(《경향신문》 1974.4.9 4면)</span>';
 
@@ -2840,30 +2880,31 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
     .map(([k, v]) => `<div><strong>${escapeHtml(k.replace('era', ''))}기</strong>: ${escapeHtml(v)}</div>`)
     .join('');
   const gradeText = {
-    '실측': '실측도면·3차원 모델링 자료가 있음',
-    '사진': '사진이 있음',
-    '윤곽': '지도·공간자료의 윤곽만 있음 (겉모습은 추정)',
-    '추정': '추정',
-    '가르지 못함': '가르지 못함 (출처 글이 등급 표에 없음)',
+    '실측': '실측도면이나 3차원 실측 자료가 있다',
+    '사진': '사진이 있다',
+    '윤곽': '지도와 공간자료의 윤곽만 있고 겉모습은 추정이다',
+    '추정': '모양과 크기가 추정이다',
+    '가르지 못함': '자료 등급을 정하지 못했다',
   }[b.dataGrade] || '';
   const yearParts = [];
   if (b.builtText) yearParts.push(`준공 ${escapeHtml(b.builtText)}`);
   if (b.demolishedText) yearParts.push(`철거 ${escapeHtml(b.demolishedText)}`);
   const gradeHtml = `<div class="insp-grade"><span class="grade-badge grade-${escapeHtml(b.dataGrade || 'none')}">${escapeHtml(b.dataGrade || '등급 없음')}</span> <strong>자료 등급:</strong> ${escapeHtml(gradeText)}`
     + (yearParts.length
-      ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')} — ${escapeHtml(b.yearVerifiedBy || '')})</span><br/><strong>나오는 시대:</strong> ${escapeHtml(b.erasFrom === '연도' ? '연도에서 계산' : (b.erasFrom || '손으로 적음'))}`
-      : '<br/><strong>연도:</strong> 연도 대장에 없음 (나오는 시대는 손으로 적은 값)')
+      ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')} — ${escapeHtml(b.yearVerifiedBy || '')})</span><br/><strong>나오는 시대:</strong> ${escapeHtml(b.erasFrom === '연도' ? '연도에서 계산' : (b.erasFrom || '지도와 사진으로 정함'))}`
+      : '<br/><strong>연도:</strong> 준공·철거 연도를 확인하지 못했다')
     + '</div>';
   // 1913 지적원도 추정 민가(h1913_)는 OSM 윤곽으로 만든 건물이 아니므로 이 안내를 붙이지 않는다
   const ctxHint = (b.category === 'context' && !String(b.id).startsWith('h1913_'))
-    ? '<div class="map-era-hint">참고: 준공 연도 기록을 확인하지 못한 외곽 주변 건물은 OSM 평면·위성 높이 기반 매스 참고 표시입니다.</div>'
+    ? '<div class="map-era-hint">참고: 준공 연도 기록을 확인하지 못한 외곽 주변 건물은 OSM 평면·위성 높이 기반의 참고 매스다.</div>'
     : '';
-  const demolishQuoteHtml = ((b.eras.includes(3) || b.eras.includes(4) || b.eras.includes(5)) && !b.eras.includes(6))
+  // 병원 밖 주변 건물에는 병동 철거 경위를 붙이지 않는다
+  const demolishQuoteHtml = (b.category !== 'context' && (b.eras.includes(3) || b.eras.includes(4) || b.eras.includes(5)) && !b.eras.includes(6))
     ? `<div class="insp-demolish-quote"><strong>구병동 철거 경위:</strong> ${escapeHtml(ERA6_DEMOLITION_QUOTE_LINE)}</div>`
     : '';
   const modelMeta = glbCache.get(b.id)?.meta || modelsManifest?.models?.[b.id] || null;
   const modelSrcHtml = modelMeta?.source
-    ? `<strong>[3D GLB 모델 근거]</strong> ${escapeHtml(modelMeta.source)}<br/>`
+    ? `<strong>3D 모델의 근거:</strong> ${escapeHtml(readableSource(modelMeta.source))}<br/>`
     : '';
   const glbFail = getGlbLoadFailures().find((f) => f.id === b.id);
   const glbFailHtml = glbFail
@@ -2891,7 +2932,7 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
     <details class="more"><summary>연도와 모양의 근거</summary>
       ${gradeHtml}
       ${ctxHint}
-      <div class="insp-src">${modelSrcHtml}출처: ${escapeHtml(b.source || 'OSM / 실측 아카이브')}</div>
+      <div class="insp-src">${modelSrcHtml}출처: ${escapeHtml(readableSource(b.source || 'OSM / 실측 아카이브'))}</div>
     </details>
     <details class="more"><summary>크기와 땅 높이</summary>
       ${b.note ? `<div>${escapeHtml(b.note)}</div>` : ''}
@@ -3641,25 +3682,25 @@ function syncMapEraHint() {
   }
   if (state.mapLayer === '1906_madeungsan') {
     const eraPrefix = state.era !== 0
-      ? '1906 마등산실형도(장서각 RD04549)는 대한의원 창건 이전 0기(1906)의 기본 바탕 지도입니다. '
+      ? '1906 마등산실형도(장서각 RD04549)는 대한의원 창건 이전 0기(1906)의 기본 바탕 지도다. '
       : '1906 마등산실형도(장서각 RD04549): ';
-    parts.push(`${eraPrefix}공유 외곽 7기준점 유사변환 특성에 따라 A급 오차 예외가 적용됩니다(독립 검증점 오차 5.96m · 내부 LOO 7.41m).`);
+    parts.push(`${eraPrefix}공유 외곽 7기준점 유사변환 특성에 따라 A급 오차 예외를 적용했다(독립 검증점 오차 5.96m · 내부 LOO 7.41m).`);
   } else if (state.mapLayer === '1908_changgyeong') {
-    parts.push('1908 창경궁급비원평면도(장서각 RD04548 · 융희 2년 4월 1:2,000 실측)는 0·1기 창경궁 비교용 레이어입니다. 1908년 4월 측량본이므로 어원사무국 관내 창경원(動物園·博物園·植物園) 표기가 들어 있습니다.');
+    parts.push('1908 창경궁급비원평면도(장서각 RD04548 · 융희 2년 4월 1:2,000 실측)는 0·1기 창경궁 비교용 지도다. 1908년 4월 측량본이므로 어원사무국 관내 창경원(動物園·博物園·植物園) 표기가 들어 있다.');
   } else if (state.mapLayer === '1937_topo') {
-    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합 · 2단계 연속 보정)는 3기(1926–1945) 기본 지도입니다.');
+    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합 · 2단계 연속 보정)는 3기(1926–1945) 기본 지도다.');
   } else if (state.mapLayer === '1936_parcel') {
-    parts.push('1936 대경성정도 제5호는 3기(1926–1945) 지번 대조용 비교 레이어입니다. 지번 없는 대형 공지(대학병원·창경원·제국대학) 건물 기호의 약식 편위로 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도를 사용합니다.');
+    parts.push('1936 대경성정도 제5호는 3기(1926–1945) 지번 대조용 비교 지도다. 지번 없는 대형 공지(대학병원·창경원·제국대학) 건물 기호의 약식 편위로 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도를 쓴다.');
   } else if (state.mapLayer === '1989_ortho') {
-    parts.push('1989 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진 레이어이며 6기 도로를 함께 표시합니다. 연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이므로, 건물 대조 시 1996 정사영상 또는 6기 전용 디지털 지도를 함께 확인하세요.');
+    parts.push('1989 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진이며 6기 도로를 함께 표시한다. 연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이므로, 건물 대조 시 1996 정사영상 또는 6기 전용 디지털 지도와 견주어야 한다.');
   } else if (state.mapLayer === '1996_ortho') {
-    parts.push('1996 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진 레이어이며 6기 도로를 함께 표시합니다. 지도식 기본 도면은 1989–1996 6기 전용 디지털 지도를 선택하세요.');
+    parts.push('1996 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진이며 6기 도로를 함께 표시한다. 지도식 기본 도면은 1989–1996 6기 전용 디지털 지도다.');
   } else if (state.mapLayer === '2020_ortho') {
-    parts.push('2020 서울시 항공 정사영상(실측 4.23px/m · 0.24m/px)은 7기(2002–현재) 비교용 항공사진 레이어이며 현대 도로를 함께 표시합니다. 지도식 기본 도면은 2023 현대 디지털 지도를 선택하세요.');
+    parts.push('2020 서울시 항공 정사영상(실측 4.23px/m · 0.24m/px)은 7기(2002–현재) 비교용 항공사진이며 현대 도로를 함께 표시한다. 지도식 기본 도면은 2023 현대 디지털 지도다.');
   } else if (state.mapLayer === '1951_ams_l952' && state.era !== 4) {
-    parts.push('1951 AMS L952 서울북부도(1947–1950 항공사진 측도)는 해방 후 서울대 의대 부속병원 4기(1946–1967)의 기본 바탕 지도입니다.');
+    parts.push('1951 AMS L952 서울북부도(1947–1950 항공사진 측도)는 해방 후 서울대 의대 부속병원 4기(1946–1967)의 기본 바탕 지도다.');
   } else if (state.mapLayer === '1946_ams') {
-    parts.push('1946 AMS L951 프린스턴판은 1918–1937년 일제 지형도와 1945년 항공사진 편집본입니다. 4기(1946–1967) 비교용 레이어로 1951 AMS L952와 함께 대조하세요.');
+    parts.push('1946 AMS L951 프린스턴판은 1918–1937년 일제 지형도와 1945년 항공사진의 편집본이다. 1951 AMS L952와 견주는 4기(1946–1967) 비교용 지도다.');
   }
   if (parts.length > 0) {
     mapHint.textContent = parts.join(' ');
@@ -4540,24 +4581,26 @@ function activatePhotoPreset(id, compareMode = 'era') {
   const basisLine = p.shotBasis ? `촬영 시기 근거: ${escapeHtml(p.shotBasis)}<br/>` : '';
   const hbText = formatPresetHeightBasis(p);
   const hbKind = p.heightBasis?.kind || '';
-  const hbReason = (p.heightBasis?.reason || '').trim();
-  const hbNoteRaw = (p.heightBasis?.note || '').trim();
+  const hbReason = currentHeightReason(p.heightBasis);
   const isUnexplained = hbKind === '설명되지 않음' || hbKind === '하한에 걸림';
   const hbParts = [];
   if (hbText) hbParts.push(escapeHtml(hbText));
   if (!isUnexplained && hbReason && !hbText.includes(hbReason)) hbParts.push(escapeHtml(hbReason));
-  if (hbNoteRaw && hbNoteRaw !== hbKind && hbNoteRaw !== hbReason) hbParts.push(escapeHtml(hbNoteRaw));
-  const heightBasisLine = hbParts.length ? `촬영 높이 가름: ${hbParts.join(' — ')}<br/>` : '';
+  // heightBasis.note 는 다시 계산한 기록이어서 화면에 보이지 않고, 지금 값만 적는다
+  const camY = p.camPos?.[1];
+  const agl = p.heightBasis?.aglM;
+  if (Number.isFinite(camY) && Number.isFinite(agl)) hbParts.push(`사진기 높이 ${camY.toFixed(1)}m, 지면 ${(camY - agl).toFixed(1)}m`);
+  const heightBasisLine = hbParts.length ? `${hbParts.join(' — ')}<br/>` : '';
   cap.innerHTML = `
     <strong>${escapeHtml(p.title)}</strong><br/>
     시기: ${escapeHtml(formatPresetYearFull(p))}<br/>
     ${basisLine}
     ${heightBasisLine}
-    ${p.positionStatus ? `<strong>${escapeHtml(p.positionStatus)}</strong> — ${escapeHtml(p.positionNote || '화면의 카메라는 사진과 맞지 않습니다.')}<br/>` : ''}
+    ${p.positionStatus ? `<strong>${escapeHtml(p.positionStatus)}</strong> — ${escapeHtml(p.positionNote || '화면의 카메라는 사진과 맞지 않는다.')}<br/>` : ''}
     촬영지점: ${escapeHtml(p.spotName || p.direction)}<br/>
     사각: ${escapeHtml(p.direction)}<br/>
     식별 지물: ${escapeHtml((p.visibleLandmarks || []).join(' · '))}<br/>
-    출처: ${escapeHtml(p.source)}
+    출처: ${escapeHtml(String(p.source).replace(/,? ?SHA-256: [0-9a-f]+…?/g, ''))}
   `;
   cap.classList.remove('hidden');
   const presetContent = document.getElementById('preset-content');
@@ -6141,7 +6184,7 @@ async function fetchCoreJson(url) {
 
 async function init() {
   setLoadingStatus('지형 · 건물 · 고사진 메타데이터 불러오는 중...');
-  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, inscRes, rptRes, dlRes, clkRes, ndlGuideRes] = await Promise.all([
+  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, inscRes, rptRes, dlRes, clkRes, ndlGuideRes, searchNamesRes] = await Promise.all([
     fetchCoreJson('./data/dem_grid.json'),
     fetchCoreJson('./data/buildings.json'),
     fetchCoreJson('./data/vectors.json'),
@@ -6158,6 +6201,7 @@ async function init() {
     earlyFetch('./data/download_links.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     earlyFetch('./data/clock_visibility_1908.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     earlyFetch('./data/ndl_search_guide.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/search_names.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   demData = demRes;
   let loadedPeriods = false;
@@ -6281,6 +6325,7 @@ async function init() {
     inscriptions: inscriptionsData,
     reports: reportsData,
     ndlGuide: ndlGuideRes,
+    searchNames: searchNamesRes,
     originals: downloadLinksData?.contents,
     buildings: buildingsData,
     excavationZones: excavationData?.zones,
@@ -6697,7 +6742,8 @@ async function init() {
       _lastCamSig = camSig;
       _lastMoveAt = now;
     }
-    if (now - _lastMoveAt > 2000 && now - _lastDrawAt < 250) return;
+    const behindIntro = document.documentElement.classList.contains('intro-open'); // 첫 페이지에 가려 있는 동안은 1초에 1번만 그린다
+    if ((behindIntro || now - _lastMoveAt > 2000) && now - _lastDrawAt < (behindIntro ? 1000 : 250)) return;
     _lastDrawAt = now;
 
     updateFrustumProximityCulling();

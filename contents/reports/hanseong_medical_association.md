@@ -19,11 +19,11 @@ related: supp_krstaff_maeil_1927_hanseong_med_assoc_officers, p2_soc_donga_19221
 
 1921년 5월 유병필, 지성윤, 강원영 등은 밤거리에서 위생 강연을 했다. [[p2_soc_donga_19210527_night_hygiene_campaign]] 그해 11월 유병필이 회장, 박계양이 부회장이 되었다. [[p2_soc_donga_19211121_hanseong_yu_park_officers]]
 
-1927년 3월 함경남도 영흥에서 주사를 맞은 주민들이 잇달아 숨지자, 회원 열여덟 명이 김용채의 병원에 모여 의사 두 명을 조사하러 보내기로 했다. [[p2_soc_donga_19270327_yeongheung_kim_yongchae_hanseong]] 1933년 2월에는 회원 병원 마흔네 곳에서 사흘 동안 무료로 천연두 예방 접종을 했다. [[p2_soc_chosun_19330223_hanseong_free_vaccination]]
+1927년 3월 함경남도 영흥에서 주사를 맞은 주민들이 잇달아 숨지자, 회원 열여덟 명이 김용채의 병원에 모여 진상 조사를 위해 의사 두 명을 파견하기로 했다. [[p2_soc_donga_19270327_yeongheung_kim_yongchae_hanseong]] 1933년 2월에는 회원 병원 마흔네 곳에서 사흘 동안 무료로 천연두 예방 접종을 실시했다. [[p2_soc_chosun_19330223_hanseong_free_vaccination]]
 
 ## 이 기록으로 알 수 있는 것
 
-- **대한의원에서 배우고 일한 사람들의 그 뒤**: 병원을 떠난 의사와 졸업생이 한국인 의사 단체를 이끌었다. 회장을 지낸 유병필, 강원영, 박계양, 김용채, 심호섭이 모두 이 병원과 이어진다. [[p2_soc_maeil_19151212_hanseong_med_assoc_founding]]
+- **대한의원 출신 의료진의 이후 활동**: 병원을 떠난 의사와 졸업생이 한국인 의사 단체를 이끌었다. 회장을 지낸 유병필, 강원영, 박계양, 김용채, 심호섭이 모두 이 병원에서 배우거나 일했다. [[p2_soc_maeil_19151212_hanseong_med_assoc_founding]]
 - **총독부의원의 한국인 의사**: 발기인 김태진은 규슈제국대학을 졸업하고 1915년 총독부의원 의원으로 일했다. [[p2_soc_ndl_1928_kim_taejin_kyushu_first]]
 
 ## 기록이 서로 다른 점
@@ -32,4 +32,4 @@ related: supp_krstaff_maeil_1927_hanseong_med_assoc_officers, p2_soc_donga_19221
 
 ## 아직 모르는 것
 
-- 언제 어떻게 없어졌는지는 이 글에서 본 자료에 나오지 않는다.
+- 한성의사회가 언제 어떻게 없어졌는지는 확인하지 못했다.

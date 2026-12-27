@@ -27,6 +27,7 @@ import re
 import sys
 import unicodedata
 
+import originals
 import reader_text
 
 from PIL import Image
@@ -78,8 +79,8 @@ SAME_AS_PRESET = {
     "kr_media_snuh_1908_rear_wards_original": "preset_1908_rear_wards",
 }
 
-# 작업 폴더를 지운 뒤 콘텐츠 원본은 외장 디스크 T31에 보관했다(2026-12-18). 저장소에 없으면 보관본을 쓴다.
-T31_BACKUP = "/Volumes/T31/daehan_uiwon_보관_20261218/orca/workspaces/daehan_uiwon"
+# 따로 받아 둔 그림의 원본은 구글 드라이브에 있다(2026-12-27). 저장소에 없으면 드라이브의 것을 쓴다.
+DRIVE_INPUT = os.path.join(originals.drive_root(), "대한의원_조사자료/04_문헌_신문_보고서/뷰어_입력자료_20261210")
 
 
 def first_dir(*paths):
@@ -88,8 +89,9 @@ def first_dir(*paths):
 
 EXTRA_IMG = first_dir(os.path.join(ROOT, "sources/contents_images"),
                       "/Users/hosan_korea/Work/projects/youtube/daehan_uiwon/sources/contents_images",
-                      "/Volumes/T31/daehan_uiwon_보관_20261226/orca/workspaces/daehan_uiwon/자료조사/sources/contents_images",
-                      os.path.join(T31_BACKUP, "지도수정작업/sources/contents_images"))
+                      os.path.join(DRIVE_INPUT, "contents_images"))
+if not os.path.isdir(EXTRA_IMG):  # 그림 없이 돌리면 뷰어의 그림이 지워진다
+    raise SystemExit(f"따로 받아 둔 그림 폴더가 없다. 드라이브 앱을 켜고 다시 돌린다: {EXTRA_IMG}")
 OUT_TXT = os.path.join(OUT_IMG, "texts")
 HANGUL = re.compile(r"[가-힣]")
 LETTER = re.compile(r"[가-힣぀-ヿ一-鿿々A-Za-z]")
@@ -276,9 +278,8 @@ def people_photo_names():
 
 
 def default_source():
-    # 통합 목록 판이 가장 높은 곳을 쓴다: 옆 작업 폴더, T31 보관본, 저장소 안 contents/
+    # 통합 목록 판이 가장 높은 곳을 쓴다: 옆 작업 폴더, 저장소 안 contents/
     cands = [os.path.join(os.path.dirname(ROOT), "콘텐츠-수집", "contents"),
-             os.path.join(T31_BACKUP, "콘텐츠-수집", "contents"),
              os.path.join(ROOT, "contents")]
     def ver(d):
         try:

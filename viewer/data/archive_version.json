@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.65판 (Edition 1.0.65 · Build 2026.12.25)",
-  "version": "1.0.65",
-  "editionCode": "DAU-3D-v1.0.65",
-  "releasedAt": "2026-12-25T09:26:54+09:00",
+  "edition": "제1.0.66판 (Edition 1.0.66 · Build 2026.12.28)",
+  "version": "1.0.66",
+  "editionCode": "DAU-3D-v1.0.66",
+  "releasedAt": "2026-12-28T06:03:04+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -22,15 +22,16 @@
     ],
     "calibratedMaps": 17,
     "mapMethods": {
-      "similarity": 8,
+      "similarity": 7,
       "perspective": 1,
       "tps": 3,
+      "tps_qgis": 1,
       "vector_direct": 1,
       "geodetic_direct": 3,
       "osm_direct": 1
     },
     "mapGcpResidualRmsMetersRange": [
-      0.16,
+      0.0,
       6.81
     ],
     "mapCheckPointRmsMetersRange": [
@@ -38,18 +39,32 @@
       5.96
     ],
     "mapInteriorLooRmsMetersRange": [
-      0.22,
+      0.01,
       24.07
     ],
-    "totalBuildings3D": 5738,
-    "blenderGlbModelsMapped": 5738,
-    "uniqueBlenderGlbFiles": 224,
+    "totalBuildings3D": 5737,
+    "blenderGlbModelsMapped": 5737,
+    "uniqueBlenderGlbFiles": 226,
     "calibratedPhotoPresets": 68,
-    "landmarks3dPoints": 135,
+    "landmarks3dPoints": 165,
     "excavationSurveyZones": 16,
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.66",
+      "edition": "제1.0.66판",
+      "date": "2026-12-28",
+      "highlights": [
+        "첫 페이지를 더함(viewer/intro/): 1908년 개원한 대한의원과 1909년에 지은 부속의학교를 4척 간격 등고선 판 19장 위에 놓은 건축모형. 보는 사람의 PC 시각에 따라 해의 방향과 창 불빛이 바뀌고, 연건동의 지금 날씨(Open-Meteo)에 따라 비·눈·안개·구름 그림자가 나타남. 길에는 사람과 인력거가 오가고 밤에는 초롱을 듦. 시대나 자료를 가리키는 주소(#…)로 들어오면 첫 페이지 없이 그 화면을 엶",
+        "모형의 판 도면과 만드는 코드를 저장소에 둠(blender/arch_model_1908/)",
+        "이야기·기록·보고서·인물 소개·건물·사진·지도·발굴조사·표기의 설명 글 전체를 전문 연구자용 문체로 고치고 원문과 어긋난 사실을 바로잡음(기준문서/설명글_작성기준.md). 검색에 이름 사전을 이어 다른 표기로도 같은 사람과 기관을 찾고, 이야기·기록을 분야 14개로 가려 볼 수 있음",
+        "주제 연구 보고서 42편 → 49편, 이야기·기록 949건 → 991건: 마등산 부지 선정과 천주교 인물별 보고서, 서울 선교회보와 한국 천주교 사료, 외국어 자료의 한국어 번역, 일본 국회도서관 자료의 공개 등급 안내",
+        "본관 양쪽 날개채를 설계도와 3차원 실측대로 고치고 병리연구실(1919년 설계도)과 동물실(1930년 도면)을 새로 넣음. 외래진료소를 1972년 항공사진과 배치도의 위치로 옮기고 연결 복도를 1931년 배치도대로 고침",
+        "영희전의 외삼문·정전 일곽·일각문·수복청 일곽과 궁장을 사진과 발굴 자료에 맞춤. 병원 터의 땅을 1:600 등고선 도면 3매의 높이로 다시 만듦",
+        "1913·1916년 지도와 창경궁·1922·1937·1946년 등의 지도를 다시 맞추고, 그 지도의 길과 건물 60여 동의 위치를 함께 고침"
+      ]
+    },
     {
       "version": "1.0.65",
       "edition": "제1.0.65판",
@@ -713,5 +728,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.65.json"
+  "fileManifest": "data/archive_files_v1.0.66.json"
 }

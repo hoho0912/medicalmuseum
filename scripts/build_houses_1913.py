@@ -841,8 +841,8 @@ def apply(remove_only=False):
         in_keijo_med = h["id"] in KEIJO_MED_SITE_HOUSE_IDS
         eyr_end = 1916 if in_keijo_med else KTH_SITE_HOUSE_END.get(h["id"], PHOTO_1925_EMPTY_FIELD_HOUSE_END.get(h["id"], 1925))
         span_desc = "2기 1단계(1910～1916, 경성의전 교사 신축 전) 화면에만 보인다." if in_keijo_med else f"2기(1910～{eyr_end}) 화면에 보인다."
-        note = (f"{kind_ko} 추정 매스(필지 {h['parcel']['areaM2']}㎡ 안, 「垈」 글자 자리 {h['parcel']['label']}). "
-                f"1913 지적원도의 대지 필지마다 놓은 추정 건물이며 실제 집의 모양·자리는 자료가 없다. {span_desc}")
+        note = (f"{kind_ko}{'로' if kind_ko == '초가' else '으로'} 추정했다(필지 {h['parcel']['areaM2']}㎡). "
+                f"1913 지적원도의 대지 필지마다 놓은 추정 건물이며, 실제 집의 모양과 위치를 알려 주는 자료는 없다. {span_desc}")
         bs.append({
             "id": h["id"], "name": h["name"], "category": "context", "eras": [2],
             "eraYearRange": {"2": [1910, eyr_end]}, "eraNames": {"era2": h["name"]},

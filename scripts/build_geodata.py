@@ -33,7 +33,10 @@ def src(name):
         hits = _glob.glob(f"{org_root}/*/{name}")
         if hits:
             return hits[0]
-    raise FileNotFoundError(f"자료정리_20261210 또는 sources/external_maps/files에 없음: {name}")
+    import originals
+    if p := originals.locate(name):
+        return p
+    raise FileNotFoundError(f"드라이브 원본 목록, 자료정리_20261210 또는 sources/external_maps/files에 없음: {name}")
 SCRATCH = f"{BASE}/out/map_verify"
 OUT_MAPS = f"{BASE}/viewer/assets/maps"
 OUT_DATA = f"{BASE}/viewer/data"

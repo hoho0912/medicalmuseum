@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.65판 · v1.0.65)</title>
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.66판 · v1.0.66)</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=1.0.65" />
+  <link rel="stylesheet" href="./style.css?v=1.0.66" />
   <style>
     .era-sub-bar {
       position: fixed;
@@ -43,13 +43,22 @@
       padding-left: 4px;
     }
   </style>
+  <!-- 첫 페이지(intro/): 시대나 자료를 가리키는 주소(#…)로 들어오거나 자동 도구가 열면 띄우지 않는다. ?intro=1 은 늘 띄우고 ?intro=0 은 띄우지 않는다 -->
+  <link rel="stylesheet" href="./intro/intro.css?v=1.0.66" />
+  <script>
+    (function () {
+      var f = new URLSearchParams(location.search).get('intro'), again = false;
+      try { again = sessionStorage.getItem('introOpen') === '1'; } catch (e) {}
+      if (f === '1' || (f !== '0' && !navigator.webdriver && (again || location.hash.length < 2))) document.documentElement.classList.add('intro-open');
+    })();
+  </script>
   <!-- 큰 자료는 app.js와 three.js가 오기 전에 받기 시작한다. js/app.js 의 earlyFetch 가 이어받는다. 목록은 app.js init 의 fetch 목록과 같아야 한다. -->
   <script>
     window.__early = {};
     for (const u of ['./data/dem_grid.json', './data/buildings.json', './data/vectors.json', './data/photo_presets.json',
       './assets/models/manifest.json', './data/landmarks_3d.json', './data/archive_version.json', './data/map_calibration_metrics.json',
       './data/excavation_zones.json', './data/madeungsan_1906_legend.json', './data/contents.json', './data/inscriptions.json',
-      './data/reports.json', './data/download_links.json', './data/clock_visibility_1908.json',
+      './data/reports.json', './data/search_names.json', './data/download_links.json', './data/clock_visibility_1908.json',
       './data/terrain_periods.json', './data/terrain_now_2023.json']) {
       const p = fetch(u, { cache: 'no-cache' });
       p.catch(() => {});
@@ -85,6 +94,21 @@
   <link rel="modulepreload" href="./js/viewpoint.js" />
 </head>
 <body>
+  <section id="intro" aria-label="첫 페이지" tabindex="-1">
+    <div class="intro-still base"></div><div class="intro-still lights"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro-head">
+      <h2>대한의원</h2>
+      <p class="intro-sub">1908년 개원한 대한의원과 1909년에 지은 부속의학교의 건축모형이다. 지금 시각과 연건동 날씨에 따라 빛이 바뀐다.</p>
+    </div>
+    <div class="intro-foot">
+      <div class="intro-now"><span class="intro-clock"></span><span class="intro-weather"></span></div>
+      <input class="intro-range" type="range" min="0" max="1439" step="1" aria-label="모형에 비추는 시각" />
+      <div class="intro-row"><button type="button" class="intro-live" hidden>지금 시각으로</button><span class="intro-credit" hidden>날씨 자료 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></div>
+      <button type="button" class="intro-enter">3D 지도로 들어가기</button>
+    </div>
+  </section>
+  <script src="./intro/intro.js?v=1.0.66"></script>
   <!-- 3D Canvas & Photo Calibration Overlay Stack -->
   <div id="stage">
     <div id="webgl-container"></div>
@@ -258,6 +282,7 @@
         </div>
         <span class="pill" id="bldg-count-pill">0동</span>
       </div>
+      <div id="name-note" class="name-note hidden" aria-live="polite"></div>
       <div class="list-tools hidden" id="list-tools">
         <select id="sel-list-sort" aria-label="목록 차례">
           <option value="default">기본 차례</option>
@@ -287,6 +312,11 @@
         <div class="pcb-group content-mode-bar" role="group" aria-label="이야기·기록 보기 방식">
           <button type="button" class="pcb-btn" id="btn-content-mode-reports">주제 보고서</button>
           <button type="button" class="pcb-btn active" id="btn-content-mode-items">개별 자료</button>
+        </div>
+        <div class="search-row" id="content-field-row">
+          <select id="sel-content-field" aria-label="이야기·기록 분야">
+            <option value="all">모든 분야</option>
+          </select>
         </div>
         <div class="search-row" id="content-item-filters">
           <select id="sel-content-cat" aria-label="이야기·기록 종류">
@@ -426,7 +456,8 @@
       <details class="more" id="map-usage-wrap">
         <summary>시대별로 쓴 지도</summary>
         <div id="map-usage" class="map-usage"></div>
-        <p class="pnp-range-note">0～2기의 기본 지도는 병원·창경궁 구역 부분도여서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았습니다(3기 기본 지도 1937 경성지형도는 전체 구역을 덮습니다). 그래서 바깥 지도가 여러 시대에 같이 쓰입니다. 줄을 누르면 그 지도로 바뀝니다.</p>
+        <p class="pnp-range-note">0～2기의 기본 지도는 병원·창경궁 구역 부분도여서, 도면이 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았다(3기 기본 지도 1937 경성지형도는 전체 구역을 덮는다). 그래서 같은 바깥 지도를 여러 시대에 쓴다.</p>
+        <p class="pnp-range-note">줄을 누르면 그 지도로 바뀝니다.</p>
       </details>
       <details class="more">
         <summary>이름표 색 안내</summary>
@@ -468,7 +499,7 @@
       <details class="more" id="era-context-note">
         <summary>이 시대 설명</summary>
         <div id="era-primary-quote" class="era-demolish-quote"></div>
-        <div id="era-context-subnote" class="era-context-subnote hidden">준공 연도 기록을 확인하지 못한 외곽 주변 건물은 지도·항공사진·OSM 평면으로 만든 것이며 4~7기에 함께 표시합니다.</div>
+        <div id="era-context-subnote" class="era-context-subnote hidden">준공 연도 기록을 확인하지 못한 외곽 주변 건물은 지도·항공사진·OSM 평면으로 만든 것이며 4~7기에 함께 표시한다.</div>
       </details>
       <details class="more">
         <summary>세밀한 조정</summary>
@@ -491,7 +522,7 @@
         <div id="map-calib-meta" class="pnp-range-note"></div>
         <div id="map-road-meta" class="pnp-range-note"></div>
         <div class="pnp-range-note">땅 높이 격자: DEM 5m · 1600×880m</div>
-        <div id="non-dem-visual-note" class="pnp-range-note">참고: 6·7기 새 본관 남쪽 상부 데크·현대 포장·사면 수목·성곽·원경 산 능선은 격자 DEM(5m) 외 시각 참고 요소입니다.</div>
+        <div id="non-dem-visual-note" class="pnp-range-note">참고: 6·7기 새 본관 남쪽 상부 데크·현대 포장·사면 수목·성곽·원경 산 능선은 격자 DEM(5m)에 없는 시각 참고 요소다.</div>
       </details>
     </section>
 
@@ -599,7 +630,7 @@
         <li>「주소 복사」: 지금 보는 보고서·자료·건물·옛 사진을 바로 여는 주소. 받은 사람이 열면 같은 화면이 나옵니다</li>
         <li>크게 띄운 그림을 누르면 원래 크기로 바뀌고, 그림 밖을 누르면 닫힙니다</li>
       </ul>
-      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.65판</div>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.66판</div>
     </section>
   </aside>
 
@@ -711,6 +742,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=1.0.65"></script>
+  <script type="module" src="./js/app.js?v=1.0.66"></script>
 </body>
 </html>

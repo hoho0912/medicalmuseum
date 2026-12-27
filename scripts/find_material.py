@@ -11,7 +11,7 @@
 무엇을 막는가: 보고서 1개를 낱말 하나로 훑고 「기록이 없다」고 적는 것, 받아 둔 보고서·실측 자료를 열지 않고 새로 찾거나 판단하는 것.
 못 막는가: 출력된 자료를 열지 않는 것. 글자가 없는 쪽(도면·사진)은 낱말로 찾히지 않으므로 쪽 번호만 알려 준다 — 직접 연다.
 """
-import argparse, glob, hashlib, json, os, re, subprocess, sys
+import argparse, glob, hashlib, json, os, re, subprocess, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,13 +34,16 @@ CACHE = os.path.join(MAIN, "out/material_index")
 PDF_DIRS = [
     # 구글 드라이브 폴더 이름에는 계정 이메일이 들어 있다. 공개본에 이메일이 실리지 않게 글자로 적지 않고 찾는다.
     *sorted(glob.glob(os.path.join(HOME, "Library/CloudStorage/GoogleDrive-*/내 드라이브/대한의원_원본자료"))),
+    *sorted(glob.glob(os.path.join(HOME, "Library/CloudStorage/GoogleDrive-*/내 드라이브/대한의원_조사자료"))),
     os.path.join(MAIN, "자료정리_20261210"),
     os.path.join(HOME, "Downloads"),
 ]
+# 구글 드라이브 「대한의원_조사자료」: 받아 둔 원본과 조사 기록 전부(2026-12-27). main의 자료정리_20261210 은 이 폴더를 가리키는 링크다.
+DRIVE_DIRS = sorted(glob.glob(os.path.join(HOME, "Library/CloudStorage/GoogleDrive-*/내 드라이브/대한의원_조사자료")))
 TEXT_DIRS = [
     os.path.join(BASE, "sources/external_staging"),
     os.path.join(MAIN, "sources/external_staging"),
-    os.path.join(MAIN, "자료정리_20261210"),
+    os.path.join(MAIN, "자료목록"),
     os.path.join(MAIN, "contents"),
     os.path.join(MAIN, "작업일지"),
     *sorted(glob.glob(os.path.join(MAIN, "out/material_index/t31_archive_*"))),
@@ -55,12 +58,12 @@ FIRST_OPEN = {
     "pathology_lab_1919": ["report3.pdf (문화재청 2002) 72쪽 그림3.2: 동쪽 날개채 바로 동쪽의 「硏究室」",
                            "자료정리_20261210/02_도면/nak_0000040420.jpg (국가기록원 「總督府醫院病理硏究室新築設計圖」 1919.7, 1/100 네 면·평면), nak_0000038070.jpg(지붕)·nak_0000038071.jpg(1/20 정면)·nak_0000038072.jpg(1/20 옆면)",
                            "자료정리_20261210/02_도면/nak_0000039423.jpg (같은 설계도의 배치도, 1/600)"],
-    "keijo_med_north_lab": ["sources/external_staging/keijo_med_drawings_20261225/출처목록.md (국가기록원 1925 의화학교실 신축 설계도: nak_0000017358 평면, nak_0000022691 단면, nak_0000019160 현관, nak_0000019158 학생 실습실)"],
-    "keijo_med_main_1926": ["sources/external_staging/keijo_med_drawings_20261225/출처목록.md (국가기록원 1926～27 본관 신축, 1935 증축 설계도: nak_0000017379 평면, nak_0000022861 입면, nak_0000023053 1936 배치도)"],
+    "keijo_med_north_lab": ["자료정리_20261210/02_도면/경성제대_의학부_설계도_20261225/출처목록.md (국가기록원 1925 의화학교실 신축 설계도: nak_0000017358 평면, nak_0000022691 단면, nak_0000019160 현관, nak_0000019158 학생 실습실)"],
+    "keijo_med_main_1926": ["자료정리_20261210/02_도면/경성제대_의학부_설계도_20261225/출처목록.md (국가기록원 1926～27 본관 신축, 1935 증축 설계도: nak_0000017379 평면, nak_0000022861 입면, nak_0000023053 1936 배치도)"],
     "annex_east": ["자료정리_20261210/06_3D모델링_지형/HS248_Daehan_Hospital,_Seoul_low.obj (국가유산청 3차원 실측, 본관과 동쪽 날개채)",
                    "2021_KHIS_서울대한의원_보수공사_수리보고서.pdf 152～162쪽 (준공도면 A-121～: 별관 평면도·정면도·측면도·배면도·단면도, 팔각 탑 포함), 133～135쪽 (전체 평면·지붕)"],
-    "yonghuijeon_east_gate": ["sources/external_staging/yeonghuijeon_uigwe_1900/출처.md (1900 영희전영건도감의궤 규장각 奎14243 002a쪽 「永禧殿圖」: 건물·담·문의 순서, 축척 없음)"],
-    "yonghuijeon_main": ["sources/external_staging/yeonghuijeon_uigwe_1900/출처.md (1900 영희전영건도감의궤 규장각 奎14243 002a쪽 「永禧殿圖」: 건물·담·문의 순서, 축척 없음)"],
+    "yonghuijeon_east_gate": ["자료정리_20261210/02_도면/영희전의궤_1900/출처.md (1900 영희전영건도감의궤 규장각 奎14243 002a쪽 「永禧殿圖」: 건물·담·문의 순서, 축척 없음)"],
+    "yonghuijeon_main": ["자료정리_20261210/02_도면/영희전의궤_1900/출처.md (1900 영희전영건도감의궤 규장각 奎14243 002a쪽 「永禧殿圖」: 건물·담·문의 순서, 축척 없음)"],
 }
 # 자료마다 다르게 부르는 이름. 건물 자료의 이름(name·eraNames)에 더해 찾는다.
 ALIASES = {
@@ -96,13 +99,37 @@ def pdf_pages(path):
     return pages
 
 
+def drive_texts():
+    """드라이브의 글 파일과 작은파일.zip 안의 글을 (경로, 줄 목록)으로 돌려준다. 한 번 읽은 것은 out/material_index/texts 에 둔다."""
+    d0 = os.path.join(CACHE, "texts"); os.makedirs(d0, exist_ok=True)
+    def one(p):
+        st = os.stat(p)
+        c = os.path.join(d0, hashlib.sha1(f"{p}|{st.st_size}|{int(st.st_mtime)}".encode()).hexdigest()[:20] + ".json")
+        if os.path.exists(c):
+            with open(c, encoding="utf-8") as f:
+                return json.load(f)
+        if p.endswith(".zip"):
+            with zipfile.ZipFile(p) as z:
+                got = [[f"{p} 안의 {n}", z.read(n).decode("utf-8", "ignore")] for n in z.namelist() if n.lower().endswith((".txt", ".md", ".csv", ".tsv"))]
+        else:
+            with open(p, encoding="utf-8", errors="ignore") as f:
+                got = [[p, f.read()]]
+        with open(c, "w", encoding="utf-8") as f:
+            json.dump(got, f, ensure_ascii=False)
+        return got
+    fs = [p for d in DRIVE_DIRS for e in ("txt", "md", "csv", "tsv") for p in glob.glob(os.path.join(d, "**/*." + e), recursive=True) if os.path.basename(p) != "원본파일_목록.csv"]
+    fs += [p for d in DRIVE_DIRS for p in glob.glob(os.path.join(d, "**/작은파일.zip"), recursive=True)]
+    with ThreadPoolExecutor(6) as ex:
+        return [(n, t.splitlines()) for g in ex.map(one, fs) for n, t in g]
+
+
 def collect_pdfs():
-    fs = []
+    fs, seen = [], set()
     for d in PDF_DIRS:
         deep = d != os.path.join(HOME, "Downloads")
         for p in (glob.glob(os.path.join(d, "**/*.pdf"), recursive=True) if deep else glob.glob(os.path.join(d, "*.pdf"))):
-            if not os.path.basename(p).startswith("._"):
-                fs.append(p)
+            if not os.path.basename(p).startswith("._") and os.path.realpath(p) not in seen:
+                seen.add(os.path.realpath(p)); fs.append(p)
     with ThreadPoolExecutor(6) as ex:
         got = list(ex.map(pdf_pages, fs))
     return [(p, g) for p, g in zip(fs, got) if not p.startswith(os.path.join(HOME, "Downloads")) or TOPIC.search("".join(g))]
@@ -119,6 +146,8 @@ def blank_ranges(pages):
 
 
 def short(p):
+    for d in DRIVE_DIRS:  # main 폴더의 링크 이름으로 짧게 적는다. main 폴더에서 그대로 열린다
+        p = p.replace(d, "자료정리_20261210")
     return p.replace(MAIN + "/", "").replace(HOME, "~")
 
 
@@ -266,6 +295,12 @@ def main():
         print(f"- {short(p)} — {len(L)}줄: " + " / ".join(f"{i}행 {l[:60]}" for i, l in L[: max(1, a.lines - 1)]))
     if len(T) > 25:
         print(f"- 그 밖의 글 자료 {len(T) - 25}개 (낱말을 좁혀 다시 찾는다)")
+    print("\n## 드라이브의 조사 기록과 받아 둔 글")
+    D = [(n, L) for n, t in drive_texts() if (L := [(i + 1, l.strip()) for i, l in enumerate(t) if any(k in norm(l) for k in keys)])]
+    D.sort(key=lambda r: -len(r[1]))
+    for n, L in D[:25]:
+        print(f"- {short(n)} — {len(L)}줄: " + " / ".join(f"{i}행 {l[:60]}" for i, l in L[: max(1, a.lines - 1)]))
+    print(f"- 그 밖의 글 {len(D) - 25}개 (낱말을 좁혀 다시 찾는다)" if len(D) > 25 else "" if D else "- 없음")
     if a.building:
         print("\n## 먼저 열 실측 모델과 도면 쪽")
         print("\n".join("- " + s for s in FIRST_OPEN.get(a.building, ["등록된 것 없음"])))

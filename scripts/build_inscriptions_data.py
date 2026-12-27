@@ -29,6 +29,7 @@ import shutil
 import sys
 import unicodedata
 
+import originals
 import reader_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -155,9 +156,14 @@ def sync_image(src_path, dst_path):
     shutil.copy2(src_path, dst_path)
 
 
+def media_path(src_dir, rel):
+    p = os.path.join(src_dir, rel)
+    return p if os.path.isfile(p) else originals.locate("daehan_text_layer/" + rel) or p
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default=SRC_JSON, help="daehan_inscriptions_dataset.json 경로")
+    ap.add_argument("--source", default=SRC_JSON if os.path.isfile(SRC_JSON) else originals.locate("daehan_inscriptions_dataset.json"), help="daehan_inscriptions_dataset.json 경로")
     args = ap.parse_args()
 
     src_json = os.path.abspath(args.source)
@@ -232,12 +238,12 @@ def main():
                 rec["readingNote"] = reading_note
                 full_rel = clean_str(it.get("web_full_image"))
                 detail_rel = clean_str(it.get("web_detail_image"))
-                full_src = os.path.join(src_dir, full_rel)
-                detail_src = os.path.join(src_dir, detail_rel)
+                full_src = media_path(src_dir, full_rel)
+                detail_src = media_path(src_dir, detail_rel)
                 if not os.path.isfile(full_src) or not os.path.isfile(detail_src):
                     raise SystemExit(f"{oid}: 이미지 파일 없음 ({full_src}, {detail_src})")
-                full_fn = os.path.basename(full_src)
-                detail_fn = os.path.basename(detail_src)
+                full_fn = os.path.basename(full_rel)
+                detail_fn = os.path.basename(detail_rel)
                 sync_image(full_src, os.path.join(OUT_ASSETS, "full", full_fn))
                 sync_image(detail_src, os.path.join(OUT_ASSETS, "detail", detail_fn))
                 wanted_full.add(full_fn)

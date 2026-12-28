@@ -4,7 +4,7 @@ kind: 제도
 topic: 입원료
 searchWords: 대한의원 입원료, 병원비, 진료비, 시료, 무료 진료
 title: 대한의원의 입원료와 무료 진료
-period: 1907~1922년
+period: 1907～1922년
 date: 2026-12-23
 answer: 입원료는 병실 등급과 환자의 국적에 따라 달랐다. 1907년 대한의원의 1등 병실은 하루 2.5엔이었고, 일본인과 다른 외국인은 두 배를 냈다. 가난한 환자는 시료 환자로 받아 무료로 진료했다.
 related: supp_jp_ndl_1909_kankoku_shisei_nenpo3_stats, supp_jp_ndl_1909_tokanfu_toukei_nenpo4_daehan, supp_ukus_ar_1909_10_taihan_receipts_plates, supp_jp_ndl_1922_shuka_kitei_amendment, supp_jp_ndl_1911_kanpo_oshin_kango_fee, supp_jp_jacar_1906_residency_army_hosp_fees, supp_jp_ndl_1922_ggc_hosp_annual7

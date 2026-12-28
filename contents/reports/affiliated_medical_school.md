@@ -4,7 +4,7 @@ kind: 제도
 topic: 대한의원 부속의학교
 searchWords: 大韓醫院附屬醫學校, 의학강습소, 의육부, 경성의학전문학교, 의학교
 title: 대한의원 부속의학교
-period: 1899~1916년
+period: 1899～1916년
 date: 2026-12-23
 answer: 대한의원 부속의학교는 병원 안에서 의사와 약제사, 산파, 간호사를 길렀다. 1899년에 세운 관립의학교를 이어받았고, 병합 뒤에는 의학강습소가 되었다. 1916년 경성의학전문학교로 바뀌었다.
 related: jp_media_plate_ndl_keijou_1939_med_career_table, story_kee1992_keijo_univ_med_314_graduates

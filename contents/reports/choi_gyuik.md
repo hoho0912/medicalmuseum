@@ -4,7 +4,7 @@ kind: 인물
 topic: 최규익
 searchWords: 崔奎翼, 동양염직, 한양염직소, 조선산직장려계
 title: 대한의원 교수 최규익
-period: 1899~1923년
+period: 1899～1923년
 date: 2026-12-23
 answer: 최규익은 일본에서 염색을 배우고 돌아와 대한의원에서 물리와 화학을 가르친 교수다. 의사가 아니어서 병합 뒤에는 본래 전공인 직물업으로 돌아갔다. 국산 직물 장려 모임을 이끌었고, 염색 공장 세 곳을 합친 동양염직을 세웠다.
 related: supp_krstaff_maeil_1922_choi_gyuik_craft_institute, p2_futei_nl_19150330_maeil_sanjik_editorial, p2_futei_egonghun_1917_sanjik_merit_crossref, p2_biz_ggk_19200216_tongyang_dyeing_founding, p2_biz_ndl_1921_yakuinroku_tongyang_choigyuik, p2_biz_ndl_1921_chosen_kaishacho_tongyang, p2_biz_ndl_1921_tokusanhin_choigyuik_textile, p2_biz_ndl_1931_chosen_kaishahyo_tongyang, p2_biz_ndl_1934_chosen_kojomeibo_tongyang, p2_biz_nl_19141107_hanyang_dyeing_workshop, p2_biz_nl_19200126_tongyang_established_chair, p2_biz_naver_19230421_tongyang_capital_reduction, p2_biz_ggk_19230430_tongyang_dyeing_board_change

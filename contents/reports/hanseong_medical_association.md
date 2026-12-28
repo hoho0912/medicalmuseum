@@ -4,7 +4,7 @@ kind: 사건
 topic: 한성의사회
 searchWords: 漢城醫師會, 한성의사회 창립, 한국인 의사 단체
 title: 한성의사회와 대한의원 출신 의사들
-period: 1915~1938년
+period: 1915～1938년
 date: 2026-12-23
 answer: 한성의사회는 1915년 12월 경성의 한국인 의사들이 만든 단체다. 당시 경성에는 일본인이 중심인 의사회가 있었다. 처음 뜻을 모은 열아홉 명 가운데 적어도 여덟 명이 대한의원이나 조선총독부의원에서 일하거나 배운 사람이었다.
 related: supp_krstaff_maeil_1927_hanseong_med_assoc_officers, p2_soc_donga_19221102_kang_wonyeong_hanseong_manchuria_obit, p2_soc_donga_19300201_ji_seongyun_icheon_career, p2_soc_donga_19240709_summer_free_clinic_ggc, p2_soc_chosun_19351004_choseon_med_assoc_officers

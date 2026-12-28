@@ -4,7 +4,7 @@ kind: 장소
 topic: 영희전
 searchWords: 永禧殿, 경모궁, 함춘원, Yung Hei Chung
 title: 영희전과 대한의원
-period: 1764~1923년
+period: 1764～1923년
 date: 2026-12-23
 answer: 영희전은 본래 진고개에 있었으나 1900년에 옛 경모궁 자리로 옮겼다. 몇 해 뒤 그 옆 언덕에 대한의원이 들어서면서 병원과 이웃하게 되었다.
 related: en_west_chapin_1951_palaces_in_seoul, en_west_kr_1892_kyengmokung

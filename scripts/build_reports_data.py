@@ -67,7 +67,7 @@ def report_record(idx, spec, matched_ids, unverified, body_html, vmap):
         "itemCount": len(matched_ids),
         "plateCount": len(plates),
         "unverifiedCount": len(unverified),
-        "buildings": [b for b, _ in bldg_counter.most_common(8)],
+        "buildings": [b for b, _ in bldg_counter.most_common()],
         "plates": plates,
         "unverified": unverified,
         "searchText": search_blob,
@@ -98,6 +98,17 @@ def main():
         "count": len(reports_out),
         "items": reports_out,
     }
+    # 화면에 나오는 글의 기간 물결은 전각(～)으로 맞춘다. 태그 안(주소)은 건드리지 않는다
+    def _wave(o):
+        if isinstance(o, str):
+            return "".join(part if part.startswith("<") else re.sub(r"(?<=[\d경호월년일쪽])\s?~\s?(?=[\d제])", "～", part) for part in re.split(r"(<[^>]+>)", o))
+        if isinstance(o, list):
+            return [_wave(x) for x in o]
+        if isinstance(o, dict):
+            return {k: (v if k in ("id", "url", "sha256") or k.endswith("Url") else _wave(v)) for k, v in o.items()}
+        return o
+    payload = _wave(payload)
+
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
         f.write("\n")

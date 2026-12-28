@@ -4,7 +4,7 @@ kind: 제도
 topic: 의술개업인허장
 searchWords: 의사 면허, 의적등록, 醫術開業認許狀, 의사규칙
 title: 의술개업인허장과 대한의원 졸업생
-period: 1909~1940년
+period: 1909～1940년
 date: 2026-12-23
 answer: 대한의원 부속의학교 졸업생들은 1911년 5월 평양의학교 졸업생들과 함께 일괄적으로 의술개업인허장을 받았다. 이때 부여된 등록번호가 남아 있어 졸업생들이 그 뒤 어디서 활동했는지 추적할 수 있다.
 related: p2_biz_ggk_19190414_choigukhyeon_license_return, p2_biz_ggk_19390708_jeongyunhae_license_return

@@ -4,7 +4,7 @@ kind: 인물
 topic: 보저 중령
 searchWords: 보저, 보저중령, 보저 중령, Boger, Richard Wharton Boger, 영국 무관
 title: 영국 무관 보저 중령의 대한의원 입원
-period: 1907~1910년
+period: 1907～1910년
 date: 2026-12-26
 answer: 보저 중령은 도쿄의 영국대사관에서 일하던 육군 무관이다. 1909년 가을 만주를 여행하다 폐렴에 걸려 열차로 경성에 왔고, 일본군 사령관의 지시로 대한의원에 47일 동안 입원했다. 입원비는 일본 육군이 접대비로 치렀다. 그때의 청구서와 감사 편지가 남았고, 이 기록에서 당시 대한의원의 하루 입원료와 의료진 이름을 알 수 있다.
 related: p4_ndl_19071114_tochigi_attaches, boger_jacar_C04014619500, boger_jacar_C04014620000, boger_jacar_C06084986300, boger_jacar_A15113766000, boger_uk_gazette_25790, boger_uk_gazette_27895, boger_uk_gazette_28466, boger_uk_tna_FO371_85_3, boger_uk_bl_IOR_L_MIL_7_12308, boger_news_japantimes_1910_12_29_30, boger_news_hkdp_1910_12_29, boger_news_anj_1910_09_10, boger_jacar_C04014704300, boger_jacar_C04014669554

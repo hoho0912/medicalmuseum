@@ -17,6 +17,7 @@ scripts/blend_look.py
 scripts/archive_rounds.py
 scripts/blend_export.py
 scripts/model_swap.py
+scripts/page_review.py
 scripts/check_glb_coplanar.py
 scripts/map_anchor_check.py
 scripts/measure_plan_corners.py

@@ -4,7 +4,7 @@ kind: 제도
 topic: 촉탁
 searchWords: 囑託, 사무촉탁, 의무촉탁, 의무보조촉탁
 title: 총독부의원의 촉탁
-period: 1910~1914년
+period: 1910～1914년
 date: 2026-12-23
 answer: 총독부는 촉탁을 정규 관리와 달리 임용이 아니라 채용 형식으로 두었다. 촉탁은 봉급 대신 수당을 받았고, 관제의 정원에도 포함되지 않았다. 대한의원이 조선총독부의원으로 개편된 1910년 무렵, 지석영과 피병준 같은 한국인 의료진은 정식 관리가 아니라 촉탁으로 남았다.
 related: p2_shok_ggk_19100907_haikan_notice, p2_shok_hs_19100911_sato_shokutaku_teate200, p2_shok_ggk_19110317_kantsucho33_shokutaku_leave, p2_shok_ggk_19110901_kantsucho256_shokutaku_tiers, p2_shok_ggk_19141015_kantsucho378_shokutaku_dismiss_pay

@@ -2,7 +2,7 @@
 // 화면 단계: 첫 화면(3D) → 목록 → 상세 → 상세 안의 접힌 칸(근거·수치).
 // 3D 장면은 app.js 가 맡고, 여기서는 api 로 받은 함수만 부른다.
 
-import { personHeadHtml, personRefs } from './person_card.js';
+import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml } from './person_card.js';
 
 const CATEGORY_KO = {
   real_figure: '인물',
@@ -146,9 +146,11 @@ export function contentEraFor(item, currentEra, hasBuildingInEra, eraOfYear = ()
   // 이어진 건물이 서 있는 시대가 있으면 그 가운데서 고른다
   const withBuilding = all.filter((e) => hasBuildingInEra(item, e));
   const eras = withBuilding.length ? withBuilding : all;
+  // 자료에 해가 적혀 있으면 그 해의 시대로 연다. 보던 시대가 그 해들의 시대에 들면 보던 시대를 둔다
+  const dated = yearsIn(item.date).map(eraOfYear).filter((e) => eras.includes(e));
+  if (dated.length) return dated.includes(currentEra) ? currentEra : dated[0];
   if (eras.includes(currentEra)) return currentEra;
-  const dated = yearsIn(item.date).map(eraOfYear).find((e) => eras.includes(e));
-  return dated ?? eras[0];
+  return eras[0];
 }
 
 // 2기·3기는 세부 시점이 3단계다. 자료의 시기에 적힌 해 가운데 그 시대에 드는 첫 해로 어느 단계인지 고른다.
@@ -183,6 +185,30 @@ export function createExplorer(api) {
   const nameLookup = buildNameLookup([...dict.names, ...fieldEntries]);
   const entriesByLink = new Map();
   for (const e of dict.names) for (const l of e.links) entriesByLink.set(l, [...(entriesByLink.get(l) || []), e.id]);
+  // 이름 사전의 대상(사람·사건)마다 그것을 다룬 자료. 콘텐츠 화면의 「다른 자료」와 보고서의 「이어지는 보고서」가 여기서 나온다
+  const entryById = new Map(dict.names.map((e) => [e.id, e]));
+  const contentsByEntry = new Map();
+  for (const [cid, v] of Object.entries(dict.contents)) for (const id of [...v.r, ...(v.t || []), ...(v.m || [])]) contentsByEntry.set(id, [...(contentsByEntry.get(id) || []), cid]);
+  // 이야기·기록이 아닌 자료(표기·옛 사진·건물·발굴·보고서·인물)에 이어진 이름은 사전의 items 에 「종류:번호」로 있다
+  const itemNames = (kind, id) => dict.items?.[`${kind}:${id}`] || [];
+  const yearOf = (x) => Number((String(x.date).match(/1[89]\d\d|20\d\d/) || [])[0]) || 9999;
+  // 일 표(contents/item_events.json). 자료를 읽고 적은 일과 그 일을 한 사람이다. 사람·사건의 연결은 여기서 나온다
+  const evById = dict.events || {};
+  const itemEvents = (cid) => dict.itemEvents?.[cid]?.v || [];
+  const itemsByEvent = new Map(); // 일 번호 → 그 일을 말하는 자료
+  const eventsByPerson = new Map(); // 사전의 사람 번호 → 그 사람이 한 일
+  for (const [cid, v] of Object.entries(dict.itemEvents || {})) {
+    for (const [ev, primary, quote, who] of v.v || []) {
+      itemsByEvent.set(ev, [...(itemsByEvent.get(ev) || []), { cid, primary, quote }]);
+      for (const [, pid, did] of who) if (pid) eventsByPerson.set(pid, [...(eventsByPerson.get(pid) || []), { ev, cid, did, pid }]);
+    }
+  }
+  const evDate = (ev) => evById[ev]?.d || '';
+  // 해나 달까지만 적힌 날짜는 그 해·그 달의 날짜가 적힌 일보다 뒤에 놓는다(「1940년 3월」이 「1940년 3월 14일」보다 앞에 나오지 않게)
+  const dateKey = (d) => { const x = String(d).split('~')[0].split('-'); return [x[0] || '9999', x[1] || '99', x[2] || '99'].join('-'); };
+  const byEvDate = (a, b) => dateKey(evDate(a)).localeCompare(dateKey(evDate(b)));
+  const dateKo = (d) => String(d).split('~').map((x) => x.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일').replace(/^(\d{4})-0?(\d+)$/, '$1년 $2월').replace(/^(\d{4})$/, '$1년')).join('～');
+  const reportsOfEntry = (e) => e.links.filter((l) => l.startsWith('report:')).map((l) => l.slice(7));
   const fieldsOf = (c) => dict.contents[c.id]?.f || [];
   const fieldText = (c) => fieldsOf(c).map((n) => dict.fields[n]).join(' · ');
   let exactOnly = false; // 「넣은 낱말만 찾기」를 누른 상태
@@ -245,24 +271,33 @@ export function createExplorer(api) {
     item: r,
     head: foldText(`${r.title} ${r.shortTitle} ${r.keywords || ''}`),
     body: foldText(`${r.summary || ''} ${r.period || ''} ${r.searchText || ''} 보고서 종합 연구`),
-    refs: entriesByLink.get(`report:${r.id}`),
+    refs: [...(entriesByLink.get(`report:${r.id}`) || []), ...itemNames('report', r.id)],
   }));
 
   const contentIndex = listed.map((c) => ({
     item: c,
     head: foldText(`${c.title} ${c.original || ''} ${personByCard.has(c.id) ? contentTitle(c) : ''}`),
     body: foldText(`${c.date} ${c.place} ${c.summary} ${c.excerpt} ${c.source} ${c.institution} ${c.ref || ''} ${c.wave || ''} ${CATEGORY_KO[c.category]} ${REGION_KO[c.region]} ${ONLINE_ACCESS_KO[c.onlineAccess] || ''} ${ONLINE_ACCESS_SHORT[c.onlineAccess] || ''}`),
-    refs: [...(dict.contents[c.id]?.r || []), ...fieldsOf(c).map((n) => `field:${n}`), ...(entriesByLink.get(`people:${personByCard.get(c.id)?.id}`) || [])],
+    refs: [...(dict.contents[c.id]?.r || []), ...(dict.contents[c.id]?.t || []), ...(dict.contents[c.id]?.m || []), ...fieldsOf(c).map((n) => `field:${n}`), ...(personByCard.has(c.id) ? [...(entriesByLink.get(`people:${personByCard.get(c.id).id}`) || []), ...itemNames('person', personByCard.get(c.id).id)] : [])],
+  }));
+  // 이야기·기록에 인물 자료가 없는 사람은 인물 소개로 찾는다
+  const personIndex = people.filter((p) => !contentById.has(p.card)).map((p) => ({
+    item: p,
+    head: foldText(`${p.name} ${p.hanja || ''}`),
+    body: foldText(`${p.role || ''} ${p.life || ''} ${p.intro?.[0] || ''} 인물`),
+    refs: [...(entriesByLink.get(`people:${p.id}`) || []), ...itemNames('person', p.id)],
   }));
   const inscriptionIndex = inscriptions.map((x) => ({
     item: x,
     head: foldText(`${x.title} ${x.inscription || ''} ${x.id}`),
     body: foldText(`${x.date || ''} ${x.theme || ''} ${x.place || ''} ${x.story || ''} ${x.readingNote || ''} ${x.excerpt || ''} ${x.scriptStyle || ''} ${x.docType || ''} ${INSC_MEDIA_KO[x.mediaType] || ''} ${INSC_SCOPE_KO[x.scope] || ''} ${INSC_KIND_KO[x.kind] || ''} ${x.source || ''} ${x.institution || ''} ${x.catalogId || ''} 표기 인장 현판`),
+    refs: itemNames('inscription', x.id),
   }));
   const buildingIndex = api.buildings.map((b) => ({
     item: b,
     head: foldText(`${b.name} ${Object.values(b.eraNames || {}).join(' ')}`),
     body: foldText(`${b.note || ''} ${b.builtText || ''}`),
+    refs: itemNames('building', b.id),
   }));
   const photoIndex = new Map();
   function photoEntry(p) {
@@ -272,6 +307,7 @@ export function createExplorer(api) {
         item: p,
         head: foldText(p.title),
         body: foldText(`${p.year} ${p.source || ''} ${(p.visibleLandmarks || []).join(' ')} ${p.spotName || ''} 옛 사진 ${m ? `${m.title} ${m.original || ''} ${m.summary} ${m.excerpt} ${m.institution}` : ''}`),
+        refs: itemNames('photo', p.id),
       });
     }
     return photoIndex.get(p.id);
@@ -280,7 +316,17 @@ export function createExplorer(api) {
     item: z,
     head: foldText(z.title),
     body: foldText(`${z.yearLabel} ${z.period} ${z.org} ${z.report} ${z.loc} ${z.findings} 발굴조사`),
+    refs: itemNames('zone', z.id),
   }));
+
+  // 이름마다 이어진 자료의 수. 이름 단추에 적는 수와, 단추를 눌러 나오는 목록의 수가 같다
+  const countByEntry = new Map();
+  for (const index of [reportIndex, contentIndex, personIndex, inscriptionIndex, buildingIndex, excavationIndex]) {
+    for (const e of index) for (const id of new Set(e.refs || [])) countByEntry.set(id, (countByEntry.get(id) || 0) + 1);
+  }
+  for (const [k, ids] of Object.entries(dict.items || {})) if (k.startsWith('photo:')) for (const id of ids) countByEntry.set(id, (countByEntry.get(id) || 0) + 1);
+  let entryOnly = null; // 이름 단추를 눌러 그 이름에 이어진 자료만 보는 상태
+  const entryFilter = () => (entryOnly && entryById.get(entryOnly)?.name === state.searchQuery ? entryOnly : null);
 
   // 목록별 표시 상한(200건씩 단계 확장)
   const listLimits = new Map();
@@ -291,13 +337,15 @@ export function createExplorer(api) {
   const groups = () => queryGroups(state.searchQuery, nameLookup, exactOnly);
   function find(index, inEra) {
     const tokens = groups();
+    const only = entryFilter();
     const rows = [];
     for (const entry of index) {
       if (state.searchScope === 'era' && !inEra(entry.item)) continue;
+      if (only) { if (entry.refs?.includes(only)) rows.push({ item: entry.item, score: 1 }); continue; }
       const score = tokens.length ? scoreEntry(entry, tokens) : 1;
       if (score) rows.push({ item: entry.item, score });
     }
-    if (tokens.length) rows.sort((a, b) => b.score - a.score);
+    if (tokens.length && !only) rows.sort((a, b) => b.score - a.score);
     return rows.map((r) => r.item);
   }
   function findContents(filtered = true, withField = true) {
@@ -327,6 +375,11 @@ export function createExplorer(api) {
   }
   const findPhotos = () => find(api.presets().map(photoEntry), (p) => api.presetEra(p) === state.era);
   const findZones = () => find(excavationIndex, () => true);
+  const personInEra = (p) => [...(p.spans || []), ...(p.points || []).map((x) => [x[0], x[0]])].some(([a, b]) => {
+    for (let y = Math.floor(a); y <= Math.floor(b); y++) if (api.eraOfYear(y) === state.era) return true;
+    return false;
+  });
+  const findPeople = () => find(personIndex, personInEra);
 
   // ---------- 목록의 차례 ----------
   // 날짜 칸은 글이어서 처음 나오는 4자리 연도를 그 자료의 연도로 본다. 연도가 없는 것은 맨 뒤에 둔다.
@@ -383,7 +436,7 @@ export function createExplorer(api) {
       ['지은 해', (b) => b.builtText || b.built], ['없어진 해', (b) => b.demolished], ['높이(m)', (b) => b.height],
       ['자료 등급', (b) => b.dataGrade], ['모양의 근거', (b) => b.source], ['연도의 근거', (b) => b.yearSource]],
     photo: [['번호', (p) => p.id], ['제목', (p) => p.title], ['연도', (p) => api.presetYearFull(p)], ['시대', (p) => `${api.presetEra(p)}기`],
-      ['찍은 곳', (p) => p.spotName], ['보이는 것', (p) => (p.visibleLandmarks || []).join(' · ')], ['출처', (p) => p.source]],
+      ['찍은 곳', (p) => String(p.spotName || '').replace(/\(뷰어 높이\)/g, '').replace(/,?\s*(카메라|뷰어)\s*(해발|높이)\s*[\d.]+\s*m/g, '').replace(/\s*약\s*[\d.]+\s*m/g, '').replace(/[,\s]+$/, '').trim()], ['보이는 것', (p) => (p.visibleLandmarks || []).join(' · ')], ['출처', (p) => p.source]],
     zone: [['번호', (z) => z.num], ['조사', (z) => z.title], ['기간', (z) => z.period], ['기관', (z) => z.org], ['보고서', (z) => z.report],
       ['넓이', (z) => z.area], ['위치', (z) => z.loc], ['나온 것', (z) => z.findings], ['자료 상태', (z) => z.status]],
   };
@@ -465,11 +518,22 @@ export function createExplorer(api) {
     const prevThing = (lastHash || '').split('&').slice(1).join('&');
     const nextThing = hash.split('&').slice(1).join('&');
     try {
-      if (lastHash !== null && prevThing !== nextThing) history.pushState(null, '', hash);
-      else history.replaceState(null, '', hash);
+      if (lastHash !== null && prevThing !== nextThing) {
+        history.pushState({ d: histDepth() + 1 }, '', hash);
+        // 이 걸음이 브라우저 기록에 한 칸을 남겼다. 「뒤로」 단추는 이 칸을 되돌려, 단추로 돌아온 뒤 브라우저의 뒤로 가기가 방금 떠난 화면을 다시 열지 않게 한다
+      } else history.replaceState(history.state, '', hash);
     } catch (_) { /* file:// 로 열면 주소를 고치지 못한다 */ }
+    // 지금 걸음이 브라우저 기록의 몇째 칸에 있는지 적는다. 돌아갈 때(goBack) 이 값으로 되돌릴 칸 수를 센다
+    const top = trail[trail.length - 1];
+    if (top && thing && top.kind === thing[0] && top.id === thing[1]) top.depth = histDepth();
     lastHash = hash;
   }
+  const histDepth = () => Number(history.state?.d) || 0;
+  // 돌아가는 중에 브라우저 기록을 되돌렸을 때, 되돌린 뒤에 열 걸음(BASE 는 열어 둔 것이 없는 화면)
+  const BASE = { base: true };
+  let pendingTarget;
+  // 이름 단추로 연 목록이 브라우저 기록에 남긴 칸의 깊이. 그 칸보다 앞으로 돌아가면 목록을 닫는다
+  let nameListDepth = null;
   let touchQueued = false;
   // 화면이 바뀌는 곳마다 부른다. 상태가 다 바뀐 뒤에 한 번만 주소를 고치게 한 박자 늦춘다.
   function touchAddress() {
@@ -478,11 +542,26 @@ export function createExplorer(api) {
     setTimeout(() => { touchQueued = false; syncAddress(); }, 0);
   }
   function applyAddress() {
-    if (addressReady && location.hash === lastHash) return;
+    const d = histDepth();
+    // 단추로 돌아가는 중이면(goBack 이 기록을 되돌린 것) 그 걸음을 연다
+    if (pendingTarget !== undefined) {
+      const t = pendingTarget;
+      pendingTarget = undefined;
+      restoreTo(t === BASE ? null : t, d);
+      return;
+    }
+    const overNameList = nameListDepth != null && d < nameListDepth;
+    if (addressReady && location.hash === lastHash && !overNameList) return;
     const params = new URLSearchParams(location.hash.replace(/^#/, ''));
     const era = Number(params.get('era'));
     const kind = ADDRESS_KINDS.find((k) => params.get(k));
     const id = kind ? params.get(kind) : null;
+    snap();
+    // 브라우저의 뒤로 가기: 닿은 칸이 지나온 걸음이면 그 걸음으로 돌아간다(단추로 돌아갈 때와 같은 함수)
+    if (addressReady) {
+      const target = stepAt(kind, id, d);
+      if (target !== undefined) { restoreTo(target, d); return; }
+    }
     applyingAddress = true;
     let missing = false;
     try {
@@ -492,7 +571,8 @@ export function createExplorer(api) {
         if (state.activePresetId) api.leavePhoto();
         api.clearSelection();
         openDrawer(null);
-        trail = [];
+        // 닿은 칸보다 앞에 지나온 걸음은 남겨 둔다(그 뒤에 다시 뒤로 가면 그 걸음으로 돌아간다)
+        trail = trail.filter((s) => Number.isInteger(s.depth) && s.depth < d);
       }
       if (params.has('era') && Number.isInteger(era) && era >= 0 && era <= 7 && era !== state.era) api.setEra(era);
       if (kind && !(cur && cur[0] === kind && cur[1] === id)) {
@@ -576,6 +656,45 @@ export function createExplorer(api) {
   // ---------- 지나온 화면: 뒤로 가기와 처음 화면 ----------
   let trail = [];
   let replaying = false;
+  let baseView = null;
+  // 상세 칸에서 실제로 스크롤되는 것은 #panel-right 가 아니라 그 안의 카드(.drawer)다
+  const detailScroller = () => $('inspector-card');
+  // 지금 보는 화면의 「보던 곳」(스크롤 위치와 펼쳐 둔 줄)을 그 화면의 걸음에 적어 둔다. 화면이 바뀌기 전에 불러야 한다.
+  // 무엇을 누르든 누른 순간(document 의 click, 잡는 단계)과 주소로 옮겨 갈 때(applyAddress) 부른다. 보고서는 제 방식(tab·scroll·source)으로 적는다
+  function snap() {
+    const step = trail[trail.length - 1];
+    // 열어 둔 것이 없을 때 보던 시대와 세부 시점. 목록에서 무엇을 열었다가 브라우저의 뒤로 가기로 돌아올 때 되살린다
+    if (!step && !replaying) baseView = { era: state.era, subYear: state.subYear, cam: state.activePresetId ? null : api.cameraView?.(), depth: histDepth() };
+    if (!step || replaying) return;
+    const open = [...(viewBox(step)?.querySelectorAll?.('details') || [])].map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0);
+    // 보고서는 읽던 곳을 제 방식으로 적으므로 펼쳐 둔 줄만 더한다
+    // 그 화면을 보던 시대와 세부 시점도 적는다. 다른 것을 눌러 시대가 바뀌어도 돌아오면 보던 시대다
+    const when = { era: state.era, subYear: state.subYear, cam: state.activePresetId ? null : api.cameraView?.() };
+    // 보고서 걸음은 그 보고서가 창에 떠 있을 때만 적는다. 창에 다른 보고서가 떠 있으면 그 보고서의 줄을 이 걸음에 덮어쓰게 된다
+    if (step.kind === 'report') { if (activeReportId === step.id) step.view = { ...(step.view || {}), open, ...when }; return; }
+    // 옛 사진은 「설명·조절」 칸을 열어 두었는지도 적는다
+    step.view = { ...(step.view || {}), scroll: viewScroller(step)?.scrollTop || 0, open, ...when, drawer: step.kind === 'photo' ? state.drawer === 'photo' : undefined };
+  }
+  // 화면의 종류마다 글이 그려지는 칸과 스크롤되는 칸. 옛 사진은 「사진 비교」 칸, 보고서는 보고서 창이다
+  const viewBox = (step) => (step.kind === 'photo' ? $('drawer-photo') : step.kind === 'report' ? $('report-reader') : $('inspector-body'));
+  const viewScroller = (step) => (step.kind === 'photo' ? $('drawer-photo') : detailScroller());
+  // 돌아온 화면에서 보던 곳을 되살린다
+  function restoreView(step) {
+    const v = step.view;
+    if (!v) return;
+    // 사진이 켜지는 동안 칸이 닫히므로, 켜진 뒤에 다시 연다
+    if (step.kind === 'photo' && v.drawer) { openDrawer('photo'); setTimeout(() => { if (trail[trail.length - 1] === step && state.drawer !== 'photo') openDrawer('photo'); }, 700); }
+    const rows = viewBox(step)?.querySelectorAll?.('details') || [];
+    for (const i of v.open || []) if (rows[i]) rows[i].open = true;
+    if (step.kind === 'report') return;
+    const sc = viewScroller(step);
+    if (!sc) return;
+    sc.scrollTop = v.scroll || 0;
+    // 그림이 늦게 실리면 화면 길이가 달라져 위치가 몇 px 어긋난다. 그림이 실릴 때마다 1.5초 동안 같은 위치로 다시 맞춘다
+    const until = Date.now() + 1500;
+    const again = () => { if (Date.now() < until && trail[trail.length - 1] === step) sc.scrollTop = v.scroll || 0; };
+    for (const img of viewBox(step)?.querySelectorAll?.('img') || []) if (!img.complete) img.addEventListener('load', again, { once: true });
+  }
   // 눌러서 열 수 있는 것은 종류마다 여는 법을 여기에만 적는다. 누를 때(onPick)와 돌아갈 때(reopen)가 이 표를 함께 읽어,
   // 새 종류의 화면을 더하면 돌아가는 길도 함께 생긴다.
   const OPENERS = {
@@ -590,8 +709,11 @@ export function createExplorer(api) {
   function visit(kind, id, view) {
     if (replaying) return;
     const last = trail[trail.length - 1];
-    if (!last || last.kind !== kind || last.id !== id) trail.push({ kind, id, view });
-    else last.view = view;
+    if (!last || last.kind !== kind || last.id !== id) {
+      trail.push({ kind, id, view });
+      // 다른 것을 열면 맨 위부터 보인다. 앞 화면에서 내려 읽던 위치가 새 화면에 그대로 남지 않게 한다
+      if (detailScroller()) detailScroller().scrollTop = 0;
+    } else last.view = { ...(last.view || {}), ...(view || {}) };
     syncBack();
     touchAddress();
   }
@@ -612,39 +734,95 @@ export function createExplorer(api) {
         api.clearSelection();
         openDrawer(null);
       }
+      // 보던 시대로 먼저 돌린 뒤에 연다(옛 사진은 사진이 제 시대를 정한다)
+      const v = step.view;
+      if (v && step.kind !== 'photo' && Number.isInteger(v.era) && v.era !== state.era) api.setEra(v.era);
       OPENERS[step.kind](step.id, step.view);
+      // 세부 시점은 2기·3기에만 있다. 다른 시대에서 세부 시점을 되살리면 그 해의 시대로 옮겨 가 버린다
+      const inSub = v && ((v.era === 2 && v.subYear >= 1910 && v.subYear <= 1925) || (v.era === 3 && v.subYear >= 1926 && v.subYear <= 1945));
+      if (inSub && step.kind !== 'photo' && v.era === state.era && v.subYear !== state.subYear) api.setSubYear(v.subYear);
+      // 지도를 보던 시점도 되살린다. 여는 함수가 이어진 건물 쪽으로 옮겨 놓으므로 그 뒤에 부른다
+      if (v?.cam && step.kind !== 'photo' && step.kind !== 'report') api.flyTo?.(v.cam);
     } finally {
       replaying = false;
     }
     syncBack();
+    // 「뒤로」 단추가 보이고 감춰지면 머리의 높이가 달라진다. 머리를 먼저 맞춘 뒤에 보던 곳을 되살려야 위치가 어긋나지 않는다
+    restoreView(step);
   }
-  // 바로 앞에 보던 것으로 돌아간다. 앞에 본 것이 없으면 열어 둔 창만 닫는다.
-  function back() {
-    const leaving = trail.pop();
-    const prev = trail[trail.length - 1];
-    if (leaving?.kind === 'photo') api.leavePhoto();
-    if (prev) reopen(prev);
-    else {
-      api.clearSelection();
-      openDrawer(null);
+  // ---------- 돌아가기: 이 함수 하나가 한다 ----------
+  // 「뒤로」 단추와 Esc, 브라우저의 뒤로 가기, 「보고서로 돌아가기」, 「앞에 읽던 보고서로」, 보고서 닫기, 이름 목록 닫기가 모두
+  // 돌아갈 걸음(target. 열어 둔 것이 없는 화면이면 null)을 정해 goBack 을 부른다. 새 길이 생기면 걸음만 정해 이 함수를 부른다.
+  // goBack 은 브라우저 기록을 그 걸음의 칸까지 되돌리고(단추로 돌아온 뒤 브라우저의 뒤로 가기가 떠난 화면을 다시 열지 않게),
+  // restoreTo 가 그 걸음의 화면·스크롤·펼친 줄·시대·세부 시점·지도 시점을 되살린다.
+  function goBack(target) {
+    snap();
+    const to = target ? target.depth : baseView?.depth;
+    // 이름 목록을 거쳐 온 화면에서 돌아갈 때는 목록이 열려 있던 칸까지만 되돌린다(목록을 보던 그대로)
+    const land = target && nameListDepth != null && nameListDepth === to + 1 && histDepth() > nameListDepth ? nameListDepth : to;
+    const n = Number.isInteger(land) ? histDepth() - land : 0;
+    if (addressReady && n > 0) { pendingTarget = target || BASE; history.go(-n); } else restoreTo(target, Number.isInteger(to) ? to : -1);
+  }
+  // 브라우저 기록의 칸(주소의 kind·id 와 깊이 d)이 지나온 걸음 가운데 어느 것인지. 걸음이 아니면 undefined
+  function stepAt(kind, id, d) {
+    const same = (s) => s && s.kind === kind && s.id === id;
+    if (!kind) return baseView && baseView.depth === d ? null : undefined;
+    // 이름 목록이 남긴 칸은 그 목록을 연 화면의 바로 다음 칸이다
+    if (history.state?.nameList) { const s = trail.findLast((x) => same(x) && x.depth === d - 1); if (s) return s; }
+    const hit = trail.findLast((x) => same(x) && x.depth === d);
+    if (hit) return hit;
+    // 깊이를 적지 못한 걸음(주소로 바로 연 화면): 보고서 밑의 화면이나 바로 앞 걸음이면 그리로 간다
+    const top = trail[trail.length - 1];
+    if (activeReportId && same(top)) return top;
+    if (same(trail[trail.length - 2])) return trail[trail.length - 2];
+    return undefined;
+  }
+  function restoreTo(target, d) {
+    applyingAddress = true;
+    try {
+      if (state.activePresetId && !(target?.kind === 'photo' && target.id === state.activePresetId)) api.leavePhoto();
+      if (activeReportId && !(target?.kind === 'report' && target.id === activeReportId)) hideReport();
+      if (nameListDepth != null && d < nameListDepth) {
+        nameListDepth = null;
+        entryOnly = null;
+        $('inp-bldg-search').value = '';
+        state.searchQuery = '';
+        if (isListOpen()) closeList();
+      }
+      if (target) {
+        trail.length = trail.lastIndexOf(target) + 1;
+        reopen(target);
+      } else {
+        trail = [];
+        api.clearSelection();
+        openDrawer(null);
+        // 열어 둔 것이 없던 때의 세부 시점과 지도 시점
+        const b = baseView;
+        if (b && Number.isInteger(b.era) && b.era !== state.era) api.setEra(b.era);
+        if (b && b.era === state.era) {
+          const inSub = (b.era === 2 && b.subYear >= 1910 && b.subYear <= 1925) || (b.era === 3 && b.subYear >= 1926 && b.subYear <= 1945);
+          if (inSub && b.subYear !== state.subYear) api.setSubYear(b.subYear);
+          if (b.cam) api.flyTo?.(b.cam);
+        }
+      }
+    } finally {
+      applyingAddress = false;
     }
     syncBack();
     render();
     renderSummary();
+    lastHash = null;
+    syncAddress();
   }
-  // 보고서에서 지도로 나갔다가 몇 단계를 더 옮겨 갔어도 그 보고서의 읽던 곳으로 바로 돌아간다
-  function returnToReport() {
-    const step = lastReportStep();
-    if (!step) return;
-    if (trail[trail.length - 1].kind === 'photo') api.leavePhoto();
-    trail.length = trail.lastIndexOf(step) + 1;
-    reopen(step);
-    render();
-    renderSummary();
-  }
+  // 바로 앞 걸음으로(「뒤로」 단추, Esc, 사진 닫기)
+  const back = () => goBack(trail[trail.length - 2] || null);
+  // 읽던 보고서로(「보고서로 돌아가기」, 「앞에 읽던 보고서로」)
+  const returnToReport = () => { const step = lastReportStep(); if (step) goBack(step); };
   function home() {
     trail = [];
     api.leavePhoto();
+    // 발굴 구역을 열면서 켜진 구역 표시도 끈다
+    state.showExcavation = false;
     api.clearSelection();
     api.setClockVisibility?.(false);
     openDrawer(null);
@@ -664,6 +842,7 @@ export function createExplorer(api) {
     if (kind === 'inscription') return state.selectedInscriptionId === id;
     if (kind === 'building') return !state.selectedContentId && !state.selectedInscriptionId && state.selectedId === id;
     if (kind === 'photo') return state.activePresetId === id;
+    if (kind === 'person') return state.selectedPersonId === id;
     return state.selectedExcavationId === id;
   }
   function row(kind, id, title, meta, extra = '') {
@@ -685,6 +864,7 @@ export function createExplorer(api) {
     const when = inEra ? `높이 ${b.height}m${api.isBuildingActive(b) ? '' : ' · 소실'}` : eraText(b.eras);
     return row('building', b.id, name, `${api.categoryName(b.category)} · ${when}${n ? ` · 이야기 ${n}건` : ''}${ni ? ` · 표기 ${ni}건` : ''}`);
   }
+  const personRow = (p) => row('person', p.id, `${p.name} — ${p.role}`, `인물 소개${p.life ? ` · ${p.life}` : ''}`, p.photo ? thumb(p.photo.src) : '');
   const photoRow = (p) => row('photo', p.id, p.title, `${api.presetPrefix(p)} 지도에 겹쳐 보기`, thumb(p.photoUrl));
   const zoneRow = (z) => row('zone', z.id, `${z.yearLabel} · ${z.title}`, z.org,
     `<span class="exc-num-dot" style="background:${esc(z.color)}">${esc(z.num)}</span>`);
@@ -712,16 +892,28 @@ export function createExplorer(api) {
     for (const c of rows) for (const f of fieldsOf(c)) n[f]++;
     for (const o of sel.options) o.textContent = o.value === 'all' ? `모든 분야 (${rows.length})` : `${dict.fields[o.value]} (${n[o.value]})`;
   }
-  function setField(n) {
-    // 분야를 고르면 그 분야의 자료를 모두 보인다. 앞에 넣은 찾는 말과 다른 거르기는 푼다
-    $('inp-bldg-search').value = '';
-    state.searchQuery = '';
+  // 분야나 이름을 고르면 그 자료를 모두 보인다. 앞에 넣은 찾는 말과 다른 거르기는 푼다
+  const setField = (n) => showAll('', String(n));
+  const setEntry = (id) => {
+    const e = entryById.get(id);
+    if (!e) return;
+    // 자료·건물 화면에서 이름 단추를 누르면 브라우저 기록에 한 칸을 남긴다. 브라우저의 뒤로 가기가 그 화면을 건너뛰지 않고 이름 목록만 닫게 한다
+    if (addressReady && !activeReportId && openThing()) {
+      try { history.pushState({ nameList: id, d: histDepth() + 1 }, '', location.hash); nameListDepth = histDepth(); } catch (_) { /* file:// */ }
+    }
+    if (activeReportId) leaveReport();
+    entryOnly = id;
+    showAll(e.name, 'all', (contentsByEntry.get(id) || []).filter((c) => !contentById.get(c)?.presetId).length === countByEntry.get(id) ? 'contents' : 'all');
+  };
+  function showAll(query, field, tab = 'contents') {
+    $('inp-bldg-search').value = query;
+    state.searchQuery = query;
     exactOnly = false;
     for (const id of ['sel-content-cat', 'sel-content-region']) $(id).value = 'all';
-    $('sel-content-field').value = String(n);
+    $('sel-content-field').value = field;
     state.searchScope = 'all';
     contentMode = 'items';
-    openList('contents');
+    openList(tab);
     render();
   }
 
@@ -729,6 +921,13 @@ export function createExplorer(api) {
   function renderNameNote() {
     const box = $('name-note');
     if (!box) return;
+    if (entryFilter()) {
+      // 보고서에서 이름 단추를 눌러 왔으면 그 보고서로 돌아가는 단추를 함께 둔다
+      const rpt = !activeReportId && lastReportStep() ? reportById.get(lastReportStep().id) : null;
+      box.innerHTML = `${rpt ? `<button type="button" class="link-btn" data-return-report>← 보고서 「${esc(rpt.shortTitle || rpt.title)}」로 돌아가기</button>` : ''}<div>「${esc(state.searchQuery)}」에 이어진 자료 ${countByEntry.get(entryOnly) || 0}건입니다.</div><button type="button" class="link-btn" data-name-loose>이 글자가 나오는 자료까지 찾기</button>`;
+      box.classList.remove('hidden');
+      return;
+    }
     const found = queryGroups(state.searchQuery, nameLookup).filter((g) => g.entries.length);
     const lines = found.map((g) => {
       const typed = foldText(g.text);
@@ -752,7 +951,7 @@ export function createExplorer(api) {
     if (!api.ready() || !isListOpen()) return;
     renderNameNote();
     const filterSig = [
-      state.leftIndexTab, state.era, state.searchScope, state.searchQuery, state.catFilter, contentMode, listSort, exactOnly, $('sel-content-field')?.value,
+      state.leftIndexTab, state.era, state.searchScope, state.searchQuery, state.catFilter, contentMode, listSort, exactOnly, entryFilter(), $('sel-content-field')?.value,
       $('sel-content-cat')?.value, $('sel-content-region')?.value,
       $('sel-insc-scope')?.value, $('sel-insc-kind')?.value, $('sel-insc-theme')?.value,
     ].join('|');
@@ -771,14 +970,15 @@ export function createExplorer(api) {
       const groups = [
         ...(reports.length ? [['reports', '주제 연구 보고서', findReports(), reportRow]] : []),
         ['contents', '이야기·기록', findContents(false), contentRow],
+        ['people', '인물 소개', findPeople(), personRow],
         ...(inscriptions.length ? [['inscriptions', '표기·인장', findInscriptions(false), inscriptionRow]] : []),
         ['buildings', '건물', findBuildings(), buildingRow],
         ['photos', '옛 사진', findPhotos(), photoRow],
         ['excavation', '발굴조사', findZones(), zoneRow],
       ].filter((g) => g[2].length);
       $('all-list').innerHTML = groups.map(([key, name, rows, toHtml]) => `
-        <div class="group-head"><span>${name} <strong>${rows.length.toLocaleString('ko-KR')}</strong></span>${rows.length > 4 ? `<button type="button" class="link-btn" data-go-tab="${key}">모두 보기</button>` : ''}</div>
-        ${rows.slice(0, 4).map(toHtml).join('')}`).join('') || emptyRow();
+        <div class="group-head"><span>${name} <strong>${rows.length.toLocaleString('ko-KR')}</strong></span>${rows.length > 4 && key !== 'people' ? `<button type="button" class="link-btn" data-go-tab="${key}">모두 보기</button>` : ''}</div>
+        ${rows.slice(0, 4).map(toHtml).join('')}${key === 'people' && rows.length > 4 ? `<details class="more"><summary>${rows.length - 4}명 더 보기</summary>${rows.slice(4).map(toHtml).join('')}</details>` : ''}`).join('') || emptyRow();
       pill.textContent = `${groups.reduce((n, g) => n + g[2].length, 0).toLocaleString('ko-KR')}건`;
     } else if (tab === 'buildings') {
       const rows = sorted('building', findBuildings(state.catFilter));
@@ -873,6 +1073,7 @@ export function createExplorer(api) {
 
   // ---------- 오른쪽 창 ----------
   function openDrawer(name) {
+    const changed = (state.drawer || null) !== (name || null);
     state.drawer = name || null;
     document.querySelectorAll('.drawer').forEach((el) => el.classList.toggle('hidden', el.dataset.drawerName !== name));
     document.querySelectorAll('[data-drawer]').forEach((el) => {
@@ -882,7 +1083,9 @@ export function createExplorer(api) {
     $('panel-right').classList.toggle('collapsed', !name);
     document.body.classList.toggle('drawer-open', Boolean(name));
     if (name && window.innerWidth < 1000 && isListOpen()) closeList();
-    if (name) $('panel-right').scrollTop = 0;
+    // 다른 창으로 바꿔 열 때만 그 창을 맨 위로 올린다. 스크롤되는 것은 #panel-right 가 아니라 창(.drawer)이다.
+    // 상세 창 안에서 다른 것을 열 때는 visit 이 올리고, 돌아올 때는 restoreView 가 보던 곳을 되살린다
+    if (name && changed) { const d = document.querySelector(`.drawer[data-drawer-name="${name}"]`); if (d) d.scrollTop = 0; }
     api.onLayout();
   }
 
@@ -894,29 +1097,78 @@ export function createExplorer(api) {
     return `<div class="sub-head">${title} <strong>${rows.length}</strong></div>${rows.slice(0, first).map(toHtml).join('')}`
       + (rest.length ? `<details class="more"><summary>${rest.length}${unit} 더 보기</summary>${rest.map(toHtml).join('')}</details>` : '');
   }
+  // 인물 화면의 연보. 날짜와 그 사람이 한 일을 1줄로 놓고, 줄을 누르면 그 자리에서 근거(출처, 자료의 글에서 옮긴 대목, 자료 열기)가 펼쳐진다.
+  // 근거 원문과 출처를 표로 나란히 보는 넓은 화면은 chronology.html 이다
+  function lifeHtml(p, life) {
+    // 한 일에 자료가 여럿이면 줄의 문장은 가장 이른 날짜의 자료가 적은 것으로 고른다(뒤의 경과를 전한 자료의 문장이 줄의 문장이 되지 않게)
+    const srcDate = (x) => String(contentById.get(x.cid)?.date || '9');
+    const firstByEv = new Map();
+    // 여러 사람을 한 화면에 묶은 소개는 줄마다 누구의 일인지 이름을 앞에 적는다. 같은 일에 두 사람이 함께 나오면 사람마다 1줄이다
+    const many = new Set(life.map((x) => x.pid)).size > 1;
+    const rowKey = (x) => (many ? `${x.pid}|${x.ev}` : x.ev);
+    for (const x of life) if (!firstByEv.has(rowKey(x)) || srcDate(x).localeCompare(srcDate(firstByEv.get(rowKey(x)))) < 0) firstByEv.set(rowKey(x), x);
+    const whoOf = (x) => (many && entryById.get(x.pid) ? `${entryById.get(x.pid).name} — ` : '');
+    const rows = [...firstByEv.values()].filter((x) => evById[x.ev]).sort((a, b) => byEvDate(a.ev, b.ev));
+    if (!rows.length) return '';
+    const src = (ev) => (itemsByEvent.get(ev) || []).filter((x) => contentById.has(x.cid)).sort((a, b) => b.primary - a.primary).map((x) => {
+      const c = contentById.get(x.cid);
+      return `<div class="life-src"><div class="life-cite">${esc(c.source || contentTitle(c))}</div><blockquote>${esc(x.quote)}</blockquote><button type="button" class="link-btn" data-kind="content" data-id="${esc(c.id)}" title="${esc(contentTitle(c))}">${esc(((t) => (t.length > 44 ? `${t.slice(0, 43)}…` : t))(contentTitle(c)))}</button><span class="life-src-meta">${esc([CATEGORY_KO[c.category], c.date].filter(Boolean).join(' · '))}</span></div>`;
+    }).join('');
+    return `<div class="sub-head">연보 <strong>${rows.length}</strong></div>
+      <a class="btn-secondary detail-link" href="./chronology.html?p=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">넓은 표로 보기 — 근거 원문과 출처</a>
+      <p class="person-note">줄을 누르면 근거가 펼쳐진다.</p>
+      <div class="life">${rows.map((x) => `<details class="life-row"><summary><span class="ev-date">${esc(dateKo(evDate(x.ev)))}</span><span>${esc(whoOf(x) + x.did)}</span></summary><p class="life-what">${esc(evById[x.ev].w)}</p>${src(x.ev)}</details>`).join('')}</div>`;
+  }
+  // 시대마다 모형이 따로 있는 같은 건물(의과대학 본관 1926·1946·지금)은 어느 것을 눌러도 같은 자료를 보인다
+  const sameBuilding = (bid) => (dict.sameBuildings || []).find((g) => g.includes(bid)) || [bid];
+  const pickAll = (map, ids) => [...new Set(ids.flatMap((id) => map.get(id) || []))];
   function relatedHtml(bid) {
-    const all = contentsByBuilding.get(bid) || [];
-    const inscs = inscriptionsByBuilding.get(bid) || [];
-    const photos = api.presets().filter((p) => (p.landmarks || []).some((l) => l.id === bid));
+    const same = sameBuilding(bid);
+    const all = pickAll(contentsByBuilding, same);
+    const inscs = pickAll(inscriptionsByBuilding, same);
+    const photos = api.presets().filter((p) => (dict.photoBuildings?.[p.id] || []).some((b) => same.includes(b)));
+    const reps = reports.filter((r) => (r.buildings || []).some((b) => same.includes(b)));
+    const digs = (api.excavationZones || []).filter((z) => (dict.zoneBuildings?.[z.id] || []).some((b) => same.includes(b)));
     const here = all.filter((c) => c.precision === 'building_exact');
     const around = all.filter((c) => c.precision !== 'building_exact');
     const nowFirst = (a, b) => Number(b.eras.includes(state.era)) - Number(a.eras.includes(state.era));
     return block('이 건물의 이야기·기록', [...here].sort(nowFirst), contentRow, 3, '건')
       + block('이 건물의 실물 표기·인장', [...inscs].sort(nowFirst), inscriptionRow, 2, '건')
       + block('이 건물이 나온 옛 사진', photos, photoRow, 2, '장')
-      + block('둘레 구역의 이야기·기록', [...around].sort(nowFirst), contentRow, 2, '건');
+      + block('둘레 구역의 이야기·기록', [...around].sort(nowFirst), contentRow, 2, '건')
+      + block('이 건물이 나오는 주제 연구 보고서', reps, reportRow, 2, '편')
+      + block('이 건물 터를 조사한 발굴', digs, zoneRow, 2, '곳')
+      + entriesHtml([...new Set(same.flatMap((id) => itemNames('building', id)))], '이 건물');
+  }
+  // 발굴 구역에 이어진 이름과, 그 구역에 드는 건물
+  function zoneRelatedHtml(zid) {
+    const rows = (dict.zoneBuildings?.[zid] || []).map(api.buildingById).filter(Boolean);
+    // 시대마다 모형이 따로 있는 같은 건물은 이름이 같다. 단추에 그 모형의 시대를 붙여 가른다
+    const count = new Map();
+    for (const b of rows) count.set(shortName(b), (count.get(shortName(b)) || 0) + 1);
+    const chip = (b) => (count.get(shortName(b)) > 1
+      ? `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(b.name !== shortName(b) ? b.name : `${shortName(b)} · ${eraText(b.eras)}`)}</button>`
+      : buildingChip(b));
+    return (rows.length ? `<div class="sub-head">이 구역에 드는 건물 <strong>${rows.length}</strong></div>${foldChips(rows.map(chip), 8)}` : '')
+      + entriesHtml(itemNames('zone', zid), '이 조사');
   }
 
+  // 이름 뒤에 붙는 조사. 한글로 끝나면 받침에 따라, 숫자·로마자·한자로 끝나면 「을(를)」을 피하려고 「을」 대신 풀어 쓴다
+  const eul = (w) => { const ch = String(w).trim().slice(-1).charCodeAt(0); return ch >= 0xac00 && ch <= 0xd7a3 ? ((ch - 0xac00) % 28 ? '을' : '를') : '을'; };
   let backToBuilding = null;
   const shortName = (b) => b.name.split(' (')[0];
+  // 주소가 그 자료의 쪽이 아니라 누리집 첫 화면이면 「원문 열기」라고 적지 않는다
+  const isSiteTop = (url) => { try { const u = new URL(url); return u.pathname.replace(/\/+$/, '') === '' && !u.search && !u.hash; } catch (_) { return false; } };
   const linkHtml = (url, label = '원문 열기') => (/^https?:\/\//.test(url || '')
-    ? `<a class="btn-secondary detail-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '');
+    ? `<a class="btn-secondary detail-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label === '원문 열기' && isSiteTop(url) ? '소장처 누리집 열기 (이 자료의 쪽은 아님)' : label)}</a>` : '');
+  // 글 속에 적힌 다른 표기의 항목 번호를 그 표기로 가는 단추로 바꾼다. 문장이 끊기지 않게 번호만 적고, 제목은 마우스를 올리면 보인다
+  const inscRefs = (html) => String(html || '').replace(/DH-(?:VIS|TXT)-\d{3}/g, (id) => { const r = inscriptionById.get(id); return r ? `<button type="button" class="link-btn" data-kind="inscription" data-id="${id}" title="${esc(r.title)} — 이 표기를 엽니다">${id}</button>` : id; });
   // 원본 파일은 구글 드라이브에 있고 링크는 data/download_links.json 의 contents 칸에 있다(scripts/content_originals.py)
   const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)}MB` : `${Math.max(1, Math.round(n / 1024))}KB`);
   function originalsHtml(id) {
     const files = (api.originals?.[id] || []).filter((f) => /^https:\/\/drive\.google\.com\//.test(f.url || ''));
     if (!files.length) return '';
-    return `<div class="sub-head">원본 받기 <strong>${files.length}</strong></div><ul class="original-files">${files.map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name.split('/').pop())}</a> <span>${sizeText(f.bytes)}</span></li>`).join('')}</ul>`;
+    return `<div class="sub-head">원본 받기 <strong>${files.length}</strong></div><ul class="original-files">${files.map((f, i) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(`원본 파일${files.length > 1 ? ` ${i + 1}` : ''} (${(f.name.split('.').pop() || '').toUpperCase()})`)}</a> <span>${sizeText(f.bytes)}</span></li>`).join('')}</ul>`;
   }
   const folded = (title, html, cls = '') => (html ? `<details class="more${cls ? ` ${cls}` : ''}"><summary>${title}</summary>${html}</details>` : '');
   const para = (text) => (text ? `<p class="detail-text">${esc(text)}</p>` : '');
@@ -951,7 +1203,9 @@ export function createExplorer(api) {
     return folded('일본 국립국회도서관(NDL) 검색·열람 안내', body, 'ndl-guide');
   }
 
-  const buildingChips = (rows) => `<div class="chip-row">${rows.map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</div>`;
+  const buildingChip = (b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`;
+  const buildingChips = (rows) => `<div class="chip-row">${rows.map(buildingChip).join('')}</div>`;
+  const foldChips = (list, n) => `<div class="chip-row">${list.slice(0, n).join('')}</div>${list.length > n ? `<details class="more"><summary>${list.length - n}개 더 보기</summary><div class="chip-row">${list.slice(n).join('')}</div></details>` : ''}`;
   const reportBanner = (r, tag) => `<button type="button" class="rpt-link-banner" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-link-tag">${tag}</span><strong>${esc(r.shortTitle)}</strong><span class="rpt-link-meta">자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 모르는 것 ${r.unverifiedCount}가지` : ''}</span></button>`;
 
   function onlineAccessNoteHtml(c) {
@@ -1008,22 +1262,108 @@ export function createExplorer(api) {
   function personThings(p) {
     const refs = personRefs(p, api.people.links);
     const items = refs.contents.map((id) => contentById.get(id)).filter(Boolean);
+    // 관계도가 근거로 든 자료 뒤에, 이름이 나오는 나머지 자료를 해 차례로 놓는다
+    const named = [...new Set((entriesByLink.get(`people:${p.id}`) || []).flatMap((id) => contentsByEntry.get(id) || []))]
+      .filter((id) => !refs.contents.includes(id)).map((id) => contentById.get(id)).filter(Boolean).sort((a, b) => yearOf(a) - yearOf(b));
     return {
       items,
+      named,
       card: contentById.get(p.card) || null,
-      reports: refs.reports.map((id) => reportById.get(id)).filter(Boolean),
+      reports: personReports(p, dict, reports, refs),
       buildings: [...new Set(items.flatMap((c) => c.buildings))].map(api.buildingById).filter(Boolean),
     };
   }
   function personHtml(p) {
-    const { items, card, reports: reps, buildings } = personThings(p);
+    const { items, named, card, reports: reps, buildings } = personThings(p);
+    const shots = personShots(p, dict, contentById);
     const zoneOnly = items.some((c) => c.buildings.length && c.precision !== 'building_exact');
+    // 이 사람이 한 일을 날짜순으로 놓는다. 일 표에 적힌 자료는 그 줄의 단추로 가고, 아래 목록에는 나머지만 남긴다
+    const life = (entriesByLink.get(`people:${p.id}`) || []).flatMap((id) => eventsByPerson.get(id) || []);
+    const inLife = new Set(life.map((x) => x.cid));
     return `${personHeadHtml(p)}
       <a class="btn-secondary detail-link" href="./people.html?p=${encodeURIComponent(p.id)}">인물 관계도에서 약력과 이어진 사람 보기</a>
       ${buildings.length ? `<div class="sub-head">이어진 건물 <strong>${buildings.length}</strong></div>${buildingChips(buildings)}${zoneOnly ? '<p class="person-note">이 사람이 나오는 자료에 이어진 건물이다. 구역까지만 확인된 자료에는 그 구역의 건물을 이었다.</p>' : ''}` : ''}
-      ${reps.length ? `<div class="sub-head">이 사람이 나오는 주제 연구 보고서 <strong>${reps.length}</strong></div>${reps.map((r) => reportBanner(r, '보고서 읽기')).join('')}` : ''}
-      ${block('이 사람이 나오는 이야기·기록', items.filter((c) => c !== card), contentRow, 3, '건')}
-      ${card ? sourceHtml(card) : ''}`;
+      ${block('이 사람이 나오는 주제 연구 보고서', reps, (r) => reportBanner(r, '보고서 읽기'), 4, '편')}
+      ${shots.length ? `<div class="sub-head">이 사람이 찍힌 사진 <strong>${shots.length}</strong></div>${personShotsHtml(shots, (cid) => ['button', `type="button" data-kind="content" data-id="${esc(cid)}"`])}` : ''}
+      ${lifeHtml(p, life)}
+      ${block(life.length ? '약력의 근거로 든 그 밖의 이야기·기록' : '이 사람이 나오는 이야기·기록', [...items, ...named].filter((c) => c !== card && !inLife.has(c.id)), contentRow, 3, '건')}
+      ${block('관련 실물 표기·인장', card ? inscriptionsByContent.get(card.id) || [] : [], inscriptionRow, 2, '건')}
+      ${card ? namesHtml(card, null, p) : entriesHtml(itemNames('person', p.id), '이 글', { self: p })}
+      ${card ? pairsHtml(`content:${card.id}`) + sameDayBookHtml(card) + sourceHtml(card) : ''}`;
+  }
+
+  // 자료에서 다른 자료로 바로 가는 목록. 기준은 기준문서/자료연결_기준.md 에 있다.
+  // 같은 사건 → 제목에 나온 사람 → (사건이 없으면) 같은 주제 → (모두 없으면) 같은 건물의 같은 분야. 날짜가 가까운 것부터 보인다
+  function sameSubjectHtml(c) {
+    const near = (ids) => [...new Set(ids)].filter((x) => x !== c.id).map((x) => contentById.get(x)).filter(Boolean)
+      .sort((a, b) => Math.abs(yearOf(a) - yearOf(c)) - Math.abs(yearOf(b) - yearOf(c)));
+    const mine = dict.contents[c.id] || { r: [], f: [] };
+    const entries = mine.r.map((id) => entryById.get(id)).filter(Boolean);
+    const events = entries.filter((e) => e.kind === '사건');
+    // 제목에 이름이 있는 사람만 잇는다. 본문에 이름만 스친 사람까지 이으면 상관없는 자료가 나온다
+    const inTitle = (n) => n.length > 1 && c.title.includes(n);
+    const persons = entries.filter((e) => e.kind === '인물' && [...e.names, ...e.names.filter((n) => n.includes(' ')).map((n) => n.split(' ')[0])].some(inTitle));
+    const rare = (list) => list.filter((e) => (contentsByEntry.get(e.id) || []).length > 1).sort((a, b) => contentsByEntry.get(a.id).length - contentsByEntry.get(b.id).length).slice(0, 2);
+    const hasCard = (e) => e.links.some((l) => l.startsWith('people:'));
+    const subjects = events.length
+      ? [...events, ...persons.filter((e) => !hasCard(e))]
+      : [...persons.slice(0, 2), ...(mine.t || []).slice(0, 2).map((id) => entryById.get(id)).filter(Boolean)];
+    // 제목과 요약에 이을 이름이 없으면 글에 나오는 사람과 이름 가운데 다룬 자료가 적은 것으로 잇는다
+    if (!subjects.some((e) => (contentsByEntry.get(e.id) || []).length > 1)) subjects.push(...rare([...entries, ...(mine.m || []).map((id) => entryById.get(id)).filter(Boolean)]));
+    const html = subjects.map((e) => block(e.kind === '인물' ? `${e.name}의 다른 자료` : `「${e.name}」${eul(e.name)} 다룬 다른 자료`, near(contentsByEntry.get(e.id) || []), contentRow, 3, '건')).join('');
+    if (html || !c.buildings.length) return html;
+    const place = api.buildingById(c.buildings[0]);
+    return place ? block(`${esc(shortName(place))}의 다른 자료`, near((contentsByBuilding.get(place.id) || []).filter((x) => fieldsOf(x)[0] === fieldsOf(c)[0]).map((x) => x.id)), contentRow, 3, '건') : '';
+  }
+
+  // 글에 나오는 사람·사건·기관·장소·용어. 누르면 그 이름에 이어진 자료가 모두 나온다. 인물 소개가 있는 사람은 그 사람의 화면으로 간다
+  const cardOf = (e) => personById.get((e.links.find((l) => l.startsWith('people:')) || '').slice(7));
+  function entriesHtml(ids, what, { cards: more = [], self = null, peopleOnly = false } = {}) {
+    const all = [...new Set(ids)].map((id) => entryById.get(id)).filter(Boolean);
+    const cards = [...new Map([...more, ...all.map(cardOf).filter(Boolean)].map((p) => [p.id, p])).values()].filter((p) => p !== self);
+    const linked = all.filter((e) => !cardOf(e) && (countByEntry.get(e.id) || 0) > 1).sort((a, b) => countByEntry.get(a.id) - countByEntry.get(b.id));
+    const chip = (e) => `<button type="button" class="chip-btn" data-entry="${esc(e.id)}" title="${esc(e.desc || e.kind)}. 이 이름에 이어진 자료를 모두 봅니다">${esc(e.name)} <strong>자료 ${countByEntry.get(e.id)}건</strong></button>`;
+    const people = [...cards.map((p) => `<button type="button" class="chip-btn" data-kind="person" data-id="${esc(p.id)}">${esc(p.name)}</button>`), ...linked.filter((e) => e.kind === '인물').map(chip)];
+    const others = linked.filter((e) => e.kind !== '인물').map(chip);
+    return (people.length ? `<div class="sub-head">${what}에 나오는 ${self ? '다른 ' : ''}사람</div>${foldChips(people, 12)}` : '')
+      + (others.length && !peopleOnly ? `<div class="sub-head">${what}에 이어진 사건·기관·장소·주제</div>${foldChips(others, 12)}` : '');
+  }
+  function namesHtml(c, inReport, self = null) {
+    const mine = dict.contents[c.id] || { r: [] };
+    const ids = [...mine.r, ...(mine.t || []), ...(mine.m || []), ...(self ? itemNames('person', self.id) : []), ...(c.presetId ? itemNames('photo', c.presetId) : [])];
+    // 「이 자료에 나오는 사람」에는 이 자료의 일 표에 적힌 사람만 보인다. 인물 소개가 이 자료를 근거로 들었다는 것만으로 나오는 사람으로 세지 않는다
+    const named = new Set(ids.flatMap((i) => entryById.get(i)?.links || []));
+    return entriesHtml(ids, self ? '이 글' : '이 자료', { cards: (peopleByContent.get(c.id) || []).filter((p) => p.card === c.id || named.has(`people:${p.id}`)), self, peopleOnly: Boolean(inReport) });
+  }
+
+  // 같은 사진·도면·책을 다룬 다른 종류의 자료(contents/item_links.json)
+  const pairsOf = new Map();
+  for (const [a, b, why] of dict.pairs || []) for (const [x, y] of [[a, b], [b, a]]) pairsOf.set(x, [...(pairsOf.get(x) || []), [y, why]]);
+  function pairsHtml(key) {
+    const title = { content: (id) => contentById.get(id) && contentTitle(contentById.get(id)), inscription: (id) => inscriptionById.get(id)?.title, photo: (id) => api.presets().find((p) => p.id === id)?.title };
+    const rows = (pairsOf.get(key) || []).map(([k, why]) => { const [kind, id] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)]; return { kind, id, why, name: title[kind]?.(id) }; }).filter((x) => x.name);
+    return block('같은 사진·도면·책의 자료', rows, (x) => row(x.kind, x.id, x.name, x.why), 4, '건');
+  }
+  // 날짜가 같은 자료와, 같은 책에서 옮긴 자료
+  const dayOf = new Map((dict.days || []).flatMap(([d, ids]) => ids.map((id) => [id, [d, ids]])));
+  function sameDayBookHtml(c) {
+    const others = (ids) => ids.filter((id) => id !== c.id).map((id) => contentById.get(id)).filter(Boolean);
+    const day = dayOf.get(c.id);
+    return (day ? block(`${esc(day[0].replace(/-0?/g, '.'))} 같은 날의 다른 자료`, others(day[1]), contentRow, 3, '건') : '')
+      + (dict.books || []).filter(([, ids]) => ids.includes(c.id)).map(([name, ids]) => block(`『${esc(name)}』에서 옮긴 다른 자료`, others(ids), contentRow, 3, '건')).join('');
+  }
+
+  // 이 보고서의 자료가 다루는 사람·사건을 주제로 한 다른 보고서와, 근거 자료를 함께 쓰는 보고서
+  function nextReports(r) {
+    const score = new Map();
+    const add = (id, n) => { if (id !== r.id && reportById.has(id)) score.set(id, (score.get(id) || 0) + n); };
+    for (const cid of new Set([...(r.itemIds || []), ...(r.relatedIds || [])])) {
+      for (const x of reportsByContent.get(cid) || []) add(x.id, 2);
+      for (const eid of dict.contents[cid]?.r || []) { const e = entryById.get(eid); if (e) reportsOfEntry(e).forEach((id) => add(id, 1)); }
+    }
+    // 본문에 나오는 사람·사건을 주제로 한 보고서
+    for (const eid of itemNames('report', r.id)) { const e = entryById.get(eid); if (e && (e.kind === '인물' || e.kind === '사건')) reportsOfEntry(e).forEach((id) => add(id, 3)); }
+    return [...score].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => reportById.get(id));
   }
 
   // inReport 는 보고서 안에 펼칠 때 그 보고서의 id. 이미 읽고 있거나 돌아갈 단추가 있는 보고서는 아래 목록에서 뺀다.
@@ -1033,17 +1373,16 @@ export function createExplorer(api) {
     const relReports = (reportsByContent.get(c.id) || []).filter((r) => r.id !== (inReport || lastReportStep()?.id));
     const relInscs = inscriptionsByContent.get(c.id) || [];
     const imgs = (c.images || []).map((u) => `<button type="button" class="detail-img" data-zoom="${esc(u)}" title="크게 보기"><img src="${esc(u)}" alt="${esc(c.title)}" /></button>`).join('');
-    const named = peopleByContent.get(c.id) || [];
     return `${from ? `<button type="button" class="link-btn" data-kind="building" data-id="${esc(from.id)}">← ${esc(shortName(from))}</button>` : ''}
       <div class="insp-title">${esc(c.title)}</div>
       ${c.original ? `<div class="detail-original">${esc(c.original)}</div>` : ''}
       <div class="detail-date">${esc(c.date)}${c.onlineAccess ? ` · ${esc(ONLINE_ACCESS_SHORT[c.onlineAccess])} · ${esc(c.institution)}` : ''}</div>
-      ${named.length ? `<div class="sub-head">이 자료에 나오는 사람</div><div class="chip-row">${named.map((p) => `<button type="button" class="chip-btn" data-kind="person" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>` : ''}
       ${relReports.map((r) => reportBanner(r, `이 자료가 나오는 ${inReport ? '다른 ' : ''}보고서 읽기`)).join('')}
       ${c.reality === 'fiction' ? '<div class="fiction-note">소설·영화의 허구다.</div>' : ''}
       ${onlineAccessNoteHtml(c)}
       ${imgs}
       ${para(c.summary)}
+      ${namesHtml(c, inReport)}
       ${fieldsOf(c).length && !inReport ? `<div class="sub-head">분야</div><div class="chip-row">${fieldsOf(c).map((n) => `<button type="button" class="chip-btn" data-field="${n}" title="이 분야의 자료를 모두 봅니다">${esc(dict.fields[n])}</button>`).join('')}</div>` : ''}
       ${linked.length
     ? `<div class="sub-head">이어진 건물</div>${buildingChips(linked)}`
@@ -1051,13 +1390,15 @@ export function createExplorer(api) {
       ${relInscs.length
     ? `<div class="sub-head">관련 실물 표기·인장</div><div class="chip-row">${relInscs.map((x) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(x.id)}">${esc(x.id)} · ${esc(x.inscription.slice(0, 22))}${x.inscription.length > 22 ? '…' : ''}</button>`).join('')}</div>`
     : ''}
+      ${inReport ? '' : pairsHtml(`content:${c.id}`) + sameSubjectHtml(c) + sameDayBookHtml(c)}
       ${sourceHtml(c)}`;
   }
 
   function inscriptionHtml(x) {
     const linked = (x.buildings || []).map(api.buildingById).filter(Boolean);
     const from = backToBuilding ? api.buildingById(backToBuilding) : null;
-    const relItems = (x.relatedIds || []).map((rid) => inscriptionById.get(rid)).filter(Boolean);
+    // 이 표기가 가리키는 표기와, 이 표기를 가리키는 표기
+    const relItems = [...new Set([...(x.relatedIds || []), ...inscriptions.filter((r) => (r.relatedIds || []).includes(x.id)).map((r) => r.id)])].map((rid) => inscriptionById.get(rid)).filter(Boolean);
     const linkedContent = x.contentId ? contentById.get(x.contentId) : null;
     const typeLabel = x.kind === 'visual'
       ? [INSC_MEDIA_KO[x.mediaType] || x.mediaType, x.scriptStyle].filter(Boolean).join(' · ')
@@ -1088,17 +1429,19 @@ export function createExplorer(api) {
         <div class="insc-quote-text">${esc(x.inscription)}</div>
       </div>
       ${imagesHtml}
-      ${para(x.story)}
+      ${inscRefs(para(x.story))}
       ${linked.length
     ? `<div class="sub-head">이어진 건물</div><div class="chip-row">${linked.map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</div>`
     : ''}
-      ${linkedContent
+      ${linkedContent && !(pairsOf.get(`inscription:${x.id}`) || []).some(([k]) => k === `content:${linkedContent.id}`)
     ? `<div class="sub-head">연계 이야기·기록</div><button type="button" class="chip-btn" data-kind="content" data-id="${esc(linkedContent.id)}">${esc(contentTitle(linkedContent))}</button>`
     : ''}
       ${relItems.length
-    ? `<div class="sub-head">비교·관련 표기</div><div class="chip-row">${relItems.map((r) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(r.id)}">${esc(r.id)} · ${esc(r.date)}</button>`).join('')}</div>`
+    ? `<div class="sub-head">비교·관련 표기</div><div class="chip-row">${relItems.map((r) => `<button type="button" class="chip-btn" data-kind="inscription" data-id="${esc(r.id)}" title="${esc(r.title)}">${esc(r.title.length > 44 ? `${r.title.slice(0, 43)}…` : r.title)}${r.date ? ` · ${esc(r.date)}` : ''}</button>`).join('')}</div>`
     : ''}
-      ${x.kind === 'visual' ? folded('글자가 적힌 모습', para(x.readingNote)) : folded('원문 발췌', para(x.excerpt))}
+      ${pairsHtml(`inscription:${x.id}`)}
+      ${entriesHtml(itemNames('inscription', x.id), '이 표기')}
+      ${x.kind === 'visual' ? folded('글자가 적힌 모습', inscRefs(para(x.readingNote))) : folded('원문 발췌', para(x.excerpt))}
       ${folded('출처와 이용 조건', `<dl class="exc-insp-kv">${facts}</dl>`)}
       ${linkHtml(x.url)}`;
   }
@@ -1138,11 +1481,9 @@ export function createExplorer(api) {
     const when = { eras: both.length ? both : cited, date: years.map(([from]) => Math.floor(from)).join(' ') };
     api.leavePhoto();
     const era = contentEraFor(when, state.era, (_p, e) => buildings.some((b) => b.eras.includes(e)), api.eraOfYear);
-    if (era !== null && era !== state.era) {
-      api.setEra(era);
-      const sub = contentSubYear(when, era);
-      if (sub && sub !== state.subYear) api.setSubYear(sub);
-    }
+    if (era !== null && era !== state.era) api.setEra(era);
+    const sub = contentSubYear(when, state.era);
+    if (sub && sub !== state.subYear) api.setSubYear(sub);
     api.focusContent({ personId: p.id, buildings: buildings.map((b) => b.id) });
     visit('person', p.id);
     $('insp-title-heading').textContent = CATEGORY_KO.real_figure;
@@ -1180,6 +1521,10 @@ export function createExplorer(api) {
       <div class="detail-date">${esc(api.presetYearFull(p))}</div>
       ${para(m?.summary)}
       ${para((p.visibleLandmarks || []).length ? `보이는 것: ${p.visibleLandmarks.join(' · ')}` : '')}
+      ${((list) => (list.length ? `<div class="sub-head">이어진 건물</div>${buildingChips(list)}` : ''))((dict.photoBuildings?.[p.id] || []).map(api.buildingById).filter(Boolean))}
+      ${m ? namesHtml(m) : entriesHtml(itemNames('photo', p.id), '이 사진')}
+      ${pairsHtml(`photo:${p.id}`)}
+      ${m ? sameSubjectHtml(m) + sameDayBookHtml(m) : ''}
       ${m ? originalsHtml(m.id) : ''}
       ${linkHtml(m?.url)}`;
   }
@@ -1227,7 +1572,11 @@ export function createExplorer(api) {
 
   // 보고서에서 다른 화면으로 나갈 때 읽던 곳을 적어 둔다
   function leaveReport() {
-    visit('report', activeReportId, { tab: reportTab, scroll: $('rpt-scroll').scrollTop, source: sourceId });
+    // 다른 보고서로 넘어가면 이 창이 새 보고서로 다시 그려지므로, 떠나는 지금 펼쳐 둔 줄과 보던 시대를 함께 적는다
+    const open = [...$('report-reader').querySelectorAll('details')].map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0);
+    visit('report', activeReportId, { tab: reportTab, scroll: $('rpt-scroll').scrollTop, source: sourceId, open, era: state.era, subYear: state.subYear });
+    // 이 보고서를 떠날 때의 브라우저 기록 깊이. 「보고서로 돌아가기」가 그 뒤에 쌓인 칸을 되돌리는 데 쓴다
+    const left = lastReportStep(); if (left) left.depth = histDepth();
     hideReport();
   }
   function hideReport() {
@@ -1237,12 +1586,7 @@ export function createExplorer(api) {
   }
   // 닫으면 보고서를 열기 전에 보던 화면이 나온다
   function closeReport() {
-    hideReport();
-    const wasTrail = trail[trail.length - 1]?.kind === 'report';
-    while (trail[trail.length - 1]?.kind === 'report') trail.pop();
-    if (wasTrail && trail.length) reopen(trail[trail.length - 1]);
-    syncBack();
-    render();
+    goBack(trail.findLast((x) => x.kind !== 'report') || null);
   }
 
   function openReport(id, tabName = 'body', view = null) {
@@ -1258,7 +1602,7 @@ export function createExplorer(api) {
       <span class="rpt-stat">근거 자료 <strong>${r.itemCount}건</strong></span>
       <span class="rpt-stat">도판 <strong>${r.plateCount}장</strong></span>
       <span class="rpt-stat">아직 모르는 것 <strong>${r.unverifiedCount}가지</strong></span>
-      ${bldgs.length ? `<span class="rpt-bldg-chips">${bldgs.slice(0, 5).map((b) => `<button type="button" class="chip-btn" data-kind="building" data-id="${esc(b.id)}">${esc(shortName(b))}</button>`).join('')}</span>` : ''}
+      ${bldgs.length ? `<div class="rpt-bldg-chips">${foldChips(bldgs.map(buildingChip), 5)}</div>` : ''}
     `;
     $('tab-rpt-items').textContent = `근거 자료 (${r.itemCount})`;
     $('tab-rpt-plates').textContent = `도판 모아보기 (${r.plateCount})`;
@@ -1266,7 +1610,7 @@ export function createExplorer(api) {
     $('tab-rpt-unverified').textContent = `아직 모르는 것 (${r.unverifiedCount})`;
     $('tab-rpt-unverified').classList.toggle('hidden', r.unverifiedCount === 0);
 
-    $('rpt-pane-body').innerHTML = `<div class="rpt-lead">${esc(r.summary)}</div>${r.bodyHtml}`;
+    $('rpt-pane-body').innerHTML = `<div class="rpt-lead">${esc(r.summary)}</div>${r.bodyHtml}${((next) => (next.length ? `<h2>이어지는 보고서</h2><div class="rpt-next">${next.map((x) => reportBanner(x, '보고서 읽기')).join('')}</div>` : ''))(nextReports(r))}<div class="rpt-names">${entriesHtml(itemNames('report', r.id), '이 보고서')}</div>`;
 
     const items = (r.itemIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
     const related = (r.relatedIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
@@ -1310,7 +1654,8 @@ export function createExplorer(api) {
     $('report-reader').classList.remove('hidden');
     if (view?.source) openSource(view.source);
     else closeSource();
-    if (view?.scroll) $('rpt-scroll').scrollTop = view.scroll;
+    // 창이 감춰진 동안에는 스크롤 값이 먹지 않는다. 보이게 한 뒤에 맨 위(돌아올 때는 읽던 곳)로 맞춘다
+    $('rpt-scroll').scrollTop = view?.scroll || 0;
     render();
     touchAddress();
   }
@@ -1333,8 +1678,12 @@ export function createExplorer(api) {
     }
     const fieldBtn = e.target.closest('[data-field]');
     if (fieldBtn) { setField(fieldBtn.dataset.field); return; }
+    const entryBtn = e.target.closest('[data-entry]');
+    if (entryBtn) { setEntry(entryBtn.dataset.entry); return; }
     const nameBtn = e.target.closest('[data-name-query]');
-    if (nameBtn) { $('inp-bldg-search').value = nameBtn.dataset.nameQuery; state.searchQuery = nameBtn.dataset.nameQuery; exactOnly = false; render(); return; }
+    if (nameBtn) { $('inp-bldg-search').value = nameBtn.dataset.nameQuery; state.searchQuery = nameBtn.dataset.nameQuery; exactOnly = false; entryOnly = null; render(); return; }
+    if (e.target.closest('[data-return-report]')) { returnToReport(); return; }
+    if (e.target.closest('[data-name-loose]')) { entryOnly = null; render(); return; }
     if (e.target.closest('[data-name-exact]')) { exactOnly = !exactOnly; render(); return; }
     const go = e.target.closest('[data-go-tab]');
     if (go) {
@@ -1404,6 +1753,7 @@ export function createExplorer(api) {
     inp.addEventListener('input', () => {
       state.searchQuery = inp.value;
       exactOnly = false;
+      entryOnly = null;
       // 낱말을 넣으면 모든 시대에서 찾고, 지우면 지금 시대 목록으로 돌아간다. 사용자가 고른 범위는 바꾸지 않는다.
       if (!scopeChosen) state.searchScope = hasQuery() ? 'all' : 'era';
       if (hasQuery() && !isListOpen()) openList('all');
@@ -1478,9 +1828,13 @@ export function createExplorer(api) {
     $('page-version').addEventListener('click', () => openDrawer('help'));
     renderMapUsage();
     $('btn-detail-back').addEventListener('click', back);
+    // 무엇을 누르든 화면이 바뀌기 전에 보던 곳을 적어 둔다(snap)
+    document.addEventListener('click', snap, true);
+    document.addEventListener('pointerdown', snap, true);
     // 사진을 닫으면 사진을 열기 전에 보던 건물·이야기로 돌아간다
     $('btn-pcb-close').addEventListener('click', () => { if (trail[trail.length - 1]?.kind === 'photo') back(); });
     $('inspector-body').addEventListener('click', onPick);
+    $('preset-content')?.addEventListener('click', onPick);
     document.querySelectorAll('[data-drawer]').forEach((b) => {
       b.addEventListener('click', () => openDrawer(state.drawer === b.dataset.drawer ? null : b.dataset.drawer));
     });
@@ -1520,7 +1874,7 @@ export function createExplorer(api) {
   }
 
   return {
-    wire, render, renderSummary, renderMapUsage, applyAddress, addressFor, visit, back, home, onTab, openList, closeList, openDrawer, openContent, openPerson, openInscription, openReport, closeReport, openPhoto, relatedHtml, presetContentHtml,
-    findContents, findReports, findInscriptions, findBuildings, findPhotos, findZones,
+    wire, render, renderSummary, renderMapUsage, applyAddress, addressFor, visit, back, home, onTab, openList, closeList, openDrawer, openContent, openPerson, openInscription, openReport, closeReport, openPhoto, relatedHtml, zoneRelatedHtml, presetContentHtml,
+    findContents, findReports, findPeople, findInscriptions, findBuildings, findPhotos, findZones,
   };
 }

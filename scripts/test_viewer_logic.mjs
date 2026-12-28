@@ -1584,11 +1584,16 @@ async function testContentsSearchAndLinks() {
   assert.equal(foldText('大韓醫院本舘配置啚'), foldText('大韓醫院本館配置圖'));
   // 이름 사전과 분야(scripts/build_search_names.py)
   const dict = JSON.parse(fs.readFileSync(path.join(DATA, 'search_names.json'), 'utf8'));
+  const nameUse = new Map();
+  for (const v of Object.values(dict.contents)) for (const k of ['r', 't', 'm']) for (const e of v[k] || []) nameUse.set(e, (nameUse.get(e) || 0) + 1);
   assert.equal(dict.fields.length, 14, '분야는 14개다(2026-12-27 확정)');
   assert.deepEqual(dict.fieldGroups.flatMap((g) => g.fields).sort((x, y) => x - y), dict.fields.map((_, n) => n), '분야마다 묶음이 1개여야 한다');
   const nameIds = new Set(dict.names.map((e) => e.id));
   for (const c of doc.items) {
     const d = dict.contents[c.id];
+    // 자료마다 읽고 일 표에 적혀 있어야 한다. 일이 있으면 일 번호와 근거 문장이, 없으면 까닭이 있다(기준문서/자료연결_기준.md 4절)
+    const ev = dict.itemEvents?.[c.id];
+    assert.ok(ev && (ev.v ? ev.v.length && ev.v.every(([id, , quote]) => dict.events[id] && quote.length >= 8) : (ev.n || '').length >= 8), `${c.id}: 일 표에 없다. contents/item_events.json 에 적고 scripts/build_search_names.py 를 돌린다`);
     assert.ok(d?.f.length >= 1 && d.f.length <= 3 && d.f.every((n) => dict.fields[n]), `${c.id}: 분야가 없다. 자료목록/콘텐츠_분야분류.csv 에 적고 scripts/build_search_names.py 를 돌린다`);
     assert.ok(d.r.every((r) => nameIds.has(r)), `${c.id}: 사전에 없는 번호`);
   }

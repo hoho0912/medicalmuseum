@@ -1,0 +1,365 @@
+{
+ "설명": "그림마다 찍힌 사람. 그 사람이라고 적은 글이 있는 것만 넣는다. 새 그림을 더하면 여기에도 적는다",
+ "images": [
+  {
+   "path": "assets/contents/AMS1909_1_names.jpg",
+   "item": "p4_ams_1909_group_photo",
+   "basis": "사진첩 여백에 적힌 이름을 순서대로 맞추었다",
+   "people": [
+    {
+     "id": "P023",
+     "name": "지석영",
+     "where": "앞줄 왼쪽에서 7번째"
+    },
+    {
+     "id": "P012",
+     "name": "구보 다케시",
+     "where": "앞줄 왼쪽에서 2번째"
+    },
+    {
+     "id": "P002",
+     "name": "기쿠치 쓰네사부로",
+     "where": "앞줄 한가운데(왼쪽에서 5번째)"
+    },
+    {
+     "id": "P011",
+     "name": "고타케 다케지",
+     "where": "앞줄 왼쪽에서 6번째"
+    },
+    {
+     "id": "P013",
+     "name": "모리야스 렌키치",
+     "where": "앞줄 왼쪽에서 8번째"
+    },
+    {
+     "id": "P025",
+     "name": "유세환",
+     "where": "가운데 줄 오른쪽에서 2번째"
+    },
+    {
+     "id": "P094",
+     "name": "이은즙",
+     "where": "가운데 줄 오른쪽에서 4번째"
+    },
+    {
+     "id": "P027",
+     "name": "이규선",
+     "where": "뒷줄 왼쪽에서 3번째"
+    },
+    {
+     "id": "P084",
+     "name": "가나이 도요시치",
+     "where": "뒷줄 왼쪽에서 5번째"
+    },
+    {
+     "id": "P085",
+     "name": "최국현",
+     "where": "뒷줄 왼쪽에서 6번째"
+    },
+    {
+     "id": "P082",
+     "name": "야노 가네코",
+     "where": "뒷줄 왼쪽에서 7번째"
+    },
+    {
+     "id": "P083",
+     "name": "다타미 고로",
+     "where": "뒷줄 왼쪽에서 8번째"
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/AMS1909_2_portraits.jpg",
+   "item": "p4_ams_1909_group_photo",
+   "basis": "사진첩 여백에 적힌 이름을 순서대로 맞추었다",
+   "people": [
+    {
+     "id": "P023",
+     "name": "지석영",
+     "where": "왼쪽"
+    },
+    {
+     "id": "P002",
+     "name": "기쿠치 쓰네사부로",
+     "where": "가운데"
+    },
+    {
+     "id": "P012",
+     "name": "구보 다케시",
+     "where": "오른쪽"
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/kr_media_hangeul_18933_1908_album_p4_grad.jpg",
+   "item": "kr_media_hangeul_18933_1908_album",
+   "basis": "사진첩 여백에 적힌 이름을 순서대로 맞추었다",
+   "people": [
+    {
+     "id": "P023",
+     "name": "지석영",
+     "where": "앞줄 왼쪽에서 7번째"
+    },
+    {
+     "id": "P012",
+     "name": "구보 다케시",
+     "where": "앞줄 왼쪽에서 2번째"
+    },
+    {
+     "id": "P002",
+     "name": "기쿠치 쓰네사부로",
+     "where": "앞줄 한가운데(왼쪽에서 5번째)"
+    },
+    {
+     "id": "P011",
+     "name": "고타케 다케지",
+     "where": "앞줄 왼쪽에서 6번째"
+    },
+    {
+     "id": "P013",
+     "name": "모리야스 렌키치",
+     "where": "앞줄 왼쪽에서 8번째"
+    },
+    {
+     "id": "P025",
+     "name": "유세환",
+     "where": "가운데 줄 오른쪽에서 2번째"
+    },
+    {
+     "id": "P094",
+     "name": "이은즙",
+     "where": "가운데 줄 오른쪽에서 4번째"
+    },
+    {
+     "id": "P027",
+     "name": "이규선",
+     "where": "뒷줄 왼쪽에서 3번째"
+    },
+    {
+     "id": "P084",
+     "name": "가나이 도요시치",
+     "where": "뒷줄 왼쪽에서 5번째"
+    },
+    {
+     "id": "P085",
+     "name": "최국현",
+     "where": "뒷줄 왼쪽에서 6번째"
+    },
+    {
+     "id": "P082",
+     "name": "야노 가네코",
+     "where": "뒷줄 왼쪽에서 7번째"
+    },
+    {
+     "id": "P083",
+     "name": "다타미 고로",
+     "where": "뒷줄 왼쪽에서 8번째"
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/YANO_1_album.jpg",
+   "item": "p4_yano_album",
+   "basis": "사진첩에 「矢野」라고 적혀 있다",
+   "people": [
+    {
+     "id": "P082",
+     "name": "야노 가네코",
+     "where": "파란 동그라미 안"
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/jp_media_illus_sato_gozo_keijo_medical_ads_1929.jpg",
+   "item": "jp_media_illus_sato_gozo_keijo_medical_ads_1929",
+   "basis": "사진 아래에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P006",
+     "name": "사토 고조",
+     "where": "왼쪽 면 오른쪽 위"
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/jp_media_artifact_ndl_portrait_sato_susumu.jpg",
+   "item": "jp_media_artifact_ndl_portrait_sato_susumu",
+   "basis": "사진 설명에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P001",
+     "name": "사토 스스무",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/jp_media_artifact_juntendo_sato_uniform_portrait.jpg",
+   "item": "jp_media_artifact_juntendo_sato_uniform_portrait",
+   "basis": "사진 설명에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P001",
+     "name": "사토 스스무",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/jp_media_plate_sato_susumu_bust_biography_1935.jpg",
+   "item": "jp_media_plate_sato_susumu_bust_biography_1935",
+   "basis": "사진 설명에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P001",
+     "name": "사토 스스무",
+     "where": "흉상"
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/jp_media_artifact_ndl_portrait_shiga_kiyoshi.jpg",
+   "item": "jp_media_artifact_ndl_portrait_shiga_kiyoshi",
+   "basis": "사진 설명에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P005",
+     "name": "시가 기요시",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/112_kn_19370508_kim_jongik_will.jpg",
+   "item": "p3_kn_19370508_kim_jongik_will",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P047",
+     "name": "김종익",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/113_ms_19370508_kim_jongik_daughter_1.jpg",
+   "item": "p3_ms_19370508_kim_jongik_daughter",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P047",
+     "name": "김종익",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/174_cs_19370508_kim_portrait.jpg",
+   "item": "p3_cs_19370508_kim_portrait",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P047",
+     "name": "김종익",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/146_sd_19241106_inner_story_6.jpg",
+   "item": "p3_sd_19241106_inner_story_6",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P077",
+     "name": "민정식",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/149_ms_19310602_min_dream_end.jpg",
+   "item": "p3_ms_19310602_min_dream_end",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P077",
+     "name": "민정식",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/159_ms_19410125_paik_opens.jpg",
+   "item": "p3_ms_19410125_paik_opens",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P038",
+     "name": "백인제",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/166_kn_19351206_takayama_president.jpg",
+   "item": "p3_kn_19351206_takayama_president",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P121",
+     "name": "다카야마 마사오",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/p4_ms_19291214_im_myeongjae.jpg",
+   "item": "p4_ms_19291214_im_myeongjae",
+   "basis": "그 사람을 다룬 기사에 실린 사진",
+   "people": [
+    {
+     "id": "P034",
+     "name": "임명재",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/p4_ms_19320814_yu_iljun.jpg",
+   "item": "p4_ms_19320814_yu_iljun",
+   "basis": "기사 끝에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P033",
+     "name": "유일준",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/p4_bystander_19070612_boger.jpg",
+   "item": "p4_bystander_19070612_boger",
+   "basis": "사진 아래에 이름이 적혀 있다",
+   "people": [
+    {
+     "id": "P050",
+     "name": "리처드 보저",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "path": "assets/contents/p4_ndl_19071114_tochigi_attaches.jpg",
+   "item": "p4_ndl_19071114_tochigi_attaches",
+   "basis": "이름이 적힌 다른 사진의 얼굴·군복과 견준 추정",
+   "people": [
+    {
+     "id": "P050",
+     "name": "리처드 보저",
+     "where": "가운데에서 조금 왼쪽, 위에서 넷째 줄쯤(추정)"
+    }
+   ]
+  }
+ ]
+}

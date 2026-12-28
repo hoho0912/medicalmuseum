@@ -28,6 +28,7 @@ import sys
 import unicodedata
 
 import originals
+import building_link_rules as rules
 import reader_text
 
 from PIL import Image
@@ -273,7 +274,7 @@ def people_photo_names():
         return set()
     with open(path, encoding="utf-8") as f:
         people = json.load(f).get("people", [])
-    srcs = ((p.get("photo") or {}).get("src", "") for p in people)
+    srcs = (f.get("src", "") for p in people for f in [p.get("photo") or {}, *(p.get("photos") or [])])
     return {os.path.basename(s) for s in srcs if s.startswith("assets/contents/")}
 
 
@@ -312,6 +313,11 @@ def main():
     fixes_all = json.load(open(os.path.join(ROOT, "scripts/contents_text_fixes.json"), encoding="utf-8"))
     ndl_pids = load_ndl_access_map()
     excerpt_ko_map = load_excerpt_translations()
+    with open(os.path.join(ROOT, "contents/building_links.json"), encoding="utf-8") as f:
+        blinks = json.load(f)
+    gone = [x for k in ("add", "remove") for rid, v in blinks[k].items() for x in ([rid] if rid not in ids else []) + [b for b in v if b not in bids]]
+    if gone:
+        raise SystemExit(f"building_links.json 에 없는 콘텐츠나 건물: {gone}")
     os.makedirs(OUT_TXT, exist_ok=True)
     out, era_rows, wanted, wanted_txt = [], [], set(), set()
     problems = []
@@ -351,12 +357,13 @@ def main():
                 if re.fullmatch(re.escape(rid) + r"(_\d+)?\.(jpe?g|png|webp)", fn, re.I):
                     images.append(add_image(os.path.join(EXTRA_IMG, fn), os.path.splitext(fn)[0], wanted))
         eras = viewer_eras(it)
+        blds = rules.linked(it["target_building_ids"], eras, blinks["add"].get(rid, []), blinks["remove"].get(rid, []))
         era_rows.append([no, rid, it["era_ids"], eras, it["date_or_period"], it["title"]])
         rec = {
             "no": no, "id": rid, "category": it["category"], "reality": it["reality_type"],
             "title": title, "original": original, "date": clean(it["date_or_period"]), "eras": eras,
-            "place": clean(it["spatial_anchor"]), "precision": it["anchor_precision"],
-            "buildings": it["target_building_ids"],
+            "place": rules.place_of(clean(it["spatial_anchor"]), it["target_building_ids"], blds), "precision": it["anchor_precision"],
+            "buildings": blds,
             "summary": refine(clean(it["summary"]), fixes), "excerpt": clean(it["key_excerpt_or_fact"]),
             "excerptKo": clean(it.get("key_excerpt_ko") or excerpt_ko_map.get(rid) or ""),
             "look": refine(clean(it.get("visual_description")), fixes),

@@ -1,0 +1,34 @@
+{
+ "about": "건물 이름과 설명에 적혀 있지 않은, 건물이 속한 기관과 놓인 곳. 값은 이름 사전의 번호, ids 는 건물 번호(* 는 나머지 글자). byEra 는 그 건물이 나오는 시대마다의 병원 이름. scripts/build_search_names.py 가 읽는다. same 은 시대마다 모형이 따로 있는 같은 건물이어서 자료를 함께 보인다",
+ "groups": [
+  {"basis": "병원 배치도에 그려진 병원 건물. 시대마다 병원 이름이 바뀌었다", "byEra": {"1": "O001", "2": "O002", "3": "O003", "4": "O004", "5": "O004", "6": "O004", "7": "O004"}, "ids": ["daehan_main", "daehan_main_*", "annex_east", "annex_west", "pharm_1908", "ward_*", "kitchen_*", "iso_1908", "corridor_w", "corridor_e", "corridor_w_*", "corridor_e_*", "corridor_x_*", "corridor_kitchen_*", "corridor_rc_*", "nurses_dorm_1911", "inf_ward_*", "psych_*", "morgue_1916", "autopsy_*", "west_*", "main_w_hut_1916", "kitchen_sw_hut_1916", "nurse_dorm_s_*", "official_res_*", "tram_ticket_1916", "outpatient_*", "keijo_hosp_*", "keijo_kitchen_1930", "keijo_psych_1927", "charity_ward_*", "keijo_res_e1_1929", "keijo_animal_1930", "pathology_lab_1919", "keijo_inf_*", "snuh_*", "ward1_site", "r19282599*", "w415939728", "w304259111", "w1214940242", "w380863263", "w1214940244", "w380863264", "w415939736", "w415939739", "w1214916507", "w1409124974", "w1511791056"]},
+  {"basis": "서울대학교 의과대학 연혁과 2002년 실측조사보고서 73쪽 그림의 의과대학 건물", "to": ["O142", "L009"], "ids": ["new_med_*", "snu_med_*", "keijo_med_main", "w1214916500", "w1214916501", "w1214916503", "w1214916504", "w1214916505", "w1214916506", "w1214916489", "w1214940245", "w415939732", "w415939731", "nursing_main", "w1556492614", "new_pharm_south_annex_1968"]},
+  {"basis": "2002년 실측조사보고서 73쪽 그림의 천연물과학연구소", "to": ["O090", "L009"], "ids": ["w1214940241"]},
+  {"basis": "서울대학교 연건캠퍼스의 기숙사와 연구동", "to": ["O141", "T120", "L009"], "ids": ["med_dorm", "med_dorm_e", "w1556492543"]},
+  {"basis": "서울대학교 연건캠퍼스의 연구동", "to": ["O141", "L009"], "ids": ["w1556492613", "w1556492541"]},
+  {"basis": "간호대학 건물", "to": ["O143", "L009"], "ids": ["w1214916487", "w1214916484", "w1214916486", "w415940188", "w1214940239"]},
+  {"basis": "치과대학과 치과병원", "to": ["O144", "L009"], "ids": ["dental_college_1970", "old_dental", "w1027666925", "w380863262", "w1027666926", "w1556492545"]},
+  {"basis": "연건동 28번지와 128번지의 병원·학교 터(발굴조사 보고서의 소재지)", "to": ["L009"], "ids": ["daehan_main", "annex_*", "pharm_1908", "ward_*", "kitchen_*", "iso_1908", "corridor_*", "nurses_dorm_1911", "inf_ward_*", "psych_*", "morgue_1916", "autopsy_*", "west_*", "main_w_hut_1916", "kitchen_sw_hut_1916", "nurse_dorm_s_*", "outpatient_*", "keijo_hosp_*", "keijo_kitchen_1930", "keijo_psych_1927", "charity_ward_*", "keijo_res_e1_1929", "keijo_animal_1930", "pathology_lab_1919", "keijo_inf_*", "keijo_med_*", "new_pharm_*", "snuh_service", "ward1_site", "r19282599*", "w415939728", "w304259111", "w1214940242", "w380863263", "w1214940244", "w380863264", "w415939736", "w415939739", "w1214916507", "w1409124974", "w613332355", "yonghuijeon_*", "hamchunmun", "new_changgyeong_*", "w415971815", "w1556492546"]},
+  {"basis": "의학연구혁신센터", "to": ["O004", "O142"], "ids": ["w613332355"]},
+  {"basis": "1989년과 1996년 정사영상으로 확인한 어린이병원·기숙사 동쪽의 주택", "to": ["L009"], "ids": ["w15564925[6-9]*", "w15564926*"]},
+  {"basis": "1989년과 1996년 정사영상으로 확인한 연건동·명륜4가 경계의 주택", "to": ["L009", "L020"], "ids": ["w1215230909", "w1215230911", "w1409124993", "w1409124994", "w1409124998", "w1409125004", "w1409125010"]},
+  {"basis": "창경궁의 전각", "to": ["L005"], "ids": ["w170199402", "w170199411", "w170199436", "w380863260", "w380863266", "w613371843", "w613392450", "w613392452", "w788188056", "r2264939"]},
+  {"basis": "창덕궁 낙선재 일곽의 전각. 오픈스트리트맵의 창경궁 경계 밖, 수강재·석복헌·한정당 둘레에 있다", "to": ["L006"], "ids": ["w301282738", "w788109487", "w612979929", "w612979930", "w788109479", "w788109480", "w788109482", "w788109483", "w788109486"]},
+  {"basis": "종묘의 전각", "to": ["L058"], "ids": ["w170403802", "w170403820"]},
+  {"basis": "동숭동의 학교와 시험소", "to": ["L017"], "ids": ["kth_*", "central_*", "dongsung_*", "keijo_univ_*", "w750371347", "w776794476", "knou_*"]},
+  {"basis": "창경궁 경계의 남쪽, 종묘 전각의 북쪽에 있는 건물", "to": ["L005", "L058"], "ids": ["w1488534054"]}
+ ],
+ "same": [
+  {"name": "의과대학 본관", "ids": ["keijo_med_main_1926", "snu_med_main_1960s", "keijo_med_main"]},
+  {"name": "기초의학교실", "ids": ["keijo_med_west_basic", "snu_med_basic_w_1960s"]},
+  {"name": "서울대학교병원 본관", "ids": ["r19282599_1977_const", "r19282599_1978", "r19282599"]},
+  {"name": "대한의원 정문", "ids": ["daehan_main_gate_1908", "daehan_main_gate_era24"]},
+  {"name": "부속병원 돌기둥 정문", "ids": ["snuh_gate_stone_era6", "snuh_gate_stone"]},
+  {"name": "영희전 중삼문 밖 어로", "ids": ["yonghuijeon_eoro_1908", "yonghuijeon_eoro_1925"]},
+  {"name": "영희전 정전 일곽과 행각의 유리창", "ids": ["yonghuijeon_main", "yonghuijeon_wing_glass_1925"]},
+  {"name": "대한의원 본관", "ids": ["daehan_main", "daehan_main_side_ramps_1908"]},
+  {"name": "서쪽 연결복도", "ids": ["corridor_w", "corridor_w_era5"]},
+  {"name": "치과대학 본관", "ids": ["dental_college_1970", "w380863262"]},
+  {"name": "중앙시험소 응용화학시험실", "ids": ["kth_west_short_1916", "kth_west_long"]}
+ ]
+}

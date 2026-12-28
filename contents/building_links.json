@@ -1,0 +1,888 @@
+{
+ "about": "add·remove 는 이야기·기록에, inscriptions 는 표기·인장에 이어진 건물 가운데 수집 자료(manifest_combined.json)에 빠졌거나 시기가 맞지 않는 것을 바로잡는다. 키는 콘텐츠나 표기의 번호, 값은 건물 번호. 1916년 전의 의학교는 1909년에 지은 부속의학교 건물(charity_ward_sw_1916)에, 그 뒤의 경성의학전문학교는 그 학교 건물(keijo_med_1916_old)에 잇는다. photos 는 옛 사진에 함께 보이는 건물로, 사진 화면과 건물 화면에 서로 나온다(정합에 쓰는 표시는 photo_presets.json 의 landmarks). scripts/build_contents_data.py 와 scripts/build_inscriptions_data.py 가 읽는다",
+ "add": {
+  "fig_sim_hoseop": [
+   "charity_ward_sw_1916"
+  ],
+  "story_1945_taegeuk_clocktower": [
+   "keijo_hosp_surg_1930"
+  ],
+  "story_liberation_snuh_founding": [
+   "outpatient_1924",
+   "keijo_psych_1927",
+   "keijo_inf_w_1931",
+   "keijo_med_1916_old"
+  ],
+  "story_1978_main_hospital_modernization": [
+   "r19282599_1978"
+  ],
+  "story_hamchunmun_place_memory_nursing": [
+   "yonghuijeon_main"
+  ],
+  "news_donga_192307_charity": [
+   "charity_ward_1930s"
+  ],
+  "news_donga_197811_newbuilding": [
+   "r19282599_1978"
+  ],
+  "jp_fig_sato_gozo": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_fig_kubo_takeshi": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_story_ggc_nurse_midwife_training_postwar": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_lit_sato_chosen_iikushi": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_lit_aoyagi_shinsen_keijo_annai": [
+   "w380863258",
+   "charity_ward_sw_1916"
+  ],
+  "jp_media_plate_ggc_hosp_interior_1913": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_media_map_keijo_univ_site_plan_1934": [
+   "nurses_dorm_1911",
+   "yonghuijeon_main",
+   "morgue_1916"
+  ],
+  "jp_media_map_ggc_hospital_plan_1923": [
+   "iso_1908"
+  ],
+  "jp_story_kankoku_boeki_daehan_1908": [
+   "yonghuijeon_main"
+  ],
+  "jp_lit_pjmj_1939_sato_seiichiro_keijo": [
+   "w380863258",
+   "annex_west"
+  ],
+  "kr_media_waks_04484_east_dome_foreground": [
+   "pathology_lab_1919"
+  ],
+  "kr_media_mmspec_1929_keijo_grad_group": [
+   "outpatient_1924"
+  ],
+  "jp_story_joma_1911_ggc_med_institute_rules": [
+   "charity_ward_sw_1916"
+  ],
+  "story_kee1994_modern_medical_education_lineage": [
+   "charity_ward_sw_1916"
+  ],
+  "story_park2004_ggc_med_institute_careers": [
+   "charity_ward_sw_1916"
+  ],
+  "story_lee2021_first_domestic_women_doctors": [
+   "charity_ward_sw_1916"
+  ],
+  "en_west_gault_1961_snuh": [
+   "keijo_hosp_surg_1930"
+  ],
+  "en_west_kendall_2017_changgyeonggung": [
+   "yonghuijeon_main",
+   "w380863258"
+  ],
+  "supp_ukus_ar_1908_09_taihan_budget": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_ar_1909_10_taihan_receipts_plates": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_ar_1910_11_taikan_transition": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_gov_1913_manual_education": [
+   "charity_ward_sw_1916",
+   "w776794476"
+  ],
+  "supp_ukus_jwm_1908_sato_taikan_iin": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_jt_1909_11_18_med_school_ceremony": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_buffalo_med_1908_11_opening": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_cd_1910_pharmacy_course": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_kmf_1911_03_scranton_exit": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_ukus_jm_1911_05_sanitary_progress": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_jacar_1907_kotake_edu_director_contract": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_naj_1907_kubo_takeshi_daehan_appointment": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1911_ggc_shokuinroku_staff": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1909_kankoku_kyoiku_medschool": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_jacar_1910_chosen_shinbun_medschool_rules": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1910_zaisei_shisetsu_koyo": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1912_ggc_toukei_nenpo_m43": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_ndl_1915_ggc_roster_medofficers_assistants": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_maeil_1910_daehan_medschool_27_roster": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_maeil_1914_ggc_midwife_nurse_grad_hanjeonghye": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_biz_ggk_19110531_35graduates_licenses": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_biz_nl_19110513_grad_licenses_kimyongchae": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_donga_19240709_summer_free_clinic_ggc": [
+   "charity_ward_1930s",
+   "keijo_med_1916_old"
+  ],
+  "p3_dm_19091102_garden_open": [
+   "w380863258"
+  ],
+  "p4_nak_1909_school_drawing": [
+   "charity_ward_sw_1916",
+   "west_clinic_w1_1916"
+  ],
+  "p4_sato_1906_dojin_site_search": [
+   "yonghuijeon_main"
+  ],
+  "fig_ji_seokyeong": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_fig_fujita_tsuguakira": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_news_kanpo_191009_govgen_hosp_edict": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_news_yamato_191206_fujita_hospital_tour": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_news_tainichi_191406_terauchi_med_school": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_media_artifact_naj_ggc_hospital_edict_original": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_story_kashida_ggc_psychiatry_1913": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_story_yakushi_1913_ggc_med_institute": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_media_plate_jacar_kyuryo_1912_courtyard": [
+   "charity_ward_sw_1916"
+  ],
+  "kr_media_hangeul_18933_1908_album": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1909_kankoku_shisei_nenpo3_stats": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_ndl_1909_tokanfu_toukei_nenpo4_daehan": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_jacar_1922_na_yeonghwan_mukden": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jp_naj_1916_edict119_hosp_org_rev": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_dm_19070326_gyogwan_appt": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19070423_resign_petition": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19070604_hakgam_appt": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19080310_edict73": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19080126_haksaenggam_appt": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19080208_gukmun_committee": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19080303_udu_opinion": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_sillok_19080616_taegeukjang": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19090227_edict10": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19090429_japanese_objection": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_dm_19100101_lee_arrest_release": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_hs_19100629_hun4_palgwaejang": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_jisy_pressian_20100906_muma_source": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_hwangseong_1907_daehan_initial_roster": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_daehanmaeil_1908_yusehwan_pharmacy_journal": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_ndl_1929_isekiroku_leegyuseon_yubyeongpil_parkgyeyang": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_ndl_1911_oh_seonggeun_shinshimeikan": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_hwangseong_1908_1910_korean_nurses_recruitment": [
+   "charity_ward_sw_1916"
+  ],
+  "supp_krstaff_uisahak_yeopark2002_medical_license": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_shok_ggk_19110408_yoshida_hosp_shokutaku_to_clerk": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_nl_19091224_daehanmaeil_students_arrest": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_jacar_19091224_chosen_shinbun_leewanyong": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_nl_19100413_hwangseong_indictment": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_nl_19100519_trial_verdict_and_kim_interrogation": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_nak_19100712_obokwon_kimyongmun_judgment": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_egonghun_1963_obokwon_merit_and_interrogation": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_egonghun_1919_park_seonghaeng_judgment": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_jacar_1923_na_yeonghwan_manchuria_doctors": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_futei_egonghun_1919_keijo_med_cohort_separation": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_biz_ndl_1925_isekiroku_kwonyeongjik": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_biz_ndl_1929_isekiroku_kimgyochang": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_ndl_1921_kim_yongchae_tokyo_research": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_donga_19320115_kim_yongchae_obituary": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_maeil_19150805_kim_gyochang_first_korean_gongui": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_donga_19250424_cho_dongwon_miwon_yeoju": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_jungoe_19261203_sim_hoseop_phd_radio_column": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_donga_19211121_hanseong_yu_park_officers": [
+   "charity_ward_sw_1916"
+  ],
+  "p2_soc_maeil_19110801_park_gyeyang_hospital_and_civic": [
+   "charity_ward_sw_1916"
+  ],
+  "p3_encykorea_park_jahye": [
+   "charity_ward_sw_1916",
+   "nurses_dorm_1911"
+  ],
+  "p4_ams_1909_group_photo": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_hs_19091114_second_graduation": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_hs_19091118_graduates_license": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_chugai_1909_graduation_report": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_dbh_1909_daehan_staff_roster": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_gb_19091124_second_graduates": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_gb_19100211_licenses": [
+   "charity_ward_sw_1916"
+  ],
+  "p4_yano_album": [
+   "charity_ward_sw_1916"
+  ],
+  "jp_fig_iwai_seishiro": [
+   "keijo_med_1916_old"
+  ],
+  "jp_fig_takakusu_sakae": [
+   "keijo_med_1916_old"
+  ],
+  "jp_fig_hayano_ryuzo": [
+   "keijo_med_1916_old"
+  ],
+  "jp_story_shiga_kiyoshi_keijo_research": [
+   "keijo_med_1916_old"
+  ],
+  "p2_soc_donga_19460712_sim_hoseop_postliberation_education": [
+   "keijo_med_1916_old"
+  ],
+  "p3_ndl_kuji_career": [
+   "keijo_med_1916_old"
+  ],
+  "p3_ndl_cho_hansung_registry_1930": [
+   "keijo_med_1916_old"
+  ],
+  "p3_ms_19410125_paik_opens": [
+   "keijo_med_1916_old",
+   "annex_west"
+  ],
+  "p3_cs_19240709_uemura_opens": [
+   "keijo_med_1916_old"
+  ],
+  "p3_ndl_ogawa_1938_bio": [
+   "keijo_med_1916_old"
+  ],
+  "p3_kn_19270607_kim_takwon_clinic": [
+   "keijo_med_1916_old",
+   "keijo_psych_1927"
+  ],
+  "p3_ndl_kim_takwon_verdict_1920": [
+   "keijo_med_1916_old"
+  ],
+  "p4_ilan_1940_class1916_license": [
+   "keijo_med_1916_old"
+  ],
+  "p4_kuji_1956_noble_graduate": [
+   "keijo_med_1916_old"
+  ],
+  "p4_kuji_1956_charity_practice": [
+   "keijo_med_1916_old"
+  ],
+  "p4_ansan_im": [
+   "keijo_med_1916_old"
+  ],
+  "p3_ch_19280130_anatomy_exam": [
+   "keijo_med_1916_south"
+  ],
+  "p3_ndl_urasho_village_1965": [
+   "keijo_med_1916_south"
+  ],
+  "p3_kn_19280129_anatomy_student": [
+   "annex_west"
+  ],
+  "p3_kn_19280129_anatomy_first_report": [
+   "annex_west"
+  ],
+  "p3_cs_19270114_na_seokju_bedside": [
+   "annex_west"
+  ],
+  "p3_ms_19270113_na_seokju_list": [
+   "ward_w1",
+   "ward_w2"
+  ],
+  "p3_kn_19260918_ogawa_surgery": [
+   "ward_w1"
+  ],
+  "jp_lit_nomura_sanei_daigaku_byoin": [
+   "w380863258"
+  ],
+  "jp_media_map_keijo_electric_tram_1935": [
+   "w380863258"
+  ],
+  "jp_media_map_keijo_bus_birdseye_1940": [
+   "w380863258"
+  ],
+  "jp_media_catalog_ggc_cinema_1936": [
+   "w380863258"
+  ],
+  "jp_story_jvms_1935_changgyeongwon_lions_autopsy": [
+   "w380863258"
+  ],
+  "en_west_kendall_2015_iu": [
+   "w380863258"
+  ],
+  "en_west_chapin_1951_palaces_in_seoul": [
+   "w380863258"
+  ],
+  "p3_hs_19090901_zoo_october": [
+   "w380863258"
+  ],
+  "p4_kcda_paiktong_view_changgyeong": [
+   "w380863258"
+  ],
+  "jp_lit_abe_kinikisho_byoinmae": [
+   "keijo_univ_law_lit"
+  ],
+  "jp_media_map_ggc_hospital_plan_1924": [
+   "iso_1908",
+   "inf_ward_ne_1911"
+  ],
+  "jp_media_illus_sakura_taxi_hosp_front_ad_1933": [
+   "daehan_main_gate_era24"
+  ],
+  "kr_media_snuh_1970s_old_ward_rooftops": [
+   "ward_rc_r1_1940",
+   "ward_rc_r2_1939"
+  ],
+  "lit_oh_byeongdeun_seoul": [
+   "ward_rc_r1_1940",
+   "ward_rc_r2_1939",
+   "ward_rc_r3_1936",
+   "ward_rc_r4_1935"
+  ],
+  "en_wiki_snuh_massacre_1950": [
+   "ward_rc_r1_1940",
+   "ward_rc_r2_1939",
+   "ward_rc_r3_1936",
+   "ward_rc_r4_1935"
+  ],
+  "en_west_mitchell_1958_snuh": [
+   "ward_rc_r1_1940",
+   "ward_rc_r2_1939",
+   "ward_rc_r3_1936",
+   "ward_rc_r4_1935",
+   "keijo_psych_1927"
+  ],
+  "en_west_maloney_1956_snu_medicine": [
+   "charity_ward_1930s"
+  ],
+  "news_donga_192312_question": [
+   "charity_ward_1930s",
+   "charity_ward_rear_1924"
+  ],
+  "jp_media_plate_ndl_keijou_1939_gakuyukai_clubs": [
+   "keijo_animal_1930"
+  ],
+  "p3_kn_19261017_anatomy_memorial": [
+   "keijo_med_main_1926"
+  ],
+  "p3_paper_kim_sangdeok_1993": [
+   "daehan_main"
+  ],
+  "p4_kcda_19100106_casati_rondon_wedding_card": [
+   "daehan_main"
+  ],
+  "p4_kcda_19100919_enshoff_letter": [
+   "daehan_main"
+  ],
+  "p4_yano_hs_19090402_kojima": [
+   "pharm_1908"
+  ],
+  "p2_soc_ggk_19111212_lee_eungwon_homonym_split": [
+   "pharm_1908"
+  ]
+ },
+ "remove": {
+  "jp_media_plate_ggc_hosp_interior_1913": [
+   "keijo_med_1916_old"
+  ],
+  "jp_story_joma_1911_ggc_med_institute_rules": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_ar_1908_09_taihan_budget": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_ar_1909_10_taihan_receipts_plates": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_ar_1910_11_taikan_transition": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_jwm_1908_sato_taikan_iin": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_jt_1909_11_18_med_school_ceremony": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_buffalo_med_1908_11_opening": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_cd_1910_pharmacy_course": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_kmf_1911_03_scranton_exit": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_kmf_1911_1913_fujita_scidmore": [
+   "keijo_med_1916_old"
+  ],
+  "supp_ukus_jm_1911_05_sanitary_progress": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_jacar_1907_kotake_edu_director_contract": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_naj_1907_kubo_takeshi_daehan_appointment": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_ndl_1911_ggc_shokuinroku_staff": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_ndl_1909_kankoku_kyoiku_medschool": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_jacar_1910_chosen_shinbun_medschool_rules": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_ndl_1910_zaisei_shisetsu_koyo": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_ndl_1912_ggc_toukei_nenpo_m43": [
+   "keijo_med_1916_old"
+  ],
+  "supp_krstaff_ndl_1915_ggc_roster_medofficers_assistants": [
+   "keijo_med_1916_old"
+  ],
+  "supp_krstaff_maeil_1910_daehan_medschool_27_roster": [
+   "keijo_med_1916_old"
+  ],
+  "supp_krstaff_maeil_1914_ggc_midwife_nurse_grad_hanjeonghye": [
+   "keijo_med_1916_old"
+  ],
+  "p2_biz_ggk_19110531_35graduates_licenses": [
+   "keijo_med_1916_old"
+  ],
+  "p2_biz_nl_19110513_grad_licenses_kimyongchae": [
+   "keijo_med_1916_old"
+  ],
+  "supp_jp_jacar_1922_na_yeonghwan_mukden": [
+   "keijo_med_1916_old"
+  ],
+  "p2_biz_ndl_1929_isekiroku_kimgyochang": [
+   "keijo_med_1916_old"
+  ],
+  "p2_futei_nl_19091224_daehanmaeil_students_arrest": [
+   "annex_east"
+  ],
+  "p2_futei_nl_19100413_hwangseong_indictment": [
+   "annex_east"
+  ],
+  "p2_futei_nl_19100519_trial_verdict_and_kim_interrogation": [
+   "annex_east"
+  ],
+  "p2_futei_nak_19100712_obokwon_kimyongmun_judgment": [
+   "annex_east"
+  ],
+  "p2_futei_egonghun_1963_obokwon_merit_and_interrogation": [
+   "annex_east"
+  ],
+  "supp_krstaff_hwangseong_1908_1910_korean_nurses_recruitment": [
+   "nurses_dorm_1911"
+  ],
+  "jp_news_asahi_191905_keijo_med_school_march1": [
+   "keijo_med_1916_south"
+  ],
+  "jp_media_postcard_nichibun_ggc_panorama_40105": [
+   "keijo_med_1916_south"
+  ],
+  "p3_ndl_kim_takwon_verdict_1920": [
+   "keijo_med_1916_south"
+  ],
+  "p3_kn_19280129_anatomy_student": [
+   "keijo_hosp_surg_1930"
+  ],
+  "p3_ms_19410125_paik_opens": [
+   "keijo_hosp_surg_1930"
+  ],
+  "kr_media_nmk_16518_changgyeong_east_glass": [
+   "west_boiler_main_1916"
+  ],
+  "kr_media_busan_4049_se_sharp_driveway": [
+   "west_boiler_main_1916"
+  ],
+  "kr_media_sha_80582_1921_wide_panorama": [
+   "west_boiler_main_1916"
+  ],
+  "kr_media_ppa_124266_1925_stamp_wide": [
+   "west_boiler_main_1916"
+  ],
+  "kr_media_snuh_1970s_old_ward_rooftops": [
+   "ward_w1",
+   "ward_e1",
+   "corridor_x_mid_1916"
+  ],
+  "kr_media_snuh_1979_snowy_courtyard": [
+   "ward_w1",
+   "ward_e1"
+  ],
+  "lit_oh_byeongdeun_seoul": [
+   "ward_w1",
+   "ward_e1"
+  ],
+  "en_wiki_snuh_massacre_1950": [
+   "ward_w1",
+   "ward_e1"
+  ],
+  "en_west_mitchell_1958_snuh": [
+   "ward_w1",
+   "ward_e1"
+  ],
+  "en_west_maloney_1956_snu_medicine": [
+   "charity_ward_sw_1916"
+  ],
+  "news_donga_192312_question": [
+   "charity_ward_sw_1916"
+  ]
+ },
+ "inscriptions": {
+  "add": {
+   "DH-VIS-003": [
+    "daehan_main_gate_1908"
+   ],
+   "DH-VIS-007": [
+    "annex_west"
+   ],
+   "DH-VIS-008": [
+    "daehan_main_gate_1908"
+   ],
+   "DH-VIS-010": [
+    "daehan_main_gate_1908"
+   ],
+   "DH-VIS-016": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-VIS-024": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-VIS-028": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-VIS-037": [
+    "west_boiler_main_1916",
+    "nurse_dorm_s_1916",
+    "west_ward_aux3_1916"
+   ],
+   "DH-VIS-045": [
+    "official_res_1",
+    "official_res_2",
+    "official_res_3",
+    "official_res_4"
+   ],
+   "DH-VIS-049": [
+    "outpatient_1924"
+   ],
+   "DH-VIS-063": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-VIS-066": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-VIS-068": [
+    "outpatient_1924"
+   ],
+   "DH-VIS-078": [
+    "snuh_gate_brick"
+   ],
+   "DH-TXT-017": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-TXT-024": [
+    "daehan_main_gate_era24"
+   ],
+   "DH-VIS-046": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-TXT-021": [
+    "charity_ward_sw_1916"
+   ],
+   "DH-VIS-073": [
+    "daehan_main_gate_era24"
+   ],
+   "DH-TXT-010": [
+    "ward_w3",
+    "ward_e3"
+   ]
+  },
+  "remove": {
+   "DH-VIS-003": [
+    "daehan_main"
+   ],
+   "DH-VIS-016": [
+    "keijo_med_1916_old"
+   ],
+   "DH-VIS-037": [
+    "nurses_dorm_1911"
+   ],
+   "DH-VIS-049": [
+    "daehan_main"
+   ],
+   "DH-VIS-066": [
+    "daehan_main"
+   ],
+   "DH-VIS-068": [
+    "daehan_main"
+   ],
+   "DH-VIS-071": [
+    "west_boiler_main_1916"
+   ]
+  }
+ },
+ "photos": {
+  "preset_1908_front_saplings": [
+   "ward_w1",
+   "ward_e1"
+  ],
+  "preset_1908_rear_wards": [
+   "ward_e3"
+  ],
+  "preset_1908_rutgers": [
+   "pharm_1908"
+  ],
+  "preset_1910_daehan": [
+   "ward_w1"
+  ],
+  "preset_1910_field_front": [
+   "ward_w1"
+  ],
+  "preset_1911_annual1_wide": [
+   "annex_west",
+   "annex_east"
+  ],
+  "preset_1913_annual_honkan_3071_vol2": [
+   "annex_west"
+  ],
+  "preset_1913_panorama": [
+   "annex_west",
+   "annex_east"
+  ],
+  "preset_1915_gov_hosp": [
+   "annex_west"
+  ],
+  "preset_1916_annual_honkan_3071_vol3": [
+   "annex_west"
+  ],
+  "preset_1920s_gov_hosp_south": [
+   "annex_west"
+  ],
+  "preset_1923_annual8_sw": [
+   "annex_west",
+   "annex_east"
+  ],
+  "preset_1924_zenmen_s": [
+   "annex_west",
+   "annex_east"
+  ],
+  "preset_1920s_tower_top_snuh": [
+   "annex_west"
+  ],
+  "preset_1925_pines_side": [
+   "annex_west",
+   "annex_east"
+  ],
+  "preset_1926_zenmen_se": [
+   "annex_west",
+   "annex_east"
+  ],
+  "preset_1928_yoran_se": [
+   "annex_west"
+  ],
+  "preset_1930s_imperial_univ_hosp_se": [
+   "annex_east",
+   "annex_west"
+  ],
+  "preset_1930s_univ_aerial": [
+   "keijo_univ_east_lib"
+  ],
+  "preset_1939_keijo_hosp_chimney": [
+   "west_boiler_1936"
+  ],
+  "preset_1960_campus_aerial": [
+   "hamchunmun"
+  ],
+  "preset_1960_campus_aerial_south": [
+   "annex_west",
+   "annex_east",
+   "outpatient_1924",
+   "ward_rc_r1_1940",
+   "ward_rc_r3_1936",
+   "ward_rc_r4_1935"
+  ],
+  "preset_1960_old_wards_aerial": [
+   "annex_west",
+   "annex_east",
+   "west_boiler_1936",
+   "ward_rc_r1_1940",
+   "ward_rc_r3_1936",
+   "ward_rc_r4_1935"
+  ],
+  "preset_1968_main_gate": [
+   "snuh_gate_brick",
+   "snuh_guardhouse_1968"
+  ],
+  "preset_1973_ward3": [
+   "r19282599_1977_const"
+  ],
+  "preset_2002_main_aerial": [
+   "annex_east"
+  ],
+  "preset_2002_report_high_se": [
+   "annex_east"
+  ],
+  "preset_2002_report_night_sw": [
+   "r19282599_1978"
+  ],
+  "preset_2007_high_se": [
+   "annex_east"
+  ],
+  "preset_2009_front_axis": [
+   "r19282599"
+  ],
+  "preset_2020_front_se": [
+   "r19282599"
+  ],
+  "preset_2026_tower_close": [
+   "daehan_main",
+   "r19282599"
+  ],
+  "preset_1925_nmk_gp7363": [
+   "yonghuijeon_wing_glass_1925"
+  ],
+  "preset_1925_nmk_gp7366": [
+   "yonghuijeon_wing_glass_1925"
+  ],
+  "preset_1908_main_gate": [
+   "daehan_main"
+  ]
+ }
+}

@@ -1,0 +1,280 @@
+{
+"about": "같은 사진·도면·책을 다룬 자료의 짝. 값은 종류:번호 2개와 까닭. 글과 관리번호로 같은 것임이 확인된 것만 적는다. scripts/build_search_names.py 가 읽는다",
+"pairs": [
+[
+"photo:preset_1910_field_front",
+"content:jp_media_postcard_nichibun_470147_frontal_scaffold",
+"같은 사진. 엽서가 바른 방향의 원본이다"
+],
+[
+"photo:preset_1910_field_front",
+"inscription:DH-VIS-020",
+"같은 사진"
+],
+[
+"content:jp_media_postcard_nichibun_470147_frontal_scaffold",
+"inscription:DH-VIS-020",
+"같은 사진"
+],
+[
+"photo:preset_1908_rear_wards",
+"content:kr_media_dongeun_1908_rear_postcard",
+"같은 원판에서 인화한 엽서"
+],
+[
+"photo:preset_1908_rear_wards",
+"inscription:DH-TXT-004",
+"같은 원판에서 인화한 엽서"
+],
+[
+"photo:preset_1927_kcda_daigaku_byoin",
+"content:p4_kcda_1930_daigaku_byoin_r45166",
+"같은 사진"
+],
+[
+"photo:preset_1927_kcda_daigaku_byoin",
+"content:p4_kcda_daigaku_byoin_film_p1111",
+"같은 화보 도판의 필름"
+],
+[
+"photo:preset_1927_kcda_daigaku_byoin",
+"content:kr_media_snuh_1927_wide_panorama",
+"같은 원판 계열"
+],
+[
+"content:p4_kcda_1930_daigaku_byoin_r45166",
+"content:p4_kcda_daigaku_byoin_film_p1111",
+"같은 화보 도판"
+],
+[
+"content:p4_kcda_1930_daigaku_byoin_r45166",
+"content:kr_media_snuh_1927_wide_panorama",
+"같은 원판 계열"
+],
+[
+"content:p4_kcda_1930_keijo_univ_r45219",
+"content:p4_kcda_keijo_univ_film_p1109",
+"같은 화보의 도판"
+],
+[
+"photo:preset_1921_panorama",
+"content:kr_media_sha_80582_1921_wide_panorama",
+"같은 책의 같은 도판"
+],
+[
+"photo:preset_1924_outpatient_glass",
+"photo:preset_1924_outpatient_shisei",
+"도판의 왼쪽 장이 유리건판과 같은 사진이다"
+],
+[
+"photo:preset_1968_main_gate",
+"inscription:DH-VIS-078",
+"같은 사진"
+],
+[
+"photo:preset_1908_main_gate",
+"inscription:DH-VIS-010",
+"같은 사진"
+],
+[
+"photo:preset_1908_main_gate",
+"inscription:DH-VIS-014",
+"같은 개원식 기념사진첩"
+],
+[
+"photo:preset_1908_main_gate",
+"inscription:DH-VIS-009",
+"같은 개원식 기념사진첩"
+],
+[
+"photo:preset_1908_rear_wards",
+"inscription:DH-VIS-014",
+"같은 개원식 기념사진첩"
+],
+[
+"photo:preset_1910_daehan",
+"inscription:DH-VIS-019",
+"같은 사진"
+],
+[
+"photo:preset_1910_daehan",
+"inscription:DH-VIS-038",
+"같은 계열의 사진"
+],
+[
+"photo:preset_1911_annual1_wide",
+"inscription:DH-VIS-027",
+"같은 연보의 권두 도판"
+],
+[
+"photo:preset_1908_front_saplings",
+"inscription:DH-VIS-027",
+"같은 원판이 이 연보의 권두에 실렸다"
+],
+[
+"photo:preset_2025_front",
+"inscription:DH-VIS-030",
+"현판이 찍힌 사진"
+],
+[
+"photo:preset_2009_front_axis",
+"inscription:DH-VIS-030",
+"현판이 찍힌 사진"
+],
+[
+"photo:preset_2020_front_se",
+"inscription:DH-VIS-030",
+"현판이 찍힌 사진"
+],
+[
+"photo:preset_1920s_hinode",
+"inscription:DH-VIS-067",
+"같은 그림엽서"
+],
+[
+"photo:preset_1930s_imperial_univ_hosp_se",
+"inscription:DH-VIS-072",
+"같은 그림엽서"
+],
+[
+"photo:preset_1908_rutgers",
+"inscription:DH-VIS-036",
+"같은 사진"
+],
+[
+"photo:preset_1908_rutgers",
+"content:en_usarch_rutgers_murakami",
+"럿거스대학교가 소장한 같은 사진"
+],
+[
+"inscription:DH-VIS-036",
+"content:en_usarch_rutgers_murakami",
+"럿거스대학교가 소장한 같은 사진"
+],
+[
+"photo:preset_1912_ggh_south",
+"content:jp_media_plate_jacar_kyuryo_1912_courtyard",
+"같은 책의 도판"
+],
+[
+"photo:preset_1912_ggh_south",
+"inscription:DH-VIS-063",
+"같은 책의 도판"
+],
+[
+"photo:preset_2007_high_se",
+"content:lit_kim_sigyetap_essay",
+"이 글에 실린 사진"
+],
+[
+"photo:preset_1908_front_saplings",
+"content:lit_kim_sigyetap_essay",
+"이 글에 실린 사진"
+],
+[
+"photo:preset_1928_20yr_hist",
+"content:jp_story_ggc_hospital_20yr_history",
+"같은 책의 권두 도판"
+],
+[
+"photo:preset_1928_20yr_hist",
+"inscription:DH-TXT-014",
+"같은 책"
+],
+[
+"photo:preset_1936_keijo_yiran",
+"inscription:DH-VIS-057",
+"1936년과 1937년에 나온 같은 일람의 도판"
+],
+[
+"content:p4_jsg_190607_madeungsan_map",
+"inscription:DH-VIS-041",
+"같은 도면"
+],
+[
+"content:lit_kim_sigyetap_essay",
+"inscription:DH-TXT-012",
+"현판 복원을 적은 글"
+],
+[
+"content:story_ward1_archaeological_site",
+"inscription:DH-TXT-015",
+"같은 사적의 지정 기록"
+],
+[
+"content:story_hamchunmun_place_memory_nursing",
+"inscription:DH-TXT-020",
+"같은 사적"
+],
+[
+"content:kr_media_hangeul_18933_1908_album",
+"content:p4_ams_1909_group_photo",
+"같은 사진첩"
+],
+[
+"content:kr_media_hangeul_18933_1908_album",
+"content:p4_yano_album",
+"같은 사진첩"
+],
+[
+"content:p4_ams_1909_group_photo",
+"content:p4_yano_album",
+"같은 사진첩"
+],
+[
+"content:kr_media_much_18906_1908_opening_set",
+"content:kr_media_snuh_1908_opening_postcard_set",
+"같은 개원식 기념엽서"
+],
+[
+"content:kr_media_much_18906_1908_opening_set",
+"content:kr_media_waks_04053_1908_ward_interior",
+"같은 개원식 기념엽서"
+],
+[
+"content:kr_media_much_18906_1908_opening_set",
+"content:kr_media_dongeun_1908_rear_postcard",
+"같은 날의 개원식 기념엽서"
+],
+[
+"content:jp_media_artifact_utokyo_daehan_ume_report",
+"inscription:DH-VIS-025",
+"같은 문서"
+],
+[
+"content:jp_media_artifact_utokyo_daehan_ume_report",
+"inscription:DH-VIS-026",
+"같은 문서"
+],
+[
+"content:p4_nak_1909_school_drawing",
+"inscription:DH-VIS-016",
+"도면의 건물에 걸린 현판"
+],
+[
+"content:kr_media_snuh_1927_east_dome_group",
+"content:kr_media_mmspec_1929_keijo_grad_group",
+"졸업생과 의학생의 단체 사진"
+],
+[
+"content:kr_media_mmspec_1929_keijo_grad_group",
+"content:kr_media_snuh_1930_med1_outpatient_steps",
+"졸업생의 단체 사진"
+],
+[
+"content:jp_media_plate_ggc_hosp_interior_1913",
+"photo:preset_1913_panorama",
+"같은 책의 도판"
+],
+[
+"content:jp_media_map_ggc_hospital_plan_1923",
+"photo:preset_1923_annual8_sw",
+"같은 연보"
+],
+[
+"inscription:DH-VIS-050",
+"photo:preset_1923_annual8_sw",
+"같은 연보"
+]
+]
+}

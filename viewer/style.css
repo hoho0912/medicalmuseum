@@ -1854,6 +1854,9 @@ body.panels-collapsed .era-loading-pill {
   color: var(--ivory);
   margin: 0;
   word-break: keep-all;
+  /* 띄어쓰기 없는 긴 관리번호·출처 글이 표 밖으로 나가지 않게 한다 */
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .exc-insp-kv dd a {
@@ -3062,3 +3065,36 @@ a.detail-link:hover { background: var(--selection-bg); }
 .name-note.hidden { display: none; }
 .name-note .chip-row { margin: 5px 0; max-height: 116px; overflow-y: auto; }
 .name-note .chip-btn { text-align: left; white-space: normal; }
+
+/* 인물 화면의 연보: 줄을 누르면 그 자리에서 근거가 펼쳐진다 */
+.life { margin-top: 6px; }
+.life-row { border-bottom: 1px solid rgba(240, 234, 216, 0.08); }
+.life-row summary { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 7px 0; cursor: pointer; font-size: 12.5px; line-height: 1.55; list-style: none; }
+.life-row summary::-webkit-details-marker { display: none; }
+.life-row summary .ev-date { color: var(--ivory-dim); font-family: var(--font-mono); font-size: 11.5px; }
+.life-row[open] summary { color: var(--brass); }
+.life-what { margin: 0 0 8px 112px; font-size: 12.5px; line-height: 1.6; color: var(--ivory); }
+.life-src { margin: 0 0 10px 112px; }
+.life-cite { color: var(--ivory-dim); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.life-src blockquote { margin: 4px 0; padding: 5px 10px; border-left: 2px solid var(--brass); background: rgba(255, 255, 255, 0.04); font-family: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+
+/* 상세 창의 머리(「뒤로」·「주소 복사」·닫기)는 아래로 읽어 내려가도 창 위에 붙어 있다. 머리가 글과 함께 올라가면 돌아가려고 맨 위까지 올라가야 한다 */
+#inspector-card > .card-head { position: sticky; top: -14px; z-index: 3; margin: -14px -16px 12px; padding: 14px 16px 8px; background: #1c201e; border-radius: 10px 10px 0 0; }
+
+/* 보고서 머리의 건물 단추 줄: 단추와 「더 보기」를 위아래로 놓는다. 한 줄에 나란히 놓으면 단추가 세로로 늘어나고 「더 보기」가 오른쪽 끝에 붙는다 */
+.rpt-bldg-chips { display: block; }
+.rpt-bldg-chips > .chip-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+.rpt-bldg-chips > details.more { border-top: 0; margin-top: 4px; padding-top: 0; }
+/* 보고서 목록 줄의 기간·자료 수는 잘리지 않게 줄을 바꾼다 */
+.res-item-report .res-meta { white-space: normal; overflow: visible; text-overflow: clip; }
+
+
+/* 미니맵 제목은 연도 범위가 길어도 잘리지 않게 줄을 바꾼다 */
+.plc-badge { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+
+.life-src-meta { display: block; font-size: 11px; color: var(--ivory-dim); margin-top: 2px; }
+
+/* 상세 칸 머리글은 「뒤로」 단추가 있어도 낱말 중간에서 줄이 바뀌지 않는다 */
+#insp-title-heading, #insp-badge { white-space: nowrap; }
+/* 보고서 머리의 건물 단추 묶음은 자료 수 줄 아래에 놓는다 */
+.rpt-meta > .rpt-bldg-chips { flex-basis: 100%; }

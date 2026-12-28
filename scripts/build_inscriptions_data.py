@@ -29,6 +29,7 @@ import shutil
 import sys
 import unicodedata
 
+import building_link_rules as rules
 import originals
 import reader_text
 
@@ -182,6 +183,9 @@ def main():
 
     no = 0
     problems = []
+    # 원본 목록에서 빠졌거나 시기가 맞지 않는 건물 연결을 바로잡는 표
+    with open(os.path.join(ROOT, "contents/building_links.json"), encoding="utf-8") as f:
+        blinks = json.load(f)["inscriptions"]
     for kind, arr in (("visual", dataset["visual_items"]), ("text", dataset["text_items"])):
         for it in arr:
             no += 1
@@ -192,7 +196,7 @@ def main():
                     raise SystemExit(f"{oid}: 잘못된 시대 번호 {e}")
 
             sa = it.get("spatial_anchor") or {}
-            tbids = [b for b in (sa.get("building_ids") or []) if b]
+            tbids = rules.linked([b for b in sa.get("building_ids") or [] if b in bids], eras, blinks["add"].get(oid, []), blinks["remove"].get(oid, []))
             missing_b = [b for b in tbids if b not in bids]
             if missing_b:
                 raise SystemExit(f"{oid}: buildings.json에 없는 건물 ID {missing_b}")
@@ -223,7 +227,7 @@ def main():
                 "eras": eras,
                 "story": story,
                 "buildings": tbids,
-                "place": clean_str(sa.get("anchor_label")),
+                "place": rules.place_of(clean_str(sa.get("anchor_label")), [b for b in sa.get("building_ids") or [] if b in bids], tbids),
                 "precision": clean_str(sa.get("anchor_precision")) or "site_wide",
                 "source": clean_str(prov.get("source_title")),
                 "institution": clean_str(prov.get("institution")),

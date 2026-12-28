@@ -351,11 +351,15 @@ function isPresetYearPublishedDifferent(p) {
 
 function formatPresetListPrefix(p) {
   if (!p) return '';
-  return isPresetYearPublishedDifferent(p) ? `[수록 ${p.year}]` : `[${p.year}]`;
+  return `[${formatPresetShortTag(p)}]`;
 }
 
 function formatPresetShortTag(p) {
   if (!p) return '';
+  // 촬영한 해를 범위로만 아는 사진은 한 해로 적지 않고 범위로 적는다
+  const f = Number.isInteger(p.shotFrom) ? p.shotFrom : null;
+  const t = Number.isInteger(p.shotTo) ? p.shotTo : null;
+  if (f !== null && t !== null && f !== t) return `촬영 ${f}～${t} 추정`;
   return isPresetYearPublishedDifferent(p) ? `수록 ${p.year}` : `${p.year}`;
 }
 
@@ -2860,7 +2864,8 @@ function clearSelection(skipListRender = false) {
 function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   // Choosing another building manually exits photo comparison overlay unless keepPhoto is true
   if (!keepPhoto && (state.photoOverlayActive || state.activePresetId) && (fly || bid !== state.selectedId)) {
-    clearPhotoOverlay(true);
+    // 사진에서 건물로 넘어갈 때는 사진을 열기 전의 시대로 되돌리지 않는다. 되돌리면 그 사진의 시대에만 있는 건물이 지도에서 사라진다
+    clearPhotoOverlay(true, false);
   }
   state.selectedExcavationId = null;
   state.selectedContentId = null;
@@ -2984,11 +2989,21 @@ function isBuildingListedInEra(b) {
 function goToBuilding(bid) {
   const b = buildingsData.find((x) => x.id === bid);
   if (!b) return;
-  if (!isBuildingListedInEra(b) && b.eras.length) {
-    clearPhotoOverlay(true);
-    const next = b.eras.reduce((best, e) => (Math.abs(e - state.era) < Math.abs(best - state.era) ? e : best), b.eras[0]);
-    setEra(next);
-    toast(`이 건물이 있는 ${next}기로 옮겼습니다.`);
+  // 「철거된 건물 자리 보기」가 켜져 있어도, 그 건물이 서 있는 때가 아니면 서 있는 시대와 세부 시점으로 옮긴다
+  const standing = () => isBuildingActiveInEra(b, state.era, getTerrainYear(state.era));
+  if (!standing() && b.eras.length) {
+    clearPhotoOverlay(true, false);
+    if (!b.eras.includes(state.era)) {
+      const next = b.eras.reduce((best, e) => (Math.abs(e - state.era) < Math.abs(best - state.era) ? e : best), b.eras[0]);
+      setEra(next);
+    }
+    if (!standing()) {
+      for (const y of ({ 2: [1916, 1923, 1925], 3: [1928, 1936, 1945] })[state.era] || []) {
+        setEraSubYear(y);
+        if (standing()) break;
+      }
+    }
+    toast(`이 건물이 있는 ${state.era}기로 옮겼습니다.`);
   }
   selectBuilding(bid, true);
 }
@@ -3458,7 +3473,7 @@ function renderExcavationList() {
     all: `전체 (${counts.all})`,
     heritage: `사적정비 (${counts.heritage})`,
     salvage: `구제발굴 (${counts.salvage})`,
-    pdf: `PDF (${counts.pdf})`,
+    pdf: `보고서 원문 있음 (${counts.pdf})`,
     early: `04~14 (${counts.early})`,
     recent: `15~25 (${counts.recent})`,
   };
@@ -3486,7 +3501,7 @@ function renderExcavationList() {
         <div class="exc-item-title">${escapeHtml(z.yearLabel)} · ${escapeHtml(z.title)}</div>
         <div class="exc-item-meta">${escapeHtml(z.org)} · ${escapeHtml(z.area)}</div>
       </span>
-      <span class="exc-pdf-tag ${z.pdf ? '' : 'no'}">${z.pdf ? 'PDF확보' : '요약/현황'}</span>
+      <span class="exc-pdf-tag ${z.pdf ? '' : 'no'}">${z.pdf ? '보고서 원문 있음' : '요약만 있음'}</span>
     </button>
   `).join('');
 
@@ -3502,13 +3517,14 @@ function renderReportFileRows(pdfFiles) {
   const table = downloadLinksData?.files || {};
   const items = pdfFiles.map((key) => {
     const info = table[key] || {};
-    const name = String(key).split('/').pop();
+    // 단추에는 파일 이름이 아니라 보고서의 이름을 적는다(목록에 title 이 있으면 그것, 없으면 「보고서 PDF」)
+    const name = info.title || 'PDF 열기';
     const size = Number.isFinite(info.bytes) ? ` (${(info.bytes / 1048576).toFixed(0)}MB)` : '';
     const url = typeof info.url === 'string' && /^https?:\/\//i.test(info.url) ? info.url : '';
     if (url) {
       return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>${escapeHtml(size)}`;
     }
-    return `${escapeHtml(name)}${escapeHtml(size)} · 링크 없음`;
+    return `PDF${escapeHtml(size)} · 링크 없음`;
   });
   return `<dt>보고서 원문</dt><dd>${items.join('<br>')}</dd>`;
 }
@@ -3562,10 +3578,11 @@ function selectExcavationZone(zid, fly = false, keepPhoto = false) {
         <dt>보고서명</dt><dd>${escapeHtml(z.report)}</dd>
         <dt>위치·면적</dt><dd>${escapeHtml(z.loc)} / ${escapeHtml(z.area)}</dd>
         <dt>도면근거</dt><dd>${escapeHtml(z.accuracy)}${escapeHtml(subNote)}</dd>
-        <dt>확보상태</dt><dd>${escapeHtml(z.status)}</dd>
+        <dt>이 글의 근거</dt><dd>${escapeHtml(z.status)}</dd>
         ${renderReportFileRows(z.pdfFiles)}
       </dl>
       <div class="exc-insp-findings">${escapeHtml(z.findings)}</div>
+      ${explorer ? explorer.zoneRelatedHtml(z.id) : ''}
       <div class="exc-insp-actions">
         <button type="button" class="chip-btn exc-mini-btn" id="btn-exc-plan-focus">구역 수직 평면</button>
         <button type="button" class="chip-btn exc-mini-btn" id="btn-exc-cmp-era1">1기(1908) 대조</button>
@@ -4101,7 +4118,7 @@ function buildActivePhotographerBeacon(p) {
   // 4. Floating clickable beacon badge
   const bDiv = document.createElement('div');
   bDiv.className = 'label-3d beacon-callout';
-  bDiv.textContent = `📍 [${formatPresetShortTag(p)} 촬영지점] ${p.spotName || '이 지점에서 촬영'} (클릭 시 사진 시점 복귀)`;
+  bDiv.textContent = `📍 [${formatPresetShortTag(p)} 촬영지점] ${spotText(p) || '이 지점에서 촬영'} (클릭 시 사진 시점 복귀)`;
   bDiv.addEventListener('click', (e) => {
     e.stopPropagation();
     setPhotoViewMode('first_person');
@@ -4311,8 +4328,8 @@ function drawLocatorMinimap() {
   if (lmCoords.length > 0) {
     refDist = Math.round(Math.hypot(lmCoords[0].x - p.camPos[0], lmCoords[0].z - p.camPos[2]));
   }
-  document.getElementById('plc-title').textContent = `📍 [${formatPresetShortTag(p)}] 촬영 위치 미니맵`;
-  document.getElementById('plc-foot').innerHTML = `<strong>${escapeHtml(p.spotName || p.direction.split(' (')[0])}</strong><br/>피사체 거리 ${refDist}m · 해발 ${p.camPos[1].toFixed(1)}m · ${wind} ${Math.round(az)}°`;
+  document.getElementById('plc-title').textContent = `📍 촬영 위치 [${formatPresetShortTag(p)}]`;
+  document.getElementById('plc-foot').innerHTML = `<strong>${escapeHtml(spotText(p) || p.direction.split(' (')[0])}</strong><br/>피사체 거리 ${refDist}m · 해발 ${p.camPos[1].toFixed(1)}m · ${wind} ${Math.round(az)}°`;
 }
 
 function setPhotoViewMode(mode) {
@@ -4381,7 +4398,7 @@ function setPhotoViewMode(mode) {
     layer.classList.remove('hidden');
     thumbWrap.classList.add('hidden');
     birdBtn.classList.remove('active');
-    birdBtn.textContent = '🚁 조감으로 촬영위치 보기';
+    birdBtn.textContent = '🚁 촬영 위치 보기';
     plcBtn.textContent = '조감 보기';
     layoutPhotoStageBox(p.aspect);
     flyCamera(state.presetAnchorPos.clone(), state.presetAnchorTgt.clone(), state.presetAnchorFov, 480);
@@ -4450,7 +4467,7 @@ function showPhotoOverlay(url, title = '외부 사진 중첩', alpha = 0.55, loc
 
   const birdBtn = document.getElementById('btn-pcb-bird');
   birdBtn.classList.remove('active');
-  birdBtn.textContent = '🚁 조감으로 촬영위치 보기';
+  birdBtn.textContent = '🚁 촬영 위치 보기';
   birdBtn.style.display = state.activePresetId ? 'inline-block' : 'none';
 
   document.getElementById('pcb-title').textContent = `📷 ${title}`;
@@ -4459,6 +4476,11 @@ function showPhotoOverlay(url, title = '외부 사진 중첩', alpha = 0.55, loc
   syncHighlightBox();
   updateEraVisibility();
   syncPhotoControlState();
+}
+
+// 촬영 지점 글에서 거리·높이 숫자와 작업 표시말을 뗀다. 숫자는 카메라 값에서 계산한 줄(피사체 거리·해발)에만 적어, 손으로 적어 둔 글과 서로 다르게 나오지 않게 한다
+function spotText(p) {
+  return String(p.spotName || '').replace(/\(뷰어 높이\)/g, '').replace(/,?\s*(카메라|뷰어)\s*(해발|높이)\s*[\d.]+\s*m/g, '').replace(/\s*약\s*[\d.]+\s*m/g, '').replace(/\s+,/g, ',').replace(/[,\s]+$/, '').trim();
 }
 
 function clearPhotoOverlay(silent = false, restorePrev = true) {
@@ -4597,7 +4619,7 @@ function activatePhotoPreset(id, compareMode = 'era') {
     ${basisLine}
     ${heightBasisLine}
     ${p.positionStatus ? `<strong>${escapeHtml(p.positionStatus)}</strong> — ${escapeHtml(p.positionNote || '화면의 카메라는 사진과 맞지 않는다.')}<br/>` : ''}
-    촬영지점: ${escapeHtml(p.spotName || p.direction)}<br/>
+    촬영지점: ${escapeHtml(spotText(p) || p.direction)}<br/>
     사각: ${escapeHtml(p.direction)}<br/>
     식별 지물: ${escapeHtml((p.visibleLandmarks || []).join(' · '))}<br/>
     출처: ${escapeHtml(String(p.source).replace(/,? ?SHA-256: [0-9a-f]+…?/g, ''))}
@@ -5685,13 +5707,16 @@ function updateTelemetry() {
   document.getElementById('tel-xz').textContent = `(${cx.toFixed(1)}, ${cz.toFixed(1)})m · ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
   document.getElementById('tel-elev').textContent = `${cy.toFixed(1)}m ASL (지면 ${groundRaw.toFixed(1)}m / +${agl.toFixed(1)}m)`;
   document.getElementById('tel-angles').textContent = `${wind} ${az.toFixed(1)}° · 앙각 ${pitch >= 0 ? '+' : ''}${pitch.toFixed(1)}°`;
-  document.getElementById('tel-target').textContent = `(${tx.toFixed(1)}, ${tz.toFixed(1)}) · 거리 ${dist.toFixed(1)}m · FOV ${camera.fov.toFixed(0)}°`;
+  // 사진을 찍은 시점에 고정해 보는 동안에는 화면이 그 사진의 화각으로 그려진다(camera.fov 는 바뀌지 않는다). 적는 값도 그 사진의 화각이다
+  const lockedToPhoto = state.photoViewMode === 'first_person' && Boolean(state.activePresetId) && !state.userHasOrbitedFromAnchor && state.presetAnchorFov;
+  const shownFov = lockedToPhoto ? state.presetAnchorFov : camera.fov;
+  document.getElementById('tel-target').textContent = `(${tx.toFixed(1)}, ${tz.toFixed(1)}) · 거리 ${dist.toFixed(1)}m · FOV ${shownFov.toFixed(0)}°`;
   document.getElementById('hud-compass').textContent = `${['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(az / 45) % 8]}쪽을 봄`;
 
   const rngFov = document.getElementById('rng-fov');
   if (document.activeElement !== rngFov) {
-    rngFov.value = String(Math.round(camera.fov));
-    document.getElementById('val-fov').textContent = `${Math.round(camera.fov)}°`;
+    rngFov.value = String(Math.round(shownFov));
+    document.getElementById('val-fov').textContent = `${Math.round(shownFov)}°`;
   }
   const rngAgl = document.getElementById('rng-eye-agl');
   if (document.activeElement !== rngAgl) {
@@ -6364,6 +6389,9 @@ async function init() {
     toast,
     setMapLayer: (key) => { state.savedMapBeforePhoto = null; setMapLayer(key); },
     flyHome: () => flyCamera(new THREE.Vector3(-195, 190, 235), new THREE.Vector3(35, 52, -25), 38, 700),
+    // 지금 지도를 보는 시점과, 적어 둔 시점으로 돌아가기(다른 것을 열었다가 돌아올 때 쓴다)
+    cameraView: () => ({ pos: camera.position.toArray(), tgt: controls.target.toArray(), fov: camera.fov }),
+    flyTo: (v) => { if (v?.pos && v?.tgt) flyCamera(new THREE.Vector3(...v.pos), new THREE.Vector3(...v.tgt), v.fov || 38, 500); },
   });
   const eraButtonsCount = document.querySelectorAll('.era-btn').length;
   const brandSubEl = document.getElementById('brand-sub-summary');

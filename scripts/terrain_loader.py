@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """연도별 땅 대장(viewer/data/terrain_periods.json) 단일 합성·조회 모듈.
 
-scripts/match_photo.py, scripts/apply_pre1978_ground.py, scripts/auto_matcher.py,
-scripts/check_after_change.py 가 모두 이 모듈을 통해 동일한 연도·시대 해석과
+scripts/match_photo.py, scripts/apply_pre1978_ground.py, scripts/auto_matcher.py 가 모두 이 모듈을 통해 동일한 연도·시대 해석과
 땅 높이 합성을 수행합니다.
 """
 import json

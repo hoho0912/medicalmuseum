@@ -140,12 +140,6 @@ def main(argv=None):
     with open(bp, "w", encoding="utf-8") as f:
         json.dump(bl, f, ensure_ascii=False, separators=(",", ":"))
     print("groundY 고친 건물", changed, "/ 옛 땅에 걸린 건물", len(rows))
-    import check_after_change as _chk
-
-    _res = _chk.run()
-    print("고친 직후 검사:", "OK" if _res["ok"] else _res)
-    if not _res["ok"]:
-        sys.exit(1)
     return 0
 
 

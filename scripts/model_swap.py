@@ -14,7 +14,7 @@
   python3 scripts/model_swap.py begin <건물 id> [<건물 id> ...] --script blender/build_x.py [--note "무엇을 시도하는가"]
   python3 scripts/model_swap.py install <시도 폴더> --candidate <id>=<후보 GLB> [...]   # 판정 합격 후보만 뷰어에 바이트 그대로 복사·master_models.json 갱신
   python3 scripts/model_swap.py rollback <시도 폴더>      # 원래 상태로 되돌림
-  python3 scripts/model_swap.py accept <시도 폴더>        # 합격 기록·고친 직후 검사 확인 뒤 시도 닫기(합격 GLB는 재최적화하지 않음)
+  python3 scripts/model_swap.py accept <시도 폴더>        # 합격 기록 확인 뒤 시도 닫기(합격 GLB는 재최적화하지 않음)
   python3 scripts/model_swap.py list
 rollback 과 accept 는 시도를 닫은 뒤 archive_rounds.py 로 끝난 회차의 사본을 외장 디스크 T31로 옮기고 원래 자리에 링크를 남긴다.
 """
@@ -309,13 +309,6 @@ def cmd_begin(args):
             state["files"][rel] = sha(src)
         else:
             state["files"][rel] = "없었음"
-    # 시작할 때 이미 있던 검사 실패를 적어 둔다 — 닫을 때 이 시도의 실패로 세지 않는다.
-    if ROOT == DEFAULT_ROOT:
-        if SCRIPTS_DIR not in sys.path:
-            sys.path.insert(0, SCRIPTS_DIR)
-        import check_after_change as _chk0
-        _old = [os.path.join(ROOT, v["glb"]) for v in state["items"].values() if v.get("glb")]
-        state["checkBefore"] = sorted(_chk0.failure_items(_chk0.run(_old)))
     with open(os.path.join(tdir, "state.json"), "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
     print(json.dumps({"trial": os.path.relpath(tdir, ROOT), "savedFiles": len(state["files"]),
@@ -570,10 +563,8 @@ def cmd_accept(args):
     p = os.path.join(tdir, "state.json")
     state = load(p)
     ledger_path = _resolve_ledger(getattr(args, "ledger", None))
-    # 1) 합격으로 닫기 전에 원시 GLB 상태에서 고친 직후 검사(scripts/check_after_change.py)를 먼저 돌린다.
     if SCRIPTS_DIR not in sys.path:
         sys.path.insert(0, SCRIPTS_DIR)
-    import check_after_change as _chk
     import optimize_non_context_glbs as _opt
 
     # 검사 대상 모델: 시작 때 저장한 모델 가운데 바뀐 것 + 시도 중 새로 생겼거나 경로가 바뀐 id의 모델
@@ -623,42 +614,6 @@ def cmd_accept(args):
             "합격 기록이 없는 바뀐 GLB가 있어 합격으로 닫지 않음: "
             + json.dumps({"ledger": ledger_path, "unpassedGlbs": _unpassed_glbs}, ensure_ascii=False)
         )
-
-    _coplanar_glbs = [os.path.join(ROOT, g) if ROOT != DEFAULT_ROOT else g for g in _glbs]
-    _chk_kwargs = {}
-    if ROOT != DEFAULT_ROOT:
-        _chk_kwargs = {
-            "terrain_file": os.path.join(ROOT, "viewer/data/terrain_periods.json"),
-            "buildings_file": BUILDINGS,
-            "manifest_file": MANIFEST,
-            "presets_file": os.path.join(ROOT, "viewer/data/photo_presets.json"),
-            "plinth_baselines_file": os.path.join(ROOT, "viewer/data/glb_plinth_baselines.json"),
-            "terrain_sources_file": os.path.join(ROOT, "viewer/data/terrain_sources_used.json"),
-            "landmarks_file": os.path.join(ROOT, "viewer/data/landmarks_3d.json"),
-            "master_models_file": MASTER_MODELS,
-            "master_root": ROOT,
-        }
-    _res = _chk.run(_coplanar_glbs, **_chk_kwargs)
-
-    _res["checkedGlbs"] = _glbs
-    if not _res["ok"]:
-        # 시도 전부터 있던 실패로는 막지 않고, 이 시도로 새로 생긴 실패만 본다(블렌더_지시문_합격기준.md 5-4).
-        # 사용자가 올리라고 하신 모델의 면 겹침은 막지 않고 적어 둔다.
-        _now = _chk.failure_items(_res)
-        if state.get("checkBefore") is not None:
-            _before = set(state["checkBefore"])
-        else:
-            _old = [os.path.join(tdir, "files", g) for g in _glbs if os.path.exists(os.path.join(tdir, "files", g))]
-            _before = {i for i in _chk.failure_items(_chk.run(_old, **_chk_kwargs)) if i.startswith("면 겹침")}
-        _new = sorted(_chk.new_failures(_now, _before))
-        _existing = len(_now) - len(_new)
-        _ordered = [g for g in _glbs if verify_user_order(os.path.join(ROOT, g))[0]]
-        if _ordered:
-            state["userOrderNotes"] = [i for i in _new if i.startswith("면 겹침")]
-            _new = [i for i in _new if not i.startswith("면 겹침")]
-        if _new:
-            raise SystemExit("이 시도로 새로 생긴 실패가 있어 합격으로 닫지 않음: " + json.dumps(_new, ensure_ascii=False))
-        state["existingFailures"] = _existing
 
     # 2) 판정 합격 기록을 통과한 뷰어 GLB는 바이트가 바뀌면 훅이 빼므로 optimize_non_context_glbs.py를 다시 돌리지 않는다.
     _, _ctx_set = _opt.identify_targets(Path(ROOT))

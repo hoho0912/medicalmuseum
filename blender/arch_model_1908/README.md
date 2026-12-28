@@ -2,7 +2,7 @@
 
 - 장면 파일: `blender/daehan_arch_model_1908.blend`. 뷰어의 3D 모델(GLB)로 내보내는 파일이 아니어서 `blender/master_models.json`에는 넣지 않는다.
 - 건물은 `blender/`의 건물별 원본에서 가져와 재질만 모형용으로 바꾼 사본이다. 원본을 고쳐도 이 장면은 저절로 바뀌지 않는다.
-- 큰 렌더링 그림과 첫 페이지의 원본 PNG는 외장 디스크 `T31/daehan_uiwon_보관_회차/dugong/out/`의 `arch_model_daehan_20261227`(첫 페이지 원본은 그 안의 `passes/`)과 `intro_20261227`에 있다.
+- 큰 렌더링 그림과 첫 페이지의 원본 PNG는 구글 드라이브 `대한의원_조사자료/06_3D모델링_지형/대한의원_건축모형_20261227/`의 `arch_model_daehan_20261227.zip`(첫 페이지 원본은 그 안의 `passes/`)과 `intro_20261227.zip`에 있다.
 
 ## 이 폴더의 파일
 

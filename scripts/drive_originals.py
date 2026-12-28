@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """원본 자료(이미지·PDF·글·3차원)를 구글 드라이브에 올리고, 파일마다 목록에 한 줄을 적고, 목록과 실제 파일을 견준다.
 
-원본은 드라이브에, 목록은 이 저장소에, 사본은 외장 디스크 T31에 둔다(2026-12-27 사용자 말씀).
+원본은 드라이브에, 목록은 이 저장소에 둔다(2026-12-27 사용자 말씀). 외장 디스크 T31은 수동 백업이다. add·scan 은 T31에 쓰지 않고, backup 을 돌릴 때만 복사한다(2026-12-28 사용자 말씀).
 - 목록: main 작업 폴더의 자료목록/원본파일_목록.csv. 파일 1개에 한 줄이다. 여기서만 고친다. 드라이브의 같은 이름 파일은 보기용 사본이다.
 - 드라이브(unrealmuseum1909):
     대한의원_원본자료   링크가 있는 사람은 누구나 볼 수 있다. 이 명령은 여기에 올리지 않는다(콘텐츠 원본은 content_originals.py).
@@ -11,7 +11,8 @@
 
 쓰는 법
   python3 scripts/drive_originals.py add <파일…> --to 02_도면 --title "…" --year 1919 --inst "국가기록원" --url https://… [--rights …] [--used <콘텐츠·사진 번호>] [--text <뽑은 글.txt>]
-  python3 scripts/drive_originals.py check [--hash]     목록에 없는 파일, 없어진 파일, 크기가 다른 파일, 사본이 없는 파일을 찾는다. --hash 는 내용까지 견준다(드라이브에서 받아 온다)
+  python3 scripts/drive_originals.py check [--hash]     목록에 없는 파일, 없어진 파일, 크기가 다른 파일을 찾고, 아직 백업하지 않은 파일의 수를 센다. --hash 는 내용까지 견준다(드라이브에서 받아 온다)
+  python3 scripts/drive_originals.py backup             T31에 사본이 없는 파일을 복사한다. T31을 연결하고 손으로 돌린다
   python3 scripts/drive_originals.py folders           작업 폴더에만 있고 드라이브에 없는 원본을 찾는다. 작업일지를 적을 때마다 worklog_sync.py 가 부른다
   python3 scripts/drive_originals.py scan               드라이브에 손으로 넣은 파일을 목록에 넣는다(제목 칸은 비어 있다)
   python3 scripts/drive_originals.py path <이름·번호·sha256 앞자리>    파일이 있는 경로를 출력한다
@@ -103,8 +104,6 @@ def walk():
 
 
 def add(a):
-    if not os.path.ismount(T31):
-        sys.exit("외장 디스크 T31이 연결되지 않아 사본을 둘 수 없다. 연결한 뒤 다시 돌린다.")
     rows = load()
     by_sha = {r["sha256"]: r for r in rows}
     used = {r["드라이브 경로"] for r in rows}
@@ -131,18 +130,18 @@ def add(a):
     if todo and not os.path.isdir(os.path.join(DRIVE, PRIVATE, top)):
         sys.exit(f"없는 종류 폴더다: {top}. 있는 것: " + ", ".join(sorted(x for x in os.listdir(os.path.join(DRIVE, PRIVATE)) if x[:2].isdigit())))
     for src, h, rel in todo:
-        for dst in (os.path.join(DRIVE, rel), os.path.join(COPY, rel)):
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(src, dst)
-            if sha(dst) != h:
-                sys.exit(f"복사한 파일이 원본과 다르다: {dst}")
+        dst = os.path.join(DRIVE, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+        if sha(dst) != h:
+            sys.exit(f"복사한 파일이 원본과 다르다: {dst}")
     ids = wait_ids([os.path.join(DRIVE, rel) for _, _, rel in todo])
     n = next_no(rows)
     text_rel = next((rel for src, _, rel in todo if a.text and src == a.text), "")
     for src, h, rel in todo:
         rows.append({"번호": n, "드라이브 경로": rel, "종류": kind(rel), "제목": a.title, "연도": a.year, "소장처": a.inst, "원래 주소": a.url, "이용 조건": a.rights,
                      "쓰인 곳": a.used, "공개": "비공개", "드라이브 번호": ids.get(os.path.join(DRIVE, rel), ""), "크기": os.path.getsize(src), "sha256": h,
-                     "글자 파일": text_rel if rel != text_rel else "", "외장하드 사본": os.path.relpath(os.path.join(COPY, rel), T31)})
+                     "글자 파일": text_rel if rel != text_rel else "", "외장하드 사본": ""})
         print(f"{n}번 {rel}")
         n += 1
     if todo:
@@ -157,17 +156,37 @@ def scan(_):
         if rel in have:
             continue
         h = sha(p)
-        copy = ""
-        if os.path.ismount(T31):
-            dst = os.path.join(COPY, rel)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(p, dst)
-            copy = os.path.relpath(dst, T31)
         rows.append({"번호": n, "드라이브 경로": rel, "종류": kind(rel), "공개": "공개" if rel.startswith(PUBLIC) else "비공개", "드라이브 번호": drive_id(p),
-                     "크기": os.path.getsize(p), "sha256": h, "외장하드 사본": copy})
+                     "크기": os.path.getsize(p), "sha256": h, "외장하드 사본": ""})
         n, new = n + 1, new + 1
     save(rows)
     print(f"새로 넣은 파일 {new}개. 제목·연도·소장처·주소 칸을 채운다.")
+
+
+def backup(_):
+    """목록에 있고 T31에 사본이 없는 파일을 복사하고, 해시가 목록과 같을 때만 사본 칸을 적는다."""
+    if not os.path.ismount(T31):
+        sys.exit("외장 디스크 T31이 연결되지 않았다. 연결한 뒤 다시 돌린다.")
+    rows, done, bad = load(), 0, []
+    for r in rows:
+        if r["외장하드 사본"] and os.path.isfile(os.path.join(T31, r["외장하드 사본"])):
+            continue
+        src, dst = os.path.join(DRIVE, r["드라이브 경로"]), os.path.join(COPY, r["드라이브 경로"])
+        if not os.path.isfile(src):
+            bad.append(f"드라이브에 없는 파일: {r['번호']}번 {r['드라이브 경로']}")
+            continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst + ".part")
+        if sha(dst + ".part") != r["sha256"]:
+            os.remove(dst + ".part")
+            bad.append(f"복사한 파일이 목록의 해시와 다르다: {r['번호']}번 {r['드라이브 경로']}")
+            continue
+        os.replace(dst + ".part", dst)
+        r["외장하드 사본"], done = os.path.relpath(dst, T31), done + 1
+    if done:
+        save(rows)
+    print(f"T31에 백업한 파일 {done}개, 백업하지 못한 파일 {len(bad)}개" + "".join("\n  " + b for b in bad))
+    return 1 if bad else 0
 
 
 def check(a):
@@ -181,14 +200,16 @@ def check(a):
     mounted = os.path.ismount(T31)
     if mounted:
         for r in rows:
-            p = os.path.join(T31, r["외장하드 사본"]) if r["외장하드 사본"] else ""
-            if not p or not os.path.isfile(p):
+            if not r["외장하드 사본"]:  # 아직 백업하지 않은 파일은 걸린 것이 아니다
+                continue
+            p = os.path.join(T31, r["외장하드 사본"])
+            if not os.path.isfile(p):
                 bad.append(f"외장하드 사본이 없음: {r['번호']}번 {r['드라이브 경로']}")
             elif os.path.getsize(p) != int(r["크기"]):
                 bad.append(f"외장하드 사본의 크기가 다름: {r['번호']}번")
     if a.hash:
         bad += [f"내용이 다름: {p}" for p, r in listed.items() if p in real and sha(real[p]) != r["sha256"]]
-    print(json.dumps({"목록": len(rows), "드라이브 파일": len(real), "외장하드": "견줌" if mounted else "연결되지 않아 견주지 않음", "걸린 것": len(bad), "앞 30개": bad[:30]}, ensure_ascii=False, indent=1))
+    print(json.dumps({"목록": len(rows), "드라이브 파일": len(real), "외장하드": "견줌" if mounted else "연결되지 않아 견주지 않음", "아직 백업하지 않은 파일": sum(not r["외장하드 사본"] for r in rows), "걸린 것": len(bad), "앞 30개": bad[:30]}, ensure_ascii=False, indent=1))
     return 1 if bad else 0
 
 
@@ -247,11 +268,12 @@ if __name__ == "__main__":
         p.add_argument("--" + k, default="", required=k in ("inst", "url"))
     p.set_defaults(f=add)
     sub.add_parser("scan").set_defaults(f=scan)
+    sub.add_parser("backup").set_defaults(f=backup)
     sub.add_parser("folders").set_defaults(f=folders)
     p = sub.add_parser("check"); p.add_argument("--hash", action="store_true"); p.set_defaults(f=check)
     p = sub.add_parser("path"); p.add_argument("key"); p.set_defaults(f=path)
     o = ap.parse_args()
-    if o.cmd in ("add", "scan"):  # 여러 세션이 한꺼번에 목록을 고치지 않게 한다
+    if o.cmd in ("add", "scan", "backup"):  # 여러 세션이 한꺼번에 목록을 고치지 않게 한다
         os.makedirs(os.path.dirname(LIST), exist_ok=True)
         lock = open(os.path.join(originals.main_folder(), ".git", "drive_originals.lock"), "w")
         fcntl.flock(lock, fcntl.LOCK_EX)

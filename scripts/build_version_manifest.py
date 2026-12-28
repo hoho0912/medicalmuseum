@@ -143,9 +143,8 @@ def main():
 
     stats = verify_integrity()
 
-    # 판 올림은 파일 목록과 판 번호만 묶는다. 내용 검사(시대·지붕 겹침)는 여기서 돌리지 않는다 —
-    # 고친 쪽이 고친 직후에 scripts/check_after_change.py 로 돌린다(2026-12-12 사용자 말씀: 지적한 버그의
-    # 검사를 판 올림에 모아 두는 구조를 고칠 것). 새 검사를 여기에 붙이지 않는다.
+    # 판 올림은 파일 목록과 판 번호만 묶는다. 내용 검사(시대·지붕 겹침)는 여기서 돌리지 않는다
+    # (2026-12-12 사용자 말씀: 지적한 버그의 검사를 판 올림에 모아 두는 구조를 고칠 것). 새 검사를 여기에 붙이지 않는다.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
     with open(VERSION_JSON, encoding="utf-8") as f:

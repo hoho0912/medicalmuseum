@@ -19,6 +19,9 @@
               python3 scripts/realign_presets.py close --id <프리셋> --tried "<해 본 방법과 남은 차이>"
               # 통과하던 사진이 9-3을 다 밟아도 맞지 않을 때 검사 불통과로 닫는다. 그 사진은 판정에 쓰지 않는다.
               # 커밋 전 검사가 이 기록이 없거나 옛것이거나 통과하던 것이 불통과가 되면 커밋을 막는다(2026-12-18).
+  premise     python3 scripts/realign_presets.py premise --id <프리셋> --range   # 촬영점을 새로 구할 때 가장 먼저 돌린다
+              # 그 시기의 땅에서 거리마다, 사진에 보이는 점이 땅에 가리지 않는지·사람 키·그때 렌즈를 보고 놓일 수 있는 거리를 출력한다.
+              # solve --apply 와 seen 맞음은 전제에 맞지 않는 카메라를 받지 않는다(2026-12-29).
 
 화면 확인은 기존 명령을 쓴다: python3 scripts/match_photo.py qa --preset-id <프리셋> --tag <이름>
 """
@@ -362,7 +365,7 @@ def solve_pnp_seeded(corrs, w, h, dem, seed_cam, mode="shift", agl_floor=1.10, a
     }
 
 
-STYLE_TABLE = os.path.join(BASE, "촬영방식_앵커표_20261215.md")
+STYLE_TABLE = os.path.join(BASE, "기준문서/사진정합_기준.md")
 
 
 def style_note(ctx, pid, hfov=None):
@@ -385,7 +388,7 @@ def style_note(ctx, pid, hfov=None):
         t += " · 앵커표에 이 사진 없음, 유리건판 첫 가정 175mm"
     else:
         t += " · 앵커표에 이 사진 없음, 엽서·책 후보 125·175·235mm"
-    return t + " | 차례는 블렌더_지시문_합격기준.md 11-1～11-5, 촬영 방식 견주기는 scripts/photo_style_solve.py"
+    return t + " | 차례는 기준문서/사진정합_기준.md 0절, 촬영 방식 견주기는 scripts/photo_style_solve.py"
 
 
 def solve_entry(ctx, pid, seed=None):
@@ -400,10 +403,10 @@ def solve_entry(ctx, pid, seed=None):
     lo_agl = max([v for v in (s.get("aglFloor"), band[0] if band else None) if v is not None], default=None)
     if lo_agl is not None and sol.get("aglM") is not None and sol["aglM"] <= lo_agl + 0.02:
         print(f"[높이 하한] {pid}: 땅 위 {sol['aglM']}m 가 하한 {lo_agl}m 에 걸렸다 — 이 사진의 하한을 풀고 다시 맞춘다"
-              "(.agents/rules/alignment-commands.md 1절)", file=sys.stderr)
+              "(기준문서/사진정합_기준.md 4절 2번)", file=sys.stderr)
     if band and band[1] < 90.0 and sol.get("aglM") is not None and sol["aglM"] >= band[1] - 0.02:
         print(f"[높이 한도] {pid}: 땅 위 {sol['aglM']}m 가 위 한도 {band[1]}m 에 걸렸다 — 이 사진의 위 한도를 풀고 다시 맞춘다"
-              "(.agents/rules/alignment-commands.md 1절)", file=sys.stderr)
+              "(기준문서/사진정합_기준.md 4절 2번)", file=sys.stderr)
     print(style_note(ctx, pid, sol["hfov"]), file=sys.stderr)
     return p, e, dem, corrs, (w, h), sol
 
@@ -451,7 +454,12 @@ def cmd_solve(args):
         before = {"camPos": p["camPos"], "hfov": p["hfov"], "rmsPx": eval_pose_rms(p, corrs, w, h)}
         move = round(math.dist(before["camPos"], sol["camPos"]), 2)
         print(json.dumps({"id": pid, "before": before, "after": sol, "camMoveM": move, "reproduces": e.get("reproduces"), "strategy": e.get("solve", {}).get("strategy")}, ensure_ascii=False))
+        q = premise_row(ctx, pid, sol_pose(sol))
+        print(premise_text(q))
         if not args.apply:
+            continue
+        if not q["pass"]:
+            print(f"  적용하지 않음: {pid} 는 전제에 맞지 않는다. realign_presets.py premise --id {pid} --range 로 놓일 수 있는 거리를 먼저 찾고 solve.camBounds 에 적는다.")
             continue
         if not e.get("reproduces") and not args.force:
             print(f"  적용하지 않음: {pid} 는 재현 시험에서 같은 카메라가 나오지 않은 프리셋이다(원래 풀이: {e.get('solve', {}).get('strategy')}, 출처 {e.get('source')}). 결과를 보고 쓰려면 --force.")
@@ -601,6 +609,140 @@ def gate_row(ctx, pid, reseed=True):
             "hfov": round(pose[5], 1), "aglM": agl, "platformM": plat, "frame": e.get("frame"), "pass": not fails, "fails": fails, "warns": warns}
 
 
+# ── 촬영점의 전제(2026-12-29) ──
+# 건물의 점만으로 풀면 가까운 자리와 먼 자리가 거의 같은 오차로 나온다. 점으로 풀기 전에, 그때의 땅·사진기·사람 키로 그 자리에서 찍을 수 있는지를 먼저 본다.
+#   땅: 사진에서 짚은 점은 사진에 보이는 점이다. 사진기에서 그 점으로 가는 시선을 그 시기의 땅이 가리면 그 자리에서 찍은 사진이 아니다.
+#   사진기: 1945년까지의 초점 거리(긴 변 164mm 환산)는 앵커표에서 읽은 가장 짧은 후보와 가장 긴 값 사이다. 책·신문은 가장자리가 잘려 길게 나올 수 있어 알림으로만 적는다.
+#   사람: 정합점 파일의 people 에 적은, 땅을 딛고 서 있는 사람의 발과 머리로 키를 계산한다(모자를 쓴 채).
+PREMISE = {
+    "sightM": 0.30,              # 땅이 시선보다 이만큼 넘게 높으면 가림(땅 격자의 오차)
+    "sightSkipM": 5.0,           # 점 바로 앞 이 거리 안의 땅은 보지 않는다
+    "lensMm": (125.0, 331.0),    # 기준문서/사진정합_기준.md 10절
+    "personM": (1.45, 1.90),
+}
+
+
+def sight_block(dem, cam, pos):
+    """cam 에서 pos 로 가는 시선보다 땅이 가장 많이 높은 만큼(m)과 그 자리. 가리지 않으면 음수."""
+    d = math.hypot(pos[0] - cam[0], pos[2] - cam[2])
+    worst = (-99.0, None)
+    n = max(20, int(d * 2))
+    for i in range(1, n):
+        t = i / n
+        if t * d < 1.0 or (1 - t) * d < PREMISE["sightSkipM"]:
+            continue
+        x, y, z = (cam[k] + (pos[k] - cam[k]) * t for k in range(3))
+        g = tl.sample_dem(dem, x, z)
+        if g is not None and g - y > worst[0]:
+            worst = (g - y, (round(x, 1), round(z, 1)))
+    return worst
+
+
+def person_height(dem, pose, uv_foot, uv_head, w, h):
+    """발이 땅에 닿은 자리까지의 거리와 키(m). 발의 시선이 땅에 닿지 않으면 None."""
+    f, r, u = _basis(pose[3], pose[4])
+    fu = 1.0 / (2.0 * math.tan(math.radians(pose[5]) * 0.5))
+    fv = fu * w / h
+
+    def ray(uv):
+        a, b = (uv[0] - pose[6]) / fu, (pose[7] - uv[1]) / fv
+        return [f[k] + a * r[k] + b * u[k] for k in range(3)]
+    lo, hi = ray(uv_foot), ray(uv_head)
+    t = 1.0
+    while t < 150.0:
+        x, y, z = (pose[k] + lo[k] * t for k in range(3))
+        g = tl.sample_dem(dem, x, z)
+        if g is not None and y <= g:
+            k = t * math.hypot(lo[0], lo[2]) / max(1e-6, math.hypot(hi[0], hi[2]))
+            return round(math.hypot(x - pose[0], z - pose[2]), 1), round(pose[1] + hi[1] * k - y, 2)
+        t += 0.02
+    return None
+
+
+def premise_row(ctx, pid, pose=None):
+    """전제에 맞는지. fails 가 비어 있지 않으면 그 자리에서 찍은 사진으로 볼 수 없다."""
+    p, e = ctx.by_id[pid], ctx.points["presets"].get(pid) or {}
+    dem, (w, h) = ctx.dem_for(p), ctx.photo_size(p)
+    pose = pose or pose_of(p)
+    fails, warns, info = [], [], []
+    if e.get("points") and not missing_refs(ctx, e):
+        worst = (-99.0, None, None)
+        for c in resolve_points(ctx, e, dem):
+            if c.get("constraint"):
+                continue  # 선과, 높이를 모르는 점은 시선을 정할 수 없다
+            b, at = sight_block(dem, pose, c["pos"])
+            if b > worst[0]:
+                worst = (b, at, c["name"])
+        if worst[2]:
+            info.append(f"시선보다 땅이 {worst[0]:+.2f}m({worst[2]})")
+            if worst[0] > PREMISE["sightM"]:
+                fails.append(f"사진에 보이는 점이 땅에 {worst[0]:.2f}m 가림({worst[2]}, 가리는 곳 {worst[1]})")
+        touch = [c["name"] for c in resolve_points(ctx, e, dem) if not c.get("constraint") and (g := tl.sample_dem(dem, c["pos"][0], c["pos"][2])) is not None and c["pos"][1] - g < 1.5]
+        if not touch and not e.get("people"):
+            warns.append("땅에 닿은 점도 사람도 없어 땅과 높이를 가르지 못함")
+    for q in e.get("people") or []:
+        r = person_height(dem, pose, q["foot"], q["head"], w, h)
+        if r is None:
+            fails.append(f"{q['name']}: 발이 땅에 닿지 않음")
+            continue
+        info.append(f"{q['name']} {r[0]}m 앞, 키 {r[1]}m")
+        if not PREMISE["personM"][0] <= r[1] <= PREMISE["personM"][1]:
+            fails.append(f"{q['name']}의 키가 {r[1]}m로 나옴")
+    yr = tl.resolve_preset_shot_year(p)
+    if yr and yr <= 1945:
+        mm = 82.0 * (1 if w >= h else w / h) / math.tan(math.radians(pose[5] / 2))
+        info.append(f"초점 {mm:.0f}mm")
+        if not PREMISE["lensMm"][0] <= mm <= PREMISE["lensMm"][1]:
+            warns.append(f"초점 {mm:.0f}mm가 그때 렌즈의 범위 {PREMISE['lensMm'][0]:.0f}～{PREMISE['lensMm'][1]:.0f}mm 밖")
+    return {"id": pid, "pass": not fails, "fails": fails, "warns": warns, "info": info}
+
+
+def premise_text(r):
+    return f"[전제] {r['id']}: {'맞음' if r['pass'] else '맞지 않음 ← ' + ' · '.join(r['fails'])} | " + " · ".join(r["info"]) + ("" if not r["warns"] else " [알림: " + " · ".join(r["warns"]) + "]")
+
+
+def sol_pose(sol):
+    return pose_of({"camPos": sol["camPos"], "target": sol["target"], "hfov": sol["hfov"], "principalPoint": sol["principalPoint"]})
+
+
+def cmd_premise(args):
+    """지금 카메라가 전제에 맞는지 보고, --range 면 거리마다 풀어 전제와 풀이 오차가 함께 맞는 거리를 출력한다."""
+    ctx = Context()
+    ids = args.id or [p["id"] for p in ctx.presets if p["id"] in ctx.points["presets"]]
+    bad = 0
+    for pid in ids:
+        r = premise_row(ctx, pid)
+        bad += not r["pass"]
+        if args.id or not r["pass"]:
+            print(premise_text(r))
+        if not args.range:
+            continue
+        p, e = ctx.by_id[pid], ctx.points["presets"][pid]
+        dem, (w, h) = ctx.dem_for(p), ctx.photo_size(p)
+        corrs, pose, s = resolve_points(ctx, e, dem), pose_of(p), e.get("solve", {})
+        pts = [c["pos"] for c in corrs]
+        mx, mz = (sum(q[k] for q in pts) / len(pts) for k in (0, 2))
+        d0 = math.hypot(pose[0] - mx, pose[2] - mz)
+        ok = []
+        for hh in args.height or [0.9, 1.2, 1.5]:
+            for k in (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.45):
+                x, z = mx + (pose[0] - mx) * k, mz + (pose[2] - mz) * k
+                y = tl.sample_dem(dem, x, z) + hh
+                near = max(1.0, d0 * 0.03)
+                sd = [x, y, z] + pose[3:]
+                sol = solve_pnp_seeded(corrs, w, h, dem, sd, mode=s.get("mode", "shift"), agl_floor=None, agl_target_band=None,
+                                       cam_bounds={"x": [x - near, x + near], "y": [y - 0.05, y + 0.05], "z": [z - near, z + near]})
+                q = premise_row(ctx, pid, sol_pose(sol))
+                pct = _pct(sol["rmsPx"], w)
+                good = q["pass"] and not q["warns"] and pct <= GATE["rmsPctW"]
+                if good:
+                    ok.append((d0 * k, hh))
+                print(f"  {'○' if good else '×'} 거리 {d0 * k:6.1f}m 땅 위 {hh}m 오차 {pct:.2f}% | " + " · ".join(q["fails"] + q["warns"] or q["info"]))
+        print("  놓일 수 있는 거리: " + (f"{min(a for a, _ in ok):.0f}～{max(a for a, _ in ok):.0f}m, 땅 위 {min(b for _, b in ok)}～{max(b for _, b in ok)}m" if ok else "없음 — 점, 땅, 높은 발판을 다시 본다"))
+    print(f"전제 {len(ids)}종 · 맞지 않음 {bad}종")
+    sys.exit(1 if bad else 0)
+
+
 def cmd_gate(args):
     ctx = Context()
     ids = args.id or [p["id"] for p in ctx.presets]
@@ -620,6 +762,8 @@ def cmd_gate(args):
         if r.get("missingRefs"):
             print(f"검사 못함 {r['id']:<40} ← {r['fails'][0]}")
             continue
+        if args.id:
+            print(premise_text(premise_row(ctx, r["id"])))
         print(f"{'통과  ' if r['pass'] else '불통과'} {r['id']:<40} RMS {r['rmsPx']:>6.1f}px  뺀점 {r['looMedPx']}/{r['looMaxPx']}px  "
               f"주점 {r['principalPoint']}  화각 {r['hfov']}°  땅위 {r['aglM']:+.2f}m" + ("" if r["pass"] else "  ← " + " · ".join(r["fails"])) + ("" if not r["warns"] else "  [알림: " + " · ".join(r["warns"]) + "]"))
     print(f"검사 {len(rows)}종 · 통과 {len(rows) - len(bad)}종 · 불통과 {len(bad)}종 · 정합점 없음 {len(missing)}종")
@@ -719,6 +863,8 @@ def check_record(ctx=None):
             issues.append({"id": pid, "reason": "record_missing"})
         elif row.get("key") != key:
             issues.append({"id": pid, "reason": "record_stale"})
+        elif (head.get(pid) or {}).get("key") != key and not (row.get("seen") or {}).get("premiseReason") and not (pr := premise_row(ctx, pid))["pass"]:
+            issues.append({"id": pid, "reason": "premise_fail", "detail": pr["fails"]})
         elif not row.get("pass") and not row.get("closed") and (row.get("regressed") or (head.get(pid) or {}).get("pass")):
             issues.append({"id": pid, "reason": "pass_to_fail", "detail": row.get("fails")})
         states[state_of(row, key)].append(pid)
@@ -769,6 +915,9 @@ def cmd_seen(args):
     key, row = input_key(ctx, args.id), rec["rows"].get(args.id)
     if not row or row.get("key") != key:
         sys.exit("적지 않음: 기록이 옛것이다. record 를 먼저 돌린다.")
+    q = premise_row(ctx, args.id)
+    if args.result == "맞음" and not q["pass"] and not args.premise:
+        sys.exit("적지 않음: 외곽선이 겹쳐도 그 자리에서 찍을 수 없는 카메라다. " + " · ".join(q["fails"]) + ". 촬영점을 다시 정하거나, 까닭(높은 발판 등)을 자료로 확인했으면 --premise 에 적는다.")
     if os.path.getmtime(args.image) < os.path.getmtime(PRESETS_PATH):
         sys.exit("적지 않음: 겹친 그림이 photo_presets.json 보다 오래됐다. match_photo.py qa --outline 으로 다시 만든다.")
     with open(args.image, "rb") as f:
@@ -784,6 +933,9 @@ def cmd_seen(args):
     if miss:
         sys.exit("적지 않음: 화면 안에 드는 건물마다 본 것을 적는다. 빠진 건물: " + ", ".join(f"{b}({need[b]})" for b in miss))
     row["seen"] = {"buildings": got, "result": args.result, "key": key or "no-points", "image": os.path.relpath(os.path.abspath(args.image), BASE), "sha256": digest, "note": args.note}
+    row["seen"]["premise"] = premise_text(q).split(": ", 1)[1]
+    if args.premise:
+        row["seen"]["premiseReason"] = args.premise
     save_record(rec)
     bad = off_buildings(row)
     print(f"{args.result} {args.id}" + (" · 어긋난 건물: " + ", ".join(ctx.bldg[b].get("name", b) for b in bad) if bad else ""))
@@ -866,7 +1018,13 @@ def main():
     v.add_argument("--note", required=True)
     v.add_argument("--building", action="append", help="건물id=맞음|어긋남|안 보임. 화면 안에 드는 특징점 건물마다 1개씩")
     v.add_argument("--result", choices=["맞음", "어긋남"], required=True, help="겹친 그림에서 건물 외곽선이 사진의 건물과 겹치는가")
+    v.add_argument("--premise", help="전제에 맞지 않는데 맞음으로 적는 까닭(자료로 확인한 발판·장비 등)")
     v.set_defaults(func=cmd_seen)
+    m = sub.add_parser("premise", help="촬영점의 전제: 땅에 가리는지·사람 키·그때 렌즈. 점으로 풀기 전에 먼저 돌린다")
+    m.add_argument("--id", action="append")
+    m.add_argument("--range", action="store_true", help="거리마다 풀어 놓일 수 있는 거리를 출력")
+    m.add_argument("--height", action="append", type=float, help="땅 위 사진기 높이(m). 적지 않으면 0.9·1.2·1.5")
+    m.set_defaults(func=cmd_premise)
     z = sub.add_parser("close", help="통과하던 사진이 끝내 맞지 않을 때 해 본 방법을 적고 닫음")
     z.add_argument("--id", required=True)
     z.add_argument("--tried", required=True)

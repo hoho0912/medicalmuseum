@@ -2,7 +2,7 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 129,
+  "modelCount": 130,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
@@ -303,6 +303,14 @@
       "originScript": "blender/build_era23_complete.py",
       "protectedInBatch": false,
       "glbSha256": "d2d8c6e5c30db3ba74df822075905c2a25357448d98cb840224de960ea29d6e6"
+    },
+    "keijo_weather_station_1907": {
+      "blend": "blender/keijo_weather_station_1907.blend",
+      "glb": "viewer/assets/models/keijo_weather_station_1907.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "866a200762502e86b7e49252d727a53e7aa186085083b01daec2c933990db54c",
+      "lastInstalledAt": "2026-12-29 07:44:30"
     },
     "kitchen_1908": {
       "blend": "blender/kitchen_1908.blend",

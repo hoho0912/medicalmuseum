@@ -275,6 +275,21 @@
 "inscription:DH-VIS-050",
 "photo:preset_1923_annual8_sw",
 "같은 연보"
+],
+[
+"photo:preset_1911_annual1_wide",
+"photo:preset_1912_maeil_expanded",
+"같은 원판을 신문에 실은 사진"
+],
+[
+"photo:preset_1912_maeil_expanded",
+"content:exp29_nl_ms_19120309_expanded_hospital",
+"같은 사진"
+],
+[
+"photo:preset_1913_medical_society",
+"content:exp29_nl_ms_19130516_medical_meeting",
+"같은 사진"
 ]
 ]
 }

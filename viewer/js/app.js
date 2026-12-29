@@ -18,7 +18,9 @@ import { solveShiftLensPnP } from './pnp_solver.js';
 import { buildExcavationSystem, matchesExcavationFilter } from './excavation.js';
 import { buildMadeungsanOverlay } from './madeungsan_overlay.js';
 import { buildClockVisibilitySystem } from './clock_visibility.js';
+import { buildMainInteriorSystem } from './main_interior.js';
 import { createExplorer } from './explore.js';
+import { wireAsk } from './ask.js';
 import { buildingViewpoint } from './viewpoint.js';
 
 const MAP_URLS = {
@@ -91,6 +93,12 @@ const state = {
   clockVisOpacity: 0.82,
   showClockVisRings: true,
   clockVisHiddenZones: new Set(),
+  showMainInterior: false,
+  activeInteriorId: null, // null | 'daehan_main' | 'charity_ward_sw_1916'
+  mainInteriorMode: '1f', // '1f' | '2f' | 'split'
+  showMainIntLabels: true,
+  showMainIntFurniture: true,
+  selectedMainIntRoomId: null,
   leftIndexTab: 'all', // 'all' | 'buildings' | 'contents' | 'inscriptions' | 'photos' | 'excavation'
   searchScope: 'era', // 'era' (지금 시대) | 'all' (모든 시대)
   drawer: null, // 오른쪽 창: 'detail' | 'map' | 'photo' | 'help' | null
@@ -142,6 +150,10 @@ let madeungsanData = null;
 let madeungsanSys = null;
 let clockVisData = null;
 let clockVisSys = null;
+let mainInteriorData = null;
+let mainInteriorSys = null;
+let medSchoolInteriorData = null;
+let medSchoolInteriorSys = null;
 let landmarks3dData = null;
 let archiveVersionData = null;
 let mapCalibMetrics = null;
@@ -363,6 +375,69 @@ function formatPresetShortTag(p) {
   return isPresetYearPublishedDifferent(p) ? `수록 ${p.year}` : `${p.year}`;
 }
 
+// ---------- 「사진 비교」 창의 사진 고르기 ----------
+const YEONGHUIJEON_PLATE = /^(?:\d{4} )?국립중앙박물관 유리건판\(건판 (\d+)\) — (.+)$/;
+
+let photoPickerHtml = '';
+
+function photoPickGroupOf(p) {
+  return p.userSaved || p.id === 'preset_live_pnp' ? 'mine' : String(getPresetEra(p));
+}
+
+// 제목 앞의 해는 바로 아래 줄에 촬영·수록 시기로 적으므로 뺀다
+function photoPickRow(p) {
+  const plate = YEONGHUIJEON_PLATE.exec(p.title);
+  const title = plate ? plate[2] : p.title.replace(/^\d{4}(?:～\d{4})?(?:년대|년경|경| 무렵)? /, '');
+  const when = p.id === 'preset_live_pnp' ? '외부 사진' : formatPresetYearFull(p);
+  const meta = [when, plate ? `건판 ${plate[1]}` : '', p.positionStatus || ''].filter(Boolean).join(' · ');
+  const on = state.activePresetId === p.id;
+  return `<button type="button" class="res-item photo-pick-item${on ? ' selected' : ''}" data-pick-photo="${escapeHtml(p.id)}"${on ? ' aria-current="true"' : ''} title="${escapeHtml(p.title)}"><img class="res-thumb" src="${escapeHtml(p.photoUrl)}" alt="" loading="lazy" /><span class="res-body"><span class="res-title">${escapeHtml(title)}</span><span class="res-meta">${escapeHtml(meta)}</span></span></button>`;
+}
+
+// 시대 단추에서 고른 시대의 사진만 찍은 차례로 보인다. 사진을 켜면 그 사진 1줄로 접는다
+function syncPhotoPicker() {
+  const box = document.getElementById('photo-picker');
+  if (!box || !Array.isArray(presetsData)) return;
+  const groups = new Map();
+  for (const p of presetsData) {
+    const key = photoPickGroupOf(p);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  const keys = [...groups.keys()].sort((a, b) => (a === 'mine') - (b === 'mine') || Number(a) - Number(b));
+  const active = presetsData.find((p) => p.id === state.activePresetId);
+  let html = '';
+  if (active) {
+    html += photoPickRow(active)
+      + `<button type="button" class="link-btn" data-pick-toggle aria-expanded="${Boolean(state.photoPickOpen)}">${state.photoPickOpen ? '사진 목록 접기' : '다른 사진 고르기'}</button>`;
+  }
+  if (!active || state.photoPickOpen) {
+    const wanted = state.photoPickGroup ?? String(state.era);
+    const cur = groups.has(wanted) ? wanted : keys[0];
+    const eraYears = (k) => document.querySelector(`.era-btn[data-era="${k}"] .era-year`)?.textContent.split('·').pop().trim() || '';
+    html += `<div class="photo-pick-eras" role="group" aria-label="사진의 시대">${keys.map((k) => {
+      const n = groups.get(k).length;
+      const [top, sub] = k === 'mine' ? ['내가 저장한', `사진 ${n}장`] : [`${k}기 <strong>${n}장</strong>`, escapeHtml(eraYears(k))];
+      return `<button type="button" class="photo-pick-era${k === cur ? ' active' : ''}" data-pick-group="${k}" aria-pressed="${k === cur}"><span>${top}</span><span>${sub}</span></button>`;
+    }).join('')}</div>`;
+    const list = [...(groups.get(cur) || [])];
+    if (cur !== 'mine') list.sort((a, b) => getPresetShotYear(a) - getPresetShotYear(b));
+    const plates = list.filter((p) => YEONGHUIJEON_PLATE.test(p.title));
+    const rest = list.filter((p) => !plates.includes(p));
+    const part = (name, rows) => `<div class="group-head"><span>${name} <strong>${rows.length}장</strong></span></div>${rows.map(photoPickRow).join('')}`;
+    html += `<div class="photo-pick-list" data-group="${cur}">${plates.length && rest.length
+      ? part('병원', rest) + part('영희전 · 1925년 국립중앙박물관 유리건판', plates)
+      : list.map(photoPickRow).join('')}</div>`;
+  }
+  if (photoPickerHtml === html) return;
+  const old = box.querySelector('.photo-pick-list');
+  const keep = old ? { group: old.dataset.group, top: old.scrollTop } : null;
+  box.innerHTML = html;
+  photoPickerHtml = html;
+  const now = box.querySelector('.photo-pick-list');
+  if (now && keep?.group === now.dataset.group) now.scrollTop = keep.top;
+}
+
 function formatPresetEraBtnYear(p) {
   if (!p) return '';
   const f = Number.isInteger(p.shotFrom) ? p.shotFrom : null;
@@ -555,11 +630,16 @@ function getSafeCenterHorizontalBounds(vw) {
   if (document.body.classList.contains('panels-collapsed')) {
     return { leftMin: 24, rightMax: vw - 24 };
   }
-  const pLeft = document.getElementById('panel-left');
-  const pRight = document.getElementById('panel-right');
-  const lRect = (pLeft && !pLeft.classList.contains('collapsed')) ? pLeft.getBoundingClientRect() : null;
-  const rRect = (pRight && !pRight.classList.contains('collapsed')) ? pRight.getBoundingClientRect() : null;
-  const leftMin = lRect ? Math.ceil(lRect.right + 10) : 24;
+  // 글 칸(목록·고른 자료·보고서)은 모두 왼쪽에, 설정 칸은 오른쪽에 있다. 보이는 칸의 끝을 지도의 끝으로 본다
+  const shown = (id) => {
+    const el = document.getElementById(id);
+    return el && !el.classList.contains('collapsed') && !el.classList.contains('hidden') && getComputedStyle(el).visibility !== 'hidden' ? el.getBoundingClientRect() : null;
+  };
+  // 너비 1,000픽셀까지는 고른 자료가 오른쪽에 나오고 보고서는 화면을 덮는다
+  const narrow = vw <= 1000;
+  const lefts = (narrow ? ['panel-left'] : ['panel-left', 'panel-detail', 'report-reader']).map(shown).filter(Boolean).map((r) => r.right);
+  const rRect = shown('panel-right') || (narrow ? shown('panel-detail') : null);
+  const leftMin = lefts.length ? Math.ceil(Math.max(...lefts) + 10) : 24;
   const rightMax = rRect ? Math.floor(rRect.left - 12) : vw - 24;
   return { leftMin, rightMax };
 }
@@ -2393,10 +2473,19 @@ function updateLabelPinDeclutter() {
   const hudRect = document.querySelector('.hud-bottom-center')?.getBoundingClientRect();
   const bottomMax = hudRect ? Math.floor(hudRect.top - 6) : vh - 44;
   const candidates = [];
+  const activeIntId = getActiveInteriorId();
+  const hideIntPins = Boolean(activeIntId && !state.activePresetId && !state.pnpActive
+    && !(state.photoOverlayActive && state.photoViewMode === 'first_person'));
+  const hiddenPinSet = hideIntPins ? getHiddenLabelsForInterior(activeIntId) : null;
 
   for (const item of buildingsSys.meshItems) {
     if (!item.labelObj || !item.group.visible) continue;
     const b = item.b;
+    if (hiddenPinSet && hiddenPinSet.has(b.id)) {
+      item.labelObj.visible = false;
+      if (item.pinEl) item.pinEl.style.display = 'none';
+      continue;
+    }
     const isSel = b.id === state.selectedId;
     const isCore = _CORE_LANDMARK_IDS.has(b.id) || b.category === 'heritage';
     const isMinor = !isCore && (b.id.startsWith('corridor_') || b.area < 135);
@@ -2712,11 +2801,23 @@ function updateEraVisibility() {
   document.body.classList.toggle('pnp-picking-mode', Boolean(state.pnpActive));
 
   const presetYear = activePresetYear();
+  const activeIntId = (!inPhoto1P && !hasPreset && !state.pnpActive) ? getActiveInteriorId() : null;
+  const hideMainForInterior = activeIntId === 'daehan_main';
+  const hideMedSchoolForInterior = activeIntId === 'charity_ward_sw_1916';
+  const hiddenPinSet = activeIntId ? getHiddenLabelsForInterior(activeIntId) : null;
+  let usingRealMain1FShell = false;
+  let usingRealMedSchool1FShell = false;
   for (const item of buildingsSys.meshItems) {
     const shownBefore = PRESET_YEAR_FROM[item.b.id];
     const active = isBuildingActiveInEra(item.b, state.era, curTerrainYr) && (state.showContext || item.b.category !== 'context')
       && !(shownBefore && Number.isFinite(presetYear) && presetYear < shownBefore);
-    item.group.visible = active;
+    if (item.b.id === 'daehan_main') {
+      usingRealMain1FShell = syncDaehanMainExteriorForInterior(item, active, hideMainForInterior);
+    } else if (item.b.id === 'charity_ward_sw_1916') {
+      usingRealMedSchool1FShell = syncMedSchoolExteriorForInterior(item, active, hideMedSchoolForInterior);
+    } else {
+      item.group.visible = active;
+    }
     if (item.pinEl && active) {
       const eraLabel = (item.b.eraNames?.[`era${state.era}`] || item.b.name).split(' (')[0];
       if (item.defaultPinText !== eraLabel) item.defaultPinText = eraLabel;
@@ -2729,9 +2830,17 @@ function updateEraVisibility() {
       item.ghostGroup.visible = state.showGhost && wasDemolishedBeforeEra(item.b, state.era, curTerrainYr) && !inPhoto1P;
     }
     if (!hasPreset && item.labelObj) {
-      item.labelObj.visible = active && showNormalPins;
-      if (item.pinEl) item.pinEl.style.display = active && showNormalPins ? 'block' : 'none';
+      const hidePinForInterior = Boolean(hiddenPinSet && hiddenPinSet.has(item.b.id));
+      const showPin = active && showNormalPins && !hidePinForInterior;
+      item.labelObj.visible = showPin;
+      if (item.pinEl) item.pinEl.style.display = showPin ? 'block' : 'none';
     }
+  }
+  if (mainInteriorSys) {
+    mainInteriorSys.setState({ useReal1FShell: usingRealMain1FShell });
+  }
+  if (medSchoolInteriorSys) {
+    medSchoolInteriorSys.setState({ useReal1FShell: usingRealMedSchool1FShell });
   }
   if (state.wireframe) {
     setBuildingsWireframeVisible(buildingsSys, true, getWorldY);
@@ -2773,11 +2882,13 @@ function updateEraVisibility() {
   syncExcavationVisibility();
   syncMadeungsanOverlayVisibility();
   syncClockVisibility();
+  syncMainInterior();
   if (labelRenderer) {
     const showExcBadges = Boolean(state.showExcavation && state.showExcavationBadges && !inPhoto1P && !state.pnpActive);
     const showMadTags = Boolean(isMadeungsanOverlayActive() && state.showLabels && !inPhoto1P && !state.pnpActive && !hasPreset);
     const showClockRingTags = Boolean(isClockVisibilityActive() && state.showClockVisRings && !inPhoto1P && !state.pnpActive && !hasPreset);
-    const wantDom = showNormalPins || showExcBadges || showMadTags || showClockRingTags || state.pnpActive || (hasPreset && (state.showPhotoCallouts || state.photoViewMode === 'third_person')) || (state.showFrustums && !inPhoto1P);
+    const showMainIntTags = Boolean(isMainInteriorActive() && state.showMainIntLabels && !inPhoto1P && !state.pnpActive && !hasPreset);
+    const wantDom = showNormalPins || showExcBadges || showMadTags || showClockRingTags || showMainIntTags || state.pnpActive || (hasPreset && (state.showPhotoCallouts || state.photoViewMode === 'third_person')) || (state.showFrustums && !inPhoto1P);
     labelRenderer.domElement.style.display = wantDom ? 'block' : 'none';
   }
   renderBuildingList();
@@ -2851,7 +2962,7 @@ function clearSelection(skipListRender = false) {
     if (badge) badge.textContent = '미선택';
     const body = document.getElementById('inspector-body');
     if (body) body.innerHTML = EMPTY_INSPECTOR_HTML;
-    if (state.drawer === 'detail') explorer?.openDrawer(null);
+    if (state.detailOpen) explorer?.showDetail(false);
   }
   syncExcavationVisibility();
   if (!skipListRender) {
@@ -2919,12 +3030,19 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   const offY = modelMeta?.offset?.[1] || 0;
   const placedBaseY = curTerrainY + offY;
   const offTag = Math.abs(offY) >= 0.05 ? ` · 오프셋 ${offY >= 0 ? '+' : ''}${offY.toFixed(2)}m` : '';
-  const clockVisActionHtml = (b.id === 'daehan_main' && isClockVisibilityContext() && clockVisData)
+  const isMainIntOn = Boolean(state.showMainInterior && state.activeInteriorId !== 'charity_ward_sw_1916');
+  const isMedIntOn = Boolean(state.showMainInterior && state.activeInteriorId === 'charity_ward_sw_1916');
+  const clockVisActionHtml = (b.id === 'daehan_main' && isClockVisibilityContext() && (clockVisData || mainInteriorData))
     ? `<div class="clock-vis-insp-bar">
-        <button type="button" class="chip-btn chip-btn-clock-vis${state.showClockVisibility ? ' active' : ''}" id="btn-insp-clock-vis">${state.showClockVisibility ? '시계탑 가시범위 끄기' : '시계탑 3면 가시범위 지도에 표시'}</button>
-        <button type="button" class="chip-btn" id="btn-insp-clock-vis-plan">위에서 전체 보기</button>
+        ${clockVisData ? `<button type="button" class="chip-btn chip-btn-clock-vis${state.showClockVisibility ? ' active' : ''}" id="btn-insp-clock-vis">${state.showClockVisibility ? '시계탑 가시범위 끄기' : '시계탑 3면 가시범위 지도에 표시'}</button>` : ''}
+        ${clockVisData ? `<button type="button" class="chip-btn" id="btn-insp-clock-vis-plan">위에서 전체 보기</button>` : ''}
+        ${mainInteriorData ? `<button type="button" class="chip-btn chip-btn-clock-vis${isMainIntOn ? ' active' : ''}" id="btn-insp-main-int">${isMainIntOn ? '본관 내부 끄기' : '본관 1·2층 내부 보기'}</button>` : ''}
       </div>`
-    : '';
+    : (b.id === 'charity_ward_sw_1916' && isMedSchoolInteriorContext())
+      ? `<div class="clock-vis-insp-bar">
+          <button type="button" class="chip-btn chip-btn-clock-vis${isMedIntOn ? ' active' : ''}" id="btn-insp-med-school-int">${isMedIntOn ? '부속의학교 내부 끄기' : '부속의학교 1·2층 내부 보기'}</button>
+        </div>`
+      : '';
   const terrainYr = getTerrainYear(state.era);
   document.getElementById('inspector-body').innerHTML = `
     <div class="insp-title">${escapeHtml(b.name)}</div>
@@ -2950,12 +3068,19 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
       </div>
     </details>
   `;
-  if (b.id === 'daehan_main' && isClockVisibilityContext() && clockVisData) {
+  if (b.id === 'daehan_main' && isClockVisibilityContext()) {
     document.getElementById('btn-insp-clock-vis')?.addEventListener('click', () => {
       setClockVisibilityVisible(!state.showClockVisibility);
     });
     document.getElementById('btn-insp-clock-vis-plan')?.addEventListener('click', () => {
       flyToClockVisibilityOverview();
+    });
+    document.getElementById('btn-insp-main-int')?.addEventListener('click', () => {
+      setMainInteriorVisible(!(state.showMainInterior && state.activeInteriorId !== 'charity_ward_sw_1916'));
+    });
+  } else if (b.id === 'charity_ward_sw_1916' && isMedSchoolInteriorContext()) {
+    document.getElementById('btn-insp-med-school-int')?.addEventListener('click', () => {
+      setMedSchoolInteriorVisible(!(state.showMainInterior && state.activeInteriorId === 'charity_ward_sw_1916'));
     });
   }
 
@@ -3308,11 +3433,431 @@ function syncClockVisibility() {
 
 function setClockVisibilityVisible(on) {
   state.showClockVisibility = Boolean(on);
-  if (state.showClockVisibility && !isClockVisibilityContext()) {
-    setEra(1);
+  if (state.showClockVisibility) {
+    if (state.showMainInterior) {
+      state.showMainInterior = false;
+      state.activeInteriorId = null;
+    }
+    if (!isClockVisibilityContext()) setEra(1);
   }
   syncClockVisibility();
+  syncMainInterior();
   updateEraVisibility();
+  explorer?.renderSummary?.();
+}
+
+function isMainInteriorContext() {
+  return Number(state.era) === 1 || state.mapLayer === '1908_blueprint';
+}
+
+function isMedSchoolInteriorContext() {
+  if (!medSchoolInteriorData) return false;
+  const e = Number(state.era);
+  if (e === 1 || state.mapLayer === '1908_blueprint') return true;
+  if (e === 2) {
+    const yr = getTerrainYear(2);
+    return !Number.isFinite(yr) || yr <= (medSchoolInteriorData.maxYear ?? 1922);
+  }
+  return false;
+}
+
+function getActiveInteriorId() {
+  if (!state.showMainInterior) return null;
+  if (state.activeInteriorId === 'charity_ward_sw_1916') {
+    return isMedSchoolInteriorContext() ? 'charity_ward_sw_1916' : null;
+  }
+  return (mainInteriorData && isMainInteriorContext()) ? 'daehan_main' : null;
+}
+
+function getInteriorDataById(id) {
+  return id === 'charity_ward_sw_1916' ? medSchoolInteriorData : mainInteriorData;
+}
+
+function getInteriorSysById(id) {
+  return id === 'charity_ward_sw_1916' ? medSchoolInteriorSys : mainInteriorSys;
+}
+
+function getHiddenLabelsForInterior(id) {
+  const d = getInteriorDataById(id);
+  if (Array.isArray(d?.hideLabels) && d.hideLabels.length) return new Set(d.hideLabels);
+  return new Set(['daehan_main', 'daehan_main_side_ramps_1908']);
+}
+
+function isMainInteriorActive() {
+  return Boolean(getActiveInteriorId());
+}
+
+function renderMainInteriorDetail(room) {
+  const detailEl = document.getElementById('main-int-detail');
+  if (!detailEl) return;
+  const activeId = state.activeInteriorId === 'charity_ward_sw_1916' ? 'charity_ward_sw_1916' : 'daehan_main';
+  const curData = getInteriorDataById(activeId);
+  const yearTxt = activeId === 'charity_ward_sw_1916' ? '1909년' : '1908년';
+  if (!room) {
+    detailEl.textContent = `3D 실 바닥이나 아래 목록을 누르면 ${yearTxt} 실명·바닥 재료·역할을 보여 준다.`;
+    return;
+  }
+  const catLabel = curData?.categories?.[room.category]?.label || '';
+  const hanjaSuffix = room.nameHanja ? `(${escapeHtml(room.nameHanja)})` : '';
+  const photoLabel = activeId === 'charity_ward_sw_1916' ? '당시 도판' : '1908 사진';
+  const photoLine = room.photoRef ? `<br/>${photoLabel}: ${escapeHtml(room.photoRef)}` : '';
+  const cmpLabel = activeId === 'charity_ward_sw_1916' ? '변천' : '2002년 실측';
+  detailEl.innerHTML = `
+    <div class="main-int-detail-head">
+      <span class="main-int-detail-name">${escapeHtml(room.floor)}층 · ${escapeHtml(room.nameKo)}${hanjaSuffix}</span>
+      <span class="main-int-detail-meta">${Number(room.areaM2).toFixed(1)}㎡ · ${escapeHtml(room.finishKo)}</span>
+    </div>
+    <div>${escapeHtml(room.role1908)}</div>
+    <div class="main-int-detail-cmp">구분: ${escapeHtml(catLabel)} · ${cmpLabel}: ${escapeHtml(room.room2002)}<br/>근거: ${escapeHtml(room.basis)}${photoLine}</div>
+  `;
+}
+
+function renderMainInteriorCard() {
+  const activeId = state.activeInteriorId === 'charity_ward_sw_1916' ? 'charity_ward_sw_1916' : 'daehan_main';
+  const curData = getInteriorDataById(activeId);
+  const curSys = getInteriorSysById(activeId);
+  if (!curData) return;
+  const titleEl = document.getElementById('main-int-title');
+  const subEl = document.getElementById('main-int-sub');
+  if (titleEl) titleEl.textContent = curData.title || '1기(1908) 대한의원 본관 1·2층 내부';
+  if (subEl) subEl.textContent = curData.subtitle || '';
+
+  const tabLabels = curData.floorTabLabels || { '1f': '1층 (진료·외래)', '2f': '2층 (원장·교실)', 'split': '1·2층 분해' };
+  document.querySelectorAll('#main-int-floors .main-int-tab').forEach((btn) => {
+    const m = btn.dataset.intMode;
+    if (tabLabels[m]) btn.textContent = tabLabels[m];
+    const active = m === state.mainInteriorMode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  const roomsEl = document.getElementById('main-int-rooms');
+  if (roomsEl) {
+    roomsEl.innerHTML = '';
+    const activeFloors = state.mainInteriorMode === '1f'
+      ? [1]
+      : state.mainInteriorMode === '2f'
+        ? [2]
+        : [1, 2];
+    const ZONE_KO = { south: '남측 전면', core: '중앙 현관·복도·계단', north: '북측 후면' };
+    for (const flNum of activeFloors) {
+      const fl = curData.floors.find((f) => f.floor === flNum);
+      if (!fl) continue;
+      for (const zKey of ['south', 'core', 'north']) {
+        const zRooms = fl.rooms.filter((r) => r.zone === zKey);
+        if (!zRooms.length) continue;
+        const hdr = document.createElement('div');
+        hdr.className = 'main-int-zone-hdr';
+        hdr.textContent = `${flNum}층 · ${ZONE_KO[zKey] || zKey}`;
+        roomsEl.appendChild(hdr);
+        for (const r of zRooms) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'main-int-room-btn';
+          btn.dataset.intRoom = r.id;
+          btn.classList.toggle('active', state.selectedMainIntRoomId === r.id);
+          const color = curData.categories?.[r.category]?.color || '#d49a52';
+          const hanjaSpan = r.nameHanja ? ` <span class="main-int-room-hanja">${escapeHtml(r.nameHanja)}</span>` : '';
+          btn.innerHTML = `
+            <span class="main-int-room-left">
+              <span class="main-int-dot" style="background:${color};"></span>
+              <span>${escapeHtml(r.nameKo)}${hanjaSpan}</span>
+            </span>
+            <span class="main-int-room-right">${Number(r.areaM2).toFixed(1)}㎡</span>
+          `;
+          btn.addEventListener('click', () => selectMainInteriorRoom(r.id, true));
+          roomsEl.appendChild(btn);
+        }
+      }
+    }
+  }
+
+  const selRoom = state.selectedMainIntRoomId ? curSys?.getRoom(state.selectedMainIntRoomId) : null;
+  renderMainInteriorDetail(selRoom);
+
+  const notesEl = document.getElementById('main-int-notes');
+  if (notesEl) {
+    const nItems = (curData.notes || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+    const sItems = (curData.sources || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+    const hdrTxt = activeId === 'charity_ward_sw_1916' ? '복원 기준 및 원도·도판 근거' : '복원 기준 및 1908·2002 차이';
+    notesEl.innerHTML = `<h4>${hdrTxt}</h4><ul>${nItems}</ul><h4>원자료 출처</h4><ul>${sItems}</ul>`;
+  }
+}
+
+function rebuildMainInterior() {
+  if (!scene) return;
+  if (mainInteriorSys) {
+    scene.remove(mainInteriorSys.root);
+    mainInteriorSys.dispose();
+    mainInteriorSys = null;
+  }
+  if (medSchoolInteriorSys) {
+    scene.remove(medSchoolInteriorSys.root);
+    medSchoolInteriorSys.dispose();
+    medSchoolInteriorSys = null;
+  }
+  if (mainInteriorData) {
+    const gy = getWorldY(0, 0);
+    mainInteriorSys = buildMainInteriorSystem(mainInteriorData, gy, (rid) => {
+      selectMainInteriorRoom(rid, false);
+    });
+    if (mainInteriorSys) scene.add(mainInteriorSys.root);
+  }
+  if (medSchoolInteriorData) {
+    const tf = medSchoolInteriorData.transform || {};
+    const gyMed = getWorldY(tf.originX ?? -123.89, tf.originZ ?? 79.81);
+    medSchoolInteriorSys = buildMainInteriorSystem(medSchoolInteriorData, gyMed, (rid) => {
+      selectMainInteriorRoom(rid, false);
+    });
+    if (medSchoolInteriorSys) scene.add(medSchoolInteriorSys.root);
+  }
+  renderMainInteriorCard();
+  syncMainInterior();
+}
+
+// 2층 절개 보기에서는 실물 GLB의 1층 외벽·기단·정면 포치를 그대로 남겨 외관과 절개 사이 재질 이질감을 없앤다.
+const _main2FClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 58.31);
+const _medSchool2FClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 48.74);
+function setNodeClipPlanes(node, planes) {
+  if (!node) return;
+  node.traverse((ch) => {
+    if (!ch.isMesh || !ch.material) return;
+    if (!ch.userData._mainClipMatsCloned) {
+      ch.material = Array.isArray(ch.material)
+        ? ch.material.map((m) => m.clone())
+        : ch.material.clone();
+      ch.userData._mainClipMatsCloned = true;
+    }
+    const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+    for (const m of mats) {
+      m.clippingPlanes = planes;
+      m.clipShadows = planes.length > 0;
+    }
+  });
+}
+
+function syncMedSchoolExteriorForInterior(item, active, hideForInterior) {
+  if (!hideForInterior) {
+    item.group.visible = active;
+    setNodeClipPlanes(item.wallMesh, []);
+    return false;
+  }
+  if (state.mainInteriorMode === '2f' && item.wallMesh) {
+    item.group.visible = active;
+    const tf = medSchoolInteriorData?.transform || {};
+    const fallbackY = getWorldY(tf.originX ?? -123.89, tf.originZ ?? 79.81) + (tf.offsetY ?? 0.50);
+    const baseY = Number.isFinite(item.wallMesh.position?.y) ? item.wallMesh.position.y : fallbackY;
+    _medSchool2FClipPlane.constant = baseY + (medSchoolInteriorData?.clip2FY ?? 5.15);
+    setNodeClipPlanes(item.wallMesh, [_medSchool2FClipPlane]);
+    return true;
+  }
+  item.group.visible = false;
+  setNodeClipPlanes(item.wallMesh, []);
+  return false;
+}
+
+function syncDaehanMainExteriorForInterior(item, active, hideMainForInterior) {
+  const nPlinth = item.group.getObjectByName('Daehan_01_Plinth_Foundation');
+  const nWalls = item.group.getObjectByName('Daehan_02_Main_Walls_Windows');
+  const nPorte = item.group.getObjectByName('Daehan_03_Porte_Cochere');
+  const nRoofs = item.group.getObjectByName('Daehan_04_Roofs_Ventilators');
+  const nTower = item.group.getObjectByName('Daehan_05_Clock_Tower');
+
+  if (!hideMainForInterior) {
+    item.group.visible = active;
+    for (const n of [nPlinth, nWalls, nPorte, nRoofs, nTower]) {
+      if (n) n.visible = true;
+    }
+    setNodeClipPlanes(nWalls, []);
+    return false;
+  }
+
+  if (state.mainInteriorMode === '2f' && nWalls) {
+    item.group.visible = active;
+    if (nPlinth) nPlinth.visible = true;
+    nWalls.visible = true;
+    if (nPorte) nPorte.visible = true;
+    if (nRoofs) nRoofs.visible = false;
+    if (nTower) nTower.visible = false;
+    const baseY = Number.isFinite(item.wallMesh?.position?.y) ? item.wallMesh.position.y : getWorldY(0, 0);
+    _main2FClipPlane.constant = baseY + 6.06;
+    setNodeClipPlanes(nWalls, [_main2FClipPlane]);
+    return true;
+  }
+
+  // 1층 절개 및 1·2층 분해 보기에서는 외관 GLB 숨김
+  item.group.visible = false;
+  for (const n of [nPlinth, nWalls, nPorte, nRoofs, nTower]) {
+    if (n) n.visible = true;
+  }
+  setNodeClipPlanes(nWalls, []);
+  return false;
+}
+
+function syncMainInterior() {
+  const inMainCtx = isMainInteriorContext() && Boolean(mainInteriorData);
+  const wrap = document.getElementById('chk-main-interior-wrap');
+  const chk = document.getElementById('chk-main-interior');
+  const card = document.getElementById('main-interior-card');
+  const chkLbl = document.getElementById('chk-main-int-labels');
+  const chkFurn = document.getElementById('chk-main-int-furniture');
+  if (wrap) wrap.classList.toggle('hidden', !inMainCtx);
+  const isMainOn = Boolean(state.showMainInterior && state.activeInteriorId !== 'charity_ward_sw_1916');
+  const isMedOn = Boolean(state.showMainInterior && state.activeInteriorId === 'charity_ward_sw_1916');
+  if (chk) chk.checked = isMainOn;
+  if (chkLbl) chkLbl.checked = Boolean(state.showMainIntLabels);
+  if (chkFurn) chkFurn.checked = Boolean(state.showMainIntFurniture);
+
+  const hasPreset = Boolean(state.activePresetId);
+  const inPhoto1P = state.photoOverlayActive && state.photoViewMode === 'first_person';
+  const activeId = (!inPhoto1P && !hasPreset && !state.pnpActive) ? getActiveInteriorId() : null;
+  const showCard = Boolean(activeId && !state.photoOverlayActive);
+  if (card) card.classList.toggle('hidden', !showCard);
+
+  if (mainInteriorSys) {
+    const showMain = activeId === 'daehan_main';
+    mainInteriorSys.setState({
+      show: showMain,
+      mode: state.mainInteriorMode,
+      labels: Boolean(state.showMainIntLabels && showCard && showMain),
+      furniture: Boolean(state.showMainIntFurniture),
+    });
+    mainInteriorSys.setSelectedRoom(showMain ? state.selectedMainIntRoomId : null);
+  }
+  if (medSchoolInteriorSys) {
+    const showMed = activeId === 'charity_ward_sw_1916';
+    medSchoolInteriorSys.setState({
+      show: showMed,
+      mode: state.mainInteriorMode,
+      labels: Boolean(state.showMainIntLabels && showCard && showMed),
+      furniture: Boolean(state.showMainIntFurniture),
+    });
+    medSchoolInteriorSys.setSelectedRoom(showMed ? state.selectedMainIntRoomId : null);
+  }
+  if (!activeId && renderer?.domElement) {
+    renderer.domElement.style.cursor = '';
+  }
+
+  const inspBtn = document.getElementById('btn-insp-main-int');
+  if (inspBtn) {
+    inspBtn.classList.toggle('active', isMainOn);
+    inspBtn.textContent = isMainOn ? '본관 내부 끄기' : '본관 1·2층 내부 보기';
+  }
+  const inspMedBtn = document.getElementById('btn-insp-med-school-int');
+  if (inspMedBtn) {
+    inspMedBtn.classList.toggle('active', isMedOn);
+    inspMedBtn.textContent = isMedOn ? '부속의학교 내부 끄기' : '부속의학교 1·2층 내부 보기';
+  }
+}
+
+function flyToMainInteriorView(kind = 'iso') {
+  clearPhotoOverlay(true);
+  const activeId = state.activeInteriorId === 'charity_ward_sw_1916' ? 'charity_ward_sw_1916' : 'daehan_main';
+  if (activeId === 'charity_ward_sw_1916' && medSchoolInteriorData) {
+    const tf = medSchoolInteriorData.transform || {};
+    const ox = tf.originX ?? -123.89;
+    const oz = tf.originZ ?? 79.81;
+    const gy = getWorldY(ox, oz) + (tf.offsetY ?? 0.50);
+    const rot = tf.rotationY ?? 0.2806;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const toWorld = (lx, ly, lz) => new THREE.Vector3(ox + lx * c + lz * s, gy + ly, oz - lx * s + lz * c);
+    const yLift = state.mainInteriorMode === 'split' ? 6.2 : state.mainInteriorMode === '2f' ? 5.8 : 2.1;
+    if (kind === 'plan') {
+      const h = state.mainInteriorMode === 'split' ? 102 : 84;
+      flyCamera(toWorld(-7.0, h, 3.0), toWorld(-7.0, yLift, 0.0), 38, 650);
+    } else {
+      const dist = state.mainInteriorMode === 'split' ? 1.24 : 1.0;
+      flyCamera(toWorld(-18 * dist, 38 * dist, 52 * dist), toWorld(-5.5, yLift, 0.0), 35, 680);
+    }
+    return;
+  }
+  const gy = getWorldY(0, 0);
+  const yLift = state.mainInteriorMode === 'split' ? 7.0 : state.mainInteriorMode === '2f' ? 6.5 : 2.2;
+  if (kind === 'plan') {
+    const h = state.mainInteriorMode === 'split' ? 88 : 70;
+    flyCamera(
+      new THREE.Vector3(-4.5, gy + h, -2.5),
+      new THREE.Vector3(-4.5, gy + yLift, -4.65),
+      38,
+      650
+    );
+  } else {
+    const dist = state.mainInteriorMode === 'split' ? 1.25 : 1.0;
+    flyCamera(
+      new THREE.Vector3(-22 * dist, gy + 34 * dist, 36 * dist),
+      new THREE.Vector3(0.9, gy + yLift, -4.65),
+      35,
+      680
+    );
+  }
+}
+
+function setInteriorBuildingVisible(buildingId, on, fly = true) {
+  const turningOn = Boolean(on);
+  state.showMainInterior = turningOn;
+  state.activeInteriorId = turningOn ? buildingId : null;
+  state.selectedMainIntRoomId = null;
+  if (turningOn) {
+    if (state.showClockVisibility) state.showClockVisibility = false;
+    if (buildingId === 'daehan_main' && !isMainInteriorContext()) setEra(1);
+    else if (buildingId === 'charity_ward_sw_1916' && !isMedSchoolInteriorContext()) setEra(1);
+    clearSelection(true);
+    renderMainInteriorCard();
+  }
+  syncMainInterior();
+  syncClockVisibility();
+  updateEraVisibility();
+  explorer?.renderSummary?.();
+  if (turningOn && fly) {
+    flyToMainInteriorView('iso');
+  }
+}
+
+function setMainInteriorVisible(on, fly = true) {
+  setInteriorBuildingVisible('daehan_main', on, fly);
+}
+
+function setMedSchoolInteriorVisible(on, fly = true) {
+  setInteriorBuildingVisible('charity_ward_sw_1916', on, fly);
+}
+
+function setMainInteriorMode(mode) {
+  if (mode !== '1f' && mode !== '2f' && mode !== 'split') return;
+  state.mainInteriorMode = mode;
+  const curSys = getInteriorSysById(getActiveInteriorId());
+  if (state.selectedMainIntRoomId && curSys) {
+    const r = curSys.getRoom(state.selectedMainIntRoomId);
+    if (r && ((mode === '1f' && r.floor !== 1) || (mode === '2f' && r.floor !== 2))) {
+      state.selectedMainIntRoomId = null;
+    }
+  }
+  renderMainInteriorCard();
+  syncMainInterior();
+  updateEraVisibility();
+}
+
+function selectMainInteriorRoom(rid, fly = false) {
+  const activeId = getActiveInteriorId();
+  const curSys = getInteriorSysById(activeId);
+  if (!curSys) return;
+  const r = curSys.getRoom(rid);
+  if (!r) return;
+  state.selectedMainIntRoomId = rid;
+  if (state.mainInteriorMode === '1f' && r.floor === 2) state.mainInteriorMode = '2f';
+  else if (state.mainInteriorMode === '2f' && r.floor === 1) state.mainInteriorMode = '1f';
+  curSys.setSelectedRoom(rid);
+  renderMainInteriorCard();
+  if (fly) {
+    const pt = curSys.getRoomWorldCenter(rid);
+    if (pt) {
+      flyCamera(
+        new THREE.Vector3(pt.x - 10, pt.y + 18, pt.z + 18),
+        new THREE.Vector3(pt.x, pt.y, pt.z),
+        34,
+        550
+      );
+    }
+  }
 }
 
 function flyToClockVisibilityOverview() {
@@ -3612,7 +4157,10 @@ function selectExcavationZone(zid, fly = false, keepPhoto = false) {
   if (fly) {
     const b = item.bounds;
     const gy = getWorldY(b.cx, b.cz);
-    const dist = Math.max(72, b.span * 1.45);
+    // 글 칸이 왼쪽에 모여 지도에 남는 너비가 좁아진 만큼 물러서서, 구역의 번호가 지도 밖으로 나가지 않게 한다
+    const { leftMin, rightMax } = getSafeCenterHorizontalBounds(window.innerWidth);
+    const back = Math.min(1.5, Math.max(1, (window.innerWidth - 640) / Math.max(200, rightMax - leftMin)));
+    const dist = Math.max(72, b.span * 1.45) * back;
     flyCamera(
       new THREE.Vector3(b.cx - dist * 0.42, gy + dist * 0.92, b.cz + dist * 0.62),
       new THREE.Vector3(b.cx, gy + 2, b.cz),
@@ -3789,6 +4337,7 @@ function setEra(eraNum) {
   syncMapEraHint();
   syncDaehanPlazaPosition();
   syncPresetCompareButtons();
+  syncPhotoPicker();
   const pnpCardOpen = !document.getElementById('pnp-calibrator-card')?.classList.contains('hidden');
   if (state.pnpActive || pnpCardOpen) {
     populatePnpLandmarkSelect();
@@ -3800,6 +4349,7 @@ function setEra(eraNum) {
 
 function handleEraTabClick(eraNum) {
   const targetEra = Number(eraNum);
+  state.photoPickGroup = null;
   const inPhotoCompare = Boolean(state.photoOverlayActive || state.activePresetId);
   if (inPhotoCompare) {
     const ap = state.activePresetId ? presetsData?.find((x) => x.id === state.activePresetId) : null;
@@ -4513,7 +5063,8 @@ function clearPhotoOverlay(silent = false, restorePrev = true) {
   document.getElementById('btn-clear-photo').classList.add('hidden');
   document.getElementById('preset-caption').classList.add('hidden');
   document.getElementById('preset-content')?.classList.add('hidden');
-  document.getElementById('sel-photo-preset').value = '';
+  state.photoPickOpen = false;
+  syncPhotoPicker();
   if (restorePrev && prevEra !== null) {
     setEra(prevEra);
     if (prevMap) setMapLayer(prevMap);
@@ -4567,7 +5118,9 @@ function activatePhotoPreset(id, compareMode = 'era') {
   state.photoZoom = 1.0;
   state.userHasOrbitedFromAnchor = false;
   state.photoAspect = p.aspect || 1.4324;
-  document.getElementById('sel-photo-preset').value = id;
+  state.photoPickOpen = false;
+  state.photoPickGroup = photoPickGroupOf(p);
+  syncPhotoPicker();
 
   const btnEra = document.getElementById('btn-cmp-era');
   btnEra.textContent = `당시(${formatPresetEraBtnYear(p)}) 복원 중첩`;
@@ -5167,6 +5720,25 @@ function isPnpStageOpen() {
   return Boolean(card && !card.classList.contains('hidden') && state.pnpPhotoUrl);
 }
 
+// 지도의 가운데를 글 칸과 설정 칸을 뺀 나머지의 가운데로 옮긴다. 칸을 여닫으면 갈 곳만 정하고, 그리기 되풀이에서 조금씩 옮긴다
+const mapShift = { x: 0, to: 0, sig: '' };
+function syncMapCenter() {
+  const vw = window.innerWidth;
+  const { leftMin, rightMax } = getSafeCenterHorizontalBounds(vw);
+  mapShift.to = rightMax - leftMin > 200 ? Math.round((leftMin + rightMax) / 2 - vw / 2) : 0;
+}
+function stepMapCenter() {
+  if (document.body.classList.contains('pnp-stage-open') && !state.photoOverlayActive) return false;
+  const d = mapShift.to - mapShift.x;
+  mapShift.x = Math.abs(d) < 1 ? mapShift.to : mapShift.x + d * 0.16;
+  const sig = `${mapShift.x}|${window.innerWidth}|${window.innerHeight}`;
+  if (sig === mapShift.sig) return false;
+  mapShift.sig = sig;
+  if (mapShift.x) camera.setViewOffset(window.innerWidth, window.innerHeight, -mapShift.x, 0, window.innerWidth, window.innerHeight);
+  else camera.clearViewOffset();
+  return true;
+}
+
 // 작업 창이 열려 있으면 3D 지도의 가운데를 화면 오른쪽 절반의 가운데로 옮긴다
 function applyPnpViewOffset() {
   if (!camera) return;
@@ -5176,8 +5748,10 @@ function applyPnpViewOffset() {
     const r = document.getElementById('pnp-calibrator-card').getBoundingClientRect();
     const dx = (r.right + vw) / 2 - vw / 2;
     camera.setViewOffset(vw, vh, -dx, 0, vw, vh);
-  } else if (camera.view && camera.view.enabled) {
-    camera.clearViewOffset();
+    mapShift.x = dx;
+    mapShift.sig = '';
+  } else {
+    syncMapCenter();
   }
 }
 
@@ -5284,8 +5858,7 @@ function clearExternalPnpPhoto(silent = false) {
     const idx = presetsData.findIndex((x) => x.id === dynId);
     if (idx >= 0) presetsData.splice(idx, 1);
   }
-  const liveOpt = document.querySelector(`#sel-photo-preset option[value="${dynId}"]`);
-  if (liveOpt) liveOpt.remove();
+  syncPhotoPicker();
   if (activeUploadObjectUrl) {
     try { URL.revokeObjectURL(activeUploadObjectUrl); } catch (_) {}
     activeUploadObjectUrl = null;
@@ -5374,18 +5947,6 @@ function userRecordToPreset(rec) {
   };
 }
 
-function getUserPresetOptgroup() {
-  const sel = document.getElementById('sel-photo-preset');
-  let og = document.getElementById('optgroup-user-presets');
-  if (!og) {
-    og = document.createElement('optgroup');
-    og.id = 'optgroup-user-presets';
-    og.label = '내가 저장한 사진';
-    sel.appendChild(og);
-  }
-  return og;
-}
-
 function upsertUserPresetEntry(preset) {
   const idx = presetsData.findIndex((x) => x.id === preset.id);
   if (idx >= 0) {
@@ -5397,14 +5958,7 @@ function upsertUserPresetEntry(preset) {
   } else {
     presetsData.push(preset);
   }
-  const og = getUserPresetOptgroup();
-  let opt = document.querySelector(`#sel-photo-preset option[value="${preset.id}"]`);
-  if (!opt) {
-    opt = document.createElement('option');
-    opt.value = preset.id;
-    og.appendChild(opt);
-  }
-  opt.textContent = `[${preset.year}] ${preset.title}`;
+  syncPhotoPicker();
 }
 
 async function loadUserPresets() {
@@ -5514,7 +6068,7 @@ async function savePnpResultToBrowser() {
   buildFrustums();
   activatePhotoPreset(preset.id, 'era');
   syncPnpToolbarUi();
-  toast(`「${title}」을 이 브라우저에 저장했습니다. 프리셋 목록의 「내가 저장한 사진」에서 다시 엽니다.`);
+  toast(`「${title}」을 이 브라우저에 저장했습니다. 사진 목록의 「내가 저장한 사진」에서 다시 엽니다.`);
   return preset.id;
 }
 
@@ -5533,7 +6087,7 @@ async function deleteUserPreset(id) {
   if (p?.photoUrl?.startsWith('blob:')) {
     try { URL.revokeObjectURL(p.photoUrl); } catch (_) {}
   }
-  document.querySelector(`#sel-photo-preset option[value="${id}"]`)?.remove();
+  syncPhotoPicker();
   buildFrustums();
   syncPnpToolbarUi();
   toast(`「${p?.title || '저장한 사진'}」을 지웠습니다.`);
@@ -5640,16 +6194,10 @@ function runInteractivePnpSolve() {
   const existIdx = presetsData.findIndex((x) => x.id === dynId);
   if (existIdx >= 0) {
     presetsData[existIdx] = dynPreset;
-    const existOpt = document.querySelector(`#sel-photo-preset option[value="${dynId}"]`);
-    if (existOpt) existOpt.textContent = `[외부 사진] ${state.pnpPhotoName || '촬영 위치 계산 결과'}`;
   } else {
     presetsData.push(dynPreset);
-    const selPreset = document.getElementById('sel-photo-preset');
-    const opt = document.createElement('option');
-    opt.value = dynId;
-    opt.textContent = `[외부 사진] ${state.pnpPhotoName || '촬영 위치 계산 결과'}`;
-    selPreset.appendChild(opt);
   }
+  syncPhotoPicker();
 
   const editing = state.pnpEditingId ? presetsData.find((x) => x.id === state.pnpEditingId) : null;
   document.getElementById('inp-pnp-title').value = editing?.title || (state.pnpPhotoName || '외부 사진').replace(/\.[A-Za-z0-9]+$/, '');
@@ -5882,6 +6430,30 @@ function wireUI(mats) {
     syncClockVisibility();
     updateEraVisibility();
   });
+  document.getElementById('chk-main-interior')?.addEventListener('change', (e) => {
+    setMainInteriorVisible(e.target.checked);
+  });
+  document.getElementById('btn-main-int-close')?.addEventListener('click', () => {
+    setMainInteriorVisible(false, false);
+  });
+  document.getElementById('btn-main-int-iso')?.addEventListener('click', () => {
+    flyToMainInteriorView('iso');
+  });
+  document.getElementById('btn-main-int-plan')?.addEventListener('click', () => {
+    flyToMainInteriorView('plan');
+  });
+  document.querySelectorAll('#main-int-floors .main-int-tab').forEach((btn) => {
+    btn.addEventListener('click', () => setMainInteriorMode(btn.dataset.intMode));
+  });
+  document.getElementById('chk-main-int-labels')?.addEventListener('change', (e) => {
+    state.showMainIntLabels = e.target.checked;
+    syncMainInterior();
+    updateEraVisibility();
+  });
+  document.getElementById('chk-main-int-furniture')?.addEventListener('change', (e) => {
+    state.showMainIntFurniture = e.target.checked;
+    syncMainInterior();
+  });
   document.getElementById('btn-toggle-excavation')?.addEventListener('click', () => setExcavationVisible(!state.showExcavation));
   document.querySelectorAll('.exc-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => setExcavationFilter(btn.dataset.excFilter));
@@ -5905,19 +6477,23 @@ function wireUI(mats) {
   });
 
   // Photo presets & upload matcher (strictly chronological by year)
-  const selPreset = document.getElementById('sel-photo-preset');
-  for (const p of presetsData) {
-    const opt = document.createElement('option');
-    opt.value = p.id;
-    opt.textContent = `${formatPresetListPrefix(p)} ${p.title}${p.positionStatus ? ` [${p.positionStatus}]` : ''}`;
-    selPreset.appendChild(opt);
-  }
-  selPreset.addEventListener('change', (e) => {
-    const val = e.target.value;
-    e.target.blur();
-    if (val) activatePhotoPreset(val);
-    else clearPhotoOverlay(true);
+  document.getElementById('photo-picker').addEventListener('click', (e) => {
+    const group = e.target.closest('[data-pick-group]');
+    const photo = e.target.closest('[data-pick-photo]');
+    if (group) {
+      state.photoPickGroup = group.dataset.pickGroup;
+      syncPhotoPicker();
+      document.querySelector(`#photo-picker [data-pick-group="${state.photoPickGroup}"]`)?.focus();
+    } else if (e.target.closest('[data-pick-toggle]')) {
+      state.photoPickOpen = !state.photoPickOpen;
+      syncPhotoPicker();
+      document.querySelector('#photo-picker [data-pick-toggle]')?.focus();
+      document.querySelector('#photo-picker .photo-pick-list .selected')?.scrollIntoView({ block: 'nearest' });
+    } else if (photo && photo.dataset.pickPhoto !== state.activePresetId) {
+      activatePhotoPreset(photo.dataset.pickPhoto);
+    }
   });
+  syncPhotoPicker();
 
   // Photo comparison floating toolbar handlers
   document.getElementById('btn-cmp-present').addEventListener('click', () => applyPresetEraComparison('present'));
@@ -6181,6 +6757,7 @@ function wireUI(mats) {
     layoutPhotoStageBox();
   });
   explorer?.wire();
+  if (explorer) wireAsk({ data: explorer.askData, escapeHtml });
 }
 
 // index.html 머리에서 먼저 받기 시작한 요청이 있으면 그것을 이어받는다
@@ -6209,7 +6786,7 @@ async function fetchCoreJson(url) {
 
 async function init() {
   setLoadingStatus('지형 · 건물 · 고사진 메타데이터 불러오는 중...');
-  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, inscRes, rptRes, dlRes, clkRes, ndlGuideRes, searchNamesRes] = await Promise.all([
+  const [demRes, bRes, vRes, pRes, mRes, lmRes, verRes, mcRes, excRes, madRes, conRes, inscRes, rptRes, dlRes, clkRes, intRes, medIntRes, ndlGuideRes, searchNamesRes] = await Promise.all([
     fetchCoreJson('./data/dem_grid.json'),
     fetchCoreJson('./data/buildings.json'),
     fetchCoreJson('./data/vectors.json'),
@@ -6225,6 +6802,8 @@ async function init() {
     earlyFetch('./data/reports.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     earlyFetch('./data/download_links.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     earlyFetch('./data/clock_visibility_1908.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/daehan_main_interior_1908.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    earlyFetch('./data/daehan_med_school_interior_1909.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     earlyFetch('./data/ndl_search_guide.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     earlyFetch('./data/search_names.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
@@ -6327,6 +6906,8 @@ async function init() {
   downloadLinksData = dlRes;
   madeungsanData = madRes;
   clockVisData = clkRes;
+  mainInteriorData = intRes;
+  medSchoolInteriorData = medIntRes;
   contentsData = conRes;
   inscriptionsData = inscRes;
   reportsData = rptRes;
@@ -6379,12 +6960,18 @@ async function init() {
     hasClockVisibility: () => Boolean(clockVisData),
     toggleClockVisibility: () => setClockVisibilityVisible(!state.showClockVisibility),
     setClockVisibility: (on) => setClockVisibilityVisible(on),
+    hasMainInterior: () => Boolean(mainInteriorData),
+    toggleMainInterior: () => setMainInteriorVisible(!(state.showMainInterior && state.activeInteriorId !== 'charity_ward_sw_1916')),
+    setMainInterior: (on) => setMainInteriorVisible(on),
+    hasMedSchoolInterior: () => isMedSchoolInteriorContext(),
+    toggleMedSchoolInterior: () => setMedSchoolInteriorVisible(!(state.showMainInterior && state.activeInteriorId === 'charity_ward_sw_1916')),
+    setMedSchoolInterior: (on) => setMedSchoolInteriorVisible(on),
     setPhotoMarkers: (on) => {
       state.showFrustums = Boolean(on);
       document.getElementById('chk-frustums').checked = state.showFrustums;
       updateEraVisibility();
     },
-    onLayout: () => layoutPhotoStageBox(),
+    onLayout: () => { layoutPhotoStageBox(); syncMapCenter(); },
     mapMetrics: () => mapCalibMetrics,
     toast,
     setMapLayer: (key) => { state.savedMapBeforePhoto = null; setMapLayer(key); },
@@ -6421,6 +7008,7 @@ async function init() {
   camera.position.set(-195, 190, 235);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
+  renderer.localClippingEnabled = true;
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -6526,6 +7114,7 @@ async function init() {
   rebuildExcavation();
   rebuildMadeungsanOverlay();
   rebuildClockVisibilityOverlay();
+  rebuildMainInterior();
   wireUI(mats);
 
   // Raycast left-click to select/deselect buildings & double-click ground to focus
@@ -6537,7 +7126,22 @@ async function init() {
   });
   let _clockProbeLastMs = 0;
   renderer.domElement.addEventListener('pointermove', (e) => {
-    if (!clockVisSys || !isClockVisibilityActive() || e.buttons !== 0 || state.photoOverlayActive || state.activePresetId || state.pnpActive) return;
+    if (e.buttons !== 0 || state.photoOverlayActive || state.activePresetId || state.pnpActive) return;
+    const activeIntSys = getInteriorSysById(getActiveInteriorId());
+    if (activeIntSys) {
+      const now = performance.now();
+      if (now - _clockProbeLastMs < 50) return;
+      _clockProbeLastMs = now;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const ihits = raycaster.intersectObjects(activeIntSys.getActivePickables(), false);
+      const rid = ihits[0]?.object?.userData?.interiorRoomId || null;
+      activeIntSys.setHoveredRoom(rid);
+      renderer.domElement.style.cursor = rid ? 'pointer' : '';
+      return;
+    }
+    if (!clockVisSys || !isClockVisibilityActive()) return;
     const now = performance.now();
     if (now - _clockProbeLastMs < 60) return;
     _clockProbeLastMs = now;
@@ -6570,6 +7174,15 @@ async function init() {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
+    const activeIntSysClick = !state.pnpActive ? getInteriorSysById(getActiveInteriorId()) : null;
+    if (activeIntSysClick) {
+      const ihits = raycaster.intersectObjects(activeIntSysClick.getActivePickables(), false);
+      const rid = ihits[0]?.object?.userData?.interiorRoomId || null;
+      if (rid) {
+        selectMainInteriorRoom(rid, false);
+        return;
+      }
+    }
     const hits = raycaster.intersectObjects(buildingsSys.root.children, true);
     if (state.pnpActive && state.pnpPendingUV) {
       const solidHit = hits.find(isVisibleSolidBuildingHit);
@@ -6687,9 +7300,10 @@ async function init() {
     setPhotoViewMode, layoutPhotoStageBox, applyCalibratedPhotoProjection, drawLocatorMinimap,
     explorer, contentsData, inscriptionsData, reportsData, goToBuilding,
     clearPhotoOverlay, selectBuilding, clearSelection, flyCamera, camera, controls, scene, renderer,
-    glbCache, modelsManifest, presetsData, buildingsData, vectorsData, excavationData, madeungsanData, clockVisData,
+    glbCache, modelsManifest, presetsData, buildingsData, vectorsData, excavationData, madeungsanData, clockVisData, mainInteriorData, medSchoolInteriorData,
     setExcavationVisible, setExcavationFilter, setLeftIndexTab, selectExcavationZone, flyToExcavationOverview,
     syncMadeungsanOverlayVisibility, setClockVisibilityVisible, flyToClockVisibilityOverview, syncClockVisibility,
+    setMainInteriorVisible, setMedSchoolInteriorVisible, setMainInteriorMode, selectMainInteriorRoom, flyToMainInteriorView, syncMainInterior,
     earlyRoadGroups, earlyRoadLabelGroups, mapRoadGroups, mapRoadLabelGroups,
     landmarks3dData, archiveVersionData, openPnpCalibrator, closePnpCalibrator, clearExternalPnpPhoto, runInteractivePnpSolve, bindPendingUVTo3DPoint,
     getPnpImageRect, setPnpZoom, savePnpResultToBrowser, deleteUserPreset, loadUserPresets, reopenPnpForEditing,
@@ -6697,6 +7311,8 @@ async function init() {
     get excavationSys() { return excavationSys; },
     get madeungsanSys() { return madeungsanSys; },
     get clockVisSys() { return clockVisSys; },
+    get mainInteriorSys() { return mainInteriorSys; },
+    get medSchoolInteriorSys() { return medSchoolInteriorSys; },
     get modernHospitalGroundsGroup() { return modernHospitalGroundsGroup; },
     get era7MainPlazaGroup() { return era7MainPlazaGroup; },
     get wallsGroup() { return wallsGroup; },
@@ -6762,6 +7378,7 @@ async function init() {
         camera.near = desiredNear;
         camera.updateProjectionMatrix();
       }
+      if (stepMapCenter()) _lastMoveAt = now;
     }
 
     // 시점이 2초 넘게 그대로이고 움직이는 것이 없으면 1초에 4번만 다시 그린다(탭을 여러 개 열어 둘 때 컴퓨터가 느려지지 않게)

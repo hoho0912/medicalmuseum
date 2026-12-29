@@ -12,6 +12,12 @@ if [ -n "$over" ]; then
   echo "[지침 크기] 커밋하지 않았습니다. 24,000바이트를 넘은 지침은 안티그래비티에서 뒤가 잘립니다. 일부에만 쓰는 줄을 .agents/rules/ 로 옮깁니다."
   echo "$over"; exit 1
 fi
+# CLAUDE.md 가 GEMINI.md 와 정합 규칙을 불러오지 않고 글의 사본을 담으면, 그 뒤 고친 규칙이 세션에 실리지 않는다(2026-12-19～12-29에 있던 일).
+if git -c core.quotepath=off diff --cached --name-only | grep -qx 'CLAUDE.md'; then
+  for l in '@GEMINI.md' '@.agents/rules/alignment-commands.md'; do
+    git show :CLAUDE.md | grep -qxF "$l" || { echo "[지침 불러오기] 커밋하지 않았습니다. CLAUDE.md 에 「${l}」 줄이 없습니다. 글을 옮겨 담지 않고 이 줄로 불러옵니다."; exit 1; }
+  done
+fi
 [ -f "$root/scripts/photo_points/gate_record.json" ] || exit 0
 git -c core.quotepath=off diff --cached --name-only | grep -qE '^(viewer/data/(photo_presets|landmarks_3d|terrain_periods|buildings)\.json|viewer/assets/models/manifest\.json|scripts/photo_points/|scripts/realign_presets\.py)' || exit 0
 cd "$root" || exit 0

@@ -151,31 +151,41 @@
    ]
   },
   "preset_1911_annual1_wide": {
-   "checkedAt": "2026-12-26 11:42",
+   "checkedAt": "2026-12-29 15:21",
    "fails": [
-    "다시 풀면 카메라가 7.3m 옮겨 감"
+    "다시 풀면 카메라가 10.3m 옮겨 감"
    ],
-   "key": "40fa65c17a145b86",
+   "key": "3765d795cb6f5a85",
    "pass": false,
-   "rmsPctW": 0.48,
-   "rmsPx": 7.7,
+   "rmsPctW": 0.56,
+   "rmsPx": 8.92,
    "seen": {
     "buildings": {
      "annex_east": "맞음",
      "annex_west": "어긋남",
+     "corridor_w": "안 보임",
+     "corridor_x_mid_1916": "안 보임",
      "daehan_main": "맞음",
      "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "kitchen_1908": "안 보임",
+     "ward_e1": "안 보임",
+     "ward_e2": "안 보임",
+     "ward_e3": "안 보임",
      "ward_w1": "안 보임",
+     "ward_w2": "안 보임",
+     "ward_w3": "안 보임",
      "yonghuijeon_main": "안 보임"
     },
-    "image": "out/review_20261226/p7/preset_1911_annual1_wide/nofloor/qa_outline_nofloor.png",
-    "key": "40fa65c17a145b86",
-    "note": "12-26 하한을 풀면 땅 밑으로 내려가 하한 0.9m를 다시 건 값(남쪽 152m). 본관과 동쪽 탑의 외곽선이 사진과 겹침. 서쪽 날개채 환기탑은 사진보다 오른쪽으로 약 40화소 벗어남. 카메라 검사는 불통과",
+    "image": "out/align_maeil_20261229/qa/qa_outline_p11.png",
+    "key": "3765d795cb6f5a85",
+    "note": "본관과 시계탑, 동쪽 탑의 외곽선이 사진과 겹치고, 앞마당 끝(둑의 윗선)이 사진의 자리에 놓이며 본관 밑이 가리지 않음. 서쪽 날개채 환기탑은 사진보다 오른쪽으로 약 40화소(1600화소 기준) 벗어남. 화면 왼쪽 끝은 3D 나무가 서쪽 날개채 일부를 가림. 거리는 1911년 땅과 렌즈로 165～200m로 좁힌 뒤 175m로 정함",
+    "premise": "맞음 | 시선보다 땅이 +0.22m(porte_SE_ground) · 초점 263mm",
     "result": "맞음",
-    "sha256": "13e450883ebbb540638914ae1ea392e600371c007486a8e0d4194099f8aa26fb"
+    "sha256": "c5585427d8e0c729c861d761458c507f61ecfc37e1476c5ae1bf703f49c3a07b"
    },
    "warns": [
-    "주점 세로 0.920"
+    "주점 세로 0.908"
    ]
   },
   "preset_1912_ggh_south": {
@@ -206,6 +216,44 @@
     "땅 위 +16.43m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
    ]
   },
+  "preset_1912_maeil_expanded": {
+   "checkedAt": "2026-12-29 15:21",
+   "fails": [
+    "다시 풀면 카메라가 10.4m 옮겨 감"
+   ],
+   "key": "d3fd23a4bb20cc8b",
+   "pass": false,
+   "rmsPctW": 0.53,
+   "rmsPx": 11.84,
+   "seen": {
+    "buildings": {
+     "annex_east": "맞음",
+     "annex_west": "어긋남",
+     "corridor_w": "안 보임",
+     "corridor_x_mid_1916": "안 보임",
+     "daehan_main": "맞음",
+     "hamchunmun": "안 보임",
+     "iso_1908": "안 보임",
+     "kitchen_1908": "안 보임",
+     "ward_e1": "안 보임",
+     "ward_e2": "안 보임",
+     "ward_e3": "안 보임",
+     "ward_w1": "안 보임",
+     "ward_w2": "안 보임",
+     "ward_w3": "안 보임",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/align_maeil_20261229/qa/qa_outline_p12.png",
+    "key": "d3fd23a4bb20cc8b",
+    "note": "1911년 연보 사진과 같은 원판. 본관과 시계탑, 동쪽 탑의 외곽선이 사진과 겹치고, 앞마당 끝(둑의 윗선)이 사진의 자리에 놓이며 본관 밑이 가리지 않음. 서쪽 날개채 환기탑은 사진보다 오른쪽으로 약 40화소(1600화소 기준) 벗어남. 화면 왼쪽 끝은 3D 나무가 서쪽 날개채 일부를 가림. 거리는 1911년 땅과 렌즈로 165～200m로 좁힌 뒤 175m로 정함",
+    "premise": "맞음 | 시선보다 땅이 +0.22m(porte_SE_ground) · 초점 250mm",
+    "result": "맞음",
+    "sha256": "3af0997152b6c94e1c8d56ab4b2458a34376a8de47da107494bf7fcfd8cc3bb6"
+   },
+   "warns": [
+    "주점 세로 1.018"
+   ]
+  },
   "preset_1913_annual_honkan_3071_vol2": {
    "checkedAt": "2026-12-26 11:29",
    "fails": [],
@@ -228,6 +276,29 @@
    },
    "warns": [
     "땅 위 +2.63m, 발판 높이(heightBasis.platformM) 없음 (설명되지 않음)"
+   ]
+  },
+  "preset_1913_medical_society": {
+   "checkedAt": "2026-12-29 15:21",
+   "fails": [],
+   "key": "90beb855c7fbc8ba",
+   "pass": true,
+   "rmsPctW": 0.69,
+   "rmsPx": 8.52,
+   "seen": {
+    "buildings": {
+     "charity_ward_sw_1916": "맞음",
+     "kitchen_1908": "안 보임"
+    },
+    "image": "out/align_maeil_20261229/qa/qa_outline_p13.png",
+    "key": "90beb855c7fbc8ba",
+    "note": "현관 처마의 양 끝(왼쪽 끝은 약 10화소 아래), 현관 밑단, 오른쪽 창과 환기살, 벽의 갈라진 세로 장식 2곳이 사진과 겹침. 사진 속 두 사람의 키가 1.63m·1.75m로 나오는 높이. 처마 위 지붕은 사진에서 가리지 못함. 1909년 설계도로 만든 모델에 맞춘 추정",
+    "premise": "맞음 | 시선보다 땅이 -1.32m(1층 창 가운데 살 왼쪽(동)) · 오른쪽 모자 쓴 사람 10.3m 앞, 키 1.63m · 가운데 걷는 사람 12.0m 앞, 키 1.75m · 초점 250mm",
+    "result": "맞음",
+    "sha256": "50ef994180439d5d3571c42df7cdbe5c034491ded3e83076de45575e3f685235"
+   },
+   "warns": [
+    "주점 가로 0.400"
    ]
   },
   "preset_1913_panorama": {

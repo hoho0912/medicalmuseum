@@ -182,7 +182,7 @@ function testHeightBasisAndGhostInvariants() {
   const missingManifest = buildings.filter((b) => !manifest[b.id]);
   assert.equal(missingManifest.length, 0, `Buildings missing manifest entries: ${missingManifest.length}`);
 
-  const GHOST_N = 167; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166이 되었고, 2026-12-25 병리연구실(pathology_lab_1919)을 더해 1 늘어남
+  const GHOST_N = 168; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166, 2026-12-25 병리연구실(pathology_lab_1919) +1, 2026-12-29 경성측후소(keijo_weather_station_1907) +1
   const ghostEligible = buildings.filter((b) => {
     if (b.isEraVariant || b.id === 'snu_med_main_1960s' || b.id === 'r19282599_1977_const' || b.id === 'r19282599_1978') return false;
     const eras = b.eras || [];
@@ -554,7 +554,6 @@ function testPresetActiveEraTabTransition() {
       'plc-thumb-wrap': makeEl('plc-thumb-wrap'),
       'btn-clear-photo': makeEl('btn-clear-photo'),
       'preset-caption': makeEl('preset-caption'),
-      'sel-photo-preset': makeEl('sel-photo-preset'),
       'pnp-calibrator-card': makeEl('pnp-calibrator-card'),
     };
     elems['pnp-calibrator-card'].classList.add('hidden');
@@ -582,6 +581,7 @@ function testPresetActiveEraTabTransition() {
     const syncHighlightBox = () => {};
     const syncPhotoControlState = () => {};
     const syncPnpSaveCard = () => {};
+    const syncPhotoPicker = () => {};
     const toast = (msg) => { toasts.push(msg); };
     ${syncCmpSrc}
     ${setEraSrc}
@@ -752,7 +752,7 @@ function testEra2SubPeriodTerrain() {
     };
     const setMapLayer = (m) => { state.mapLayer = m; };
     const noop = () => {};
-    const syncContourLayerForEra = noop, syncTerrainForCurrentState = noop, syncMapEraHint = noop, syncDaehanPlazaPosition = noop, syncPresetCompareButtons = noop,
+    const syncContourLayerForEra = noop, syncTerrainForCurrentState = noop, syncMapEraHint = noop, syncDaehanPlazaPosition = noop, syncPresetCompareButtons = noop, syncPhotoPicker = noop,
       populatePnpLandmarkSelect = noop, buildPnp3DAnchors = noop, ensureEraModelsLoaded = noop;
     let syncEraSubBarsRef = null;
     const updateEraVisibility = () => syncEraSubBarsRef();
@@ -1939,12 +1939,85 @@ function testClockVisibility1908Layer() {
   assert.ok(modSrc.includes('export function buildClockVisibilitySystem') && modSrc.includes('export function decodeVisibilityRle'), 'clock_visibility.js exports missing');
 
   // Verify syntax of all modified ESM modules cleanly parses
-  for (const rel of ['clock_visibility.js', 'person_card.js', 'explore.js', 'app.js']) {
+  for (const rel of ['clock_visibility.js', 'main_interior.js', 'person_card.js', 'explore.js', 'app.js']) {
     execFileSync('node', ['--check', '--input-type=module'], {
       input: fs.readFileSync(path.join(VIEWER, 'js', rel), 'utf8'),
     });
   }
   console.log(`PASS: Era 1 clock visibility info layer (352,000 cells, 6 zones, default OFF, SHA-256 ${sha.slice(0, 12)})`);
+}
+
+function testMainInterior1908Layer() {
+  const dataPath = path.join(DATA, 'daehan_main_interior_1908.json');
+  assert.ok(fs.existsSync(dataPath), 'Missing viewer/data/daehan_main_interior_1908.json');
+  const d = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  assert.equal(d.era, 1, 'daehan_main_interior_1908.json must target Era 1');
+  assert.equal(d.buildingId, 'daehan_main', 'buildingId must be daehan_main');
+  assert.equal(d.floors.length, 2, 'Must define both 1F and 2F');
+  const f1 = d.floors.find((f) => f.floor === 1);
+  const f2 = d.floors.find((f) => f.floor === 2);
+  assert.ok(f1 && f1.rooms.length >= 20 && f1.walls.length >= 40, '1F rooms/walls incomplete');
+  assert.ok(f2 && f2.rooms.length >= 14 && f2.walls.length >= 28, '2F rooms/walls incomplete');
+  assert.ok(f1.rooms.some((r) => r.nameKo === '수술실' && r.finish === 'marble'), '1F 수술실 marble finish missing');
+  assert.ok(f1.rooms.some((r) => r.nameKo === '외과' && r.finish === 'cement'), '1F 외과 cement finish missing');
+  assert.ok(f2.rooms.some((r) => r.nameKo === '원장실') && f2.rooms.some((r) => r.nameKo === '의국'), '2F 원장실/의국 missing');
+  const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
+  assert.ok(appSrc.includes('showMainInterior: false'), 'state.showMainInterior must default to false');
+  const expSrc = fs.readFileSync(path.join(VIEWER, 'js', 'explore.js'), 'utf8');
+  assert.ok(expSrc.includes('data-toggle-main-interior'), 'Era 1 summary bar button missing');
+  const modSrc = fs.readFileSync(path.join(VIEWER, 'js', 'main_interior.js'), 'utf8');
+  assert.ok(modSrc.includes('export function buildMainInteriorSystem'), 'main_interior.js export missing');
+  const medDataPath = path.join(DATA, 'daehan_med_school_interior_1909.json');
+  assert.ok(fs.existsSync(medDataPath), 'Missing viewer/data/daehan_med_school_interior_1909.json');
+  const dm = JSON.parse(fs.readFileSync(medDataPath, 'utf8'));
+  assert.equal(dm.buildingId, 'charity_ward_sw_1916', 'buildingId must be charity_ward_sw_1916');
+  assert.equal(dm.floors.length, 2, 'Med school must define both 1F and 2F');
+  const mf1 = dm.floors.find((f) => f.floor === 1);
+  const mf2 = dm.floors.find((f) => f.floor === 2);
+  assert.ok(mf1 && mf1.rooms.length === 19 && mf1.walls.length === 41, 'Med school 1F rooms/walls mismatch');
+  assert.ok(mf2 && mf2.rooms.length === 10 && mf2.walls.length === 27, 'Med school 2F rooms/walls mismatch');
+  assert.ok(mf1.rooms.some((r) => r.nameKo === '학생공실' && r.nameHanja === '學生控室'), '1F 학생공실 missing');
+  assert.ok(mf1.rooms.some((r) => r.nameKo === '부장실' && r.nameHanja === '部長室'), '1F 부장실 missing');
+  assert.ok(mf2.rooms.some((r) => r.nameKo === '강당' && r.nameHanja === '講堂'), '2F 강당 missing');
+  assert.ok(expSrc.includes('data-toggle-med-school-interior'), 'Med school summary bar button missing');
+  // 모든 내부 절개 데이터셋: 같은 층 바닥 사각형(rect·extraRects)끼리 공면 겹침(Z-fighting) 0건 및 벽체 겹침 0건 검사
+  for (const [label, ds] of [['daehan_main', d], ['daehan_med_school', dm]]) {
+    for (const fl of ds.floors) {
+      const floorRects = [];
+      for (const r of fl.rooms) {
+        for (const [k, rc] of [r.rect, ...(r.extraRects || [])].entries()) {
+          floorRects.push({ id: `${r.id}[${k}]`, x0: Math.min(rc[0], rc[2]), y0: Math.min(rc[1], rc[3]), x1: Math.max(rc[0], rc[2]), y1: Math.max(rc[1], rc[3]) });
+        }
+      }
+      for (let i = 0; i < floorRects.length; i++) {
+        for (let j = i + 1; j < floorRects.length; j++) {
+          const a = floorRects[i], b = floorRects[j];
+          const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
+          const oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+          assert.ok(!(ox > 0.005 && oy > 0.005), `${label} ${fl.floor}F floor overlap (Z-fighting): ${a.id} vs ${b.id} (${ox.toFixed(3)}x${oy.toFixed(3)}m)`);
+        }
+      }
+      const wallBoxes = fl.walls.map((w, idx) => {
+        const dx = w.x1 - w.x0, dy = w.y1 - w.y0, L = Math.hypot(dx, dy);
+        const ux = dx / L, uy = dy / L;
+        const sp = w.startPad || 0, ep = w.endPad || 0, ht = w.t * 0.5;
+        const ax0 = w.x0 - ux * sp, ay0 = w.y0 - uy * sp;
+        const ax1 = w.x1 + ux * ep, ay1 = w.y1 + uy * ep;
+        return Math.abs(ux) > Math.abs(uy)
+          ? { idx, x0: Math.min(ax0, ax1), y0: ay0 - ht, x1: Math.max(ax0, ax1), y1: ay0 + ht }
+          : { idx, x0: ax0 - ht, y0: Math.min(ay0, ay1), x1: ax0 + ht, y1: Math.max(ay0, ay1) };
+      });
+      for (let i = 0; i < wallBoxes.length; i++) {
+        for (let j = i + 1; j < wallBoxes.length; j++) {
+          const a = wallBoxes[i], b = wallBoxes[j];
+          const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
+          const oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+          assert.ok(!(ox > 0.005 && oy > 0.005), `${label} ${fl.floor}F wall overlap: #${a.idx} vs #${b.idx} (${ox.toFixed(3)}x${oy.toFixed(3)}m)`);
+        }
+      }
+    }
+  }
+  console.log(`PASS: Era 1 Daehan Main 1F/2F (${f1.rooms.length}/${f2.rooms.length} rooms) & 1909 Med School 1F/2F (${mf1.rooms.length}/${mf2.rooms.length} rooms) interior cutaway layers (0 floor/wall overlaps, default OFF)`);
 }
 
 // 설명 글은 「-다」체로 쓴다(기준문서/설명글_작성기준.md 1절). 낫표와 따옴표 안에 옮긴 원문은 보지 않는다.
@@ -1968,6 +2041,14 @@ function testDescriptionStyle() {
   walk('ndl_search_guide', read('ndl_search_guide.json'));
   walk('excavation_zones', read('excavation_zones.json'));
   walk('clock_visibility', read('clock_visibility_1908.json').assumptions);
+  walk('main_interior_notes', read('daehan_main_interior_1908.json').notes);
+  for (const fl of read('daehan_main_interior_1908.json').floors) {
+    for (const r of fl.rooms) add(`main_interior ${r.id}.role1908`, r.role1908);
+  }
+  walk('med_school_interior_notes', read('daehan_med_school_interior_1909.json').notes);
+  for (const fl of read('daehan_med_school_interior_1909.json').floors) {
+    for (const r of fl.rooms) add(`med_school_interior ${r.id}.role1908`, r.role1908);
+  }
   for (const b of read('buildings.json')) add(`buildings ${b.id}.note`, b.note);
   for (const p of read('photo_presets.json')) for (const k of ['shotBasis', 'positionNote']) add(`photo ${p.id}.${k}`, p[k]);
   // 건물의 출처 글은 화면에서 readableSource 를 거친다. 파일 이름이 남거나 빈 글이 되면 걸린다
@@ -1999,6 +2080,7 @@ async function main() {
   testMapStandardsCoverageGate();
   testMap1972AerialAssetAndMetrics();
   testClockVisibility1908Layer();
+  testMainInterior1908Layer();
   await testContentsSearchAndLinks();
   testInscriptionsDataAndWiring();
   testReportsDataAndWiring();

@@ -570,6 +570,7 @@ export function createExplorer(api) {
         if (activeReportId) hideReport();
         if (state.activePresetId) api.leavePhoto();
         api.clearSelection();
+        showDetail(false);
         openDrawer(null);
         // 닿은 칸보다 앞에 지나온 걸음은 남겨 둔다(그 뒤에 다시 뒤로 가면 그 걸음으로 돌아간다)
         trail = trail.filter((s) => Number.isInteger(s.depth) && s.depth < d);
@@ -648,16 +649,26 @@ export function createExplorer(api) {
     const era1ClockBtn = (era === 1 || state.mapLayer === '1908_blueprint') && api.hasClockVisibility?.()
       ? `<button type="button" class="era-summary-layer-btn${state.showClockVisibility ? ' active' : ''}" data-toggle-clock-vis aria-pressed="${Boolean(state.showClockVisibility)}" title="1908년 대한의원 시계탑 3면(동·남·서) 가시범위 계산 레이어를 지도에 켜거나 끕니다">시계탑 가시범위 <strong>${state.showClockVisibility ? '켜짐' : '보기'}</strong></button>`
       : '';
+    const mainIntOn = Boolean(state.showMainInterior && state.activeInteriorId !== 'charity_ward_sw_1916');
+    const medIntOn = Boolean(state.showMainInterior && state.activeInteriorId === 'charity_ward_sw_1916');
+    const era1InteriorBtn = (era === 1 || state.mapLayer === '1908_blueprint') && api.hasMainInterior?.()
+      ? `<button type="button" class="era-summary-layer-btn era-summary-interior-btn${mainIntOn ? ' active' : ''}" data-toggle-main-interior aria-pressed="${mainIntOn}" title="1908년 대한의원 본관 1·2층 내부 배치도(단면 절개)를 3D로 봅니다">본관 내부 <strong>${mainIntOn ? '켜짐' : '보기'}</strong></button>`
+      : '';
+    const medSchoolInteriorBtn = api.hasMedSchoolInterior?.()
+      ? `<button type="button" class="era-summary-layer-btn era-summary-interior-btn${medIntOn ? ' active' : ''}" data-toggle-med-school-interior aria-pressed="${medIntOn}" title="1909년 대한의원 부속의학교 1·2층 내부 배치도(단면 절개)를 3D로 봅니다">부속의학교 내부 <strong>${medIntOn ? '켜짐' : '보기'}</strong></button>`
+      : '';
     el.innerHTML = `<span class="era-summary-title">${era}기에 있는 자료</span>`
       + counts.map(([tab, name, n, unit]) => `<button type="button" data-go-tab="${tab}"${n ? '' : ' disabled'}>${name} <strong>${n}${unit}</strong></button>`).join('')
-      + era1ClockBtn;
+      + era1ClockBtn
+      + era1InteriorBtn
+      + medSchoolInteriorBtn;
   }
 
   // ---------- 지나온 화면: 뒤로 가기와 처음 화면 ----------
   let trail = [];
   let replaying = false;
   let baseView = null;
-  // 상세 칸에서 실제로 스크롤되는 것은 #panel-right 가 아니라 그 안의 카드(.drawer)다
+  // 상세 칸에서 실제로 스크롤되는 것은 #panel-detail 이 아니라 그 안의 카드다
   const detailScroller = () => $('inspector-card');
   // 지금 보는 화면의 「보던 곳」(스크롤 위치와 펼쳐 둔 줄)을 그 화면의 걸음에 적어 둔다. 화면이 바뀌기 전에 불러야 한다.
   // 무엇을 누르든 누른 순간(document 의 click, 잡는 단계)과 주소로 옮겨 갈 때(applyAddress) 부른다. 보고서는 제 방식(tab·scroll·source)으로 적는다
@@ -708,6 +719,8 @@ export function createExplorer(api) {
   };
   function visit(kind, id, view) {
     if (replaying) return;
+    // 보고서를 읽다가 목록이나 지도에서 다른 것을 열면 보고서를 떠난다
+    if (activeReportId && kind !== 'report') leaveReport();
     const last = trail[trail.length - 1];
     if (!last || last.kind !== kind || last.id !== id) {
       trail.push({ kind, id, view });
@@ -732,7 +745,7 @@ export function createExplorer(api) {
     try {
       if (step.kind === 'report') {
         api.clearSelection();
-        openDrawer(null);
+        showDetail(false);
       }
       // 보던 시대로 먼저 돌린 뒤에 연다(옛 사진은 사진이 제 시대를 정한다)
       const v = step.view;
@@ -795,6 +808,7 @@ export function createExplorer(api) {
       } else {
         trail = [];
         api.clearSelection();
+        showDetail(false);
         openDrawer(null);
         // 열어 둔 것이 없던 때의 세부 시점과 지도 시점
         const b = baseView;
@@ -820,11 +834,13 @@ export function createExplorer(api) {
   const returnToReport = () => { const step = lastReportStep(); if (step) goBack(step); };
   function home() {
     trail = [];
+    if (activeReportId) hideReport();
     api.leavePhoto();
     // 발굴 구역을 열면서 켜진 구역 표시도 끈다
     state.showExcavation = false;
     api.clearSelection();
     api.setClockVisibility?.(false);
+    showDetail(false);
     openDrawer(null);
     if (isListOpen()) closeList();
     $('inp-bldg-search').value = '';
@@ -1026,13 +1042,24 @@ export function createExplorer(api) {
   }
 
   function isListOpen() { return !$('panel-left').classList.contains('collapsed'); }
+  // 왼쪽 칸은 낱말로 찾은 목록과 「문장으로 묻기」(ask.js) 가운데 하나를 보인다
+  function setAskMode(on) {
+    $('panel-left').classList.toggle('ask-mode', on);
+    $('btn-mode-words').classList.toggle('active', !on);
+    $('btn-mode-ask').classList.toggle('active', on);
+    $('btn-mode-words').setAttribute('aria-pressed', String(!on));
+    $('btn-mode-ask').setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('ask-on', on);
+    api.onLayout();
+  }
   function openList(tab = null) {
+    if (tab) setAskMode(false);
     const wasOpen = isListOpen();
     $('panel-left').classList.remove('collapsed');
     document.body.classList.add('list-open');
     $('btn-open-list').setAttribute('aria-expanded', 'true');
     $('btn-open-list').classList.add('active');
-    if (window.innerWidth < 1000 && state.drawer) openDrawer(null);
+    if (window.innerWidth < 1000) { showDetail(false); if (state.drawer) openDrawer(null); }
     if (tab || !wasOpen) api.setTab(tab || state.leftIndexTab);
     else render();
     if (!wasOpen) api.onLayout();
@@ -1071,20 +1098,32 @@ export function createExplorer(api) {
     render();
   }
 
-  // ---------- 오른쪽 창 ----------
+  // ---------- 고른 자료: 목록 바로 옆 칸 ----------
+  function showDetail(on) {
+    if (Boolean(state.detailOpen) === on) return;
+    state.detailOpen = on;
+    $('inspector-card').classList.toggle('hidden', !on);
+    $('panel-detail').classList.toggle('collapsed', !on);
+    document.body.classList.toggle('detail-open', on);
+    // 좁은 창에서는 한 번에 한 칸만 보인다
+    if (on && window.innerWidth < 1000) { if (isListOpen()) closeList(); if (state.drawer) openDrawer(null); }
+    if (on) $('inspector-card').scrollTop = 0;
+    api.onLayout();
+  }
+  // ---------- 오른쪽 창: 지도 설정 · 사진 비교 · 안내 ----------
   function openDrawer(name) {
+    if (name === 'detail') { showDetail(true); return; }
     const changed = (state.drawer || null) !== (name || null);
     state.drawer = name || null;
-    document.querySelectorAll('.drawer').forEach((el) => el.classList.toggle('hidden', el.dataset.drawerName !== name));
+    document.querySelectorAll('#panel-right .drawer').forEach((el) => el.classList.toggle('hidden', el.dataset.drawerName !== name));
     document.querySelectorAll('[data-drawer]').forEach((el) => {
       el.classList.toggle('active', el.dataset.drawer === name);
       el.setAttribute('aria-expanded', String(el.dataset.drawer === name));
     });
     $('panel-right').classList.toggle('collapsed', !name);
     document.body.classList.toggle('drawer-open', Boolean(name));
-    if (name && window.innerWidth < 1000 && isListOpen()) closeList();
+    if (name && window.innerWidth < 1000) { showDetail(false); if (isListOpen()) closeList(); }
     // 다른 창으로 바꿔 열 때만 그 창을 맨 위로 올린다. 스크롤되는 것은 #panel-right 가 아니라 창(.drawer)이다.
-    // 상세 창 안에서 다른 것을 열 때는 visit 이 올리고, 돌아올 때는 restoreView 가 보던 곳을 되살린다
     if (name && changed) { const d = document.querySelector(`.drawer[data-drawer-name="${name}"]`); if (d) d.scrollTop = 0; }
     api.onLayout();
   }
@@ -1510,7 +1549,8 @@ export function createExplorer(api) {
     render();
   }
   function openPhoto(id) {
-    if (state.drawer === 'detail' || (state.drawer && window.innerWidth < 1300)) openDrawer(null);
+    showDetail(false);
+    if (state.drawer && window.innerWidth < 1300) openDrawer(null);
     if (window.innerWidth < 1300 && isListOpen()) closeList();
     api.activatePhoto(id);
     render();
@@ -1582,6 +1622,8 @@ export function createExplorer(api) {
   function hideReport() {
     activeReportId = null;
     $('report-reader')?.classList.add('hidden');
+    document.body.classList.remove('report-open');
+    api.onLayout();
     touchAddress();
   }
   // 닫으면 보고서를 열기 전에 보던 화면이 나온다
@@ -1615,7 +1657,7 @@ export function createExplorer(api) {
     const items = (r.itemIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
     const related = (r.relatedIds || []).map((cid) => contentById.get(cid)).filter(Boolean);
     $('rpt-pane-items').innerHTML = items.length
-      ? `<p class="rpt-pane-hint">항목을 누르면 보고서 옆에 자료의 내용과 원문 도판이 펼쳐집니다.</p>
+      ? `<p class="rpt-pane-hint">항목을 누르면 이 칸에 자료의 내용과 원문 도판이 펼쳐집니다. 「← 뒤로」를 누르면 읽던 곳으로 돌아옵니다.</p>
          <div class="rpt-items-list">${items.map((c) => `
           <button type="button" class="rpt-item-card" data-kind="content" data-id="${esc(c.id)}">
             ${c.images?.[0] ? `<img class="res-thumb" src="${esc(c.images[0])}" alt="" loading="lazy" />` : (c.onlineAccess === 'metadata_only' ? '<span class="insc-kind-dot is-meta-only">서지 기록</span>' : '')}
@@ -1652,6 +1694,9 @@ export function createExplorer(api) {
 
     setReportTab(tabName);
     $('report-reader').classList.remove('hidden');
+    document.body.classList.add('report-open');
+    if (window.innerWidth < 1000 && state.drawer) openDrawer(null);
+    api.onLayout();
     if (view?.source) openSource(view.source);
     else closeSource();
     // 창이 감춰진 동안에는 스크롤 값이 먹지 않는다. 보이게 한 뒤에 맨 위(돌아올 때는 읽던 곳)로 맞춘다
@@ -1699,12 +1744,9 @@ export function createExplorer(api) {
     const el = e.target.closest('[data-kind]');
     if (!el) return;
     const { kind, id } = el.dataset;
-    if (activeReportId && el.closest('#report-reader')) {
-      if (kind === 'content') {
-        openSource(id);
-        el.scrollIntoView({ block: 'nearest' });
-        return;
-      }
+    if (activeReportId) {
+      if (kind === 'content' && el.closest('#report-reader')) { openSource(id); return; }
+      if (kind === 'report' && id === activeReportId) return;
       leaveReport();
     }
     const fromBuilding = el.closest('#inspector-body') && !state.selectedContentId && !state.selectedInscriptionId ? state.selectedId : null;
@@ -1713,12 +1755,10 @@ export function createExplorer(api) {
   }
 
   function closeDetail() {
-    if (state.drawer === 'detail') {
-      trail = [];
-      syncBack();
-      api.clearSelection();
-    }
-    openDrawer(null);
+    trail = [];
+    syncBack();
+    api.clearSelection();
+    showDetail(false);
     touchAddress();
   }
 
@@ -1756,9 +1796,12 @@ export function createExplorer(api) {
       entryOnly = null;
       // 낱말을 넣으면 모든 시대에서 찾고, 지우면 지금 시대 목록으로 돌아간다. 사용자가 고른 범위는 바꾸지 않는다.
       if (!scopeChosen) state.searchScope = hasQuery() ? 'all' : 'era';
+      setAskMode(false);
       if (hasQuery() && !isListOpen()) openList('all');
       else render();
     });
+    $('btn-mode-words').addEventListener('click', () => setAskMode(false));
+    $('btn-mode-ask').addEventListener('click', () => { setAskMode(true); if (!$('ask-form').classList.contains('hidden')) $('ask-text').focus(); });
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') openList(); });
     $('btn-open-list').addEventListener('click', () => (isListOpen() ? closeList() : openList()));
     $('btn-close-list').addEventListener('click', closeList);
@@ -1798,6 +1841,16 @@ export function createExplorer(api) {
         api.toggleClockVisibility?.();
         return;
       }
+      const mint = e.target.closest('[data-toggle-main-interior]');
+      if (mint) {
+        api.toggleMainInterior?.();
+        return;
+      }
+      const medInt = e.target.closest('[data-toggle-med-school-interior]');
+      if (medInt) {
+        api.toggleMedSchoolInterior?.();
+        return;
+      }
       const b = e.target.closest('[data-go-tab]');
       if (!b) return;
       if (b.dataset.goTab === 'reports') {
@@ -1809,6 +1862,7 @@ export function createExplorer(api) {
       }
     });
     $('btn-rpt-close')?.addEventListener('click', closeReport);
+    $('btn-rpt-list').addEventListener('click', closeReport);
     $('btn-rpt-back').addEventListener('click', returnToReport);
     $('btn-return-report').addEventListener('click', returnToReport);
     $('btn-rpt-source-close').addEventListener('click', closeSource);
@@ -1833,12 +1887,18 @@ export function createExplorer(api) {
     document.addEventListener('pointerdown', snap, true);
     // 사진을 닫으면 사진을 열기 전에 보던 건물·이야기로 돌아간다
     $('btn-pcb-close').addEventListener('click', () => { if (trail[trail.length - 1]?.kind === 'photo') back(); });
+    // 「끄기」로 끈 사진은 지나온 걸음에서도 뺀다. 남겨 두면 다음 사진을 닫을 때 끈 사진이 다시 켜진다
+    $('btn-clear-photo').addEventListener('click', () => {
+      while (trail[trail.length - 1]?.kind === 'photo') trail.pop();
+      syncBack();
+    });
     $('inspector-body').addEventListener('click', onPick);
     $('preset-content')?.addEventListener('click', onPick);
     document.querySelectorAll('[data-drawer]').forEach((b) => {
       b.addEventListener('click', () => openDrawer(state.drawer === b.dataset.drawer ? null : b.dataset.drawer));
     });
-    document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', closeDetail));
+    document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', () => { openDrawer(null); touchAddress(); }));
+    document.querySelector('[data-close-detail]').addEventListener('click', closeDetail);
     $('btn-pcb-info').addEventListener('click', () => openDrawer(state.drawer === 'photo' ? null : 'photo'));
     // 그림을 누르면 원래 크기와 화면에 맞춘 크기를 오가고, 그림 밖을 누르면 닫는다
     $('lightbox').addEventListener('click', (e) => {
@@ -1856,8 +1916,8 @@ export function createExplorer(api) {
         e.stopImmediatePropagation();
       } else if (state.photoOverlayActive || state.activePresetId) {
         if (trail[trail.length - 1]?.kind === 'photo') { e.stopImmediatePropagation(); back(); }
-      } else if (state.drawer === 'detail' && trail.length > 1) back();
-      else if (state.drawer) closeDetail();
+      } else if (state.drawer) { openDrawer(null); touchAddress(); } else if (state.detailOpen && trail.length > 1) back();
+      else if (state.detailOpen) closeDetail();
       else if (isListOpen()) closeList();
     }, true);
     if (contents.length || inscriptions.length || reports.length) {
@@ -1873,8 +1933,19 @@ export function createExplorer(api) {
     }
   }
 
+  // 「문장으로 묻기」의 도구(ask_tools.js)가 읽는 자료. 찾기 목록이 쓰는 것을 그대로 넘긴다
+  const askData = {
+    nameLookup, reportById, contentById, personById, inscriptionById, mergedByPreset,
+    buildingById: api.buildingById, presets: api.presets, presetEra: api.presetEra, zones: api.excavationZones || [],
+    indexes: () => ({ report: reportIndex, content: contentIndex, person: personIndex, inscription: inscriptionIndex, building: buildingIndex, photo: api.presets().map(photoEntry), zone: excavationIndex }),
+    eventsOf: (id) => (eventsByPerson.get(id) || []).map((x) => ({ date: dateKo(evDate(x.ev)), key: dateKey(evDate(x.ev)), what: evById[x.ev].w, cid: x.cid })).sort((p, q) => p.key.localeCompare(q.key)),
+    itemsOf: (id) => [...(contentsByEntry.get(id) || []).map((c) => `content:${c}`), ...Object.entries(dict.items || {}).filter(([, v]) => v.includes(id)).map(([k]) => k)],
+    itemsOfBuilding: (id) => [...(contentsByBuilding.get(id) || []).map((c) => `content:${c.id}`), ...(inscriptionsByBuilding.get(id) || []).map((x) => `inscription:${x.id}`)],
+  };
+
   return {
-    wire, render, renderSummary, renderMapUsage, applyAddress, addressFor, visit, back, home, onTab, openList, closeList, openDrawer, openContent, openPerson, openInscription, openReport, closeReport, openPhoto, relatedHtml, zoneRelatedHtml, presetContentHtml,
+    askData,
+    wire, render, renderSummary, renderMapUsage, applyAddress, addressFor, visit, back, home, onTab, openList, closeList, openDrawer, showDetail, openContent, openPerson, openInscription, openReport, closeReport, openPhoto, relatedHtml, zoneRelatedHtml, presetContentHtml,
     findContents, findReports, findPeople, findInscriptions, findBuildings, findPhotos, findZones,
   };
 }

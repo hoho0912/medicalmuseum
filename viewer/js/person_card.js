@@ -7,11 +7,11 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 // 「Arial Unicode MS」는 앞의 두 서체에 없는 옛한글 홀소리(ᆡ 따위)를 그린다.
 // 사진은 너비 132px까지만 그리고, 원본이 그보다 작으면 원본 크기로 둔다.
 const CSS = `
-.person-head { color: #f4efe3; font-family: "Pretendard", "Apple SD Gothic Neo", "Arial Unicode MS", sans-serif; font-size: 13px; line-height: 1.5; }
-.person-head h2 { margin: 0; font-family: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.person-head { color: #f4efe3; font-family: "Old Hangul Jamo", "Pretendard", "Apple SD Gothic Neo", "Arial Unicode MS", sans-serif; font-size: 13px; line-height: 1.5; }
+.person-head h2 { margin: 0; font-family: "Old Hangul Jamo", "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.25; }
 .person-head h2 span { font-size: 14px; color: #b9b2a1; margin-left: 6px; font-weight: 400; }
 .person-meta { margin-top: 6px; color: #b9b2a1; font-size: 12px; line-height: 1.5; }
-.person-meta b { color: #deb266; font-weight: 500; font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 11.5px; }
+.person-meta b { color: #deb266; font-weight: 500; font-family: "Old Hangul Jamo", "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 11.5px; }
 .person-photo { margin: 14px 0 0; display: flex; gap: 12px; align-items: flex-end; }
 .person-photo img { flex: none; width: auto; max-width: 132px; height: auto; border: 1px solid rgba(214, 178, 114, 0.30); border-radius: 4px; filter: grayscale(1) contrast(1.05); }
 .person-photo figcaption { min-width: 0; font-size: 11.5px; color: #b9b2a1; line-height: 1.6; overflow-wrap: anywhere; }
@@ -21,7 +21,7 @@ const CSS = `
 .person-shot { display: block; padding: 0; background: none; border: 0; color: #b9b2a1; font: inherit; font-size: 11.5px; line-height: 1.5; text-align: left; text-decoration: none; cursor: pointer; }
 .person-shot img { display: block; width: 100%; height: 88px; object-fit: contain; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(214, 178, 114, 0.30); border-radius: 4px; margin-bottom: 4px; }
 .person-shot:hover, .person-shot:focus-visible { color: #f4efe3; }
-.person-sec { margin-top: 18px; font-family: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; color: #deb266; font-size: 13px; line-height: normal; border-bottom: 1px solid rgba(240, 234, 216, 0.12); padding-bottom: 5px; }
+.person-sec { margin-top: 18px; font-family: "Old Hangul Jamo", "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; color: #deb266; font-size: 13px; line-height: normal; border-bottom: 1px solid rgba(240, 234, 216, 0.12); padding-bottom: 5px; }
 .person-intro { margin: 10px 0 0; line-height: 1.8; }
 .person-note { margin: 8px 0 0; color: #b9b2a1; font-size: 11.5px; line-height: 1.6; }
 `;

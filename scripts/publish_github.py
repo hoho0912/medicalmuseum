@@ -44,6 +44,9 @@ EXCLUDE_PATTERNS = (
     "blender/*.blend",
     # 블렌더 작업 공통 기준과 그 기록(에이전트에게 주는 기준과 세션 기록·말씀이 든 기록). 2026-12-21 사용자가 질문 창에서 빼고 올리는 안을 고르심.
     "블렌더_지시문_합격기준*.md",
+    # 「문장으로 묻기」 중계 서버의 접속 방법과 설정 자리가 든 파일. 뷰어는 읽지 않는다.
+    "relay/*",
+    "RAG구축_계획안_*.md",
 )
 GITHUB_BLOCK_BYTES = 100 * 1024 * 1024  # GitHub는 100MiB가 넘는 파일을 막는다(About large files on GitHub)
 

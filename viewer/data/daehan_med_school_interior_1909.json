@@ -1,0 +1,3726 @@
+{
+  "version": "1.0.0",
+  "era": 1,
+  "eras": [
+    1,
+    2
+  ],
+  "maxYear": 1922,
+  "buildingId": "charity_ward_sw_1916",
+  "exteriorStyle": "white_plaster",
+  "porchStyle": "med_school",
+  "clip2FY": 5.15,
+  "plinthTopZ": 0.68,
+  "plinthBottomZ": -2.3,
+  "hideLabels": [
+    "charity_ward_sw_1916",
+    "charity_ward_corridor"
+  ],
+  "title": "대한의원 부속의학교 1·2층 내부 (1909)",
+  "subtitle": "국가기록원 21689·21691~21694·22734·23243 원도 · 1913년 교실 도판",
+  "transform": {
+    "originX": -123.89,
+    "originZ": 79.81,
+    "offsetY": 0.5,
+    "groundYDefault": 43.09,
+    "rotationY": 0.2806,
+    "note": "viewer/assets/models/manifest.json charity_ward_sw_1916(daehan_med_school_1909.glb) 배치 좌표·회전각과 동일"
+  },
+  "camera": {
+    "isoLocalOffset": [
+      16.0,
+      34.0,
+      44.0
+    ],
+    "isoLocalTarget": [
+      -4.0,
+      2.2,
+      0.0
+    ],
+    "planLocalOffset": [
+      -4.0,
+      74.0,
+      8.0
+    ],
+    "planLocalTarget": [
+      -6.0,
+      2.0,
+      0.0
+    ]
+  },
+  "floorTabLabels": {
+    "1f": "1층 (교실·행정)",
+    "2f": "2층 (강당·교실)",
+    "split": "1·2층 분해"
+  },
+  "footprint": {
+    "sections": [
+      [
+        -29.545,
+        -22.273,
+        -6.061,
+        6.667
+      ],
+      [
+        -22.273,
+        -9.545,
+        -4.242,
+        4.848
+      ],
+      [
+        -9.545,
+        9.545,
+        -6.061,
+        4.848
+      ],
+      [
+        9.545,
+        22.273,
+        -4.242,
+        4.848
+      ],
+      [
+        22.273,
+        29.545,
+        -6.061,
+        6.667
+      ]
+    ],
+    "porch": [
+      -2.121,
+      2.121,
+      -8.636,
+      -6.061
+    ],
+    "rearSteps": [
+      -1.818,
+      1.818,
+      4.848,
+      6.198
+    ]
+  },
+  "categories": {
+    "edu": {
+      "label": "교실·강당·기계·준비실",
+      "color": "#5ea698"
+    },
+    "admin": {
+      "label": "부장·응접·사무·편집·학생감·수부",
+      "color": "#d69e4a"
+    },
+    "support": {
+      "label": "학생공실·잡고",
+      "color": "#9a82b5"
+    },
+    "circulation": {
+      "label": "현관·복도·계단",
+      "color": "#8aa0b8"
+    }
+  },
+  "floors": [
+    {
+      "floor": 1,
+      "label": "1층 (교실·기계실·행정)",
+      "floorZ": 0.73,
+      "cutHeight": 2.85,
+      "walls": [
+        {
+          "x0": -29.425,
+          "y0": -5.941,
+          "x1": -29.425,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.225,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 3.475,
+              "d1": 4.825,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 6.075,
+              "d1": 7.425,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 8.925,
+              "d1": 10.175,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 10.575,
+              "d1": 11.825,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "W",
+          "extFaces": "WSN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 29.425,
+          "y0": -5.941,
+          "x1": 29.425,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.225,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 3.475,
+              "d1": 4.825,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 6.075,
+              "d1": 7.425,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 8.925,
+              "d1": 10.175,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 10.575,
+              "d1": 11.825,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "E",
+          "extFaces": "ESN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -29.425,
+          "y0": -5.941,
+          "x1": -22.393,
+          "y1": -5.941,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.05,
+              "d1": 2.95,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 4.1,
+              "d1": 6.0,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": -5.941,
+          "x1": 29.425,
+          "y1": -5.941,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.05,
+              "d1": 2.95,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 4.1,
+              "d1": 6.0,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": -5.941,
+          "x1": -22.393,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": -0.12,
+          "extSide": "E",
+          "extFaces": "ES",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": -4.122,
+          "x1": -22.393,
+          "y1": 4.728,
+          "t": 0.24,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.4,
+              "d1": 1.5,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 7.325,
+              "d1": 8.675,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": 4.728,
+          "x1": -22.393,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.12,
+          "extSide": "E",
+          "extFaces": "EN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": -5.941,
+          "x1": 22.393,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": -0.12,
+          "extSide": "W",
+          "extFaces": "WS",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": -4.122,
+          "x1": 22.393,
+          "y1": 4.728,
+          "t": 0.24,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.4,
+              "d1": 1.5,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 7.325,
+              "d1": 8.675,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": 4.728,
+          "x1": 22.393,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.12,
+          "extSide": "W",
+          "extFaces": "WN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -29.425,
+          "y0": 6.547,
+          "x1": -22.393,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.025,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 2.945,
+              "d1": 4.095,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 5.005,
+              "d1": 6.155,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "N",
+          "extFaces": "N",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": 6.547,
+          "x1": 29.425,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.025,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 2.945,
+              "d1": 4.095,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 5.005,
+              "d1": 6.155,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "N",
+          "extFaces": "N",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": -4.122,
+          "x1": -9.425,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.55,
+              "d1": 1.95,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 2.8,
+              "d1": 4.2,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 5.05,
+              "d1": 6.45,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 7.3,
+              "d1": 8.7,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 10.35,
+              "d1": 11.75,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -4.122,
+          "x1": 22.393,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.2,
+              "d1": 2.6,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 4.25,
+              "d1": 5.65,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 6.5,
+              "d1": 7.9,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 8.75,
+              "d1": 10.15,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 11.0,
+              "d1": 12.4,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -5.941,
+          "x1": -9.425,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "W",
+          "extFaces": "WS",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -5.941,
+          "x1": 9.425,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "E",
+          "extFaces": "ES",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -5.941,
+          "x1": 9.425,
+          "y1": -5.941,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.225,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 3.275,
+              "d1": 4.625,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 5.675,
+              "d1": 6.925,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "door",
+              "d0": 8.455,
+              "d1": 10.395,
+              "sill": 0.0,
+              "head": 2.6
+            },
+            {
+              "type": "window",
+              "d0": 12.2,
+              "d1": 13.5,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 14.75,
+              "d1": 16.05,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 16.8,
+              "d1": 18.1,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": 4.728,
+          "x1": 22.393,
+          "y1": 4.728,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.8,
+              "d1": 3.0,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 5.4,
+              "d1": 6.6,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 10.15,
+              "d1": 11.45,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 13.95,
+              "d1": 15.15,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 15.75,
+              "d1": 16.95,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 18.4,
+              "d1": 19.6,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "door",
+              "d0": 21.423,
+              "d1": 23.363,
+              "sill": 0.0,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 25.2,
+              "d1": 26.4,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 27.85,
+              "d1": 29.05,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 29.65,
+              "d1": 30.85,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 33.35,
+              "d1": 34.65,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 38.2,
+              "d1": 39.4,
+              "sill": 0.95,
+              "head": 2.65
+            },
+            {
+              "type": "window",
+              "d0": 41.8,
+              "d1": 43.0,
+              "sill": 0.95,
+              "head": 2.65
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "N",
+          "extFaces": "N",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -29.425,
+          "y0": 2.121,
+          "x1": -22.393,
+          "y1": 2.121,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 2.845,
+              "d1": 4.195,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": 2.121,
+          "x1": 29.425,
+          "y1": 2.121,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 2.845,
+              "d1": 4.195,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": 3.03,
+          "x1": -13.182,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.825,
+              "d1": 2.175,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 6.825,
+              "d1": 8.175,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 13.182,
+          "y0": 3.03,
+          "x1": 22.393,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.975,
+              "d1": 2.325,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 6.975,
+              "d1": 8.325,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -13.182,
+          "y0": -4.122,
+          "x1": -13.182,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 13.182,
+          "y0": -4.122,
+          "x1": 13.182,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -13.182,
+          "y0": -2.424,
+          "x1": -9.425,
+          "y1": -2.424,
+          "t": 0.16,
+          "kind": "partition",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 2.375,
+              "d1": 3.325,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -2.424,
+          "x1": 13.182,
+          "y1": -2.424,
+          "t": 0.16,
+          "kind": "partition",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.425,
+              "d1": 1.375,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -4.122,
+          "x1": -9.425,
+          "y1": -1.515,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -4.122,
+          "x1": 9.425,
+          "y1": -1.515,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -1.818,
+          "y0": -5.941,
+          "x1": -1.818,
+          "y1": -1.515,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 1.975,
+              "d1": 3.125,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 1.818,
+          "y0": -5.941,
+          "x1": 1.818,
+          "y1": -1.515,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 1.975,
+              "d1": 3.125,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 5.0,
+          "y0": -5.941,
+          "x1": 5.0,
+          "y1": -1.515,
+          "t": 0.16,
+          "kind": "partition",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 2.875,
+              "d1": 3.925,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -1.515,
+          "x1": -1.818,
+          "y1": -1.515,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 4.675,
+              "d1": 6.025,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 1.818,
+          "y0": -1.515,
+          "x1": 9.425,
+          "y1": -1.515,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 1.075,
+              "d1": 2.225,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 4.975,
+              "d1": 6.125,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": 1.212,
+          "x1": -9.425,
+          "y1": 4.728,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": 0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -5.0,
+          "y0": 1.212,
+          "x1": -5.0,
+          "y1": 4.728,
+          "t": 0.16,
+          "kind": "partition",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.45,
+              "d1": 1.45,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -1.818,
+          "y0": 1.212,
+          "x1": -1.818,
+          "y1": 4.728,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": 0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 1.818,
+          "y0": 1.212,
+          "x1": 1.818,
+          "y1": 4.728,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.575,
+              "d1": 1.625,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": 0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 5.0,
+          "y0": 1.212,
+          "x1": 5.0,
+          "y1": 4.728,
+          "t": 0.16,
+          "kind": "partition",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.55,
+              "d1": 1.55,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": 1.212,
+          "x1": 9.425,
+          "y1": 4.728,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": 0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": 1.212,
+          "x1": -1.818,
+          "y1": 1.212,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 1.05,
+              "d1": 2.15,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 4.9,
+              "d1": 6.0,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 1.818,
+          "y0": 1.212,
+          "x1": 9.425,
+          "y1": 1.212,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "counter",
+              "d0": 0.875,
+              "d1": 2.325,
+              "sill": 1.05,
+              "head": 2.15
+            },
+            {
+              "type": "door",
+              "d0": 5.075,
+              "d1": 6.225,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "s1_prep_w",
+          "floor": 1,
+          "zone": "north",
+          "nameKo": "준비실",
+          "nameHanja": "準備室",
+          "shortLabel": "준비실",
+          "category": "edu",
+          "rect": [
+            -29.305,
+            2.221,
+            -22.513,
+            6.427
+          ],
+          "extraRects": [],
+          "areaM2": 28.6,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "서측 돌출익 북쪽 준비실이다. 기계실·복도와 문으로 이어지며 실험·수업 준비 공간이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(準備室) · 21692(징두리판벽)",
+          "labelPos": [
+            -25.909,
+            4.324
+          ],
+          "furniture": [
+            {
+              "kind": "table",
+              "x": -25.909,
+              "y": 4.434,
+              "w": 2.6,
+              "d": 1.05
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -28.109,
+              "y": 2.784,
+              "w": 1.5,
+              "d": 0.52
+            },
+            {
+              "kind": "cabinet",
+              "x": -23.959,
+              "y": 2.784,
+              "w": 1.4,
+              "d": 0.5
+            }
+          ]
+        },
+        {
+          "id": "s1_inst_w",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "기계실",
+          "nameHanja": "器械室",
+          "shortLabel": "기계실",
+          "category": "edu",
+          "rect": [
+            -29.305,
+            -5.821,
+            -22.513,
+            2.021
+          ],
+          "extraRects": [],
+          "areaM2": 53.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "서측 돌출익 남쪽 기계실이다. 의학 교육용 기구·표본을 보관하고 서측 교실과 준비실로 연결된다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(器械室) · 21692(징두리판벽)",
+          "labelPos": [
+            -25.909,
+            -1.9
+          ],
+          "furniture": [
+            {
+              "kind": "lab_bench",
+              "x": -25.909,
+              "y": -2.71,
+              "w": 3.0,
+              "d": 1.15
+            },
+            {
+              "kind": "table",
+              "x": -25.909,
+              "y": -0.46,
+              "w": 2.6,
+              "d": 1.0
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -23.059,
+              "y": -3.76,
+              "w": 0.55,
+              "d": 2.2
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -23.059,
+              "y": -0.81,
+              "w": 0.55,
+              "d": 2.2
+            }
+          ]
+        },
+        {
+          "id": "s1_class_w",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "교실",
+          "nameHanja": "敎室",
+          "shortLabel": "교실",
+          "category": "edu",
+          "rect": [
+            -22.273,
+            -4.002,
+            -13.282,
+            2.93
+          ],
+          "extraRects": [],
+          "areaM2": 62.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "1층 서측 교실(30×24척, 약 20평)이다. 1913년 간행 부속의학강습소 교실 도판의 4열 장의자·교단·표본장과 원도 nak_0000022734의 상하개폐 흑판을 반영했다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(敎室) · 22734(上卸黑板) · 1913년 도판",
+          "labelPos": [
+            -17.777,
+            -0.536
+          ],
+          "furniture": [
+            {
+              "kind": "blackboard",
+              "x": -22.027,
+              "y": -0.646,
+              "w": 0.14,
+              "d": 2.4
+            },
+            {
+              "kind": "dais",
+              "x": -21.387,
+              "y": -0.646,
+              "w": 1.15,
+              "d": 3.0
+            },
+            {
+              "kind": "lectern",
+              "x": -21.337,
+              "y": -0.646,
+              "w": 0.65,
+              "d": 1.1
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -21.737,
+              "y": 2.004,
+              "w": 0.55,
+              "d": 1.45
+            },
+            {
+              "kind": "school_bench",
+              "x": -19.537,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -19.537,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -18.117,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -18.117,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -16.697,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -16.697,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -15.277,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -15.277,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            }
+          ],
+          "photoRef": "1913년 간행 『조선총독부의원 부속의학강습소 교실』 도판"
+        },
+        {
+          "id": "s1_store_w",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "잡고",
+          "nameHanja": "雜庫",
+          "shortLabel": "잡고",
+          "category": "support",
+          "rect": [
+            -13.082,
+            -4.002,
+            -9.545,
+            -2.504
+          ],
+          "extraRects": [],
+          "areaM2": 5.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "서측 계단 남쪽에 둔 소규모 수납 창고다(21689 雜庫, 21694는 무표기).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689(雜庫)",
+          "labelPos": [
+            -11.314,
+            -3.253
+          ],
+          "furniture": [
+            {
+              "kind": "cabinet",
+              "x": -12.104,
+              "y": -3.523,
+              "w": 1.35,
+              "d": 0.48
+            }
+          ]
+        },
+        {
+          "id": "s1_stair_w",
+          "floor": 1,
+          "zone": "core",
+          "nameKo": "계단실",
+          "nameHanja": "",
+          "shortLabel": "계단실",
+          "category": "circulation",
+          "rect": [
+            -13.082,
+            -2.344,
+            -9.525,
+            3.03
+          ],
+          "extraRects": [],
+          "areaM2": 19.1,
+          "finish": "wood",
+          "finishKo": "목조 계단",
+          "role1908": "1층과 2층 강당·교실을 잇는 서측 목조 계단실이다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21692(縱斷面)",
+          "labelPos": [
+            -11.304,
+            0.2
+          ],
+          "furniture": []
+        },
+        {
+          "id": "s1_edit",
+          "floor": 1,
+          "zone": "north",
+          "nameKo": "편집실",
+          "nameHanja": "編輯室",
+          "shortLabel": "편집실",
+          "category": "admin",
+          "rect": [
+            -9.325,
+            1.312,
+            -5.08,
+            4.608
+          ],
+          "extraRects": [],
+          "areaM2": 14.0,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "중앙 북측 서쪽의 편집실이다. 교과서·강의록 편찬을 맡던 실로 추정된다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(編輯室)",
+          "labelPos": [
+            -7.203,
+            2.96
+          ],
+          "furniture": [
+            {
+              "kind": "desk",
+              "x": -7.763,
+              "y": 3.32,
+              "w": 1.45,
+              "d": 0.78
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -8.875,
+              "y": 3.17,
+              "w": 0.48,
+              "d": 1.65
+            }
+          ]
+        },
+        {
+          "id": "s1_proctor",
+          "floor": 1,
+          "zone": "north",
+          "nameKo": "학생감실",
+          "nameHanja": "學生監室",
+          "shortLabel": "학생감실",
+          "category": "admin",
+          "rect": [
+            -4.92,
+            1.312,
+            -1.918,
+            4.608
+          ],
+          "extraRects": [],
+          "areaM2": 9.9,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "학생 지도를 담당한 학생감의 집무실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(學生監室)",
+          "labelPos": [
+            -3.419,
+            2.96
+          ],
+          "furniture": [
+            {
+              "kind": "desk",
+              "x": -3.259,
+              "y": 3.32,
+              "w": 1.3,
+              "d": 0.75
+            },
+            {
+              "kind": "chair",
+              "x": -3.259,
+              "y": 2.67,
+              "w": 0.5,
+              "d": 0.5
+            }
+          ]
+        },
+        {
+          "id": "s1_student_wait",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "학생공실",
+          "nameHanja": "學生控室",
+          "shortLabel": "학생공실",
+          "category": "support",
+          "rect": [
+            -9.325,
+            -5.821,
+            -1.918,
+            -1.615
+          ],
+          "extraRects": [],
+          "areaM2": 31.2,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "중앙 현관 서쪽에 둔 학생 대기·휴게실이다(25.5×15척, 실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(學生控室)",
+          "labelPos": [
+            -5.622,
+            -3.718
+          ],
+          "furniture": [
+            {
+              "kind": "bench",
+              "x": -7.172,
+              "y": -4.578,
+              "w": 2.4,
+              "d": 0.55
+            },
+            {
+              "kind": "bench",
+              "x": -7.172,
+              "y": -2.978,
+              "w": 2.4,
+              "d": 0.55
+            },
+            {
+              "kind": "table",
+              "x": -4.072,
+              "y": -3.728,
+              "w": 2.1,
+              "d": 0.95
+            }
+          ]
+        },
+        {
+          "id": "s1_hall",
+          "floor": 1,
+          "zone": "core",
+          "nameKo": "현관",
+          "nameHanja": "玄關",
+          "shortLabel": "현관",
+          "category": "circulation",
+          "rect": [
+            -1.718,
+            -5.821,
+            1.718,
+            4.608
+          ],
+          "extraRects": [],
+          "areaM2": 35.8,
+          "finish": "tile_cement",
+          "finishKo": "현관 포장·미송 마루",
+          "role1908": "정면 포치에서 북측 후문까지 관통하는 중앙 현관 홀이다. 동측에 수부구와 응접실, 서측에 학생공실이 면한다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(玄關) · 23243(玄關詳細圖)",
+          "labelPos": [
+            0.0,
+            -3.5
+          ],
+          "furniture": []
+        },
+        {
+          "id": "s1_corridor",
+          "floor": 1,
+          "zone": "core",
+          "nameKo": "복도",
+          "nameHanja": "",
+          "shortLabel": "복도",
+          "category": "circulation",
+          "rect": [
+            -9.525,
+            -1.415,
+            -1.718,
+            1.112
+          ],
+          "extraRects": [
+            [
+              1.718,
+              -1.415,
+              9.525,
+              1.112
+            ],
+            [
+              -22.273,
+              3.13,
+              -9.525,
+              4.608
+            ],
+            [
+              9.525,
+              3.13,
+              22.273,
+              4.608
+            ]
+          ],
+          "areaM2": 77.1,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "중앙 동서 복도(폭 9척)와 좌우 교실 북측 복도(폭 6척)를 잇는 1층 주 동선이다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(1층 평면도)",
+          "labelPos": [
+            -17.5,
+            3.88
+          ],
+          "furniture": []
+        },
+        {
+          "id": "s1_recep_desk",
+          "floor": 1,
+          "zone": "north",
+          "nameKo": "수부",
+          "nameHanja": "受付",
+          "shortLabel": "수부",
+          "category": "admin",
+          "rect": [
+            1.918,
+            1.312,
+            4.92,
+            4.608
+          ],
+          "extraRects": [],
+          "areaM2": 9.9,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "중앙 복도 쪽으로 장식 상인방이 달린 수부구(受付口, nak_0000022734)를 둔 접수실이다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(受付) · 22734(受付口詳細圖)",
+          "labelPos": [
+            3.419,
+            2.96
+          ],
+          "furniture": [
+            {
+              "kind": "counter",
+              "x": 3.409,
+              "y": 1.792,
+              "w": 2.2,
+              "d": 0.65
+            },
+            {
+              "kind": "chair",
+              "x": 3.409,
+              "y": 2.562,
+              "w": 0.48,
+              "d": 0.48
+            }
+          ]
+        },
+        {
+          "id": "s1_office",
+          "floor": 1,
+          "zone": "north",
+          "nameKo": "사무실",
+          "nameHanja": "事務室",
+          "shortLabel": "사무실",
+          "category": "admin",
+          "rect": [
+            5.08,
+            1.312,
+            9.325,
+            4.608
+          ],
+          "extraRects": [],
+          "areaM2": 14.0,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "부속의학교 학사·서무를 처리하던 사무실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(事務室)",
+          "labelPos": [
+            7.203,
+            2.96
+          ],
+          "furniture": [
+            {
+              "kind": "desk",
+              "x": 6.663,
+              "y": 3.32,
+              "w": 1.5,
+              "d": 0.78
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 8.875,
+              "y": 3.12,
+              "w": 0.48,
+              "d": 1.8
+            }
+          ]
+        },
+        {
+          "id": "s1_reception",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "응접실",
+          "nameHanja": "應接室",
+          "shortLabel": "응접실",
+          "category": "admin",
+          "rect": [
+            1.918,
+            -5.821,
+            4.92,
+            -1.615
+          ],
+          "extraRects": [],
+          "areaM2": 12.6,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "현관 동쪽과 부장실 사이에 둔 응접실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(應接室)",
+          "labelPos": [
+            3.419,
+            -3.718
+          ],
+          "furniture": [
+            {
+              "kind": "draped_table",
+              "x": 3.409,
+              "y": -3.728,
+              "w": 1.45,
+              "d": 0.95
+            },
+            {
+              "kind": "upholstered_chair",
+              "x": 3.409,
+              "y": -4.548,
+              "w": 0.55,
+              "d": 0.55
+            },
+            {
+              "kind": "upholstered_chair",
+              "x": 3.409,
+              "y": -2.908,
+              "w": 0.55,
+              "d": 0.55
+            }
+          ]
+        },
+        {
+          "id": "s1_director",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "부장실",
+          "nameHanja": "部長室",
+          "shortLabel": "부장실",
+          "category": "admin",
+          "rect": [
+            5.08,
+            -5.821,
+            9.325,
+            -1.615
+          ],
+          "extraRects": [],
+          "areaM2": 17.9,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "대한의원 의육부(교육부) 부장·교장의 집무실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(部長室)",
+          "labelPos": [
+            7.203,
+            -3.718
+          ],
+          "furniture": [
+            {
+              "kind": "rug",
+              "x": 7.213,
+              "y": -3.728,
+              "w": 3.1,
+              "d": 3.0
+            },
+            {
+              "kind": "rolltop_desk",
+              "x": 8.275,
+              "y": -4.378,
+              "w": 1.55,
+              "d": 0.85
+            },
+            {
+              "kind": "draped_table",
+              "x": 6.663,
+              "y": -3.078,
+              "w": 1.4,
+              "d": 0.9
+            }
+          ]
+        },
+        {
+          "id": "s1_store_e",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "잡고",
+          "nameHanja": "雜庫",
+          "shortLabel": "잡고",
+          "category": "support",
+          "rect": [
+            9.545,
+            -4.002,
+            13.082,
+            -2.504
+          ],
+          "extraRects": [],
+          "areaM2": 5.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "동측 계단 남쪽에 둔 소규모 수납 창고다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(雜庫)",
+          "labelPos": [
+            11.314,
+            -3.253
+          ],
+          "furniture": [
+            {
+              "kind": "cabinet",
+              "x": 12.104,
+              "y": -3.523,
+              "w": 1.35,
+              "d": 0.48
+            }
+          ]
+        },
+        {
+          "id": "s1_stair_e",
+          "floor": 1,
+          "zone": "core",
+          "nameKo": "계단실",
+          "nameHanja": "",
+          "shortLabel": "계단실",
+          "category": "circulation",
+          "rect": [
+            9.525,
+            -2.344,
+            13.082,
+            3.03
+          ],
+          "extraRects": [],
+          "areaM2": 19.1,
+          "finish": "wood",
+          "finishKo": "목조 계단",
+          "role1908": "1층과 2층 강당·교실을 잇는 동측 목조 계단실이다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21692(縱斷面)",
+          "labelPos": [
+            11.304,
+            0.2
+          ],
+          "furniture": []
+        },
+        {
+          "id": "s1_class_e",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "교실",
+          "nameHanja": "敎室",
+          "shortLabel": "교실",
+          "category": "edu",
+          "rect": [
+            13.282,
+            -4.002,
+            22.273,
+            2.93
+          ],
+          "extraRects": [],
+          "areaM2": 62.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "1층 동측 교실(30×24척, 약 20평)이다. 1913년 간행 부속의학강습소 교실 도판의 4열 장의자·교단·표본장과 원도 nak_0000022734의 상하개폐 흑판을 반영했다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(敎室) · 22734(上卸黑板) · 1913년 도판",
+          "labelPos": [
+            17.777,
+            -0.536
+          ],
+          "furniture": [
+            {
+              "kind": "blackboard",
+              "x": 22.027,
+              "y": -0.646,
+              "w": 0.14,
+              "d": 2.4
+            },
+            {
+              "kind": "dais",
+              "x": 21.387,
+              "y": -0.646,
+              "w": 1.15,
+              "d": 3.0
+            },
+            {
+              "kind": "lectern",
+              "x": 21.337,
+              "y": -0.646,
+              "w": 0.65,
+              "d": 1.1
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 21.737,
+              "y": 2.004,
+              "w": 0.55,
+              "d": 1.45
+            },
+            {
+              "kind": "school_bench",
+              "x": 19.537,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 19.537,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 18.117,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 18.117,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 16.697,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 16.697,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 15.277,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 15.277,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            }
+          ],
+          "photoRef": "1913년 간행 『조선총독부의원 부속의학강습소 교실』 도판"
+        },
+        {
+          "id": "s1_prep_e",
+          "floor": 1,
+          "zone": "north",
+          "nameKo": "준비실",
+          "nameHanja": "準備室",
+          "shortLabel": "준비실",
+          "category": "edu",
+          "rect": [
+            22.513,
+            2.221,
+            29.305,
+            6.427
+          ],
+          "extraRects": [],
+          "areaM2": 28.6,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "동측 돌출익 북쪽 준비실이다. 기계실·복도와 문으로 이어지며 실험·수업 준비 공간이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(準備室) · 21692(징두리판벽)",
+          "labelPos": [
+            25.909,
+            4.324
+          ],
+          "furniture": [
+            {
+              "kind": "table",
+              "x": 25.909,
+              "y": 4.434,
+              "w": 2.6,
+              "d": 1.05
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 23.709,
+              "y": 2.784,
+              "w": 1.5,
+              "d": 0.52
+            },
+            {
+              "kind": "cabinet",
+              "x": 27.859,
+              "y": 2.784,
+              "w": 1.4,
+              "d": 0.5
+            }
+          ]
+        },
+        {
+          "id": "s1_inst_e",
+          "floor": 1,
+          "zone": "south",
+          "nameKo": "기계실",
+          "nameHanja": "器械室",
+          "shortLabel": "기계실",
+          "category": "edu",
+          "rect": [
+            22.513,
+            -5.821,
+            29.305,
+            2.021
+          ],
+          "extraRects": [],
+          "areaM2": 53.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "동측 돌출익 남쪽 기계실이다. 의학 교육용 기구·표본을 보관하고 동측 교실과 준비실로 연결된다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(器械室) · 21692(징두리판벽)",
+          "labelPos": [
+            25.909,
+            -1.9
+          ],
+          "furniture": [
+            {
+              "kind": "lab_bench",
+              "x": 25.909,
+              "y": -2.71,
+              "w": 3.0,
+              "d": 1.15
+            },
+            {
+              "kind": "table",
+              "x": 25.909,
+              "y": -0.46,
+              "w": 2.6,
+              "d": 1.0
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 23.059,
+              "y": -3.76,
+              "w": 0.55,
+              "d": 2.2
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 23.059,
+              "y": -0.81,
+              "w": 0.55,
+              "d": 2.2
+            }
+          ]
+        }
+      ],
+      "stairs": [
+        {
+          "side": "west",
+          "mode": "med_lower1f",
+          "x0": -13.082,
+          "x1": -9.525,
+          "y0": -2.344,
+          "y1": 3.03,
+          "z0": 0.73,
+          "z1": 3.25
+        },
+        {
+          "side": "east",
+          "mode": "med_lower1f",
+          "x0": 9.525,
+          "x1": 13.082,
+          "y0": -2.344,
+          "y1": 3.03,
+          "z0": 0.73,
+          "z1": 3.25
+        }
+      ],
+      "columns": []
+    },
+    {
+      "floor": 2,
+      "label": "2층 (강당·교실·기계실)",
+      "floorZ": 5.18,
+      "cutHeight": 2.75,
+      "walls": [
+        {
+          "x0": -29.425,
+          "y0": -5.941,
+          "x1": -29.425,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.225,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 3.475,
+              "d1": 4.825,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 6.075,
+              "d1": 7.425,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 8.925,
+              "d1": 10.175,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 10.575,
+              "d1": 11.825,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "W",
+          "extFaces": "WSN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 29.425,
+          "y0": -5.941,
+          "x1": 29.425,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.225,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 3.475,
+              "d1": 4.825,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 6.075,
+              "d1": 7.425,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 8.925,
+              "d1": 10.175,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 10.575,
+              "d1": 11.825,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "E",
+          "extFaces": "ESN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -29.425,
+          "y0": -5.941,
+          "x1": -22.393,
+          "y1": -5.941,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.05,
+              "d1": 2.95,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 4.1,
+              "d1": 6.0,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": -5.941,
+          "x1": 29.425,
+          "y1": -5.941,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.05,
+              "d1": 2.95,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 4.1,
+              "d1": 6.0,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": -5.941,
+          "x1": -22.393,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": -0.12,
+          "extSide": "E",
+          "extFaces": "ES",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": -4.122,
+          "x1": -22.393,
+          "y1": 4.728,
+          "t": 0.24,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.4,
+              "d1": 1.5,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 7.325,
+              "d1": 8.675,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": 4.728,
+          "x1": -22.393,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.12,
+          "extSide": "E",
+          "extFaces": "EN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": -5.941,
+          "x1": 22.393,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": -0.12,
+          "extSide": "W",
+          "extFaces": "WS",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": -4.122,
+          "x1": 22.393,
+          "y1": 4.728,
+          "t": 0.24,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.4,
+              "d1": 1.5,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 7.325,
+              "d1": 8.675,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": 4.728,
+          "x1": 22.393,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.12,
+          "extSide": "W",
+          "extFaces": "WN",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -29.425,
+          "y0": 6.547,
+          "x1": -22.393,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.025,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 2.945,
+              "d1": 4.095,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 5.005,
+              "d1": 6.155,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "N",
+          "extFaces": "N",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": 6.547,
+          "x1": 29.425,
+          "y1": 6.547,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.025,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 2.945,
+              "d1": 4.095,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 5.005,
+              "d1": 6.155,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "N",
+          "extFaces": "N",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": -4.122,
+          "x1": -9.425,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.55,
+              "d1": 1.95,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 2.8,
+              "d1": 4.2,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 5.05,
+              "d1": 6.45,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 7.3,
+              "d1": 8.7,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 10.35,
+              "d1": 11.75,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -4.122,
+          "x1": 22.393,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.2,
+              "d1": 2.6,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 4.25,
+              "d1": 5.65,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 6.5,
+              "d1": 7.9,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 8.75,
+              "d1": 10.15,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 11.0,
+              "d1": 12.4,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -5.941,
+          "x1": -9.425,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "W",
+          "extFaces": "WS",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -5.941,
+          "x1": 9.425,
+          "y1": -4.122,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [],
+          "startPad": 0.12,
+          "endPad": 0.12,
+          "extSide": "E",
+          "extFaces": "ES",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -5.941,
+          "x1": 9.425,
+          "y1": -5.941,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 0.875,
+              "d1": 2.225,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 3.275,
+              "d1": 4.625,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 5.675,
+              "d1": 6.925,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 8.025,
+              "d1": 10.825,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 11.925,
+              "d1": 13.175,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 14.225,
+              "d1": 15.575,
+              "sill": 1.06,
+              "head": 2.62
+            },
+            {
+              "type": "window",
+              "d0": 16.625,
+              "d1": 17.975,
+              "sill": 1.06,
+              "head": 2.62
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "S",
+          "extFaces": "S",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": 4.728,
+          "x1": 22.393,
+          "y1": 4.728,
+          "t": 0.24,
+          "kind": "exterior",
+          "openings": [
+            {
+              "type": "window",
+              "d0": 1.35,
+              "d1": 3.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 3.85,
+              "d1": 5.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 6.35,
+              "d1": 8.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 8.85,
+              "d1": 10.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 11.35,
+              "d1": 13.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 13.85,
+              "d1": 15.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 16.35,
+              "d1": 18.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 18.85,
+              "d1": 20.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 21.35,
+              "d1": 23.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 23.85,
+              "d1": 25.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 26.35,
+              "d1": 28.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 28.85,
+              "d1": 30.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 31.35,
+              "d1": 33.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 33.85,
+              "d1": 35.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 36.35,
+              "d1": 38.45,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 38.85,
+              "d1": 40.95,
+              "sill": 1.15,
+              "head": 2.55
+            },
+            {
+              "type": "window",
+              "d0": 41.35,
+              "d1": 43.45,
+              "sill": 1.15,
+              "head": 2.55
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "extSide": "N",
+          "extFaces": "N",
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -29.425,
+          "y0": 2.121,
+          "x1": -22.393,
+          "y1": 2.121,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 2.845,
+              "d1": 4.195,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 22.393,
+          "y0": 2.121,
+          "x1": 29.425,
+          "y1": 2.121,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 2.845,
+              "d1": 4.195,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -22.393,
+          "y0": 3.03,
+          "x1": -13.182,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.825,
+              "d1": 2.175,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 6.825,
+              "d1": 8.175,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.12,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": 3.03,
+          "x1": 9.425,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 1.725,
+              "d1": 3.275,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 15.575,
+              "d1": 17.125,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 13.182,
+          "y0": 3.03,
+          "x1": 22.393,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [
+            {
+              "type": "door",
+              "d0": 0.975,
+              "d1": 2.325,
+              "sill": 0.0,
+              "head": 2.35
+            },
+            {
+              "type": "door",
+              "d0": 6.975,
+              "d1": 8.325,
+              "sill": 0.0,
+              "head": 2.35
+            }
+          ],
+          "startPad": -0.1,
+          "endPad": -0.12,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -13.182,
+          "y0": -4.122,
+          "x1": -13.182,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": -9.425,
+          "y0": -4.122,
+          "x1": -9.425,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 9.425,
+          "y0": -4.122,
+          "x1": 9.425,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        },
+        {
+          "x0": 13.182,
+          "y0": -4.122,
+          "x1": 13.182,
+          "y1": 3.03,
+          "t": 0.2,
+          "kind": "interior",
+          "openings": [],
+          "startPad": -0.12,
+          "endPad": 0.1,
+          "inStyle": "wainscot1060"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "s2_prep_w",
+          "floor": 2,
+          "zone": "north",
+          "nameKo": "준비실",
+          "nameHanja": "準備室",
+          "shortLabel": "준비실",
+          "category": "edu",
+          "rect": [
+            -29.305,
+            2.221,
+            -22.513,
+            6.427
+          ],
+          "extraRects": [],
+          "areaM2": 28.6,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 서측 돌출익 북쪽 준비실이다. 2층 기계실·통복도와 연결된다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(準備室)",
+          "labelPos": [
+            -25.909,
+            4.324
+          ],
+          "furniture": [
+            {
+              "kind": "table",
+              "x": -25.909,
+              "y": 4.434,
+              "w": 2.6,
+              "d": 1.05
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -28.109,
+              "y": 2.784,
+              "w": 1.5,
+              "d": 0.52
+            },
+            {
+              "kind": "cabinet",
+              "x": -23.959,
+              "y": 2.784,
+              "w": 1.4,
+              "d": 0.5
+            }
+          ]
+        },
+        {
+          "id": "s2_inst_w",
+          "floor": 2,
+          "zone": "south",
+          "nameKo": "기계실",
+          "nameHanja": "器械室",
+          "shortLabel": "기계실",
+          "category": "edu",
+          "rect": [
+            -29.305,
+            -5.821,
+            -22.513,
+            2.021
+          ],
+          "extraRects": [],
+          "areaM2": 53.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 서측 돌출익 남쪽 기계실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(器械室)",
+          "labelPos": [
+            -25.909,
+            -1.9
+          ],
+          "furniture": [
+            {
+              "kind": "lab_bench",
+              "x": -25.909,
+              "y": -2.71,
+              "w": 3.0,
+              "d": 1.15
+            },
+            {
+              "kind": "table",
+              "x": -25.909,
+              "y": -0.46,
+              "w": 2.6,
+              "d": 1.0
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -23.059,
+              "y": -3.76,
+              "w": 0.55,
+              "d": 2.2
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -23.059,
+              "y": -0.81,
+              "w": 0.55,
+              "d": 2.2
+            }
+          ]
+        },
+        {
+          "id": "s2_class_w",
+          "floor": 2,
+          "zone": "south",
+          "nameKo": "교실",
+          "nameHanja": "敎室",
+          "shortLabel": "교실",
+          "category": "edu",
+          "rect": [
+            -22.273,
+            -4.002,
+            -13.282,
+            2.93
+          ],
+          "extraRects": [],
+          "areaM2": 62.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 서측 교실(30×24척, 약 20평)이다. 1913년 부속의학강습소 교실 도판의 4열 장의자·교단·표본장과 원도 상하개폐 흑판을 반영했다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(敎室) · 22734(上卸黑板) · 1913년 도판",
+          "labelPos": [
+            -17.777,
+            -0.536
+          ],
+          "furniture": [
+            {
+              "kind": "blackboard",
+              "x": -22.027,
+              "y": -0.646,
+              "w": 0.14,
+              "d": 2.4
+            },
+            {
+              "kind": "dais",
+              "x": -21.387,
+              "y": -0.646,
+              "w": 1.15,
+              "d": 3.0
+            },
+            {
+              "kind": "lectern",
+              "x": -21.337,
+              "y": -0.646,
+              "w": 0.65,
+              "d": 1.1
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": -21.737,
+              "y": 2.004,
+              "w": 0.55,
+              "d": 1.45
+            },
+            {
+              "kind": "school_bench",
+              "x": -19.537,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -19.537,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -18.117,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -18.117,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -16.697,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -16.697,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -15.277,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": -15.277,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            }
+          ],
+          "photoRef": "1913년 간행 『조선총독부의원 부속의학강습소 교실』 도판"
+        },
+        {
+          "id": "s2_stair_w",
+          "floor": 2,
+          "zone": "core",
+          "nameKo": "계단실",
+          "nameHanja": "",
+          "shortLabel": "계단실",
+          "category": "circulation",
+          "rect": [
+            -13.082,
+            -4.002,
+            -9.525,
+            3.03
+          ],
+          "extraRects": [],
+          "areaM2": 25.0,
+          "finish": "wood",
+          "finishKo": "목조 계단",
+          "role1908": "2층 서측 계단실이다. 북측 통복도로 올라 강당과 서측 교실로 이어진다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21692(縱斷面)",
+          "labelPos": [
+            -11.304,
+            -0.8
+          ],
+          "furniture": []
+        },
+        {
+          "id": "s2_auditorium",
+          "floor": 2,
+          "zone": "south",
+          "nameKo": "강당",
+          "nameHanja": "講堂",
+          "shortLabel": "강당",
+          "category": "edu",
+          "rect": [
+            -9.325,
+            -5.821,
+            9.325,
+            2.93
+          ],
+          "extraRects": [],
+          "areaM2": 163.2,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 중앙 전체를 차지하는 대형 강당(63×30척, 약 52평)이다. 원도 nak_0000021689·21692·22734에 따라 서벽 안쪽 계단식 강단과 벽면 어진영안치소(御眞影安置所), 3.5척 목조 징두리판벽을 반영했다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(講堂·御眞影安置所) · 21692(中央斷面) · 22734(御眞影奉安置所詳細圖)",
+          "labelPos": [
+            0.0,
+            -1.445
+          ],
+          "furniture": [
+            {
+              "kind": "dais",
+              "x": -8.375,
+              "y": -1.45,
+              "w": 1.65,
+              "d": 4.2
+            },
+            {
+              "kind": "shrine",
+              "x": -9.165,
+              "y": -1.45,
+              "w": 0.28,
+              "d": 1.45
+            },
+            {
+              "kind": "lectern",
+              "x": -8.045,
+              "y": -1.45,
+              "w": 0.72,
+              "d": 1.3
+            },
+            {
+              "kind": "school_bench",
+              "x": -5.975,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -5.975,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -4.025,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -4.025,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -2.075,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -2.075,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -0.125,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": -0.125,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": 1.825,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": 1.825,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": 3.775,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": 3.775,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": 5.725,
+              "y": -3.45,
+              "w": 0.8,
+              "d": 3.05
+            },
+            {
+              "kind": "school_bench",
+              "x": 5.725,
+              "y": 0.5,
+              "w": 0.8,
+              "d": 3.05
+            }
+          ]
+        },
+        {
+          "id": "s2_stair_e",
+          "floor": 2,
+          "zone": "core",
+          "nameKo": "계단실",
+          "nameHanja": "",
+          "shortLabel": "계단실",
+          "category": "circulation",
+          "rect": [
+            9.525,
+            -4.002,
+            13.082,
+            3.03
+          ],
+          "extraRects": [],
+          "areaM2": 25.0,
+          "finish": "wood",
+          "finishKo": "목조 계단",
+          "role1908": "2층 동측 계단실이다. 북측 통복도로 올라 강당과 동측 교실로 이어진다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21692(縱斷面)",
+          "labelPos": [
+            11.304,
+            -0.8
+          ],
+          "furniture": []
+        },
+        {
+          "id": "s2_class_e",
+          "floor": 2,
+          "zone": "south",
+          "nameKo": "교실",
+          "nameHanja": "敎室",
+          "shortLabel": "교실",
+          "category": "edu",
+          "rect": [
+            13.282,
+            -4.002,
+            22.273,
+            2.93
+          ],
+          "extraRects": [],
+          "areaM2": 62.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 동측 교실(30×24척, 약 20평)이다. 1913년 부속의학강습소 교실 도판의 4열 장의자·교단·표본장과 원도 상하개폐 흑판을 반영했다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(敎室) · 22734(上卸黑板) · 1913년 도판",
+          "labelPos": [
+            17.777,
+            -0.536
+          ],
+          "furniture": [
+            {
+              "kind": "blackboard",
+              "x": 22.027,
+              "y": -0.646,
+              "w": 0.14,
+              "d": 2.4
+            },
+            {
+              "kind": "dais",
+              "x": 21.387,
+              "y": -0.646,
+              "w": 1.15,
+              "d": 3.0
+            },
+            {
+              "kind": "lectern",
+              "x": 21.337,
+              "y": -0.646,
+              "w": 0.65,
+              "d": 1.1
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 21.737,
+              "y": 2.004,
+              "w": 0.55,
+              "d": 1.45
+            },
+            {
+              "kind": "school_bench",
+              "x": 19.537,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 19.537,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 18.117,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 18.117,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 16.697,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 16.697,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 15.277,
+              "y": -2.096,
+              "w": 0.78,
+              "d": 2.35
+            },
+            {
+              "kind": "school_bench",
+              "x": 15.277,
+              "y": 0.854,
+              "w": 0.78,
+              "d": 2.35
+            }
+          ],
+          "photoRef": "1913년 간행 『조선총독부의원 부속의학강습소 교실』 도판"
+        },
+        {
+          "id": "s2_prep_e",
+          "floor": 2,
+          "zone": "north",
+          "nameKo": "준비실",
+          "nameHanja": "準備室",
+          "shortLabel": "준비실",
+          "category": "edu",
+          "rect": [
+            22.513,
+            2.221,
+            29.305,
+            6.427
+          ],
+          "extraRects": [],
+          "areaM2": 28.6,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 동측 돌출익 북쪽 준비실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(準備室)",
+          "labelPos": [
+            25.909,
+            4.324
+          ],
+          "furniture": [
+            {
+              "kind": "table",
+              "x": 25.909,
+              "y": 4.434,
+              "w": 2.6,
+              "d": 1.05
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 23.709,
+              "y": 2.784,
+              "w": 1.5,
+              "d": 0.52
+            },
+            {
+              "kind": "cabinet",
+              "x": 27.859,
+              "y": 2.784,
+              "w": 1.4,
+              "d": 0.5
+            }
+          ]
+        },
+        {
+          "id": "s2_inst_e",
+          "floor": 2,
+          "zone": "south",
+          "nameKo": "기계실",
+          "nameHanja": "器械室",
+          "shortLabel": "기계실",
+          "category": "edu",
+          "rect": [
+            22.513,
+            -5.821,
+            29.305,
+            2.021
+          ],
+          "extraRects": [],
+          "areaM2": 53.3,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "2층 동측 돌출익 남쪽 기계실이다(실내 사진이 없어 기능 배치로 표시했다).",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694(器械室)",
+          "labelPos": [
+            25.909,
+            -1.9
+          ],
+          "furniture": [
+            {
+              "kind": "lab_bench",
+              "x": 25.909,
+              "y": -2.71,
+              "w": 3.0,
+              "d": 1.15
+            },
+            {
+              "kind": "table",
+              "x": 25.909,
+              "y": -0.46,
+              "w": 2.6,
+              "d": 1.0
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 23.059,
+              "y": -3.76,
+              "w": 0.55,
+              "d": 2.2
+            },
+            {
+              "kind": "glass_cabinet",
+              "x": 23.059,
+              "y": -0.81,
+              "w": 0.55,
+              "d": 2.2
+            }
+          ]
+        },
+        {
+          "id": "s2_corridor",
+          "floor": 2,
+          "zone": "north",
+          "nameKo": "복도",
+          "nameHanja": "",
+          "shortLabel": "복도",
+          "category": "circulation",
+          "rect": [
+            -22.273,
+            3.13,
+            22.273,
+            4.608
+          ],
+          "extraRects": [],
+          "areaM2": 65.8,
+          "finish": "wood",
+          "finishKo": "미송 마루",
+          "role1908": "양쪽 끝 준비실에서 교실·계단·중앙 강당을 하나로 잇는 2층 북측 통복도(길이 147척, 폭 6척)다. 배면도(21693)의 연속 횡창을 반영했다.",
+          "room2002": "1922~1923년 2층 벽돌 시료외래로 개축 후 한국전쟁기 소실",
+          "basis": "국가기록원 nak_0000021689·21694 · 21693(背面圖)",
+          "labelPos": [
+            0.0,
+            3.88
+          ],
+          "furniture": []
+        }
+      ],
+      "stairs": [
+        {
+          "side": "west",
+          "mode": "med_upper2f",
+          "x0": -13.082,
+          "x1": -9.525,
+          "y0": -4.002,
+          "y1": 3.03,
+          "z0": 3.1,
+          "z1": 5.18
+        },
+        {
+          "side": "east",
+          "mode": "med_upper2f",
+          "x0": 9.525,
+          "x1": 13.082,
+          "y0": -4.002,
+          "y1": 3.03,
+          "z0": 3.1,
+          "z1": 5.18
+        }
+      ],
+      "columns": []
+    }
+  ],
+  "notes": [
+    "1909년 신축 대한의원 부속의학교(1910~1916 조선총독부의원 부속의학강습소) 원도 평면도(nak_0000021689·21694)의 정면 195척(59.09m)×깊이 42척(12.73m) 목조 2층 배치를 그대로 옮겼다.",
+    "모든 실명은 1909년 원도 한자 표기(準備室·器械室·敎室·雜庫·編輯室·學生監室·學生控室·玄關·受付·事務室·應接室·部長室·講堂·御眞影安置所)를 그대로 따랐고, 복도·계단실처럼 원도에 글자가 없는 칸은 한자를 비웠다.",
+    "1·2층 전 실 하부에는 축조·단면도(21692)와 현관상세도(23243)의 3.5척(1,060mm) 세로 목조 징두리판벽과 상부 회벽을 적용했다.",
+    "1·2층 교실 4실은 1913년 간행 부속의학강습소 교실 도판의 4열 장의자·교단·표본장과 원도 22734의 상하개폐 흑판을 반영했고, 2층 강당은 원도 21689·21692·22734의 서벽 강단과 어진영안치소를 반영했다.",
+    "기계실·준비실·부장실·응접실·사무실·편집실·학생감실·학생공실·잡고는 실내 사진이 남아 있지 않아 도면 용도에 따른 기능 배치로 구분했다.",
+    "2층 절개 보기에서는 기존 외관 모델(daehan_med_school_1909.glb)의 1층(+5.15m 이하)과 정면 포치를 그대로 남겨 외관과 2층 절개 사이 재질 차이를 없앴다."
+  ],
+  "sources": [
+    "국가기록원 소장 1909년 「大韓醫院醫學校建物平面圖 / 3」(nak_0000021689) · 「大韓醫院醫學校平面圖」(nak_0000021694)",
+    "국가기록원 소장 1909년 정면도(21691) · 축조및각단면도(21692) · 배면및측면도(21693) · 현관상세도(23243)",
+    "국가기록원 소장 1910년 「大韓醫院醫學校御眞影奉安置所及受付口詳細圖」(nak_0000022734)",
+    "1913년 간행 도판 「朝鮮總督府醫院附屬醫學講習所敎室」(jp_media_plate_ggc_hosp_interior_1913.jpg)"
+  ]
+}

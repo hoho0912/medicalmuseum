@@ -59,6 +59,7 @@
       './assets/models/manifest.json', './data/landmarks_3d.json', './data/archive_version.json', './data/map_calibration_metrics.json',
       './data/excavation_zones.json', './data/madeungsan_1906_legend.json', './data/contents.json', './data/inscriptions.json',
       './data/reports.json', './data/search_names.json', './data/download_links.json', './data/clock_visibility_1908.json',
+      './data/daehan_main_interior_1908.json',
       './data/terrain_periods.json', './data/terrain_now_2023.json']) {
       const p = fetch(u, { cache: 'no-cache' });
       p.catch(() => {});
@@ -89,6 +90,7 @@
   <link rel="modulepreload" href="./js/excavation.js" />
   <link rel="modulepreload" href="./js/madeungsan_overlay.js" />
   <link rel="modulepreload" href="./js/clock_visibility.js" />
+  <link rel="modulepreload" href="./js/main_interior.js" />
   <link rel="modulepreload" href="./js/explore.js" />
   <link rel="modulepreload" href="./js/person_card.js" />
   <link rel="modulepreload" href="./js/viewpoint.js" />
@@ -261,9 +263,56 @@
     </details>
   </aside>
 
+  <!-- 1기(1908) 대한의원 본관 1·2층 내부 절개 배치도 카드 (기본 닫힘 · 클릭 시 표시) -->
+  <aside id="main-interior-card" class="clock-vis-card main-int-card hidden" aria-label="1기 대한의원 본관 1·2층 내부">
+    <div class="clock-vis-head">
+      <div>
+        <h3 id="main-int-title">1기(1908) 대한의원 본관 1·2층 내부</h3>
+        <div class="clock-vis-sub" id="main-int-sub">1908 규장각 원도 · 2002 실측 CAD (A-007·A-008)</div>
+      </div>
+      <div class="clock-vis-head-actions">
+        <button type="button" class="chip-btn clock-vis-mini-btn" id="btn-main-int-iso" title="대한의원 본관 1·2층 단면 절개를 입체 조감 시점으로 보기">조감</button>
+        <button type="button" class="chip-btn clock-vis-mini-btn" id="btn-main-int-plan" title="대한의원 본관 평면을 수직 위에서 내려다보기">위에서</button>
+        <button type="button" class="panel-close" id="btn-main-int-close" aria-label="본관 내부 보기 닫기">✕</button>
+      </div>
+    </div>
+    <div class="main-int-floor-tabs" id="main-int-floors" role="tablist" aria-label="본관 층 선택">
+      <button type="button" class="main-int-tab active" data-int-mode="1f" role="tab" aria-selected="true">1층 (진료·외래)</button>
+      <button type="button" class="main-int-tab" data-int-mode="2f" role="tab" aria-selected="false">2층 (원장·교실)</button>
+      <button type="button" class="main-int-tab" data-int-mode="split" role="tab" aria-selected="false">1·2층 분해</button>
+    </div>
+    <div class="main-int-detail" id="main-int-detail">3D 실 바닥이나 아래 목록을 누르면 1908년 실명·바닥 재료·역할을 보여 준다.</div>
+    <div class="main-int-controls">
+      <label class="chk"><input type="checkbox" id="chk-main-int-labels" checked /><span>실 이름표 표시</span></label>
+      <label class="chk"><input type="checkbox" id="chk-main-int-furniture" checked /><span>실내 집기 표시</span></label>
+    </div>
+    <div class="main-int-rooms" id="main-int-rooms" role="list" aria-label="1908년 본관 실별 목록"></div>
+    <details class="more clock-vis-more">
+      <summary>원자료 출처 및 1908·2002 평면 차이</summary>
+      <div id="main-int-notes" class="clock-vis-notes"></div>
+    </details>
+  </aside>
+
   <!-- 목록: 검색 결과와 건물·이야기·옛 사진·발굴조사 색인 -->
   <aside class="dock dock-left collapsed" id="panel-left" aria-label="검색 결과와 목록">
     <section class="card card-grow">
+      <div class="pcb-group mode-row" role="group" aria-label="찾는 방법">
+        <button type="button" class="pcb-btn active" id="btn-mode-words" aria-pressed="true">낱말로 찾기</button>
+        <button type="button" class="pcb-btn" id="btn-mode-ask" aria-pressed="false">문장으로 묻기</button>
+      </div>
+      <div id="pane-ask" class="pane-ask">
+        <form id="ask-form">
+          <textarea id="ask-text" rows="3" maxlength="1000" aria-label="물음" placeholder="예: 1909년에 대한의원에서 콜레라 환자를 어떻게 다루었는가?"></textarea>
+          <input type="password" id="ask-pass" class="hidden" autocomplete="off" aria-label="연구자 암호" placeholder="연구자 암호" />
+          <div class="ask-row">
+            <label class="chk" title="켜면 클로드가 자료에 딸린 사진과 도면, 문서 그림까지 열어 봅니다"><input type="checkbox" id="ask-images" /><span>그림까지 보기</span></label>
+            <button type="submit" class="tool-btn" id="btn-ask">묻기</button>
+          </div>
+          <p class="ask-note">물음과 답은 중계 서버에 기록됩니다.</p>
+        </form>
+        <div id="ask-head" class="ask-head hidden"><span id="ask-q"></span><button type="button" class="link-btn" id="btn-ask-again">다시 묻기</button></div>
+        <div id="ask-out" class="scroll-list ask-out" aria-live="polite"></div>
+      </div>
       <div class="card-head index-card-head">
         <div class="index-tabs" role="tablist" aria-label="목록 종류">
           <button class="idx-tab active" id="tab-idx-all" data-tab="all" role="tab" aria-selected="true">전체</button>
@@ -387,20 +436,23 @@
     </section>
   </aside>
 
-  <!-- 오른쪽: 상세 · 지도 설정 · 사진 비교 · 안내 가운데 하나만 연다 -->
-  <aside class="dock dock-right collapsed" id="panel-right">
+  <!-- 고른 자료: 목록(또는 답) 바로 옆에서 연다. 보고서(#report-reader)도 같은 곳에서 열린다 -->
+  <aside class="dock dock-detail collapsed" id="panel-detail" aria-label="고른 자료">
     <section class="card drawer hidden" id="inspector-card" data-drawer-name="detail">
       <div class="card-head">
         <button type="button" class="back-btn hidden" id="btn-detail-back" title="바로 앞에 보던 것으로 돌아갑니다">← 뒤로</button>
         <h2 id="insp-title-heading">건물</h2>
         <span class="pill" id="insp-badge">미선택</span>
         <button type="button" class="chip-btn copy-link-btn" id="btn-copy-link" title="지금 보는 것을 바로 여는 주소를 복사합니다">주소 복사</button>
-        <button type="button" class="panel-close" data-close-drawer aria-label="상세 닫기">✕</button>
+        <button type="button" class="panel-close" data-close-detail aria-label="상세 닫기">✕</button>
       </div>
       <button type="button" class="rpt-return hidden" id="btn-return-report"><span>← 보고서로 돌아가기</span><strong></strong></button>
       <div id="inspector-body" class="inspector-body"></div>
     </section>
+  </aside>
 
+  <!-- 오른쪽: 지도 설정 · 사진 비교 · 안내 가운데 하나만 연다 -->
+  <aside class="dock dock-right collapsed" id="panel-right">
     <section class="card drawer hidden" id="drawer-map" data-drawer-name="map">
       <div class="card-head">
         <h2>지도 설정</h2>
@@ -444,6 +496,7 @@
         <label class="chk" title="2004~2025 연건동 일대 매장문화재 발굴·시굴·입회조사 16개 구역"><input type="checkbox" id="chk-excavation" /><span>발굴조사 구역</span></label>
         <label class="chk chk-span2 hidden" id="chk-madeungsan-wrap" title="1906 마등산실형도 원도 기주(記註) 10종과 북측 영희전(永禧殿) 구역을 3D 지형 위에 채색 중첩 표시합니다"><input type="checkbox" id="chk-madeungsan-legend" checked /><span>마등산실형도 땅 쓰임새 색칠</span></label>
         <label class="chk chk-span2 hidden" id="chk-clock-vis-wrap" title="1908년 대한의원 시계탑 3면(동·남·서) 가시범위 계산 레이어를 클릭 시 3D 지형 위에 표시합니다"><input type="checkbox" id="chk-clock-vis" /><span>시계탑 3면 가시범위 (1908 계산)</span></label>
+        <label class="chk chk-span2 hidden" id="chk-main-interior-wrap" title="1908년 대한의원 본관 1·2층 내부 배치도를 단면 절개 3D로 표시합니다"><input type="checkbox" id="chk-main-interior" /><span>본관 1·2층 내부 배치도 (1908 원도)</span></label>
       </div>
       <div id="madeungsan-legend-card" class="madeungsan-legend hidden" aria-label="1906 마등산실형도 기주 범례">
         <div class="madeungsan-legend-head">
@@ -532,10 +585,8 @@
         <button type="button" class="panel-close" data-close-drawer aria-label="사진 비교 닫기">✕</button>
       </div>
       <div class="preset-row">
-        <label for="sel-photo-preset">3D 지도에 겹쳐 볼 옛 사진</label>
-        <select id="sel-photo-preset">
-          <option value="">사진을 고르세요</option>
-        </select>
+        <div class="photo-pick-label">3D 지도에 겹쳐 볼 옛 사진</div>
+        <div id="photo-picker" class="photo-picker"></div>
       </div>
       <div id="preset-content" class="preset-content hidden"></div>
       <div id="photo-controls" class="photo-controls">
@@ -578,7 +629,7 @@
           <button class="chip-btn" id="btn-pnp-reedit" title="사진을 크게 띄워 기준점을 다시 고칩니다">기준점 다시 고치기</button>
           <button class="chip-btn hidden" id="btn-pnp-delete">지우기</button>
         </div>
-        <div class="pnp-save-note">저장한 사진과 촬영 위치는 이 컴퓨터의 이 브라우저에만 남습니다. 위 프리셋 목록의 「내가 저장한 사진」과 3D 지도의 📷 표시로 다시 엽니다.</div>
+        <div class="pnp-save-note">저장한 사진과 촬영 위치는 이 컴퓨터의 이 브라우저에만 남습니다. 위 사진 목록의 「내가 저장한 사진」과 3D 지도의 📷 표시로 다시 엽니다.</div>
       </div>
 
       <details class="more">
@@ -612,7 +663,7 @@
         <h2>안내</h2>
         <button type="button" class="panel-close" data-close-drawer aria-label="안내 닫기">✕</button>
       </div>
-      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,737동을 실제 땅 높이 위에 세우고, 옛 사진 68장을 찍힌 자리에서 겹쳐 봅니다</p>
+      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,737동을 실제 땅 높이 위에 세우고, 옛 사진 70장을 찍힌 자리에서 겹쳐 봅니다</p>
       <p class="help-text" id="help-contents-summary"></p>
       <div class="sub-head">움직이는 법</div>
       <ul class="help-list">
@@ -699,10 +750,11 @@
   </div>
   <button type="button" id="page-version" class="page-version" title="이 페이지의 판 번호입니다. 누르면 안내를 엽니다"></button>
   <div id="glb-load-warning" class="pnp-bad-fit glb-warning hidden"></div>
-  <div id="report-reader" class="report-reader hidden" role="dialog" aria-modal="true" aria-labelledby="rpt-title">
+  <div id="report-reader" class="report-reader hidden" role="region" aria-labelledby="rpt-title">
     <div class="rpt-sheet" id="rpt-sheet">
       <div class="rpt-head">
         <div class="rpt-head-main">
+          <button type="button" class="back-btn" id="btn-rpt-list">← 목록</button>
           <button type="button" class="back-btn hidden" id="btn-rpt-back">← 앞에 읽던 보고서로</button>
           <div class="rpt-eyebrow" id="rpt-eyebrow">주제 연구 보고서</div>
           <h2 class="rpt-title" id="rpt-title"></h2>
@@ -729,9 +781,9 @@
       </div>
       <aside id="rpt-source" class="rpt-source hidden" aria-labelledby="rpt-source-label">
         <div class="rpt-source-head">
+          <button type="button" class="back-btn" id="btn-rpt-source-close">← 뒤로</button>
           <strong id="rpt-source-label"></strong>
           <button type="button" class="chip-btn" id="btn-rpt-source-map">지도에서 보기</button>
-          <button type="button" class="panel-close" id="btn-rpt-source-close" aria-label="근거 자료 닫기">✕</button>
         </div>
         <div id="rpt-source-body" class="inspector-body rpt-source-body"></div>
       </aside>

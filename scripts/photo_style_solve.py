@@ -16,7 +16,7 @@ import match_photo as mp
 import terrain_loader as tl
 
 LONG = 164.0
-# 촬영방식_앵커표의 초점 거리 세 갈래. 첫 가정으로만 쓴다.
+# 기준문서/사진정합_기준.md 10절의 초점 거리 세 갈래. 첫 가정으로만 쓴다.
 ANCHOR_MM = {"초점 125mm": 125.0, "초점 175mm": 175.0, "초점 235mm": 235.0}
 
 

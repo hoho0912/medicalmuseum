@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인물 관계도 — 대한의원에서 서울대학교 의과대학까지</title>
 <style>
+/* 옛한글 자모에만 쓰는 글자체 (viewer/style.css 와 같음) */
+@font-face { font-family: "Old Hangul Jamo"; src: url("assets/fonts/NotoSansKR-OldHangul.woff") format("woff"); unicode-range: U+1100-11FF, U+A960-A97F, U+D7B0-D7FF; }
 :root {
   --bg: #181a18;
   --card: rgba(26, 30, 27, 0.94);
@@ -18,9 +20,9 @@
   --steel: #93a6bd;
   --lilac: #c3b1dc;
   --sky: #86bcd6;
-  --font-serif: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif;
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font-serif: "Old Hangul Jamo", "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif;
+  --font-sans: "Old Hangul Jamo", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "Old Hangul Jamo", "SF Mono", "JetBrains Mono", Menlo, monospace;
   --panel-w: 384px;
   --top-h: 58px;
 }

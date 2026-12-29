@@ -3877,7 +3877,11 @@
       "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093966733",
       "source_check": "있음(API 메타·초록 확인)",
       "verification_method": "국립중앙도서관 신문아카이브 detail.do 서지·키워드 직접 조회 및 국가기록원 관보 0029406234·매일신보 1921.04.16(CNTS-00094125856) 교차 대조",
-      "rights_and_usage": "저작권 보호기간 만료(Public Domain, 1914년 발행) / 국립중앙도서관 신문아카이브 공개 메타데이터"
+      "rights_and_usage": "저작권 보호기간 만료(Public Domain, 1914년 발행) / 국립중앙도서관 신문아카이브 공개 메타데이터",
+      "visual_description": "1914년 3월 29일 매일신보 3면의 졸업식장 사진. 흰옷을 입은 여성들과 검은 옷을 입은 남성들이 등을 보이고 서 있고, 오른쪽에 난로와 큰 창이 있다. 사진 옆의 설명은 「總督府醫院卒業式塲에셔 藤田院長의 訓示와 宇佐美內務部長官이 寺內總督의 告諭文을 朗讀ᄒᆞᄂᆞᆫ 狀況」(총독부의원 졸업식장에서 후지타 원장의 훈시와 우사미 내무부 장관이 데라우치 총독의 고유문을 낭독하는 상황)이다.",
+      "plates": [
+        "supplement_20261221/plates/nl_ms_19140329_graduation.jpg"
+      ]
     },
     {
       "record_id": "supp_krstaff_uisahak_leehk2010_early_private_practice",

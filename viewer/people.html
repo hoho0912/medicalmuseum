@@ -25,6 +25,8 @@
   --font-mono: "Old Hangul Jamo", "SF Mono", "JetBrains Mono", Menlo, monospace;
   --panel-w: 384px;
   --top-h: 58px;
+  --name-w: 218px;
+  --bar: #a9a498;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { color-scheme: dark; }
@@ -40,53 +42,61 @@ a { color: var(--brass); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--ivory); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
 .chip i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
-.chip.off { opacity: 0.35; }
-.search { width: 150px; background: #1f2320; border: 1px solid var(--line); color: var(--ivory); border-radius: 6px; padding: 6px 9px; font: inherit; }
+.chip[aria-pressed="true"] { border-color: currentColor; background: rgba(240,234,216,0.12); }
+.chip:hover { border-color: var(--line-brass); }
+.find { position: relative; }
+.search { width: 170px; background: #1f2320; border: 1px solid var(--line); color: var(--ivory); border-radius: 6px; padding: 6px 9px; font: inherit; }
 .search:focus { outline: none; border-color: var(--brass); }
+.found { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: min(380px, calc(100vw - 32px)); max-height: min(420px, 60vh); overflow: auto; background: #1f2320; border: 1px solid var(--line-brass); border-radius: 6px; padding: 4px; list-style: none; }
+.found[hidden] { display: none; }
+.found li { padding: 7px 9px; border-radius: 4px; cursor: pointer; line-height: 1.45; }
+.found li[aria-selected="true"] { background: rgba(222,178,102,0.16); }
+.found li b { font-weight: 600; } .found li span { color: var(--ivory-dim); margin-left: 6px; } .found li small { display: block; color: var(--ivory-dim); font-size: 11.5px; }
+.found li.none { cursor: default; color: var(--ivory-dim); }
 
-.scroll { overflow: auto; position: relative; background:
+.scroll { overflow: auto; overflow-y: scroll; position: relative; background:
   radial-gradient(1200px 500px at 20% -10%, rgba(222,178,102,0.06), transparent 60%), var(--bg); }
-.head { position: sticky; top: 0; z-index: 5; background: #141715; border-bottom: 1px solid var(--line-brass); }
+.sheet { width: max-content; min-width: 100%; }
+.head { position: sticky; top: 0; z-index: 5; display: flex; background: #141715; border-bottom: 1px solid var(--line-brass); }
+.corner { position: sticky; left: 0; z-index: 2; flex: none; width: var(--name-w); padding: 10px; background: #141715; border-right: 1px solid var(--line); display: flex; align-items: flex-end; }
+.corner .btn-reset { margin: 0; }
+.rows { position: relative; display: flex; }
+.names { position: sticky; left: 0; z-index: 4; flex: none; width: var(--name-w); background: var(--bg); border-right: 1px solid var(--line); }
+.names .lane { position: absolute; left: 10px; right: 4px; font-family: var(--font-serif); font-size: 13px; line-height: 1.2; color: var(--brass); }
+.names button { position: absolute; left: 0; right: 0; height: 28px; padding: 0 8px 0 10px; border: 0; background: transparent; color: var(--ivory); font: inherit; font-size: 12.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.names button:hover, .names button.hover { color: var(--brass); background: rgba(222,178,102,0.07); }
+.names button:focus-visible { outline: 1px solid var(--brass); outline-offset: -2px; }
+.names button.sel { color: var(--brass); font-weight: 700; }
 .bands { position: relative; height: 78px; }
-.band { position: absolute; height: 22px; border-radius: 4px; padding: 0 8px; line-height: 22px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ivory); border: 1px solid rgba(255,255,255,0.10); }
+.band { position: absolute; height: 22px; border-radius: 4px; padding: 0 8px; font: inherit; text-align: left; cursor: pointer; line-height: 22px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ivory); border: 1px solid rgba(255,255,255,0.10); }
+.band.slim { padding: 0 2px; letter-spacing: -0.04em; }
+.band:hover { border-color: var(--brass); }
+.band[aria-pressed="true"] { border-color: var(--ivory); box-shadow: 0 0 0 1px var(--ivory); }
+.picked .band[aria-pressed="false"] { opacity: 0.45; }
 .band.a { background: #5b4b2c; } .band.b { background: #3f5446; } .band.c { background: #3d4a61; } .band.d { background: #5e4038; }
 .axis { position: relative; height: 22px; border-top: 1px solid var(--line); }
 .axis span { position: absolute; top: 4px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10.5px; color: var(--ivory-dim); }
-.lane-tags { position: sticky; left: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
-.lane-tags div { position: absolute; left: 10px; font-family: var(--font-serif); font-size: 13px; color: var(--brass); background: rgba(24,26,24,0.86); padding: 2px 8px 2px 0; white-space: nowrap; }
 
 svg { display: block; }
 .grid line { stroke: rgba(240,234,216,0.06); }
 .grid line.dec { stroke: rgba(240,234,216,0.13); }
 .lane-bg { fill: rgba(240,234,216,0.025); }
+.rowline { stroke: rgba(240,234,216,0.05); }
 .p { cursor: pointer; }
-.p text { fill: var(--ivory); font-size: 12.5px; }
-.p .hj { fill: var(--ivory-dim); font-size: 10.5px; }
 .p .thread { stroke: rgba(240,234,216,0.22); stroke-dasharray: 2 3; }
-.p rect.span { rx: 5; opacity: 0.92; }
-.p circle.pt { stroke: var(--bg); stroke-width: 1.5; }
+/* 막대와 점은 한 가지 색이다. 색은 관계의 종류에만 쓴다 */
+.p rect.span { rx: 5; fill: var(--bar); }
+.p circle.pt { fill: var(--bar); stroke: var(--bg); stroke-width: 1.5; }
 .p .hit { fill: transparent; }
-.p:hover text, .p:focus text { fill: var(--brass); }
-.p:focus { outline: none; }
-.lane-head rect.span, .lane-head circle.pt { fill: var(--brass); }
-.lane-jp rect.span, .lane-jp circle.pt { fill: #9a8f7a; }
-.lane-kr rect.span, .lane-kr circle.pt { fill: var(--celadon); }
-.lane-etc rect.span, .lane-etc circle.pt { fill: var(--steel); }
-.lane-pt rect.span, .lane-pt circle.pt { fill: var(--terracotta); }
-.e { fill: none; stroke-width: 1.6; opacity: 0.55; cursor: pointer; }
+.p.sel rect.span, .p.sel circle.pt, .p.hover rect.span, .p.hover circle.pt { fill: var(--ivory); }
+.e { fill: none; stroke-width: 1.8; opacity: 0.85; cursor: pointer; }
 .e:hover { opacity: 1; stroke-width: 2.6; }
 .e-hit { fill: none; stroke: transparent; stroke-width: 10; cursor: pointer; }
 .e.t-succ { stroke: var(--brass); } .e.t-appoint { stroke: var(--terracotta); } .e.t-teach { stroke: var(--celadon); }
 .e.t-peer { stroke: var(--steel); } .e.t-event { stroke: var(--lilac); stroke-dasharray: 5 3; } .e.t-care { stroke: var(--sky); }
 .e.guess { stroke-dasharray: 1.5 4; stroke-linecap: round; }
 .gr.gz { border-color: var(--lilac); color: var(--lilac); margin-left: 0; margin-right: 6px; }
-.dot { stroke: var(--bg); stroke-width: 1; }
-.dimmed .p, .dimmed .e, .dimmed .dot { opacity: 0.10; }
-.dimmed .p.on { opacity: 1; } .dimmed .e.on { opacity: 0.95; stroke-width: 2.4; } .dimmed .dot.on { opacity: 1; }
-.p.sel text { fill: var(--brass); font-weight: 700; }
-.p.found text { fill: var(--brass); }
-.hidden { display: none; }
-
+.dot { stroke: var(--bg); stroke-width: 1; pointer-events: none; }
 .panel { border-left: 1px solid var(--line-brass); background: var(--card); overflow: auto; padding: 18px 18px 40px; }
 .panel h2 { font-family: var(--font-serif); font-size: 21px; font-weight: 600; line-height: 1.25; }
 .panel h2 span { font-size: 14px; color: var(--ivory-dim); margin-left: 6px; font-weight: 400; }
@@ -95,7 +105,16 @@ svg { display: block; }
 .sec { margin-top: 18px; font-family: var(--font-serif); color: var(--brass); font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
 .panel ul { list-style: none; margin-top: 8px; }
 .panel li { padding: 7px 0; border-bottom: 1px dashed var(--line); line-height: 1.6; }
-.panel sup a { text-decoration: none; font-family: var(--font-mono); font-size: 10px; margin-left: 2px; }
+.panel sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; margin-left: 2px; padding: 3px 4px; border-radius: 4px; }
+.panel sup a:hover, .panel sup a.on { background: rgba(222,178,102,0.22); }
+.src-t { border: 0; padding: 0; background: none; color: var(--brass); font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
+.cite-card { position: relative; margin: 10px 0 6px; padding: 12px 14px; border: 1px solid var(--line-brass); border-radius: 6px; background: #20251f; color: var(--ivory); font-size: 12.5px; line-height: 1.7; cursor: auto; overflow-wrap: anywhere; }
+.cite-card img { display: block; max-width: 100%; max-height: 220px; margin: 10px 0 0; border-radius: 4px; }
+.cc-x { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; background: none; color: var(--ivory-dim); font-size: 18px; cursor: pointer; }
+.cc-title { padding-right: 24px; font-weight: 600; line-height: 1.5; } .cc-title .n { font-family: var(--font-mono); color: var(--brass); margin-right: 6px; }
+.cc-meta { color: var(--ivory-dim); font-size: 11.5px; } .cc-sum { margin-top: 8px; }
+.cc-h { margin-top: 10px; color: var(--brass); font-size: 11.5px; } .cc-t { color: var(--ivory-dim); }
+.cc-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .rel { cursor: pointer; }
 .rel:hover { background: rgba(222,178,102,0.07); }
 .rel .yr { font-family: var(--font-mono); font-size: 11px; color: var(--brass); margin-right: 6px; }
@@ -107,10 +126,19 @@ svg { display: block; }
 .note { margin-top: 12px; color: var(--ivory-dim); line-height: 1.7; font-size: 12px; }
 .legend { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; }
 .legend i { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-.legend b { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
 .btn-reset { margin-top: 14px; border: 1px solid var(--line); background: transparent; color: var(--ivory-dim); border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
 .btn-reset:hover { color: var(--ivory); border-color: var(--line-brass); }
-@media (max-width: 900px) { body { grid-template-columns: 1fr; grid-template-rows: var(--top-h) 58vh 1fr; } .top { grid-column: 1; } .panel { border-left: 0; border-top: 1px solid var(--line-brass); } .chips { display: none; } }
+@media (max-width: 900px) {
+  :root { --name-w: 132px; }
+  body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 55fr) minmax(0, 45fr); }
+  .top { grid-column: 1; flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .top h1 { font-size: 16px; }
+  .chips { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .chip { flex: none; }
+  .find { flex: 1 1 170px; } .search { width: 100%; }
+  .names .lane { font-size: 11.5px; } .names button { font-size: 12px; padding-right: 4px; }
+  .panel { border-left: 0; border-top: 1px solid var(--line-brass); }
+}
 button.back { font: inherit; background: transparent; cursor: pointer; }
 a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
 .src .vw { margin-left: 6px; font-size: 10.5px; }
@@ -124,14 +152,18 @@ a.btn-reset { display: inline-block; text-decoration: none; margin-right: 6px; }
   <a class="back" href="./index.html" title="3D 뷰어의 처음 화면으로 갑니다">3D 뷰어</a>
   <h1>인물 관계도<small id="range"></small></h1>
   <button type="button" class="back" id="homeBtn" title="고른 사람과 선을 풀고 관계도의 처음 화면으로 돌아갑니다">처음 화면</button>
-  <input class="search" id="q" type="search" placeholder="이름 찾기" aria-label="이름 찾기">
-  <a class="back" id="zoom" href="#"></a>
-  <div class="chips" id="chips" role="group" aria-label="관계의 종류 켜기와 끄기"></div>
+  <div class="find">
+    <input class="search" id="q" type="search" placeholder="이름 찾기" aria-label="이름 찾기" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off">
+    <ul class="found" id="found" role="listbox" aria-label="찾은 사람" hidden></ul>
+  </div>
+  <button type="button" class="back" id="zoom"></button>
+  <div class="chips" id="chips" role="group" aria-label="관계의 종류를 골라 선 보기"></div>
 </header>
 <div class="scroll" id="scroll">
-  <div class="head" id="head"><div class="bands" id="bands"></div><div class="axis" id="axis"></div></div>
-  <div class="lane-tags" id="laneTags"></div>
-  <svg id="chart" role="img" aria-label="시대 변천 위에 놓은 인물 관계도"></svg>
+  <div class="sheet">
+    <div class="head" id="head"><div class="corner" id="corner"></div><div><div class="bands" id="bands"></div><div class="axis" id="axis"></div></div></div>
+    <div class="rows"><div class="names" id="names"></div><svg id="chart" role="img" aria-label="시대 변천 위에 놓은 인물 관계도"></svg></div>
+  </div>
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 
@@ -175,85 +207,106 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
     const x = D.sources[id] || {}; return { label: x.label || id, url: x.url || '', linkText: '원문', linkTitle: '', isNdl: /ndl\.go\.jp/.test(x.url || ''), grade: x.grade || '' };
   }
 
-  const Y0 = D.range[0], Y1 = D.range[1], X0 = 190, ROW = 28, LANE_H = 34, PAD_R = 60;
-  // 처음에는 전체 기간이 한 화면에 들어오게 그리고, 「넓게 보기」를 누르면 한 해를 20px로 그린다
-  const wide = new URLSearchParams(location.search).get('z') === 'wide';
-  const fit = Math.floor((document.getElementById('scroll').clientWidth - X0 - PAD_R - 16) / (Y1 - Y0 + 1));
-  const PPY = wide ? 20 : Math.max(11, Math.min(20, fit));
-  const zoom = document.getElementById('zoom'); zoom.textContent = wide ? '한눈에 보기' : '넓게 보기'; const picked = new URLSearchParams(location.search).get('p'); zoom.href = wide ? `./people.html${picked ? `?p=${encodeURIComponent(picked)}` : ''}` : `./people.html?z=wide${picked ? `&p=${encodeURIComponent(picked)}` : ''}`;
-  const X = (y) => X0 + (y - Y0) * PPY;
-  const W = X(Y1 + 1) + PAD_R;
-  document.getElementById('range').textContent = Y0 + '～' + Y1;
-
-  // 시대 띠와 연도 눈금
-  const bands = document.getElementById('bands'), axis = document.getElementById('axis');
-  bands.style.width = axis.style.width = W + 'px';
-  D.bands.forEach((b) => { const d = document.createElement('div'); d.className = 'band ' + b.tone; d.style.left = X(b.from) + 'px'; d.style.width = Math.max(8, X(b.to) - X(b.from) - 2) + 'px'; d.style.top = (3 + b.row * 25) + 'px'; d.textContent = b.label; d.title = b.label + ' (' + Math.floor(b.from) + '～' + (b.to >= Y1 ? '' : Math.floor(b.to)) + ')'; bands.appendChild(d); });
-  for (let y = Math.ceil(Y0 / 5) * 5; y <= Y1; y += 5) { const s = document.createElement('span'); s.style.left = X(y) + 'px'; s.textContent = y; axis.appendChild(s); }
-
-  // 줄 배치
-  const pos = new Map(); let yy = 6; const laneBoxes = [];
-  D.lanes.forEach((ln) => {
-    const top = yy; yy += LANE_H;
-    D.people.filter((p) => p.lane === ln.id).forEach((p) => { pos.set(p.id, yy + ROW / 2); yy += ROW; });
-    yy += 10; laneBoxes.push({ ln, top, bottom: yy - 6 });
-  });
-  const H = yy + 30;
-  const svg = document.getElementById('chart'); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const tags = document.getElementById('laneTags');
-  laneBoxes.forEach((b, i) => {
-    if (i % 2 === 0) svg.appendChild(el('rect', { class: 'lane-bg', x: 0, y: b.top, width: W, height: b.bottom - b.top }));
-    const t = document.createElement('div'); t.style.top = (b.top + 7) + 'px'; t.textContent = b.ln.label; tags.appendChild(t);
-  });
-  const grid = el('g', { class: 'grid' }); svg.appendChild(grid);
-  for (let y = Y0; y <= Y1 + 1; y++) if (y % 5 === 0) grid.appendChild(el('line', { class: y % 10 === 0 ? 'dec' : '', x1: X(y), x2: X(y), y1: 0, y2: H }));
-
+  const $ = (id) => document.getElementById(id);
+  const Y0 = D.range[0], Y1 = D.range[1], X0 = 22, ROW = 28, LANE_H = 34, PAD_R = 40;
+  const sc = $('scroll'), svg = $('chart'), names = $('names'), bands = $('bands'), axis = $('axis'), corner = $('corner'), q = $('q'), found = $('found');
+  const dotColor = { succ: '#deb266', appoint: '#d47152', teach: '#7ea892', peer: '#93a6bd', event: '#c3b1dc', care: '#86bcd6' };
   const typeLabel = Object.fromEntries(D.types.map((t) => [t.id, t.label]));
   const pById = new Map(D.people.map((p) => [p.id, p]));
-  const gEdges = el('g'), gPeople = el('g'); svg.appendChild(gEdges); svg.appendChild(gPeople);
+  $('range').textContent = Y0 + '～' + Y1;
 
-  // 관계선
-  const edgeEls = [];
-  D.links.forEach((L, i) => {
-    const ya = pos.get(L.a), yb = pos.get(L.b); if (ya == null || yb == null) return;
-    const x = X(L.y), bulge = Math.min(70, 16 + Math.abs(yb - ya) * 0.14) * (i % 2 ? 1 : -1);
-    const d = `M${x},${ya} C${x + bulge},${ya} ${x + bulge},${yb} ${x},${yb}`;
-    const path = el('path', { class: 'e t-' + L.t + (L.guess ? ' guess' : ''), d }), hit = el('path', { class: 'e-hit', d });
-    const d1 = el('circle', { class: 'dot', cx: x, cy: ya, r: 3 }), d2 = el('circle', { class: 'dot', cx: x, cy: yb, r: 3 });
-    const tt = el('title', {}, `${Math.floor(L.y)}년 · ${pById.get(L.a).name} — ${pById.get(L.b).name} · ${typeLabel[L.t]}${L.guess ? ' · 추론' : ''}`); hit.appendChild(tt);
-    [path, hit, d1, d2].forEach((n) => gEdges.appendChild(n));
-    hit.addEventListener('click', (ev) => { ev.stopPropagation(); selectLink(i); });
-    path.addEventListener('click', (ev) => { ev.stopPropagation(); selectLink(i); });
-    edgeEls[i] = { path, hit, dots: [d1, d2], L };
-  });
-  const dotColor = { succ: '#deb266', appoint: '#d47152', teach: '#7ea892', peer: '#93a6bd', event: '#c3b1dc', care: '#86bcd6' };
-  edgeEls.forEach((e) => e && e.dots.forEach((d) => d.setAttribute('fill', dotColor[e.L.t])));
+  // 화면의 상태. p 고른 사람, l 고른 관계, types 고른 관계의 종류, band 고른 시대 띠, top·left 내려 두고 옮겨 둔 위치(left 가 null 이면 볼 해가 가운데에 오게 맞춘다)
+  // back 은 사람이나 관계를 고르기 전의 전체 화면이다. 「전체 보기」가 그리로 돌아간다
+  let st = { p: null, l: null, types: [], band: null, top: 0, left: 0, back: null }, toX = null;
+  let wide = new URLSearchParams(location.search).get('z') === 'wide';
+  const focused = () => st.p != null || st.l != null;
+  const linksOf = (id) => D.links.map((L, i) => ({ L, i })).filter((r) => r.L.a === id || r.L.b === id).sort((a, b) => a.L.y - b.L.y);
+  // 그 시기에 막대가 걸치거나 점이 있는 사람
+  const inBand = (p, b) => (p.spans || []).some((s) => s[0] < b.to && s[1] > b.from) || (p.points || []).some((s) => s[0] >= b.from && s[0] < b.to);
+  const homePeople = () => (st.band == null ? D.people : D.people.filter((p) => inBand(p, D.bands[st.band])));
+  function shownLinks(people) {
+    const typed = (r) => !st.types.length || st.types.includes(r.L.t);
+    if (st.l != null) return [{ L: D.links[st.l], i: st.l }];
+    if (st.p != null) return linksOf(st.p).filter(typed);
+    if (!st.types.length) return [];
+    const on = new Set(people.map((p) => p.id)), b = st.band == null ? null : D.bands[st.band];
+    return D.links.map((L, i) => ({ L, i })).filter((r) => typed(r) && on.has(r.L.a) && on.has(r.L.b) && (!b || (r.L.y >= b.from && r.L.y < b.to)));
+  }
+  const years = (b) => Math.floor(b.from) + '～' + (b.to >= Y1 ? '' : Math.floor(b.to));
 
-  // 사람
-  const pEls = new Map();
-  D.people.forEach((p) => {
-    const y = pos.get(p.id), g = el('g', { class: 'p lane-' + p.lane, tabindex: 0, role: 'button', 'aria-label': p.name + ' ' + (p.role || '') });
-    const marks = [].concat((p.spans || []).map((s) => [s[0], s[1]]), (p.points || []).map((s) => [s[0], s[0]]));
-    const minY = Math.min(...marks.map((m) => m[0])), maxY = Math.max(...marks.map((m) => m[1]));
-    g.appendChild(el('rect', { class: 'hit', x: X(minY) - 160, y: y - ROW / 2, width: X(maxY) - X(minY) + 170, height: ROW }));
-    if (maxY > minY) g.appendChild(el('line', { class: 'thread', x1: X(minY), x2: X(maxY), y1: y, y2: y }));
-    (p.spans || []).forEach((s) => { const r = el('rect', { class: 'span', x: X(s[0]), y: y - 6, width: Math.max(4, X(s[1]) - X(s[0])), height: 12 }); r.appendChild(el('title', {}, `${Math.floor(s[0])}～${Math.floor(s[1])} ${s[2] || ''}`)); g.appendChild(r); });
-    (p.points || []).forEach((s) => { const c = el('circle', { class: 'pt', cx: X(s[0]), cy: y, r: 5 }); c.appendChild(el('title', {}, `${Math.floor(s[0])} ${s[1] || ''}`)); g.appendChild(c); });
-    const tx = el('text', { x: X(minY) - 9, y: y + 4, 'text-anchor': 'end' }, p.name); g.appendChild(tx);
-    g.addEventListener('click', (ev) => { ev.stopPropagation(); selectPerson(p.id); });
-    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(p.id); } });
-    gPeople.appendChild(g); pEls.set(p.id, g);
-  });
+  function draw() {
+    const nameW = corner.offsetWidth;
+    const PPY = wide ? 20 : Math.max(11, Math.min(20, Math.floor((sc.clientWidth - nameW - X0 - PAD_R) / (Y1 - Y0 + 1) * 10) / 10));
+    const X = (y) => X0 + (y - Y0) * PPY, W = X(Y1 + 1) + PAD_R; toX = X;
+    $('zoom').textContent = wide ? '한눈에 보기' : '넓게 보기';
 
-  // 관계 종류 단추
-  const off = new Set(), chips = document.getElementById('chips');
-  D.types.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.innerHTML = `<i style="background:${dotColor[t.id]}"></i>${esc(t.label)}`; b.setAttribute('aria-pressed', 'true');
-    b.addEventListener('click', () => { off.has(t.id) ? off.delete(t.id) : off.add(t.id); b.classList.toggle('off', off.has(t.id)); b.setAttribute('aria-pressed', String(!off.has(t.id))); applyFilter(); }); chips.appendChild(b); });
-  function applyFilter() { edgeEls.forEach((e) => { if (!e) return; const h = off.has(e.L.t); [e.path, e.hit, ...e.dots].forEach((n) => n.classList.toggle('hidden', h)); }); }
+    // 시대 띠와 연도 눈금
+    bands.style.width = axis.style.width = W + 'px'; bands.replaceChildren(); axis.replaceChildren();
+    const pickedBand = focused() ? null : st.band; bands.classList.toggle('picked', pickedBand != null);
+    D.bands.forEach((b, i) => { const d = document.createElement('button'), w = Math.max(8, X(b.to) - X(b.from) - 2); d.type = 'button'; d.className = 'band ' + b.tone + (w < 100 ? ' slim' : ''); d.style.left = X(b.from) + 'px'; d.style.width = w + 'px'; d.style.top = (3 + b.row * 25) + 'px'; d.textContent = b.label; d.title = `${b.label} (${years(b)}) — 이 시기의 사람만 봅니다`; d.setAttribute('aria-label', `${b.label} ${years(b)}, 이 시기의 사람만 보기`); d.setAttribute('aria-pressed', String(pickedBand === i));
+      d.addEventListener('click', () => pickBand(i)); bands.appendChild(d); });
+    for (let y = Math.ceil(Y0 / 5) * 5; y <= Y1; y += 5) { const s = document.createElement('span'); s.style.left = X(y) + 'px'; s.textContent = y; axis.appendChild(s); }
+    document.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(st.types.includes(b.dataset.type))));
+    corner.innerHTML = focused() || st.band != null ? '<button type="button" class="btn-reset" id="allBtn">전체 보기</button>' : '';
+    if ($('allBtn')) $('allBtn').addEventListener('click', showAll);
+
+    // 보일 사람: 사람을 고르면 그 사람과 이어진 사람만, 관계를 고르면 두 사람만
+    let people = homePeople(); const links = shownLinks(people);
+    if (focused()) { const on = new Set(links.flatMap((r) => [r.L.a, r.L.b])); if (st.p != null) on.add(st.p); people = D.people.filter((p) => on.has(p.id)); }
+
+    // 줄 배치. 고른 사람은 맨 위에 둔다
+    const pos = new Map(), lanes = []; let yy = 6;
+    if (st.p != null) { yy += 6; pos.set(st.p, yy + ROW / 2); yy += ROW + 8; }
+    D.lanes.forEach((ln) => { const row = people.filter((p) => p.lane === ln.id && !pos.has(p.id)); if (!row.length) return; const top = yy; yy += LANE_H; row.forEach((p) => { pos.set(p.id, yy + ROW / 2); yy += ROW; }); yy += 10; lanes.push({ ln, top, bottom: yy - 6 }); });
+    const H = Math.max(yy + 20, sc.clientHeight - $('head').offsetHeight - 2);
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren(); names.replaceChildren(); names.style.height = H + 'px';
+    lanes.forEach((b, i) => {
+      if (i % 2 === 0) svg.appendChild(el('rect', { class: 'lane-bg', x: 0, y: b.top, width: W, height: b.bottom - b.top }));
+      const t = document.createElement('div'); t.className = 'lane'; t.style.top = (b.top + 9) + 'px'; t.textContent = b.ln.label; names.appendChild(t);
+    });
+    const grid = el('g', { class: 'grid' }); svg.appendChild(grid);
+    for (let y = Y0; y <= Y1 + 1; y++) if (y % 5 === 0) grid.appendChild(el('line', { class: y % 10 === 0 ? 'dec' : '', x1: X(y), x2: X(y), y1: 0, y2: H }));
+    const gHits = el('g'), gEdges = el('g'), gPeople = el('g'), gDots = el('g'); [gHits, gEdges, gPeople, gDots].forEach((g) => svg.appendChild(g));
+
+    // 관계선
+    links.forEach(({ L, i }, k) => {
+      const ya = pos.get(L.a), yb = pos.get(L.b), x = X(L.y), bulge = Math.min(70, 16 + Math.abs(yb - ya) * 0.14 + (st.p != null ? k * 2 : 0)) * (k % 2 ? 1 : -1);
+      const d = `M${x},${ya} C${x + bulge},${ya} ${x + bulge},${yb} ${x},${yb}`;
+      const path = el('path', { class: 'e t-' + L.t + (L.guess ? ' guess' : ''), d }), hit = el('path', { class: 'e-hit', d });
+      const tip = `${Math.floor(L.y)}년 · ${pById.get(L.a).name} — ${pById.get(L.b).name} · ${typeLabel[L.t]}${L.guess ? ' · 추론' : ''}`;
+      [path, hit].forEach((n) => { n.appendChild(el('title', {}, tip)); n.addEventListener('click', (ev) => { ev.stopPropagation(); selectLink(i); }); });
+      gHits.appendChild(hit); gEdges.appendChild(path);
+      [ya, yb].forEach((y) => gDots.appendChild(el('circle', { class: 'dot', cx: x, cy: y, r: 3.5, fill: dotColor[L.t] })));
+    });
+
+    // 사람. 이름은 왼쪽 칸에 고정하고, 막대와 점은 오른쪽 그림에 그린다
+    people.forEach((p) => {
+      const y = pos.get(p.id), sel = p.id === st.p, g = el('g', { class: 'p' + (sel ? ' sel' : '') });
+      const nb = document.createElement('button'); nb.type = 'button'; nb.textContent = p.name; nb.title = p.name + (p.role ? ' · ' + p.role : ''); nb.className = sel ? 'sel' : ''; nb.dataset.p = p.id; nb.style.top = (y - ROW / 2) + 'px'; if (sel) nb.setAttribute('aria-current', 'true'); names.appendChild(nb);
+      grid.appendChild(el('line', { class: 'rowline', x1: 0, x2: W, y1: y, y2: y }));
+      const marks = [].concat((p.spans || []).map((s) => [s[0], s[1]]), (p.points || []).map((s) => [s[0], s[0]]));
+      // 점선은 막대와 점, 지금 그린 관계선의 해까지 잇는다. 선이 빈 곳에서 끝나지 않는다
+      const own = links.filter(({ L }) => L.a === p.id || L.b === p.id).map(({ L }) => L.y);
+      const minY = Math.min(...marks.map((m) => m[0]), ...own), maxY = Math.max(...marks.map((m) => m[1]), ...own);
+      if (maxY > minY) g.appendChild(el('line', { class: 'thread', x1: X(minY), x2: X(maxY), y1: y, y2: y }));
+      // 누르는 범위는 막대와 점의 둘레까지만 둔다. 줄 전체로 두면 그 위를 지나는 관계선을 누를 수 없다
+      marks.forEach((m) => g.appendChild(el('rect', { class: 'hit', x: X(m[0]) - 7, y: y - 9, width: X(m[1]) - X(m[0]) + 14, height: 18 })));
+      (p.spans || []).forEach((s) => { const b = el('rect', { class: 'span', x: X(s[0]), y: y - 6, width: Math.max(4, X(s[1]) - X(s[0])), height: 12 }); b.appendChild(el('title', {}, `${p.name} · ${Math.floor(s[0])}～${Math.floor(s[1])} ${s[2] || ''}`)); g.appendChild(b); });
+      (p.points || []).forEach((s) => { const b = el('circle', { class: 'pt', cx: X(s[0]), cy: y, r: 5 }); b.appendChild(el('title', {}, `${p.name} · ${Math.floor(s[0])} ${s[1] || ''}`)); g.appendChild(b); });
+      nb.addEventListener('click', () => selectPerson(p.id)); g.addEventListener('click', (ev) => { ev.stopPropagation(); selectPerson(p.id); });
+      [nb, g].forEach((n) => { n.addEventListener('mouseenter', () => { nb.classList.add('hover'); g.classList.add('hover'); }); n.addEventListener('mouseleave', () => { nb.classList.remove('hover'); g.classList.remove('hover'); }); });
+      gPeople.appendChild(g);
+    });
+    return people.length;
+  }
+
+  // 관계 종류 단추. 처음에는 선을 그리지 않고, 누른 종류의 선만 그린다. 사람을 고른 때에는 그 사람의 선을 누른 종류로 좁힌다
+  D.types.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.type = t.id; b.title = `${t.label} 관계의 선을 봅니다`; b.innerHTML = `<i style="background:${dotColor[t.id]}"></i>${esc(t.label)}`;
+    b.addEventListener('click', () => { const s = st.l == null ? { ...st, top: sc.scrollTop, left: sc.scrollLeft } : st.back || home0(), on = s.types.includes(t.id); go({ ...s, types: on ? s.types.filter((x) => x !== t.id) : [...s.types, t.id] }, st.l != null); }); $('chips').appendChild(b); });
 
   // 근거 번호 붙이기
   // own 은 고른 사람 자신의 인물 자료. 소개 글이 아니라 그 자료의 출처 이름으로 적는다.
-  function withSources(build, own) { const list = []; const cite = (keys) => (keys || []).map((k) => { let i = list.indexOf(k); if (i < 0) { list.push(k); i = list.length - 1; } return `<sup><a href="#s${i + 1}">${i + 1}</a></sup>`; }).join('');
+  function withSources(build, own) { const list = []; const cite = (keys) => (keys || []).map((k) => { let i = list.indexOf(k); if (i < 0) { list.push(k); i = list.length - 1; } return `<sup><a href="#s${i + 1}" role="button" aria-expanded="false" title="이 근거의 설명과 원문을 여기에 펼칩니다" data-key="${esc(k)}" data-n="${i + 1}">${i + 1}</a></sup>`; }).join('');
     const body = build(cite); if (!list.length) return body;
     let hasNdl = false;
     const rows = list.map((k, i) => {
@@ -261,7 +314,7 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
       if (s.isNdl) hasNdl = true;
       if (own && k === 'c:' + own) s.label = cMap.get(own)?.source || s.label;
       const extTitle = s.linkTitle ? ` title="${esc(s.linkTitle)}"` : '';
-      return `<li id="s${i + 1}"><span class="n">${i + 1}</span>${s.vurl ? `<a href="${esc(s.vurl)}" title="3D 뷰어에서 이 자료를 엽니다">${esc(s.label)}</a>${s.url ? `<a class="vw" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${extTitle}>${esc(s.linkText)}</a>` : ''}` : (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${extTitle}>${esc(s.label)}</a>` : esc(s.label))}${s.grade ? `<span class="gr">${esc(s.grade)}</span>` : ''}</li>`;
+      return `<li id="s${i + 1}"><span class="n">${i + 1}</span>${s.vurl ? `<button type="button" class="src-t" aria-expanded="false" title="이 근거의 설명과 원문을 여기에 펼칩니다" data-key="${esc(k)}" data-n="${i + 1}">${esc(s.label)}</button>${s.url ? `<a class="vw" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${extTitle}>${esc(s.linkText)}</a>` : ''}` : (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${extTitle}>${esc(s.label)}</a>` : esc(s.label))}${s.grade ? `<span class="gr">${esc(s.grade)}</span>` : ''}</li>`;
     }).join('');
     const ndlNote = hasNdl ? '<p class="person-note">일본 국립국회도서관(NDL) 송신·관내 한정 자료는 본문 검색 발췌로 확인했다. <a href="./ndl_guide.html" target="_blank" rel="noopener noreferrer" style="color:#deb266">NDL 검색·열람 안내 보기 →</a></p>' : '';
     return body + `<div class="sec">근거</div><ul class="src">${rows}</ul>${ndlNote}`; }
@@ -272,34 +325,63 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
     if (!reps.length) return '';
     return `<div class="sec">주제 연구 보고서</div>` + reps.map((x) => `<div class="more"><a href="./index.html#report=${encodeURIComponent(x.id)}">${esc(x.shortTitle || x.title)}</a><p>${esc(x.summary)}</p></div>`).join('');
   }
-  function clearMarks() { svg.classList.remove('dimmed'); pEls.forEach((g) => g.classList.remove('on', 'sel')); edgeEls.forEach((e) => e && [e.path, ...e.dots].forEach((n) => n.classList.remove('on'))); }
+  // 상태를 바꾸고 그린다. 사람이나 관계를 고르면 방문 기록에 1칸을 더해, 뒤로 가기로 앞 화면에 돌아온다
+  const keep = (s) => { const u = new URLSearchParams(location.search); s.p != null ? u.set('p', s.p) : u.delete('p'); wide ? u.set('z', 'wide') : u.delete('z'); const t = u.toString(); return [s, '', location.pathname + (t ? '?' + t : '')]; };
+  // 떠나기 전에 보던 곳과 펼쳐 둔 근거를 적어 둔다. 뒤로 오면 그대로 나온다
+  function saveView() {
+    const open = [...panel.querySelectorAll('[data-key]')].map((n, i) => (n.classList.contains('on') ? i : -1)).filter((i) => i >= 0);
+    try { history.replaceState(...keep({ ...st, top: sc.scrollTop, left: sc.scrollLeft, read: panel.scrollTop, open })); } catch (_) { /* file:// */ }
+  }
+  window.addEventListener('pagehide', saveView);
+  function go(next, push = true) {
+    const was = [st.p, st.l, st.band].join(), inChart = names.contains(document.activeElement);
+    saveView();
+    st = next;
+    try { history[push ? 'pushState' : 'replaceState'](...keep(st)); } catch (_) { /* file:// */ }
+    show(was, inChart);
+  }
+  function show(was, inChart) {
+    draw(); sc.scrollTop = st.top || 0; sc.scrollLeft = st.left == null ? leftOf() : st.left;
+    if ([st.p, st.l, st.band].join() !== was) { if (st.p != null) personPanel(st.p); else if (st.l != null) linkPanel(st.l); else homePanel();
+      if (focused() && st.open) { const all = panel.querySelectorAll('[data-key]'); st.open.forEach((i) => { if (all[i]) toggleSource(all[i]); }); panel.scrollTop = st.read; } }
+    if (inChart && st.p != null) names.querySelector('.sel').focus({ preventScroll: true });
+  }
+  function leftOf() {
+    const p = pById.get(st.p), ys = st.band != null ? [D.bands[st.band].from, D.bands[st.band].to] : shownLinks([]).map((r) => r.L.y);
+    if (!ys.length && p) ys.push(...(p.spans || []).flatMap((s) => [s[0], s[1]]), ...(p.points || []).map((s) => s[0]));
+    if (!ys.length) return 0;
+    const lo = toX(Math.min(...ys)), hi = toX(Math.max(...ys)), view = sc.clientWidth - corner.offsetWidth;
+    return Math.max(0, hi - lo < view - 60 ? (lo + hi - view) / 2 : lo - 30);
+  }
+  const home0 = () => ({ p: null, l: null, types: [], band: null, top: 0, left: 0, back: null });
+  const backOf = () => (focused() ? st.back : { ...st, top: sc.scrollTop, left: sc.scrollLeft }) || home0();
+  function selectPerson(id) { if (pById.has(id) && id !== st.p) go({ p: id, l: null, types: [], band: null, top: 0, left: null, back: backOf() }); }
+  function selectLink(i) { go({ p: null, l: i, types: [], band: null, top: 0, left: null, back: backOf() }); }
+  function showAll() { if (focused()) go(st.back || home0()); else if (st.band != null) go({ ...st, band: null, top: 0, left: 0 }, false); }
+  function pickBand(i) { const h = focused() ? { ...(st.back || home0()) } : st; const same = !focused() && st.band === i; go({ ...h, band: same ? null : i, top: 0, left: same ? 0 : null }, focused()); }
+  window.addEventListener('popstate', (ev) => { const was = [st.p, st.l, st.band].join(); st = ev.state && ev.state.types ? ev.state : { ...home0(), p: urlPerson(), left: null }; closeFound(); show(was); });
+  const urlPerson = () => { const p = new URLSearchParams(location.search).get('p'); return pById.has(p) ? p : null; };
 
-  function selectPerson(id, noScroll) {
-    const p = pById.get(id); if (!p) return; clearMarks(); svg.classList.add('dimmed');
-    // 고른 사람을 주소에 적는다. 「넓게 보기」·「한눈에 보기」가 이 사람을 그대로 연다
-    try { const u = new URLSearchParams(location.search); u.set('p', id); history.replaceState(null, '', `?${u}`); const z = document.getElementById('zoom'); z.href = u.get('z') === 'wide' ? `./people.html?p=${encodeURIComponent(id)}` : `./people.html?z=wide&p=${encodeURIComponent(id)}`; } catch (_) { /* file:// */ }
-    const g = pEls.get(id); g.classList.add('on', 'sel');
-    const rels = D.links.map((L, i) => ({ L, i })).filter((r) => r.L.a === id || r.L.b === id).sort((a, b) => a.L.y - b.L.y);
-    rels.forEach((r) => { const e = edgeEls[r.i]; if (!e) return; [e.path, ...e.dots].forEach((n) => n.classList.add('on')); pEls.get(r.L.a === id ? r.L.b : r.L.a).classList.add('on'); });
+  function personPanel(id) {
+    const p = pById.get(id), rels = linksOf(id);
     const refs = personRefs(p, D.links);
     const shots = personShots(p, NAMES, cMap);
     // 3D 뷰어의 인물 칸에 보일 것(이야기·기록과 거기 이어진 건물, 보고서)이 있을 때만 그리로 가는 단추를 둔다
     const on3d = refs.contents.some((c) => cMap.has(c)) || refs.reports.some((r) => rMap.has(r));
     panel.innerHTML = withSources((cite) => `
       ${personHeadHtml(p, cite)}
+      <div class="sec">이어진 사람 ${rels.length}</div>
+      <ul>${rels.length ? rels.map((r) => { const o = pById.get(r.L.a === id ? r.L.b : r.L.a); return `<li class="rel" data-go="${esc(o.id)}"><span class="yr">${Math.floor(r.L.y)}</span><span class="who">${esc(o.name)}</span><span class="ty">${esc(typeLabel[r.L.t])}</span><br>${r.L.guess ? GZ : ''}${esc(r.L.text)}${cite(r.L.src)}</li>`; }).join('') : '<li>이 관계도에 넣은 관계가 없습니다.</li>'}</ul>
       <div class="sec">이 병원과 학교에서</div>
       <ul>${p.facts.map((f) => `<li>${f[2] ? GZ : ''}${esc(f[0])}${cite(f[1])}</li>`).join('')}</ul>
       ${shots.length ? `<div class="sec">이 사람이 찍힌 사진 ${shots.length}</div>${personShotsHtml(shots, (cid) => ['a', `href="./index.html#content=${encodeURIComponent(cid)}"`])}` : ''}
       ${reportsOf(p, refs)}
-      <div class="sec">이어진 사람 ${rels.length}</div>
-      <ul>${rels.length ? rels.map((r) => { const o = pById.get(r.L.a === id ? r.L.b : r.L.a); return `<li class="rel" data-go="${esc(o.id)}"><span class="yr">${Math.floor(r.L.y)}</span><span class="who">${esc(o.name)}</span><span class="ty">${esc(typeLabel[r.L.t])}</span><br>${r.L.guess ? GZ : ''}${esc(r.L.text)}${cite(r.L.src)}</li>`; }).join('') : '<li>이 관계도에 넣은 관계가 없습니다.</li>'}</ul>
       ${on3d ? `<a class="btn-reset" href="./index.html#person=${encodeURIComponent(p.id)}">3D 지도에서 이어진 건물과 자료 보기</a>` : ''}
       <button type="button" class="btn-reset" id="reset">전체 보기</button>`, p.card);
-    wirePanel(); if (!noScroll) reveal(g);
+    wirePanel();
   }
-  function selectLink(i) {
-    const e = edgeEls[i]; if (!e) return; const L = e.L; clearMarks(); svg.classList.add('dimmed');
-    [e.path, ...e.dots].forEach((n) => n.classList.add('on')); pEls.get(L.a).classList.add('on'); pEls.get(L.b).classList.add('on');
+  function linkPanel(i) {
+    const L = D.links[i];
     const a = pById.get(L.a), b = pById.get(L.b);
     panel.innerHTML = withSources((cite) => `
       <h2>${esc(a.name)} — ${esc(b.name)}</h2>
@@ -310,35 +392,83 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
       <button type="button" class="btn-reset" id="reset">전체 보기</button>`);
     wirePanel();
   }
-  function home() {
-    clearMarks();
-    const laneColor = { head: '#deb266', jp: '#9a8f7a', kr: '#7ea892', etc: '#93a6bd', pt: '#d47152' };
+  function homePanel() {
+    const b = st.band == null ? null : D.bands[st.band], n = homePeople().length;
+    panel.scrollTop = 0;
     panel.innerHTML = `
-      <h2>사람을 누르면 이어진 사람만 남습니다</h2>
-      <div class="meta">사람 <b>${D.people.length}</b>명 · 관계 <b>${D.links.length}</b>건 · ${Y0}～${Y1}</div>
-      <p class="note">가로는 연도이고, 맨 위의 띠는 병원과 학교의 이름이 바뀐 차례다. 막대는 그 사람이 이 병원과 학교에 있던 해이고, 점은 한 해의 일이다. 사람과 사람을 잇는 선은 그 일이 있던 해에 그었다.</p>
+      <h2>${b ? `${esc(b.label)}<span>${years(b)}</span>` : '사람을 누르면 이어진 사람만 남습니다'}</h2>
+      <div class="meta">${b ? `이 시기의 사람 <b>${n}</b>명` : `사람 <b>${D.people.length}</b>명 · 관계 <b>${D.links.length}</b>건 · ${Y0}～${Y1}`}</div>
+      <p class="note">가로는 연도이고, 맨 위의 띠는 병원과 학교의 이름이 바뀐 차례다. 띠를 누르면 그 시기에 막대나 점이 있는 사람만 남는다. 막대는 그 사람이 이 병원과 학교에 있던 해이고, 점은 한 해의 일이다. 이름은 묶음마다 막대가 시작하는 해의 차례로 놓았다. 막대가 없는 사람은 첫 점의 해를 따른다. 원장·교장·학부장은 그 자리를 맡은 차례다.</p>
       <div class="sec">선의 종류</div>
       <div class="legend">${D.types.map((t) => `<span><i style="background:${dotColor[t.id]}"></i>${esc(t.label)}</span>`).join('')}</div>
-      <div class="sec">줄의 묶음</div>
-      <div class="legend">${D.lanes.map((l) => `<span><b style="background:${laneColor[l.id]}"></b>${esc(l.label)}</span>`).join('')}</div>
+      <p class="note">선은 사람을 누르거나 위쪽에서 관계의 종류를 누르면 나온다. 사람과 사람을 잇는 선은 그 일이 있던 해에 그었다.</p>
       <div class="sec">읽을 때</div>
       <p class="note">${esc(D.note)}</p>`;
   }
-  function wirePanel() { panel.scrollTop = 0; panel.querySelectorAll('[data-go]').forEach((n) => n.addEventListener('click', () => selectPerson(n.dataset.go))); const r = document.getElementById('reset'); if (r) r.addEventListener('click', home); }
-  const sc = document.getElementById('scroll');
-  function reveal(g) { const b = g.getBBox(), headH = document.getElementById('head').offsetHeight; const tx = Math.max(0, b.x - 60), ty = Math.max(0, b.y - (sc.clientHeight - headH) / 2);
-    if (b.x < sc.scrollLeft + 40 || b.x + b.width > sc.scrollLeft + sc.clientWidth - 40) sc.scrollTo({ left: tx, behavior: 'smooth' });
-    if (b.y < sc.scrollTop || b.y > sc.scrollTop + sc.clientHeight - headH - 40) sc.scrollTo({ top: ty, behavior: 'smooth' }); }
-  svg.addEventListener('click', home);
+  function wirePanel() { panel.scrollTop = 0; panel.querySelectorAll('[data-go]').forEach((n) => n.addEventListener('click', () => selectPerson(n.dataset.go))); const b = $('reset'); if (b) b.addEventListener('click', showAll); }
+  svg.addEventListener('click', () => { if (focused()) showAll(); });
+  // 근거 번호나 근거의 제목을 누르면 그 줄 바로 아래에 그 자료의 설명과 원문을 펼친다. 다시 누르면 접는다
+  function sourceCard(key, num) {
+    const s = srcInfo(key), x = key.startsWith('c:') ? cMap.get(key.slice(2)) : null, r = key.startsWith('r:') ? rMap.get(key.slice(2)) : null;
+    const snip = x && x.excerptMode === 'ndl_snippet';
+    const part = (h, t) => (t ? `<div class="cc-h">${h}</div><p class="cc-t">${esc(t)}</p>` : '');
+    return `<div class="cite-card" data-of="${esc(key)}"><button type="button" class="cc-x" aria-label="근거 접기">×</button>
+      <div class="cc-title"><span class="n">${num}</span>${esc(x ? x.title : s.label)}</div>
+      <div class="cc-meta">${esc([x ? x.date : '', s.grade.replace(' · 있음', ' · 원문 확인: 있음')].filter(Boolean).join(' · '))}</div>
+      ${x && x.images && x.images.length ? `<img src="${esc(x.images[0])}" alt="${esc(x.title)}" loading="lazy">` : ''}
+      ${x || r ? `<p class="cc-sum">${esc((x || r).summary)}</p>` : ''}
+      ${x ? part(snip ? 'NDL 본문 검색 발췌 조각 (전문 아님)' : '원문에서 옮긴 글', x.excerpt) + part('해석 (자체번역)', x.excerptKo) + part('출처', [x.source, x.institution].filter(Boolean).join(' · ')) : ''}
+      <div class="cc-links">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${s.linkTitle ? ` title="${esc(s.linkTitle)}"` : ''}>${esc(s.linkText)} 열기</a>` : ''}${s.vurl ? `<a href="${esc(s.vurl)}">${r ? '보고서 읽기' : '3D 뷰어에서 이 자료 보기'}</a>` : ''}</div></div>`;
+  }
+  panel.addEventListener('click', (ev) => {
+    const card = ev.target.closest('.cite-card'), a = ev.target.closest('[data-key]');
+    if (card) { ev.stopPropagation(); if (ev.target.closest('.cc-x')) toggleSource(card.parentElement.querySelector(`[data-key="${CSS.escape(card.dataset.of)}"]`)); return; }
+    if (a) { ev.preventDefault(); ev.stopPropagation(); toggleSource(a); }
+  }, true);
+  function toggleSource(a) {
+    const host = a.closest('li, .person-intro'), box = host.matches('li') ? host : host.parentElement, old = box.querySelector(':scope > .cite-card');
+    const again = old && old.dataset.of === a.dataset.key;
+    if (old) old.remove(); box.querySelectorAll('[data-key]').forEach((n) => { n.classList.remove('on'); n.setAttribute('aria-expanded', 'false'); });
+    if (again) return;
+    box.insertAdjacentHTML('beforeend', sourceCard(a.dataset.key, a.dataset.n)); a.classList.add('on'); a.setAttribute('aria-expanded', 'true');
+    // 펼친 내용이 화면 아래로 넘치면 누른 번호가 맨 위에 오게 하고, 다 보이면 움직이지 않는다
+    const view = panel.getBoundingClientRect(), over = box.querySelector(':scope > .cite-card').getBoundingClientRect().bottom - view.bottom;
+    if (over > 0) panel.scrollTop += Math.min(over + 12, a.getBoundingClientRect().top - view.top - 60);
+  }
 
-  // 이름 찾기
-  const q = document.getElementById('q');
-  q.addEventListener('input', () => { const v = q.value.trim(); pEls.forEach((g, id) => { const p = pById.get(id); g.classList.toggle('found', !!v && (p.name.includes(v) || (p.hanja || '').includes(v))); }); });
-  q.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter') return; const v = q.value.trim(); const hit = D.people.find((p) => v && (p.name.includes(v) || (p.hanja || '').includes(v))); if (hit) selectPerson(hit.id); });
+  // 이름 찾기. 이름 사전에 있는 다른 이름과 한자로도 찾고, 찾은 사람을 목록으로 보인다
+  const flat = (t) => String(t || '').toLowerCase().replace(/[\s·.,-]/g, '');
+  const alias = new Map(D.people.map((p) => [p.id, [p.name, p.hanja]]));
+  ((NAMES && NAMES.names) || []).forEach((n) => (n.links || []).forEach((l) => { if (l.startsWith('people:') && alias.has(l.slice(7))) alias.get(l.slice(7)).push(...n.names); }));
+  alias.forEach((v, k) => alias.set(k, v.map(flat).filter(Boolean)));
+  let hits = [], at = 0;
+  function closeFound() { found.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+  function mark() { [...found.children].forEach((n, i) => n.setAttribute('aria-selected', String(i === at && hits.length > 0))); if (hits.length) { q.setAttribute('aria-activedescendant', 'f' + at); found.children[at].scrollIntoView({ block: 'nearest' }); } }
+  function search() {
+    const v = flat(q.value); if (!v) { hits = []; closeFound(); return; }
+    hits = D.people.filter((p) => alias.get(p.id).some((n) => n.includes(v))); at = 0;
+    hits = [...hits.filter((p) => flat(p.name).startsWith(v)), ...hits.filter((p) => !flat(p.name).startsWith(v))];
+    found.innerHTML = hits.length ? hits.map((p, i) => `<li role="option" id="f${i}" data-i="${i}"><b>${esc(p.name)}</b>${p.hanja ? `<span>${esc(p.hanja)}</span>` : ''}<small>${esc(p.role)}</small></li>`).join('') : '<li class="none">찾은 사람이 없습니다.</li>';
+    found.hidden = false; q.setAttribute('aria-expanded', 'true'); mark();
+  }
+  function open(i) { const p = hits[i]; if (!p) return; q.value = p.name; closeFound(); selectPerson(p.id); }
+  q.addEventListener('input', search); q.addEventListener('focus', search); q.addEventListener('blur', closeFound);
+  q.addEventListener('keydown', (ev) => {
+    if (ev.isComposing) return;  // 한글을 조합하는 동안의 엔터는 글자를 끝맺는 것이다
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { if (found.hidden) search(); else if (hits.length) { at = (at + (ev.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; mark(); } ev.preventDefault(); }
+    else if (ev.key === 'Enter') { if (found.hidden) search(); else open(at); }
+    else if (ev.key === 'Escape') closeFound();
+  });
+  found.addEventListener('mousedown', (ev) => ev.preventDefault());
+  found.addEventListener('click', (ev) => { const n = ev.target.closest('[data-i]'); if (n) open(+n.dataset.i); });
 
-  document.getElementById('homeBtn').addEventListener('click', () => { home(); q.value = ''; pEls.forEach((g) => g.classList.remove('found')); sc.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); const z = new URLSearchParams(location.search).get('z'); history.replaceState(null, '', location.pathname + (z ? '?z=' + encodeURIComponent(z) : '')); });
-  home();
-  const first = new URLSearchParams(location.search).get('p'); if (first && pById.has(first)) selectPerson(first);
+  $('zoom').addEventListener('click', () => { wide = !wide; go({ ...st, top: sc.scrollTop, left: null }, false); });
+  $('homeBtn').addEventListener('click', () => { q.value = ''; go(home0(), focused()); });
+  let timer; window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { const t = sc.scrollTop; draw(); sc.scrollTop = t; }, 120); });
+
+  const saved = history.state, first = urlPerson();
+  st = saved && saved.types && (saved.p || null) === first ? saved : { ...home0(), p: first, left: null };
+  show('');
 })();
 </script>
 </body>

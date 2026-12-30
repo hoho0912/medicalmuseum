@@ -291,12 +291,12 @@
   "id": "charity_ward_sw_1916",
   "name": "대한의원 부속의학교 (1909년 신축, 1910～1916 총독부의원 의학강습소)",
   "blend": "daehan_med_school_1909",
-  "layer": 118,
+  "layer": 116,
   "ground": 43.09,
   "loc": [
    -123.89,
    -79.81,
-   43.6439
+   43.0379
   ],
   "rot": 0.2806,
   "scale": [
@@ -309,12 +309,12 @@
   "id": "charity_ward_corridor",
   "name": "대한의원 부속의학교 연결복도",
   "blend": "corridor_w",
-  "layer": 118,
+  "layer": 116,
   "ground": 43.04,
   "loc": [
    -126.59,
    -64.57,
-   43.6439
+   43.0379
   ],
   "rot": 0.2629,
   "scale": [
@@ -327,12 +327,12 @@
   "id": "west_clinic_s1_1916",
   "name": "대한의원 부속의학교 변소·탕비소",
   "blend": "hosp_branch_ward_wood",
-  "layer": 118,
+  "layer": 116,
   "ground": 43.04,
   "loc": [
    -126.62,
    -57.85,
-   43.6439
+   43.0379
   ],
   "rot": 0.2766,
   "scale": [
@@ -381,12 +381,12 @@
   "id": "official_res_2",
   "name": "총독부의원 관사 2호 (대한의원 제2호 관사 설계도와 같은 모양, 서쪽 줄 북쪽)",
   "blend": "daehan_residence_no2",
-  "layer": 118,
+  "layer": 120,
   "ground": 44.09,
   "loc": [
    -95.06,
    -158.75,
-   43.6439
+   44.25
   ],
   "rot": 1.8214,
   "scale": [

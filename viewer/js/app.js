@@ -24,7 +24,7 @@ import { wireAsk } from './ask.js';
 import { buildingViewpoint } from './viewpoint.js';
 
 const MAP_URLS = {
-  '1906_madeungsan': 'assets/maps/map_1906_madeungsan.jpg?v=2026-12-27-map13',
+  '1906_madeungsan': 'assets/maps/map_1906_madeungsan.jpg?v=2026-12-29-outer1903',
   '1908_blueprint': 'assets/maps/map_1908_blueprint.jpg?v=2026-12-27-map13',
   '1908_changgyeong': 'assets/maps/map_1908_changgyeong.jpg?v=2026-12-27-map13',
   '1913_cadastral': 'assets/maps/map_1913_cadastral.jpg?v=2026-12-27-map13',
@@ -75,6 +75,7 @@ const state = {
   mapLayer: ERA_DEFAULT_MAP[INITIAL_ERA],
   exag: 1.0,
   contourAlpha: 0.35,
+  roadAlpha: 0.5,
   showLabels: true,
   showRoads: true,
   showFrustums: false, // 첫 화면을 비워 두려고 끈 채로 시작한다(옛 사진 목록을 열면 켜진다)
@@ -169,20 +170,16 @@ let wallsGroup, treesGroup, frustumsGroup, highlightBox;
 let modernHospitalGroundsGroup = null;
 let era7MainPlazaGroup = null;
 let era6LobbyPodiumGroup = null;
-let roadsGroup = null;
-let roadLabelsGroup = null;
-let roads1968Group = null;
-let roadLabels1968Group = null;
-// 지도별 정합 도로 그룹 (17종 배경지도 ↔ 15종 도로 키 · 1908_changgyeong은 era1, 1996_ortho는 6기 도로 era6 공용)
-const earlyRoadGroups = { 0: null, 1: null, 2: null, 3: null };
-const earlyRoadLabelGroups = { 0: null, 1: null, 2: null, 3: null };
+// 지도별 정합 도로 그룹 (17종 배경지도 ↔ 17종 도로 키. 지도가 바뀌면 길도 그 지도의 것으로 바뀐다)
+// 길은 지금 보는 지도의 것만 만든다(roadLayerSpecs 에 재료만 두고, 그 지도를 볼 때 ensureRoadLayer 가 만든다)
+const roadLayerSpecs = {};
 const mapRoadGroups = {};
 const mapRoadLabelGroups = {};
 
 const ROAD_KEY_BY_MAP = {
   '1906_madeungsan': 'era0',
   '1908_blueprint': 'era1',
-  '1908_changgyeong': 'era1',
+  '1908_changgyeong': 'map1908cg',
   '1913_cadastral': 'map1913',
   '1916_site': 'era2',
   '1922_topo': 'map1922',
@@ -194,16 +191,16 @@ const ROAD_KEY_BY_MAP = {
   '1970_ams_l952': 'map1970',
   '1989_era6_map': 'era6',
   '1989_ortho': 'ortho1989',
-  '1996_ortho': 'era6',
+  '1996_ortho': 'ortho1996',
   'present_osm': 'modern',
   '2020_ortho': 'ortho2020',
 };
 
 const ROAD_SOURCE_LABEL_BY_MAP = {
-  '1906_madeungsan': '도로 기준: 1906 마등산실형도(1:1,200) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
+  '1906_madeungsan': '도로 기준: 1906 마등산실형도(1:1,200) · 바깥 1903 한국경성전도(1:10,000) 추출 (전차선 제외)',
   '1908_blueprint': '도로 기준: 1908 대한의원 배치도 원도(1:300) · 서측 창경궁 RD04548(1:2,000) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
-  '1908_changgyeong': '도로 기준: 1기(1908) 도로 공용 · 장서각 RD04548 창경궁급비원평면도(1908.4 · 1:2,000, 창경원 표기)',
-  '1913_cadastral': '도로 기준: 1913 연건·원남·동숭 지적원도 12도엽(1:600 道 필지) · 병원 터 안 1916 총독부의원 부지평면도 · 바깥 1922 경성도',
+  '1908_changgyeong': '도로 기준: 장서각 RD04548 창경궁급비원평면도(1908.4 · 1:2,000) · 바깥 1907 최신경성전도(1:10,000)',
+  '1913_cadastral': '도로 기준: 1913 연건·원남·동숭 지적원도 12도엽(1:600 道 필지) · 바깥 1922 경성도. 병원 터 안은 이 지도에 길이 그려져 있지 않음',
   '1916_site': '도로 기준: 1916 총독부의원 부지평면도(1:1,200)',
   '1922_topo': '도로 기준: 1922 조선총독부 경성도 (1:10,000)',
   '1937_topo': '도로 기준: 1937 조선총독부 1:10,000 경성지형도 (스탠퍼드 외방도 其三·其一)',
@@ -213,10 +210,10 @@ const ROAD_SOURCE_LABEL_BY_MAP = {
   '1968_seoul': '도로 기준: 1968 최신서울특별시가도 (1:9,000)',
   '1970_ams_l952': '도로 기준: 1970 미 육군지도국(AMS L952) 서울 시가도 (1:20,000)',
   '1989_era6_map': '도로 기준: 1989–1996 6기 전용 도로망 (대학천 복개 완료 · 2004년 이후 신축 구역 제외)',
-  '1989_ortho': '도로 기준: 6기 도로 (1989–1996 6기 전용 도로망 공용)',
-  '1996_ortho': '도로 기준: 6기 도로 (1989–1996 6기 전용 도로망 공용)',
+  '1989_ortho': '도로 기준: 현대 OSM 길 가운데 1989 정사영상에 보이는 길',
+  '1996_ortho': '도로 기준: 현대 OSM 길 가운데 1996 정사영상에 보이는 길',
   'present_osm': '도로 기준: 2023 현대 OSM · 도로명주소',
-  '2020_ortho': '도로 기준: 현대 도로 (2023 현대 OSM · 도로명주소 공용)',
+  '2020_ortho': '도로 기준: 현대 OSM · 도로명주소의 길 가운데 2020 정사영상에 보이는 길',
 };
 
 // 동쪽 날개채 남동 팔각 탑: 지금까지 서 있는 것으로 보고 모든 시기에 보인다. 숨기는 끝 해는
@@ -464,11 +461,11 @@ function eastTurretVisible(b) {
 
 function activeRoadLayerKey() {
   const key = ROAD_KEY_BY_MAP[state.mapLayer];
-  if (key && mapRoadGroups[key]) return key;
+  if (key && roadLayerSpecs[key]) return key;
   if (state.era <= 3) return `era${state.era}`;
-  if (state.era === 4) return mapRoadGroups.map1951 ? 'map1951' : 'map1946';
-  if (state.era === 5) return mapRoadGroups.map1970 ? 'map1970' : 'map1968';
-  if (state.era === 6) return mapRoadGroups.era6 ? 'era6' : 'modern';
+  if (state.era === 4) return roadLayerSpecs.map1951 ? 'map1951' : 'map1946';
+  if (state.era === 5) return roadLayerSpecs.map1970 ? 'map1970' : 'map1968';
+  if (state.era === 6) return roadLayerSpecs.era6 ? 'era6' : 'modern';
   return 'modern';
 }
 let mountainGroup = null;
@@ -1016,36 +1013,10 @@ function buildMountainBackdrop() {
   scene.add(mountainGroup);
 }
 
-// 등고선 그림: 0～2기는 1922년 추정 등고선(1922년 경성도 인쇄 높이 27곳 + 2023년 국토지리정보원 1:5,000, out/contour_1922_20261218),
-// 3～7기는 기존 overlay_contours.png. 보이는 방식(투명도·높이)은 같다.
-const contourTexByKey = {};
-function contourTexForEra(era) {
-  const key = (Number.isInteger(era) && era <= 2) ? 'y1922' : 'now';
-  if (!contourTexByKey[key]) {
-    const url = key === 'y1922'
-      ? 'assets/maps/overlay_contours_1922.png?v=2026-12-18-1922est-b'
-      : 'assets/maps/overlay_contours.png?v=2026-12-16-v1044';
-    const t = texLoader.load(url);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    contourTexByKey[key] = t;
-  }
-  return contourTexByKey[key];
-}
-// 0～2기 1922년 등고선은 지형을 알아보기 쉽게 같은 진하기 막대 값의 2.2배로 보인다(최대 1).
-const CONTOUR_1922_OPACITY_GAIN = 2.2;
-function contourOpacityForEra(era = state.era) {
-  const gain = (Number.isInteger(era) && era <= 2) ? CONTOUR_1922_OPACITY_GAIN : 1.0;
-  return Math.min(1, state.contourAlpha * gain);
-}
+// 등고선 그림(overlay_contours.png)은 3～7기에만 얹는다. 0～2기는 지도에 인쇄된 등고선만 보인다(2026-12-30 사용자 지시).
 function syncContourLayerForEra() {
   if (!contourMesh) return;
-  const t = contourTexForEra(state.era);
-  if (contourMesh.material.map !== t) {
-    contourMesh.material.map = t;
-    contourMesh.material.needsUpdate = true;
-  }
-  contourMesh.material.opacity = contourOpacityForEra();
+  contourMesh.visible = !(Number.isInteger(state.era) && state.era <= 2);
 }
 
 function buildTerrain() {
@@ -1071,15 +1042,15 @@ function buildTerrain() {
   const cTex = texLoader.load('assets/maps/overlay_contours.png?v=2026-12-16-v1044');
   cTex.colorSpace = THREE.SRGBColorSpace;
   cTex.anisotropy = 8;
-  contourTexByKey.now = cTex;
   const contourMat = new THREE.MeshBasicMaterial({
-    map: contourTexForEra(state.era),
+    map: cTex,
     transparent: true,
-    opacity: contourOpacityForEra(),
+    opacity: state.contourAlpha,
     depthWrite: false,
   });
   contourMesh = new THREE.Mesh(terrainGeom, contourMat);
   contourMesh.position.y = 0.24;
+  syncContourLayerForEra();
   scene.add(contourMesh);
 
   const skirtMat = new THREE.MeshStandardMaterial({ color: 0x3b352d, roughness: 0.95 });
@@ -1146,10 +1117,12 @@ function getWideRoadWorldY(x, z) {
   );
 }
 
-function pushRoadRibbonGeometry(pts, width, yOffset, outPos, isWide = width >= 4) {
+// widths 를 주면 점마다 폭이 다르다(지도에 그려진 길의 폭을 따른다). 없으면 width 로 같은 폭을 쓴다.
+function pushRoadRibbonGeometry(pts, width, yOffset, outPos, isWide = width >= 4, widths = null) {
   const roadY = isWide ? getWideRoadWorldY : getRoadWorldY;
   if (!Array.isArray(pts) || pts.length < 2) return;
-  const dense = [[pts[0][0], pts[0][1]]];
+  const wAt = (i) => (widths ? widths[i] : width);
+  const dense = [[pts[0][0], pts[0][1], wAt(0)]];
   for (let i = 0; i < pts.length - 1; i++) {
     const [x1, z1] = pts[i];
     const [x2, z2] = pts[i + 1];
@@ -1158,16 +1131,16 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos, isWide = width >= 4
     const steps = Math.max(1, Math.ceil(dist / 1.5));
     for (let s = 1; s <= steps; s++) {
       const t = s / steps;
-      dense.push([x1 + (x2 - x1) * t, z1 + (z2 - z1) * t]);
+      dense.push([x1 + (x2 - x1) * t, z1 + (z2 - z1) * t, wAt(i) + (wAt(i + 1) - wAt(i)) * t]);
     }
   }
   if (dense.length < 2) return;
 
   // Subdivide across road width as well (every ~1.4m, min 2 cross-strips) and apply clamped miter scaling so bends never pinch
-  const crossSteps = Math.max(2, Math.ceil(width / 1.4));
+  const crossSteps = Math.max(2, Math.ceil((widths ? Math.max(...widths) : width) / 1.4));
   const rings = [];
   for (let i = 0; i < dense.length; i++) {
-    const [cx, cz] = dense[i];
+    const [cx, cz, cw] = dense[i];
     let t1x = 0, t1z = 0, has1 = false;
     let t2x = 0, t2z = 0, has2 = false;
     if (i > 0) {
@@ -1204,7 +1177,7 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos, isWide = width >= 4
     }
     const row = [];
     for (let c = 0; c <= crossSteps; c++) {
-      const off = (0.5 - c / crossSteps) * width * miter;
+      const off = (0.5 - c / crossSteps) * cw * miter;
       const px = cx + nx * off;
       const pz = cz + nz * off;
       row.push([px, roadY(px, pz) + yOffset, pz]);
@@ -1228,8 +1201,8 @@ function pushRoadRibbonGeometry(pts, width, yOffset, outPos, isWide = width >= 4
   }
   // Smooth semicircular end caps for roads (width >= 1.5m) so T-junctions and dead ends fuse without flat rectangular notches
   if (width >= 1.5 && dense.length >= 2) {
-    const halfW = width * 0.5;
     const addCap = (center, dirX, dirZ) => {
+      const halfW = center[2] * 0.5;
       const baseAng = Math.atan2(dirZ, dirX);
       const cy = roadY(center[0], center[1]) + yOffset;
       const segs = 6;
@@ -1310,44 +1283,75 @@ function formatRoadLabelTooltip(rl) {
   return parts.join(' · ');
 }
 
-// 3D 도로 색: 등고선(갈색)·시가지(빨강)·하천(파랑)·지도 바탕(누런색·흰색)에 없는 색 한 가지로 전 시기를 통일하고, 둘레에 밝은 테두리를 두른다.
-const ROAD_FILL_COLOR = 0x465062;
-const ROAD_EDGE_COLOR = 0xffffff;
-const ROAD_EDGE_M = 0.9; // 한쪽 테두리 폭(m)
+// 도로 표시: 지도 위에 길을 반투명한 색으로 칠해 어디가 길인지 알아보게 한다. 지도의 선과 글자가 비쳐 보인다.
+// 폭에 따라 색을 나눈다(지도에 그려진 두 줄 사이의 폭, m). 지도 바탕·등고선·하천·시가지 색에 없는 남색에서 보라색 사이를 쓴다.
+const ROAD_CLASSES = [
+  { key: 'wide', minWidth: 12, color: 0x2f3fa8, alpha: 0.50 },
+  { key: 'mid', minWidth: 5, color: 0x5a4bd0, alpha: 0.56 },
+  { key: 'narrow', minWidth: 0, color: 0x9446c2, alpha: 0.60 },
+];
+const roadClassOf = (width) => ROAD_CLASSES.find((c) => width >= c.minWidth);
+const ROAD_SWATCH_BG = `linear-gradient(90deg, ${ROAD_CLASSES.map((c) => `#${c.color.toString(16).padStart(6, '0')}`).join(', ')})`;
+const roadClassMaterials = {};
+
+function roadClassMaterial(cls, order) {
+  if (!roadClassMaterials[cls.key]) {
+    // 길끼리 겹치는 곳이 두 번 칠해져 짙어지지 않게, 한 화소는 한 번만 칠한다(스텐실)
+    roadClassMaterials[cls.key] = new THREE.MeshBasicMaterial({
+      color: cls.color, transparent: true, opacity: cls.alpha, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+      polygonOffset: true, polygonOffsetFactor: -2 - order, polygonOffsetUnits: -2 - order,
+      stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp,
+    });
+  }
+  return roadClassMaterials[cls.key];
+}
+
+function syncRoadOpacity() {
+  // 막대 50%가 기본 진하기다. 0%면 보이지 않고 100%면 거의 불투명하다.
+  const t = state.roadAlpha;
+  for (const cls of ROAD_CLASSES) {
+    const m = roadClassMaterials[cls.key];
+    if (m) m.opacity = t <= 0.5 ? cls.alpha * t * 2 : cls.alpha + (0.95 - cls.alpha) * (t - 0.5) * 2;
+  }
+}
+
+// 꺾인 점을 둥글게 다듬는다. 지도에서 따라 그린 길(ws 있음)은 이미 다듬어져 있어 그대로 쓴다.
+function roundRoadCorners(pts, reach) {
+  if (pts.length < 3) return pts;
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [ax, az] = pts[i - 1], [bx, bz] = pts[i], [cx, cz] = pts[i + 1];
+    const la = Math.hypot(ax - bx, az - bz), lc = Math.hypot(cx - bx, cz - bz);
+    const d = Math.min(reach, la * 0.45, lc * 0.45);
+    if (d < 0.2) { out.push(pts[i]); continue; }
+    const p = [bx + ((ax - bx) / la) * d, bz + ((az - bz) / la) * d];
+    const q = [bx + ((cx - bx) / lc) * d, bz + ((cz - bz) / lc) * d];
+    for (let k = 0; k <= 4; k++) {
+      const t = k / 4, u = 1 - t;
+      out.push([u * u * p[0] + 2 * u * t * bx + t * t * q[0], u * u * p[1] + 2 * u * t * bz + t * t * q[1]]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
 
 function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
   const rGroup = new THREE.Group();
   const lGroup = new THREE.Group();
 
-  const edgePos = [];
-  const footwayPos = [];
-  const alleyPos = [];
-  const arterialPos = [];
-  const centerLinePos = [];
+  const classPos = Object.fromEntries(ROAD_CLASSES.map((c) => [c.key, []]));
   const streamBankPos = [];
   const streamWaterPos = [];
   const tramSleeperPos = [];
   const tramRailPos = [];
-  const ARTERIAL_KINDS = new Set(['primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link']);
-  const FOOT_KINDS = new Set(['pedestrian', 'footway', 'path', 'steps', 'cycleway']);
 
   const yLift = Number(extraOpts.yLift) || 0.0;
   for (const r of (roadList || [])) {
-    const pts = r.pts;
-    if (!pts || pts.length < 2) continue;
+    if (!r.pts || r.pts.length < 2) continue;
     const w = Number(r.width) || 6.0;
-    const kind = r.kind || 'residential';
-    pushRoadRibbonGeometry(pts, w + ROAD_EDGE_M * 2, (w >= 10 ? 0.10 : 0.33) + yLift, edgePos, w >= 10);
-    if (ARTERIAL_KINDS.has(kind)) {
-      pushRoadRibbonGeometry(pts, w, 0.42 + yLift, arterialPos);
-      if (w >= 11.0 && !extraOpts.noYellowCenterline) {
-        pushRoadRibbonGeometry(pts, 0.36, 0.45 + yLift, centerLinePos);
-      }
-    } else if (FOOT_KINDS.has(kind)) {
-      pushRoadRibbonGeometry(pts, w, 0.38 + yLift, footwayPos);
-    } else {
-      pushRoadRibbonGeometry(pts, w, 0.40 + yLift, alleyPos);
-    }
+    const traced = Array.isArray(r.ws) && r.ws.length === r.pts.length;
+    const pts = traced ? r.pts : roundRoadCorners(r.pts, Math.max(3, w * 0.8));
+    pushRoadRibbonGeometry(pts, w, (w >= 5 ? 0.42 : 0.40) + yLift, classPos[roadClassOf(w).key], w >= 4, traced ? r.ws : null);
   }
 
   for (const st of (extraOpts.streams || [])) {
@@ -1363,11 +1367,14 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
     pushRoadRibbonGeometry(tr.pts, 1.45, 0.51, tramRailPos, true);
   }
 
-  const mEdge = makeMergedRoadMesh(edgePos, ROAD_EDGE_COLOR, 0.95, 1, -1);
-  const mFootway = makeMergedRoadMesh(footwayPos, ROAD_FILL_COLOR, 0.95, 2, -2);
-  const mAlley = makeMergedRoadMesh(alleyPos, ROAD_FILL_COLOR, 0.95, 3, -3);
-  const mArterial = makeMergedRoadMesh(arterialPos, ROAD_FILL_COLOR, 0.95, 4, -4);
-  const mCenter = makeMergedRoadMesh(centerLinePos, 0xd9bc76, 0.78, 5, -5);
+  const roadMeshes = ROAD_CLASSES.map((cls, i) => {
+    if (!classPos[cls.key].length) return null;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(classPos[cls.key], 3));
+    const mesh = new THREE.Mesh(geo, roadClassMaterial(cls, i));
+    mesh.renderOrder = 2 + i;
+    return mesh;
+  });
   const mStreamBank = makeMergedRoadMesh(streamBankPos, 0x968f82, 0.92, 5, -5);
   const mStreamWater = makeMergedRoadMesh(streamWaterPos, 0x4c7e99, 0.38, 6, -6);
   const mTramSleeper = makeMergedRoadMesh(tramSleeperPos, 0x73695c, 0.90, 5, -5);
@@ -1376,7 +1383,7 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
   roadSubGroup.name = 'roadSubGroup';
   const streamSubGroup = new THREE.Group();
   streamSubGroup.name = 'streamSubGroup';
-  for (const m of [mEdge, mFootway, mAlley, mArterial, mCenter, mTramSleeper, mTramRail]) {
+  for (const m of [...roadMeshes, mTramSleeper, mTramRail]) {
     if (m) roadSubGroup.add(m);
   }
   for (const m of [mStreamBank, mStreamWater]) {
@@ -1426,36 +1433,24 @@ function rebuildRoads() {
   for (const k of Object.keys(mapRoadLabelGroups)) delete mapRoadLabelGroups[k];
 
   const registerLayer = (key, roadsArr, labelsArr, opts = {}) => {
-    const built = buildRoadLayerGroup(roadsArr || [], labelsArr || [], opts);
-    mapRoadGroups[key] = built.rGroup;
-    mapRoadLabelGroups[key] = built.lGroup;
-    scene.add(built.rGroup);
-    scene.add(built.lGroup);
-    return built;
+    roadLayerSpecs[key] = { roads: roadsArr || [], labels: labelsArr || [], opts };
   };
 
-  const modernBuilt = registerLayer('modern', vectorsData?.roads, vectorsData?.roadLabels, {});
-  roadsGroup = modernBuilt.rGroup;
-  roadLabelsGroup = modernBuilt.lGroup;
+  registerLayer('modern', vectorsData?.roads, vectorsData?.roadLabels, {});
 
-  const map1968Built = registerLayer('map1968', vectorsData?.roads1968, vectorsData?.roadLabels1968, {
-    noYellowCenterline: true,
+  registerLayer('map1968', vectorsData?.roads1968, vectorsData?.roadLabels1968, {
     streams: vectorsData?.streams1968 || [],
     trams: vectorsData?.tram1968 || [],
   });
-  roads1968Group = map1968Built.rGroup;
-  roadLabels1968Group = map1968Built.lGroup;
 
   if (vectorsData?.roads1951?.length) {
     registerLayer('map1951', vectorsData.roads1951, vectorsData.roadLabels1951, {
-      noYellowCenterline: true,
       streams: vectorsData.streams1951 || [],
       trams: vectorsData.trams1951 || [],
     });
   }
   if (vectorsData?.roads1970?.length) {
     registerLayer('map1970', vectorsData.roads1970, vectorsData.roadLabels1970, {
-      noYellowCenterline: true,
       streams: vectorsData.streams1970 || [],
       trams: vectorsData.trams1970 || [],
     });
@@ -1472,6 +1467,18 @@ function rebuildRoads() {
       trams: vectorsData.tramsOrtho1989 || [],
     });
   }
+  if (vectorsData?.roadsOrtho1996?.length) {
+    registerLayer('ortho1996', vectorsData.roadsOrtho1996, vectorsData.roadLabelsOrtho1996, {
+      streams: vectorsData.streamsOrtho1996 || [],
+      trams: vectorsData.tramsOrtho1996 || [],
+    });
+  }
+  if (vectorsData?.roads1908cg?.length) {
+    registerLayer('map1908cg', vectorsData.roads1908cg, vectorsData.roadLabels1908cg, {
+      streams: vectorsData.streams1908cg || [],
+      trams: vectorsData.trams1908cg || [],
+    });
+  }
   if (vectorsData?.roadsOrtho2020?.length) {
     registerLayer('ortho2020', vectorsData.roadsOrtho2020, vectorsData.roadLabelsOrtho2020, {
       streams: vectorsData.streamsOrtho2020 || [],
@@ -1480,50 +1487,54 @@ function rebuildRoads() {
   }
   if (vectorsData?.roads1946?.length) {
     registerLayer('map1946', vectorsData.roads1946, vectorsData.roadLabels1946, {
-      noYellowCenterline: true,
       streams: vectorsData.streams1946 || [],
       trams: vectorsData.trams1946 || [],
     });
   }
   if (vectorsData?.roads1922?.length) {
     registerLayer('map1922', vectorsData.roads1922, vectorsData.roadLabels1922, {
-      noYellowCenterline: true,
       streams: vectorsData.streams1922 || [],
       trams: vectorsData.trams1922 || [],
     });
   }
   if (vectorsData?.roads1936?.length) {
     registerLayer('map1936', vectorsData.roads1936, vectorsData.roadLabels1936, {
-      noYellowCenterline: true,
       streams: vectorsData.streams1936 || [],
       trams: vectorsData.trams1936 || [],
     });
   }
   if (vectorsData?.roads1913?.length) {
     registerLayer('map1913', vectorsData.roads1913, vectorsData.roadLabels1913, {
-      noYellowCenterline: true,
       streams: vectorsData.streams1913 || [],
       trams: vectorsData.trams1913 || [],
     });
   }
 
   for (const n of [0, 1, 2, 3]) {
-    const built = registerLayer(
+    registerLayer(
       `era${n}`,
       vectorsData?.[`roadsEra${n}`],
       vectorsData?.[`roadLabelsEra${n}`],
       {
-        noYellowCenterline: true,
         yLift: n === 0 ? 0.22 : 0.0,
         streams: vectorsData?.[`streamsEra${n}`] || [],
         trams: vectorsData?.[`tramsEra${n}`] || [],
       }
     );
-    earlyRoadGroups[n] = built.rGroup;
-    earlyRoadLabelGroups[n] = built.lGroup;
   }
 
   syncRoadsVisibility();
+}
+
+function ensureRoadLayer(key) {
+  const spec = roadLayerSpecs[key];
+  if (!spec || mapRoadGroups[key]) return;
+  const built = buildRoadLayerGroup(spec.roads, spec.labels, spec.opts);
+  mapRoadGroups[key] = built.rGroup;
+  mapRoadLabelGroups[key] = built.lGroup;
+  scene.add(built.rGroup);
+  scene.add(built.lGroup);
+  syncRoadOpacity();
 }
 
 function syncRoadsVisibility() {
@@ -1535,13 +1546,15 @@ function syncRoadsVisibility() {
   if (era6LobbyPodiumGroup) era6LobbyPodiumGroup.visible = showModernGrounds && !inEra7Deck;
 
   const activeKey = activeRoadLayerKey();
+  ensureRoadLayer(activeKey);
   const hasPreset = Boolean(state.activePresetId);
   const canShowPins = state.showLabels && !state.photoOverlayActive && !hasPreset && !state.pnpActive;
 
   const madOverlayActive = isMadeungsanOverlayActive() && !(state.photoOverlayActive && state.photoViewMode === 'first_person');
   for (const [key, rGroup] of Object.entries(mapRoadGroups)) {
     const isActiveLayer = key === activeKey;
-    const isVis = state.showRoads && isActiveLayer;
+    // 길의 색은 지도를 읽는 표시여서, 찍은 자리에서 사진과 겹쳐 볼 때는 땅에 칠하지 않는다
+    const isVis = state.showRoads && isActiveLayer && !(state.photoOverlayActive && state.photoViewMode === 'first_person');
     if (rGroup) {
       rGroup.visible = isVis;
       const stSub = rGroup.userData?.streamSubGroup;
@@ -1562,6 +1575,7 @@ function syncRoadsVisibility() {
     }
   }
 
+  document.getElementById('road-legend')?.classList.toggle('hidden', !state.showRoads);
   const roadMetaEl = document.getElementById('map-road-meta');
   if (roadMetaEl) {
     const label = ROAD_SOURCE_LABEL_BY_MAP[state.mapLayer] || '';
@@ -3007,7 +3021,7 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   if (b.demolishedText) yearParts.push(`철거 ${escapeHtml(b.demolishedText)}`);
   const gradeHtml = `<div class="insp-grade"><span class="grade-badge grade-${escapeHtml(b.dataGrade || 'none')}">${escapeHtml(b.dataGrade || '등급 없음')}</span> <strong>자료 등급:</strong> ${escapeHtml(gradeText)}`
     + (yearParts.length
-      ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')} — ${escapeHtml(b.yearVerifiedBy || '')})</span><br/><strong>나오는 시대:</strong> ${escapeHtml(b.erasFrom === '연도' ? '연도에서 계산' : (b.erasFrom || '지도와 사진으로 정함'))}`
+      ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')})</span><br/><strong>나오는 시대:</strong> ${escapeHtml(b.erasFrom === '연도' ? '연도에서 계산' : (b.erasFrom || '지도와 사진으로 정함'))}`
       : '<br/><strong>연도:</strong> 준공·철거 연도를 확인하지 못했다')
     + '</div>';
   // 1913 지적원도 추정 민가(h1913_)는 OSM 윤곽으로 만든 건물이 아니므로 이 안내를 붙이지 않는다
@@ -3050,9 +3064,8 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
     ${glbFailHtml}
     ${clockVisActionHtml}
     <div class="insp-eras">${eraLines}</div>
-    ${explorer ? explorer.relatedHtml(b.id) : ''}
     ${demolishQuoteHtml ? `<details class="more"><summary>구병동 철거 경위</summary>${demolishQuoteHtml}</details>` : ''}
-    <details class="more"><summary>연도와 모양의 근거</summary>
+    <details class="more" open><summary>연도와 모양의 근거</summary>
       ${gradeHtml}
       ${ctxHint}
       <div class="insp-src">${modelSrcHtml}출처: ${escapeHtml(readableSource(b.source || 'OSM / 실측 아카이브'))}</div>
@@ -3067,7 +3080,7 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
         <div>건축 면적: ${b.area}㎡</div>
       </div>
     </details>
-  `;
+    ${explorer ? explorer.relatedHtml(b.id) : ''}`;
   if (b.id === 'daehan_main' && isClockVisibilityContext()) {
     document.getElementById('btn-insp-clock-vis')?.addEventListener('click', () => {
       setClockVisibilityVisible(!state.showClockVisibility);
@@ -3209,7 +3222,8 @@ function renderMadeungsanLegendCard() {
     btn.title = `${cat.nameKo}(${paren}): ${cat.note}`;
     const isOff = state.madeungsanHiddenCats.has(cat.key);
     btn.classList.toggle('off', isOff);
-    btn.innerHTML = `<span class="madeungsan-swatch kind-${cat.kind}" style="background:${cat.color};border-color:${cat.stroke}"></span><span class="madeungsan-chip-text"><strong>${escapeHtml(cat.nameKo)}</strong><span class="madeungsan-chip-hanja">(${escapeHtml(paren)})</span></span>`;
+    const swatch = cat.key === 'road' ? [ROAD_SWATCH_BG, 'transparent'] : [cat.color, cat.stroke];
+    btn.innerHTML = `<span class="madeungsan-swatch kind-${cat.kind}" style="background:${swatch[0]};border-color:${swatch[1]}"></span><span class="madeungsan-chip-text"><strong>${escapeHtml(cat.nameKo)}</strong><span class="madeungsan-chip-hanja">(${escapeHtml(paren)})</span></span>`;
     btn.addEventListener('click', () => {
       if (state.madeungsanHiddenCats.has(cat.key)) state.madeungsanHiddenCats.delete(cat.key);
       else state.madeungsanHiddenCats.add(cat.key);
@@ -4127,12 +4141,12 @@ function selectExcavationZone(zid, fly = false, keepPhoto = false) {
         ${renderReportFileRows(z.pdfFiles)}
       </dl>
       <div class="exc-insp-findings">${escapeHtml(z.findings)}</div>
-      ${explorer ? explorer.zoneRelatedHtml(z.id) : ''}
       <div class="exc-insp-actions">
         <button type="button" class="chip-btn exc-mini-btn" id="btn-exc-plan-focus">구역 수직 평면</button>
         <button type="button" class="chip-btn exc-mini-btn" id="btn-exc-cmp-era1">1기(1908) 대조</button>
         <button type="button" class="chip-btn exc-mini-btn" id="btn-exc-cmp-era7">7기(현재) 대조</button>
       </div>
+      ${explorer ? explorer.zoneRelatedHtml(z.id) : ''}
     `;
     document.getElementById('btn-exc-plan-focus')?.addEventListener('click', () => {
       const b = item.bounds;
@@ -5063,6 +5077,7 @@ function clearPhotoOverlay(silent = false, restorePrev = true) {
   document.getElementById('btn-clear-photo').classList.add('hidden');
   document.getElementById('preset-caption').classList.add('hidden');
   document.getElementById('preset-content')?.classList.add('hidden');
+  document.getElementById('preset-related')?.classList.add('hidden');
   state.photoPickOpen = false;
   syncPhotoPicker();
   if (restorePrev && prevEra !== null) {
@@ -5182,6 +5197,10 @@ function activatePhotoPreset(id, compareMode = 'era') {
   if (presetContent && explorer) {
     presetContent.innerHTML = explorer.presetContentHtml(p);
     presetContent.classList.remove('hidden');
+    // 이어진 자료는 겹쳐 보는 방법과 촬영 위치의 근거 뒤에 놓는다
+    const related = document.getElementById('preset-related');
+    related.replaceChildren(...presetContent.querySelectorAll('.rel-part'));
+    related.classList.remove('hidden');
   }
   if (resetExagNotice) {
     toast('프리셋은 지형 기복 1.0× 기준이므로 기복 배율을 1.0×로 되돌렸습니다.');
@@ -6357,7 +6376,13 @@ function wireUI(mats) {
   document.getElementById('rng-contour').addEventListener('input', (e) => {
     state.contourAlpha = parseFloat(e.target.value);
     document.getElementById('val-contour').textContent = `${Math.round(state.contourAlpha * 100)}%`;
-    contourMesh.material.opacity = contourOpacityForEra();
+    contourMesh.material.opacity = state.contourAlpha;
+  });
+
+  document.getElementById('rng-road').addEventListener('input', (e) => {
+    state.roadAlpha = parseFloat(e.target.value);
+    document.getElementById('val-road').textContent = `${Math.round(state.roadAlpha * 100)}%`;
+    syncRoadOpacity();
   });
 
   document.getElementById('chk-labels').addEventListener('change', (e) => {
@@ -7007,7 +7032,7 @@ async function init() {
   camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 2.0, 16000);
   camera.position.set(-195, 190, 235);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
+  renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, stencil: true });
   renderer.localClippingEnabled = true;
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -7304,7 +7329,7 @@ async function init() {
     setExcavationVisible, setExcavationFilter, setLeftIndexTab, selectExcavationZone, flyToExcavationOverview,
     syncMadeungsanOverlayVisibility, setClockVisibilityVisible, flyToClockVisibilityOverview, syncClockVisibility,
     setMainInteriorVisible, setMedSchoolInteriorVisible, setMainInteriorMode, selectMainInteriorRoom, flyToMainInteriorView, syncMainInterior,
-    earlyRoadGroups, earlyRoadLabelGroups, mapRoadGroups, mapRoadLabelGroups,
+    mapRoadGroups, mapRoadLabelGroups,
     landmarks3dData, archiveVersionData, openPnpCalibrator, closePnpCalibrator, clearExternalPnpPhoto, runInteractivePnpSolve, bindPendingUVTo3DPoint,
     getPnpImageRect, setPnpZoom, savePnpResultToBrowser, deleteUserPreset, loadUserPresets, reopenPnpForEditing,
     get buildingsSys() { return buildingsSys; },
@@ -7319,10 +7344,6 @@ async function init() {
     get treesGroup() { return treesGroup; },
     get frustumsGroup() { return frustumsGroup; },
     get highlightBox() { return highlightBox; },
-    get roadsGroup() { return roadsGroup; },
-    get roadLabelsGroup() { return roadLabelsGroup; },
-    get roads1968Group() { return roads1968Group; },
-    get roadLabels1968Group() { return roadLabels1968Group; },
     get daehanPlazaGroup() { return daehanPlazaGroup; },
     get daehanPlazaNowGroup() { return daehanPlazaNowGroup; },
     get activeBeaconGroup() { return activeBeaconGroup; },

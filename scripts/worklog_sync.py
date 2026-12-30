@@ -11,6 +11,7 @@
   - 바뀐 것이 없으면 커밋하지 않는다. main 폴더의 다른 변경은 건드리지 않는다.
 누가 부르는가: 클로드 훅 ~/.claude/hooks/worklog-autocommit.js(일지를 고친 직후), git 훅 post-commit·post-merge·post-checkout(에이전트 종류와 관계없음).
 못 하는 것: 일지에 적지 않은 일은 모이지 않는다. 클로드가 아닌 에이전트가 일지만 고치고 커밋하지 않으면 다음 커밋이나 다음 클로드 기록 때 모인다.
+합칠 때: 작업 브랜치를 main 에 합치면 그 작업 폴더의 out/ 과 sources/external_staging/ 을 드라이브에 저장한다(scripts/work_records.py auto, 2026-12-30).
 공개본: scripts/publish_github.py 가 `작업일지/` 를 뺀다.
 
 쓰는 법:
@@ -227,6 +228,21 @@ def main():
             print(f"[원본] 드라이브에 올리지 않고 작업 폴더에만 있는 원본 {len(left)}개: {', '.join(left[:3])} … python3 scripts/drive_originals.py add 로 올립니다")
     except Exception as e:
         print(f"[원본] 작업 폴더의 원본을 견주지 못함: {e}")
+    # 작업 브랜치를 main 에 합친 직후에만: 그 작업 폴더의 확인 그림·검수 기록을 드라이브에 저장한다. 지우지는 않는다(같은 기준 5절).
+    # 공통 파일을 커밋해 main 에 올라갈 때는 shared_files.py 가 같은 일을 한다
+    try:
+        import work_records
+        if git(d, "symbolic-ref", "-q", "HEAD", check=False).strip() == REF:
+            act = os.environ.get("GIT_REFLOG_ACTION", "").split()
+            names = act[1:] if act[:1] == ["merge"] else []
+            tips = git(d, "log", "-1", "--format=%P", check=False).split()[1:]   # 부딪친 곳을 고치고 커밋으로 끝낸 합치기
+            for w, b in worktrees(d)[1:]:
+                if b and (b.replace("refs/heads/", "") in names or git(d, "rev-parse", b, check=False).strip() in tips):
+                    print(work_records.start(w, "HEAD", "작업 브랜치를 main 에 합침"))
+        if bad := work_records.failed(d):
+            print(f"[작업기록] 드라이브에 저절로 저장하지 못한 기록이 있습니다: {bad}")
+    except (Exception, SystemExit) as e:
+        print(f"[작업기록] 드라이브에 저장하지 못함: {e}")
 
 
 if __name__ == "__main__":

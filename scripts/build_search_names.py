@@ -224,7 +224,7 @@ def main():
                 images.setdefault(cid, []).append({"k": g["k"], "p": who})
             elif who:
                 slot["p"] += [w for w in who if w[0] not in {x[0] for x in slot["p"]}]
-    # r 은 분류표의 사건과, 일 표에서 그 자료의 일을 한 사람·그 일이 드는 사건. t 는 제목·요약에 나온 사건·기관·장소·용어.
+    # r 은 분류표의 사건과, 일 표에서 그 자료의 일을 한 사람·그 일이 드는 사건, 사진에 찍힌 사람. t 는 제목·요약에 나온 사건·기관·장소·용어.
     # 글에 이름만 있는 사람과 원문·출처에만 나온 이름은 잇지 않는다. t 는 다루는 자료가 적은 이름부터 적고, 자료 1건에만 나오는 이름은 뺀다
     with open(os.path.join(names.ROOT, "viewer/data/contents.json"), encoding="utf-8") as f:
         items = json.load(f)["items"]
@@ -248,6 +248,7 @@ def main():
         for e in store["items"].get(c, {}).get("events") or []:
             ent = store["events"].get(e["event"], {}).get("entry")
             have += [i for i in ([ent] if ent else []) + [p["id"] for p in e.get("people") or [] if p.get("id")] if i in ids and i not in have]
+        have += [i for i in dict.fromkeys(w[0] for slot in images.get(c, []) for w in slot["p"]) if i in ids and i not in have]  # 그 자료의 사진에 찍힌 사람
         m[:] = []
         t[:] = [i for i in t if i not in cut[c]]  # 글자가 같은 다른 이름이어서 사람이 읽고 뺀 것
         m[:] = [i for i in m if i not in cut[c]]

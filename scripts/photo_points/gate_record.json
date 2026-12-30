@@ -188,6 +188,29 @@
     "주점 세로 0.908"
    ]
   },
+  "preset_1911_midwives_nurses": {
+   "checkedAt": "2026-12-29 17:12",
+   "fails": [],
+   "key": "8211f4d53e088564",
+   "pass": true,
+   "rmsPctW": 0.24,
+   "rmsPx": 2.39,
+   "seen": {
+    "buildings": {
+     "yonghuijeon_annex_n1": "맞음",
+     "yonghuijeon_annex_n2": "안 보임",
+     "yonghuijeon_jungsammun": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/align_yhj_20261229/qa2_1911/qa_outline_yhj2.png",
+    "key": "8211f4d53e088564",
+    "note": "어재실 앞기둥과 기단 윗선, 재실 정문 북쪽 행각의 지붕·처마·벽 밑선이 사진과 겹침. 어재실 난간 아래는 생도들에 가림. 복도각은 사람에 가려 돌기둥 일부만 보임",
+    "premise": "맞음 | 시선보다 땅이 -1.61m(정문 북쪽 날개 처마 끝) · 맨 오른쪽에 선 사람 10.9m 앞, 키 1.77m · 맨 왼쪽 생도 9.1m 앞, 키 1.66m · 초점 226mm",
+    "result": "맞음",
+    "sha256": "81cc8ff0b1b63d3dd8b947f896bc3a42d46ec6e4996da8db8ed26a2752cf6af4"
+   },
+   "warns": []
+  },
   "preset_1912_ggh_south": {
    "checkedAt": "2026-12-26 10:11",
    "fails": [
@@ -583,12 +606,12 @@
    ]
   },
   "preset_1925_nmk_gp7352": {
-   "checkedAt": "2026-12-27 08:09",
+   "checkedAt": "2026-12-30 21:34",
    "fails": [],
-   "key": "75a2b6f884b38412",
+   "key": "243fe8055ce4ea68",
    "pass": true,
-   "rmsPctW": 0.26,
-   "rmsPx": 7.93,
+   "rmsPctW": 0.25,
+   "rmsPx": 7.45,
    "seen": {
     "buildings": {
      "annex_east": "맞음",
@@ -607,21 +630,22 @@
      "ward_w3": "안 보임",
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7352.png",
-    "key": "75a2b6f884b38412",
-    "note": "2026-12-27 08:55 정전 일곽·수복청 일곽을 새 모델로 바꾼 뒤에도 정전·행각·외삼문·궁장·시계탑이 겹침",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7352.png",
+    "key": "243fe8055ce4ea68",
+    "note": "2026-12-30 정전을 팔작지붕으로 고친 뒤 용마루·처마가 겹치고, 궁장 윗선·외삼문·행각·시계탑도 겹침",
+    "premise": "맞음 | 시선보다 땅이 -4.14m(행각 용마루 남끝) · 초점 184mm [알림: 땅에 닿은 점도 사람도 없어 땅과 높이를 가르지 못함]",
     "result": "맞음",
-    "sha256": "72d796fe9f1272c7a81d486b8b0fa5ae39b5d4014aca37d933ec045c0ac8cdb2"
+    "sha256": "1c933b48032aadf7fdd4011c3bbe168573a682cca18dbafd5e9feb240c064f2f"
    },
    "warns": []
   },
   "preset_1925_nmk_gp7353": {
-   "checkedAt": "2026-12-27 08:09",
+   "checkedAt": "2026-12-30 21:34",
    "fails": [],
-   "key": "ed69563f0cf4373e",
+   "key": "fe52ee349a295677",
    "pass": true,
-   "rmsPctW": 0.63,
-   "rmsPx": 19.04,
+   "rmsPctW": 0.61,
+   "rmsPx": 18.37,
    "seen": {
     "buildings": {
      "corridor_w": "안 보임",
@@ -635,35 +659,38 @@
      "ward_w3": "안 보임",
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7353.png",
-    "key": "ed69563f0cf4373e",
-    "note": "2026-12-27 08:55 정전 일곽을 새 모델로 바꾼 뒤에도 정전·행각·외삼문·궁장이 겹침",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7353.png",
+    "key": "fe52ee349a295677",
+    "note": "2026-12-30 정전을 팔작지붕으로 고친 뒤 용마루·합각·추녀 끝이 겹치고, 외삼문·행각·궁장도 겹침",
+    "premise": "맞음 | 시선보다 땅이 -4.15m(행각 용마루 남끝) · 초점 354mm [알림: 땅에 닿은 점도 사람도 없어 땅과 높이를 가르지 못함 · 초점 354mm가 그때 렌즈의 범위 125～331mm 밖]",
     "result": "맞음",
-    "sha256": "906d5b97a0bd23b99eba7148535d6af6ca7d83e1b772945aeba413a234ad935c"
+    "sha256": "3719f47611b1b1f594eed02baedf6eb755167b7d0c66f22a4585fc9e3242b6d0"
    },
    "warns": []
   },
   "preset_1925_nmk_gp7354": {
-   "checkedAt": "2026-12-27 08:24",
+   "checkedAt": "2026-12-30 21:34",
    "fails": [
+    "뺀 점 어긋남 최대 103px(3.43%, 궁장 꺾인 모서리)",
     "주점 가로 0.600",
-    "발판 +0.00m 위 사진기 +2.67m (설명되지 않음)"
+    "발판 +0.00m 위 사진기 +2.42m (설명되지 않음)"
    ],
-   "key": "e9d371d074141c3f",
+   "key": "8fb99fa36c9c0019",
    "pass": false,
    "rmsPctW": 0.44,
-   "rmsPx": 13.13,
+   "rmsPx": 13.15,
    "seen": {
     "buildings": {
      "hamchunmun": "안 보임",
      "iso_1908": "안 보임",
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7354.png",
-    "key": "e9d371d074141c3f",
-    "note": "2026-12-27 08:55 정전 일곽·수복청 일곽을 새 모델로 바꾼 뒤에도 궁장·외삼문·정전 지붕이 겹침. 외삼문 앞의 벽돌 건물은 사진에 없음",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7354.png",
+    "key": "8fb99fa36c9c0019",
+    "note": "2026-12-30 담 너머 정전 지붕의 오른쪽 끝·외삼문·궁장이 겹침. 외삼문 앞의 벽돌 건물은 사진에 없음",
+    "premise": "맞음 | 시선보다 땅이 -2.50m(외삼문 서처마 북끝) · 초점 186mm [알림: 땅에 닿은 점도 사람도 없어 땅과 높이를 가르지 못함]",
     "result": "맞음",
-    "sha256": "938ef23f5961281ca20ff979c1badfd411c407cdfe0073870bff4ff9b0699dbd"
+    "sha256": "4e3c2b926a5a1e017b384124f1ed35c9d0619d6dc8f39e9c70f79a789a53b46a"
    },
    "warns": []
   },
@@ -805,11 +832,12 @@
     "buildings": {
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_gate_20261227/qa2/qa_outline_gp7362.png",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7362.png",
     "key": "d3249a6d94499f0b",
-    "note": "2026-12-27 09:08 일각문을 옮긴 새 모델로 월대 변·어재실 지붕·일각문의 지붕과 문틀·양옆 담 끝이 겹침. 사진 왼쪽의 담(문에서 서쪽으로 약 13m부터)은 모델이 사진보다 0.4～1.0m 높고, 어재실 서쪽 처마는 모델이 약 0.5m 짧음",
+    "note": "2026-12-30 월대 변·어재실 지붕·일각문·양옆 담 윗선이 겹침. 왼쪽 담 너머 지붕은 1916년 지도의 수라간 자리이고, 사진의 지붕이 3D보다 조금 낮음",
+    "premise": "맞음 | 시선보다 땅이 -2.06m(월대 북동 모서리) · 초점 158mm",
     "result": "맞음",
-    "sha256": "e20c0647803c2fcaf54114c7599938fce5e5db50366721da92e60e959b4e43f2"
+    "sha256": "d7b27a74a6ff4c014264a0304291f82d8b3e8bc07ef4e97c59646d21ee8ad5d9"
    },
    "warns": []
   },
@@ -825,11 +853,12 @@
      "hamchunmun": "안 보임",
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7363.png",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7363.png",
     "key": "656e6419abc25e0f",
-    "note": "2026-12-27 08:55 새 모델의 북쪽 담 윗선과 북동 모서리, 신문 북쪽 행각의 지붕·기둥·유리창이 사진과 겹침",
+    "note": "2026-12-30 북쪽 담 윗선과 북동 모서리, 신문 북쪽 행각의 지붕·기둥·유리창이 겹침",
+    "premise": "맞음 | 시선보다 땅이 -0.26m(yhj_eodo_N_curb1_cad) · 초점 179mm",
     "result": "맞음",
-    "sha256": "ae39ed99b1ff6ca64307ea9f77d03ea339cf5897742d562908ce13ce2def2dfb"
+    "sha256": "d87ce394f8e95b6c46ff299a7ae91a000b310f7569ab67bca07d4580736d9fce"
    },
    "warns": []
   },
@@ -846,11 +875,12 @@
      "kth_main_wing_s": "안 보임",
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7364.png",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7364.png",
     "key": "0b5c33efaf6622a2",
-    "note": "2026-12-27 08:55 신문과 남쪽 행각의 지붕·기둥은 겹침. 남쪽 담은 3D의 땅이 높아 땅 위로 올린 것이어서 사진보다 높음",
+    "note": "2026-12-30 신문과 남쪽 행각의 지붕·기둥이 겹치고, 낮춘 남쪽 담의 윗선과 층이 겹침",
+    "premise": "맞음 | 시선보다 땅이 -0.42m(yhj_sinmun_SW_base_cad) · 초점 179mm",
     "result": "맞음",
-    "sha256": "88ab3ab566b668f2449b00dbd9e66b32f05e0839fd60f89201c6d94a11351309"
+    "sha256": "f2aa222baa9c6ce739b5387e6ce2cf8547875a9c710f03076d157b3a24fbc084"
    },
    "warns": []
   },
@@ -866,11 +896,12 @@
      "hamchunmun": "안 보임",
      "yonghuijeon_main": "맞음"
     },
-    "image": "out/yhj_in_20261227/qa3/qa_outline_gp7366.png",
+    "image": "out/yhj_main_commit_20261230/qa/qa_outline_gp7366.png",
     "key": "4ff76845884fd5c9",
-    "note": "2026-12-27 08:55 신문과 북쪽 행각의 지붕·유리창은 겹침. 왼쪽 남쪽 담은 땅 위로 올린 것이어서 사진보다 높음",
+    "note": "2026-12-30 신문과 북쪽 행각의 지붕·유리창이 겹침. 왼쪽 수복청 담은 사진의 풀에 가려 끝만 보임",
+    "premise": "맞음 | 시선보다 땅이 -0.19m(sinmun_M_X1_sill) · 초점 183mm",
     "result": "맞음",
-    "sha256": "a3ebe7fabeb4d55ef9f7f678c7eff152091041711675b7950818aaa58a5c1bb6"
+    "sha256": "3158e6382297480f65960494d8fbec470596afe93fd09cbb9de4a9c62dc6120d"
    },
    "warns": []
   },
@@ -929,6 +960,31 @@
     "note": "2026-12-27 08:55 지붕 끝 6곳으로 다시 풂. 신문 북쪽 행각의 용마루 끝, 어재실 지붕, 예재실 용마루 끝이 겹침. 어재실 처마는 모델이 사진보다 양옆으로 짧고 예재실 용마루는 조금 높음",
     "result": "맞음",
     "sha256": "d2bdd8981628073ab016bcae87335cfbc420322eb3ae3c34ab65bcf27a88492f"
+   },
+   "warns": []
+  },
+  "preset_1925_nmk_gp7373": {
+   "checkedAt": "2026-12-29 17:12",
+   "fails": [
+    "주점 가로 0.400"
+   ],
+   "key": "1c7f775d033f3890",
+   "pass": false,
+   "rmsPctW": 0.6,
+   "rmsPx": 18.14,
+   "seen": {
+    "buildings": {
+     "yonghuijeon_annex_n1": "맞음",
+     "yonghuijeon_annex_n2": "안 보임",
+     "yonghuijeon_jungsammun": "맞음",
+     "yonghuijeon_main": "안 보임"
+    },
+    "image": "out/align_yhj_20261229/qa2_7373/qa_outline_yhj2.png",
+    "key": "1c7f775d033f3890",
+    "note": "어재실 앞기둥·기단 윗선·용마루와 내림마루, 길 끝 재실 정문의 지붕과 기둥이 사진과 겹침. 어재실 추녀 끝은 약 0.5m, 동쪽 끝 기둥은 약 0.2m 어긋남. 복도각은 향나무에 가려 견주지 못함",
+    "premise": "맞음 | 시선보다 땅이 -0.54m(정문 남쪽 기둥 밑) · 초점 182mm",
+    "result": "맞음",
+    "sha256": "0e64411e07ec4031071fae5019a760957ec71d77bf4bb5f23449ad1a016ddbff"
    },
    "warns": []
   },

@@ -144,12 +144,12 @@
       "upscaleRatio": 1.0066,
       "resolutionTier": "T2",
       "outputTier": "High",
-      "outerBackdrop": "1907_keijo_10k_affine_outer",
+      "outerBackdrop": "1903_keijo_10k_polynomial2_outer",
       "embeddedContours": 0,
       "canvasCoveragePct": 8.48,
       "coreCoveragePct": 34.78,
-      "fileBytes": 3248567,
-      "sha256": "b227bf870d59fa1d55675a42aeb0c2a8b85e33108e2838c91ac1fe9dc483f238"
+      "fileBytes": 4070969,
+      "sha256": "07464c9a57d2f17d51baa26de11d1501d55fa2b88d9a583cc257107088ea59c0"
     },
     "1908_blueprint": {
       "layerKey": "1908_blueprint",

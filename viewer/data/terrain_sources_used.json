@@ -1,12 +1,12 @@
 {
   "generator": "scripts/build_terrain_periods.py",
-  "build_provenance_sha256": "48b006c2ff08d0ee4b3065befeea674614bcb283a73bbbc98e0c775fac87ece7",
+  "build_provenance_sha256": "ce2e7aa103bfa1b029056dc6bfa75d790b61dcfe3b061fc4b1caf33af8f14708",
   "period_cells_sha256": {
-    "1908～1910": "d754bc0bbdd23ecaf075d34cfa43532e8d09662863635335c9b8eaabc54a28cd",
-    "1911～1923": "a257fd4939db2a9cd856f3a1f72a6ac428008ebe513b5a46c50be1c0d7084836",
-    "1924～1925": "10d460f3f3598e04798a47a03523f91f1788b81ed0627741635c7af387213be9",
-    "1926～1934": "72e371f894dc03ac16997ac921bde1dab110bd5c8d13bfa53fc3d21f245c4e9b",
-    "1935～1945": "ab30131fd6aa42201030e51dd2b4f53b59a5ce159a7346d9d0be21780899e1f5",
+    "1908～1910": "54ee8d304b84cc005f9d036122780ef2140267f1806cf60023f023ba28232b18",
+    "1911～1923": "e41daa2b351a08897055aac1a012ae96e3c147227f9647d94c5906f11885b0bf",
+    "1924～1925": "a3137214f28d17dfb238b8555a88ceeab11354804abf8a0547a004191873ebe2",
+    "1926～1934": "282487a0312dce11752206fc8002a2248b746ccebd9f61bee9ec24ddbd6e900e",
+    "1935～1945": "2204a3c049173805ef4f0496341fe06b252604824e5f71d36e73e5de4877895d",
     "1946～1967": "88936f50f55cfd7b36c953186c9ecfb7f206291ae48daed03fbcf7628485a7d0",
     "1968～1977": "5d4c607629a1294e6d9af77188ac3ccad104cf67d42ffcb3af2e52d494914628",
     "1978～2001": "3eb9e342bdfddc109b9fb99121f824c89095ce8201465bcc9dedf4826f8cef63"
@@ -245,10 +245,10 @@
       }
     }
   },
-  "total_executed_records": 307,
-  "total_height_records": 220,
-  "total_verification_records": 87,
-  "total_unused_records": 63,
+  "total_executed_records": 321,
+  "total_height_records": 230,
+  "total_verification_records": 91,
+  "total_unused_records": 59,
   "zone_cell_counts": {
     "본관 터": 156,
     "북쪽 병동 터": 532,
@@ -730,6 +730,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1908～1910",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.3787,
+      "max_abs_delta_m": 5.4271,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "7e9cd5dcb3e5a9b3dc266463d582a0095ccd59401324f1d63145a73b2ac44c86",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1908～1910",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 3.4003,
+      "max_abs_delta_m": 6.2176,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "34979fd648ce0a7b0ee5b31214888f798f3f62476d48d3163faf6b234dcd4910",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1908～1910",
       "zone": "남서쪽 외래본관 터",
@@ -761,14 +803,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 70,
-      "cells_affected_height": 70,
-      "mean_abs_delta_m": 0.6725,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 56,
+      "cells_affected_height": 56,
+      "mean_abs_delta_m": 0.458,
+      "max_abs_delta_m": 1.6745,
       "zone_cells": {
-        "북쪽 언덕": 70
+        "북쪽 언덕": 56
       },
-      "step_delta_sha256": "f4e98dc3f69e5a7a92f3892fb421930acd05205d45e72b6426aa6e1b4702c5df",
+      "step_delta_sha256": "020ca9df6e99db81ddbca32b37be8c4e598d31595ddb617ced4a887e852bed00",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음"
     },
     {
@@ -784,12 +826,12 @@
       "revert_to_now": false,
       "cells_affected": 83,
       "cells_affected_height": 83,
-      "mean_abs_delta_m": 0.2975,
-      "max_abs_delta_m": 2.6779,
+      "mean_abs_delta_m": 0.2669,
+      "max_abs_delta_m": 2.4759,
       "zone_cells": {
         "그 밖의 병원 터": 83
       },
-      "step_delta_sha256": "fb0521506f6ab97fa6db3e4a2cdef48c22ab80331075f47b855a2b095990616c",
+      "step_delta_sha256": "9d54df1e8d46c0af304d3c697c7dae346e484e6277bdaa638d76b640e9eb8249",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음"
     },
     {
@@ -801,13 +843,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 2,
+      "cells_affected": 6,
       "cells_affected_height": 0,
-      "verified_cells": 2,
+      "verified_cells": 6,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "본관 터": 2
+        "본관 터": 6
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -839,13 +881,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 15,
+      "cells_affected": 12,
       "cells_affected_height": 0,
-      "verified_cells": 15,
+      "verified_cells": 12,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 15
+        "남서쪽 외래본관 터": 12
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -858,13 +900,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 26,
+      "cells_affected": 21,
       "cells_affected_height": 0,
-      "verified_cells": 26,
+      "verified_cells": 21,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 26
+        "남쪽 앞마당·진입로·둑": 21
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -896,13 +938,13 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 50,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 50,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 32
+        "북쪽 언덕": 50
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -949,17 +991,17 @@
       "period": "1908～1910",
       "zone": "남서쪽 둔덕",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1908_front_saplings(지면 51.37m, AGL +3.26m, 높은 땅), preset_1910_daehan(지면 49.94m, AGL +4.06m, 높은 땅))",
+      "source": "viewer/data/photo_presets.json (preset_1908_front_saplings(지면 51.08m, AGL +8.34m, 설명되지 않음), preset_1910_daehan(지면 49.94m, AGL +4.06m, 높은 땅))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 7,
+      "cells_affected": 8,
       "cells_affected_height": 0,
-      "verified_cells": 7,
+      "verified_cells": 8,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 둔덕": 7
+        "남서쪽 둔덕": 8
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -987,7 +1029,7 @@
       "period": "1908～1910",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1908_main_gate(지면 39.88m, AGL +1.55m, 사람 높이))",
+      "source": "viewer/data/photo_presets.json (preset_1908_main_gate(지면 39.87m, AGL +1.24m, 사람 높이))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -1459,6 +1501,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1911～1923",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.3787,
+      "max_abs_delta_m": 5.4271,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "7e9cd5dcb3e5a9b3dc266463d582a0095ccd59401324f1d63145a73b2ac44c86",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1911～1923",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 3.4003,
+      "max_abs_delta_m": 6.2176,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "34979fd648ce0a7b0ee5b31214888f798f3f62476d48d3163faf6b234dcd4910",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1911～1923",
       "zone": "남서쪽 외래본관 터",
@@ -1490,14 +1574,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 71,
-      "cells_affected_height": 71,
-      "mean_abs_delta_m": 0.6633,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 57,
+      "cells_affected_height": 57,
+      "mean_abs_delta_m": 0.4503,
+      "max_abs_delta_m": 1.6745,
       "zone_cells": {
-        "북쪽 언덕": 71
+        "북쪽 언덕": 57
       },
-      "step_delta_sha256": "88119006214d627f926ce5c6008b915444d55db20cdb1cb016812c587aad6929",
+      "step_delta_sha256": "3b7fa60c7e9cf4ac11b2c358b3f4135e3704fb1a11d84e28b9f06031bbbff10d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -1513,12 +1597,12 @@
       "revert_to_now": false,
       "cells_affected": 383,
       "cells_affected_height": 383,
-      "mean_abs_delta_m": 0.5601,
+      "mean_abs_delta_m": 0.5535,
       "max_abs_delta_m": 3.9052,
       "zone_cells": {
         "그 밖의 병원 터": 383
       },
-      "step_delta_sha256": "defec442c600fe38329f67ab14c100d327e4c34f509424ec7b44f3abf01e2edd",
+      "step_delta_sha256": "67b3d591f7944a055d3ee6a2bfff8b8e40ba10c3025c510c5b40239b6d46dac7",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -1526,7 +1610,7 @@
       "period": "1911～1923",
       "zone": "본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -1545,7 +1629,7 @@
       "period": "1911～1923",
       "zone": "북쪽 병동 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -1564,7 +1648,7 @@
       "period": "1911～1923",
       "zone": "남서쪽 외래본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -1583,7 +1667,7 @@
       "period": "1911～1923",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -1602,7 +1686,7 @@
       "period": "1911～1923",
       "zone": "남서쪽 둔덕",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -1617,40 +1701,40 @@
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
-      "source_id": "photos_forecourt_knoll_raycast_1908_1939_adj",
+      "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1911～1923",
       "zone": "북쪽 언덕",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1908~1939년 지상 사진 프러스텀 광선 지면 교차 대조 — 앞마당·진입로·둑·언덕 형상 연속 확인)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 9,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 9,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 32
+        "북쪽 언덕": 9
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
       "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1911～1923",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 39,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 39,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 32
+        "그 밖의 병원 터": 39
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -1678,17 +1762,36 @@
       "period": "1911～1923",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1911_annual1_wide(지면 43.43m, AGL +1.89m, 사람 높이), preset_1912_ggh_south(지면 45.21m, AGL +16.43m, 설명되지 않음), preset_1913_panorama(지면 47.62m, AGL +37.48m, 설명되지 않음), preset_1916_annual_honkan_3071_vol3(지면 49.99m, AGL +2.83m, 설명되지 않음) 외 2종)",
+      "source": "viewer/data/photo_presets.json (preset_1911_annual1_wide(지면 46.02m, AGL +1.21m, 높은 땅), preset_1912_ggh_south(지면 45.21m, AGL +16.43m, 설명되지 않음), preset_1913_panorama(지면 47.62m, AGL +37.48m, 설명되지 않음), preset_1916_annual_honkan_3071_vol3(지면 49.99m, AGL +2.83m, 설명되지 않음) 외 3종)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 21,
+      "cells_affected": 22,
       "cells_affected_height": 0,
-      "verified_cells": 21,
+      "verified_cells": 22,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 21
+        "남쪽 앞마당·진입로·둑": 22
+      },
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
+    },
+    {
+      "source_id": "cam_verify_1911_1923_북쪽 언덕",
+      "period": "1911～1923",
+      "zone": "북쪽 언덕",
+      "criterion": "촬영 위치",
+      "source": "viewer/data/photo_presets.json (preset_1911_midwives_nurses(지면 45.34m, AGL +1.53m, 사람 높이))",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 3,
+      "cells_affected_height": 0,
+      "verified_cells": 3,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "북쪽 언덕": 3
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -1697,17 +1800,17 @@
       "period": "1911～1923",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1913_annual_honkan_3071_vol2(지면 50.08m, AGL +2.63m, 설명되지 않음), preset_1915_gov_hosp(지면 51.99m, AGL +1.32m, 사람 높이), preset_1920s_hinode(지면 51.12m, AGL +2.35m, 사람 높이), preset_1925_pines_side(지면 50.94m, AGL +3.32m, 높은 땅) 외 2종)",
+      "source": "viewer/data/photo_presets.json (preset_1913_annual_honkan_3071_vol2(지면 50.08m, AGL +2.63m, 설명되지 않음), preset_1915_gov_hosp(지면 51.51m, AGL +0.89m, 사람 높이), preset_1920s_hinode(지면 51.12m, AGL +2.35m, 사람 높이), preset_1925_pines_side(지면 50.94m, AGL +3.32m, 높은 땅) 외 3종)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 12,
+      "cells_affected": 16,
       "cells_affected_height": 0,
-      "verified_cells": 12,
+      "verified_cells": 16,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 12
+        "그 밖의 병원 터": 16
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -2149,6 +2252,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1924～1925",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.3787,
+      "max_abs_delta_m": 5.4271,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "7e9cd5dcb3e5a9b3dc266463d582a0095ccd59401324f1d63145a73b2ac44c86",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1924～1925",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 3.4003,
+      "max_abs_delta_m": 6.2176,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "34979fd648ce0a7b0ee5b31214888f798f3f62476d48d3163faf6b234dcd4910",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1924～1925",
       "zone": "남서쪽 외래본관 터",
@@ -2180,14 +2325,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 71,
-      "cells_affected_height": 71,
-      "mean_abs_delta_m": 0.6633,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 57,
+      "cells_affected_height": 57,
+      "mean_abs_delta_m": 0.4503,
+      "max_abs_delta_m": 1.6745,
       "zone_cells": {
-        "북쪽 언덕": 71
+        "북쪽 언덕": 57
       },
-      "step_delta_sha256": "88119006214d627f926ce5c6008b915444d55db20cdb1cb016812c587aad6929",
+      "step_delta_sha256": "3b7fa60c7e9cf4ac11b2c358b3f4135e3704fb1a11d84e28b9f06031bbbff10d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -2203,68 +2348,68 @@
       "revert_to_now": false,
       "cells_affected": 383,
       "cells_affected_height": 383,
-      "mean_abs_delta_m": 0.5493,
+      "mean_abs_delta_m": 0.5426,
       "max_abs_delta_m": 3.9052,
       "zone_cells": {
         "그 밖의 병원 터": 383
       },
-      "step_delta_sha256": "e627f80e3e2eca9034fed6be2c3fd16b6bedbec27afd7db6c384e7fbe96adc1c",
+      "step_delta_sha256": "b8c20e447da212059a92770b1430234a156403098d376b897a4fc87762b5df15",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
-      "source_id": "photos_forecourt_knoll_raycast_1908_1939_adj",
+      "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1924～1925",
       "zone": "본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1908~1939년 지상 사진 프러스텀 광선 지면 교차 대조 — 앞마당·진입로·둑·언덕 형상 연속 확인)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 42,
+      "cells_affected": 2,
       "cells_affected_height": 0,
-      "verified_cells": 42,
+      "verified_cells": 2,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "본관 터": 42
+        "본관 터": 2
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
-      "source_id": "photos_forecourt_knoll_raycast_1908_1939_adj",
+      "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1924～1925",
       "zone": "북쪽 병동 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1908~1939년 지상 사진 프러스텀 광선 지면 교차 대조 — 앞마당·진입로·둑·언덕 형상 연속 확인)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 21,
+      "cells_affected": 4,
       "cells_affected_height": 0,
-      "verified_cells": 21,
+      "verified_cells": 4,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 병동 터": 21
+        "북쪽 병동 터": 4
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
       "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1924～1925",
       "zone": "남서쪽 외래본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 23,
+      "cells_affected": 27,
       "cells_affected_height": 0,
-      "verified_cells": 23,
+      "verified_cells": 27,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 23
+        "남서쪽 외래본관 터": 27
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -2273,17 +2418,17 @@
       "period": "1924～1925",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 33,
+      "cells_affected": 21,
       "cells_affected_height": 0,
-      "verified_cells": 33,
+      "verified_cells": 21,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 33
+        "남쪽 앞마당·진입로·둑": 21
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -2311,17 +2456,17 @@
       "period": "1924～1925",
       "zone": "북쪽 언덕",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 46,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 46,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 32
+        "북쪽 언덕": 46
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -2330,17 +2475,17 @@
       "period": "1924～1925",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 111,
+      "cells_affected": 126,
       "cells_affected_height": 0,
-      "verified_cells": 111,
+      "verified_cells": 126,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 111
+        "그 밖의 병원 터": 126
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -2349,17 +2494,36 @@
       "period": "1924～1925",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1924_outpatient_glass(지면 47.88m, AGL +5.94m, 높은 땅), preset_1924_outpatient_shisei(지면 47.51m, AGL +5.15m, 높은 땅), preset_1924_zenmen_s(지면 43.43m, AGL +2.60m, 사람 높이))",
+      "source": "viewer/data/photo_presets.json (preset_1924_zenmen_s(지면 44.04m, AGL +4.26m, 설명되지 않음))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 10,
+      "cells_affected": 4,
       "cells_affected_height": 0,
-      "verified_cells": 10,
+      "verified_cells": 4,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 10
+        "남쪽 앞마당·진입로·둑": 4
+      },
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
+    },
+    {
+      "source_id": "cam_verify_1924_1925_남서쪽 둔덕",
+      "period": "1924～1925",
+      "zone": "남서쪽 둔덕",
+      "criterion": "촬영 위치",
+      "source": "viewer/data/photo_presets.json (preset_1924_outpatient_glass(지면 50.99m, AGL +2.88m, 높은 땅), preset_1924_outpatient_shisei(지면 50.59m, AGL +3.30m, 높은 땅))",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 5,
+      "cells_affected_height": 0,
+      "verified_cells": 5,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "남서쪽 둔덕": 5
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -2368,17 +2532,17 @@
       "period": "1924～1925",
       "zone": "북쪽 언덕",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1925_nmk_gp7362(지면 46.07m, AGL +1.73m, 높은 땅), preset_1925_nmk_gp7363(지면 46.07m, AGL +1.69m, 건물), preset_1925_nmk_gp7364(지면 46.07m, AGL +2.39m, 건물))",
+      "source": "viewer/data/photo_presets.json (preset_1925_nmk_gp7362(지면 46.07m, AGL +2.41m, 높은 땅), preset_1925_nmk_gp7363(지면 46.07m, AGL +1.69m, 건물), preset_1925_nmk_gp7364(지면 46.07m, AGL +2.39m, 건물), preset_1925_nmk_gp7373(지면 45.35m, AGL +1.58m, 사람 높이))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 6,
+      "cells_affected": 8,
       "cells_affected_height": 0,
-      "verified_cells": 6,
+      "verified_cells": 8,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 6
+        "북쪽 언덕": 8
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -2387,17 +2551,17 @@
       "period": "1924～1925",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1926_zenmen_se(지면 49.66m, AGL +4.70m, 설명되지 않음), preset_1925_nmk_gp7352(지면 42.51m, AGL +11.30m, 높은 땅), preset_1925_nmk_gp7353(지면 42.51m, AGL +11.30m, 높은 땅), preset_1925_nmk_gp7354(지면 40.94m, AGL +1.50m, 사람 높이) 외 8종)",
+      "source": "viewer/data/photo_presets.json (preset_1926_zenmen_se(지면 48.73m, AGL +2.62m, 높은 땅), preset_1925_nmk_gp7352(지면 42.75m, AGL +11.96m, 건물), preset_1925_nmk_gp7353(지면 42.75m, AGL +12.26m, 건물), preset_1925_nmk_gp7354(지면 40.85m, AGL +2.67m, 설명되지 않음) 외 8종)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 37,
+      "cells_affected": 39,
       "cells_affected_height": 0,
-      "verified_cells": 37,
+      "verified_cells": 39,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 37
+        "그 밖의 병원 터": 39
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -2941,6 +3105,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1926～1934",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.0043,
+      "max_abs_delta_m": 4.6375,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "6b6c7b0502f59a9c45fc680882e2bfa3f579147755b230b4246f268af61084b9",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1926～1934",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 0.1988,
+      "max_abs_delta_m": 0.3157,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "aaf62d1e74393c9a51bda1b03343e49d900593be04195c6e550764c4deb91143",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1926～1934",
       "zone": "북쪽 병동 터",
@@ -2993,14 +3199,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 138,
-      "cells_affected_height": 138,
-      "mean_abs_delta_m": 1.1926,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 124,
+      "cells_affected_height": 124,
+      "mean_abs_delta_m": 1.1544,
+      "max_abs_delta_m": 4.2906,
       "zone_cells": {
-        "북쪽 언덕": 138
+        "북쪽 언덕": 124
       },
-      "step_delta_sha256": "f0fc7f41700384098053630975b2a38f5f0cebde33ddf821da5fb0483b263004",
+      "step_delta_sha256": "267ae7621ba86459f609b269e477b5c0705bff3af6e704a81eec57c2bbb36d7d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; corridor_keijo_med_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_psych_1927: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_inf_w_1931: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -3029,17 +3235,17 @@
       "period": "1926～1934",
       "zone": "본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 16,
+      "cells_affected": 15,
       "cells_affected_height": 0,
-      "verified_cells": 16,
+      "verified_cells": 15,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "본관 터": 16
+        "본관 터": 15
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -3048,7 +3254,7 @@
       "period": "1926～1934",
       "zone": "북쪽 병동 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -3067,7 +3273,7 @@
       "period": "1926～1934",
       "zone": "남서쪽 외래본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -3086,17 +3292,17 @@
       "period": "1926～1934",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 19,
+      "cells_affected": 18,
       "cells_affected_height": 0,
-      "verified_cells": 19,
+      "verified_cells": 18,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 19
+        "남쪽 앞마당·진입로·둑": 18
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -3128,13 +3334,13 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 33,
+      "cells_affected": 48,
       "cells_affected_height": 0,
-      "verified_cells": 33,
+      "verified_cells": 48,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 33
+        "북쪽 언덕": 48
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -3143,17 +3349,17 @@
       "period": "1926～1934",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 42,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 42,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 32
+        "그 밖의 병원 터": 42
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -3181,26 +3387,7 @@
       "period": "1926～1934",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1928_yoran_se(지면 46.26m, AGL +9.26m, 설명되지 않음), preset_1936_keijo_yiran(지면 49.32m, AGL +3.51m, 높은 땅))",
-      "of_period": true,
-      "how": "모양",
-      "role": "verification",
-      "cells_affected": 5,
-      "cells_affected_height": 0,
-      "verified_cells": 5,
-      "mean_abs_delta_m": 0.0,
-      "max_abs_delta_m": 0.0,
-      "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 5
-      },
-      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
-    },
-    {
-      "source_id": "cam_verify_1926_1934_그 밖의 병원 터_nearest",
-      "period": "1926～1934",
-      "zone": "그 밖의 병원 터",
-      "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (1926~1934년 사진 2종의 촬영 위치가 병원 터 밖 — 가장 가까운 터 안 칸: preset_1934_keijo_univ 75.4m, preset_1930s_univ_aerial 491.8m)",
+      "source": "viewer/data/photo_presets.json (preset_1936_keijo_yiran(지면 49.32m, AGL +3.51m, 높은 땅))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -3210,9 +3397,28 @@
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 2
+        "남쪽 앞마당·진입로·둑": 2
       },
-      "assumption": "가정: 촬영 위치가 병원 터 밖이어서 발밑 높이를 그 구역에서 가장 가까운 터 안 칸의 땅으로 견줌. 촬영 위치는 지형 높이 생성에 쓰지 않음"
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
+    },
+    {
+      "source_id": "cam_verify_1926_1934_그 밖의 병원 터",
+      "period": "1926～1934",
+      "zone": "그 밖의 병원 터",
+      "criterion": "촬영 위치",
+      "source": "viewer/data/photo_presets.json (preset_1927_kcda_daigaku_byoin(지면 40.22m, AGL +23.45m, 건물), preset_1928_yoran_se(지면 48.3m, AGL +5.58m, 설명되지 않음), preset_1934_keijo_univ(지면 42.24m, AGL +17.84m, 설명되지 않음), preset_1930s_univ_aerial(지면 108.37m, AGL +1.60m, 높은 땅))",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 9,
+      "cells_affected_height": 0,
+      "verified_cells": 9,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "그 밖의 병원 터": 9
+      },
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
     {
       "source_id": "plan_1600_3sheets_and_1910_54_1",
@@ -3801,6 +4007,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1935～1945",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.0043,
+      "max_abs_delta_m": 4.6375,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "6b6c7b0502f59a9c45fc680882e2bfa3f579147755b230b4246f268af61084b9",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1935～1945",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 0.1988,
+      "max_abs_delta_m": 0.3157,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "aaf62d1e74393c9a51bda1b03343e49d900593be04195c6e550764c4deb91143",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1935～1945",
       "zone": "북쪽 병동 터",
@@ -3853,14 +4101,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 138,
-      "cells_affected_height": 138,
-      "mean_abs_delta_m": 1.1926,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 124,
+      "cells_affected_height": 124,
+      "mean_abs_delta_m": 1.1544,
+      "max_abs_delta_m": 4.2906,
       "zone_cells": {
-        "북쪽 언덕": 138
+        "북쪽 언덕": 124
       },
-      "step_delta_sha256": "f0fc7f41700384098053630975b2a38f5f0cebde33ddf821da5fb0483b263004",
+      "step_delta_sha256": "267ae7621ba86459f609b269e477b5c0705bff3af6e704a81eec57c2bbb36d7d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; corridor_keijo_med_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_psych_1927: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; ward_rc_r3_1936: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; ward_rc_r4_1935: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_inf_w_1931: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -3931,13 +4179,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 15,
+      "cells_affected": 16,
       "cells_affected_height": 0,
-      "verified_cells": 15,
+      "verified_cells": 16,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 15
+        "남서쪽 외래본관 터": 16
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -3988,13 +4236,13 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 33,
+      "cells_affected": 48,
       "cells_affected_height": 0,
-      "verified_cells": 33,
+      "verified_cells": 48,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 33
+        "북쪽 언덕": 48
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -4022,17 +4270,17 @@
       "period": "1935～1945",
       "zone": "남서쪽 외래본관 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1930s_outpatient_cars(지면 48.85m, AGL +3.34m, 높은 땅))",
+      "source": "viewer/data/photo_presets.json (preset_1930s_outpatient_cars(지면 48.83m, AGL +4.06m, 높은 땅))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 4,
+      "cells_affected": 2,
       "cells_affected_height": 0,
-      "verified_cells": 4,
+      "verified_cells": 2,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 4
+        "남서쪽 외래본관 터": 2
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -4930,13 +5178,32 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 8,
+      "cells_affected": 15,
       "cells_affected_height": 0,
-      "verified_cells": 8,
+      "verified_cells": 15,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 8
+        "남서쪽 외래본관 터": 15
+      },
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
+    },
+    {
+      "source_id": "photos_aerial_and_construction_1946_1977",
+      "period": "1946～1967",
+      "zone": "남쪽 앞마당·진입로·둑",
+      "criterion": "사진",
+      "source": "viewer/data/photo_presets.json (1946~1967년 당대 항공·지상 사진 3종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 1,
+      "cells_affected_height": 0,
+      "verified_cells": 1,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "남쪽 앞마당·진입로·둑": 1
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -4960,30 +5227,30 @@
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
-      "source_id": "photos_aerial_and_construction_1946_1977_adj",
+      "source_id": "photos_aerial_and_construction_1946_1977",
       "period": "1946～1967",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1946~1977년 항공·공사기 사진 프러스텀 광선 지면 교차 대조)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1946~1967년 당대 항공·지상 사진 3종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 17,
+      "cells_affected": 1,
       "cells_affected_height": 0,
-      "verified_cells": 17,
+      "verified_cells": 1,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 17
+        "그 밖의 병원 터": 1
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
       "source_id": "cam_verify_1946_1967_그 밖의 병원 터",
       "period": "1946～1967",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1960_campus_aerial(지면 48.1m, AGL +221.79m, 장비), preset_1960_campus_aerial_south(지면 38.28m, AGL +150.27m, 장비), preset_1960_old_wards_aerial(지면 39.08m, AGL +139.11m, 장비))",
+      "source": "viewer/data/photo_presets.json (preset_1960_campus_aerial(지면 48.1m, AGL +221.79m, 장비), preset_1960_campus_aerial_south(지면 38.19m, AGL +153.59m, 장비), preset_1960_old_wards_aerial(지면 39.65m, AGL +121.78m, 장비))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -5964,13 +6231,32 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 8,
+      "cells_affected": 15,
       "cells_affected_height": 0,
-      "verified_cells": 8,
+      "verified_cells": 15,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 8
+        "남서쪽 외래본관 터": 15
+      },
+      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+    },
+    {
+      "source_id": "photos_aerial_and_construction_1946_1977_adj",
+      "period": "1968～1977",
+      "zone": "남쪽 앞마당·진입로·둑",
+      "criterion": "사진",
+      "source": "viewer/data/photo_presets.json (1946~1977년 항공·공사기 사진 프러스텀 광선 지면 교차 대조)",
+      "of_period": false,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 1,
+      "cells_affected_height": 0,
+      "verified_cells": 1,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "남쪽 앞마당·진입로·둑": 1
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -6074,7 +6360,7 @@
       "period": "1968～1977",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1968_main_gate(지면 41.51m, AGL +1.96m, 사람 높이))",
+      "source": "viewer/data/photo_presets.json (preset_1968_main_gate(지면 41.62m, AGL +2.15m, 사람 높이))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -6979,6 +7265,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1908～1910",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.3787,
+      "max_abs_delta_m": 5.4271,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "7e9cd5dcb3e5a9b3dc266463d582a0095ccd59401324f1d63145a73b2ac44c86",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1908～1910",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 3.4003,
+      "max_abs_delta_m": 6.2176,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "34979fd648ce0a7b0ee5b31214888f798f3f62476d48d3163faf6b234dcd4910",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1908～1910",
       "zone": "남서쪽 외래본관 터",
@@ -7010,14 +7338,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 70,
-      "cells_affected_height": 70,
-      "mean_abs_delta_m": 0.6725,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 56,
+      "cells_affected_height": 56,
+      "mean_abs_delta_m": 0.458,
+      "max_abs_delta_m": 1.6745,
       "zone_cells": {
-        "북쪽 언덕": 70
+        "북쪽 언덕": 56
       },
-      "step_delta_sha256": "f4e98dc3f69e5a7a92f3892fb421930acd05205d45e72b6426aa6e1b4702c5df",
+      "step_delta_sha256": "020ca9df6e99db81ddbca32b37be8c4e598d31595ddb617ced4a887e852bed00",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음"
     },
     {
@@ -7033,12 +7361,12 @@
       "revert_to_now": false,
       "cells_affected": 83,
       "cells_affected_height": 83,
-      "mean_abs_delta_m": 0.2975,
-      "max_abs_delta_m": 2.6779,
+      "mean_abs_delta_m": 0.2669,
+      "max_abs_delta_m": 2.4759,
       "zone_cells": {
         "그 밖의 병원 터": 83
       },
-      "step_delta_sha256": "fb0521506f6ab97fa6db3e4a2cdef48c22ab80331075f47b855a2b095990616c",
+      "step_delta_sha256": "9d54df1e8d46c0af304d3c697c7dae346e484e6277bdaa638d76b640e9eb8249",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음"
     },
     {
@@ -7050,13 +7378,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 2,
+      "cells_affected": 6,
       "cells_affected_height": 0,
-      "verified_cells": 2,
+      "verified_cells": 6,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "본관 터": 2
+        "본관 터": 6
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -7088,13 +7416,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 15,
+      "cells_affected": 12,
       "cells_affected_height": 0,
-      "verified_cells": 15,
+      "verified_cells": 12,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 15
+        "남서쪽 외래본관 터": 12
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -7107,13 +7435,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 26,
+      "cells_affected": 21,
       "cells_affected_height": 0,
-      "verified_cells": 26,
+      "verified_cells": 21,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 26
+        "남쪽 앞마당·진입로·둑": 21
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -7145,13 +7473,13 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 50,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 50,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 32
+        "북쪽 언덕": 50
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -7198,17 +7526,17 @@
       "period": "1908～1910",
       "zone": "남서쪽 둔덕",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1908_front_saplings(지면 51.37m, AGL +3.26m, 높은 땅), preset_1910_daehan(지면 49.94m, AGL +4.06m, 높은 땅))",
+      "source": "viewer/data/photo_presets.json (preset_1908_front_saplings(지면 51.08m, AGL +8.34m, 설명되지 않음), preset_1910_daehan(지면 49.94m, AGL +4.06m, 높은 땅))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 7,
+      "cells_affected": 8,
       "cells_affected_height": 0,
-      "verified_cells": 7,
+      "verified_cells": 8,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 둔덕": 7
+        "남서쪽 둔덕": 8
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -7236,7 +7564,7 @@
       "period": "1908～1910",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1908_main_gate(지면 39.88m, AGL +1.55m, 사람 높이))",
+      "source": "viewer/data/photo_presets.json (preset_1908_main_gate(지면 39.87m, AGL +1.24m, 사람 높이))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -7708,6 +8036,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1911～1923",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.3787,
+      "max_abs_delta_m": 5.4271,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "7e9cd5dcb3e5a9b3dc266463d582a0095ccd59401324f1d63145a73b2ac44c86",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1911～1923",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 3.4003,
+      "max_abs_delta_m": 6.2176,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "34979fd648ce0a7b0ee5b31214888f798f3f62476d48d3163faf6b234dcd4910",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1911～1923",
       "zone": "남서쪽 외래본관 터",
@@ -7739,14 +8109,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 71,
-      "cells_affected_height": 71,
-      "mean_abs_delta_m": 0.6633,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 57,
+      "cells_affected_height": 57,
+      "mean_abs_delta_m": 0.4503,
+      "max_abs_delta_m": 1.6745,
       "zone_cells": {
-        "북쪽 언덕": 71
+        "북쪽 언덕": 57
       },
-      "step_delta_sha256": "88119006214d627f926ce5c6008b915444d55db20cdb1cb016812c587aad6929",
+      "step_delta_sha256": "3b7fa60c7e9cf4ac11b2c358b3f4135e3704fb1a11d84e28b9f06031bbbff10d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -7762,12 +8132,12 @@
       "revert_to_now": false,
       "cells_affected": 383,
       "cells_affected_height": 383,
-      "mean_abs_delta_m": 0.5601,
+      "mean_abs_delta_m": 0.5535,
       "max_abs_delta_m": 3.9052,
       "zone_cells": {
         "그 밖의 병원 터": 383
       },
-      "step_delta_sha256": "defec442c600fe38329f67ab14c100d327e4c34f509424ec7b44f3abf01e2edd",
+      "step_delta_sha256": "67b3d591f7944a055d3ee6a2bfff8b8e40ba10c3025c510c5b40239b6d46dac7",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -7775,7 +8145,7 @@
       "period": "1911～1923",
       "zone": "본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -7794,7 +8164,7 @@
       "period": "1911～1923",
       "zone": "북쪽 병동 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -7813,7 +8183,7 @@
       "period": "1911～1923",
       "zone": "남서쪽 외래본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -7832,7 +8202,7 @@
       "period": "1911～1923",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -7851,7 +8221,7 @@
       "period": "1911～1923",
       "zone": "남서쪽 둔덕",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -7866,40 +8236,40 @@
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
-      "source_id": "photos_forecourt_knoll_raycast_1908_1939_adj",
+      "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1911～1923",
       "zone": "북쪽 언덕",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1908~1939년 지상 사진 프러스텀 광선 지면 교차 대조 — 앞마당·진입로·둑·언덕 형상 연속 확인)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 9,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 9,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 32
+        "북쪽 언덕": 9
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
       "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1911～1923",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 13종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1911~1923년 당대 사진 16종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 39,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 39,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 32
+        "그 밖의 병원 터": 39
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -7927,17 +8297,36 @@
       "period": "1911～1923",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1911_annual1_wide(지면 43.43m, AGL +1.89m, 사람 높이), preset_1912_ggh_south(지면 45.21m, AGL +16.43m, 설명되지 않음), preset_1913_panorama(지면 47.62m, AGL +37.48m, 설명되지 않음), preset_1916_annual_honkan_3071_vol3(지면 49.99m, AGL +2.83m, 설명되지 않음) 외 2종)",
+      "source": "viewer/data/photo_presets.json (preset_1911_annual1_wide(지면 46.02m, AGL +1.21m, 높은 땅), preset_1912_ggh_south(지면 45.21m, AGL +16.43m, 설명되지 않음), preset_1913_panorama(지면 47.62m, AGL +37.48m, 설명되지 않음), preset_1916_annual_honkan_3071_vol3(지면 49.99m, AGL +2.83m, 설명되지 않음) 외 3종)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 21,
+      "cells_affected": 22,
       "cells_affected_height": 0,
-      "verified_cells": 21,
+      "verified_cells": 22,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 21
+        "남쪽 앞마당·진입로·둑": 22
+      },
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
+    },
+    {
+      "source_id": "cam_verify_1911_1923_북쪽 언덕",
+      "period": "1911～1923",
+      "zone": "북쪽 언덕",
+      "criterion": "촬영 위치",
+      "source": "viewer/data/photo_presets.json (preset_1911_midwives_nurses(지면 45.34m, AGL +1.53m, 사람 높이))",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 3,
+      "cells_affected_height": 0,
+      "verified_cells": 3,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "북쪽 언덕": 3
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -7946,17 +8335,17 @@
       "period": "1911～1923",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1913_annual_honkan_3071_vol2(지면 50.08m, AGL +2.63m, 설명되지 않음), preset_1915_gov_hosp(지면 51.99m, AGL +1.32m, 사람 높이), preset_1920s_hinode(지면 51.12m, AGL +2.35m, 사람 높이), preset_1925_pines_side(지면 50.94m, AGL +3.32m, 높은 땅) 외 2종)",
+      "source": "viewer/data/photo_presets.json (preset_1913_annual_honkan_3071_vol2(지면 50.08m, AGL +2.63m, 설명되지 않음), preset_1915_gov_hosp(지면 51.51m, AGL +0.89m, 사람 높이), preset_1920s_hinode(지면 51.12m, AGL +2.35m, 사람 높이), preset_1925_pines_side(지면 50.94m, AGL +3.32m, 높은 땅) 외 3종)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 12,
+      "cells_affected": 16,
       "cells_affected_height": 0,
-      "verified_cells": 12,
+      "verified_cells": 16,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 12
+        "그 밖의 병원 터": 16
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -8398,6 +8787,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1924～1925",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.3787,
+      "max_abs_delta_m": 5.4271,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "7e9cd5dcb3e5a9b3dc266463d582a0095ccd59401324f1d63145a73b2ac44c86",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1924～1925",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": true,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 3.4003,
+      "max_abs_delta_m": 6.2176,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "34979fd648ce0a7b0ee5b31214888f798f3f62476d48d3163faf6b234dcd4910",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1924～1925",
       "zone": "남서쪽 외래본관 터",
@@ -8429,14 +8860,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 71,
-      "cells_affected_height": 71,
-      "mean_abs_delta_m": 0.6633,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 57,
+      "cells_affected_height": 57,
+      "mean_abs_delta_m": 0.4503,
+      "max_abs_delta_m": 1.6745,
       "zone_cells": {
-        "북쪽 언덕": 71
+        "북쪽 언덕": 57
       },
-      "step_delta_sha256": "88119006214d627f926ce5c6008b915444d55db20cdb1cb016812c587aad6929",
+      "step_delta_sha256": "3b7fa60c7e9cf4ac11b2c358b3f4135e3704fb1a11d84e28b9f06031bbbff10d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -8452,68 +8883,68 @@
       "revert_to_now": false,
       "cells_affected": 383,
       "cells_affected_height": 383,
-      "mean_abs_delta_m": 0.5493,
+      "mean_abs_delta_m": 0.5426,
       "max_abs_delta_m": 3.9052,
       "zone_cells": {
         "그 밖의 병원 터": 383
       },
-      "step_delta_sha256": "e627f80e3e2eca9034fed6be2c3fd16b6bedbec27afd7db6c384e7fbe96adc1c",
+      "step_delta_sha256": "b8c20e447da212059a92770b1430234a156403098d376b897a4fc87762b5df15",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_sw_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0019: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0022: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0043: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0045: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0073: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0097: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0159: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0185: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; h1913_p0192: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; inf_ward_ne_1911: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; main_w_hut_1916: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_guard_s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
-      "source_id": "photos_forecourt_knoll_raycast_1908_1939_adj",
+      "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1924～1925",
       "zone": "본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1908~1939년 지상 사진 프러스텀 광선 지면 교차 대조 — 앞마당·진입로·둑·언덕 형상 연속 확인)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 42,
+      "cells_affected": 2,
       "cells_affected_height": 0,
-      "verified_cells": 42,
+      "verified_cells": 2,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "본관 터": 42
+        "본관 터": 2
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
-      "source_id": "photos_forecourt_knoll_raycast_1908_1939_adj",
+      "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1924～1925",
       "zone": "북쪽 병동 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1908~1939년 지상 사진 프러스텀 광선 지면 교차 대조 — 앞마당·진입로·둑·언덕 형상 연속 확인)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 21,
+      "cells_affected": 4,
       "cells_affected_height": 0,
-      "verified_cells": 21,
+      "verified_cells": 4,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 병동 터": 21
+        "북쪽 병동 터": 4
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
       "source_id": "photos_forecourt_knoll_raycast_1908_1939",
       "period": "1924～1925",
       "zone": "남서쪽 외래본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 23,
+      "cells_affected": 27,
       "cells_affected_height": 0,
-      "verified_cells": 23,
+      "verified_cells": 27,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 23
+        "남서쪽 외래본관 터": 27
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -8522,17 +8953,17 @@
       "period": "1924～1925",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 33,
+      "cells_affected": 21,
       "cells_affected_height": 0,
-      "verified_cells": 33,
+      "verified_cells": 21,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 33
+        "남쪽 앞마당·진입로·둑": 21
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -8560,17 +8991,17 @@
       "period": "1924～1925",
       "zone": "북쪽 언덕",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 46,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 46,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 32
+        "북쪽 언덕": 46
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -8579,17 +9010,17 @@
       "period": "1924～1925",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 18종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1924~1925년 당대 사진 19종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 111,
+      "cells_affected": 126,
       "cells_affected_height": 0,
-      "verified_cells": 111,
+      "verified_cells": 126,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 111
+        "그 밖의 병원 터": 126
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -8598,17 +9029,36 @@
       "period": "1924～1925",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1924_outpatient_glass(지면 47.88m, AGL +5.94m, 높은 땅), preset_1924_outpatient_shisei(지면 47.51m, AGL +5.15m, 높은 땅), preset_1924_zenmen_s(지면 43.43m, AGL +2.60m, 사람 높이))",
+      "source": "viewer/data/photo_presets.json (preset_1924_zenmen_s(지면 44.04m, AGL +4.26m, 설명되지 않음))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 10,
+      "cells_affected": 4,
       "cells_affected_height": 0,
-      "verified_cells": 10,
+      "verified_cells": 4,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 10
+        "남쪽 앞마당·진입로·둑": 4
+      },
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
+    },
+    {
+      "source_id": "cam_verify_1924_1925_남서쪽 둔덕",
+      "period": "1924～1925",
+      "zone": "남서쪽 둔덕",
+      "criterion": "촬영 위치",
+      "source": "viewer/data/photo_presets.json (preset_1924_outpatient_glass(지면 50.99m, AGL +2.88m, 높은 땅), preset_1924_outpatient_shisei(지면 50.59m, AGL +3.30m, 높은 땅))",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 5,
+      "cells_affected_height": 0,
+      "verified_cells": 5,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "남서쪽 둔덕": 5
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -8617,17 +9067,17 @@
       "period": "1924～1925",
       "zone": "북쪽 언덕",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1925_nmk_gp7362(지면 46.07m, AGL +1.73m, 높은 땅), preset_1925_nmk_gp7363(지면 46.07m, AGL +1.69m, 건물), preset_1925_nmk_gp7364(지면 46.07m, AGL +2.39m, 건물))",
+      "source": "viewer/data/photo_presets.json (preset_1925_nmk_gp7362(지면 46.07m, AGL +2.41m, 높은 땅), preset_1925_nmk_gp7363(지면 46.07m, AGL +1.69m, 건물), preset_1925_nmk_gp7364(지면 46.07m, AGL +2.39m, 건물), preset_1925_nmk_gp7373(지면 45.35m, AGL +1.58m, 사람 높이))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 6,
+      "cells_affected": 8,
       "cells_affected_height": 0,
-      "verified_cells": 6,
+      "verified_cells": 8,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 6
+        "북쪽 언덕": 8
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -8636,17 +9086,17 @@
       "period": "1924～1925",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1926_zenmen_se(지면 49.66m, AGL +4.70m, 설명되지 않음), preset_1925_nmk_gp7352(지면 42.51m, AGL +11.30m, 높은 땅), preset_1925_nmk_gp7353(지면 42.51m, AGL +11.30m, 높은 땅), preset_1925_nmk_gp7354(지면 40.94m, AGL +1.50m, 사람 높이) 외 8종)",
+      "source": "viewer/data/photo_presets.json (preset_1926_zenmen_se(지면 48.73m, AGL +2.62m, 높은 땅), preset_1925_nmk_gp7352(지면 42.75m, AGL +11.96m, 건물), preset_1925_nmk_gp7353(지면 42.75m, AGL +12.26m, 건물), preset_1925_nmk_gp7354(지면 40.85m, AGL +2.67m, 설명되지 않음) 외 8종)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 37,
+      "cells_affected": 39,
       "cells_affected_height": 0,
-      "verified_cells": 37,
+      "verified_cells": 39,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 37
+        "그 밖의 병원 터": 39
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -9190,6 +9640,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1926～1934",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.0043,
+      "max_abs_delta_m": 4.6375,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "6b6c7b0502f59a9c45fc680882e2bfa3f579147755b230b4246f268af61084b9",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1926～1934",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 0.1988,
+      "max_abs_delta_m": 0.3157,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "aaf62d1e74393c9a51bda1b03343e49d900593be04195c6e550764c4deb91143",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1926～1934",
       "zone": "북쪽 병동 터",
@@ -9242,14 +9734,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 138,
-      "cells_affected_height": 138,
-      "mean_abs_delta_m": 1.1926,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 124,
+      "cells_affected_height": 124,
+      "mean_abs_delta_m": 1.1544,
+      "max_abs_delta_m": 4.2906,
       "zone_cells": {
-        "북쪽 언덕": 138
+        "북쪽 언덕": 124
       },
-      "step_delta_sha256": "f0fc7f41700384098053630975b2a38f5f0cebde33ddf821da5fb0483b263004",
+      "step_delta_sha256": "267ae7621ba86459f609b269e477b5c0705bff3af6e704a81eec57c2bbb36d7d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; corridor_keijo_med_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_psych_1927: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_inf_w_1931: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -9278,17 +9770,17 @@
       "period": "1926～1934",
       "zone": "본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 16,
+      "cells_affected": 15,
       "cells_affected_height": 0,
-      "verified_cells": 16,
+      "verified_cells": 15,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "본관 터": 16
+        "본관 터": 15
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -9297,7 +9789,7 @@
       "period": "1926～1934",
       "zone": "북쪽 병동 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -9316,7 +9808,7 @@
       "period": "1926～1934",
       "zone": "남서쪽 외래본관 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -9335,17 +9827,17 @@
       "period": "1926～1934",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 19,
+      "cells_affected": 18,
       "cells_affected_height": 0,
-      "verified_cells": 19,
+      "verified_cells": 18,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 19
+        "남쪽 앞마당·진입로·둑": 18
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -9377,13 +9869,13 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 33,
+      "cells_affected": 48,
       "cells_affected_height": 0,
-      "verified_cells": 33,
+      "verified_cells": 48,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 33
+        "북쪽 언덕": 48
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -9392,17 +9884,17 @@
       "period": "1926～1934",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 5종 프러스텀 광선 지면 교차 대조)",
+      "source": "viewer/data/photo_presets.json (1926~1934년 당대 사진 6종 프러스텀 광선 지면 교차 대조)",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 32,
+      "cells_affected": 42,
       "cells_affected_height": 0,
-      "verified_cells": 32,
+      "verified_cells": 42,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 32
+        "그 밖의 병원 터": 42
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -9430,26 +9922,7 @@
       "period": "1926～1934",
       "zone": "남쪽 앞마당·진입로·둑",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1928_yoran_se(지면 46.26m, AGL +9.26m, 설명되지 않음), preset_1936_keijo_yiran(지면 49.32m, AGL +3.51m, 높은 땅))",
-      "of_period": true,
-      "how": "모양",
-      "role": "verification",
-      "cells_affected": 5,
-      "cells_affected_height": 0,
-      "verified_cells": 5,
-      "mean_abs_delta_m": 0.0,
-      "max_abs_delta_m": 0.0,
-      "zone_cells": {
-        "남쪽 앞마당·진입로·둑": 5
-      },
-      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
-    },
-    {
-      "source_id": "cam_verify_1926_1934_그 밖의 병원 터_nearest",
-      "period": "1926～1934",
-      "zone": "그 밖의 병원 터",
-      "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (1926~1934년 사진 2종의 촬영 위치가 병원 터 밖 — 가장 가까운 터 안 칸: preset_1934_keijo_univ 75.4m, preset_1930s_univ_aerial 491.8m)",
+      "source": "viewer/data/photo_presets.json (preset_1936_keijo_yiran(지면 49.32m, AGL +3.51m, 높은 땅))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -9459,9 +9932,28 @@
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 2
+        "남쪽 앞마당·진입로·둑": 2
       },
-      "assumption": "가정: 촬영 위치가 병원 터 밖이어서 발밑 높이를 그 구역에서 가장 가까운 터 안 칸의 땅으로 견줌. 촬영 위치는 지형 높이 생성에 쓰지 않음"
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
+    },
+    {
+      "source_id": "cam_verify_1926_1934_그 밖의 병원 터",
+      "period": "1926～1934",
+      "zone": "그 밖의 병원 터",
+      "criterion": "촬영 위치",
+      "source": "viewer/data/photo_presets.json (preset_1927_kcda_daigaku_byoin(지면 40.22m, AGL +23.45m, 건물), preset_1928_yoran_se(지면 48.3m, AGL +5.58m, 설명되지 않음), preset_1934_keijo_univ(지면 42.24m, AGL +17.84m, 설명되지 않음), preset_1930s_univ_aerial(지면 108.37m, AGL +1.60m, 높은 땅))",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 9,
+      "cells_affected_height": 0,
+      "verified_cells": 9,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "그 밖의 병원 터": 9
+      },
+      "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
     {
       "source_id": "plan_1600_3sheets_and_1910_54_1",
@@ -10050,6 +10542,48 @@
       "assumption": "유리건판 7364 풀이(신문·월대 앞끝 돌 고정, 길 높이 21가지 탐색: 월대 쪽 45.0~45.25m — 이보다 높으면 사진기가 정전 앞기둥 자리와 겹침·신문 쪽 44.80~44.95m)와 2024 수리보고서 자문 의견(현 신도가 1925년보다 낮게 설치됨)을 근거로 1~3기(1908~1945) 앞마당 단면을 e=11.71m 45.35m(±0.15m 추정)·e=33.60m 44.88m(±0.15m 추정)·e=39.10m 44.60m(현존 신문 기단 윗면 44.66m 접촉 가정)로 두고 1908~1945년 동일 지반이 유지된 것으로 적용함"
     },
     {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1935～1945",
+      "zone": "북쪽 언덕",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 38,
+      "cells_affected_height": 38,
+      "mean_abs_delta_m": 2.0043,
+      "max_abs_delta_m": 4.6375,
+      "zone_cells": {
+        "북쪽 언덕": 38
+      },
+      "step_delta_sha256": "6b6c7b0502f59a9c45fc680882e2bfa3f579147755b230b4246f268af61084b9",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
+      "source_id": "wall_inside_flat_yeonghuijeon",
+      "period": "1935～1945",
+      "zone": "그 밖의 병원 터",
+      "criterion": "도면",
+      "source": "1925 국립중앙박물관 유리건판 7364·7365(박석을 깐 마당이 남쪽 담 밑까지 평평함) · 1910 부지평면도 54-1·1916 부지평면도 54-3(등고선이 모두 담 바깥으로 돌아감) (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+      "of_period": false,
+      "how": "높이",
+      "role": "height_generation",
+      "delta_basis": "step_diff",
+      "revert_to_now": false,
+      "cells_affected": 7,
+      "cells_affected_height": 7,
+      "mean_abs_delta_m": 0.1988,
+      "max_abs_delta_m": 0.3157,
+      "zone_cells": {
+        "그 밖의 병원 터": 7
+      },
+      "step_delta_sha256": "aaf62d1e74393c9a51bda1b03343e49d900593be04195c6e550764c4deb91143",
+      "assumption": "담을 세울 때(늦어도 1900년, 경모궁을 지은 1776년 무렵으로 추정) 언덕 끝자락을 깎아 담 안을 고른 것으로 보고, 1:600 도면의 등고선이 담 안쪽으로 넘어온 칸을 깎기만 함(돋우지 않음). 담 안쪽을 5m 격자에서 평평하게 하려고 담에 걸친 칸의 바깥 모서리까지 같은 높이로 두어, 언덕은 담에서 약 1~5m 떨어진 곳부터 시작함"
+    },
+    {
       "source_id": "building_pads_1600",
       "period": "1935～1945",
       "zone": "북쪽 병동 터",
@@ -10102,14 +10636,14 @@
       "role": "height_generation",
       "delta_basis": "step_diff",
       "revert_to_now": false,
-      "cells_affected": 138,
-      "cells_affected_height": 138,
-      "mean_abs_delta_m": 1.1926,
-      "max_abs_delta_m": 4.983,
+      "cells_affected": 124,
+      "cells_affected_height": 124,
+      "mean_abs_delta_m": 1.1544,
+      "max_abs_delta_m": 4.2906,
       "zone_cells": {
-        "북쪽 언덕": 138
+        "북쪽 언덕": 124
       },
-      "step_delta_sha256": "f0fc7f41700384098053630975b2a38f5f0cebde33ddf821da5fb0483b263004",
+      "step_delta_sha256": "267ae7621ba86459f609b269e477b5c0705bff3af6e704a81eec57c2bbb36d7d",
       "assumption": "건물 평면 안은 그 건물 가운데 땅 높이로 평평했던 것으로 둠(가정); charity_ward_1930s: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; charity_ward_rear_1924: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; corridor_keijo_med_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_med_1916_annex_n: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_psych_1927: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; ward_rc_r3_1936: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; ward_rc_r4_1935: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_annex_n1: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; yonghuijeon_main: 가정: 이안청 단상을 뺀 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; keijo_inf_w_1931: 가정: 건물 평면 안은 그 시기 땅의 건물 가운데 높이로 평평했음; pathology_lab_1919: 가정: 연구실이 서 있던 1919～1977년의 터 높이는 1:600 도면의 대지 평지(146.4척 = 52.25m)와 같았음. 병리연구실 설계도(nak_0000039423·40420)와 동물실 도면(nak_0000022119)에는 연구실 터의 높이 숫자가 없음(22119에는 연구실 옆 BM +50, 계단 위 +47.0, 동물실 터 +42.2만 있음). 앞 값 52.1m(복도 바닥이 이어지는 높이라는 가정)는 쓰지 않음"
     },
     {
@@ -10180,13 +10714,13 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 15,
+      "cells_affected": 16,
       "cells_affected_height": 0,
-      "verified_cells": 15,
+      "verified_cells": 16,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 15
+        "남서쪽 외래본관 터": 16
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -10237,13 +10771,13 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 33,
+      "cells_affected": 48,
       "cells_affected_height": 0,
-      "verified_cells": 33,
+      "verified_cells": 48,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "북쪽 언덕": 33
+        "북쪽 언덕": 48
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -10271,17 +10805,17 @@
       "period": "1935～1945",
       "zone": "남서쪽 외래본관 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1930s_outpatient_cars(지면 48.85m, AGL +3.34m, 높은 땅))",
+      "source": "viewer/data/photo_presets.json (preset_1930s_outpatient_cars(지면 48.83m, AGL +4.06m, 높은 땅))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 4,
+      "cells_affected": 2,
       "cells_affected_height": 0,
-      "verified_cells": 4,
+      "verified_cells": 2,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 4
+        "남서쪽 외래본관 터": 2
       },
       "assumption": "촬영 위치는 지형 높이 생성에 쓰지 않고 카메라 발치 지면고·AGL 검증(모양)에만 사용함"
     },
@@ -11179,13 +11713,32 @@
       "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 8,
+      "cells_affected": 15,
       "cells_affected_height": 0,
-      "verified_cells": 8,
+      "verified_cells": 15,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 8
+        "남서쪽 외래본관 터": 15
+      },
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
+    },
+    {
+      "source_id": "photos_aerial_and_construction_1946_1977",
+      "period": "1946～1967",
+      "zone": "남쪽 앞마당·진입로·둑",
+      "criterion": "사진",
+      "source": "viewer/data/photo_presets.json (1946~1967년 당대 항공·지상 사진 3종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 1,
+      "cells_affected_height": 0,
+      "verified_cells": 1,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "남쪽 앞마당·진입로·둑": 1
       },
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
@@ -11209,30 +11762,30 @@
       "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
-      "source_id": "photos_aerial_and_construction_1946_1977_adj",
+      "source_id": "photos_aerial_and_construction_1946_1977",
       "period": "1946～1967",
       "zone": "그 밖의 병원 터",
       "criterion": "사진",
-      "source": "viewer/data/photo_presets.json (1946~1977년 항공·공사기 사진 프러스텀 광선 지면 교차 대조)",
-      "of_period": false,
+      "source": "viewer/data/photo_presets.json (1946~1967년 당대 항공·지상 사진 3종 프러스텀 광선 지면 교차 대조)",
+      "of_period": true,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 17,
+      "cells_affected": 1,
       "cells_affected_height": 0,
-      "verified_cells": 17,
+      "verified_cells": 1,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "그 밖의 병원 터": 17
+        "그 밖의 병원 터": 1
       },
-      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+      "assumption": "당대 사진 프러스텀 7x5 광선 교차로 외형·시선 정합을 검증함(격자 표고 미변경)"
     },
     {
       "source_id": "cam_verify_1946_1967_그 밖의 병원 터",
       "period": "1946～1967",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1960_campus_aerial(지면 48.1m, AGL +221.79m, 장비), preset_1960_campus_aerial_south(지면 38.28m, AGL +150.27m, 장비), preset_1960_old_wards_aerial(지면 39.08m, AGL +139.11m, 장비))",
+      "source": "viewer/data/photo_presets.json (preset_1960_campus_aerial(지면 48.1m, AGL +221.79m, 장비), preset_1960_campus_aerial_south(지면 38.19m, AGL +153.59m, 장비), preset_1960_old_wards_aerial(지면 39.65m, AGL +121.78m, 장비))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -12213,13 +12766,32 @@
       "of_period": false,
       "how": "모양",
       "role": "verification",
-      "cells_affected": 8,
+      "cells_affected": 15,
       "cells_affected_height": 0,
-      "verified_cells": 8,
+      "verified_cells": 15,
       "mean_abs_delta_m": 0.0,
       "max_abs_delta_m": 0.0,
       "zone_cells": {
-        "남서쪽 외래본관 터": 8
+        "남서쪽 외래본관 터": 15
+      },
+      "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
+    },
+    {
+      "source_id": "photos_aerial_and_construction_1946_1977_adj",
+      "period": "1968～1977",
+      "zone": "남쪽 앞마당·진입로·둑",
+      "criterion": "사진",
+      "source": "viewer/data/photo_presets.json (1946~1977년 항공·공사기 사진 프러스텀 광선 지면 교차 대조)",
+      "of_period": false,
+      "how": "모양",
+      "role": "verification",
+      "cells_affected": 1,
+      "cells_affected_height": 0,
+      "verified_cells": 1,
+      "mean_abs_delta_m": 0.0,
+      "max_abs_delta_m": 0.0,
+      "zone_cells": {
+        "남쪽 앞마당·진입로·둑": 1
       },
       "assumption": "당대 사진 시야가 닿지 않는 구역을 인접 시기 사진 광선 대조로 형상 연속성만 확인함(표고 미변경)"
     },
@@ -12323,7 +12895,7 @@
       "period": "1968～1977",
       "zone": "그 밖의 병원 터",
       "criterion": "촬영 위치",
-      "source": "viewer/data/photo_presets.json (preset_1968_main_gate(지면 41.51m, AGL +1.96m, 사람 높이))",
+      "source": "viewer/data/photo_presets.json (preset_1968_main_gate(지면 41.62m, AGL +2.15m, 사람 높이))",
       "of_period": true,
       "how": "모양",
       "role": "verification",
@@ -12857,14 +13429,6 @@
     },
     {
       "period": "1911～1923",
-      "zone": "북쪽 언덕",
-      "criterion": "촬영 위치",
-      "why": "1911~1923년 촬영 사진 프리셋(59종) 중 「북쪽 언덕」 구역 내부에서 촬영된 지상 카메라 위치가 없음",
-      "set_by": "자료",
-      "where": "viewer/data/photo_presets.json (59종) · out/terrain_evidence_20261213/merged.json"
-    },
-    {
-      "period": "1911～1923",
       "zone": "북쪽 병동 터",
       "criterion": "지형도",
       "why": "1:10,000 옛 지도(1907·1914·1922·1937)의 사면·표고 어림보다 1:600 고해상도 도면에 적힌 등고선 숫자(2척 간격)가 자세해 그 숫자를 따름. 남서쪽 둔덕의 줄에는 도면에 숫자가 없어 136척 줄부터 차례로 세어 정했고(가정), 가장 안쪽 줄이 148척(해발 39.2m)임. 1922년 지도의 둔덕 표고 39.5m는 그 줄과 다음 줄 150척(39.8m) 사이에 듦",
@@ -12924,14 +13488,6 @@
       "zone": "남서쪽 외래본관 터",
       "criterion": "촬영 위치",
       "why": "1924~1925년 촬영 사진 프리셋(59종) 중 「남서쪽 외래본관 터」 구역 내부에서 촬영된 지상 카메라 위치가 없음",
-      "set_by": "자료",
-      "where": "viewer/data/photo_presets.json (59종) · out/terrain_evidence_20261213/merged.json"
-    },
-    {
-      "period": "1924～1925",
-      "zone": "남서쪽 둔덕",
-      "criterion": "촬영 위치",
-      "why": "1924~1925년 촬영 사진 프리셋(59종) 중 「남서쪽 둔덕」 구역 내부에서 촬영된 지상 카메라 위치가 없음",
       "set_by": "자료",
       "where": "viewer/data/photo_presets.json (59종) · out/terrain_evidence_20261213/merged.json"
     },
@@ -13121,14 +13677,6 @@
     },
     {
       "period": "1946～1967",
-      "zone": "남쪽 앞마당·진입로·둑",
-      "criterion": "사진",
-      "why": "1946~1967년 및 인접 시기 사진 프리셋(59종) 프러스텀 광선이 「남쪽 앞마당·진입로·둑」 구역 지면에 교차하지 않음",
-      "set_by": "자료",
-      "where": "viewer/data/photo_presets.json (59종) · out/terrain_evidence_20261213/merged.json"
-    },
-    {
-      "period": "1946～1967",
       "zone": "북쪽 언덕",
       "criterion": "사진",
       "why": "1946~1967년 및 인접 시기 사진 프리셋(59종) 프러스텀 광선이 「북쪽 언덕」 구역 지면에 교차하지 않음",
@@ -13180,14 +13728,6 @@
       "zone": "북쪽 언덕",
       "criterion": "촬영 위치",
       "why": "1946~1967년 촬영 사진 프리셋(59종) 중 「북쪽 언덕」 구역 내부에서 촬영된 지상 카메라 위치가 없음",
-      "set_by": "자료",
-      "where": "viewer/data/photo_presets.json (59종) · out/terrain_evidence_20261213/merged.json"
-    },
-    {
-      "period": "1968～1977",
-      "zone": "남쪽 앞마당·진입로·둑",
-      "criterion": "사진",
-      "why": "1968~1977년 및 인접 시기 사진 프리셋(59종) 프러스텀 광선이 「남쪽 앞마당·진입로·둑」 구역 지면에 교차하지 않음",
       "set_by": "자료",
       "where": "viewer/data/photo_presets.json (59종) · out/terrain_evidence_20261213/merged.json"
     },

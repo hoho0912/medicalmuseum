@@ -300,9 +300,16 @@ def main():
     ws = worktrees(d)
     br = dict(ws).get(d, "")
     if a.cmd == "push":
-        publish(d)
+        sent = publish(d)
         install_hooks(d)
         report(d, [(w, *apply(w, b)) for w, b in ws])
+        if sent and d != ws[0][0]:   # 공통 파일은 합치지 않고도 main 에 올라가므로, 이 작업 폴더의 확인 그림·검수 기록도 이때 드라이브에 저장한다(기준문서/원본자료_보관기준.md 5절)
+            try:
+                sys.path.insert(0, os.path.join(ws[0][0], "scripts"))
+                import work_records
+                print(work_records.start(d, "HEAD", "공통 파일이 main 에 올라감"))
+            except (Exception, SystemExit) as e:
+                print(f"[작업기록] 드라이브에 저장하지 못함: {e}")
     elif a.cmd == "pull":
         report(d, [(d, *apply(d, br, by_hand=True))])
         install_hooks(d)

@@ -16,7 +16,7 @@
   python3 scripts/model_swap.py rollback <시도 폴더>      # 원래 상태로 되돌림
   python3 scripts/model_swap.py accept <시도 폴더>        # 합격 기록 확인 뒤 시도 닫기(합격 GLB는 재최적화하지 않음)
   python3 scripts/model_swap.py list
-rollback 과 accept 는 시도를 닫은 뒤 archive_rounds.py 로 끝난 회차의 사본을 외장 디스크 T31로 옮기고 원래 자리에 링크를 남긴다.
+rollback 과 accept 는 시도를 닫은 뒤 archive_rounds.py 로 끝난 회차의 사본을 구글 드라이브로 옮기고 원래 자리에 링크를 남긴다.
 """
 import argparse
 import datetime

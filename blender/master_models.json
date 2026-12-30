@@ -2,7 +2,7 @@
   "version": "1.0",
   "createdAt": "2026-12-17",
   "description": "손으로 만든 건물별 모델 블렌더 원본(.blend) 목록. 목록에 든 모델은 제작 스크립트로 다시 계산하지 않고 blender/<id>.blend 를 열어 고친 뒤 scripts/blend_export.py 로 내보낸다.",
-  "modelCount": 130,
+  "modelCount": 135,
   "models": {
     "annex_east": {
       "blend": "blender/annex_east.blend",
@@ -177,6 +177,14 @@
       "originScript": "blender/build_modern_hospital.py",
       "protectedInBatch": true,
       "glbSha256": "5b8f75cf1641b618cba63e7bad41edaa477d751b16b2889a7e013621781c1eda"
+    },
+    "endemic_lab_1916": {
+      "blend": "blender/endemic_lab_1916.blend",
+      "glb": "viewer/assets/models/endemic_lab_1916.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "6409edd0a5e932e228f4f2639e4e003d9d24235cc9619a6982dfe5cddce6cc37",
+      "lastInstalledAt": "2026-12-30 21:31:08"
     },
     "hamchunmun": {
       "blend": "blender/hamchunmun.blend",
@@ -959,18 +967,43 @@
       "glb": "viewer/assets/models/yonghuijeon_guard_ne.glb",
       "originScript": "blender/build_yeonghuijeon_precinct.py",
       "protectedInBatch": false,
-      "glbSha256": "efb3a21ce6a007a305ec319d63b99903161035bb521ee5c0820ad4565f09082e",
+      "glbSha256": "f05544339b32f8e670490a00cd6b9f45e492c8bc8ba878ae1c8055f4bcf1f48b",
       "legacyOriginScripts": [
         "blender/finish_yeonghuijeon_1925.py"
-      ]
+      ],
+      "lastInstalledAt": "2026-12-30 21:31:08"
     },
     "yonghuijeon_guard_s": {
       "blend": "blender/yonghuijeon_guard_s.blend",
       "glb": "viewer/assets/models/yonghuijeon_guard_s.glb",
       "originScript": "blender/build_yeonghuijeon_precinct.py",
       "protectedInBatch": false,
-      "glbSha256": "de287e900915232ab535397d0933203ddf8ae6ff569d1c719784427031e4d10f",
-      "lastInstalledAt": "2026-12-27 08:35:09"
+      "glbSha256": "c3ffd505a1d1e71f8a438450a6e52e04f16bee07bd76a3065a01632ffe41a63b",
+      "lastInstalledAt": "2026-12-30 21:31:09"
+    },
+    "yonghuijeon_ilcheommun": {
+      "blend": "blender/yonghuijeon_ilcheommun.blend",
+      "glb": "viewer/assets/models/yonghuijeon_ilcheommun.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "a6c9ab8698e0274230e85063eda61fc1a56131248bcdd5c7ff0062ca5ef390fd",
+      "lastInstalledAt": "2026-12-30 21:31:08"
+    },
+    "yonghuijeon_inner_walls": {
+      "blend": "blender/yonghuijeon_inner_walls.blend",
+      "glb": "viewer/assets/models/yonghuijeon_inner_walls.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "b98a3c015f2194c8fbc4b4d0c0f8fd5f5a3dc64f6af90fa313f1f8bc90a22ae8",
+      "lastInstalledAt": "2026-12-30 21:31:08"
+    },
+    "yonghuijeon_jeonsacheong": {
+      "blend": "blender/yonghuijeon_jeonsacheong.blend",
+      "glb": "viewer/assets/models/yonghuijeon_jeonsacheong.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "28649212194c3426984946bd5bb03b57e1ebf419ce04b9feb6564f3a69ad96c5",
+      "lastInstalledAt": "2026-12-30 21:31:08"
     },
     "yonghuijeon_jungsammun": {
       "blend": "blender/yonghuijeon_jungsammun.blend",
@@ -987,11 +1020,19 @@
       "glb": "viewer/assets/models/yonghuijeon_main.glb",
       "originScript": "blender/build_yeonghuijeon_precinct.py",
       "protectedInBatch": false,
-      "glbSha256": "0ae0fd7f0a553650652044e2cf07be7e21fcaca9e87e7a082a996158c00f062a",
+      "glbSha256": "77c48628cce630e4f9a0e24ff2fa0872a218f59097ebbb609065b6f5320dc288",
       "legacyOriginScripts": [
         "blender/build_palaces.py"
       ],
-      "lastInstalledAt": "2026-12-27 09:07:24"
+      "lastInstalledAt": "2026-12-30 21:31:10"
+    },
+    "yonghuijeon_outer_wall": {
+      "blend": "blender/yonghuijeon_outer_wall.blend",
+      "glb": "viewer/assets/models/yonghuijeon_outer_wall.glb",
+      "originScript": "",
+      "protectedInBatch": false,
+      "glbSha256": "8e9ad70a8985d8c6908259550332e97afb15da22db9b23ac3915664e6008d4c2",
+      "lastInstalledAt": "2026-12-30 21:31:08"
     },
     "yonghuijeon_wing_glass_1925": {
       "blend": "blender/yonghuijeon_wing_glass_1925.blend",

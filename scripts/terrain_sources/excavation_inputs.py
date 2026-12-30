@@ -101,6 +101,31 @@ def apply_ward_yard_and_1908_sightline(H, period, year_mid, H_now, XX, ZZ, x_min
             )
 
 
+def _cells_touching_inside(poly, margin_m, shape, x_min, z_min, step, sub=0.5):
+    """담 안쪽(담에서 margin_m 들어온 곳)에 걸치는 격자 칸의 네 모서리를 True 로 돌려준다."""
+    P = np.asarray(poly, dtype=float)
+    Q = np.roll(P, -1, axis=0)
+    nz, nx = shape
+    out = np.zeros(shape, dtype=bool)
+    i0, i1 = int((P[:, 0].min() - x_min) // step), int((P[:, 0].max() - x_min) // step)
+    j0, j1 = int((P[:, 1].min() - z_min) // step), int((P[:, 1].max() - z_min) // step)
+    offs = np.arange(sub / 2.0, step, sub)
+    for j in range(max(0, j0), min(nz - 2, j1) + 1):
+        for i in range(max(0, i0), min(nx - 2, i1) + 1):
+            X, Z = np.meshgrid(x_min + i * step + offs, z_min + j * step + offs)
+            X, Z = X.ravel(), Z.ravel()
+            odd = np.zeros(X.size, dtype=bool)
+            dist = np.full(X.size, 1e9)
+            for (ax, az), (bx, bz) in zip(P, Q):
+                if az != bz:
+                    odd ^= ((az > Z) != (bz > Z)) & (X < (bx - ax) * (Z - az) / (bz - az) + ax)
+                t = np.clip(((X - ax) * (bx - ax) + (Z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2), 0.0, 1.0)
+                dist = np.minimum(dist, np.hypot(X - ax - t * (bx - ax), Z - az - t * (bz - az)))
+            if np.any(odd & (dist >= margin_m)):
+                out[j:j + 2, i:i + 2] = True
+    return out
+
+
 def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min, step, tracker, ex_spec):
     """북동부 발굴·수리보고서(영희전 1~3기/4~5기 성토 분리, ex2021, ex2014a/b, ex2011b, ex2022, 내삽 3구역) 반영."""
     in_site = (XX >= -225.0) & (XX <= 280.0) & (ZZ >= -405.0) & (ZZ <= 348.0)
@@ -299,6 +324,28 @@ def apply_northeast_excavations(H, period, year_mid, H_now, XX, ZZ, x_min, z_min
                 in_site,
                 assumption=cy_spec["assumption"],
             )
+
+        # 남쪽 담 안쪽: 1:600 도면의 언덕 비탈이 담을 넘어 들어온 칸을 담 안의 높이까지 깎는다(돋우지 않음, 담 바깥 언덕은 그대로)
+        wi = cy_spec.get("wall_inside_flat")
+        if wi:
+            H_before_wi = H.copy()
+            wi_target = cy_target.copy()
+            for lv in sorted(wi["upper_levels"], key=lambda v: -float(v["e_max_m"])):
+                wi_target = np.where(EE <= float(lv["e_max_m"]), float(lv["viewer_m"]), wi_target)
+            cut = _cells_touching_inside(wi["inside_polygon_xz"], float(wi["margin_m"]), H.shape, x_min, z_min, step)
+            H[:] = np.where(cut, np.minimum(H, wi_target), H)
+            if tracker is not None:
+                tracker.record_height(
+                    "wall_inside_flat_yeonghuijeon",
+                    period,
+                    "도면",
+                    f"{wi['source_ref']} (정전 일곽 남쪽 담 안쪽을 마당 높이로 고름)",
+                    (year_mid <= 1925),
+                    H_before_wi,
+                    H,
+                    in_site,
+                    assumption=wi["assumption"],
+                )
 
 
 def apply_building_pads(H, period, year_mid, H_now, XX, ZZ, x_min, z_min, step, tracker):

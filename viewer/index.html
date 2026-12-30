@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.66판 · v1.0.66)</title>
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.67판 · v1.0.67)</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=1.0.66" />
+  <link rel="stylesheet" href="./style.css?v=1.0.67" />
   <style>
     .era-sub-bar {
       position: fixed;
@@ -44,7 +44,7 @@
     }
   </style>
   <!-- 첫 페이지(intro/): 시대나 자료를 가리키는 주소(#…)로 들어오거나 자동 도구가 열면 띄우지 않는다. ?intro=1 은 늘 띄우고 ?intro=0 은 띄우지 않는다 -->
-  <link rel="stylesheet" href="./intro/intro.css?v=1.0.66" />
+  <link rel="stylesheet" href="./intro/intro.css?v=1.0.67" />
   <script>
     (function () {
       var f = new URLSearchParams(location.search).get('intro'), again = false;
@@ -99,18 +99,30 @@
   <section id="intro" aria-label="첫 페이지" tabindex="-1">
     <div class="intro-still base"></div><div class="intro-still lights"></div>
     <canvas aria-hidden="true"></canvas>
+    <div class="intro-pins" aria-label="주요 건물 바로가기"></div>
     <div class="intro-head">
       <h2>대한의원</h2>
-      <p class="intro-sub">1908년 개원한 대한의원과 1909년에 지은 부속의학교의 건축모형이다. 지금 시각과 연건동 날씨에 따라 빛이 바뀐다.</p>
+      <p class="intro-sub">1908년 문을 연 대한의원을 멀리서 내려다본 건축모형이다. 땅과 길은 1903년 지도 「韓國京城全圖」를 따랐고, 집은 1912～13년 지적원도를 참고해 추정했다. 지금 시각과 연건동 날씨에 따라 빛이 바뀐다.</p>
+      <div class="intro-view-bar" role="group" aria-label="모형 시점 선택">
+        <button type="button" class="intro-view-btn" data-view="wide" aria-pressed="true">광역 · 한성 동부</button>
+        <button type="button" class="intro-view-btn" data-view="closeup" aria-pressed="false">근경 · 대한의원</button>
+      </div>
     </div>
     <div class="intro-foot">
       <div class="intro-now"><span class="intro-clock"></span><span class="intro-weather"></span></div>
       <input class="intro-range" type="range" min="0" max="1439" step="1" aria-label="모형에 비추는 시각" />
+      <div class="intro-wx-bar" role="group" aria-label="날씨 선택">
+        <button type="button" class="intro-wx-btn" data-w="live" aria-pressed="true">실시간</button>
+        <button type="button" class="intro-wx-btn" data-w="clear" aria-pressed="false">맑음</button>
+        <button type="button" class="intro-wx-btn" data-w="rain" aria-pressed="false">비</button>
+        <button type="button" class="intro-wx-btn" data-w="snow" aria-pressed="false">눈</button>
+        <button type="button" class="intro-wx-btn" data-w="fog" aria-pressed="false">안개</button>
+      </div>
       <div class="intro-row"><button type="button" class="intro-live" hidden>지금 시각으로</button><span class="intro-credit" hidden>날씨 자료 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></div>
       <button type="button" class="intro-enter">3D 지도로 들어가기</button>
     </div>
   </section>
-  <script src="./intro/intro.js?v=1.0.66"></script>
+  <script src="./intro/intro.js?v=1.0.67"></script>
   <!-- 3D Canvas & Photo Calibration Overlay Stack -->
   <div id="stage">
     <div id="webgl-container"></div>
@@ -498,6 +510,12 @@
         <label class="chk chk-span2 hidden" id="chk-clock-vis-wrap" title="1908년 대한의원 시계탑 3면(동·남·서) 가시범위 계산 레이어를 클릭 시 3D 지형 위에 표시합니다"><input type="checkbox" id="chk-clock-vis" /><span>시계탑 3면 가시범위 (1908 계산)</span></label>
         <label class="chk chk-span2 hidden" id="chk-main-interior-wrap" title="1908년 대한의원 본관 1·2층 내부 배치도를 단면 절개 3D로 표시합니다"><input type="checkbox" id="chk-main-interior" /><span>본관 1·2층 내부 배치도 (1908 원도)</span></label>
       </div>
+      <div id="road-legend" class="road-legend" aria-label="도로 색 안내">
+        <span class="road-legend-head">길의 폭</span>
+        <span class="road-legend-item"><i style="height:9px;background:#2f3fa8"></i>12m 이상</span>
+        <span class="road-legend-item"><i style="height:6px;background:#5a4bd0"></i>5～12m</span>
+        <span class="road-legend-item"><i style="height:3px;background:#9446c2"></i>5m 미만</span>
+      </div>
       <div id="madeungsan-legend-card" class="madeungsan-legend hidden" aria-label="1906 마등산실형도 기주 범례">
         <div class="madeungsan-legend-head">
           <span class="madeungsan-legend-title">마등산실형도 기주(記註 10종) · 영희전</span>
@@ -562,6 +580,10 @@
             <input type="range" id="rng-exag" min="1.0" max="2.5" step="0.1" value="1.0" />
           </label>
           <label class="slider-row">
+            <span>도로 진하기 <strong id="val-road">50%</strong></span>
+            <input type="range" id="rng-road" min="0" max="1" step="0.05" value="0.5" />
+          </label>
+          <label class="slider-row">
             <span>등고선 진하기 <strong id="val-contour">35%</strong></span>
             <input type="range" id="rng-contour" min="0" max="1" step="0.05" value="0.35" />
           </label>
@@ -606,10 +628,11 @@
         <label class="chk" title="사진 속 주요 건물에 번호표와 이름을 표시합니다"><input type="checkbox" id="chk-photo-callouts" checked /><span>사진 위에 건물 이름</span></label>
         <label class="chk"><input type="checkbox" id="chk-lock-photo" checked /><span>움직여도 사진 유지</span></label>
       </div>
-      <details class="more" id="preset-caption-wrap">
+      <details class="more" id="preset-caption-wrap" open>
         <summary>촬영 위치의 근거와 출처</summary>
         <div id="preset-caption" class="preset-caption hidden"></div>
       </details>
+      <div id="preset-related" class="preset-content hidden"></div>
       <div class="sub-head">가지고 있는 사진으로</div>
       <div class="upload-bar" id="drop-zone">
         <input type="file" id="inp-upload-photo" accept="image/*" hidden />
@@ -663,7 +686,7 @@
         <h2>안내</h2>
         <button type="button" class="panel-close" data-close-drawer aria-label="안내 닫기">✕</button>
       </div>
-      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,737동을 실제 땅 높이 위에 세우고, 옛 사진 70장을 찍힌 자리에서 겹쳐 봅니다</p>
+      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,744동을 실제 땅 높이 위에 세우고, 옛 사진 72장을 찍힌 자리에서 겹쳐 봅니다</p>
       <p class="help-text" id="help-contents-summary"></p>
       <div class="sub-head">움직이는 법</div>
       <ul class="help-list">
@@ -681,7 +704,7 @@
         <li>「주소 복사」: 지금 보는 보고서·자료·건물·옛 사진을 바로 여는 주소. 받은 사람이 열면 같은 화면이 나옵니다</li>
         <li>크게 띄운 그림을 누르면 원래 크기로 바뀌고, 그림 밖을 누르면 닫힙니다</li>
       </ul>
-      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.66판</div>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.67판</div>
     </section>
   </aside>
 
@@ -794,6 +817,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=1.0.66"></script>
+  <script type="module" src="./js/app.js?v=1.0.67"></script>
 </body>
 </html>

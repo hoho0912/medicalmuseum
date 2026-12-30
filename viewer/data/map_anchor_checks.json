@@ -3,13 +3,13 @@
   "layers": {
     "1906_madeungsan": {
       "mapFile": "viewer/assets/maps/map_1906_madeungsan.jpg",
-      "mapSha256": "b227bf870d59fa1d55675a42aeb0c2a8b85e33108e2838c91ac1fe9dc483f238",
+      "mapSha256": "07464c9a57d2f17d51baa26de11d1501d55fa2b88d9a583cc257107088ea59c0",
       "imageSizePx": [
         6400,
         3520
       ],
       "overlayImage": "out/anchor_checks/1906_madeungsan/overlay.png",
-      "overlaySha256": "8f6fac32c05f4cacd532d49a90bb5dd821d235b68825a8c824e45f6962bb496b",
+      "overlaySha256": "87369989603c4714b8fd3041f9a33326732972b026bb7991feef9a3699429e67",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -62,25 +62,7 @@
           "nameKo": "월근문",
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
-          "readKind": "선 위의 점",
-          "reason": "바깥 1907 최신경성전도에 문 기호·궁장 개구부가 없고 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류. 2026-12-27 고친 월근문 좌표(-213.10, -335.10)로 거리를 다시 계산(화소는 앞과 같음)",
-          "on": "바깥 지형도",
-          "texPx": [
-            1062.0,
-            410.0
-          ],
-          "worldPos": [
-            -214.5,
-            -337.5
-          ],
-          "expectedWorldPos": [
-            -213.1,
-            -335.1
-          ],
-          "dxM": -1.4,
-          "dzM": -2.4,
-          "offsetM": 2.778,
-          "note": "바깥 1907 최신경성전도에 문 기호·궁장 개구부가 없고 궁내 도로가 곡선 궁장(개울 서변) 안쪽 길로 합류. 2026-12-27 고친 월근문 좌표(-213.10, -335.10)로 거리를 다시 계산(화소는 앞과 같음)"
+          "reason": "바깥 1903 한국경성전도에 문 기호가 없음"
         },
         "honghwamun_ne": {
           "buildingId": "w788189948",
@@ -103,32 +85,14 @@
           "dxM": -0.95,
           "dzM": 3.105,
           "offsetM": 3.247,
-          "limitM": 6.0,
-          "note": "1906 마등산실형도 원도 홍화문 북동각 요입 궁장 90도 꺾임(외각 1038.5,1441.5~내각 1011,1450 중점 1024.8,1445.8 기준 북측 반폭 -19.2px)"
+          "limitM": 6.0
         },
         "myeongjeongjeon": {
           "buildingId": "w380863260",
           "nameKo": "창경궁 명정전",
-          "status": "맞음",
-          "readKind": "건물·문 기호",
-          "on": "바깥 지형도",
-          "texPx": [
-            498.0,
-            1620.0
-          ],
-          "worldPos": [
-            -355.5,
-            -35.0
-          ],
-          "expectedWorldPos": [
-            -358.22,
-            -36.46
-          ],
-          "dxM": 2.72,
-          "dzM": 1.46,
-          "offsetM": 3.087,
-          "limitM": 5.0,
-          "note": "바깥 1907 최신경성전도 明政殿 서측 전각 사각 윤곽 중심(1:1 크롭 확인)"
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "바깥 1903 한국경성전도에서 글자 明政殿에 가리고 둘레 행각 선과 이어져 명정전 한 채의 윤곽을 가르지 못함"
         },
         "gongup_main": {
           "buildingId": "w776794476",
@@ -142,7 +106,7 @@
           "nameKo": "영희전 정전 기단",
           "status": "지도에 없음",
           "absentKind": "그려지지 않음",
-          "reason": "그 자리에 永禧殿 글자만 있고 정전이나 기단의 기호가 없음(out/anchor_checks/_yonghuijeon_main_zoom/1906_madeungsan.jpg)"
+          "reason": "그 자리에 永禧殿 글자만 있음. 바깥 1903 한국경성전도의 영희전 구역에는 동쪽 부속 건물만 그려져 있고 정전이나 기단의 기호가 없음"
         }
       }
     },
@@ -3206,6 +3170,108 @@
         }
       }
     },
+    "outer:1903_keijo_10k_polynomial2_outer": {
+      "mapFile": "viewer/data/outer_maps/outer_1903_keijo_6400.jpg",
+      "mapSha256": "a635679f21d6dfb40e68cbc689c4915f017a881f7381d908f8f506e112a3fdee",
+      "imageSizePx": [
+        6400,
+        3520
+      ],
+      "overlayImage": "out/anchor_checks/outer_1903_keijo_10k_polynomial2_outer/overlay.png",
+      "overlaySha256": "ee38256761a36c5f22b62ecdc62568254ed69a2dfdb2fc1da5bc28d534d710c0",
+      "anchors": {
+        "honghwamun": {
+          "buildingId": "w380863258",
+          "nameKo": "홍화문",
+          "status": "맞음",
+          "readKind": "건물·문 기호",
+          "on": "바깥 지형도",
+          "texPx": [
+            1004.0,
+            1580.0
+          ],
+          "worldPos": [
+            -229.0,
+            -45.0
+          ],
+          "expectedWorldPos": [
+            -226.25,
+            -46.29
+          ],
+          "dxM": -2.75,
+          "dzM": 1.29,
+          "offsetM": 3.038,
+          "limitM": 5.0,
+          "note": "弘化門 글자 옆 문 기호의 가운데"
+        },
+        "honghwamun_ne": {
+          "buildingId": "w788189948",
+          "nameKo": "창경궁 홍화문 북동각",
+          "status": "맞음",
+          "readKind": "모서리·접속부",
+          "on": "바깥 지형도",
+          "texPx": [
+            1030.0,
+            1428.0
+          ],
+          "worldPos": [
+            -222.5,
+            -83.0
+          ],
+          "expectedWorldPos": [
+            -222.8,
+            -86.48
+          ],
+          "dxM": 0.3,
+          "dzM": 3.48,
+          "offsetM": 3.493,
+          "limitM": 5.0,
+          "note": "홍화문 북쪽 담이 꺾이는 모서리"
+        },
+        "myeongjeongjeon": {
+          "buildingId": "w380863260",
+          "nameKo": "창경궁 명정전",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1903 한국경성전도에서 글자 明政殿에 가리고 둘레 행각 선과 이어져 명정전 한 채의 윤곽을 가르지 못함"
+        },
+        "wolgeunmun": {
+          "buildingId": "w613392455",
+          "nameKo": "월근문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1903 한국경성전도에 문 기호가 없음"
+        },
+        "seoninmun": {
+          "buildingId": "w613371838",
+          "nameKo": "창경궁 선인문",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1903 한국경성전도에 창경궁 동쪽 담 선만 있고 선인문 기호나 글자가 없음"
+        },
+        "yonghuijeon_main": {
+          "buildingId": "yonghuijeon_main",
+          "nameKo": "영희전 정전 기단",
+          "status": "지도에 없음",
+          "absentKind": "그려지지 않음",
+          "reason": "1903 한국경성전도의 영희전 구역에는 동쪽 부속 건물만 그려져 있고 정전이나 기단의 기호가 없음"
+        },
+        "daehan_main": {
+          "buildingId": "daehan_main",
+          "nameKo": "대한의원 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "1903년은 대한의원 본관을 짓기 전임"
+        },
+        "gongup_main": {
+          "buildingId": "w776794476",
+          "nameKo": "구 공업전습소 본관",
+          "status": "지도에 없음",
+          "absentKind": "시대에 없음",
+          "reason": "1903년은 공업전습소 본관을 짓기 전임"
+        }
+      }
+    },
     "outer:1907_keijo_10k_affine_outer": {
       "mapFile": "viewer/data/outer_maps/outer_1907_keijo_6400.jpg",
       "mapSha256": "3534b6448e2cc4a14eaff9ff7c7d6b714e8745ab877bd142273df7a14f1a916a",
@@ -3214,7 +3280,7 @@
         3520
       ],
       "overlayImage": "out/anchor_checks/outer_1907_keijo_10k_affine_outer/overlay.png",
-      "overlaySha256": "2eb1b1cd567fbf2b81c3776f835864161c370e23d37612bf2ee0c89352662fae",
+      "overlaySha256": "0758ed30025145f1014b0fc1434cf47e8c29f4aa95e136c66980b8d02b7a289b",
       "anchors": {
         "honghwamun": {
           "buildingId": "w380863258",
@@ -3245,8 +3311,8 @@
           "buildingId": "daehan_main",
           "nameKo": "대한의원 본관",
           "status": "지도에 없음",
-          "absentKind": "시대에 없음",
-          "reason": "1907년 지도 제작 당시 대한의원 본관 미건립"
+          "absentKind": "그려지지 않음",
+          "reason": "1907년 지도 제작 당시 대한의원 본관이 없어 그려지지 않음"
         },
         "hamchunmun": {
           "buildingId": "hamchunmun",
@@ -3339,8 +3405,8 @@
           "buildingId": "w776794476",
           "nameKo": "구 공업전습소 본관",
           "status": "지도에 없음",
-          "absentKind": "시대에 없음",
-          "reason": "0기 바깥 지형도 기준 구 공업전습소 본관(1908) 준공 이전"
+          "absentKind": "그려지지 않음",
+          "reason": "1907년 지도 제작 당시 공업전습소 본관이 없어 그려지지 않음"
         },
         "yonghuijeon_main": {
           "buildingId": "yonghuijeon_main",

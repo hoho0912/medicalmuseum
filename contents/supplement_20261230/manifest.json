@@ -1,0 +1,152 @@
+{
+ "items": [
+  {
+   "record_id": "supp30_endemic_lab_hanok_1916",
+   "track": "supp30",
+   "origin_region": "JP",
+   "original_language": "ja",
+   "category": "media_visual_audio",
+   "source_tier": "primary_book",
+   "reality_type": "real",
+   "title": "한옥에서 시작한 전염병·지방병 연구과(1916년)",
+   "date_or_period": "1916년 4월 설치 (1916～1921년의 일)",
+   "era_ids": [
+    2
+   ],
+   "era_scheme": "viewer8",
+   "spatial_anchor": "전염병·지방병 연구과 연구실 (옛 영희전 전사청) · 제2간호부 기숙사 (옛 연구실) · 총독부의원 병리연구실 (病理硏究室)",
+   "target_building_ids": [
+    "endemic_lab_1916",
+    "nurse_dorm2_1921",
+    "pathology_lab_1919"
+   ],
+   "anchor_precision": "building_exact",
+   "summary": "조선총독부의원은 1916년 4월 전염병 및 지방병 연구과를 새로 두고, 병원 동북쪽 구석의 조선 가옥을 고쳐 연구실로 썼다. 이 건물은 옛 영희전 전사청의 동쪽 채이고, 1916년 말 건물표에 목조 54평으로 적혀 있다. 사진은 『조선총독부의원 이십년사』에 창설 당시의 모습으로 실린 것으로, 기와지붕을 그대로 두고 유리창과 판자벽을 달았다. 1916년 말의 직원은 의관 도미나가 다다시(富永忠司, 직원표에 과장으로 적힘), 부의관 다나카마루(田中丸治平)와 가네스기(金杉榮藏), 촉탁 고바야시 하루지로 4명이었다. 『이십년사』는 그해 8월 부산에 콜레라가 들어오자 연구과장 다나카마루가 예방액을 만들어 각 도에 보냈다고 적었다. 본관 동쪽의 2층 벽돌 연구실은 1920년 10월에 완공되었으나, 설비를 마치고 연구에 쓰인 것은 1921년부터다. 1920년 말 건물표에는 연구과실이 여전히 목조 54평으로 적혀 있고, 1921년 말 평면도에는 한옥이 간호부 기숙사로 바뀌어 있다.",
+   "key_excerpt_or_fact": "初め此硏究室は醫院東北隅に在る朝鮮家屋を改造して、僅かに硏究室の態面を備へたるに過ぎなかつた。",
+   "key_excerpt_ko": "처음에 이 연구실은 병원 동북쪽 구석에 있는 조선 가옥을 고쳐 겨우 연구실의 모양을 갖춘 데 지나지 않았다.",
+   "source_title": "『朝鮮總督府醫院二十年史』(1928) 14·28쪽, 『朝鮮總督府醫院年報』 제4회(6·35쪽)·제7회(402～404쪽)·제8회(6·142쪽, 평면도)",
+   "source_institution": "통계도서관 · 국립중앙도서관 · 일본 국립국회도서관",
+   "archive_ref": "28쪽 사진 「創設當時の傳染病及地方病硏究課」",
+   "source_url": "https://mlib1.kostat.go.kr/search/detail/STS000000003353",
+   "source_check": "있음(직접 읽음)",
+   "verification_method": "이십년사와 연보의 해당 쪽 그림을 열어 읽음",
+   "rights_and_usage": "1928년 간행물 — 내부 연구용",
+   "wave": "15차",
+   "collected_date": "2026-12-30",
+   "relative_media_path": "supplement_20261230/images/supp30_endemic_lab_hanok_1916.jpg",
+   "relative_card_path": "",
+   "resolved_anchors": [
+    {
+     "id": "endemic_lab_1916",
+     "name": "전염병·지방병 연구과 연구실 (옛 영희전 전사청)",
+     "center_xz": [
+      122.6,
+      -192.8
+     ],
+     "ground_y": 44.38,
+     "height": 5.5,
+     "eras": [
+      2
+     ]
+    },
+    {
+     "id": "nurse_dorm2_1921",
+     "name": "제2간호부 기숙사 (옛 연구실)",
+     "center_xz": [
+      122.6,
+      -192.8
+     ],
+     "ground_y": 44.38,
+     "height": 5.5,
+     "eras": [
+      2
+     ]
+    },
+    {
+     "id": "pathology_lab_1919",
+     "name": "총독부의원 병리연구실 (病理硏究室)",
+     "center_xz": [
+      67.46,
+      -7.15
+     ],
+     "ground_y": 52.25,
+     "height": 15.1,
+     "eras": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "visual_description": "흑백 사진이다. 기와지붕 한옥의 안마당 쪽에 유리창과 판자벽이 있고, 문 앞에 양복을 입은 두 사람이 서 있다. 왼쪽에는 앞으로 나온 채의 지붕이 보인다."
+  },
+  {
+   "record_id": "supp30_endemic_lab_work_1916_1921",
+   "track": "supp30",
+   "origin_region": "JP",
+   "original_language": "ja",
+   "category": "media_visual_audio",
+   "source_tier": "primary_book",
+   "reality_type": "real",
+   "title": "전염병·지방병 연구과의 콜레라 예방액과 폐디스토마 연구",
+   "date_or_period": "1916～1921년",
+   "era_ids": [
+    2
+   ],
+   "era_scheme": "viewer8",
+   "spatial_anchor": "전염병·지방병 연구과 연구실 (옛 영희전 전사청) · 총독부의원 병리연구실 (病理硏究室)",
+   "target_building_ids": [
+    "endemic_lab_1916",
+    "pathology_lab_1919"
+   ],
+   "anchor_precision": "building_exact",
+   "summary": "조선총독부의원 전염병 및 지방병 연구과가 한 일을 병원 연보와 『조선총독부의원 이십년사』에서 모은 것이다. 1916년 9월 하순 부산과 인천에서 콜레라 환자가 나오자 도쿄의 전염병연구소와 기타사토연구소에 예방액을 청했으나 쉽게 받지 못했다. 경성에도 많은 양을 공급할 설비가 없어 연구과가 밤낮으로 예방액을 만들었고, 경성과 인천을 비롯한 각지의 자혜의원, 공의, 의사에게 나누어 주었다. 그해 만든 양은 약 100,325cc였다. 지바 의관은 1919년에 콜레라 예방액 27만여 명분을, 1920년에는 직접 고안한 건열 백신 5만 3천여 병을 만들었다. 지방병으로는 폐디스토마를 연구했다. 1916년에는 경기도 강화군과 장단군에서 가재 695마리, 게 115마리, 조개와 고둥 5,896개를 구해 기생충을 조사했고, 경성에서 파리 31,897마리를 잡아 종류를 갈랐다. 1917년에는 재귀열과 이질을 연구했다. 1921년에 새 연구실의 설비를 마친 뒤에는 각 도 자혜의원 의사의 연구를 지도하는 기관이 되겠다고 밝혔다.",
+   "key_excerpt_or_fact": "特ニ總督府ノ承認ヲ經テ晝夜兼行ノ狀態ニテ之カ製造ニ着手シ以テ本院ニ於ケル注射用ニ供スルノミナラス京城仁川ヲ初トシ各地ヨリ希望セラレタル慈惠醫院、公醫及一般醫師ニ分與セリ其量約十萬三百二十五立方糎ニ達セリ",
+   "key_excerpt_ko": "특별히 총독부의 승인을 거쳐 밤낮을 이어 이를 제조하기 시작했다. 본원의 주사용으로 썼을 뿐 아니라 경성과 인천을 비롯해 각지에서 희망한 자혜의원, 공의 및 일반 의사에게 나누어 주었다. 그 양은 약 100,325cc에 이르렀다.",
+   "source_title": "『朝鮮總督府醫院年報』 제4회(264～266쪽)·제5회(287～289쪽)·제8회(6쪽), 『朝鮮總督府醫院二十年史』(1928) 28～29쪽",
+   "source_institution": "국립중앙도서관 · 일본 국립국회도서관 · 통계도서관",
+   "archive_ref": "제4회 연보 264쪽 「傳染病及地方病硏究科業蹟」",
+   "source_url": "https://viewer.nl.go.kr/nlmivs/viewWonmun_js.jsp?cno=CNTS-00048003071",
+   "source_check": "있음(직접 읽음)",
+   "verification_method": "이십년사와 연보의 해당 쪽 그림을 열어 읽음",
+   "rights_and_usage": "1917～1928년 간행물 — 내부 연구용",
+   "wave": "15차",
+   "collected_date": "2026-12-30",
+   "relative_media_path": "supplement_20261230/images/supp30_endemic_lab_work_1916_1921.jpg",
+   "relative_card_path": "",
+   "resolved_anchors": [
+    {
+     "id": "endemic_lab_1916",
+     "name": "전염병·지방병 연구과 연구실 (옛 영희전 전사청)",
+     "center_xz": [
+      122.6,
+      -192.8
+     ],
+     "ground_y": 44.38,
+     "height": 5.5,
+     "eras": [
+      2
+     ]
+    },
+    {
+     "id": "pathology_lab_1919",
+     "name": "총독부의원 병리연구실 (病理硏究室)",
+     "center_xz": [
+      67.46,
+      -7.15
+     ],
+     "ground_y": 52.25,
+     "height": 15.1,
+     "eras": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "visual_description": "제4회 연보 264쪽이다. 「전염병 및 지방병 연구과 업적」이라는 제목 아래 콜레라 예방액을 만든 일과 폐디스토마 연구가 세로쓰기로 인쇄되어 있다."
+  }
+ ]
+}

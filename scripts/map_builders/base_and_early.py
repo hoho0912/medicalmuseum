@@ -559,7 +559,7 @@ def _compute_coverage_pct(eval_fn, valid_src_rect, out_w, out_h):
     return round(100.0 * cov_all / tot_all, 2), round(100.0 * cov_core / tot_core, 2)
 
 
-# 0·1기 바깥 바탕: 1907년 경성 지도(1:10,000, 반시계 90도 정립 2667x3750) 2조각 닮음 변환 기준점·앵커 검증점 표.
+# 1기 바깥 바탕(0기는 2026-12-29부터 1903년 지도, 아래 KEIJO_1903_GCPS): 1907년 경성 지도(1:10,000, 반시계 90도 정립 2667x3750) 2조각 닮음 변환 기준점·앵커 검증점 표.
 # 창경궁(서측 조각)과 연건동·영희전·대학천(동측 조각) 사이에 약 21m의 원도 편위가 있어
 # 창경궁 앞 큰길 동변(KEIJO_1907_CUT_LINE_XZ)을 경계로 2조각 4자유도 닮음 변환(similarity)으로 맞춘다.
 # 6대 앵커(홍화문·대한의원 본관·함춘문·선인문·월근문·홍화문 북동각)는 기준점에서 제외하고 검증점으로만 사용한다.
@@ -980,6 +980,85 @@ def build_outer_1907_keijo(out_size=HIGH_SIZE, save_outer_copy=True):
     return warped
 
 
+# 0기 바깥 바탕: 1903년 「韓國京城全圖」(京釜鐵道株式會社, 1:10,000, 프랑스 국립도서관 원본 9097x12440). 2026-12-29 사용자 말씀으로 0기만 1907년 지도에서 바꿨다.
+# 맞춤은 기준문서/고지도_정합보정_실무기준.md 3절의 차례로 정했다: 헬메르트·다항식 1은 홍화문 북동각이 앵커 한도를 넘고, 다항식 2가 통과한 첫 방법이다(같은 문서 5절 표).
+# 좌표는 앵커(특징점 사전)와 1913년 지적원도·1916년 부지평면도·1922년 경성도·오늘의 한양도성에서, 화소는 원본에서 읽었다.
+KEIJO_1903_SRC = "bnf_1903_kankoku_keijo_zenzu_9097x12440.jpg"
+KEIJO_1903_GCPS = [
+    ( -226.25,   -46.29,  5298.0,  7392.3, "홍화문 (앵커, 문 기호)"),
+    ( -222.80,   -86.48,  5308.0,  7350.5, "창경궁 홍화문 북동각 (앵커, 담 모서리)"),
+    ( -215.78,    -7.63,  5314.5,  7428.5, "창경궁 남십자각 (담 모서리)"),
+    ( -282.39,   -41.09,  5240.5,  7389.5, "명정문 (문 기호가 붙은 행각)"),
+    ( -172.70,   156.60,  5330.3,  7626.3, "창경궁 동남각 궁장 모서리"),
+    (  146.30,  -320.80,  5747.2,  7118.5, "영희전 권역 경계 북동 끝"),
+    (  263.00,  -231.70,  5873.7,  7242.3, "영희전 외삼문 앞길 북쪽 선과 대학천 서쪽 길의 모서리 (1913 지적원도)"),
+    (  289.30,  -117.20,  5883.7,  7358.3, "장경교 가운데 (1913 지적원도의 다리 기호)"),
+    (  339.50,   247.00,  5904.7,  7794.2, "신교 가운데 (1922 경성도의 길과 개천이 만나는 곳)"),
+    (  -86.60,   364.80,  5415.5,  7860.9, "원남동 남북 길과 남쪽 길이 만나는 곳 (1916)"),
+    ( -101.80,   312.10,  5399.8,  7802.6, "원남동 95번지 북동 모서리 (1916)"),
+    (  -39.40,   232.70,  5484.6,  7719.7, "원남동 101번지 북동 모서리 (1916)"),
+    ( -141.10,   249.20,  5356.6,  7727.3, "원남동 골목 북쪽 선과 창경궁로 동쪽 선의 모서리 (1916)"),
+    (  876.00,  -215.00,  6572.0,  7330.2, "낙산 한양도성 동쪽으로 가장 나온 곳"),
+    (  803.00,   -31.00,  6475.6,  7520.5, "낙산 한양도성 서쪽으로 가장 들어간 곳"),
+    (  837.00,   287.00,  6491.7,  7894.1, "낙산 한양도성 남쪽 굽이"),
+]
+KEIJO_1903_CHECK_PTS = [
+    (  164.10,  -244.60,  5773.6,  7207.6, "영희전 외삼문 앞길 북쪽 선의 서쪽 끝 (1913)"),
+    (  163.10,  -198.00,  5759.0,  7246.0, "영희전 권역 경계 남동 모서리"),
+    (  397.00,   250.00,  5970.0,  7800.0, "신교 동쪽 길과 남북 길이 만나는 곳 (1922)"),
+    (  255.70,  -333.30,  5874.5,  7109.0, "영희전 북쪽 길과 대학천 서쪽 길이 만나는 곳 (1913)"),
+    (  -33.60,   263.00,  5494.3,  7749.6, "원남동 골목 남동 바깥 모서리 (1916)"),
+    ( -125.30,   373.60,  5356.3,  7875.1, "원남동 남쪽 길 북쪽 선과 창경궁로 동쪽 선의 모서리 (1916)"),
+    (  859.00,   153.00,  6522.1,  7776.4, "낙산 한양도성 동쪽 굽이(남)"),
+]
+OUTER_1903_LABEL = "1903_keijo_10k_polynomial2_outer"
+OUTER_1903_FILE = "outer_1903_keijo_6400.jpg"
+QGIS_GDAL_DIR = "/Applications/QGIS.app/Contents/MacOS"
+
+
+def build_outer_1903_keijo(out_size=HIGH_SIZE, save_outer_copy=True):
+    """1903년 韓國京城全圖 한 장을 GDAL 다항식 2(gdalwarp -order 2, QGIS 지리참조자와 같은 변환)로 놓는다."""
+    import subprocess
+    import tempfile
+    w, h = out_size
+    x0, x1, z0, z1 = bg.X_MIN, bg.X_MIN + W_M, bg.Z_MIN, bg.Z_MIN + D_M
+    with tempfile.TemporaryDirectory() as td:
+        gcp_tif, out_tif = os.path.join(td, "gcp.vrt"), os.path.join(td, "out.tif")
+        args = [os.path.join(QGIS_GDAL_DIR, "gdal_translate"), "-q", "-of", "VRT"]
+        for x, z, u, v, _ in KEIJO_1903_GCPS:
+            args += ["-gcp", str(u), str(v), str(x), str(-z)]
+        subprocess.run(args + [bg.src(KEIJO_1903_SRC), gcp_tif], check=True)
+        subprocess.run([
+            os.path.join(QGIS_GDAL_DIR, "gdalwarp"), "-q", "-order", "2", "-r", "cubic", "-et", "0",
+            "-te", str(x0), str(-z1), str(x1), str(-z0), "-ts", str(w), str(h), gcp_tif, out_tif,
+        ], check=True)
+        warped = Image.open(out_tif).convert("RGB")
+        warped.load()
+    if save_outer_copy and out_size == HIGH_SIZE:
+        outer_dir = os.path.join(BASE_DIR, "viewer", "data", "outer_maps")
+        os.makedirs(outer_dir, exist_ok=True)
+        warped.save(os.path.join(outer_dir, OUTER_1903_FILE), quality=92, subsampling=2, optimize=True)
+    return warped
+
+
+def build_1906_madeungsan(outer_backdrop_rgb, outer_backdrop_label=OUTER_1903_LABEL):
+    """0기 map_1906_madeungsan.jpg (6400x3520): 마등산실형도 바깥에 1903년 韓國京城全圖를 깐다."""
+    return build_early_map(
+        layer_key="1906_madeungsan",
+        src_name="jsg_1906_madeungsan_RD04549.jpg",
+        out_filename="map_1906_madeungsan.jpg",
+        valid_src_rect=(285, 265, 3250, 2355),
+        feather_px=24,
+        outer_backdrop_rgb=outer_backdrop_rgb,
+        outer_backdrop_label=outer_backdrop_label,
+        out_size=HIGH_SIZE,
+        quality=92,
+        preserve_thin_ink=False,
+        keep_world_polys=keep_polys_1906(),
+        keep_buffer_m=8.0,
+    )
+
+
 # 1906 마등산실형도에서 남길 곳(월드 X,Z m): 측량 전체 경계, 경계 밖에 그려진 길·건물·땅 이름.
 # 원도의 제목(馬登山實形圖)·방위표·날짜(光武十年七月日)·범례 표(註記)·축척 글과 빈 종이는 남기지 않는다.
 # 다각형은 2026-12-17 세션 622797c9가 지도 그림에 월드 눈금을 겹쳐 읽었다.
@@ -1139,20 +1218,8 @@ def run_all():
 
     # 3. 0기 map_1906_madeungsan.jpg 고해상도(6400x3520) 재구축
     print("[3/4] Rebuilding map_1906_madeungsan.jpg (6400x3520, quality=92)...")
-    comp_1906, info_1906 = build_early_map(
-        layer_key="1906_madeungsan",
-        src_name="jsg_1906_madeungsan_RD04549.jpg",
-        out_filename="map_1906_madeungsan.jpg",
-        valid_src_rect=(285, 265, 3250, 2355),
-        feather_px=24,
-        outer_backdrop_rgb=outer_backdrop_rgb,
-        outer_backdrop_label=outer_label,
-        out_size=HIGH_SIZE,
-        quality=92,
-        preserve_thin_ink=False,
-        keep_world_polys=keep_polys_1906(),
-        keep_buffer_m=8.0,
-    )
+    outer_1903_rgb = build_outer_1903_keijo(out_size=HIGH_SIZE)
+    comp_1906, info_1906 = build_1906_madeungsan(outer_1903_rgb)
     print(
         f"  Saved map_1906_madeungsan.jpg ({info_1906['outputSizePx']}, {info_1906['fileBytes']:,} B, "
         f"native={info_1906['nativePxPerM']} px/m, upscale={info_1906['upscaleRatio']}, chkRMS={info_1906['checkPointRmsM']}m)"
@@ -1267,8 +1334,12 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--only-1908", action="store_true", help="Reuse existing outer_1907_keijo_6400.jpg and rebuild only 1908_changgyeong and 1908_blueprint")
+    ap.add_argument("--only-1906", action="store_true", help="0기 바깥 바탕(1903 韓國京城全圖)과 map_1906_madeungsan.jpg만 다시 만든다")
     args = ap.parse_args()
-    if args.only_1908:
+    if args.only_1906:
+        _, info = build_1906_madeungsan(build_outer_1903_keijo(out_size=HIGH_SIZE))
+        print({k: info[k] for k in ("fileBytes", "nativePxPerM", "canvasCoveragePct", "coreCoveragePct", "checkPointRmsM", "outerBackdrop")})
+    elif args.only_1908:
         outer_p = os.path.join(BASE_DIR, "viewer", "data", "outer_maps", "outer_1907_keijo_6400.jpg")
         outer_rgb = Image.open(outer_p).convert("RGB") if os.path.exists(outer_p) else build_outer_1907_keijo(out_size=HIGH_SIZE)
         build_1908_changgyeong(outer_rgb, outer_backdrop_label=OUTER_1907_LABEL)

@@ -6,10 +6,14 @@
   python3 scripts/map_anchor_check.py set <지도키|outer:바깥바탕> <앵커키> <u> <v> --on 원도|"바깥 지형도" [--note "..."]
   python3 scripts/map_anchor_check.py absent <지도키|outer:바깥바탕> <앵커키> --kind "시대에 없음"|"그려지지 않음" [--reason "..."]
   python3 scripts/map_anchor_check.py show [<지도키|outer:바깥바탕>]
+  python3 scripts/map_anchor_check.py points <맞춤점.csv> --new      맞춤점 목록을 새로 만든다(앵커 줄이 먼저 들어 있음)
+  python3 scripts/map_anchor_check.py points <맞춤점.csv> [--final]  맞춤을 계산하기 전에 목록을 검사하고, 통과하면 QGIS용 .points 파일을 쓴다
 """
 
 import argparse
+import csv
 import json
+import math
 import os
 import sys
 import tempfile
@@ -37,6 +41,8 @@ ROAD_VECTOR_KEY_MAP = {
     "era2": "roadsEra2",
     "era3": "roadsEra3",
     "era6": "roadsEra6",
+    "ortho1996": "roadsOrtho1996",
+    "map1908cg": "roads1908cg",
     "map1913": "roads1913",
     "map1922": "roads1922",
     "map1936": "roads1936",
@@ -551,6 +557,84 @@ def cmd_show(args):
         print(f"| {mk} | " + " | ".join(cells) + " |")
 
 
+POINT_COLUMNS = ("이름", "쓰임", "원본 화소 x", "원본 화소 y", "좌표 동", "좌표 북", "읽은 차례", "사전 점 id", "비고")
+POINT_LEFT_OUT = ms.ANCHOR_ABSENT_KINDS + ("사용자 말씀으로 뺌",)
+POINT_USES = ("맞춤", "확인") + POINT_LEFT_OUT
+POINT_READ_ORDERS = ("원도 먼저", "겹쳐 찾음")
+
+
+def check_points(rows, landmark_ids, anchor_defs, final=False):
+    """맞춤점 목록을 정합 실무기준 2절 1·4·7번으로 검사한다. (걸린 것, 사전에 없는 점 이름)을 돌려준다."""
+    bad, not_in_dict, by_id = [], [], {}
+    for i, r in enumerate(rows, 2):
+        name, use, order = r["이름"] or f"{i}번째 줄", r["쓰임"], r["읽은 차례"]
+        if r["사전 점 id"]:
+            by_id[r["사전 점 id"]] = r
+        if use not in POINT_USES:
+            bad.append(f"{name}: 쓰임 칸이 「{use}」이다(허용 {', '.join(POINT_USES)})")
+            continue
+        if use in POINT_LEFT_OUT:
+            if not r["비고"]:
+                bad.append(f"{name}: 「{use}」의 까닭이 비고 칸에 없다")
+            continue
+        for col in ("원본 화소 x", "원본 화소 y", "좌표 동", "좌표 북"):
+            try:
+                ok = math.isfinite(float(r[col]))
+            except ValueError:
+                ok = False
+            if not ok:
+                bad.append(f"{name}: {col} 칸이 숫자가 아니다")
+        if order not in POINT_READ_ORDERS:
+            bad.append(f"{name}: 읽은 차례 칸이 비었다(허용 {', '.join(POINT_READ_ORDERS)})")
+        elif order == "겹쳐 찾음" and use == "확인":
+            bad.append(f"{name}: 두 지도를 겹쳐 찾은 점은 확인용으로 쓰지 않는다(2절 4번)")
+        if r["사전 점 id"] not in landmark_ids:
+            not_in_dict.append(name)
+    for a in anchor_defs:
+        found = [by_id[k] for k in a["landmarkIds"] if k in by_id]
+        if not found:
+            bad.append(f"앵커 {a['nameKo']}: 목록에 줄이 없다(2절 1번)")
+        elif any(r["쓰임"] == "확인" for r in found):
+            bad.append(f"앵커 {a['nameKo']}: 확인용으로만 들어 있다. 맞춤으로 바꾼다(2절 1번)")
+    if final:
+        bad += [f"{n}: 특징점 사전에 없다(2절 7번)" for n in not_in_dict]
+    return bad, not_in_dict
+
+
+def cmd_points(args):
+    path = os.path.abspath(args.csv_file)
+    if args.new:
+        if os.path.exists(path):
+            raise SystemExit(f"이미 있는 파일이다: {path}")
+        with open(path, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(POINT_COLUMNS)
+            for a in ms.MAP_ANCHORS:
+                w.writerow([f"{a['nameKo']}(앵커)", "", "", "", "", "", "", a["landmarkIds"][0], ""])
+        print(f"만듦: {path} (앵커 {len(ms.MAP_ANCHORS)}줄)")
+        return
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        missing = [c for c in POINT_COLUMNS if c not in (rd.fieldnames or [])]
+        if missing:
+            raise SystemExit(f"걸린 것: 칸이 없다 — {', '.join(missing)}. points --new로 만든 목록에 적는다.")
+        rows = [{c: (r.get(c) or "").strip() for c in POINT_COLUMNS} for r in rd]
+    bad, not_in_dict = check_points(rows, set(ms.load_landmark_points()), ms.MAP_ANCHORS, final=args.final)
+    fit = [r for r in rows if r["쓰임"] == "맞춤"]
+    print(f"맞춤 {len(fit)} · 확인 {sum(r['쓰임'] == '확인' for r in rows)} · 특징점 사전에 없는 점 {len(not_in_dict)}")
+    if bad:
+        print(f"걸린 것 {len(bad)}")
+        for b in bad:
+            print(f"- {b}")
+        raise SystemExit(1)
+    out = os.path.splitext(path)[0] + ".points"
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("mapX,mapY,sourceX,sourceY,enable,dX,dY,residual\n")
+        for r in fit:
+            f.write(f"{r['좌표 동']},{r['좌표 북']},{r['원본 화소 x']},{-float(r['원본 화소 y'])},1,0,0,0\n")
+    print(f"걸린 것 0 · QGIS용 맞춤점 파일: {out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description="배경지도 및 바깥 지형도 기준 건물(앵커) 검수 시트 생성 및 판정 기록 도구")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -588,6 +672,12 @@ def main():
     p_show.add_argument("map_key", nargs="?", default=None, help="특정 지도 키 (생략 시 17종 + 바깥 3종 전체)")
     p_show.add_argument("--records-file", default=DEFAULT_RECORDS_FILE, help="기록 JSON 경로")
     p_show.set_defaults(func=cmd_show)
+
+    p_pt = sub.add_parser("points", help="맞춤을 계산하기 전에 맞춤점 목록 검사(정합 실무기준 2절 1·4·7번)")
+    p_pt.add_argument("csv_file", help="맞춤점 목록 csv 경로")
+    p_pt.add_argument("--new", action="store_true", help="앵커 줄이 들어 있는 빈 목록을 만든다")
+    p_pt.add_argument("--final", action="store_true", help="뷰어에 넣을 때: 특징점 사전에 없는 점도 걸린 것으로 센다")
+    p_pt.set_defaults(func=cmd_points)
 
     args = ap.parse_args()
     args.func(args)

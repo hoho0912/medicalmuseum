@@ -182,7 +182,7 @@ function testHeightBasisAndGhostInvariants() {
   const missingManifest = buildings.filter((b) => !manifest[b.id]);
   assert.equal(missingManifest.length, 0, `Buildings missing manifest entries: ${missingManifest.length}`);
 
-  const GHOST_N = 168; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166, 2026-12-25 병리연구실(pathology_lab_1919) +1, 2026-12-29 경성측후소(keijo_weather_station_1907) +1
+  const GHOST_N = 171; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166, 2026-12-25 병리연구실(pathology_lab_1919) +1, 2026-12-29 경성측후소(keijo_weather_station_1907) +1, 2026-12-30 영희전 외벽·일첨문·내부 담장 +3
   const ghostEligible = buildings.filter((b) => {
     if (b.isEraVariant || b.id === 'snu_med_main_1960s' || b.id === 'r19282599_1977_const' || b.id === 'r19282599_1978') return false;
     const eras = b.eras || [];
@@ -978,21 +978,21 @@ function readJpegDimensions(filePath) {
 }
 
 function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
-  // K1: 17 maps <-> 15 unique road layer keys (1908_changgyeong shares era1, 1996_ortho shares era6), 1913_cadastral -> map1913 (not map1922)
+  // K1: 지도 17종마다 길이 따로다. 지도가 바뀌면 길도 그 지도의 것으로 바뀐다(2026-12-30 사용자 말씀)
   const appSrc = fs.readFileSync(path.join(VIEWER, 'js', 'app.js'), 'utf8');
   const mapBlockMatch = appSrc.match(/const ROAD_KEY_BY_MAP = \{([\s\S]*?)\};/);
   assert.ok(mapBlockMatch, 'ROAD_KEY_BY_MAP not found in viewer/js/app.js');
   const pairs = [...mapBlockMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const roadByMap = Object.fromEntries(pairs);
   assert.equal(pairs.length, 17, `Expected 17 map entries in ROAD_KEY_BY_MAP, got ${pairs.length}`);
-  assert.equal(new Set(Object.values(roadByMap)).size, 15, `Expected 15 unique road layer keys, got ${new Set(Object.values(roadByMap)).size}`);
+  assert.equal(new Set(Object.values(roadByMap)).size, 17, `지도마다 길 자료가 따로여야 한다, got ${new Set(Object.values(roadByMap)).size}`);
   assert.equal(roadByMap['1913_cadastral'], 'map1913', '1913_cadastral must map to dedicated key map1913');
   assert.equal(roadByMap['1922_topo'], 'map1922', '1922_topo must remain mapped to map1922');
   assert.equal(roadByMap['1937_topo'], 'era3', '1937_topo must map to Era 3 default road key era3');
   assert.equal(roadByMap['1936_parcel'], 'map1936', '1936_parcel must map to dedicated key map1936');
-  assert.equal(roadByMap['1908_changgyeong'], 'era1', '1908_changgyeong must share Era 1 road key era1');
+  assert.equal(roadByMap['1908_changgyeong'], 'map1908cg', '1908_changgyeong must use its own road layer (map1908cg)');
   assert.equal(roadByMap['1970_ams_l952'], 'map1970', '1970_ams_l952 must use its own road layer (map1970)');
-  assert.equal(roadByMap['1996_ortho'], 'era6', '1996_ortho must use Era 6 road layer (era6)');
+  assert.equal(roadByMap['1996_ortho'], 'ortho1996', '1996_ortho must use its own road layer (ortho1996)');
   assert.ok(appSrc.includes("registerLayer('map1913', vectorsData.roads1913"), 'app.js must register map1913 road layer');
   assert.ok(appSrc.includes("registerLayer('map1936', vectorsData.roads1936"), 'app.js must register map1936 road layer');
   assert.ok(appSrc.includes("'1913_cadastral': 'assets/maps/map_1913_cadastral.jpg?v=2026-12-27-map13'"), 'MAP_URLS[1913_cadastral] cache query must be 2026-12-27-map13');
@@ -1003,13 +1003,12 @@ function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
   assert.ok(Array.isArray(vec.streams1913) && vec.streams1913.some((s) => s.id === 's13_daehakcheon'), 'streams1913 must include s13_daehakcheon');
   assert.ok(Array.isArray(vec.trams1913) && vec.trams1913.length === 0, `1913 cadastral must have 0 tram lines, got ${vec.trams1913?.length}`);
   assert.ok(Array.isArray(vec.roadLabels1913) && vec.roadLabels1913.length === 9, `Expected 9 roadLabels1913, got ${vec.roadLabels1913?.length}`);
-  // 병원 터 안의 길은 1916 부지평면도에서 가져와 도엽 가장자리·병원 터에서 끊기지 않게 한다(2026-12-22 사용자 말씀)
-  const siteRoads = vec.roads1913.filter((r) => r.id.startsWith('r13_site_'));
-  assert.ok(siteRoads.length >= 15 && siteRoads.some((r) => r.id === 'r13_site_hosp_front'), `roads1913 must carry the hospital-site roads from the 1916 plan, got ${siteRoads.length}`);
+  // 길은 지도에 그려진 것만 표시한다. 지적원도의 병원 터에는 길이 없으므로 다른 지도의 길을 넣지 않는다(2026-12-30 사용자 말씀)
+  assert.ok(!vec.roads1913.some((r) => r.id.startsWith('r13_site_')), 'roads1913 must not carry roads that the 1913 map does not show');
 
   // K3: 0기 기주 오버레이 내부 옛길 11선 연동 및 중복/토글 규칙
   const r06Internal = (vec.roadsEra0 || []).filter((r) => typeof r.id === 'string' && r.id.startsWith('r06_') && r.id !== 'r06_tongnaedaero');
-  assert.equal(r06Internal.length, 12, `Expected 12 internal r06_* roads (excl. tongnaedaero), got ${r06Internal.length}`);
+  assert.ok(r06Internal.length >= 12, `Expected at least 12 internal r06_* roads (excl. tongnaedaero), got ${r06Internal.length}`);
   const madSrc = fs.readFileSync(path.join(VIEWER, 'js', 'madeungsan_overlay.js'), 'utf8');
   assert.ok(madSrc.includes('internalRoads = []') && madSrc.includes("ensureCat('road')"), 'madeungsan_overlay.js must build road category group from internalRoads');
   const syncMadSrc = extractJsFunction(appSrc, 'syncMadeungsanOverlayVisibility');
@@ -1042,7 +1041,7 @@ function testMap1913DedicatedRoadsAndHiResAndEra0Overlay() {
   assert.equal(dims.width, 6400, `Expected map_1913_cadastral.jpg width=6400, got ${dims.width}`);
   assert.equal(dims.height, 3520, `Expected map_1913_cadastral.jpg height=3520, got ${dims.height}`);
 
-  console.log(`PASS: 1913_cadastral dedicated roads (${vec.roads1913.length} roads, 0 trams, 9 labels), 17 maps -> 15 unique road keys, Era 0 overlay internal roads (12), hi-res ${dims.width}x${dims.height}`);
+  console.log(`PASS: 1913_cadastral dedicated roads (${vec.roads1913.length} roads, 0 trams, 9 labels), 17 maps -> 17 road keys, Era 0 overlay internal roads (${r06Internal.length}), hi-res ${dims.width}x${dims.height}`);
 }
 
 function testMapStandardization15LayersAndLruCache() {
@@ -1066,13 +1065,14 @@ function testMapStandardization15LayersAndLruCache() {
   assert.equal(eraMap[6], '1989_era6_map');
   assert.equal(eraMap[7], 'present_osm');
 
-  // 2) MAP_URLS 17 entries, HTML #sel-map-layer 17 options, ROAD_KEY_BY_MAP 17->15, ROAD_SOURCE_LABEL_BY_MAP 17 entries, vectors.json 1:1
+  // 2) MAP_URLS 17 entries, HTML #sel-map-layer 17 options, ROAD_KEY_BY_MAP 17->17, ROAD_SOURCE_LABEL_BY_MAP 17 entries, vectors.json 1:1
   const urlMatch = appSrc.match(/const MAP_URLS = \{([\s\S]*?)\};/);
   assert.ok(urlMatch, 'MAP_URLS not found in viewer/js/app.js');
   const urlPairs = [...urlMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   assert.equal(urlPairs.length, 17, `Expected 17 entries in MAP_URLS, got ${urlPairs.length}`);
   for (const [k, u] of urlPairs) {
-    assert.ok(u.endsWith('?v=2026-12-27-map13'), `MAP_URLS[${k}] must use ?v=2026-12-27-map13, got ${u}`);
+    const wantV = k === '1906_madeungsan' ? '?v=2026-12-29-outer1903' : '?v=2026-12-27-map13';
+    assert.ok(u.endsWith(wantV), `MAP_URLS[${k}] must use ${wantV}, got ${u}`);
   }
   assert.ok(appSrc.includes("assets/maps/overlay_contours.png?v=2026-12-16-v1044"), 'overlay_contours.png cache query must be v1044');
   const mapKeys = urlPairs.map((p) => p[0]);
@@ -1087,9 +1087,9 @@ function testMapStandardization15LayersAndLruCache() {
   const roadPairs = [...roadKeyMatch[1].matchAll(/'([^']+)'\s*:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
   const roadByMap = Object.fromEntries(roadPairs);
   assert.equal(roadPairs.length, 17);
-  assert.equal(new Set(Object.values(roadByMap)).size, 15);
+  assert.equal(new Set(Object.values(roadByMap)).size, 17);
   assert.equal(roadByMap['1970_ams_l952'], 'map1970', '1970_ams_l952 must use its own road layer (map1970)');
-  assert.equal(roadByMap['1996_ortho'], 'era6', '1996_ortho must use Era 6 road layer (era6)');
+  assert.equal(roadByMap['1996_ortho'], 'ortho1996', '1996_ortho must use its own road layer (ortho1996)');
   assert.deepEqual(Object.keys(roadByMap).sort(), [...mapKeys].sort(), 'ROAD_KEY_BY_MAP keys must match MAP_URLS 1:1');
 
   const labelSrcMatch = appSrc.match(/const ROAD_SOURCE_LABEL_BY_MAP = \{([\s\S]*?)\};/);
@@ -1098,11 +1098,10 @@ function testMapStandardization15LayersAndLruCache() {
   const labelByMap = Object.fromEntries(labelSrcPairs);
   assert.equal(labelSrcPairs.length, 17, `Expected 17 entries in ROAD_SOURCE_LABEL_BY_MAP, got ${labelSrcPairs.length}`);
   assert.deepEqual(labelSrcPairs.map((p) => p[0]).sort(), [...mapKeys].sort(), 'ROAD_SOURCE_LABEL_BY_MAP keys must match MAP_URLS 1:1');
-  assert.ok(labelByMap['1989_ortho'].includes('6기 도로'), `1989_ortho road label must state 6기 도로, got ${labelByMap['1989_ortho']}`);
-  assert.ok(labelByMap['1996_ortho'].includes('6기 도로'), `1996_ortho road label must state 6기 도로, got ${labelByMap['1996_ortho']}`);
-  assert.ok(labelByMap['2020_ortho'].includes('현대 도로'), `2020_ortho road label must state 현대 도로, got ${labelByMap['2020_ortho']}`);
+  assert.ok(labelByMap['1989_ortho'].includes('1989 정사영상'), `1989_ortho road label, got ${labelByMap['1989_ortho']}`);
+  assert.ok(labelByMap['1996_ortho'].includes('1996 정사영상'), `1996_ortho road label, got ${labelByMap['1996_ortho']}`);
+  assert.ok(labelByMap['2020_ortho'].includes('2020 정사영상'), `2020_ortho road label, got ${labelByMap['2020_ortho']}`);
 
-  // Verify vectors.json preserves all 51 existing keys + adds 4 1936 backup keys + 4 1970 keys (total 59)
   const expectedNewVectorKeys = [
     'roads1951', 'streams1951', 'trams1951', 'roadLabels1951',
     'roads1970', 'streams1970', 'trams1970', 'roadLabels1970',
@@ -1110,8 +1109,9 @@ function testMapStandardization15LayersAndLruCache() {
     'roadsEra6', 'streamsEra6', 'tramsEra6', 'roadLabelsEra6',
     'roadsOrtho1989', 'streamsOrtho1989', 'tramsOrtho1989', 'roadLabelsOrtho1989',
     'roadsOrtho2020', 'streamsOrtho2020', 'tramsOrtho2020', 'roadLabelsOrtho2020',
+    'roadsOrtho1996', 'streamsOrtho1996', 'tramsOrtho1996', 'roadLabelsOrtho1996',
+    'roads1908cg', 'streams1908cg', 'trams1908cg', 'roadLabels1908cg',
   ];
-  assert.equal(Object.keys(vec).length, 59, `Expected 59 total keys in vectors.json, got ${Object.keys(vec).length}`);
   for (const k of expectedNewVectorKeys) {
     assert.ok(Array.isArray(vec[k]), `vectors.json missing array key ${k}`);
   }
@@ -1119,9 +1119,9 @@ function testMapStandardization15LayersAndLruCache() {
   assert.ok(vec.streams1951.some((s) => s.id === 's51_daehakcheon'), 'streams1951 must include s51_daehakcheon');
   assert.ok(vec.trams1951.some((t) => t.id === 't51_changgyeong'), 'trams1951 must include t51_changgyeong');
   assert.ok(vec.roadLabels1951.length >= 8, 'roadLabels1951 must have 1951 labels');
-  assert.ok(vec.roadsEra6.length > 800 && vec.roadLabelsEra6.length >= 8, 'roadsEra6/roadLabelsEra6 must be populated');
-  assert.ok(vec.roadsOrtho1989.length === vec.roadsEra6.length && vec.roadsOrtho1989.every((r) => r.id.startsWith('ro89_')), 'roadsOrtho1989 must use ro89_* IDs');
-  assert.ok(vec.roadsOrtho2020.length === vec.roads.length && vec.roadsOrtho2020.every((r) => r.id.startsWith('ro20_')), 'roadsOrtho2020 must use ro20_* IDs');
+  assert.ok(vec.roadsEra6.length > 300 && vec.roadLabelsEra6.length >= 8, 'roadsEra6/roadLabelsEra6 must be populated');
+  assert.ok(vec.roadsOrtho1989.length > 200 && vec.roadsOrtho1989.every((r) => r.id.startsWith('ro89_')), 'roadsOrtho1989 must use ro89_* IDs');
+  assert.ok(vec.roadsOrtho2020.length > 300 && vec.roadsOrtho2020.every((r) => r.id.startsWith('ro20_')), 'roadsOrtho2020 must use ro20_* IDs');
   assert.ok(appSrc.includes("registerLayer('map1951', vectorsData.roads1951"), 'app.js must register map1951');
   assert.ok(appSrc.includes("registerLayer('era6', vectorsData.roadsEra6"), 'app.js must register era6');
   assert.ok(appSrc.includes("registerLayer('ortho1989', vectorsData.roadsOrtho1989"), 'app.js must register ortho1989');

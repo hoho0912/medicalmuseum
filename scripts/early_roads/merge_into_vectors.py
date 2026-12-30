@@ -3,6 +3,7 @@
 지원 파일(우선 순위):
   - 1906_madeungsan(0기 기본): roads_1906.json -> fallback roads_era0.json  => roadsEra0 / streamsEra0 / tramsEra0 / roadLabelsEra0
   - 1908_blueprint (1기 기본): roads_1908.json -> fallback roads_era1.json  => roadsEra1 / streamsEra1 / tramsEra1 / roadLabelsEra1
+  - 1908_changgyeong(1기 비교): roads_1908cg.json                          => roads1908cg / streams1908cg / trams1908cg / roadLabels1908cg
   - 1913_cadastral          : roads_1913.json                              => roads1913 / streams1913 / trams1913 / roadLabels1913
   - 1916_site      (2기 기본): roads_1916.json -> fallback roads_era2.json  => roadsEra2 / streamsEra2 / tramsEra2 / roadLabelsEra2
   - 1922_topo               : roads_1922.json                              => roads1922 / streams1922 / trams1922 / roadLabels1922
@@ -25,7 +26,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 VECTORS = os.path.join(ROOT, "viewer", "data", "vectors.json")
-KINDS = {"primary", "secondary", "tertiary", "residential", "service", "path", "footway"}
+KINDS = {"primary", "secondary", "tertiary", "residential", "service", "path", "footway",
+         "primary_link", "living_street", "steps", "pedestrian", "busway"}   # 뒤 5가지는 현대 OSM 길
 
 
 def _clean_pts(pts):
@@ -59,6 +61,8 @@ def _load_one(path, allow_sidewalk=False):
             "pts": pts,
             "source": r.get("source", ""),
         })
+        if len(r.get("ws") or []) == len(pts):   # 점마다의 폭(trace_roads.py)
+            roads[-1]["ws"] = [round(float(w), 1) for w in r["ws"]]
     streams = []
     for s in d.get("streams", []):
         if len(s.get("pts") or []) < 2:
@@ -102,6 +106,7 @@ def _first_existing(*names):
 ROAD_SPECS = [
     ("1906", ("roads_1906.json", "roads_era0.json"), ("roadsEra0", "streamsEra0", "tramsEra0", "roadLabelsEra0"), False, "1906 (0기)"),
     ("1908", ("roads_1908.json", "roads_era1.json"), ("roadsEra1", "streamsEra1", "tramsEra1", "roadLabelsEra1"), False, "1908 (1기)"),
+    ("1908cg", ("roads_1908cg.json",), ("roads1908cg", "streams1908cg", "trams1908cg", "roadLabels1908cg"), False, "1908 창경궁 평면도(1기 비교)"),
     ("1913", ("roads_1913.json",), ("roads1913", "streams1913", "trams1913", "roadLabels1913"), False, "1913 지적원도"),
     ("1916", ("roads_1916.json", "roads_era2.json"), ("roadsEra2", "streamsEra2", "tramsEra2", "roadLabelsEra2"), False, "1916 (2기 기본)"),
     ("1922", ("roads_1922.json",), ("roads1922", "streams1922", "trams1922", "roadLabels1922"), False, "1922 경성도"),
@@ -111,6 +116,11 @@ ROAD_SPECS = [
     ("1951", ("roads_1951.json",), ("roads1951", "streams1951", "trams1951", "roadLabels1951"), True, "1951 (4기 기본)"),
     ("1970", ("roads_1970.json",), ("roads1970", "streams1970", "trams1970", "roadLabels1970"), True, "1970 (5기 기본)"),
     ("1968", ("roads_1968.json",), ("roads1968", "streams1968", "tram1968", "roadLabels1968"), True, "1968 (5기 비교)"),
+    ("era6", ("roads_era6.json",), ("roadsEra6", "streamsEra6", "tramsEra6", "roadLabelsEra6"), True, "6기 기본"),
+    ("ortho1989", ("roads_ortho1989.json",), ("roadsOrtho1989", "streamsOrtho1989", "tramsOrtho1989", "roadLabelsOrtho1989"), True, "1989 정사영상"),
+    ("ortho1996", ("roads_ortho1996.json",), ("roadsOrtho1996", "streamsOrtho1996", "tramsOrtho1996", "roadLabelsOrtho1996"), True, "1996 정사영상"),
+    ("ortho2020", ("roads_ortho2020.json",), ("roadsOrtho2020", "streamsOrtho2020", "tramsOrtho2020", "roadLabelsOrtho2020"), True, "2020 정사영상"),
+    ("osm", ("roads_osm.json",), ("roads", "streamsModern", "tramsModern", "roadLabels"), True, "현대 OSM (7기 기본)"),
 ]
 
 

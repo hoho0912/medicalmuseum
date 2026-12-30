@@ -12,6 +12,6 @@ for name, q in (("amb", 80), ("sun1", 78), ("sun2", 78), ("sun3", 78), ("sun4", 
 W, H = 1656, 931
 r, g, b = Image.open(SRC / "mask.png").convert("RGB").split()
 r = r.resize((W, H), Image.BOX).point(lambda v: v // 16 * 17)                                                       # 눈이 쌓이는 윗면
-g = g.filter(ImageFilter.MaxFilter(7)).resize((W, H), Image.NEAREST).point(lambda v: 0 if v < 20 else v // 4 * 4)    # 창마다 켜지는 차례
-b = b.resize((207, 116), Image.BICUBIC).resize((W, H), Image.BICUBIC).point(lambda v: v // 2 * 2)                    # 카메라에서의 거리
+g = g.filter(ImageFilter.MaxFilter(3)).resize((W, H), Image.NEAREST).point(lambda v: 0 if v < 18 else v // 4 * 4)    # 창마다 켜지는 차례 (3px 최소 팽창으로 창살 보존)
+b = b.resize((828, 465), Image.BICUBIC).resize((W, H), Image.BICUBIC)                                                # 카메라에서의 거리 (보행자 깊이 가림용 256단계 유지)
 Image.merge("RGB", (r, g, b)).save(OUT / "mask.webp", lossless=True, quality=100, method=6)

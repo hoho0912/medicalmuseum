@@ -151,7 +151,7 @@ MAP_LAYER_STANDARDS = {
         "maxCheckPointRmsM": MAX_CHECKPOINT_RMS_1906_M,
         "maxInteriorLooRmsM": MAX_INTERIOR_LOO_RMS_1906_M,
         "hasHospitalDrawn": False,
-        "outerBackdrop": "1907_keijo_10k_affine_outer",
+        "outerBackdrop": "1903_keijo_10k_polynomial2_outer",
         "embeddedContours": 0,
         "defaultCoveragePct": (8.48, 34.78),
         "coverageFromBuilder": True,
@@ -205,7 +205,7 @@ MAP_LAYER_STANDARDS = {
         "coverageFromBuilder": True,
         "defaultNativePxPerM": 2.19,
         "scaleLabel": "1:2,000 (隆熙二年四月 測量 · 1908.4 창경원 표기)",
-        "roadKey": "era1",
+        "roadKey": "map1908cg",
     },
     "1913_cadastral": {
         "fileName": "map_1913_cadastral.jpg",
@@ -492,7 +492,7 @@ MAP_LAYER_STANDARDS = {
         "defaultCoveragePct": (100.0, 100.0),
         "defaultNativePxPerM": 2.113,
         "scaleLabel": "0.47 m/px (TOC L18 · WMS 0.40 m/px · EPSG:5179)",
-        "roadKey": "era6",
+        "roadKey": "ortho1996",
     },
     "present_osm": {
         "fileName": "map_present_osm.jpg",
@@ -634,6 +634,7 @@ ANCHOR_OFFSET_LIMIT_OVERRIDES = {
 
 # 바깥 지형도(바깥 바탕 이름 -> 바깥 그림 파일 경로)
 OUTER_BACKDROP_FILES = {
+    "1903_keijo_10k_polynomial2_outer": "viewer/data/outer_maps/outer_1903_keijo_6400.jpg",
     "1907_keijo_10k_affine_outer": "viewer/data/outer_maps/outer_1907_keijo_6400.jpg",
     "map_1922_topo_outer": "viewer/assets/maps/map_1922_topo.jpg",
     "1927_daehakro_7500_similarity_outer_6400x3520": "viewer/data/outer_maps/outer_1927_6400.jpg",

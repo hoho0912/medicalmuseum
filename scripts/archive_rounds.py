@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""끝난 회차의 블렌더 사본을 외장 디스크 T31로 옮긴다 (2026-12-23 사용자 지시).
+"""끝난 회차의 블렌더 사본을 구글 드라이브로 옮긴다 (2026-12-23 사용자 지시. 2026-12-30 사용자 말씀으로 외장 디스크 T31에서 드라이브로 바꿈 — 밖에서도 열 수 있게).
 
 왜 있는가: blend_look.py before --new 는 앞 회차 폴더에 날짜를 붙여 두기만 하고, model_swap.py 는 시도를 닫아도
   저장해 둔 원래 파일을 그대로 두어, 끝난 회차의 사본이 이 PC에 계속 쌓였다.
@@ -12,10 +12,10 @@
   4. blender/*.blend1 등                            블렌더가 저장할 때 남기는 앞 저장본. 시도가 닫혔거나 하루 넘게 바뀌지 않은 것
 옮기지 않는 것: 「시도 중」인 시도와 그 모델의 날짜 없는 blend_look 폴더, 블렌더 원본(.blend), git 이 추적하는 파일, 후보(out/candidates).
 
-옮기는 법: T31에 복사 → 파일마다 sha256 대조 → 원래 자리를 T31을 가리키는 링크로 바꿈(4번은 링크 없이 옮김).
-  링크가 남으므로 blend_look.py restore 와 model_swap.py rollback 은 T31이 연결돼 있으면 그대로 돈다.
-  T31이 연결되지 않았거나 대조가 다르면 PC의 것을 그대로 두고 알린다. 남은 것은 다음에 불릴 때 옮긴다.
-보관 자리: /Volumes/T31/daehan_uiwon_보관_회차/<작업 폴더 이름>/<작업 폴더 안의 경로>
+옮기는 법: 드라이브 폴더에 복사 → 파일마다 sha256 대조 → 원래 자리를 드라이브를 가리키는 링크로 바꿈(4번은 링크 없이 옮김).
+  링크가 남으므로 blend_look.py restore 와 model_swap.py rollback 은 드라이브 앱이 켜져 있으면 그대로 돈다(이 맥에 사본이 없으면 드라이브에서 받아 온다).
+  드라이브 폴더가 없거나 대조가 다르면 PC의 것을 그대로 두고 알린다. 남은 것은 다음에 불릴 때 옮긴다.
+보관하는 곳: 구글 드라이브 대한의원_작업기록/블렌더_회차/<작업 폴더 이름>/<작업 폴더 안의 경로>
 
 쓰는 법:
   python3 scripts/archive_rounds.py              # 이 작업 폴더
@@ -36,9 +36,11 @@ import sys
 import tempfile
 import time
 
+import originals
+
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DISK = "/Volumes/T31"
-DEST = os.path.join(DISK, "daehan_uiwon_보관_회차")
+DISK = originals.drive_root()   # 드라이브 폴더가 이 맥에 없으면 빈 글자
+DEST = os.path.join(DISK or "/드라이브없음", "대한의원_작업기록/블렌더_회차")
 DATED = re.compile(r"_\d{8}-\d{6}$")
 OPEN = "시도 중"
 
@@ -118,7 +120,7 @@ def move(root, p, link, dest):
     if os.path.isdir(p) and any(os.path.islink(os.path.join(r, x)) for r, ds, fs in os.walk(p) for x in ds + fs):
         raise RuntimeError("안에 링크가 있어 옮기지 않음")
     if shutil.disk_usage(dest).free < size_of(p) + (1 << 30):
-        raise RuntimeError("T31에 남은 용량이 모자람")
+        raise RuntimeError("이 맥에 남은 용량이 모자라 드라이브 폴더에 복사하지 못함")
     part, before = to + ".옮기는중", {}
     if os.path.isdir(part):
         shutil.rmtree(part)
@@ -158,9 +160,9 @@ def archive(root=BASE, dest=DEST, show=False):
                 result["moved"] += 1
                 result["bytes"] += size_of(p)
             return result
-        if dest.startswith(DISK + "/") and not os.path.ismount(DISK):
+        if dest == DEST and not os.path.isdir(DISK):
             result["left"] = [p for p, _ in items]
-            print(f"[회차 보관] T31이 연결되지 않아 끝난 회차 {len(items)}개가 이 PC에 남아 있음. 연결한 뒤 python3 scripts/archive_rounds.py")
+            print(f"[회차 보관] 드라이브 폴더를 찾지 못해 끝난 회차 {len(items)}개가 이 PC에 남아 있음. 드라이브 앱을 켠 뒤 python3 scripts/archive_rounds.py")
             return result
         os.makedirs(dest, exist_ok=True)
         key = hashlib.sha1(root.encode()).hexdigest()[:12]

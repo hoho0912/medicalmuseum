@@ -1459,7 +1459,7 @@ body.pnp-picking-mode .label-3d:not(.pnp-anchor-pin) {
 
 /* 자료 등급 표시 (2026-12-11) — 실측 / 사진 / 윤곽(겉모습 추정) / 추정 / 가르지 못함 */
 .insp-grade { margin: 6px 0; padding: 6px 8px; border-left: 3px solid #8a7a55; background: rgba(255,255,255,0.04); font-size: 11px; line-height: 1.5; }
-.insp-year-src { opacity: 0.75; }
+.insp-year-src { opacity: 0.75; overflow-wrap: anywhere; }
 .grade-badge { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 10px; font-weight: 700; color: #1b1c18; }
 .grade-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .grade-실측 { background: #6fcf97; }
@@ -3248,7 +3248,7 @@ a.detail-link:hover { background: var(--selection-bg); }
 .life-src blockquote { margin: 4px 0; padding: 5px 10px; border-left: 2px solid var(--brass); background: rgba(255, 255, 255, 0.04); font-family: "Old Hangul Jamo", "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
 
 /* 상세 창의 머리(「뒤로」·「주소 복사」·닫기)는 아래로 읽어 내려가도 창 위에 붙어 있다. 머리가 글과 함께 올라가면 돌아가려고 맨 위까지 올라가야 한다 */
-#inspector-card > .card-head { position: sticky; top: -14px; z-index: 3; margin: -14px -16px 12px; padding: 14px 16px 8px; background: #1c201e; border-radius: 10px 10px 0 0; }
+#inspector-card > .card-head { gap: 6px; position: sticky; top: -14px; z-index: 3; margin: -14px -16px 12px; padding: 14px 16px 8px; background: #1c201e; border-radius: 10px 10px 0 0; }
 
 /* 보고서 머리의 건물 단추 줄: 단추와 「더 보기」를 위아래로 놓는다. 한 줄에 나란히 놓으면 단추가 세로로 늘어나고 「더 보기」가 오른쪽 끝에 붙는다 */
 .rpt-bldg-chips { display: block; }
@@ -3263,8 +3263,9 @@ a.detail-link:hover { background: var(--selection-bg); }
 
 .life-src-meta { display: block; font-size: 11px; color: var(--ivory-dim); margin-top: 2px; }
 
-/* 상세 칸 머리글은 「뒤로」 단추가 있어도 낱말 중간에서 줄이 바뀌지 않는다 */
-#insp-title-heading, #insp-badge { white-space: nowrap; }
+/* 상세 칸 머리글은 「뒤로」 단추가 있어도 낱말 중간에서 줄이 바뀌지 않는다. 창보다 긴 종류 이름은 가운뎃점 뒤에서 줄을 바꿔, 닫기 단추가 창 밖으로 밀리지 않게 한다 */
+#insp-title-heading { min-width: 0; word-break: keep-all; }
+#insp-badge { white-space: nowrap; }
 /* 보고서 머리의 건물 단추 묶음은 자료 수 줄 아래에 놓는다 */
 .rpt-meta > .rpt-bldg-chips { flex-basis: 100%; }
 
@@ -3380,3 +3381,21 @@ body.panels-collapsed { --panel-left-offset: 24px; --panel-right-offset: 24px; }
 @media (min-width: 1001px) {
   body.detail-open .era-summary, body.report-open .era-summary { left: calc(var(--panel-left-offset) - 12px); max-width: calc(100vw - var(--panel-left-offset) - var(--panel-right-offset) + 24px); flex-wrap: wrap; }
 }
+
+/* 자료 화면의 뒷부분: 다른 자료와의 관계 */
+.rel-part { margin-top: 26px; padding-top: 14px; border-top: 2px solid var(--brass); }
+.rel-head { font-size: 14px; font-weight: 700; color: var(--ivory); }
+
+/* 도로 색 안내: 색은 viewer/js/app.js 의 ROAD_CLASSES 와 같다 */
+.road-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 8px 0 4px;
+  font-size: 12px;
+}
+.road-legend.hidden { display: none; }
+.road-legend-head { opacity: 0.75; }
+.road-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.road-legend-item i { display: inline-block; width: 26px; border-radius: 5px; }

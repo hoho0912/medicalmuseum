@@ -1,0 +1,5 @@
+data/ply/
+data/models/
+data/*.npz
+__pycache__/
+data/main_src/

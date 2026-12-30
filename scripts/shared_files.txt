@@ -24,4 +24,5 @@ scripts/measure_plan_corners.py
 scripts/find_material.py
 scripts/drive_originals.py
 scripts/originals.py
+scripts/work_records.py
 블렌더_지시문_합격기준*.md

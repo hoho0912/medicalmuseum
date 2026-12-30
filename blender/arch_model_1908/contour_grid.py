@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.tri import Triangulation, LinearTriInterpolator
+from matplotlib.tri import Triangulation, LinearTriInterpolator, CubicTriInterpolator
 from matplotlib.path import Path
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -21,13 +21,12 @@ GRID_STEP = 0.5                # 0.5 m 고밀도 격자
 DATUM_SHAKU = 146.4
 DATUM_VIEWER_M = 52.25
 SHAKU_M = 10.0 / 33.0          # 1척 = 0.303030... m
-STEP_SHAKU = 4.0               # 4척 = 1.212121... m
+STEP_SHAKU = 2.0               # 1:600 원도 등고선 간격: 2척 = 0.606060... m
 STEP_M = STEP_SHAKU * SHAKU_M
 
-# 4척 간격 층 목록 (원도 짝수 척 기준: 106, 110, ..., 146)
-# 최하단 102척을 모형 베이스 바닥면으로 두고 106척부터 146척까지 11개 판재 적층
-LAYER_SHAKUS = [106, 110, 114, 118, 122, 126, 130, 134, 138, 142, 146]
-BASE_BOTTOM_SHAKU = 102
+# 2척 간격 기본 층 목록 (원도 짝수 척 기준)
+LAYER_SHAKUS = list(range(98, 175, 2))
+BASE_BOTTOM_SHAKU = 96
 
 
 def shaku_to_m(sh):
@@ -98,7 +97,7 @@ def poly_area(pts):
     return 0.5 * float(np.sum(x[:-1] * y[1:] - x[1:] * y[:-1]))
 
 
-def build_height_grid(with_lab=True, fill=None):
+def build_height_grid(with_lab=True, fill=None, cubic_bound=0.45, smooth_sigma=0.75):
     c = json.loads((ROOT / "scripts/terrain_sources/contour_1600_hires.json").read_text(encoding="utf-8"))
     xs, zs, hs = [], [], []
     # 박스 바깥 충분한 마진에서 점 수집
@@ -150,26 +149,30 @@ def build_height_grid(with_lab=True, fill=None):
                     hs.append(DATUM_SHAKU + (float(tl.sample_dem(dem, fx, fz)) - DATUM_VIEWER_M) / SHAKU_M)
 
     tri = Triangulation(xs, zs)
-    interp = LinearTriInterpolator(tri, hs)
-
     gx = np.arange(X_MIN, X_MAX + 1e-9, GRID_STEP)
     gz = np.arange(Z_MIN, Z_MAX + 1e-9, GRID_STEP)
     GX, GZ = np.meshgrid(gx, gz)
-    SH_raw = np.array(interp(GX, GZ), dtype=float)
-    assert not np.isnan(SH_raw).any(), "NaN found in interpolated grid"
+
+    SH_lin = np.array(LinearTriInterpolator(tri, hs)(GX, GZ), dtype=float)
+    assert not np.isnan(SH_lin).any(), "NaN found in interpolated grid"
+    if cubic_bound and cubic_bound > 0:
+        SH_cub = np.array(CubicTriInterpolator(tri, hs, kind="geom")(GX, GZ), dtype=float)
+        SH_raw = np.where(np.isnan(SH_cub), SH_lin, np.clip(SH_cub, SH_lin - cubic_bound, SH_lin + cubic_bound))
+    else:
+        SH_raw = SH_lin
 
     # 병리연구실 대지 패드(1:600 도면 대지 평지 52.25m = 146.4척) 평탄화
     if path_pad_path is not None:
         in_path_pad = path_pad_path.contains_points(np.column_stack([GX.ravel(), GZ.ravel()])).reshape(GX.shape)
         SH_raw = np.where(in_path_pad, float(c["plateau"]["shaku"]), SH_raw)
 
-    # 폼보드 커팅처럼 유려한 등고선 곡선을 얻기 위한 약한 스무딩 (반경 ~0.85m)
-    SH = gaussian_smooth_2d(SH_raw, sigma=1.7)
-    # 단, 본관 대지 및 병리연구실 대지 안쪽(146척 이상)이 스무딩으로 살짝 내려가지 않도록 146.25 이상 유지
+    # 원도 등고선 곡선을 살리면서 격자 계단만 줄이는 약한 스무딩
+    SH = gaussian_smooth_2d(SH_raw, sigma=smooth_sigma) if smooth_sigma > 0 else SH_raw.copy()
+    # 본관 대지 평탄부(146.4척)가 스무딩으로 146척 아래로 꺼지거나 148척 위로 튀지 않도록 유지
     in_plat = ppath.contains_points(np.column_stack([GX.ravel(), GZ.ravel()])).reshape(GX.shape)
     if path_pad_path is not None:
         in_plat = in_plat | in_path_pad
-    SH = np.where(in_plat & (SH_raw >= 146.0), np.maximum(SH, 146.25), SH)
+    SH = np.where(in_plat & (SH_lin >= 145.5), np.clip(SH, 146.2, 147.6), SH)
     return gx, gz, GX, GZ, SH_raw, SH
 
 

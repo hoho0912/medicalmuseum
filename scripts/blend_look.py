@@ -12,7 +12,7 @@
   python3 scripts/blend_look.py restore <모델 id>    # 고치기 전 원본으로 되돌림
 
 before 는 이미 있으면 덮어쓰지 않는다. 새로 고치기를 시작할 때만 --new 를 붙인다.
-앞 회차는 archive_rounds.py 가 외장 디스크 T31로 옮기고 원래 자리에 링크를 남긴다. 시도가 닫혀 이미 옮겨진 회차 뒤에는 --new 없이 before 를 돌려도 새 회차로 시작한다.
+앞 회차는 archive_rounds.py 가 구글 드라이브로 옮기고 원래 자리에 링크를 남긴다. 시도가 닫혀 이미 옮겨진 회차 뒤에는 --new 없이 before 를 돌려도 새 회차로 시작한다.
 """
 import argparse
 import datetime
@@ -168,9 +168,9 @@ def main():
         archive_rounds.archive(BASE)
         return
     if os.path.islink(d) and not os.path.exists(d):
-        sys.exit(f"이 회차는 끝나서 T31로 옮겨졌고 지금 T31이 연결되지 않았다: {os.readlink(d)}")
+        sys.exit(f"이 회차는 끝나서 드라이브로 옮겨졌고 지금 드라이브 폴더를 열 수 없다: {os.readlink(d)}")
     if os.path.islink(d) and a.cmd == "after":
-        sys.exit("이 회차는 끝나서 T31로 옮겨졌다. 새로 고치려면 before 를 먼저 돌린다.")
+        sys.exit("이 회차는 끝나서 드라이브로 옮겨졌다. 새로 고치려면 before 를 먼저 돌린다.")
     if not os.path.exists(copy):
         sys.exit("고치기 전 저장이 없다. 고치기 전에 before 를 먼저 돌린다.")
     if a.cmd == "restore":

@@ -32,6 +32,7 @@ blender/*.blend
 !blender/daehan_residence_no1.blend
 !blender/daehan_residence_no2.blend
 !blender/dental_college_1970.blend
+!blender/endemic_lab_1916.blend
 !blender/hamchunmun.blend
 !blender/hosp_autopsy_lab.blend
 !blender/hosp_autopsy_lab_wood.blend
@@ -136,8 +137,12 @@ blender/*.blend
 !blender/yonghuijeon_eoro_1925.blend
 !blender/yonghuijeon_guard_ne.blend
 !blender/yonghuijeon_guard_s.blend
+!blender/yonghuijeon_ilcheommun.blend
+!blender/yonghuijeon_inner_walls.blend
+!blender/yonghuijeon_jeonsacheong.blend
 !blender/yonghuijeon_jungsammun.blend
 !blender/yonghuijeon_main.blend
+!blender/yonghuijeon_outer_wall.blend
 !blender/yonghuijeon_wing_glass_1925.blend
 # end master blends
 blender/*.blend1

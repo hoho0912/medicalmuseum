@@ -75,6 +75,8 @@ ROAD_KEY_TO_VECTOR_FIELD = {
     "map1970": "roads1970",
     "map1951": "roads1951",
     "era6": "roadsEra6",
+    "ortho1996": "roadsOrtho1996",
+    "map1908cg": "roads1908cg",
     "ortho1989": "roadsOrtho1989",
     "ortho2020": "roadsOrtho2020",
     "map1946": "roads1946",

@@ -61,7 +61,18 @@ for a, b, *o in P['corridor']:
     a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); n = 1; d = (b - a) / L
     for j in range(n):
         p = a + d * (j + .5) * L / n; add('hall', *p, math.degrees(math.atan2(d[1], d[0])) + 90, q, nm, True, L / 128.3 / q)
+# 창덕궁·창경궁의 전각과 행각(동궐도형): 곧은 행각 모델을 길이와 폭에 맞춰 놓는다. 모델이 있는 전각과 겹치는 것은 뺀다
 from shapely.geometry import MultiPoint, Polygon
+_big = [MultiPoint(it['xy'][::97]).convex_hull for it in items if -870 < it['xy'][:, 0].mean() < -220 and -130 < it['xy'][:, 1].mean() < 640]; _n = 0; _t, _c = model('hall'); _wd = np.ptp(_t[:, 0]); _hh = np.percentile(_t[:, 1], 99.5)
+for x0, y0, x1, y1, w in json.load(open(HERE / 'palace_1908.json'))['전각']:
+    p, q = np.array([x0, y0]), np.array([x1, y1]); L = np.hypot(*(q - p)); u = (q - p) / L; nr = np.array([-u[1], u[0]]) * w / 2; R4 = Polygon([p + nr, q + nr, q - nr, p - nr])
+    if any(b.intersection(R4).area > .3 * R4.area for b in _big): _n += 1; continue
+    if L < w: L, w, u = w, L, np.array([-u[1], u[0]])
+    zz = zmap(samp(h, *np.array([(p + q) / 2 + u * k for k in np.linspace(-L / 2, L / 2, 9)]).T)); k_ = int(min(np.ceil(np.ptp(zz) / .7), L // max(7, w)) or 1); mid_ = (p + q) / 2; tot, L = L, L / k_   # 비탈에 걸친 긴 행각은 높이 차 0.7 m 마다 나눠 층지게 놓는다
+    for m in [mid_ + u * ((j + .5) * L - tot / 2) for j in range(k_)]:
+      t = _t * [(w + 1.5) / _wd, (3.6 + .32 * min(w, 11)) / _hh, (L + .6) / 128.3]; a = math.atan2(u[1], u[0]) + math.pi / 2
+      items.append(dict(name='궁궐 전각', id='hall', xy=np.c_[m[0] + math.cos(a) * t[:, 0] + math.sin(a) * t[:, 2], m[1] + math.sin(a) * t[:, 0] - math.cos(a) * t[:, 2]], z=t[:, 1], c=_c, recenter=True))
+print('궁궐 전각', sum(i['name'] == '궁궐 전각' for i in items), '모델과 겹쳐 뺀 것', _n, '행각 모델 폭·높이', round(float(_wd), 1), round(float(_hh), 1))
 from shapely import contains_xy
 hosp = Polygon([(-66, -14), (52, -14), (52, 150), (-30, 150), (-66, 110)])
 HOSP = {'본관·병동': hosp}
@@ -163,7 +174,25 @@ def join(L, name):
     ply(name, v, f)
 gate = [strip(p, w, 6.4, 4, clip=False) for p, w in (([(424, 1034), (446, 1048)], 11), ([(948, -826), (954, -800)], 14))]   # 혜화문·흥인지문의 돌 받침
 join([strip(w, 4.6, 6.2, 3, m) for w, m in zip(F['wall'], (-1, -1, -1))] + gate, 'citywall')
-join([strip(w, 1.5, 3.2, 2) for w in F['garden']], 'gardenwall')
+dense = lambda w: [(float(np.interp(t, c, [p[0] for p in w])), float(np.interp(t, c, [p[1] for p in w]))) for c in [np.r_[0, np.cumsum(np.hypot(*np.diff(np.array(w), axis=0).T))]] for t in np.arange(0, c[-1] + .01, 2.)]
+# 창덕궁·창경궁·종묘의 바깥담과 두 궁 사이의 담: 영희전 외벽처럼 흰 담에 기와지붕을 얹는다. 문 모델이 선 곳은 비운다
+PW = json.load(open(HERE / 'palace_1908.json'))['담']; _t, _c = model('yonghuijeon_outer_wall'); print('영희전 외벽 높이', np.percentile(_t[:, 1], [1, 50, 99]).round(1))
+_gate = [MultiPoint(it['xy'][::97]).convex_hull.buffer(.3) for it in items if it['name'] in ('돈화문', '홍화문', '선인문', '월근문', '종묘 정문', '남십자각', '북십자각', '창경궁 남십자각', '창경궁 북십자각')]
+def parts(w):                                  # 문에서 끊는다
+    out, cur = [], []
+    for p in dense(w):
+        if any(contains_xy(g, *p) for g in _gate):
+            if len(cur) > 1: out.append(cur)
+            cur = []
+        else: cur.append(p)
+    return out + ([cur] if len(cur) > 1 else [])
+TILED = [q for w in [*F['garden'][:4], *PW.values()] for q in parts(w)]; BODY, EAVE, RIDGE = 3.3, .75, .6   # 담의 높이, 처마의 반폭, 지붕의 높이(m)
+CAP = []
+for w in TILED:
+    w = np.array(w); d = np.gradient(w, axis=0); d /= np.hypot(*d.T)[:, None] + 1e-9; n = np.c_[-d[:, 1], d[:, 0]]; z = gaussian_filter(Z(w[:, 0], w[:, 1]), 1.2) + BODY - .1
+    l, m, e = np.c_[w + n * EAVE, z - .25], np.c_[w, z + RIDGE], np.c_[w - n * EAVE, z - .25]
+    for a, b in ((l, m), (m, e), (e, l)): CAP += [np.stack([a[:-1], b[:-1], b[1:]], 1), np.stack([a[:-1], b[1:], a[1:]], 1)]
+join([strip(w, 1.5, 3.2, 2) for w in F['garden'][4:]] + [strip(w, 1.1, BODY, 2) for w in TILED] + [strip(dense(w), 1.0, 3.2, 2) for w in P.get('walls', [])], 'gardenwall'); print('기와 얹은 담', len(TILED), '토막', round(sum(np.hypot(*np.diff(np.array(w), axis=0).T).sum() for w in TILED)), 'm')
 
 # ── 건물
 N = {0: 'white', 1: 'roof', 2: 'dark', 3: 'pane'}; B = {k: [] for k in N}; rep = []
@@ -177,12 +206,16 @@ for it in items:
     if it['id'] not in DRAPE:                  # 둘레 터에 밀려 바닥 전체가 땅보다 낮아진 건물은 땅 위로 올린다
         q = it['xy'][::97]; lo = float((Z(*q.T) - z).min())
         if lo > .1: z += lo; zz = zz + lo; print('올린 건물', it['name'], round(lo, 2))
+    if it['name'] == '궁궐 전각':                # 등고선의 단에 걸친 전각은 높은 쪽 땅에 맞춰 올리고, 낮은 쪽은 기단을 땅까지 내린다
+        g_ = Z(*it['xy'][::7].T) - z; up_ = max(0., float(g_.max()) - .15); dn_ = max(0., up_ - float(g_.min()))
+        if up_ > .3 or dn_ > .3: base_ = it['z'] < np.percentile(it['z'], 1) + .4; zz = zz + up_; zz[base_] -= dn_ + .3; z += up_; it['dn'] = dn_
     p = np.c_[it['xy'], zz].reshape(-1, 3, 3); c = it['c'].copy()
     nn = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); nn /= np.linalg.norm(nn, axis=1)[:, None] + 1e-9
     m = c < 0; zc = p[:, :, 2].mean(1) - z; top = np.percentile(zc, 99); c[m] = np.where((np.abs(nn[m, 2]) > .28) & (zc[m] > .42 * top), 1, 0)
     for k in N: B[k].append(p[c == k])
     x0, y0 = it['xy'].min(0); x1, y1 = it['xy'].max(0); q = np.array([[x, y] for x in np.linspace(x0, x1, 6) for y in np.linspace(y0, y1, 6)]); q = q[contains_xy(MultiPoint(it['xy'][::97]).convex_hull, q)]
-    if len(q) and it['id'] not in DRAPE: t = Z(*q.T) - z; rep.append((round(float(t.max()), 2), round(float(t.min()), 2), it['name']))
+    if len(q) and it['id'] not in DRAPE: t = Z(*q.T) - z; t = np.where((t < 0) & (t > -it.get('dn', 0) - .3), 0, t); rep.append((round(float(t.max()), 2), round(float(t.min()), 2), it['name'], [round(float(v)) for v in it['xy'].mean(0)], round(float(np.hypot(x1 - x0, y1 - y0)))))
+B[1] += CAP
 for k, n in N.items(): q = np.concatenate(B[k]).reshape(-1, 3); ply('b_' + n, q, np.arange(len(q)).reshape(-1, 3))
 rep.sort(); print('건물 바닥보다 땅이 가장 높은 곳', rep[-5:]); print('가장 낮은 곳', sorted(rep, key=lambda r: r[1])[:5])
 foot = [[[round(float(v), 1) for v in q] for q in MultiPoint(it['xy'][::max(1, len(it['xy']) // 3000)]).convex_hull.buffer(1.5).exterior.coords] for it in items if it['v'] is not None and it['id'] not in DRAPE] + [[[round(float(v), 1) for v in q] for q in P_.exterior.coords] for P_ in HOSP.values()]

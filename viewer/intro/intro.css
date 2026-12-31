@@ -75,6 +75,7 @@
 #intro .intro-row a { color: inherit; }
 #intro .intro-enter { display: block; width: 100%; margin-top: 8px; padding: 14px 18px; border: 0; border-radius: 6px; background: #9c4a2c; color: #fff8ee; font-family: var(--font-sans); font-size: 16px; font-weight: 600; cursor: pointer; transition: background .2s ease; }
 #intro .intro-enter:hover { background: #b4583a; }
+#intro .intro-version { min-height: 18px; margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--fg-soft); text-align: center; font-variant-numeric: tabular-nums; }
 #intro :is(button, a, input):focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 @media (max-width: 720px) {

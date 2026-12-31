@@ -9,9 +9,9 @@ import json, math, pathlib
 import numpy as np
 from shapely.geometry import MultiPoint
 HERE = pathlib.Path(__file__).parent; S = json.load(open(HERE / 'data/scene_1903.json'))
-WANT = {'돈화문': 5, '인정문': 5, '인정전': 3.2, '선정전': 3.4, '선정전 북쪽': 3.4, '대조전': 3.4, '희정당': 3.4}   # 이름: 불빛 사이 거리(m)
-HALL = [(-754, 6), (-678, 7), (-744, 38), (-688, 44), (-672, 32), (-728, 113)]                                       # 인정전 둘레 행각
-OIL = {'홍화문': 6, '명정문': 6, '선인문': 5, '창경궁 명정전 일곽': 8, '창경궁 문정전 일곽': 8, '영춘헌': 5, '성균관': 6, '운현궁': 6, '북장로회 선교부': 5, '연지동 1번지 집': 5}
+WANT = {'돈화문': 5, '인정문': 5, '인정전': 3.2, '선정전': 3.4, '대조전': 3.4}   # 이름: 불빛 사이 거리(m)
+HALL = {True: (-760, -535, -25, 225, 9), False: (-385, -215, -15, 100, 11)}   # 동궐도형의 전각 가운데 불을 켜는 곳: 전등은 인정전·선정전·대조전·희정당 둘레, 등잔은 창경궁 명정전 앞 행각 (서, 동, 남, 북, 간격)
+OIL = {'홍화문': 6, '명정문': 6, '선인문': 5, '영춘헌': 5, '성균관': 6, '운현궁': 6, '북장로회 선교부': 5, '연지동 1번지 집': 5}
 def read(p):
     f = open(p, 'rb'); h = b''
     while not h.endswith(b'end_header\n'): h += f.readline()
@@ -23,7 +23,7 @@ def faces(want, hall):
   v, f, log = [], [], []
   for it, q in zip([i for i in S['items'] if i[1] not in DRAPE], S['foot']):                 # 땅을 따라 놓은 담은 foot 에 없다
       name, (x, y), z = it[0], it[2], it[3]
-      pitch = want.get(name) or (9 if hall and name == '행각' and any(math.dist((x, y), h) < 2 for h in HALL) else 0)
+      pitch = want.get(name) or (HALL[hall][4] if name == '궁궐 전각' and HALL[hall][0] < x < HALL[hall][1] and HALL[hall][2] < y < HALL[hall][3] else 0)
       if not pitch: continue
       P = MultiPoint(q); near = P.convex_hull.buffer(.5); x0, y0, x1, y1 = near.bounds
       R = np.array(P.minimum_rotated_rectangle.exterior.coords)[:4]; cen = R.mean(0); k = 0
@@ -33,7 +33,7 @@ def faces(want, hall):
           e = R[(i + 1) % 4] - R[i]; L = np.linalg.norm(e); u = e / L; o = np.array([u[1], -u[0]])
           if np.dot((R[i] + R[(i + 1) % 4]) / 2 - cen, o) < 0: o = -o
           if o @ np.array([-.31, -.95]) < .25: continue                                     # 카메라에서 보이는 남쪽·서쪽 면만
-          if name == '행각' and L < 15: continue
+          if name == '궁궐 전각' and L < 15: continue
           w = abs(n[:, :2] @ o) > .95; d = c[w][:, :2] @ o
           if not w.any(): continue
           H, b = np.histogram(d, np.arange(d.min() - .2, d.max() + .6, .4), weights=a[w]); ok = np.nonzero(H > .35 * H.max())[0]; j = ok[-1]   # 넓은 벽 가운데 가장 바깥

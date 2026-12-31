@@ -19,7 +19,7 @@
   const VIEWS = {
     wide: {
       dir: './intro/wide/',
-      ver: '20261231b',
+      ver: '20261231i',
       sub: '1908년 문을 연 대한의원을 멀리서 내려다본 건축모형이다. 땅과 길은 1903년 지도 「韓國京城全圖」를 따랐고, 집은 1912～13년 지적원도를 참고해 추정했다. 지금 시각과 연건동 날씨에 따라 빛이 바뀐다.',
       vp: [[2.613006, -0.849017, 0, -98.626806], [0.865736, 2.66446, 4.00107, 113.507248], [0.253132, 0.77906, -0.573576, 3759.340744]],
       eye: [-921.59, -2952.52, 2137.23],
@@ -37,7 +37,7 @@
         { id: 'w380863260', label: '창경궁', pos: [-345, 42, 31] },
         { id: 'w170403802', label: '종묘', pos: [-408, -388, 34] },
         { id: 'w776794476', label: '공업전습소', pos: [328, 2, 29] },
-        { place: true, label: '창덕궁', pos: [-722, 84, 38] },
+        { place: true, label: '창덕궁', pos: [-694, 112, 38] },
         { place: true, label: '종로 · 전차선', pos: [120, -830, 13] },
         { place: true, label: '성균관', pos: [-250, 800, 29.5] },
         { place: true, label: '혜화문', pos: [435, 1041, 41] },
@@ -257,6 +257,7 @@
       } else {
         node.innerHTML = `<span class="intro-pin-tag">${p.label}</span>`;
       }
+      node.hidden = true; // 놓일 곳은 첫 그리기에서 정해진다(updatePins)
       pinWrap.append(node);
       pinEls.push({ p, btn: node });
     }
@@ -316,6 +317,14 @@ void main(){
   float shade=1.-cl*.62*smoothstep(.08,.35,uCloud)*(1.-smoothstep(.85,1.,uCloud)*.6);
   vec3 sun=lin(mix(texture(tSunA,uv).rgb,texture(tSunB,uv).rgb,uMix))*uSun*shade;
   vec3 c=lin(texture(tAmb,uv).rgb)*uAmb+sun;
+  // 광역의 하천: 푸른 면에서만 물결이 흐른다
+  if(uChimney.x<0.){
+    vec3 wa=texture(tAmb,uv).rgb; float wat=smoothstep(.035,.06,wa.b-wa.r);
+    if(wat>.01){ vec2 f=vec2(dot(w,vec2(.94,.34)),dot(w,vec2(-.34,.94)));
+      float rp=ns(vec2(f.x*.050-uT*.55,f.y*.30))*.6+ns(vec2(f.x*.115-uT*1.05,f.y*.55+4.))*.4;
+      float hi=smoothstep(.56,.80,rp), dk=smoothstep(.50,.24,rp);
+      c+=wat*(hi*(uAmb*.30+uSun*.34*shade)-dk*c*.24)*(1.-.6*uCover); }
+  }
   // 비에 젖은 면은 어둡고, 눈은 지붕과 능선에 쌓인다
   c*=1.-.22*uRain;
   float keep=smoothstep(1.00-uCover,1.18-uCover,m.r*(.58+.58*ns(w*.18)));
@@ -360,6 +369,8 @@ void main(){
   const tex = {}, ready = {};
   let U = null, main = null, mainVao = null, walkers = null, sky = { az: 180, el: 38 }, raf = 0, last = 0, t0 = performance.now(), open = true, leaveAt = 0, flash = 0, nextFlash = 3, drift = [0, 0], shown = [2, 2, 0];
   const tilt = [0, 0], tiltTo = [0, 0];
+  // 뒤에서 3D 지도를 읽는 동안에는 그리기가 0.2～0.4초씩 멈춘다. 그때 시점이 움직이고 있으면 건너뛰어 보이므로, 0.5초 동안 멈춤이 없을 때까지 시점을 세워 둔다
+  let steady = false, busyAt = 0, tiltFrom = null;
   const tkey = (vk, name) => `${vk}:${name}`;
   function load(vk, name) {
     const k = tkey(vk, name);
@@ -438,6 +449,7 @@ void main(){
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (document.hidden || now - last < 30) return;
+    if (!steady) { if (!cur || now - last > 100) busyAt = now; else steady = now - busyAt > 500; }
     const dt = Math.min(.1, (now - last) / 1000); last = now;
     const vk = viewKey;
     load(vk, 'amb'); load(vk, 'mask');
@@ -472,7 +484,7 @@ void main(){
     gl.uniform2f(U.uRes, W, H);
     const fBase = W < H ? V.focusMob : V.focusDesk;
     const focus = [mix(fBase[0], V.focusLeave[0], leave), mix(fBase[1], V.focusLeave[1], leave)];
-    const zoom = calm ? 1.02 : (W < H ? 1.01 : 1.025) + .05 * Math.exp(-T / 3.2) + leave * .35;
+    const zoom = calm ? 1.02 : (W < H ? 1.01 : 1.025) + leave * .35;
     const tiltVec = [tilt[0] * .012, tilt[1] * .008];
     const ra = W / H, wide = 16 / 9, kVec = ra > wide ? [1, wide / ra] : [ra / wide, 1];
     gl.uniform2fv(U.uFocus, focus); gl.uniform1f(U.uZoom, zoom);
@@ -498,10 +510,11 @@ void main(){
         amb: cur.amb, sun: haveSun ? cur.sun : [0, 0, 0], az: sky.az, el: sky.el,
         shadow: clamp(1 - .9 * dull) * clamp(cur.sun[0] * 6 + goal.moon * .7),
         ratio: lit.map((x, j) => Math.pow(bright(cur.amb[j] * .66) / Math.max(bright(x), 1e-4), 1 / 2.2)),
-        lamp: 1 - step(-3.5, 1.5, sunAt(min).el), busy, rain: cur.rain, fog: cur.fog,
-      }, calm ? 0 : dt, T);
+        lamp: 1 - step(-3.5, 1.5, sunAt(min).el), busy, rain: cur.rain, fog: cur.fog, snow: cur.snow,
+        hour: h, windX: e, windY: n, windK: ws,
+      }, calm ? 0 : dt, calm ? 0 : T);
     } else if (!canvas.classList.contains('ready')) {
-      const js = document.createElement('script'); js.src = './intro/walkers.js?v=20261231b';
+      const js = document.createElement('script'); js.src = './intro/walkers.js?v=20261231i';
       js.onload = () => { if (open) try { walkers = window.introWalkers(gl); } catch (err) { console.error('움직임 요소를 그리지 못했습니다', err); } };
       document.head.append(js);
     }
@@ -537,13 +550,22 @@ void main(){
   }
   $('.intro-enter').addEventListener('click', () => enter());
   el.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' || (ev.key === 'Enter' && ev.target === el)) enter(); ev.stopPropagation(); });
-  if (!calm && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', (ev) => { tiltTo[0] = ev.clientX / innerWidth - .5; tiltTo[1] = ev.clientY / innerHeight - .5; });
+  if (!calm && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', (ev) => {
+    if (!steady) return;
+    const at = [ev.clientX / innerWidth, ev.clientY / innerHeight];
+    tiltFrom ??= at; // 처음 마우스가 있던 곳을 기준으로 삼아, 조금 움직였을 때 시점이 한꺼번에 기울지 않게 한다
+    for (const i of [0, 1]) tiltTo[i] = clamp(at[i] - tiltFrom[i], -.5, .5);
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     if (!open || leaveAt) return;
     [...document.body.children].forEach((x) => { if (x !== el && x.tagName !== 'SCRIPT') { x.inert = true; outside.push(x); } });
     el.focus({ preventScroll: true });
   });
+  // 판 번호는 3D 지도 화면의 #page-version 과 같은 자료, 같은 모양으로 적는다
+  window.__early?.['./data/archive_version.json']?.then((r) => (r.ok ? r.clone().json() : null)).then((d) => {
+    if (d?.edition) $('.intro-version').textContent = `${d.edition.split(' ')[0]} · ${String(d.releasedAt || '').slice(0, 16).replace('T', ' ')}`;
+  }).catch(() => { /* 판 자료를 받지 못하면 비워 둔다 */ });
   aim(); paintText(); loadWeather();
   const tick = setInterval(() => { if (previewMin == null) aim(); paintText(); }, 10000);
   const tickWx = setInterval(loadWeather, 9e5);

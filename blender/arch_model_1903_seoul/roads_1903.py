@@ -12,7 +12,7 @@ def disk(m): k = int(m / R); return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
 def layer(f): i = Image.new('L', (W, H)); f(ImageDraw.Draw(i)); return (np.asarray(i) > 0).astype(np.uint8)
 
 SPOT = [(-613, -784, 20), (-852, -793, 20), (-861, -747, 21), (-1015, -786, 21), (-762, -226, 20), (-738, -165, 23), (284, -1068, 18), (664, -886, 21), (-949, -684, 19), (74, 537, 26),
-        (592, -366, 22), (-993, -362, 26), (-797, -797, 18), (174, 549, 19), (-676, -88, 17), (-830, -1150, 20), (-208, -1127, 20), (-1037, -1094, 17)]
+        (592, -366, 22), (-993, -362, 26), (-797, -797, 18), (174, 549, 19), (-676, -88, 17), (-830, -1150, 20), (-646, -686, 11), (-208, -1127, 20), (-1037, -1094, 17)]
 
 # 돈화문 앞 큰길: 1903년 지도에 그려진 폭(문 앞 약 45 m, 아래로 가며 좁아진다)
 DHM = [(-832, -72), (-827, -87), (-821, -94), (-814.6, -121), (-807, -121), (-800.4, -152), (-791.4, -161), (-784.6, -191.6), (-783, -200), (-773, -241), (-767, -254), (-757, -294),
@@ -54,6 +54,10 @@ def build():
     road |= (yy > mid[None] - 42 / R) & (yy < mid[None] + 27 / R) & (xx < px(60, 0)[0]) & net & (wall == 0)
     road |= (layer(lambda q: q.polygon([px(*p) for p in DHM], fill=1)) > 0) & (wall == 0)
     for x, y, r in SPOT: u, v = px(x, y); road |= ((xx - u) ** 2 + (yy - v) ** 2 < (r / R) ** 2) & net & (wall == 0)
+    # 지도를 확대해 구획으로 확인한 곳(blocks_1903.json)은 길에서 뺀다. 그 안의 폭 6.4 m 보다 좁은 골목은 길로 남긴다
+    B = json.load(open(HERE / 'blocks_1903.json'))['구획']; blk = layer(lambda q: [q.polygon([px(*p) for p in b], fill=1) for b in B]) > 0
+    lot = cv2.morphologyEx((line == 0).astype(np.uint8), cv2.MORPH_OPEN, disk(3.2)) > 0; road &= ~(blk & lot)
+    gl = layer(lambda q: [q.ellipse([*px(x - a, y + a), *px(x + a, y - a)], fill=1) for x, y, a, _ in json.load(open(HERE / 'blocks_1903.json')).get('길 위의 글자', [])]) > 0; road |= gl & (line == 0)   # 길 위에 인쇄된 글자
     road |= tram; road = cv2.morphologyEx(road.astype(np.uint8), cv2.MORPH_OPEN, disk(.8)) > 0
     return road, line > 0
 

@@ -31,7 +31,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const state = { era: 1, searchScope: 'all', searchQuery: '', leftIndexTab: 'contents', catFilter: 'all' };
 const presets = J('photo_presets.json'); const pList = Array.isArray(presets) ? presets : presets.items || Object.values(presets).find(Array.isArray); const pById = new Map(pList.map((p) => [p.id, p])); const nop = () => {};
 const ex = createExplorer(new Proxy({ state, escapeHtml: esc, people: J('people_relations.json'), contents, inscriptions: J('inscriptions.json'), reports: J('reports.json'), searchNames: J('search_names.json'), originals: J('download_links.json').contents, buildings: B, excavationZones: J('excavation_zones.json').zones, presets: () => (Array.isArray(presets) ? presets : presets.items || Object.values(presets).find(Array.isArray)),
-  ready: () => false, buildingById: (id) => bm.get(id) || null, isBuildingListed: () => true, isBuildingActive: () => true, categoryName: () => '건물', setTab: (t) => { state.leftIndexTab = t; }, presetEra: () => 1, presetPrefix: () => '', presetYearFull: () => '', eraOfYear: () => 1 }, { get: (t, k) => (k in t ? t[k] : nop) }));
+  ready: () => false, buildingById: (id) => bm.get(id) || null, isBuildingListed: () => true, isBuildingActive: () => true, categoryName: () => '건물', setTab: (t) => { state.leftIndexTab = t; }, presetEra: () => 1, presetPrefix: () => '', presetYearFull: () => '', setEra: (e) => { state.era = e; }, setSubYear: (y) => { state.subYear = y; }, eraOfYear: (y) => [[0, 1907], [1, 1910], [2, 1925], [3, 1945], [4, 1967], [5, 1977], [6, 2001], [7, 9999]].find((b) => y <= b[1])[0] }, { get: (t, k) => (k in t ? t[k] : nop) }));
 
 // 모든 종류의 화면을 그려 자료에 적힌 연결이 하나도 빠지지 않고 화면에 나오는지 본다
 const dict = J('search_names.json'); const N = new Map(dict.names.map((e) => [e.id, e])); const cById = new Map(contents.items.map((c) => [c.id, c]));
@@ -67,7 +67,8 @@ const want = new Map(); for (const [k, i] of links) { if (!want.has(i)) want.set
 for (const e of dict.names) {
   if (cardOf(e) || !want.has(e.id)) continue;
   click({ target: { closest: (q) => (q === '[data-entry]' ? { dataset: { entry: e.id } } : null) } });
-  const got = new Set([...ex.findReports().map((r) => `report:${r.id}`), ...ex.findContents(false).map((c) => { const p = PP.find((x) => x.card === c.id); return p ? `person:${p.id}` : `content:${c.id}`; }), ...ex.findPeople().map((p) => `person:${p.id}`), ...ex.findInscriptions(false).map((x) => `inscription:${x.id}`), ...ex.findBuildings().map((b) => `building:${b.id}`), ...ex.findPhotos().map((p) => `photo:${p.id}`), ...ex.findZones().map((z) => `zone:${z.id}`)]);
+  // 이름 단추는 왼쪽 목록이 아니라 자료 칸에 이어진 자료를 보인다. 그 칸의 줄을 센다
+  const got = new Set([...el('inspector-body').innerHTML.matchAll(/data-kind="(\w+)" data-id="([^"]+)"/g)].map(([, k, id]) => { const p = k === 'content' && PP.find((x) => x.card === id); return p ? `person:${p.id}` : `${k}:${id}`; }));
   const w = want.get(e.id); const shown = [...html.values()].map((h) => h.match(new RegExp(`data-entry="${e.id}"[^>]*>[^<]*<strong>(\\d+)`))?.[1]).find(Boolean);
   if (got.size === w.size && [...w].every((k) => got.has(k)) && (!shown || Number(shown) === w.size)) ok++; else bad.push(`${e.name} 목록 ${got.size} 연결 ${w.size} 단추 ${shown}`);
 }
@@ -87,14 +88,28 @@ for (const [z, bs] of Object.entries(dict.zoneBuildings)) for (const b of bs) ne
 const has = ([a, b]) => { const [k, id] = [b.slice(0, b.indexOf(':')), b.slice(b.indexOf(':') + 1)]; return (html.get(a) || '').includes(`data-kind="${k}" data-id="${esc(id)}"`); };
 const nb = need.filter((x) => html.has(x[0]) && !has(x)); const nohtml = need.filter((x) => !html.has(x[0]));
 console.log('짝·같은 날·같은 책·건물·발굴 연결', need.length, '화면에 없는 것', nb.length, nb.slice(0, 10).map((x) => x.join('→')).join(' / '), '화면을 그리지 않은 것', nohtml.length, nohtml.slice(0, 3).join(' '));
-const empty = [...html].filter(([, h]) => !/data-entry|data-kind=/.test(h)).map(([k]) => k); console.log('다른 자료로 갈 단추가 없는 화면', empty.length, empty.slice(0, 10).join(' '));
+// 글을 읽고 이을 사람·사건·자료가 없다고 가려 둔 화면. 까닭이 있는 것만 뺀다(2027-01-01 사용자가 질문 창에서 고르심)
+const NO_LINK = { 'content:en_west_bowman_1915_korean_medicine': '한국 전통의학사 논문. 일 표에 논문 발표 1줄뿐이고 이을 이름이 없다(contents/item_events.json)', 'building:w415971814': '이 건물을 다룬 자료가 없다. 이름에 든 「대학로」는 잇지 않게 빈 칸으로 둠(contents/item_names.json)' };
+const empty = [...html].filter(([k, h]) => !/data-entry|data-kind=/.test(h) && !NO_LINK[k]).map(([k]) => k); console.log('다른 자료로 갈 단추가 없는 화면', empty.length, empty.slice(0, 10).join(' '), '까닭이 있어 둔 것', Object.keys(NO_LINK).length);
 
 // 5 자료의 시대에 서 있지 않은 건물에 이은 연결. 터나 앞 단계를 다룬 자료처럼 까닭이 있는 것만 뺀다
-const OTHER_ERA = { 'content:supp_jp_naj_1904_korea_hosp_fund:daehan_main': '1904년에 세우려던 한국병원, 대한의원의 앞 단계', 'inscription:DH-VIS-041:daehan_main': '대한의원을 짓기 직전의 터를 그린 지도', 'inscription:DH-VIS-037:west_boiler_main_1916': '도면이 그린 간호부숙사, 모형은 2기부터', 'inscription:DH-VIS-037:nurse_dorm_s_1916': '도면이 그린 간호부숙사, 모형은 2기부터', 'inscription:DH-VIS-037:west_ward_aux3_1916': '도면이 그린 붕대세탁장, 모형은 2기부터' };
+const OTHER_ERA = { 'content:news_chosun_192706_psychward:psych_ward_1913': '기사의 「동8호실」은 1913년에 지은 병실의 이름, 모형은 2기에만', 'inscription:DH-VIS-041:daehan_main': '대한의원을 짓기 직전의 터를 그린 지도', 'inscription:DH-VIS-037:west_boiler_main_1916': '도면이 그린 간호부숙사, 모형은 2기부터', 'inscription:DH-VIS-037:nurse_dorm_s_1916': '도면이 그린 간호부숙사, 모형은 2기부터', 'inscription:DH-VIS-037:west_ward_aux3_1916': '도면이 그린 붕대세탁장, 모형은 2기부터' };
 const erasOf = new Map(B.map((b) => [b.id, b.eras]));
 const off = [...contents.items.map((c) => [`content:${c.id}`, c]), ...I.map((x) => [`inscription:${x.id}`, x]), ...R.map((r) => [`report:${r.id}`, r])].flatMap(([k, x]) => (x.eras.length ? x.buildings.filter((b) => !erasOf.get(b).some((e) => x.eras.includes(e)) && !OTHER_ERA[`${k}:${b}`]).map((b) => `${k}→${b}`) : []));
 console.log('자료의 시대에 없는 건물에 이은 연결', off.length, off.slice(0, 12).join(' / '), '까닭이 있어 둔 것', Object.keys(OTHER_ERA).length);
 
-const failed = [['그리기 오류', err], ['자료의 시대에 없는 건물', off], ['화면에 단추가 없는 이름', real], ['목록이 연결과 다른 이름', bad], ['인물 화면에 빠진 자료', pbad], ['화면에 없는 짝·건물·발굴 연결', nb], ['그리지 못한 화면', nohtml], ['다른 자료로 갈 단추가 없는 화면', empty]].filter(([, l]) => l.length);
+// 6 시대별 목록의 줄을 시대마다 모두 눌러, 보던 시대가 다른 시대로 바뀌지 않는지. 바뀌면 왼쪽 목록이 통째로 달라진다
+const moved = []; let rows = 0;
+const pick = (era, key, f) => { state.era = era; const sub = era === 2 ? 1925 : 1945; state.subYear = sub; f(); rows++; if (state.era !== era || state.subYear !== sub) moved.push(`${key} ${era}기→${state.era}기`); };
+for (let e = 0; e < 8; e++) {
+  for (const c of contents.items) if (!c.presetId && (c.listEras || c.eras).includes(e)) pick(e, `content:${c.id}`, () => ex.openContent(c.id));
+  for (const x of I) if (x.eras.includes(e)) pick(e, `inscription:${x.id}`, () => ex.openInscription(x.id));
+}
+console.log('시대별 목록에서 눌러 본 줄', rows, '시대가 바뀐 것', moved.length, moved.slice(0, 10).join(' / '));
+// 7 눌러도 같은 화면이 다시 열리는 단추
+const same = [...html].filter(([k, h]) => { const t = thing(k); return h.includes(`data-kind="${t.slice(0, t.indexOf(':'))}" data-id="${esc(t.slice(t.indexOf(':') + 1))}"`) || (k.startsWith('content:') && t !== k && h.includes(`data-kind="content" data-id="${esc(k.slice(8))}"`)); }).map(([k]) => k);
+console.log('누르면 같은 화면이 다시 열리는 단추가 있는 화면', same.length, same.slice(0, 8).join(' '));
+
+const failed = [['목록에서 누르면 시대가 바뀌는 줄', moved], ['같은 화면을 다시 여는 단추', same], ['그리기 오류', err], ['자료의 시대에 없는 건물', off], ['화면에 단추가 없는 이름', real], ['목록이 연결과 다른 이름', bad], ['인물 화면에 빠진 자료', pbad], ['화면에 없는 짝·건물·발굴 연결', nb], ['그리지 못한 화면', nohtml], ['다른 자료로 갈 단추가 없는 화면', empty]].filter(([, l]) => l.length);
 if (failed.length) { console.error('실패: ' + failed.map(([n, l]) => `${n} ${l.length}`).join(', ')); process.exit(1); }
 console.log('ALL LINK TESTS PASSED');

@@ -5,7 +5,7 @@ topic: 전염병·지방병 연구과
 searchWords: 傳染病及地方病硏究科, 전염병 및 지방병 연구과, 지방병연구과, 연구과 연구실, 한옥 연구실, 고바야시 하루지로, 小林晴治郎, 폐디스토마
 title: 영희전 한옥에서 시작한 전염병·지방병 연구과
 period: 1916～1921년
-date: 2026-12-30
+date: 2026-12-31
 answer: 전염병·지방병 연구과는 조선총독부의원이 1916년 4월에 새로 둔 연구 부서다. 조선에 전염병과 지방병을 조사할 기관이 없다는 것이 설치 이유였다. 옛 영희전의 한옥 한 채를 고쳐 연구실로 썼고, 1920년 말까지 이 한옥에서 콜레라 예방액을 만들고 폐디스토마를 연구했다. 1921년부터 본관 동쪽의 벽돌 연구실을 썼다.
 related: r2_w01_jp_people_1_kobayashi_harujiro_jsp_1990, r2_w10_jp_genealogy_city_alumni_jahis_who8_takaki_itsuma, r2_w10_jp_genealogy_city_alumni_jahis_who8_tominaga_tadashi
 ---
@@ -25,7 +25,7 @@ related: r2_w01_jp_people_1_kobayashi_harujiro_jsp_1990, r2_w10_jp_genealogy_cit
 
 1919년에는 미생물학과 곤충학으로 밝힐 일을 의사가 아닌 전문가에게 맡기려고 관제를 고쳐 기사를 늘렸다. [[r2_w11_japansearch_ndl_iiif_daj_1681294_kansei_rev_1919]] 1916년부터 촉탁으로 있던 고바야시 하루지로가 그해 총독부의원 기사가 되었다. [[supp30_endemic_lab_hanok_1916]] [[r2_w10_jp_genealogy_city_alumni_jahis_who8_kobayashi_harujiro]] 고바야시는 동물학을 배운 이학박사였다. [[r2_w10_jp_genealogy_city_alumni_jahis_who8_kobayashi_harujiro]]
 
-고바야시는 1920년 3월 미국 『기생충학 저널』에 경성의 학동 668명 가운데 17명에게서 새로운 선충을 찾았다고 발표했다. 논문에 적은 소속은 조선총독부의원의 전염병·지방병 연구부였다. [[supp_ukus_jama_jp_1920_kobayashi_seoul]]
+고바야시는 1920년 3월 미국 『기생충학 저널』에 일본 이바라키현의 소학교 학생 668명 가운데 17명에게서 새로운 선충을 찾았다고 발표했다. 논문에 적은 소속은 조선총독부의원의 전염병·지방병 연구부였다. [[supp_ukus_jama_jp_1920_kobayashi_seoul]]
 
 ### 벽돌 연구실(1920～1921년)
 
@@ -33,9 +33,7 @@ related: r2_w01_jp_people_1_kobayashi_harujiro_jsp_1990, r2_w10_jp_genealogy_cit
 
 ## 이 기록으로 알 수 있는 것
 
-- **방역에 쓰인 병원 시설**: 총독부의원은 환자를 진료하는 데 그치지 않고, 영희전의 한옥에서 예방액을 만들어 각지의 의료기관에 보냈다. [[supp30_endemic_lab_work_1916_1921]]
 - **영희전 건물의 다른 쓰임**: 제사 음식을 준비하던 전사청이 연구실을 거쳐 간호부 기숙사가 되었다. [[supp30_endemic_lab_hanok_1916]]
-- **국제 학술지에 실린 연구**: 1920년에 발표한 고바야시의 논문은 한옥을 연구실로 쓰던 때의 것이다. [[supp_ukus_jama_jp_1920_kobayashi_seoul]] [[supp30_endemic_lab_hanok_1916]]
 
 ## 기록이 서로 다른 점
 

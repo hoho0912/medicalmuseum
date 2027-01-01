@@ -29,6 +29,7 @@ function sha256File(fp) {
 function jsComposeTerrainHeights(tp, year, eraNum) {
   const eraYears = tp.era_default_year || { 1: 1908, 2: 1916, 3: 1936, 4: 1960, 5: 1973, 6: 1990, 7: 2023 };
   let y = typeof year === 'number' ? year : (Number(String(year || '').match(/\d{4}/)?.[0]) || eraYears[String(eraNum)] || 2023);
+  const y0 = y; // 뷰어 heightsForYear 와 같다: 1907년까지만 해당하는 행은 앞당기기 전의 연도로 고른다
   if (y >= 1900 && y < 1908) y = 1908;
   let baseHeights = null;
   const patchRows = [];
@@ -51,7 +52,7 @@ function jsComposeTerrainHeights(tp, year, eraNum) {
   }
   const h = baseHeights.slice();
   for (const r of patchRows) {
-    if ((r.year_from == null || y >= r.year_from) && (r.year_to == null || y <= r.year_to)) {
+    if ((r.year_from == null || (r.year_to != null && r.year_to < 1908 ? y0 : y) >= r.year_from) && (r.year_to == null || (r.year_to < 1908 ? y0 : y) <= r.year_to)) {
       if (r.resolvedHeights) {
         for (let k = 0; k < h.length; k++) h[k] = r.resolvedHeights[k];
       } else if (r.resolvedCells) {
@@ -170,6 +171,7 @@ function testHeightBasisAndGhostInvariants() {
 
   for (const p of presets) {
     const out = formatPresetHeightBasis(p);
+    if (p.positionStatus === '촬영 자리 모름') { assert.equal(out, '', `찍은 곳을 모르는 사진에 촬영 높이가 나옴 ${p.id}`); continue; }
     assert.ok(out.length > 0, `Empty heightBasis text for ${p.id}`);
     assert.ok(!/검토 때의 글|맞바꿈|하한에 걸림|니다/.test(out), `Work-note wording in height text: ${p.id} -> ${out}`);
     if (['사람 높이', '높은 땅', '건물', '장비'].includes(p.heightBasis.kind)) {
@@ -181,8 +183,12 @@ function testHeightBasisAndGhostInvariants() {
   const manifest = JSON.parse(fs.readFileSync(path.join(VIEWER, 'assets', 'models', 'manifest.json'), 'utf8')).models;
   const missingManifest = buildings.filter((b) => !manifest[b.id]);
   assert.equal(missingManifest.length, 0, `Buildings missing manifest entries: ${missingManifest.length}`);
+  // 건물 자료에서 뺀 건물이 모델 목록에만 남아 있지 않은지(2027-01-01 cgk_194)
+  const buildingIds = new Set(buildings.map((b) => b.id));
+  const orphanManifest = Object.keys(manifest).filter((id) => !buildingIds.has(id));
+  assert.equal(orphanManifest.length, 0, `Manifest entries without a building: ${orphanManifest.join(', ')}`);
 
-  const GHOST_N = 171; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166, 2026-12-25 병리연구실(pathology_lab_1919) +1, 2026-12-29 경성측후소(keijo_weather_station_1907) +1, 2026-12-30 영희전 외벽·일첨문·내부 담장 +3
+  const GHOST_N = 197; // 2026-12-22 동남쪽 두 학교를 배치도대로 나눠 166, 2026-12-25 병리연구실(pathology_lab_1919) +1, 2026-12-29 경성측후소(keijo_weather_station_1907) +1, 2026-12-30 영희전 외벽·일첨문·내부 담장 +3, 2027-01-01 창경원 건물 +25, 열대동물관 +1
   const ghostEligible = buildings.filter((b) => {
     if (b.isEraVariant || b.id === 'snu_med_main_1960s' || b.id === 'r19282599_1977_const' || b.id === 'r19282599_1978') return false;
     const eras = b.eras || [];
@@ -583,6 +589,9 @@ function testPresetActiveEraTabTransition() {
     const syncPnpSaveCard = () => {};
     const syncPhotoPicker = () => {};
     const toast = (msg) => { toasts.push(msg); };
+    const isAtHomeView = () => false;
+    const homeViewForEra = () => null;
+    const flyHomeView = () => {};
     ${syncCmpSrc}
     ${setEraSrc}
     ${handleTabSrc}
@@ -1573,6 +1582,8 @@ async function testContentsSearchAndLinks() {
   assert.equal(contentEraFor({ eras: [3, 4] }, 4, () => true), 4);
   assert.equal(contentEraFor({ eras: [0, 1] }, 7, (_c, e) => e === 1), 1);
   assert.equal(contentEraFor({ eras: [] }, 2, () => true), null);
+  assert.equal(contentEraFor({ eras: [0, 1], date: '1906-09-29' }, 0, (_c, e) => e === 1, () => 0), 0);
+  assert.equal(contentEraFor({ eras: [1], listEras: [7], date: '1908년' }, 7, () => true, () => 1), 7);
   assert.equal(contentEraFor({ eras: [2, 3], date: '1924년 12월 28일 발행' }, 1, () => true, (y) => (y <= 1925 ? 2 : 3)), 2);
   assert.equal(contentSubYear({ date: '1914-05-01' }, 2), 1916);
   assert.equal(contentSubYear({ date: '1921-07-01' }, 2), 1923);

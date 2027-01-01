@@ -18,6 +18,30 @@ const _WEBGL_WRAPPINGS = {
   10497: THREE.RepeatWrapping,
 };
 
+// 지도 위 건물 이름표는 「한글(한문)」으로만 쓴다. 이전한 해, 칸수, 철거 같은 설명은 건물 정보 칸에만 둔다.
+// 건물 이름 글에 한문이 없거나 일부만 적힌 궁궐·영희전·종묘 전각의 한문 이름
+const PALACE_LABEL_HANJA = {
+  '홍화문': '弘化門', '명정문': '明政門', '명정전': '明政殿', '문정전': '文政殿', '숭문당': '崇文堂', '빈양문': '賓陽門',
+  '창경궁 함인정': '昌慶宮 涵仁亭', '환경전': '歡慶殿', '경춘전': '景春殿', '통명전': '通明殿', '양화당': '養和堂', '영춘헌': '迎春軒',
+  '선인문': '宣仁門', '월근문': '月覲門', '북십자각': '北十字閣', '남십자각': '南十字閣',
+  '창경궁 명정전 일곽': '昌慶宮 明政殿 一郭', '창경궁 문정전 일곽': '昌慶宮 文政殿 一郭', '창경궁 전각': '昌慶宮 殿閣',
+  '취운정': '翠雲亭', '연희당': '延禧堂', '여휘당': '麗暉堂', '통화당': '通和堂', '건극당': '建極堂', '덕응방': '德應房', '통화문': '通化門', '한정당': '閒靜堂', '석복헌': '錫福軒', '수강재': '壽康齋',
+  '정전': '正殿', '전사청': '典祀廳',
+  '영희전 정전 일곽': '永禧殿 正殿 一郭', '영희전 예재실·복도각': '永禧殿 睿齋室·複道閣', '영희전 전사청': '永禧殿 典祀廳',
+  '영희전 수복청·향대청·전감청': '永禧殿 守僕廳·香大廳·殿監廳', '영희전 외삼문': '永禧殿 外三門', '영희전 일첨문': '永禧殿 日瞻門',
+  '영희전 중삼문·제관방·동행각': '永禧殿 中三門·祭官房·東行閣',
+  '함춘문': '含春門', '서울 경모궁지 신문 · 함춘문': '景慕宮址 神門·含春門',
+};
+
+export function buildingLabelText(b, era = null) {
+  const full = (era === null ? null : b.eraNames?.[`era${era}`]) || b.name;
+  if (b.category !== 'palace') return full.split(' (')[0];
+  const ko = full.split('(')[0].trim();
+  const inParen = (full.match(/\(([^)]*)\)/)?.[1] || '').split(' · ')[0].trim();
+  const hanja = PALACE_LABEL_HANJA[ko] || (/^[\u4E00-\u9FFF\uF900-\uFAFF·\s]+$/.test(inParen) ? inParen : '');
+  return hanja ? `${ko}(${hanja})` : ko;
+}
+
 const _sharedExternalTexturePromises = new Map();
 const _sharedUrlGltfPromises = new Map();
 const _glbLoadFailures = new Map();
@@ -592,7 +616,7 @@ export function buildAllBuildings(records, _mats, getWorldYFn, glbCache = new Ma
     if (!b.name.startsWith('주변 건물') && b.category !== 'context' && !b.noLabel) {
       const div = document.createElement('div');
       div.className = `label-3d ${b.category}`;
-      div.textContent = b.name.split(' (')[0];
+      div.textContent = buildingLabelText(b);
       labelObj = new CSS2DObject(div);
       labelObj.position.set(b.center[0], defaultPinTopY, b.center[1]);
       grp.add(labelObj);
@@ -609,7 +633,7 @@ export function buildAllBuildings(records, _mats, getWorldYFn, glbCache = new Ma
       ghostGroup: ghostGrp,
       labelObj,
       pinEl: labelObj ? labelObj.element : null,
-      defaultPinText: b.name.split(' (')[0],
+      defaultPinText: buildingLabelText(b),
       defaultPinClass: `label-3d ${b.category}`,
       defaultPinTopY,
       photoPinTopY,

@@ -44,7 +44,8 @@ def run(buildings_path, manifest_path):
                 dem_ym = ay.parse_year_month(demolished, row.get("demolished_text"), default_month=1) if demolished is not None else None
                 for e in b["eras"]:
                     cut = ay.era_end_ym(e, era_end[e])
-                    if built_ym > cut:
+                    # 연도 대장에 까닭을 적어 시대 칸을 손으로 둔 건물(eras_rule=keep)은 지은 해보다 앞 시대에 보여도 걸지 않는다
+                    if built_ym > cut and row["eras_rule"].strip() != "keep":
                         problems["built_after_era"].append((b["id"], b["name"][:20], built, e))
                     if dem_ym is not None and dem_ym <= cut:
                         problems["left_after_demolition"].append((b["id"], b["name"][:20], demolished, e))

@@ -7,9 +7,9 @@ main 에 합칠 때 드라이브 「대한의원_작업기록」(공개하지 �
 
 쓰는 법
   python3 scripts/work_records.py save --name 지도_도로표시 --note <기록.md> --folders out/<폴더> … [--show <바로 열어 볼 파일> …] [--commit 193bb09f] [--date 20261230]
-      드라이브 대한의원_작업기록/<날짜>_<이름>/ 에 기록.md, 보여줄 파일, 전체.zip, 임시폴더.zip, 담은파일.csv 를 두고 목록.csv 에 1줄을 적는다.
-      임시폴더.zip 에는 tmp_* 폴더와 블렌더 파일을 따로 묶는다. 외장 디스크에는 두지 않는다 — 밖에서 작업할 때 열 수 없다(2026-12-30 사용자 말씀).
-      담지 않는 것: 저장소에 같은 내용이 있는 파일, 원본 목록에 등록한 파일, 링크, 다시 생기는 파일(.pyc). 뺀 것도 담은파일.csv 에 까닭과 함께 적는다.
+      드라이브 대한의원_작업기록/<날짜>_<이름>/ 에 기록.md, 보여줄 파일, 전체.zip, 블렌더.zip, 담은파일.csv 를 두고 목록.csv 에 1줄을 적는다.
+      블렌더.zip 에는 블렌더 파일을 따로 묶는다. 외장 디스크에는 두지 않는다 — 밖에서 작업할 때 열 수 없다(2026-12-30 사용자 말씀).
+      담지 않는 것: 임시 폴더(이름이 tmp 로 시작하거나 temp 인 폴더. 2026-12-31 사용자 지시), 저장소에 같은 내용이 있는 파일, 원본 목록에 등록한 파일, 링크, 다시 생기는 파일(.pyc). 뺀 것도 담은파일.csv 에 까닭과 함께 적는다.
   python3 scripts/work_records.py auto --root <작업 폴더> --commit <번호> --why "…"
       담지 않은 폴더와 담은 뒤 달라진 폴더를 모두 저장한다. 앞 기록에 담긴 파일은 다시 담지 않고 어느 기록에 있는지만 적는다. 지우지는 않는다.
       작업 폴더의 것이 main 에 올라가면 저절로 돈다 — 브랜치를 합칠 때는 worklog_sync.py, 공통 파일을 커밋할 때는 shared_files.py 가 start() 로 부른다.
@@ -18,6 +18,7 @@ main 에 합칠 때 드라이브 「대한의원_작업기록」(공개하지 �
   python3 scripts/work_records.py skip <폴더> --why "…"   담지 않아도 되는 폴더로 적는다(그 뒤에 파일이 바뀌면 다시 알린다)
   python3 scripts/work_records.py clear <날짜_이름> --said "<사용자 말씀 시각>" [--refs-ok]
       사용자가 비우라고 한 때에만 돌린다. 드라이브에 올라갔고 내용이 같은지 파일마다 견준 뒤, 담은 폴더를 이 맥에서 지운다. 1개라도 다르면 지우지 않는다.
+      임시 폴더는 드라이브에 없어도 함께 지운다. 그 안에 원본 목록에 등록하지 않은 PDF 가 있으면 지우지 않는다.
       저장소의 스크립트가 읽는 폴더도 지우지 않는다. 자료 파일이 근거 그림의 경로로만 적은 폴더는, 그 그림이 없어도 도는지 확인한 뒤 --refs-ok 를 붙인다.
 """
 import argparse, csv, datetime, fcntl, hashlib, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, zipfile
@@ -37,7 +38,9 @@ TOOL = {"material_index", "link_db", "contents", "material_maps", "map_overlay",
 IN_USE = TOOL | {"page_review", SCENES}   # 기록은 담지만, 명령이 이어서 쓰므로 clear 가 지우지 않는다
 SKIP_DIR = re.compile(r"^(__pycache__|node_modules)$")
 SKIP_EXT = (".pyc", ".lock")
-is_temp = lambda p: p.lower().endswith((".blend", ".blend1")) or any(x.startswith("tmp_") for x in p.split("/")[:-1])   # 임시폴더.zip 에 묶을 파일
+TEMP_DIR = re.compile(r"^(tmp|temp($|[_\-\d]))", re.I)   # 임시 폴더. 드라이브에 담지 않는다
+in_temp = lambda folder: any(TEMP_DIR.match(x) for x in folder.split("/"))
+is_blend = lambda p: p.lower().endswith((".blend", ".blend1"))   # 블렌더.zip 에 묶을 파일
 nfc = lambda s: unicodedata.normalize("NFC", s)
 
 
@@ -81,6 +84,9 @@ def files_of(root, folders):
     take, out = [], []
     for f in folders:
         for d, ds, fs in os.walk(os.path.join(root, f)):
+            if in_temp(os.path.relpath(d, root)):
+                ds.clear(); out.append((os.path.relpath(d, root) + "/", "임시 폴더"))
+                continue
             for x in list(ds):
                 if SKIP_DIR.match(x) or os.path.islink(os.path.join(d, x)):
                     ds.remove(x); out.append((os.path.relpath(os.path.join(d, x), root) + "/", "다시 생기는 폴더나 링크"))
@@ -144,7 +150,7 @@ def save(a, again=True):
     dst = os.path.join(store(), name)
     if os.path.exists(dst):
         sys.exit(f"같은 이름이 이미 있다: {TOP}/{name}. 이름을 달리 준다(앞 기록을 덮어쓰지 않는다).")
-    names = ["기록.md", "전체.zip", "임시폴더.zip", "담은파일.csv"] + [nfc(os.path.basename(s)) for s in a.show]
+    names = ["기록.md", "전체.zip", "블렌더.zip", "담은파일.csv"] + [nfc(os.path.basename(s)) for s in a.show]
     if len(set(names)) != len(names):
         sys.exit("보여줄 파일의 이름이 겹친다.")
     began = time.time()
@@ -166,9 +172,9 @@ def save(a, again=True):
                  "파일 수": 0, "저장한 때": f"{began:.0f}", "비고": "모두 앞 기록이나 저장소에 있어 새로 담지 않음"})
         return
     with tempfile.TemporaryDirectory() as td:
-        packs = {"전체.zip": [p for p, _ in body if not is_temp(p)], "임시폴더.zip": [p for p, _ in body if is_temp(p)]}
-        if not packs["임시폴더.zip"]:
-            del packs["임시폴더.zip"]
+        packs = {"전체.zip": [p for p, _ in body if not is_blend(p)], "블렌더.zip": [p for p, _ in body if is_blend(p)]}
+        if not packs["블렌더.zip"]:
+            del packs["블렌더.zip"]
         for n, ps in packs.items():
             with zipfile.ZipFile(os.path.join(td, n), "w", zipfile.ZIP_DEFLATED, compresslevel=6) as f:
                 for p in ps:
@@ -197,7 +203,7 @@ def save(a, again=True):
         size = sum(os.path.getsize(os.path.join(td, n)) for n in packs)
     os.rename(work, dst)
     add_row({"날짜": a.date, "이름": nfc(a.name), "작업 폴더": nfc(os.path.basename(root)), "담은 폴더": "; ".join(folders), "커밋": a.commit,
-             "파일 수": len(body), "크기": size, "묶음 sha256": zs["전체.zip"], "임시 묶음 sha256": zs.get("임시폴더.zip", ""), "저장한 때": f"{began:.0f}", "비고": ""})
+             "파일 수": len(body), "크기": size, "묶음 sha256": zs["전체.zip"], "임시 묶음 sha256": zs.get("블렌더.zip", ""), "저장한 때": f"{began:.0f}", "비고": ""})
     print(f"드라이브 {TOP}/{name}\n  담은 파일 {len(body)}개, 묶음 {size / 1e6:.0f}MB, 담지 않은 것 {len(out)}개(담은파일.csv 에 까닭)")
 
 
@@ -319,8 +325,10 @@ def clear(a):
         sys.exit(f"이 작업 폴더에서 저장한 기록이 아니다: {a.record}")
     parts = saved(root, r["담은 폴더"].split("; "))   # 저절로 저장한 기록은 앞 기록에 담긴 파일을 빼므로 함께 본다
     for q in parts:
-        for n, want in (("전체.zip", q["묶음 sha256"]), ("임시폴더.zip", q.get("임시 묶음 sha256"))):
-            z = os.path.join(store(), f"{q['날짜']}_{q['이름']}", n)
+        box = os.path.join(store(), f"{q['날짜']}_{q['이름']}")
+        second = "블렌더.zip" if os.path.isfile(os.path.join(box, "블렌더.zip")) else "임시폴더.zip"   # 2026-12-31 앞의 기록은 임시폴더.zip 이다
+        for n, want in (("전체.zip", q["묶음 sha256"]), (second, q.get("임시 묶음 sha256"))):
+            z = os.path.join(box, n)
             if want and (not os.path.isfile(z) or sha(z) != want):
                 sys.exit(f"드라이브의 {z} 이 저장할 때와 다르다. 지우지 않았다.")
             if want and not is_uploaded(z):
@@ -337,13 +345,15 @@ def clear(a):
     every = [os.path.relpath(os.path.join(q, n), root) for f in folders for q, _, fs in os.walk(os.path.join(root, f)) for n in fs if n != ".DS_Store" and not n.endswith(".pyc")]
     links = [p for p in every if os.path.islink(os.path.join(root, p))]
     every = [p for p in every if p not in set(links)]
-    git, reg = in_git(root, every), registered()
-    lost = links + [p for p in every if p not in git and (nfc(p), h := sha(os.path.join(root, p))) not in have and h not in reg]
+    temp = [p for p in every if in_temp(os.path.dirname(p)) and not p.lower().endswith(".pdf")]   # 담지 않기로 한 것이어서 드라이브에 없어도 된다
+    kept = set(temp)
+    git, reg = in_git(root, [p for p in every if p not in kept]), registered()
+    lost = links + [p for p in every if p not in kept and p not in git and (nfc(p), h := sha(os.path.join(root, p))) not in have and h not in reg]
     if lost:
         sys.exit(f"드라이브에도 저장소에도 없는 파일 {len(lost)}개가 있어 지우지 않았다: " + ", ".join(lost[:8]))
     for f in folders:
         shutil.rmtree(os.path.join(root, f))
-    print(f"지움: {', '.join(folders)} (파일 {len(every)}개, 말씀 {a.said}). 자료는 드라이브 {TOP} 의 {', '.join(q['날짜'] + '_' + q['이름'] for q in parts)} 에 있다")
+    print(f"지움: {', '.join(folders)} (파일 {len(every)}개, 그 가운데 담지 않은 임시 파일 {len(temp)}개, 말씀 {a.said}). 자료는 드라이브 {TOP} 의 {', '.join(q['날짜'] + '_' + q['이름'] for q in parts)} 에 있다")
 
 
 if __name__ == "__main__":

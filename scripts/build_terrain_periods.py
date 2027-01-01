@@ -74,6 +74,158 @@ def _finalize_surface(H_p, H_now, XX, ZZ, in_site, depth_now_cache):
     return np.round(H_p, 2)
 
 
+def geongeukdang_yard_row(H_now, XX, ZZ, nx):
+    """0기(1907년까지) 창경궁 건극당의 마당. 동궐도(1826～1830년 무렵)에 건극당은 평평한 마당에 낮은 기단(장대석 2단) 위에 그려져 있다.
+    지금 땅은 그 자리에서 3 m 기울어 있어, 건물 둘레를 한 높이로 고르고 바깥 6 m 에 걸쳐 지금 땅으로 잇는다. 높이는 도면에 없어 건물 가운데의 지금 땅 높이로 둔 가정이다."""
+    c, L, W, th, level, edge = (-380.0, -232.5), 33.0, 16.0, np.radians(-7.3), 54.2, 6.0
+    u = np.array([np.cos(th), np.sin(th)])
+    a, b = (XX - c[0]) * u[0] + (ZZ - c[1]) * u[1], -(XX - c[0]) * u[1] + (ZZ - c[1]) * u[0]
+    d = np.hypot(np.maximum(np.abs(a) - L / 2, 0), np.maximum(np.abs(b) - W / 2, 0))
+    k = np.clip(1 - d / edge, 0, 1)
+    H = np.round(H_now + (level - H_now) * k, 2)
+    cells = [[int(iz * nx + ix), float(H[iz, ix])] for iz, ix in zip(*np.where((k > 0) & (np.abs(H - H_now) > 0.01)))]
+    return {
+        "zone": "창경궁 건극당 마당 — 0기(1907년까지)",
+        "role": "patch",
+        "year_from": None,
+        "year_to": 1907,
+        "cells": cells,
+        "basis": "동궐도(1826～1830년 무렵)에 건극당(그림의 글자는 建禮堂)이 평평한 마당과 낮은 기단 위에 그려진 것",
+        "assumptions": "마당의 높이 54.2m 와 넓이 33 × 16m 는 도면에 없어 건물 가운데의 지금 땅 높이와 건물 크기로 둔 가정이다.",
+        "confidence": "그림으로 본 모양, 높이는 가정",
+    }
+
+
+def _flat_terrace_cells(H_now, XX, ZZ, nx, poly, level, edge_of):
+    """다각형 안을 한 높이로 두고, 변마다 정한 폭으로 둘레 땅에 잇는다. 바뀐 칸만 [번호, 높이]로 돌려준다."""
+    inside = np.zeros(XX.shape, bool)
+    dist = np.full(XX.shape, 1e9)
+    for p, q in zip(poly, poly[1:] + poly[:1]):
+        (x0, z0), (x1, z1) = p, q
+        inside ^= ((z0 > ZZ) != (z1 > ZZ)) & (XX < (x1 - x0) * (ZZ - z0) / ((z1 - z0) or 1e-9) + x0)
+        t = np.clip(((XX - x0) * (x1 - x0) + (ZZ - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1)
+        dist = np.minimum(dist, np.hypot(XX - x0 - t * (x1 - x0), ZZ - z0 - t * (z1 - z0)) / edge_of(p, q))
+    k = np.where(inside, 1.0, np.clip(1 - dist, 0, 1))
+    H = np.round(H_now + (level - H_now) * k, 2)
+    return [[int(iz * nx + ix), float(H[iz, ix])] for iz, ix in zip(*np.where((k > 0) & (np.abs(H - H_now) > 0.01)))]
+
+
+RD04555_NOTE = "표고점 옆의 작은 글자를 간(1.818m)으로 읽었고, 기준 높이는 서울시 1:5,000 등고선과 견줘 정했다(뷰어 높이 = 1.818 × 간 - 57.42). "
+
+
+def changgyeongwon_terrace_rows(H_now, XX, ZZ, nx):
+    """창경원 때의 평평한 터 9곳. 장서각 RD04555 「昌德宮平面圖」(1/1200)의 표고점과 등고선을 따른다.
+    동물 온실 터: 안에 등고선이 없고 동쪽은 곰실과 범실 뒤의 석축으로, 남쪽은 등고선 1줄로 끝난다. 표고점 57.2간(46.6m).
+    도서고 터: 굵은 등고선(60간, 51.7m)이 건물을 한 바퀴 두른다.
+    큰물새장 터: 안이 못이라 평평하다. 물이 땅 위에 보이도록 둘레 땅(39.9m)보다 0.7m 낮게 판다.
+    맹금사와 공작사 터: 기단이 한 높이여서 평평하다.
+    제실박물관 터: 석축 윗면(58.23m)보다 높은 서쪽과 북쪽의 땅을 깎는다. 낮은 동쪽과 남쪽은 그대로 둔다.
+    배양실 터: 온실 7채가 서로 붙은 한 건물이어서 평평하다. z -440 북쪽은 terrain_north_changgyeong.json에서 같은 높이로 둔다.
+    맹수사 터와 사자사·푸마사 터: 우리 바닥이 한 높이다. 맹수사 서쪽은 동물 온실 터의 비탈과 맞닿아, 온실 터가 있던 1967년까지와 그 뒤로 나눈다."""
+    museum = [(-445, -215), (-386, -215), (-386, -170), (-445, -170)]
+    nursery = [(-306, -440), (-270, -440), (-268, -408), (-303, -405)]
+    bird = [(round(-246.75 + 27.5 * np.cos(a * np.pi / 12), 2), round(158.46 + 27.5 * np.sin(a * np.pi / 12), 2)) for a in range(24)]
+    raptor, peafowl = [(-217, 20.5), (-207.5, 18.5), (-198, 62.5), (-207, 65.5)], [(-206, 79.5), (-195.5, 77.5), (-186, 114.5), (-196, 118.5)]
+    beast, cats = [(-321.5, 30.5), (-308.5, 29.5), (-302, 91.5), (-317, 92.5)], [(-315, 11), (-283, 7), (-257, 4), (-256, 18), (-283, 25), (-314, 27)]
+    zoo = [(-412, 50), (-400, 45), (-375, 44), (-345, 46), (-328, 50), (-322, 56), (-321, 66), (-317, 72), (-318, 84), (-328, 89), (-336, 99),
+           (-342, 106), (-362, 106), (-378, 102), (-386, 109), (-404, 108), (-414, 96)]
+    lib = [(-422, -7), (-416, -12), (-398, -12), (-389, -10), (-385, -5), (-386, 20), (-387, 28), (-392, 33), (-404, 31), (-416, 28), (-430, 21), (-424, 4)]
+    H_zoo = H_now.copy()
+    for c, v in _flat_terrace_cells(H_now, XX, ZZ, nx, zoo, 46.6, lambda p, q: 2.5 if min(p[0], q[0]) >= -328 else 10.0):
+        H_zoo.flat[c] = v
+    return [{
+        "zone": "창경원 동물 온실 터 — 1912～1967년",
+        "role": "patch",
+        "year_from": 1912,
+        "year_to": 1967,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, zoo, 46.6, lambda p, q: 2.5 if min(p[0], q[0]) >= -328 else 10.0),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 표고점 57.2간과 등고선, 동쪽 석축. 지은 해와 헐린 해는 『한국동물원80년사 창경원 편』(서울특별시, 1993) 평면도의 글",
+        "assumptions": RD04555_NOTE + "터의 가장자리 10m 는 둘레 땅으로 잇는 폭으로 둔 가정이다.",
+        "confidence": "도면의 표고점과 등고선",
+    }, {
+        "zone": "창경원 도서고 터 — 1915～1992년",
+        "role": "patch",
+        "year_from": 1915,
+        "year_to": 1992,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, lib, 51.7, lambda p, q: 4.0 if max(p[1], q[1]) <= -5 else 13.0),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)에서 도서고(「舊藏書閣」)를 두른 굵은 등고선",
+        "assumptions": RD04555_NOTE + "굵은 등고선에는 숫자가 없어, 동쪽 아래의 등고선 수와 표고점 57.2간에서 세어 60간으로 읽었다. 터의 가장자리 폭은 도면의 등고선 간격으로 정했다.",
+        "confidence": "도면의 등고선, 숫자는 세어서 읽음",
+    }, {
+        "zone": "창경원 큰물새장 터 — 1918～1974년",
+        "role": "patch",
+        "year_from": 1918,
+        "year_to": 1974,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, bird, 39.2, lambda p, q: 2.0),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 「大水禽室」 윤곽과 못. 지은 해와 옮긴 해는 『한국동물원80년사 창경원 편』(서울특별시, 1993) 627쪽, 639쪽",
+        "assumptions": "높이는 지금 땅(2023년 등고선)의 그 둘레 평균 39.9m에서 정했다. 바로 옆 표고점 53.7간(40.2m)과 0.3m 다르다. 못 바닥은 그보다 0.7m 낮게, 가장자리 2m 는 둘레 땅으로 잇는 폭으로 둔 가정이다.",
+        "confidence": "도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 맹금사 터 — 1926～1975년",
+        "role": "patch",
+        "year_from": 1926,
+        "year_to": 1975,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, raptor, 42.1, lambda p, q: 5.0),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 윤곽과 『한국동물원80년사 창경원 편』(서울특별시, 1993) 112쪽 측면도(기단이 한 높이)",
+        "assumptions": "높이는 지금 땅(2023년 등고선)에서 그 자리의 평균이다. 지은 해는 찾지 못해 RD04555가 그려진 3기부터로 두었다.",
+        "confidence": "도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 공작사 터 — 1926～1975년",
+        "role": "patch",
+        "year_from": 1926,
+        "year_to": 1975,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, peafowl, 41.1, lambda p, q: 5.0),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 윤곽과 『한국동물원80년사 창경원 편』(서울특별시, 1993) 112쪽 측면도(기단이 한 높이)",
+        "assumptions": "높이는 지금 땅(2023년 등고선)에서 그 자리의 평균이다. 지은 해는 찾지 못해 RD04555가 그려진 3기부터로 두었다.",
+        "confidence": "도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 제실박물관 터 — 1908～1992년",
+        "role": "patch",
+        "year_from": 1908,
+        "year_to": 1992,
+        "cells": [c for c in _flat_terrace_cells(H_now, XX, ZZ, nx, museum, 58.0, lambda p, q: 7.0) if c[1] < H_now.flat[c[0]]],
+        "basis": "제실박물관 본관 사진엽서의 석축과 마당, 장서각 RD04554·RD04555 「昌德宮平面圖」의 석축 선. 헐린 해는 『한국동물원80년사 창경원 편』(서울특별시, 1993) 643쪽",
+        "assumptions": "석축 윗면을 본관 땅 높이 58.23m로 보고, 그보다 높은 지금 땅(최대 3m)을 깎았다. 비탈의 폭 7m 는 가정이다. 본관은 1911년에 지었지만 1기 화면에도 보이므로 1908년부터로 두었다.",
+        "confidence": "사진과 도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 배양실 터 — 1908～1925년",
+        "role": "patch",
+        "year_from": 1908,
+        "year_to": 1925,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, nursery, 51.5, lambda p, q: 6.0),
+        "basis": "장서각 RD04554 「昌德宮平面圖」의 윤곽과 서울역사아카이브 창경원 사진첩의 배양실 사진(온실의 처마와 벽이 한 높이로 이어짐)",
+        "assumptions": "높이는 지금 땅에서 그 자리의 평균이다. 가장자리 6m 는 둘레 땅으로 잇는 폭으로 둔 가정이다.",
+        "confidence": "사진과 도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 맹수사 터 — 1923～1967년",
+        "role": "patch",
+        "year_from": 1923,
+        "year_to": 1967,
+        "cells": _flat_terrace_cells(H_zoo, XX, ZZ, nx, beast, 43.16, lambda p, q: 2.5),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 「熊室」·「虎室」 윤곽, 옆의 표고점 55.3간(43.1m)과 『한국동물원80년사 창경원 편』(서울특별시, 1993) 106쪽, 110쪽 평면도",
+        "assumptions": "높이는 지금 땅에서 그 자리의 평균이다. 가장자리 2.5m 는 둘레 땅으로 잇는 폭으로 둔 가정이다.",
+        "confidence": "도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 맹수사 터 — 1968～1984년",
+        "role": "patch",
+        "year_from": 1968,
+        "year_to": 1984,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, beast, 43.16, lambda p, q: 2.5),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 「熊室」·「虎室」 윤곽, 옆의 표고점 55.3간(43.1m)과 『한국동물원80년사 창경원 편』(서울특별시, 1993) 106쪽, 110쪽 평면도",
+        "assumptions": "높이는 지금 땅에서 그 자리의 평균이다. 가장자리 2.5m 는 둘레 땅으로 잇는 폭으로 둔 가정이다.",
+        "confidence": "도면의 윤곽, 높이는 가정",
+    }, {
+        "zone": "창경원 사자사·푸마사 터 — 1927～1976년",
+        "role": "patch",
+        "year_from": 1927,
+        "year_to": 1976,
+        "cells": _flat_terrace_cells(H_now, XX, ZZ, nx, cats, 43.5, lambda p, q: 3.0),
+        "basis": "장서각 RD04555 「昌德宮平面圖」(1/1200)의 「獅子室」 윤곽과 『한국동물원80년사 창경원 편』(서울특별시, 1993) 106쪽, 110쪽 평면도",
+        "assumptions": "높이는 지금 땅에서 그 자리의 평균이다. 가장자리 3.0m 는 둘레 땅으로 잇는 폭으로 둔 가정이다.",
+        "confidence": "도면의 윤곽, 높이는 가정",
+    }]
+
+
 def main():
     now_path = os.path.join(BASE_DIR, "viewer", "data", "terrain_now_2023.json")
     presets_path = os.path.join(BASE_DIR, "viewer", "data", "photo_presets.json")
@@ -276,6 +428,9 @@ def main():
             "basis": "실행 사료 원장 자동 생성: nak_37726_37739_outpatient_1923 (1923 종단면 No.1~4 가는 선 공사 전 자연사면), 1928년 석축 절토 미혼입",
             "confidence": "1923 실측 설계도면",
         })
+
+    rows_out.append(geongeukdang_yard_row(H_now, XX, ZZ, nx))
+    rows_out.extend(changgyeongwon_terrace_rows(H_now, XX, ZZ, nx))
 
     build_prov_sha = compute_build_provenance_digest(tracker.records, period_cells_sha256)
 

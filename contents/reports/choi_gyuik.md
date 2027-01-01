@@ -5,9 +5,9 @@ topic: 최규익
 searchWords: 崔奎翼, 동양염직, 한양염직소, 조선산직장려계
 title: 대한의원 교수 최규익
 period: 1899～1923년
-date: 2026-12-23
-answer: 최규익은 일본에서 염색을 배우고 돌아와 대한의원에서 물리와 화학을 가르친 교수다. 의사가 아니어서 병합 뒤에는 본래 전공인 직물업으로 돌아갔다. 국산 직물 장려 모임을 이끌었고, 염색 공장 세 곳을 합친 동양염직을 세웠다.
-related: supp_krstaff_maeil_1922_choi_gyuik_craft_institute, p2_futei_nl_19150330_maeil_sanjik_editorial, p2_futei_egonghun_1917_sanjik_merit_crossref, p2_biz_ggk_19200216_tongyang_dyeing_founding, p2_biz_ndl_1921_yakuinroku_tongyang_choigyuik, p2_biz_ndl_1921_chosen_kaishacho_tongyang, p2_biz_ndl_1921_tokusanhin_choigyuik_textile, p2_biz_ndl_1931_chosen_kaishahyo_tongyang, p2_biz_ndl_1934_chosen_kojomeibo_tongyang, p2_biz_nl_19141107_hanyang_dyeing_workshop, p2_biz_nl_19200126_tongyang_established_chair, p2_biz_naver_19230421_tongyang_capital_reduction, p2_biz_ggk_19230430_tongyang_dyeing_board_change
+date: 2026-12-31
+answer: 최규익은 일본에서 염색을 배우고 돌아와 대한의원에서 물리와 화학을 가르친 교수다. 병합 뒤에는 총독부의원에 남지 않고 본래 전공인 직물업으로 돌아갔다. 국산 직물 장려 모임을 이끌었고, 염색 공장 세 곳을 합친 동양염직을 세웠다.
+related: supp_krstaff_maeil_1922_choi_gyuik_craft_institute, p2_futei_nl_19150330_maeil_sanjik_editorial, p2_futei_egonghun_1917_sanjik_merit_crossref, p2_biz_ggk_19200216_tongyang_dyeing_founding, p2_biz_ndl_1921_yakuinroku_tongyang_choigyuik, p2_biz_ndl_1921_chosen_kaishacho_tongyang, p2_biz_ndl_1921_tokusanhin_choigyuik_textile, p2_biz_ndl_1931_chosen_kaishahyo_tongyang, p2_biz_ndl_1934_chosen_kojomeibo_tongyang, p2_biz_nl_19141107_hanyang_dyeing_workshop, p2_biz_naver_19230421_tongyang_capital_reduction, p2_biz_ggk_19230430_tongyang_dyeing_board_change
 ---
 ## 병원과의 관계
 
@@ -15,16 +15,15 @@ related: supp_krstaff_maeil_1922_choi_gyuik_craft_institute, p2_futei_nl_1915033
 
 ## 있었던 일
 
-1910년 10월 총독부의원의 정식 직원 명단에 최규익은 없다. [[p2_shok_ggk_19101031_hosp_oct1_panim_roster]]
+1910년 10월 1일 총독부의원의 판임관 임명 명단에 최규익은 없다. [[p2_shok_ggk_19101031_hosp_oct1_panim_roster]]
 
 1915년 3월 조선산직장려계가 생기자 그가 계장을 맡았다. 경찰은 이 모임을 해산시키고 1917년 3월 그를 보안법 위반으로 송치했다. 이때 그는 중앙학교 교사였다. [[p2_futei_egonghun_1917_godeung_sanjik_choi_gyuik]]
 
-1919년 새해 신문에는 그가 한양염직소 주인으로서 직물 값을 전망한 글이 실렸다. [[p2_biz_nl_19190101_choigyuik_hanyang_dyeing_talk]] 그해 10월 이창림, 김덕창과 함께 세 사람의 공장을 합치는 허가를 받았고 [[p2_biz_nl_19191020_tongyang_permit_3factories]], 이듬해 동양염직주식회사를 세웠다. 1922년에는 회사 안에서 양말 짜기와 염색을 가르쳤다. [[p2_biz_naver_19220905_tongyang_training_choigyuik]]
+1919년 새해 신문에는 그가 한양염직소 주인으로서 직물 값의 전망을 말한 기사가 실렸다. [[p2_biz_nl_19190101_choigyuik_hanyang_dyeing_talk]] 그해 10월 이창림, 김덕창과 함께 세 사람의 공장을 합쳐 회사를 세우는 허가를 받았고 [[p2_biz_nl_19191020_tongyang_permit_3factories]], 이듬해 1월 동양염직주식회사를 세웠다. [[p2_biz_nl_19200126_tongyang_established_chair]] 1922년 9월 신문은 이 회사가 실습부를 두고 양말 짜기와 염색법을 가르치며 그가 교수를 맡는다고 전했다. [[p2_biz_naver_19220905_tongyang_training_choigyuik]]
 
 ## 이 기록으로 알 수 있는 것
 
 - **대한의원의 기초 과목**: 의학생에게 물리와 화학을 가르칠 사람으로 의사가 아닌 공업 전공자를 두었다. [[supp_krstaff_maeil_1917_choi_gyuik_textile_guild]] [[p2_futei_jacar_1899_choi_gyuik_senju]]
-- **병원을 떠난 교수의 활동**: 최규익은 의사가 된 동료들과 달리 산업과 기술 교육 분야에서 활동했다. [[p2_biz_nl_19191020_tongyang_permit_3factories]] [[p2_biz_naver_19220905_tongyang_training_choigyuik]]
 
 ## 아직 모르는 것
 

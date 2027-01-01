@@ -5,7 +5,7 @@ topic: 소네 아라스케
 searchWords: 소네 통감, 曾禰荒助, 曾彌, 曾禰統監, Viscount Sone, 기쿠치 쓰네사부로, 菊池常三郎, 菊地, 히라이, 경성신보, 京城新報
 title: 소네 통감의 병과 대한의원장의 발표
 period: 1909～1910년
-date: 2026-12-23
+date: 2026-12-31
 answer: 소네 아라스케는 1909년 6월 이토 히로부미의 뒤를 이은 통감이다. 그해 여름 그가 병을 앓자 대한의원장 기쿠치 쓰네사부로는 가벼운 병이라고 말했고, 8월에는 위암 증세도 없다고 발표했다. 그러나 통감부의 다른 의사들은 모두 암으로 보았다고 영자신문은 전했다. 소네는 이듬해 5월 물러나 9월에 숨졌고, 신문과 책은 그의 병을 위암, 간암, 직장암으로 서로 다르게 적었다.
 related: supp_jp_jacar_1909_casati_daehan_hospital, supp_jp_jacar_1910_kikuchi_tokyo_banquet
 ---
@@ -42,7 +42,6 @@ related: supp_jp_jacar_1909_casati_daehan_hospital, supp_jp_jacar_1910_kikuchi_t
 ## 이 기록으로 알 수 있는 것
 
 - **원장이 맡은 일**: 대한의원장은 병원 일을 하면서 통감의 주치의도 맡았다. [[p3_hs_19090827_attending_doctor]] 소네가 통감이 된 해의 12월에 칼에 찔린 총리대신 이완용을 치료한 사람도 기쿠치였다. [[jp_story_leewanyong_daehan_surgery_1909]]
-- **원장의 말이 퍼진 범위**: 통감의 병에 관한 대한의원장의 말은 한국에서 나온 일본어 신문과 [[p3_cs_19090826_kikuchi_talk]] 일본의 영자신문에 실렸다. [[p3_jt_19090831_cancer_denial]]
 - **병원의 영문 이름**: 《재팬 타임스》는 7월에 「Dai Han Hospital」, [[p3_jt_19090724_kikuchi_statement]] 8월에 「Daihan Hospital」이라고 적었다. [[p3_jt_19090831_cancer_denial]]
 
 ## 기록이 서로 다른 점

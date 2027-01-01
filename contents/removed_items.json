@@ -1,0 +1,156 @@
+{
+ "about": "뷰어에서 지운 이야기·기록. 번호(no)는 다시 쓰지 않는다. 뒤의 자료의 번호가 밀리지 않게 scripts/build_contents_data.py 와 scripts/consolidate_contents_catalog.py 가 이 번호를 건너뛴다. 받아 둔 원본 파일은 구글 드라이브에 남아 있다.",
+ "removedAt": "2026-12-31",
+ "items": [
+  {
+   "no": 747,
+   "id": "p3_kn_19300816_adachi_seoul",
+   "title": "경성일보 1930년 8월 16일 — 서울 재판에 오는 변호사 아다치",
+   "date": "1930-08-16"
+  },
+  {
+   "no": 751,
+   "id": "p3_kn_19351206_takayama_president",
+   "title": "경성일보 1935년 12월 6일 — 경성제국대학 총장으로 뽑힌 다카야마",
+   "date": "1935-12-06"
+  },
+  {
+   "no": 752,
+   "id": "p3_da_19350621_yi_sutak",
+   "title": "동아일보 1935년 6월 21일 — 감정으로 살아난 사형수 이수탁",
+   "date": "1935-06-21"
+  },
+  {
+   "no": 753,
+   "id": "p3_da_19350516_mita_opinion",
+   "title": "동아일보 1935년 5월 16일 — 도쿄제국대학에서 온 감정서",
+   "date": "1935-05-16"
+  },
+  {
+   "no": 769,
+   "id": "p3_cs_19281228_tabata_memorial",
+   "title": "조선신문 1928년 12월 28일 — 숨진 경찰의 추도회와 유족",
+   "date": "1928-12-28"
+  },
+  {
+   "no": 772,
+   "id": "p3_da_19780304_yi_hwaik_obituary",
+   "title": "동아일보 1978년 3월 4일 — 이화익의 부고",
+   "date": "1978-03-04"
+  },
+  {
+   "no": 795,
+   "id": "p3_ch_19861209_jeong_obituary",
+   "title": "조선일보 1986년 12월 9일 — 정구충의 부고",
+   "date": "1986-12-09"
+  },
+  {
+   "no": 803,
+   "id": "p3_web_kawamura_clinic_list_2023",
+   "title": "보험 의료기관 목록(2023년 8월) — 이름이 그대로 남은 가와무라 의원",
+   "date": "2023-08-01"
+  },
+  {
+   "no": 804,
+   "id": "p3_web_kawamura_clinic_list_2026",
+   "title": "보험 의료기관 목록(2026년 12월) — 목록에서 빠진 가와무라 의원",
+   "date": "2026-12-01"
+  },
+  {
+   "no": 819,
+   "id": "p3_encykorea_iwangjik",
+   "title": "한국민족문화대백과사전 — 이왕직은 어떤 기구였나",
+   "date": "1910～1945"
+  },
+  {
+   "no": 832,
+   "id": "p4_gojong_19000417_medal_ordinance",
+   "title": "고종실록 1900년 4월 17일 — 훈장 조례의 등급과 다는 곳",
+   "date": "1900-04-17"
+  },
+  {
+   "no": 1122,
+   "id": "r2_w07b_en_western_people_allen_ymj_2017_pmc5447096",
+   "title": "의사이자 선교사, 외교관이던 호러스 알렌의 생애",
+   "date": "2017 (1858～1932년의 일)"
+  },
+  {
+   "no": 1146,
+   "id": "r2_w10_jp_genealogy_city_alumni_jahis_who8_mita_sadanori",
+   "title": "1928년 인명록에 실린 도쿄제국대학 교수 미타 사다노리",
+   "date": "1928-07 (1876～1928년의 일)"
+  },
+  {
+   "no": 1148,
+   "id": "r2_w01_jp_people_1_mita_ndl_1930_forensic",
+   "title": "미타 사다노리의 법의학 책(1930년)",
+   "date": "1930"
+  },
+  {
+   "no": 1216,
+   "id": "r2_w10_jp_genealogy_city_alumni_jahis_who8_yoshida_junichiro",
+   "title": "도자혜의원장을 거친 청주의원장 요시다 준이치로의 이력",
+   "date": "1928-07 (1920～1927년의 일)"
+  },
+  {
+   "no": 1311,
+   "id": "r2_w15_jp_prefecture_city_museums_hamamatsu_nakamura_yoshihei",
+   "title": "조선은행 본점을 설계한 건축가 나카무라 요시헤이의 경성 활동",
+   "date": "1908～1915"
+  },
+  {
+   "no": 1315,
+   "id": "r2_w15_jp_prefecture_city_museums_ymg_arase_letter_keijo_1931",
+   "title": "1931년 1월 경성의 아라세 스스무가 야마구치에 보낸 편지",
+   "date": "1931-01-13"
+  },
+  {
+   "no": 1317,
+   "id": "r2_w15_jp_prefecture_city_museums_fukuoka_museum_mokuroku_2010",
+   "title": "1926년 경성제국대학 법문학부 하기강습회 수강 증명서",
+   "date": "1926-07-31"
+  },
+  {
+   "no": 1327,
+   "id": "r2_w15_jp_prefecture_city_museums_yamagata_lib_keijo_u_catalog",
+   "title": "경성제국대학 부속도서관 양서 목록 제1집",
+   "date": "간행한 때 모름"
+  },
+  {
+   "no": 1352,
+   "id": "r2_w16_jp_med_societies_univs_okayama_alumni_127_imperial_univ",
+   "title": "경성제국대학 설립이 오사카제국대학 설립 운동에 준 영향",
+   "date": "2019-10 (1924～1931년의 일)"
+  },
+  {
+   "no": 1358,
+   "id": "r2_w16_jp_med_societies_univs_hokudai_hoppo_keijo_set2",
+   "title": "경성제국대학 도서관과 법문학부 그림엽서 6장의 소장 목록",
+   "date": "만든 때 모름"
+  },
+  {
+   "no": 1362,
+   "id": "r2_w17_jp_blogs_personal_genealogy_murata_clinic_hidemaru",
+   "title": "1931년 경성의학전문학교를 졸업하고 고쿠라에서 개업한 무라타 히데마루",
+   "date": "2013-08-30 (1904～1976년의 일)"
+  },
+  {
+   "no": 1372,
+   "id": "r2_w17_jp_blogs_personal_genealogy_onepine_sungidong_1924_campus",
+   "title": "1924년 숭이동의 자동차 수리공장과 둘레의 학교",
+   "date": "2025-04-29 (1924～1926년의 일)"
+  },
+  {
+   "no": 1471,
+   "id": "exp29_ph_1924_harris_hospital_nurses",
+   "title": "1924년 동대문부인병원의 간호사와 갓난아기들 — 현덕신",
+   "date": "1924"
+  },
+  {
+   "no": 1504,
+   "id": "exp29_ph_portrait_jeong_gucheung",
+   "title": "정구충의 사진",
+   "date": "촬영한 때 모름"
+  }
+ ]
+}

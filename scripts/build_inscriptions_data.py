@@ -240,6 +240,9 @@ def main():
                 rec["scriptStyle"] = clean_str(it.get("script_style"))
                 rec["location"] = clean_str(it.get("text_location_in_image"))
                 rec["readingNote"] = reading_note
+                # 「전체 원판」은 소장처에서 받은 원본이어야 한다. 다른 지도에 얹은 뷰어의 지도 층을 원본으로 넣지 않는다(DH-VIS-040은 뷰어 지도 자체가 그 자료다)
+                if "assets/maps/" in str(it.get("source_original_path")) and oid != "DH-VIS-040":
+                    raise SystemExit(f"{oid}: 뷰어의 지도 층을 전체 원판으로 넣었다. 원본 파일로 바꾼다 ({it['source_original_path']})")
                 full_rel = clean_str(it.get("web_full_image"))
                 detail_rel = clean_str(it.get("web_detail_image"))
                 full_src = media_path(src_dir, full_rel)

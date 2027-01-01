@@ -265,7 +265,7 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("add"); p.add_argument("files", nargs="+"); p.add_argument("--to", required=True); p.add_argument("--title", required=True)
     for k in ("year", "inst", "url", "rights", "used", "text"):
-        p.add_argument("--" + k, default="", required=k in ("inst", "url"))
+        p.add_argument("--" + k, default="", required=k in ("year", "inst", "url"))  # 모르면 「모름」으로 적는다(기준문서/원본자료_보관기준.md 3절)
     p.set_defaults(f=add)
     sub.add_parser("scan").set_defaults(f=scan)
     sub.add_parser("backup").set_defaults(f=backup)

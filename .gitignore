@@ -11,6 +11,9 @@ blender/*.blend
 # master blends — scripts/blend_export.py가 고침
 !blender/annex_east.blend
 !blender/annex_west.blend
+!blender/cgw_greenhouse.blend
+!blender/cgw_museum.blend
+!blender/cgw_sujeong.blend
 !blender/charity_ward_1930s.blend
 !blender/context_pack_e2_00.blend
 !blender/corridor_e.blend
@@ -76,6 +79,8 @@ blender/*.blend
 !blender/snuh_gate_stone.blend
 !blender/snuh_gate_stone_era6.blend
 !blender/snuh_guardhouse_1968.blend
+!blender/spbd_20393.blend
+!blender/spbd_23553.blend
 !blender/w1027666925.blend
 !blender/w1027666926.blend
 !blender/w1214916500.blend

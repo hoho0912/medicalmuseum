@@ -5,7 +5,7 @@ topic: 유세환
 searchWords: 劉世煥, 동서약업월보, 파조교 양약국
 title: 대한의원 교수 유세환
 period: 1907～1917년
-date: 2026-12-23
+date: 2026-12-31
 answer: 유세환은 대한의원에서 가르치고 진료도 맡은 한국인 교수다. 재직하는 동안 의약 잡지의 편집을 맡았고, 병합 뒤에는 병원을 떠나 종로에서 양약국을 운영했다. 1917년 1월 세상을 떠났다.
 ---
 ## 병원과의 관계
@@ -16,16 +16,14 @@ answer: 유세환은 대한의원에서 가르치고 진료도 맡은 한국인 
 
 1908년 7월에는 『동서약업월보』의 편집 책임자로 신문 광고에 등장한다. 이 잡지는 신약의 효능과 용법, 가격을 알리는 간행물이었으며 지석영도 집필에 참여하기로 했다. [[supp_krstaff_daehanmaeil_1908_yusehwan_pharmacy_journal]]
 
-1910년 10월 총독부의원의 정식 직원 명단에는 이름이 없다. [[p2_shok_ggk_19101031_hosp_oct1_panim_roster]] 이듬해 8월 피병준과 같은 날 의사 개업 허가를 받아 제99호로 등록되었다. [[p2_biz_ggk_19110810_pibyeongjun_yusehwan_registry]]
+1910년 10월 1일 총독부의원의 판임관 임명 명단에는 이름이 없다. [[p2_shok_ggk_19101031_hosp_oct1_panim_roster]] 이듬해 8월 피병준과 같은 날 의사 개업 허가를 받아 제99호로 등록되었다. [[p2_biz_ggk_19110810_pibyeongjun_yusehwan_registry]]
 
-1912년 6월 아편 약 판매를 다룬 신문 기사에는 그가 파조교(지금의 종로3가 근처)에서 운영하던 약국이 나온다. [[supp_krstaff_maeil_1912_yusehwan_pajogyo_pharmacy]] [[p2_biz_nl_19120618_yusehwan_pajogyo_followup]] 1917년 1월 6일 숨져 면허가 반납되었다. [[p2_biz_ggk_19170314_yusehwan_license_return]]
+그는 파조교(지금의 종로3가 근처) 건너편에서 양약국을 운영했다. 1912년 6월 16일 신문은 그가 모르핀을 몰래 팔다가 경찰의 금지를 받고도 13일 밤에 다시 팔아 약을 압수당했다고 전했다. [[supp_krstaff_maeil_1912_yusehwan_pajogyo_pharmacy]] 이틀 뒤 신문에는 그의 약국에서 모르핀 주사약을 사 가던 두 사람이 붙잡힌 일이 실렸다. [[p2_biz_nl_19120618_yusehwan_pajogyo_followup]] 1917년 1월 6일 숨져 면허가 반납되었다. [[p2_biz_ggk_19170314_yusehwan_license_return]]
 
 ## 이 기록으로 알 수 있는 것
 
 - **교수와 의사의 겸직**: 1909년 봄 대한의원은 교수에게 진료를, 의관에게 강의를 함께 맡겼다. [[supp_krstaff_hwangseong_1909_concurrent_med_prof]]
-- **대한의원 교수의 의약 지식 보급**: 대한의원 교수 유세환은 잡지를 통해 외국의 새 약을 알리려 했다. [[supp_krstaff_daehanmaeil_1908_yusehwan_pharmacy_journal]]
 
 ## 아직 모르는 것
 
-- 1912년 기사는 제목과 색인만 확인했다. 유세환이 사건에 어떻게 관련되었는지는 알 수 없다.
 - 조선약학회에서 활동했다는 서술이 있으나, 당대 신문에서 그의 이름은 확인하지 못했다. [[p2_soc_maeil_19140515_choseon_pharm_assoc_check]]

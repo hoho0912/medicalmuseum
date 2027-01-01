@@ -6,6 +6,7 @@ import { createBuildingMaterials } from './materials.js';
 import {
   attachLoadedModelsToScene,
   buildAllBuildings,
+  buildingLabelText,
   createSharedGltfLoader,
   getGlbLoadFailures,
   getSharedLoaderStats,
@@ -197,8 +198,8 @@ const ROAD_KEY_BY_MAP = {
 };
 
 const ROAD_SOURCE_LABEL_BY_MAP = {
-  '1906_madeungsan': '도로 기준: 1906 마등산실형도(1:1,200) · 바깥 1903 한국경성전도(1:10,000) 추출 (전차선 제외)',
-  '1908_blueprint': '도로 기준: 1908 대한의원 배치도 원도(1:300) · 서측 창경궁 RD04548(1:2,000) · 바깥 1907 최신경성전도(1:10,000) 추출 (전차선 제외)',
+  '1906_madeungsan': '도로 기준: 1906 마등산실형도(1:1,200) · 바깥 1903 한국경성전도(1:10,000) (전차선 제외)',
+  '1908_blueprint': '도로 기준: 1908 대한의원 배치도 원도(1:300) · 서측 창경궁 RD04548(1:2,000) · 바깥 1907 최신경성전도(1:10,000) (전차선 제외)',
   '1908_changgyeong': '도로 기준: 장서각 RD04548 창경궁급비원평면도(1908.4 · 1:2,000) · 바깥 1907 최신경성전도(1:10,000)',
   '1913_cadastral': '도로 기준: 1913 연건·원남·동숭 지적원도 12도엽(1:600 道 필지) · 바깥 1922 경성도. 병원 터 안은 이 지도에 길이 그려져 있지 않음',
   '1916_site': '도로 기준: 1916 총독부의원 부지평면도(1:1,200)',
@@ -206,9 +207,9 @@ const ROAD_SOURCE_LABEL_BY_MAP = {
   '1937_topo': '도로 기준: 1937 조선총독부 1:10,000 경성지형도 (스탠퍼드 외방도 其三·其一)',
   '1936_parcel': '도로 기준: 1936 대경성정도 제5·4·2호 (1:6,000 · 3기 비교 레이어)',
   '1946_ams': '도로 기준: 1946 미 육군지도국(AMS L951) 서울도 프린스턴판 (1:12,500)',
-  '1951_ams_l952': '도로 기준: 1951 미 육군지도국(AMS L952) 서울북부도 (1:12,500 · 1947–50 항공사진 측도)',
+  '1951_ams_l952': '도로 기준: 1951 미 육군지도국(AMS L952) 서울북부도 (1:12,500 · 1947·1948·1950년 항공사진)',
   '1968_seoul': '도로 기준: 1968 최신서울특별시가도 (1:9,000)',
-  '1970_ams_l952': '도로 기준: 1970 미 육군지도국(AMS L952) 서울 시가도 (1:20,000)',
+  '1970_ams_l952': '도로 기준: 1970 미 육군 측지사령부(L952) 서울 시가도 (1:20,000)',
   '1989_era6_map': '도로 기준: 1989–1996 6기 전용 도로망 (대학천 복개 완료 · 2004년 이후 신축 구역 제외)',
   '1989_ortho': '도로 기준: 현대 OSM 길 가운데 1989 정사영상에 보이는 길',
   '1996_ortho': '도로 기준: 현대 OSM 길 가운데 1996 정사영상에 보이는 길',
@@ -326,6 +327,10 @@ function readableSource(text) {
     .replace(new RegExp(file, 'g'), (m) => (SOURCE_FILE_LABELS.find(([rx]) => rx.test(m)) || [null, '사진'])[1])
     .replace(/(서울대학교병원 누리집 사진|위키미디어 공용 사진)[·,] ?\1/g, '$1')
     .replace(/\bphoto_\w+(?:·\w+)*/g, '').replace(/tl_spbd_buld/g, '서울시 건물 자료').replace(/ ?[\w]+\.glb/g, '')
+    // 모형을 만들며 적은 말: 시대마다 나누어 쓰는 모형 표시, 재질을 가져온 파일, 높이 자료의 약자
+    .replace(/ ?\((?:\d기(?:[·～]\d기)*) (?:공용|전용) 모델\)/g, '').replace(/, 재질은 \w+\.blend에서 Append/g, '').replace(/ ?\(cid=\d+\)/g, '')
+    .replace(/매스/g, '모형').replace(/GBA LoD\d/g, 'GBA').replace(/GBA(?: LoD\d)? (\d[\d.]*m)/g, '높이 $1(Global Building Atlas)').replace(/GBA 높이/g, '높이는 Global Building Atlas').replace(/\bGBA\b/g, 'Global Building Atlas')
+    .replace(/모형로/g, '모형으로').replace(/ \(공용 모델\)/g, '').replace(/(국가기록원(?: [^「」()·,]*)?「[^」]*」[^(]{0,8}\()nak_/g, '$1').replace(/(국가기록원 [^「」(),·]{1,12}\()nak_/g, '$1').replace(/국가기록원 (?:도면 )?nak_(\d+)/g, '국가기록원 $1').replace(/\bnak_(\d+)/g, '국가기록원 $1').replace(/국가기록원 nak_(?=\d{4}_)/g, '')
     .replace(/\(\)/g, '').replace(/ {2,}/g, ' ').trim();
 }
 
@@ -336,7 +341,7 @@ function currentHeightReason(hb) {
 
 function formatPresetHeightBasis(p) {
   const hb = p?.heightBasis;
-  if (!hb || !hb.kind) return '';
+  if (!hb || !hb.kind || p.positionStatus === '촬영 자리 모름') return '';
   const aglVal = Number.isFinite(hb.aglM) ? `${hb.aglM >= 0 ? '+' : ''}${hb.aglM.toFixed(1)}m` : '';
   if (hb.kind === '설명되지 않음' || hb.kind === '하한에 걸림') {
     return `촬영 높이 미확정${aglVal ? ` (계산값 ${aglVal})` : ''}`;
@@ -665,14 +670,15 @@ function getSharedPalaceWallMaterials() {
     return tex;
   };
   const masonryTex = loadTileTex('assets/textures/wall_masonry_tex_3c794f74.png');
-  const giwaTex = loadTileTex('assets/textures/giwa_dark_92c56875.jpg');
+  const giwaTex = loadTileTex('assets/textures/giwa_scan_albedo_28980506.jpg'); // 명정전 실측 지붕을 편 무늬 1장 5.918 × 6.251 m
+  giwaTex.repeat.set(1.5 / 5.918, 0.83 / 6.251);
   _sharedPalaceWallMats = {
     plinth: new THREE.MeshStandardMaterial({ color: 0xb2afa6, roughness: 0.90, metalness: 0.02 }),
     body: new THREE.MeshStandardMaterial({ map: masonryTex, color: 0xddd4c5, roughness: 0.88, metalness: 0.02 }),
     limeBand: new THREE.MeshStandardMaterial({ color: 0xebe5d9, roughness: 0.86, metalness: 0.0 }),
     eaveWood: new THREE.MeshStandardMaterial({ color: 0x3b2c22, roughness: 0.88, metalness: 0.02 }),
-    roofGiwa: new THREE.MeshStandardMaterial({ map: giwaTex, color: 0x45494e, roughness: 0.78, metalness: 0.06 }),
-    ridgeGiwa: new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.74, metalness: 0.08 }),
+    roofGiwa: new THREE.MeshStandardMaterial({ map: giwaTex, color: 0xc7c7c7, roughness: 0.92, metalness: 0.0 }),
+    ridgeGiwa: new THREE.MeshStandardMaterial({ color: 0x54554f, roughness: 0.92, metalness: 0.0 }),
   };
   return _sharedPalaceWallMats;
 }
@@ -782,11 +788,13 @@ function heightsForYear(year, eraNum = state.era) {
   if (tp && tp.baseHeights) {
     const eraYears = tp.eraDefaultYear || ERA_DEFAULT_YEAR;
     let y = parseYearNumber(year) ?? eraYears[Number(eraNum)] ?? 2023;
+    const y0 = y; // 1908년 땅으로 앞당기기 전의 연도. 1907년까지만 해당하는 행(0기의 건극당 마당)을 고를 때 쓴다
     if (y >= 1900 && y < 1908) y = 1908;
     const matched = [];
     for (let i = 0; i < tp.patchRows.length; i++) {
       const r = tp.patchRows[i];
-      if ((r.year_from == null || y >= r.year_from) && (r.year_to == null || y <= r.year_to)) {
+      const t = r.year_to != null && r.year_to < 1908 ? y0 : y;
+      if ((r.year_from == null || t >= r.year_from) && (r.year_to == null || t <= r.year_to)) {
         matched.push(i);
       }
     }
@@ -829,9 +837,83 @@ function heightsForCurrentState() {
   return heightsForEraLegacy(state.era);
 }
 
+// 창경원 북쪽 땅(대온실이 있는 곳, z -560～-440). 높이는 장서각 RD04555 등고선, 그림은 켠 지도를 북쪽으로 이어 편 것이다.
+let northMesh = null;
+// 두 번 누르기·휠 조준·도는 중심이 보는 땅. 북쪽 땅이 보이는 시대에는 그 땅도 넣는다
+const groundTargets = () => (northMesh?.visible ? [terrainMesh, northMesh.children[0]] : [terrainMesh]);
+const northTex = new Map();
+const NORTH_MAP_ALIAS = { '1916_site': '1922_topo', '1936_parcel': '1937_topo' };
+function northGround() {
+  return demData?.north && Number(state.era) >= 1 && state.mapLayer !== '1906_madeungsan' ? demData.north : null;
+}
+
+function sampleNorth(n, x, z) {
+  const b = n.bounds_m;
+  const fx = Math.min(n.nx - 1.0001, Math.max(0, (x - b.x_min) / n.step_m));
+  const fz = Math.min(n.nz - 1.0001, Math.max(0, (z - b.z_min) / n.step_m));
+  const ix = Math.floor(fx), iz = Math.floor(fz), tx = fx - ix, tz = fz - iz, h = n.heights, i = iz * n.nx + ix;
+  return (h[i] * (1 - tx) + h[i + 1] * tx) * (1 - tz) + (h[i + n.nx] * (1 - tx) + h[i + n.nx + 1] * tx) * tz;
+}
+
+function syncNorthGround() {
+  const n = demData?.north;
+  if (!n || !scene) return;
+  const b = n.bounds_m;
+  if (!northMesh) {
+    const w = b.x_max - b.x_min, d = b.z_max - b.z_min;
+    const geo = new THREE.PlaneGeometry(w, d, n.nx - 1, n.nz - 1);
+    geo.rotateX(-Math.PI / 2);
+    geo.translate((b.x_min + b.x_max) / 2, 0, (b.z_min + b.z_max) / 2);
+    northMesh = new THREE.Group();
+    const top = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0.02 }));
+    top.receiveShadow = true;
+    const side = new THREE.Mesh(new THREE.BoxGeometry(w, 14, d), skirtMesh.material);
+    side.position.set((b.x_min + b.x_max) / 2, 15, (b.z_min + b.z_max) / 2);
+    northMesh.add(top, side);
+    scene.add(northMesh);
+  }
+  northMesh.visible = Boolean(northGround());
+  if (!northMesh.visible) return;
+  const top = northMesh.children[0];
+  const pos = top.geometry.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    pos.setY(i, z > b.z_max - 0.01 ? getWorldY(x, b.z_max) : 25.0 + (sampleNorth(n, x, z) - 25.0) * state.exag);
+  }
+  pos.needsUpdate = true;
+  top.geometry.computeVertexNormals();
+  top.geometry.computeBoundingSphere();
+  top.geometry.computeBoundingBox();
+  // 이어지는 줄의 빛을 원래 땅과 같게 한다
+  const nn = top.geometry.attributes.normal, tn = terrainGeom.attributes.normal, D = demData, B0 = D.bounds_m;
+  const st = (B0.x_max - B0.x_min) / (D.nx - 1);
+  for (let i = 0; i < pos.count; i++) {
+    if (pos.getZ(i) <= b.z_max - 0.01) continue;
+    const f = Math.min(D.nx - 1.0001, Math.max(0, (pos.getX(i) - B0.x_min) / st)), k = Math.floor(f), t = f - k;
+    const v = new THREE.Vector3(tn.getX(k) * (1 - t) + tn.getX(k + 1) * t, tn.getY(k) * (1 - t) + tn.getY(k + 1) * t, tn.getZ(k) * (1 - t) + tn.getZ(k + 1) * t).normalize();
+    nn.setXYZ(i, v.x, v.y, v.z);
+  }
+  nn.needsUpdate = true;
+  const key = NORTH_MAP_ALIAS[state.mapLayer] || state.mapLayer;
+  if (!northTex.has(key)) {
+    const t = texLoader.load(`assets/maps/north/${key}.jpg?v=2027-01-01-2`);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    northTex.set(key, t);
+  }
+  if (top.material.map !== northTex.get(key)) {
+    top.material.map = northTex.get(key);
+    top.material.needsUpdate = true;
+  }
+}
+
 function sampleDem(x, z) {
   const { x_min, x_max, z_min, z_max } = demData.bounds_m;
   const { nx, nz } = demData;
+  if (z < z_min) {
+    const n = northGround();
+    if (n && x >= n.bounds_m.x_min && x <= n.bounds_m.x_max) return sampleNorth(n, x, z);
+  }
   const heights = heightsForCurrentState();
   const fx = Math.max(0, Math.min(nx - 1.0001, ((x - x_min) / (x_max - x_min)) * (nx - 1)));
   const fz = Math.max(0, Math.min(nz - 1.0001, ((z - z_min) / (z_max - z_min)) * (nz - 1)));
@@ -1070,19 +1152,20 @@ function applyTerrainExaggeration() {
   }
   pos.needsUpdate = true;
   terrainGeom.computeVertexNormals();
+  syncNorthGround();
 }
 
-const ERA0_GUIDE_HTML = '<strong>0기 (1906 대한의원 착공 이전 · 마등산·함춘원):</strong> 광무 10년(1906) 7월 한성부 기수 김한표가 축척 1:1,200으로 측도한 《마등산실형도(馬登山實形圖)》(한국학중앙연구원 장서각 RD04549)를 창경궁 궁장·함춘원·영희전·신작로 기준점 7점 유사변환으로 정합했다. 대한의원 착공(1907) 이전의 함춘원(含春苑)·마등산(馬登山)·책응소(策應所)·관유 원야·민유 경지 분포와 창경궁·영희전 기존 전각을 대조할 수 있다. <span class="era-quote-cite">(3D 지형 높이는 원도에 표고 수치 등고선이 없어 1기 1908~1910 원지형 기반 격자를 함께 쓴다)</span>';
+const ERA0_GUIDE_HTML = '<strong>0기 (～1907 대한의원 이전 · 마등산·함춘원):</strong> 광무 10년(1906) 7월 한성부 기수 김한표가 축척 1:1,200으로 측도한 《마등산실형도(馬登山實形圖)》(한국학중앙연구원 장서각 RD04549)에는 함춘원(含春苑)·마등산(馬登山)·책응소(策應所)와 관유 원야·민유 경지, 창경궁의 궁장, 영희전이 나온다. <span class="era-quote-cite">(원도에 등고선이 없어 3D 지형의 높이는 1908～1910년의 지형과 같다)</span>';
 
-const ERA2_GUIDE_HTML = '<strong>2기 (1910–1925 조선총독부의원 · 경성의학전문학교):</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1916. 4 경성의학전문학교 승격 · 1917. 12 총독부의원 마등산 동남 기슭 교사 신축」 · 남서쪽 부속의학교 건물은 그 뒤 총독부의원 시료(무료) 외래 진료실로 쓰였다(총독부의원 제9회 연보 1쪽) · 「1923. 8 남서측 시료외래·시료병실 개축」 · 「1924. 2 보통 외래진료소(외래본관) 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62~63쪽 · 『京城醫學專門學校一覽』 大正14年판 沿革略 6쪽)</span><br/>2기 기본 바탕 지도는 1913 연건·원남·동숭 지적원도 12도엽으로 단일 유지하며(1922 경성도는 비교 지도), 화면 하단 세부 시점 막대에서 ① 1910–16 경성의전 이전(1916) ② 1917–23 경성의전 건립(1922) ③ 1924–25 외래본관 완공(1925 · 기본)을 바꿔 볼 수 있다. 1926년 경성제국대학 의학부 출범부터는 3기이며, 조선총독부의원의 경성제대 의학부 부속의원 경성제국대학 부속의원 관제는 1928년 5월 28일 칙령 제96호로 정해져 6월 1일 시행되었다.';
+const ERA2_GUIDE_HTML = '<strong>2기 (1910–1925 조선총독부의원 · 경성의학전문학교):</strong> 「1910. 9. 29 대한의원은 총독부의원으로, 부속의학교는 총독부의원 의학강습소로 이관」 · 「1916. 4. 1 의학강습소가 경성의학 전문학교로 승격」 · 1917년 12월 총독부의원 마등산 동남 기슭에 교사 3동 준공 · 남서쪽 부속의학교 건물은 그 뒤 총독부의원 시료(무료) 외래 진료실로 쓰였다(총독부의원 제9회 연보 1쪽) · 「1923. 8. 시료 외래진료소 개축공사 완공」 · 「1924. 2. 보통 외래진료소 완공」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 62쪽 · 『京城醫學專門學校一覽』 大正14年판 沿革略 6쪽)</span><br/>2기의 기본 지도는 1910～1916년이 1913 연건·원남·동숭 지적원도 12도엽, 1917～1925년이 1922 조선총독부 경성도다. 1926년 경성제국대학 의학부 출범부터는 3기다. 경성제국대학 의학부 부속의원 관제는 1928년 5월 28일 칙령 제96호로 정해져 6월 1일 시행되었다.';
 
 const ERA4_GUIDE_HTML = '<strong>4기 (1946–1967 서울대 의대 부속병원):</strong> 「1946년 8월 22일 \'국립서울대학교 설립에 관한 법령\'에 의거하여 서울대학교 의학부와 경성의학전문학교가 통합, 국립서울대학교 의과대학이 출범하였다. 이에 따라 경성대학 의학부 부속병원(연건동)은 제1부속병원으로, 경성의학전문학교 부속병원은 제2부속병원으로 새로이 출범하였다.」 · 「종전 후 서울대학교 의과대학 및 부속병원은 미네소타 프로젝트, UNKRA, China Medical Board(미국 록펠러 재단) 등 선진국의 원조 및 기술지원과 내외의 학문적 열정을 바탕으로 눈부신 발전을 거듭하였다. 이후 6.25동란 시 피해를 입어 개수하였으나, 창호와 천장, 난간 등은 원래의 모습을 그대로 지니고 있어, 복구되면서 서울에서의 중추적 종합병원으로서의 기능을 하게 되었다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span> · 「건평6백여평의 4층콘크리트 본관을 짓게된것이다… 제2호관(학생관)을 가교사(음대가 쓰던)자리에다신축… 다시 제3관을신축… 서울대학교 생약연구소의 청사가 바로 잇대어지어져서」 <span class="era-quote-cite">(《경향신문》 1974.4.9 4면)</span>';
 
 const ERA5_GUIDE_HTML = '<strong>5기 (1968–1977 새 본관 공사 · 구병동 존속):</strong> 「서울대학교 욋과대학부속병원 신축병동기공식이 16일 오후1시… 교수회관 앞뜰에서베풀어졌다.」 <span class="era-quote-cite">(《조선일보》 1968.3.17 7면)</span> · 「서울대학교치과대학과 부속병원은 5일 서울대종합개발10개년계획에따라 서울중구소공동구교사로부터 종로구연건동 서울의대구내에새로세워진 7층현대식건물로 이전,8일개원한다.」 <span class="era-quote-cite">(《경향신문》 1970.1.6 4면)</span> · 「서울대부속 醫學도서관(관장 金祐謙)이 16일 개관되었다. … 부채꼴 모양의 새로운 건축양식을띠고있다.」 <span class="era-quote-cite">(《경향신문》 1974.2.20 5면)</span> · 「정부에서는 1976년에 서울시 지방문화재로 대한의원 본관을 지정(서울시 지방문화재 사적 제248호)하여 보존하도록 조처하였고」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span> · 「지난74년에 완공할예정이던 서울대의대부속병원신축건물리 당초계획에서 3년이 지난 현재까지 70%전도밖에 진척되지않아 환자들에게 큰불편을주고있다.」 <span class="era-quote-cite">(《동아일보》 1977.6.16 6면)</span>';
 
-const ERA6_GUIDE_HTML = '<strong>6기 (1978–2001 구 병동 3단계 철거·본관 신축 경위):</strong> 「서울의 인구 증가에 따라 병실이 부족하여 구내에 증축이 계속되고 치과대학병원의 신축 등이 있었으나, 역시 태부족 현상을 극복할 수 없는 한계점에 이르러 1978년에 대한의원 본관 건물만 남기고, 여타의 건물들을 철거하고, 그 뒤편에 초현대식의 연건평 25,287평, 13층의 고층건물을 완성하니 이제 대한의원의 시대는 건물과 함께 종언을 고하게 되고, 신기원이 열리게 되었다. 현 서울대학교병원 본관 건물은 1968년 신축 기공식을 가진 후 10년 뒤인 1978년 7월 완공하였으며, 같은 시기 특수법인 서울대학교병원으로 거듭 태어났다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span><br/><strong>① 1978.9 구병동 철거 시작:</strong> 「6일 병원당국에 따르면 이날부터 현재 사용중인병동을 철거하게돼 앞으로 신병동이 완공,이전이끝날때까지는 현재 입원중인 환자이외에 새로 들어오는 환자는 받을수 없다는 것이다.」 <span class="era-quote-cite">(《경향신문》 1978.9.6 7면)</span><br/><strong>② 1979.2 구병동 철거(신문·웹진의 기록):</strong> 「서울대병원은 지난2월5일 신축병동으로 이사하면서 구병동의 시계탑건물만 남기고 모두 철거하기로 결정,2월중순부터 입원실 일부와 부속건물을 철거해왔는데 공사도중 진동으로 시계탑바로 아래벽에 폭2~5㎝ 길이3m가량 금이가」 <span class="era-quote-cite">(《동아일보》 1979.4.13 6면)</span> · 「1979년 2~3월경, ‘시계탑’은 비운을 맞게 되었다. 임상강의실(당시 주로 3학년 임상강의)을 중심으로 한 서쪽 날개채 부분이 해체되기에 이른 것이다.」 <span class="era-quote-cite">(김상태, 서울의대 웹진 《함춘인사이드》 제110호, 2018.1)</span><br/><strong>③ 서쪽 날개채 철거 — 1979.8.24 현상변경 · 공사 1980.5.8～5.28(이 뷰어가 따르는 시점):</strong> 「1979년 8월 24일 구대한의원 본관의 서측 부속건물(56평)의 철거공사(현상변경-문일 1775-5049, 내역 : 공사비 284,821원, 시공자 공영토건 변강우, 기간 1980. 5. 8-5. 28)를 시작으로, 1980년 12월 3일에는 대한의원 본관(49,536평) 및 부속건물 개보수공사(현상변경-문일 1775-7854, 내역 : 공사비 129,206,000원, 시공자 공영토건 변강우, 기간 1981. 7. 1-12. 7)가 결정되어, 대한의원 본관을 실측조사하고 노후화된 건축, 설비, 전기 등의 보수를 실시하였다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 67쪽)</span>';
+const ERA6_GUIDE_HTML = '<strong>6기 (1978–2001 구 병동 철거와 새 본관):</strong> 「서울의 인구 증가에 따라 병실이 부족하여 구내에 증축이 계속되고 치과대학병원의 신축 등이 있었으나, 역시 태부족 현상을 극복할 수 없는 한계점에 이르러 1978년에 대한의원 본관 건물만 남기고, 여타의 건물들을 철거하고, 그 뒤편에 초현대식의 연건평 25,287평, 13층의 고층건물을 완성하니 이제 대한의원의 시대는 건물과 함께 종언을 고하게 되고, 신기원이 열리게 되었다. 현 서울대학교병원 본관 건물은 1968년 신축 기공식을 가진 후 10년 뒤인 1978년 7월 완공하였으며, 같은 시기 특수법인 서울대학교병원으로 거듭 태어났다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 58쪽)</span><br/><strong>① 1978.9 구병동 철거 시작:</strong> 「6일 병원당국에 따르면 이날부터 현재 사용중인병동을 철거하게돼 앞으로 신병동이 완공,이전이끝날때까지는 현재 입원중인 환자이외에 새로 들어오는 환자는 받을수 없다는 것이다.」 <span class="era-quote-cite">(《경향신문》 1978.9.6 7면)</span><br/><strong>② 1979.2 구병동 철거(신문·웹진의 기록):</strong> 「서울대병원은 지난2월5일 신축병동으로 이사하면서 구병동의 시계탑건물만 남기고 모두 철거하기로 결정,2월중순부터 입원실 일부와 부속건물을 철거해왔는데 공사도중 진동으로 시계탑바로 아래벽에 폭2~5㎝ 길이3m가량 금이가」 <span class="era-quote-cite">(《동아일보》 1979.4.13 6면)</span> · 「1979년 2~3월경, ‘시계탑’은 비운을 맞게 되었다. 임상강의실(당시 주로 3학년 임상강의)을 중심으로 한 서쪽 날개채 부분이 해체되기에 이른 것이다.」 <span class="era-quote-cite">(김상태, 서울의대 웹진 《함춘인사이드》 제110호, 2018.1)</span><br/><strong>③ 서쪽 날개채 철거 — 1979.8.24 현상변경 · 공사 1980.5.8～5.28:</strong> 「1979년 8월 24일 구대한의원 본관의 서측 부속건물(56평)의 철거공사(현상변경-문일 1775-5049, 내역 : 공사비 284,821원, 시공자 공영토건 변강우, 기간 1980. 5. 8-5. 28)를 시작으로, 1980년 12월 3일에는 대한의원 본관(49,536평) 및 부속건물 개보수공사(현상변경-문일 1775-7854, 내역 : 공사비 129,206,000원, 시공자 공영토건 변강우, 기간 1981. 7. 1-12. 7)가 결정되어, 대한의원 본관을 실측조사하고 노후화된 건축, 설비, 전기 등의 보수를 실시하였다.」 <span class="era-quote-cite">(《대한의원본관 실측조사보고서》 2002, 문화재청, 67쪽)</span>';
 
-const ERA6_DEMOLITION_QUOTE_LINE = '「서울의 인구 증가에 따라 병실이 부족하여 구내에 증축이 계속되고 치과대학병원의 신축 등이 있었으나, 역시 태부족 현상을 극복할 수 없는 한계점에 이르러 1978년에 대한의원 본관 건물만 남기고, 여타의 건물들을 철거하고, 그 뒤편에 초현대식의 연건평 25,287평, 13층의 고층건물을 완성하니」 (《대한의원본관 실측조사보고서》 2002, 58쪽) · ① 1978.9: 「6일 병원당국에 따르면 이날부터 현재 사용중인병동을 철거하게돼」 (《경향신문》 1978.9.6) · ② 1979.2~3: 「지난2월5일 신축병동으로 이사하면서 구병동의 시계탑건물만 남기고 모두 철거하기로 결정」 (《동아일보》 1979.4.13), 「임상강의실(당시 주로 3학년 임상강의)을 중심으로 한 서쪽 날개채 부분이 해체되기에 이른 것이다.」 (《함춘인사이드》 2018.1) · ③ 서쪽 날개채 철거 1979.8.24 현상변경·공사 1980.5.8~5.28(이 뷰어가 따르는 시점): 「1979년 8월 24일 구대한의원 본관의 서측 부속건물(56평)의 철거공사(현상변경-문일 1775-5049, 내역 : 공사비 284,821원, 시공자 공영토건 변강우, 기간 1980. 5. 8-5. 28)」 (《대한의원본관 실측조사보고서》 2002, 67쪽)';
+const ERA6_DEMOLITION_QUOTE_LINE = '「서울의 인구 증가에 따라 병실이 부족하여 구내에 증축이 계속되고 치과대학병원의 신축 등이 있었으나, 역시 태부족 현상을 극복할 수 없는 한계점에 이르러 1978년에 대한의원 본관 건물만 남기고, 여타의 건물들을 철거하고, 그 뒤편에 초현대식의 연건평 25,287평, 13층의 고층건물을 완성하니」 (《대한의원본관 실측조사보고서》 2002, 58쪽) · ① 1978.9: 「6일 병원당국에 따르면 이날부터 현재 사용중인병동을 철거하게돼」 (《경향신문》 1978.9.6) · ② 1979.2～3: 「지난2월5일 신축병동으로 이사하면서 구병동의 시계탑건물만 남기고 모두 철거하기로 결정」 (《동아일보》 1979.4.13), 「임상강의실(당시 주로 3학년 임상강의)을 중심으로 한 서쪽 날개채 부분이 해체되기에 이른 것이다.」 (《함춘인사이드》 2018.1) · ③ 서쪽 날개채 철거 1979.8.24 현상변경·공사 1980.5.8～5.28: 「1979년 8월 24일 구대한의원 본관의 서측 부속건물(56평)의 철거공사(현상변경-문일 1775-5049, 내역 : 공사비 284,821원, 시공자 공영토건 변강우, 기간 1980. 5. 8-5. 28)」 (《대한의원본관 실측조사보고서》 2002, 67쪽)';
 
 function getRoadWorldY(x, z) {
   const { x_min, x_max, z_min, z_max } = demData.bounds_m;
@@ -1259,11 +1342,12 @@ const _ROAD_LATIN_RE = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/;
 function formatRoadLabelText(rl, mode = ROAD_LABEL_DISPLAY_MODE) {
   const ko = String(rl?.name_ko || rl?.name || '').trim();
   const printed = String(rl?.name_print || '').trim();
-  const meaning = String(rl?.meaning_ko || '').trim();
   if (mode === 'ko_only') return ko;
   if (mode === 'print_only') return printed || ko;
   if (printed && printed !== ko && _ROAD_HANJA_RE.test(printed) && !_ROAD_LATIN_RE.test(printed)) {
-    return meaning ? `${ko}(${printed}, ${meaning})` : `${ko}(${printed})`;
+    // 한글 이름에 이미 괄호가 있으면(「태묘(종묘)」) 괄호를 겹치지 않고 한자를 그 안에 넣는다
+    const m = ko.match(/^(.+?)\(([^()]+)\)$/);
+    return m ? `${m[1]}(${printed}, ${m[2]})` : `${ko}(${printed})`;
   }
   return ko;
 }
@@ -1351,7 +1435,7 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
     const w = Number(r.width) || 6.0;
     const traced = Array.isArray(r.ws) && r.ws.length === r.pts.length;
     const pts = traced ? r.pts : roundRoadCorners(r.pts, Math.max(3, w * 0.8));
-    pushRoadRibbonGeometry(pts, w, (w >= 5 ? 0.42 : 0.40) + yLift, classPos[roadClassOf(w).key], w >= 4, traced ? r.ws : null);
+    for (const c of splitRoadOutsideStone(pts, traced ? r.ws : null, extraOpts.paved, w)) pushRoadRibbonGeometry(c.pts, w, (w >= 5 ? 0.42 : 0.40) + yLift, classPos[roadClassOf(w).key], w >= 4, c.ws);
   }
 
   for (const st of (extraOpts.streams || [])) {
@@ -1414,6 +1498,122 @@ function buildRoadLayerGroup(roadList, labelList, extraOpts = {}) {
     lGroup.add(obj);
   }
   return { rGroup, lGroup };
+}
+
+// 창경궁의 돌바닥: 홍화문에서 명정전 월대 앞까지 놓인 어도와 명정문 안쪽 마당의 박석.
+//   0기      동궐도 — 마당 전체에 모양이 제각각인 박석, 가운데에 어도
+//   1기~5기  1908년 평면도(RD04548)와 국립중앙박물관 유리건판 16518 — 어도만 남고 마당은 흙이다
+//   6·7기    1986년에 복원한 네모난 박석과 어도(1989·1996·2020년 정사영상)
+// 폭, 칸 나눔, 돌 줄의 간격은 카카오 위성지도(1화소 0.125m)에서 읽었다. 놓인 곳은 명정전 계단·명정문·홍화문의 가운데에 맞췄다
+const PALACE_EODO_IN = { a: [-336.0, -38.67], b: [-287.6, -41.72] };
+const PALACE_EODO_OUT = { a: [-277.2, -42.5], b: [-231.5, -46.95] };
+const PALACE_BRIDGE_X = [-253.5, -243.2];                 // 옥천교 상판이 놓인 동서 범위
+const PALACE_COURT = [[-349.2, -74.0], [-288.9, -78.0], [-287.2, -49.5], [-286.0, -34.0], [-284.5, -6.0], [-342.6, -2.2], [-344.9, -20.0], [-347.8, -58.0]];   // 0기 행각(동궐도형)의 안쪽 벽선
+const PALACE_COURT_NOW = [[-349.3, -72.15], [-291.1, -76.35], [-289.3, -50.3], [-287.2, -49.5], [-286.0, -34.0], [-285.6, -30.0], [-286.0, -6.9], [-342.7, -3.05], [-344.1, -20.0], [-348.5, -58.0]];   // 6·7기 행각(지금 건물)의 기단선
+const PALACE_PAVED_ROADS = ['era0', 'era6', 'ortho1989', 'ortho1996', 'ortho2020', 'modern'];   // 마당에 박석이 깔린 시기의 길 층
+let palaceStoneGroup = null;
+const palaceStoneTex = {};
+
+function palaceEodoRect({ a, b }, t0, t1) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+  return [[a, t0], [b, t0], [b, t1], [a, t1]].map(([p, t]) => [p[0] + n[0] * t, p[1] + n[1] * t]);
+}
+
+const ptInPoly = (p, x, z) => {
+  let c = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c;
+  return c;
+};
+const inPalaceCourt = (x, z) => ptInPoly(PALACE_COURT, x, z);
+
+// 높이(lift)는 등고선 그림(땅 위 0.24m)보다 위다.
+// 땅을 따라 까는 돌면. poly 는 볼록하거나 거의 볼록한 도형, dir 은 어도의 방향. 가장자리에는 땅으로 내려가는 옆면을 붙인다
+function makeStoneSurface(poly, dir, lift, mat, tile, step = 1.2) {
+  const d = dir, n = [-d[1], d[0]], S = (p) => p[0] * d[0] + p[1] * d[1], T = (p) => p[0] * n[0] + p[1] * n[1];
+  const q = poly.map((p) => [S(p), T(p)]), s0 = Math.min(...q.map((p) => p[0])), s1 = Math.max(...q.map((p) => p[0]));
+  const ns = Math.max(1, Math.ceil((s1 - s0) / step)), nt = Math.max(1, Math.ceil((Math.max(...q.map((p) => p[1])) - Math.min(...q.map((p) => p[1]))) / step));
+  const pos = [], uv = [], idx = [];
+  const put = (s, t, drop = 0) => {
+    const x = s * d[0] + t * n[0], z = s * d[1] + t * n[1];
+    pos.push(x, getWorldY(x, z) + lift - drop, z); uv.push(t / tile[0], s / tile[1]); return pos.length / 3 - 1;
+  };
+  const rows = [];
+  for (let i = 0; i <= ns; i++) {
+    const s = Math.min(s1 - 1e-4, Math.max(s0 + 1e-4, s0 + ((s1 - s0) * i) / ns)), hit = [];
+    q.forEach((p, k) => { const r = q[(k + 1) % q.length]; if ((p[0] > s) !== (r[0] > s)) hit.push(p[1] + ((r[1] - p[1]) * (s - p[0])) / (r[0] - p[0])); });
+    const t0 = Math.min(...hit), t1 = Math.max(...hit), row = [];
+    for (let j = 0; j <= nt; j++) row.push(put(s, t0 + ((t1 - t0) * j) / nt));
+    rows.push({ row, e0: put(s, t0), e1: put(s, t1), lo: put(s, t0, 0.6), hi: put(s, t1, 0.6) });
+  }
+  const quad = (a, b, c, e) => idx.push(a, b, c, a, c, e);
+  for (let i = 0; i < ns; i++) {
+    const A = rows[i], B = rows[i + 1];
+    for (let j = 0; j < nt; j++) quad(A.row[j], A.row[j + 1], B.row[j + 1], B.row[j]);
+    quad(A.lo, A.e0, B.e0, B.lo); quad(A.e1, A.hi, B.hi, B.e1);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, mat); mesh.receiveShadow = true; return mesh;
+}
+
+function rebuildPalaceStone() {
+  if (palaceStoneGroup) { scene.remove(palaceStoneGroup); palaceStoneGroup.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); }
+  palaceStoneGroup = new THREE.Group(); palaceStoneGroup.name = 'PalaceStone';
+  const tex = (f) => palaceStoneTex[f] || (palaceStoneTex[f] = Object.assign(texLoader.load('./assets/textures/' + f), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, colorSpace: THREE.SRGBColorSpace, anisotropy: 8 }));
+  const M = (color, f) => new THREE.MeshStandardMaterial({ color, map: f ? tex(f) : null, roughness: 0.94, metalness: 0, side: THREE.DoubleSide });
+  const ROW = 'granite_paving_b5a3eefe.jpg', WILD = 'stone_irregular_paving_6a689913.jpg';
+  const grp = (eras) => { const g = new THREE.Group(); g.userData.eras = eras; palaceStoneGroup.add(g); return g; };
+  const dirOf = ({ a, b }) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  const din = dirOf(PALACE_EODO_IN), dout = dirOf(PALACE_EODO_OUT);
+  grp([0]).add(makeStoneSurface(PALACE_COURT, din, 0.27, M(0xffffff, WILD), [9.5, 9.5]));
+  grp([6, 7]).add(makeStoneSurface(PALACE_COURT_NOW, din, 0.27, M(0xfffaf0, ROW), [8, 14.9]));
+  // 어도는 세 칸이다. c: 가운데 칸 폭의 절반, k: 가운데 칸 옆 긴 돌의 폭, w: 전체 폭의 절반, e: 바깥 긴 돌의 폭
+  const lanes = (g, line, dir, { c, k, w, e }, { mid, side, curb }, tile, only) => {
+    const add = (t0, t1, lift, mat, tl) => g.add(makeStoneSurface(palaceEodoRect(line, t0, t1), dir, lift, mat, tl));
+    add(-c, c, 0.33, mid, tile); for (const m of [-1, 1]) {
+      const r = (a, b) => (m < 0 ? [-b, -a] : [a, b]);
+      add(...r(c, c + k), 0.35, curb, [60, 21]);
+      if (!only) { add(...r(c + k, w - e), 0.30, side, tile); add(...r(w - e, w), 0.32, curb, [60, 21]); }
+    }
+  };
+  const gray = () => ({ mid: M(0xd3d8dc, ROW), side: M(0xc6ccd1, ROW), curb: M(0xe6dccb, ROW) }), wild = () => ({ mid: M(0xf2efe8, WILD), side: M(0xf2efe8, WILD), curb: M(0xe6dccb, ROW) });
+  const IN = { c: 0.73, k: 0.34, w: 2.78, e: 0.3 }, OUT = { c: 1.03, k: 0.35, w: 3.25, e: 0.25 };
+  lanes(grp([0, 1, 6, 7]), PALACE_EODO_IN, din, IN, gray(), [5, 10]);
+  lanes(grp([2, 3, 4, 5]), PALACE_EODO_IN, din, IN, wild(), [3.6, 3.6], true);      // 유리건판에는 가운데 칸과 그 옆의 긴 돌만 드러나 있다
+  const at = (x) => { const { a, b } = PALACE_EODO_OUT, t = (x - a[0]) / (b[0] - a[0]); return [x, a[1] + (b[1] - a[1]) * t]; };
+  const all = grp([0, 1, 2, 3, 4, 5, 6, 7]), [x0, x1] = PALACE_BRIDGE_X;
+  lanes(all, { a: PALACE_EODO_OUT.a, b: at(x0) }, dout, OUT, gray(), [5, 10]);
+  lanes(all, { a: at(x0), b: at(x1) }, dout, { ...OUT, w: 3.0 }, { mid: M(0xe9dcc4, ROW), side: M(0xe9dcc4, ROW), curb: M(0xf3e6cf, ROW) }, [9, 14.4]);
+  lanes(all, { a: at(x1), b: PALACE_EODO_OUT.b }, dout, OUT, gray(), [5, 10]);
+  scene.add(palaceStoneGroup); syncPalaceStone();
+}
+
+function syncPalaceStone() {
+  if (palaceStoneGroup) for (const g of palaceStoneGroup.children) g.visible = g.userData.eras.includes(Number(state.era));
+  // 마당에 박석이 깔린 시기에는 그 마당에 나무가 없다(동궐도, 정사영상)
+  for (const t of treesGroup?.children || []) if (inPalaceCourt(t.position.x, t.position.z)) t.userData.offCourt = [0, 6, 7].includes(Number(state.era));
+}
+
+// 돌이 깔린 곳에는 지도를 읽는 길 색을 칠하지 않는다. 길을 돌면 밖의 토막으로 나눈다
+function splitRoadOutsideStone(pts, ws, paved, width) {
+  const polys = [palaceEodoRect(PALACE_EODO_IN, -2.78, 2.78), palaceEodoRect(PALACE_EODO_OUT, -3.25, 3.25), palaceEodoRect({ a: PALACE_EODO_IN.b, b: PALACE_EODO_OUT.a }, -3.25, 3.25), ...(paved ? [PALACE_COURT] : [])];
+  if (!pts.some(([x, z]) => x > -420 && x < -160 && z > -150 && z < 70) && pts.length > 2) return [{ pts, ws }];
+  const near = [[0, 0], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [(Math.cos((i * Math.PI) / 4) * width) / 2, (Math.sin((i * Math.PI) / 4) * width) / 2])];      // 길의 폭이 돌에 걸리는 곳까지 뺀다
+  const inside = (x, z) => polys.some((p) => near.some(([u, v]) => ptInPoly(p, x + u, z + v)));
+  // 옛 지도의 어도는 맞춤 오차 때문에 몇 m 옆에 그려져 있다. 어도와 나란히 12m 안에 놓인 길은 같은 길이므로 뺀다
+  const A = PALACE_EODO_IN.a, E = PALACE_EODO_OUT.b, al = Math.hypot(E[0] - A[0], E[1] - A[1]), ux = (E[0] - A[0]) / al, uz = (E[1] - A[1]) / al;
+  const along = (x, z, i) => {
+    const [ax, az] = pts[Math.max(0, i - 1)], [bx, bz] = pts[Math.max(1, i)], l = Math.hypot(bx - ax, bz - az) || 1, t = (x - A[0]) * ux + (z - A[1]) * uz;
+    return Math.abs(((bx - ax) * ux + (bz - az) * uz) / l) > 0.94 && t > -15 && t < al + 11 && Math.abs((z - A[1]) * ux - (x - A[0]) * uz) < 12;
+  };
+  const out = []; let cur = null, cut = false, seg = 0;
+  const push = (x, z, w) => { if (inside(x, z) || along(x, z, seg)) { cur = null; cut = true; } else { if (!cur) out.push(cur = { pts: [], ws: ws ? [] : null }); cur.pts.push([x, z]); if (ws) cur.ws.push(w); } };
+  for (let i = 0; i < pts.length; i++) {
+    seg = i; if (i) { const [ax, az] = pts[i - 1], [bx, bz] = pts[i], m = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.5); for (let k = 1; k < m; k++) push(ax + ((bx - ax) * k) / m, az + ((bz - az) * k) / m, ws ? ws[i - 1] + ((ws[i] - ws[i - 1]) * k) / m : 0); }
+    push(pts[i][0], pts[i][1], ws ? ws[i] : 0);
+  }
+  return cut ? out.filter((o) => o.pts.length > 1) : [{ pts, ws }];
 }
 
 function rebuildRoads() {
@@ -1529,7 +1729,7 @@ function rebuildRoads() {
 function ensureRoadLayer(key) {
   const spec = roadLayerSpecs[key];
   if (!spec || mapRoadGroups[key]) return;
-  const built = buildRoadLayerGroup(spec.roads, spec.labels, spec.opts);
+  const built = buildRoadLayerGroup(spec.roads, spec.labels, { ...spec.opts, paved: PALACE_PAVED_ROADS.includes(key) });
   mapRoadGroups[key] = built.rGroup;
   mapRoadLabelGroups[key] = built.lGroup;
   scene.add(built.rGroup);
@@ -1881,6 +2081,7 @@ function rebuildWallsAndTrees(mats) {
     };
 
     for (const w of vectorsData.walls) {
+      if (w.eras && !w.eras.includes(state.era)) continue; // 창경궁 남쪽 담: 0～2기는 1908년 경계, 3기부터 율곡로 옆의 지금 담
       const isCityWall = Boolean(
         w.cityWall ||
         (w.name && w.name.includes('도성')) ||
@@ -2005,8 +2206,8 @@ function rebuildWallsAndTrees(mats) {
     }
     return false;
   };
-  // 장식 나무가 남서측 시료병실·복도·분병실 지붕을 뚫고 서지 않게 한다(나무 폭만큼 2.5m 여유)
-  const wardPlans = (buildingsData || []).filter((b) => /^(charity_ward|west_clinic)/.test(b.id) && b.plan?.length > 2).map((b) => b.plan);
+  // 장식 나무가 남서측 시료병실·복도·분병실과 창경궁 행각, 창경원 건물의 지붕과 철망을 뚫고 서지 않게 한다(나무 폭만큼 2.5m 여유)
+  const wardPlans = (buildingsData || []).filter((b) => (/^(charity_ward|west_clinic|cgk_|cgw_)/.test(b.id) || b.category === 'palace') && b.plan?.length > 2).map((b) => b.plan);
   const onWardBuilding = (px, pz) => wardPlans.some((pl) => {
     let inside = false;
     for (let i = 0, j = pl.length - 1; i < pl.length; j = i++) {
@@ -2241,6 +2442,7 @@ function buildFrustums() {
   frustumsGroup = new THREE.Group();
 
   for (const p of presetsData) {
+    if (p.positionStatus === '촬영 자리 모름') continue; // 찍은 곳을 모르는 사진은 지도에 촬영 표지를 두지 않는다
     const camV = new THREE.Vector3(
       p.camPos[0],
       getWorldY(p.camPos[0], p.camPos[2]) + (p.camPos[1] - sampleDem(p.camPos[0], p.camPos[2])),
@@ -2484,8 +2686,7 @@ function updateLabelPinDeclutter() {
   const { leftMin, rightMax } = getSafeCenterHorizontalBounds(vw);
   const topbarRect = document.querySelector('.topbar')?.getBoundingClientRect();
   const topMin = topbarRect ? Math.ceil(topbarRect.bottom + 6) : 84;
-  const hudRect = document.querySelector('.hud-bottom-center')?.getBoundingClientRect();
-  const bottomMax = hudRect ? Math.floor(hudRect.top - 6) : vh - 44;
+  const bottomMax = vh - 44;
   const candidates = [];
   const activeIntId = getActiveInteriorId();
   const hideIntPins = Boolean(activeIntId && !state.activePresetId && !state.pnpActive
@@ -2522,8 +2723,10 @@ function updateLabelPinDeclutter() {
     const sx = (_pinWorldV.x * 0.5 + 0.5) * vw;
     const sy = (-_pinWorldV.y * 0.5 + 0.5) * vh;
     const textLen = (item.pinEl?.textContent || b.name).length;
-    const hw = Math.min(96, Math.max(30, textLen * 5.8 + 12));
-    const hh = 12;
+    // 「한글(한문)」으로 길어진 궁궐 이름표는 어림값이 실제보다 커서 옆 이름표를 밀어내므로 실제 크기를 쓴다
+    const box = b.category === 'palace' ? measureLabelHalfBox(item.pinEl?.textContent || b.name, false) : null;
+    const hw = box ? box.hw : Math.min(96, Math.max(30, textLen * 5.8 + 12));
+    const hh = box ? box.hh + 1 : 12;
     if (sx - hw < leftMin || sx + hw > rightMax || sy - hh < topMin || sy + hh > bottomMax) {
       item.labelObj.visible = false;
       if (item.pinEl) item.pinEl.style.display = 'none';
@@ -2807,6 +3010,7 @@ function updateEraVisibility() {
   if (era7MainPlazaGroup) era7MainPlazaGroup.visible = showModernUpper && inEra7Deck;
   if (era6LobbyPodiumGroup) era6LobbyPodiumGroup.visible = showModernUpper && !inEra7Deck;
   syncDaehanPlazaPosition();
+  syncPalaceStone();
 
   if (!buildingsSys) return;
   const hasPreset = Boolean(state.activePresetId);
@@ -2833,7 +3037,7 @@ function updateEraVisibility() {
       item.group.visible = active;
     }
     if (item.pinEl && active) {
-      const eraLabel = (item.b.eraNames?.[`era${state.era}`] || item.b.name).split(' (')[0];
+      const eraLabel = buildingLabelText(item.b, state.era);
       if (item.defaultPinText !== eraLabel) item.defaultPinText = eraLabel;
       if (!hasPreset) item.pinEl.textContent = eraLabel;
     }
@@ -2937,7 +3141,7 @@ function syncHighlightBox() {
 // 건물 상세 배지 — 왼쪽 색 범례·체크 상자와 같은 이름
 const CATEGORY_BADGE_KO = {
   heritage: '근대 문화유산',
-  palace: '창경궁·사당',
+  palace: '궁궐·사당',
   demolished: '소실·철거 건물',
   hospital: '병원 건물군',
   campus: '의대·간호대',
@@ -2957,12 +3161,13 @@ function resetInspectorHeader(title = '건물') {
 
 function clearSelection(skipListRender = false) {
   // 이야기·기록이나 표기·인장을 보는 중에 시대를 바꿔 건물이 사라지면 건물 표시만 지우고 읽던 글은 둔다
-  const keepDetail = skipListRender && Boolean(state.selectedContentId || state.selectedPersonId || state.selectedInscriptionId);
+  const keepDetail = skipListRender && Boolean(state.selectedContentId || state.selectedPersonId || state.selectedInscriptionId || state.selectedNameId);
   state.selectedId = null;
   if (!keepDetail) {
     state.selectedContentId = null;
     state.selectedPersonId = null;
     state.selectedInscriptionId = null;
+    state.selectedNameId = null;
   }
   state.selectedExcavationId = null;
   if (highlightBox) {
@@ -3006,7 +3211,7 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   resetInspectorHeader('건물');
 
   document.getElementById('insp-badge').textContent = CATEGORY_BADGE_KO[b.category] || '건물';
-  const eraLines = Object.entries(b.eraNames || {})
+  const eraLines = Object.entries(b.eraNames || {}).sort(([x], [y]) => x.localeCompare(y))
     .map(([k, v]) => `<div><strong>${escapeHtml(k.replace('era', ''))}기</strong>: ${escapeHtml(v)}</div>`)
     .join('');
   const gradeText = {
@@ -3021,15 +3226,15 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
   if (b.demolishedText) yearParts.push(`철거 ${escapeHtml(b.demolishedText)}`);
   const gradeHtml = `<div class="insp-grade"><span class="grade-badge grade-${escapeHtml(b.dataGrade || 'none')}">${escapeHtml(b.dataGrade || '등급 없음')}</span> <strong>자료 등급:</strong> ${escapeHtml(gradeText)}`
     + (yearParts.length
-      ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')})</span><br/><strong>나오는 시대:</strong> ${escapeHtml(b.erasFrom === '연도' ? '연도에서 계산' : (b.erasFrom || '지도와 사진으로 정함'))}`
+      ? `<br/><strong>연도:</strong> ${yearParts.join(' · ')} <span class="insp-year-src">(근거: ${escapeHtml(b.yearSource || '')})</span><br/><strong>나오는 시대:</strong> ${b.erasFrom === '연도' ? '연도에서 계산' : '지도와 사진으로 정함'}`
       : '<br/><strong>연도:</strong> 준공·철거 연도를 확인하지 못했다')
     + '</div>';
   // 1913 지적원도 추정 민가(h1913_)는 OSM 윤곽으로 만든 건물이 아니므로 이 안내를 붙이지 않는다
   const ctxHint = (b.category === 'context' && !String(b.id).startsWith('h1913_'))
-    ? '<div class="map-era-hint">참고: 준공 연도 기록을 확인하지 못한 외곽 주변 건물은 OSM 평면·위성 높이 기반의 참고 매스다.</div>'
+    ? '<div class="map-era-hint">참고: 준공 연도 기록을 확인하지 못한 외곽 주변 건물은 OSM 평면과 위성 높이로 만든 참고 모형이다.</div>'
     : '';
   // 병원 밖 주변 건물에는 병동 철거 경위를 붙이지 않는다
-  const demolishQuoteHtml = (b.category !== 'context' && (b.eras.includes(3) || b.eras.includes(4) || b.eras.includes(5)) && !b.eras.includes(6))
+  const demolishQuoteHtml = (b.category !== 'context' && b.category !== 'palace' && (b.eras.includes(3) || b.eras.includes(4) || b.eras.includes(5)) && !b.eras.includes(6))
     ? `<div class="insp-demolish-quote"><strong>구병동 철거 경위:</strong> ${escapeHtml(ERA6_DEMOLITION_QUOTE_LINE)}</div>`
     : '';
   const modelMeta = glbCache.get(b.id)?.meta || modelsManifest?.models?.[b.id] || null;
@@ -3068,15 +3273,15 @@ function selectBuilding(bid, fly = false, keepPhoto = false, quiet = false) {
     <details class="more" open><summary>연도와 모양의 근거</summary>
       ${gradeHtml}
       ${ctxHint}
-      <div class="insp-src">${modelSrcHtml}출처: ${escapeHtml(readableSource(b.source || 'OSM / 실측 아카이브'))}</div>
+      <div class="insp-src">${modelSrcHtml}${modelMeta?.source && readableSource(modelMeta.source) === readableSource(b.source) ? '' : `출처: ${escapeHtml(readableSource(b.source || 'OSM / 실측 아카이브'))}`}</div>
     </details>
     <details class="more"><summary>크기와 땅 높이</summary>
       ${b.note ? `<div>${escapeHtml(b.note)}</div>` : ''}
       <div class="insp-grid">
         <div>현재 지형(${terrainYr}년): ${curTerrainY.toFixed(2)}m</div>
         <div>화면 배치 표고: ${placedBaseY.toFixed(2)}m${offTag}</div>
-        <div>메타 기준 지반: ${b.groundY.toFixed(2)}m ASL</div>
-        <div>정상 해발(배치): ${(placedBaseY + b.height).toFixed(1)}m</div>
+        <div>자료에 적힌 땅 높이: ${b.groundY.toFixed(2)}m</div>
+        <div>건물 꼭대기 높이: ${(placedBaseY + b.height).toFixed(1)}m</div>
         <div>건축 면적: ${b.area}㎡</div>
       </div>
     </details>
@@ -3123,13 +3328,14 @@ function isBuildingListedInEra(b) {
   return isBuildingActiveInEra(b, state.era, yr) || Boolean(state.showGhost && wasDemolishedBeforeEra(b, state.era, yr));
 }
 
-// 목록에서 고른 건물이 지금 시대에 없으면 그 건물이 있는 가장 가까운 시대로 옮긴 뒤 고른다
-function goToBuilding(bid) {
+// 고른 건물이 지금 시대에 없으면 그 건물이 있는 가장 가까운 시대로 옮긴 뒤 고른다.
+// 지금 시대의 목록에서 고른 것(stay)은 철거된 건물이어도 옮기지 않고 그 자리를 보인다
+function goToBuilding(bid, stay = false) {
   const b = buildingsData.find((x) => x.id === bid);
   if (!b) return;
   // 「철거된 건물 자리 보기」가 켜져 있어도, 그 건물이 서 있는 때가 아니면 서 있는 시대와 세부 시점으로 옮긴다
   const standing = () => isBuildingActiveInEra(b, state.era, getTerrainYear(state.era));
-  if (!standing() && b.eras.length) {
+  if (!standing() && b.eras.length && !(stay && isBuildingListedInEra(b))) {
     clearPhotoOverlay(true, false);
     if (!b.eras.includes(state.era)) {
       const next = b.eras.reduce((best, e) => (Math.abs(e - state.era) < Math.abs(best - state.era) ? e : best), b.eras[0]);
@@ -3508,7 +3714,7 @@ function renderMainInteriorDetail(room) {
   const curData = getInteriorDataById(activeId);
   const yearTxt = activeId === 'charity_ward_sw_1916' ? '1909년' : '1908년';
   if (!room) {
-    detailEl.textContent = `3D 실 바닥이나 아래 목록을 누르면 ${yearTxt} 실명·바닥 재료·역할을 보여 준다.`;
+    detailEl.textContent = `3D 방 바닥이나 아래 목록을 누르면 ${yearTxt} 방 이름·바닥 재료·쓰임이 나옵니다.`;
     return;
   }
   const catLabel = curData?.categories?.[room.category]?.label || '';
@@ -3932,8 +4138,7 @@ function updateExcavationBadgeBounds() {
       if (sbRect.bottom + 4 > topMin) topMin = Math.ceil(sbRect.bottom + 4);
     }
   }
-  const hudRect = document.querySelector('.hud-bottom-center')?.getBoundingClientRect();
-  const bottomMax = hudRect ? Math.floor(hudRect.top - 4) : vh - 42;
+  const bottomMax = vh - 42;
 
   for (const it of excavationSys.items) {
     const matched = it.group.visible;
@@ -4033,8 +4238,8 @@ function renderExcavationList() {
     heritage: `사적정비 (${counts.heritage})`,
     salvage: `구제발굴 (${counts.salvage})`,
     pdf: `보고서 원문 있음 (${counts.pdf})`,
-    early: `04~14 (${counts.early})`,
-    recent: `15~25 (${counts.recent})`,
+    early: `04～14 (${counts.early})`,
+    recent: `15～25 (${counts.recent})`,
   };
   document.querySelectorAll('.exc-filter-btn').forEach((btn) => {
     const fk = btn.dataset.excFilter;
@@ -4156,7 +4361,7 @@ function selectExcavationZone(zid, fly = false, keepPhoto = false) {
     });
     document.getElementById('btn-exc-cmp-era1')?.addEventListener('click', () => {
       setEra(1);
-      toast('1기(1908 대한의원 창건) 건물 위로 발굴구역을 대조합니다.');
+      toast('1기(1908 대한의원) 건물 위로 발굴구역을 대조합니다.');
     });
     document.getElementById('btn-exc-cmp-era7')?.addEventListener('click', () => {
       setEra(7);
@@ -4206,6 +4411,23 @@ function renderBuildingList() {
 }
 
 let flyAnim = null;
+// 지도를 처음 열었을 때의 시점. 0기는 창경궁부터 영희전, 신작로까지 한눈에 드는 북쪽 조감
+const HOME_VIEW = { pos: [-195, 190, 235], tgt: [35, 52, -25] };
+const ERA_HOME_VIEW = { 0: { pos: [-229.7, 528.9, 833.0], tgt: [-41.8, 50.0, -25.4] } };
+const homeViewForEra = (eraNum) => ERA_HOME_VIEW[eraNum] || HOME_VIEW;
+
+function isAtHomeView(eraNum) {
+  const v = homeViewForEra(eraNum);
+  const pos = flyAnim ? flyAnim.toPos : camera.position;
+  const tgt = flyAnim ? flyAnim.toTarget : controls.target;
+  return pos.distanceTo(new THREE.Vector3(...v.pos)) < 2 && tgt.distanceTo(new THREE.Vector3(...v.tgt)) < 2;
+}
+
+function flyHomeView(eraNum = state.era) {
+  const v = homeViewForEra(eraNum);
+  flyCamera(new THREE.Vector3(...v.pos), new THREE.Vector3(...v.tgt), 38, 700);
+}
+
 function flyCamera(toPos, toTarget, toFov = null, durationMs = 700) {
   const fromPos = camera.position.clone();
   const fromTgt = controls.target.clone();
@@ -4263,23 +4485,23 @@ function syncMapEraHint() {
     const eraPrefix = state.era !== 0
       ? '1906 마등산실형도(장서각 RD04549)는 대한의원 창건 이전 0기(1906)의 기본 바탕 지도다. '
       : '1906 마등산실형도(장서각 RD04549): ';
-    parts.push(`${eraPrefix}공유 외곽 7기준점 유사변환 특성에 따라 A급 오차 예외를 적용했다(독립 검증점 오차 5.96m · 내부 LOO 7.41m).`);
+    parts.push(`${eraPrefix}독립 검증점 오차 5.96m · 내부 LOO 7.41m.`);
   } else if (state.mapLayer === '1908_changgyeong') {
-    parts.push('1908 창경궁급비원평면도(장서각 RD04548 · 융희 2년 4월 1:2,000 실측)는 0·1기 창경궁 비교용 지도다. 1908년 4월 측량본이므로 어원사무국 관내 창경원(動物園·博物園·植物園) 표기가 들어 있다.');
+    parts.push('1908 창경궁급비원평면도(장서각 RD04548 · 융희 2년 4월 1:2,000 실측)는 0·1기 창경궁 비교용 지도다. 원도에 어원사무국 관내의 넓이와 동물원(動物園)·박물원(博物園)·식물원(植物園)의 평수가 적혀 있다.');
   } else if (state.mapLayer === '1937_topo') {
-    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합 · 2단계 연속 보정)는 3기(1926–1945) 기본 지도다.');
+    parts.push('1937 조선총독부 1:10,000 경성지형도(스탠퍼드 외방도 京城其三·其一 2도엽 접합)는 3기(1926–1945) 기본 지도다.');
   } else if (state.mapLayer === '1936_parcel') {
-    parts.push('1936 대경성정도 제5호는 3기(1926–1945) 지번 대조용 비교 지도다. 지번 없는 대형 공지(대학병원·창경원·제국대학) 건물 기호의 약식 편위로 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도를 쓴다.');
+    parts.push('1936 대경성정도 제5호는 3기(1926–1945) 지번 대조용 비교 지도다. 지번이 없는 큰 부지(대학병원·창경원·제국대학)의 건물 기호는 제 위치에서 벗어나 있다. 3기 기본 지도는 1937 조선총독부 1:10,000 경성지형도다.');
   } else if (state.mapLayer === '1989_ortho') {
-    parts.push('1989 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진이며 6기 도로를 함께 표시한다. 연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이므로, 건물 대조 시 1996 정사영상 또는 6기 전용 디지털 지도와 견주어야 한다.');
+    parts.push('1989 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진이며 6기 도로를 함께 표시한다. 연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이다.');
   } else if (state.mapLayer === '1996_ortho') {
     parts.push('1996 서울시 항공 정사영상(실측 2.11px/m · 0.47m/px)은 6기(1978–2001) 비교용 항공사진이며 6기 도로를 함께 표시한다. 지도식 기본 도면은 1989–1996 6기 전용 디지털 지도다.');
   } else if (state.mapLayer === '2020_ortho') {
     parts.push('2020 서울시 항공 정사영상(실측 4.23px/m · 0.24m/px)은 7기(2002–현재) 비교용 항공사진이며 현대 도로를 함께 표시한다. 지도식 기본 도면은 2023 현대 디지털 지도다.');
   } else if (state.mapLayer === '1951_ams_l952' && state.era !== 4) {
-    parts.push('1951 AMS L952 서울북부도(1947–1950 항공사진 측도)는 해방 후 서울대 의대 부속병원 4기(1946–1967)의 기본 바탕 지도다.');
+    parts.push('1951 AMS L952 서울북부도(1947·1948·1950년 항공사진)는 해방 후 서울대 의대 부속병원 4기(1946–1967)의 기본 바탕 지도다.');
   } else if (state.mapLayer === '1946_ams') {
-    parts.push('1946 AMS L951 프린스턴판은 1918–1937년 일제 지형도와 1945년 항공사진의 편집본이다. 1951 AMS L952와 견주는 4기(1946–1967) 비교용 지도다.');
+    parts.push('1946 AMS L951 프린스턴판은 1918–1937년 일본 육지측량부 지형도와 1945년 항공사진의 편집본이다. 1951 AMS L952와 견주는 4기(1946–1967) 비교용 지도다.');
   }
   if (parts.length > 0) {
     mapHint.textContent = parts.join(' ');
@@ -4393,7 +4615,12 @@ function handleEraTabClick(eraNum) {
   }
   state.savedEraBeforePhoto = null;
   state.savedMapBeforePhoto = null;
+  // 0기를 처음 열 때는 0기의 첫 시점으로 간다. 첫 시점에서 움직이지 않은 채 시대를 바꾸면 그 시대의 첫 시점으로 간다
+  const firstEra0 = targetEra === 0 && !state.era0Opened;
+  const toHome = targetEra !== state.era && (firstEra0 || isAtHomeView(state.era)) && homeViewForEra(targetEra) !== homeViewForEra(state.era);
+  if (targetEra === 0) state.era0Opened = true;
   setEra(targetEra);
+  if (toHome) flyHomeView(targetEra);
 }
 
 function formatMapCalibMeta(m) {
@@ -4449,6 +4676,7 @@ function setMapLayer(layerKey) {
   document.getElementById('sel-map-layer').value = layerKey;
   terrainMesh.material.map = loadMapTex(layerKey);
   terrainMesh.material.needsUpdate = true;
+  syncNorthGround();
   const calibEl = document.getElementById('map-calib-meta');
   if (calibEl) {
     const m = mapCalibMetrics?.layers?.[layerKey];
@@ -5153,7 +5381,9 @@ function activatePhotoPreset(id, compareMode = 'era') {
   state.presetAnchorFov = p.fov;
 
   syncExtraCallouts(p);
-  buildActivePhotographerBeacon(p);
+  // 찍은 곳을 모르는 사진은 촬영 위치 지도와 표지를 보이지 않는다
+  const spotUnknown = p.positionStatus === '촬영 자리 모름';
+  if (spotUnknown) clearActivePhotographerBeacon(); else buildActivePhotographerBeacon(p);
 
   const primaryBid = p.landmarks?.find((lm) => lm.id)?.id;
   if (primaryBid) selectBuilding(primaryBid, false, true, true);
@@ -5162,7 +5392,8 @@ function activatePhotoPreset(id, compareMode = 'era') {
   flyCamera(camV, tgtV, p.fov, 520);
   syncPnpSaveCard();
 
-  document.getElementById('photo-locator-card').classList.remove('hidden');
+  document.getElementById('photo-locator-card').classList.toggle('hidden', spotUnknown);
+  document.getElementById('btn-pcb-bird').style.display = spotUnknown ? 'none' : '';
   document.getElementById('plc-thumb-wrap').classList.add('hidden');
   document.getElementById('btn-plc-toggle-view').textContent = '조감 보기';
   drawLocatorMinimap();
@@ -5180,15 +5411,15 @@ function activatePhotoPreset(id, compareMode = 'era') {
   const camY = p.camPos?.[1];
   const agl = p.heightBasis?.aglM;
   if (Number.isFinite(camY) && Number.isFinite(agl)) hbParts.push(`사진기 높이 ${camY.toFixed(1)}m, 지면 ${(camY - agl).toFixed(1)}m`);
-  const heightBasisLine = hbParts.length ? `${hbParts.join(' — ')}<br/>` : '';
+  const heightBasisLine = hbParts.length && !spotUnknown ? `${hbParts.join(' — ')}<br/>` : '';
   cap.innerHTML = `
     <strong>${escapeHtml(p.title)}</strong><br/>
     시기: ${escapeHtml(formatPresetYearFull(p))}<br/>
     ${basisLine}
     ${heightBasisLine}
     ${p.positionStatus ? `<strong>${escapeHtml(p.positionStatus)}</strong> — ${escapeHtml(p.positionNote || '화면의 카메라는 사진과 맞지 않는다.')}<br/>` : ''}
-    촬영지점: ${escapeHtml(spotText(p) || p.direction)}<br/>
-    사각: ${escapeHtml(p.direction)}<br/>
+    ${spotUnknown ? '' : `촬영지점: ${escapeHtml(spotText(p) || p.direction)}<br/>
+    사각: ${escapeHtml(p.direction)}<br/>`}
     식별 지물: ${escapeHtml((p.visibleLandmarks || []).join(' · '))}<br/>
     출처: ${escapeHtml(String(p.source).replace(/,? ?SHA-256: [0-9a-f]+…?/g, ''))}
   `;
@@ -5665,7 +5896,7 @@ function renderPnpThumbMarkers() {
   if (!state.pnpPhotoUrl) {
     hintEl.textContent = '먼저 [외부 사진으로 촬영 위치 찾기]로 사진을 불러오세요.';
   } else if (state.pnpPendingUV) {
-    hintEl.textContent = '2단계: 오른쪽 3D 지도에서 방금 찍은 노란 표시(⊕)와 똑같은 건물 모서리나 하늘색 핀(⊕)을 클릭하세요. (3D 지도는 끌어서 돌리고 휠로 당길 수 있습니다)';
+    hintEl.textContent = '2단계: 오른쪽 3D 지도에서 방금 찍은 노란 표시(⊕)와 똑같은 건물 모서리나 하늘색 핀(⊕)을 클릭하세요. (3D 지도는 끌어서 옮기고, 오른쪽 단추로 끌어서 돌리고, 휠로 당길 수 있습니다)';
   } else if (state.pnpPairs.length >= 4) {
     hintEl.textContent = `준비 완료(${state.pnpPairs.length}곳 연결됨): 아래 [촬영 위치 계산]을 누르거나 다른 모서리를 더 찍으세요.`;
   } else {
@@ -6278,7 +6509,11 @@ function updateTelemetry() {
   const lockedToPhoto = state.photoViewMode === 'first_person' && Boolean(state.activePresetId) && !state.userHasOrbitedFromAnchor && state.presetAnchorFov;
   const shownFov = lockedToPhoto ? state.presetAnchorFov : camera.fov;
   document.getElementById('tel-target').textContent = `(${tx.toFixed(1)}, ${tz.toFixed(1)}) · 거리 ${dist.toFixed(1)}m · FOV ${shownFov.toFixed(0)}°`;
-  document.getElementById('hud-compass').textContent = `${['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(az / 45) % 8]}쪽을 봄`;
+  document.getElementById('nav-needle').style.transform = `rotate(${(-az).toFixed(1)}deg)`;
+  document.getElementById('nav-north').dataset.tip = `지금 ${['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(az / 45) % 8]}쪽을 봅니다. 누르면 북쪽이 위로 옵니다`;
+  const fromTop = pitch < -75;
+  document.getElementById('nav-tilt').textContent = fromTop ? '입체로' : '위에서';
+  document.getElementById('nav-tilt').dataset.tip = fromTop ? '건물이 입체로 보이게 기울이기' : '바로 위에서 북쪽을 위로 두고 보기';
 
   const rngFov = document.getElementById('rng-fov');
   if (document.activeElement !== rngFov) {
@@ -6317,6 +6552,7 @@ function rebuildSceneForExaggeration(mats = currentBuildingMats) {
   void ensureEraModelsLoaded(state.era);
   rebuildRoads();
   rebuildWallsAndTrees(mats);
+  rebuildPalaceStone();
   syncDaehanPlazaPosition();
   buildFrustums();
   rebuildExcavation();
@@ -6763,24 +6999,10 @@ function wireUI(mats) {
   });
 
   // Quick viewpoints always dismiss any stuck photo overlay cleanly!
-  document.getElementById('btn-view-bird').addEventListener('click', () => {
-    clearPhotoOverlay(true);
-    flyCamera(new THREE.Vector3(-240, 260, 290), new THREE.Vector3(90, 52, -40), 38, 700);
-  });
-  document.getElementById('btn-view-daehan').addEventListener('click', () => {
-    clearPhotoOverlay(true);
-    const gy = getWorldY(0, 0);
-    flyCamera(new THREE.Vector3(-48, gy + 18, 62), new THREE.Vector3(2, gy + 10, -4), 36, 700);
-  });
-  document.getElementById('btn-view-plan').addEventListener('click', () => {
-    clearPhotoOverlay(true);
-    flyCamera(new THREE.Vector3(80, 760, 20), new THREE.Vector3(80, 45, 0), 38, 700);
-  });
-  document.getElementById('btn-toggle-panels').addEventListener('click', (e) => {
-    const collapsed = document.body.classList.toggle('panels-collapsed');
-    e.currentTarget.textContent = collapsed ? '메뉴 보기' : '지도만';
-    layoutPhotoStageBox();
-  });
+  const showPanelsBtn = document.getElementById('btn-show-panels');
+  const setPanelsHidden = (hide) => { document.body.classList.toggle('panels-collapsed', hide); showPanelsBtn.classList.toggle('hidden', !hide); layoutPhotoStageBox(); };
+  document.getElementById('btn-only-map').addEventListener('click', () => setPanelsHidden(true));
+  showPanelsBtn.addEventListener('click', () => setPanelsHidden(false));
   explorer?.wire();
   if (explorer) wireAsk({ data: explorer.askData, escapeHtml });
 }
@@ -6919,6 +7141,12 @@ async function init() {
       console.warn('6·7기 땅 높이(terrain_now_2023.json)를 읽지 못해 지금 땅 자료를 그대로 씁니다', err);
     }
   }
+  try {
+    const northResp = await fetch('./data/terrain_north_changgyeong.json');
+    if (northResp.ok) demData.north = await northResp.json();
+  } catch (err) {
+    console.warn('창경원 북쪽 땅 높이를 읽지 못했습니다', err);
+  }
   buildingsData = bRes;
   vectorsData = vRes;
   presetsData = [...pRes].sort((a, b) => Number(a.year) - Number(b.year));
@@ -7000,7 +7228,7 @@ async function init() {
     mapMetrics: () => mapCalibMetrics,
     toast,
     setMapLayer: (key) => { state.savedMapBeforePhoto = null; setMapLayer(key); },
-    flyHome: () => flyCamera(new THREE.Vector3(-195, 190, 235), new THREE.Vector3(35, 52, -25), 38, 700),
+    flyHome: () => flyHomeView(),
     // 지금 지도를 보는 시점과, 적어 둔 시점으로 돌아가기(다른 것을 열었다가 돌아올 때 쓴다)
     cameraView: () => ({ pos: camera.position.toArray(), tgt: controls.target.toArray(), fov: camera.fov }),
     flyTo: (v) => { if (v?.pos && v?.tgt) flyCamera(new THREE.Vector3(...v.pos), new THREE.Vector3(...v.tgt), v.fov || 38, 500); },
@@ -7015,7 +7243,7 @@ async function init() {
     const edPrefix = archiveVersionData.edition ? archiveVersionData.edition.split(' ')[0] : `제${verStr}판`;
     const bBadge = document.getElementById('brand-edition-badge');
     if (bBadge) {
-      bBadge.textContent = `사적 서울 대한의원 · 1906년~현재 · ${edPrefix}`;
+      bBadge.textContent = `사적 서울 대한의원 · 1906년～현재 · ${edPrefix}`;
       bBadge.title = `${archiveVersionData.edition} · ${archiveVersionData.editionCode} (${archiveVersionData.releasedAt})`;
       const pv = document.getElementById('page-version');
       if (pv) pv.textContent = `${edPrefix} · ${String(archiveVersionData.releasedAt || '').slice(0, 16).replace('T', ' ')}`;
@@ -7030,7 +7258,7 @@ async function init() {
   scene.fog = new THREE.FogExp2(0xe4dfd4, 0.00038);
 
   camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 2.0, 16000);
-  camera.position.set(-195, 190, 235);
+  camera.position.set(...homeViewForEra(startEra).pos);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, stencil: true });
   renderer.localClippingEnabled = true;
@@ -7054,13 +7282,115 @@ async function init() {
   labelRenderer.domElement.style.pointerEvents = 'none';
   container.appendChild(labelRenderer.domElement);
 
+  // 이름표 위에서 시작한 끌기와 휠도 지도로 넘긴다. 끌지 않고 누르면 전처럼 이름표가 눌린다
+  let labelDown = null;
+  labelRenderer.domElement.addEventListener('wheel', (e) => { e.preventDefault(); renderer.domElement.dispatchEvent(new WheelEvent('wheel', e)); }, { passive: false });
+  labelRenderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+  labelRenderer.domElement.addEventListener('pointerdown', (e) => { labelDown = e; });
+  window.addEventListener('pointerup', () => { labelDown = null; }, true);
+  window.addEventListener('pointermove', (e) => {
+    if (!labelDown || Math.hypot(e.clientX - labelDown.clientX, e.clientY - labelDown.clientY) <= 5) return;
+    const d = labelDown; labelDown = null;
+    renderer.domElement.dispatchEvent(new PointerEvent('pointerdown', d));
+  }, true);
+
+  let groundLag = 0, groundFollow = false, aimZoomAtCursor = null;
+  let orbitAnim = null;
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(35, 52, -25);
+  controls.target.set(...homeViewForEra(startEra).tgt);
+  if (startEra === 0) state.era0Opened = true;
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.72;
   controls.minDistance = 10;
   controls.maxDistance = 4000;
+  // 지도 사이트와 같은 조작: 왼쪽 끌기 = 지도를 잡아 옮기기, 휠 = 커서가 있는 곳으로 다가가기, 오른쪽 끌기 = 화면 가운데를 중심으로 돌리기
+  controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+  controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  controls.zoomToCursor = true;
+  const viewRay = new THREE.Raycaster();
+  const ndcAt = (x, y) => new THREE.Vector2((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+  const camHeight = () => camera.position.y - getWorldY(camera.position.x, camera.position.z);
+  // 보는 방향은 그대로 두고, 다가가거나 도는 기준이 되는 거리만 바꾼다
+  const setTargetDistance = (d) => {
+    controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new THREE.Vector3()), Math.max(controls.minDistance, d));
+  };
+  const groundDistanceAt = (ndc) => {
+    viewRay.setFromCamera(ndc, camera);
+    return viewRay.intersectObjects(groundTargets(), false)[0]?.distance ?? null;
+  };
+  // 도는 중심: 고른 건물이 화면 가운데에 있으면 그 건물, 아니면 화면 가운데에 보이는 건물이나 땅
+  const pivotDistance = () => {
+    const dir = camera.getWorldDirection(new THREE.Vector3());
+    const sel = state.selectedId && buildingsSys.meshItems.find((m) => m.b.id === state.selectedId && m.group.visible);
+    if (sel) {
+      const [x, z] = sel.b.center, c = new THREE.Vector3(x, getWorldY(x, z) + (sel.b.height || 6) / 2, z).sub(camera.position);
+      const along = c.dot(dir), off = Math.sqrt(Math.max(0, c.lengthSq() - along * along));
+      if (along > 0 && off < Math.max(12, Math.sqrt(sel.b.area || 0) * 0.7)) return along;
+    }
+    viewRay.setFromCamera(new THREE.Vector2(0, 0), camera);
+    const b = viewRay.intersectObjects(buildingsSys.root.children, true).find(isVisibleSolidBuildingHit);
+    const d = Math.min(b?.distance ?? Infinity, viewRay.intersectObjects(groundTargets(), false)[0]?.distance ?? Infinity);
+    return Math.min(d, Math.max(camHeight() * 6, 25));
+  };
+  let lastZoomAim = 0;
+  aimZoomAtCursor = (e) => {
+    const now = performance.now(), idle = now - lastZoomAim > 120;
+    lastZoomAim = now; groundFollow = false;
+    if (!idle) return;
+    const d = groundDistanceAt(ndcAt(e.clientX, e.clientY));
+    if (d != null) setTargetDistance(Math.min(d, controls.maxDistance));
+  };
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    groundFollow = false;
+    if (!controls.enabled || (e.button !== 2 && !e.shiftKey && !e.ctrlKey && !e.metaKey)) return;
+    setTargetDistance(pivotDistance());
+  }, { capture: true });
+  // 오른쪽 아래 단추: 마우스 조작을 몰라도 화면 가운데를 중심으로 돌리고, 기울이고, 가까이 간다
+  let headingBeforeTop = null;
+  const moveView = ({ turn = 0, scale = 1, north = false, polar = null, theta = null, ms = 350 }) => {
+    // 옛 사진을 찍은 시점에 고정해 보는 동안에는 휠과 같이 사진을 키우고 줄인다
+    if (scale !== 1 && state.photoOverlayActive && state.photoViewMode === 'first_person' && state.activePresetId && !state.userHasOrbitedFromAnchor) {
+      state.photoZoom = Math.max(1.0, Math.min(2.8, state.photoZoom * (scale < 1 ? 1.2 : 1 / 1.2)));
+      layoutPhotoStageBox();
+      return;
+    }
+    clearPhotoOverlay(true);
+    if (flyAnim) { camera.position.copy(flyAnim.toPos); controls.target.copy(flyAnim.toTarget); flyAnim = null; camera.lookAt(controls.target); camera.updateMatrixWorld(); }
+    setTargetDistance(pivotDistance());
+    const tgt = controls.target.clone(), sp = new THREE.Spherical().setFromVector3(camera.position.clone().sub(tgt));
+    const from = sp.clone();
+    sp.theta = north ? 0 : sp.theta + turn * Math.PI / 180;
+    if (north) sp.theta = Math.abs(from.theta) > Math.PI ? Math.sign(from.theta) * 2 * Math.PI : 0;
+    if (polar != null) sp.phi = polar;
+    if (theta != null) sp.theta = from.theta + Math.atan2(Math.sin(theta - from.theta), Math.cos(theta - from.theta)); // 가까운 쪽으로 돈다
+    sp.radius = THREE.MathUtils.clamp(sp.radius * scale, controls.minDistance, controls.maxDistance);
+    orbitAnim = { tgt, from, to: sp, start: performance.now(), durationMs: ms };
+  };
+  const navs = { 'nav-ccw': () => moveView({ turn: -30 }), 'nav-cw': () => moveView({ turn: 30 }), 'nav-north': () => moveView({ north: true }), 'nav-in': () => moveView({ scale: 0.65 }), 'nav-out': () => moveView({ scale: 1 / 0.65 }),
+    'nav-tilt': () => {
+      const now = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      if (now.phi < 15 * Math.PI / 180) { moveView({ polar: 50 * Math.PI / 180, theta: headingBeforeTop ?? now.theta, ms: 700 }); headingBeforeTop = null; }
+      else { headingBeforeTop = now.theta; moveView({ polar: 0.02, north: true, ms: 700 }); }
+    }, 'nav-home': () => { clearPhotoOverlay(true); orbitAnim = null; flyHomeView(); } };
+  for (const [id, fn] of Object.entries(navs)) document.getElementById(id).addEventListener('click', fn);
+  controls.addEventListener('start', () => {
+    // 돌리다가 땅속이나 하늘만 보이게 되지 않게, 지평선 아래로는 내려가지 않는다(이미 내려가 있으면 그 각도까지)
+    controls.maxPolarAngle = Math.max(controls.getPolarAngle(), Math.PI * 0.49);
+    orbitAnim = null; renderer.domElement.classList.add('grabbing'); });
+  controls.addEventListener('end', () => renderer.domElement.classList.remove('grabbing'));
+  renderer.domElement.classList.add('grab');
+  // 누른 곳의 땅이 커서를 따라오게 옮긴다. 지평선 가까이와 눈높이에서는 너무 많이 또는 너무 적게 옮겨지지 않게 막는다
+  const groundSpot = (pt, h) => {
+    viewRay.setFromCamera(ndcAt(pt.x, pt.y), camera);
+    const r = viewRay.ray.direction;
+    return new THREE.Vector3(r.x, 0, r.z).multiplyScalar(h / Math.max(-r.y, 0.08));
+  };
+  controls._pan = function () {
+    groundFollow = true;
+    const h = Math.max(camera.position.y - getWorldY(this.target.x, this.target.z), 6);
+    this._panOffset.add(groundSpot(this._panStart, h)).sub(groundSpot(this._panEnd, h));
+  };
   controls.update();
 
   // Locked 1st-person photo zoom (scales photo + Shift-Lens f_px 1:1) & intentional >6px drag unlock
@@ -7075,7 +7405,8 @@ async function init() {
       layoutPhotoStageBox();
       return;
     }
-    flyAnim = null;
+    flyAnim = null; orbitAnim = null;
+    aimZoomAtCursor(e);
   }, { passive: false, capture: true });
 
   renderer.domElement.addEventListener('pointerdown', (e) => {
@@ -7134,6 +7465,7 @@ async function init() {
   scene.add(buildingsSys.root);
   rebuildRoads();
   rebuildWallsAndTrees(mats);
+  rebuildPalaceStone();
   await loadDaehanFrontPlaza();
   buildFrustums();
   rebuildExcavation();
@@ -7280,7 +7612,7 @@ async function init() {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObject(terrainMesh);
+    const hits = raycaster.intersectObjects(groundTargets(), false);
     if (hits.length) {
       const pt = hits[0].point;
       flyCamera(camera.position.clone(), new THREE.Vector3(pt.x, pt.y + 4, pt.z), null, 450);
@@ -7377,6 +7709,13 @@ async function init() {
       if (t >= 1) flyAnim = null;
     }
 
+    if (orbitAnim && !flyAnim) {
+      const t = Math.min(1, (now - orbitAnim.start) / orbitAnim.durationMs), e = 1 - Math.pow(1 - t, 3), { from, to, tgt } = orbitAnim, L = THREE.MathUtils.lerp;
+      camera.position.setFromSpherical(new THREE.Spherical(L(from.radius, to.radius, e), L(from.phi, to.phi, e), L(from.theta, to.theta, e))).add(tgt);
+      controls.target.copy(tgt);
+      if (t >= 1) orbitAnim = null;
+    }
+
     if (isLocked1P && state.presetAnchorPos && state.presetAnchorTgt) {
       controls.enabled = false;
       if (!flyAnim) {
@@ -7391,7 +7730,16 @@ async function init() {
       controls.enabled = false;
     } else {
       controls.enabled = true;
+      const cx0 = camera.position.x, cz0 = camera.position.z;
+      const g0 = getWorldY(cx0, cz0), low = camera.position.y - g0 < 40;
       controls.update();
+      // 낮은 곳에서 옮겨 다닐 때는 땅이 높거나 낮아지는 만큼 보는 높이도 천천히 따라간다
+      if (flyAnim || !groundFollow) groundLag = 0;
+      else if (low && (camera.position.x !== cx0 || camera.position.z !== cz0)) groundLag += getWorldY(camera.position.x, camera.position.z) - g0;
+      if (groundLag) {
+        const step = Math.abs(groundLag) < 0.02 ? groundLag : groundLag * 0.15;
+        groundLag -= step; controls.target.y += step; camera.position.y += step;
+      }
       const groundFloor = getWorldY(camera.position.x, camera.position.z) + 1.1;
       if (camera.position.y < groundFloor) camera.position.y = groundFloor;
       const desiredNear = computeAdaptiveCameraNear();
@@ -7426,7 +7774,7 @@ async function init() {
         }
         const dx = t.position.x - camera.position.x;
         const dz = t.position.z - camera.position.z;
-        t.visible = !(hideNear && dx * dx + dz * dz < 900);
+        t.visible = !t.userData.offCourt && !(hideNear && dx * dx + dz * dz < 900);
       }
     }
     renderer.render(scene, camera);

@@ -933,6 +933,8 @@ def build_buildings():
         "w1214940243", "w1214916496", "w1214916488", "w1556492548",
         # Exclude relation 19282599 outer way so SNUH Main is not duplicated, and spbd_20692 which is the north porch of Daehan Center (w1409124974)
         "w1409124975", "spbd_20692",
+        # 창경궁 남서쪽 2채: 1989·1996·2020 정사영상과 지금 위성 화면에 건물이 없다(2027-01-01)
+        "spbd_23549", "spbd_20392",
     }
     for key, (cname, ceras, ch, clv, cwall, ccat) in known_campus.items():
         if key in sdm_by_id:
@@ -2165,6 +2167,49 @@ def build_buildings():
     return buildings
 
 
+def palace_south_walls(pts):
+    """창경궁 남쪽 담을 시대로 나눈다. OSM 의 way 301282735 는 지금의 담이다(선인문 남쪽 동쪽 담 + 율곡로 북쪽 담).
+    1922년 지형도에는 종묘와 창경궁 사이에 길이 없고 두 곳이 담 1줄을 함께 쓴다. 1936년 지도에는 길이 있다.
+    그래서 0기～2기는 1908년 4월 창경궁급비원평면도(장서각 RD04548)에 그려진 남쪽 경계를, 3기부터는 지금의 담을 놓는다."""
+    k = min(range(len(pts)), key=lambda i: math.hypot(pts[i][0] + 172.73, pts[i][1] - 156.58))
+    return [
+        {"id": "w301282735_e", "name": "창경궁 동쪽 궁장", "pts": pts[k:]},
+        {"id": "w301282735", "name": "성곽/궁장", "pts": pts[: k + 1], "eras": [3, 4, 5, 6, 7]},
+        {"id": "cg_south_1908", "name": "창경궁 남쪽 궁장(1908년 평면도)", "eras": [0, 1, 2],
+         "pts": [[-295.2, 251.4], [-242.0, 242.0], [-165.5, 213.5], [-191.0, 161.5], pts[k]]},
+    ]
+
+
+def jongmyo_shared_wall(way, pts):
+    """종묘와 창경궁이 함께 쓰던 담. 1937년 지형도에 율곡로가 이 담을 끊고 지나가므로(동서 -405～-308, 남북 186～232 사이), 길에 걸린 부분은 0기～2기와 지금(7기)에만 놓는다.
+    1937년 지도의 길(3기)은 뒤 시기의 길보다 넓게 그려져 있어 담 끝이 길 위에 걸린다. 그 부분(`_edge`)은 3기에만 뺀다."""
+    if way == 777541669:                                  # 동쪽 끝에서 서쪽으로 적힌 줄
+        k = next(i for i, p in enumerate(pts) if p[0] < -404.5)
+        a, b = pts[k - 1], pts[k]
+        t = (a[0] + 404.5) / (a[0] - b[0])
+        cut = [-404.5, round(a[1] + (b[1] - a[1]) * t, 2)]
+        road, rest = pts[:k] + [cut], [cut] + pts[k:]
+        axis, at = 0, -425.0
+    else:                                                 # 남쪽 끝에서 북쪽으로 적힌 줄
+        k = next(i for i, p in enumerate(pts) if p[1] < 232.0)
+        a, b = pts[k - 1], pts[k]
+        t = (a[1] - 232.0) / (a[1] - b[1])
+        cut = [round(a[0] + (b[0] - a[0]) * t, 2), 232.0]
+        rest, road = pts[:k] + [cut], [cut] + pts[k:]
+        axis, at = 1, 238.5
+    j = next(i for i in range(1, len(rest)) if (rest[i - 1][axis] - at) * (rest[i][axis] - at) <= 0)
+    a, b = rest[j - 1], rest[j]
+    t = (at - a[axis]) / (b[axis] - a[axis])
+    end = [round(a[0] + (b[0] - a[0]) * t, 2), round(a[1] + (b[1] - a[1]) * t, 2)]
+    first, second = rest[:j] + [end], [end] + rest[j:]
+    edge, rest = (first, second) if way == 777541669 else (second, first)
+    return [
+        {"id": f"w{way}", "name": "성곽/궁장", "pts": rest},
+        {"id": f"w{way}_edge", "name": "종묘와 창경궁 사이의 담(1937년 지도의 길에 걸린 부분)", "pts": edge, "eras": [0, 1, 2, 4, 5, 6, 7]},
+        {"id": f"w{way}_road", "name": "종묘와 창경궁 사이의 담(율곡로에 걸린 부분)", "pts": road, "eras": [0, 1, 2, 7]},
+    ]
+
+
 def build_roads_and_walls():
     with open(resolve_input_path("sources/osm_yeongeon_full_20261210.json")) as f:
         osm = json.load(f)
@@ -2268,7 +2313,11 @@ def build_roads_and_walls():
             # OSM의 창경궁 북동쪽 궁장은 위성·항공 영상보다 서쪽 약 3m에 있어 월근문과 함께 고친다(2026-12-27, out/refit_1916_20261227/보고.md)
             for _i, _p in {788842857: {2: [-247.7, -307.2], 3: [-240.5, -313.0], 4: [-216.2, -332.1]}, 788901981: {0: [-210.0, -338.1]}}.get(w["id"], {}).items():
                 pts[_i] = _p
-            if len(pts) >= 2:
+            if w["id"] == 301282735 and len(pts) >= 2:
+                walls.extend(palace_south_walls(pts))
+            elif w["id"] in (777541669, 1488534059) and len(pts) >= 2:
+                walls.extend(jongmyo_shared_wall(w["id"], pts))
+            elif len(pts) >= 2:
                 walls.append({"id": f"w{w['id']}", "name": t.get("name", "성곽/궁장"), "pts": pts})
         elif t.get("highway") in road_widths:
             if t.get("tunnel") == "yes" or str(t.get("layer", "0")).startswith("-"):
@@ -2499,6 +2548,9 @@ def build_roads_and_walls():
     _er_spec.loader.exec_module(_er_mod)
     early_road_keys = _er_mod.load_early_road_keys()
 
+    # 담도 길처럼 땅의 끝에서 자른다. 땅 밖으로 이어 두면 허공에 뜬다(2027-01-01)
+    walls = [{**w, "id": w["id"] if i == 0 else f"{w['id']}_{i}", "pts": c} for w in walls
+             for i, c in enumerate(clip_polyline_to_box(w["pts"], X_MIN + 1.0, X_MAX - 1.0, Z_MIN + 1.0, Z_MAX - 1.0))]
     with open(f"{OUT_DATA}/vectors.json", "w") as f:
         json.dump({
             "roads": roads,

@@ -5260,9 +5260,9 @@
         2,
         3
       ],
-      "spatial_anchor": "창경궁 명정문·명정전 일곽(w788188054) → 정동향 연건동 병원 서측 보일러 굴뚝(west_boiler_main_1916 / west_boiler_1936)",
+      "spatial_anchor": "창경궁 명정문·명정전 일곽(w788188056) → 정동향 연건동 병원 서측 보일러 굴뚝(west_boiler_main_1916 / west_boiler_1936)",
       "target_building_ids": [
-        "w788188054",
+        "w788188056",
         "west_boiler_main_1916",
         "west_boiler_1936",
         "daehan_main"
@@ -5281,13 +5281,13 @@
       "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100100102001651800000",
       "verification_method": "web_direct_fetch",
       "rights_and_usage": "공공누리 제1유형 (출처표시 · 상업적 이용 및 변경 가능, 로컬 고해상도 저장)",
-      "map_alignment_notes": "w788188054(창경궁 명정전·명정문)에서 정동향(W→E)으로 시선을 연장해 west_boiler_main_1916 / west_boiler_1936 굴뚝의 가시성과 표고 비례를 3D 뷰어에서 검증합니다.",
+      "map_alignment_notes": "w788188056(창경궁 명정전·명정문)에서 정동향(W→E)으로 시선을 연장해 west_boiler_main_1916 / west_boiler_1936 굴뚝의 가시성과 표고 비례를 3D 뷰어에서 검증합니다.",
       "relative_card_path": "media/kr_media_nmk_16518_changgyeong_east_glass.md",
       "relative_media_path": "media/images/kr_media_nmk_16518_changgyeong_east_glass.jpg",
       "resolved_anchors": [
         {
-          "building_id": "w788188054",
-          "building_name": "창경궁 명정전 · 문정전 일곽",
+          "building_id": "w788188056",
+          "building_name": "명정문",
           "building_eras": [
             1,
             2,

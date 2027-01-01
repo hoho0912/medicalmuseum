@@ -21,6 +21,7 @@
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -173,7 +174,7 @@ def refine(text, fixes):
 
 
 READER_FIELDS = ("title", "original", "date", "place", "summary", "excerpt", "excerptKo", "look", "source", "institution", "ref", "rights", "check")
-# 위치 칸의 괄호 속 건물 id. 건물 이름은 상세 화면의 「이어진 건물」에 나온다.
+# 위치 칸의 괄호 속 건물 id. 건물 이름은 상세 화면의 「건물」에 나온다.
 PLACE_ID = re.compile(r" ?\((?=[^)]*[a-z]_)(?:[a-z0-9_~/ ,→·]|측)+\)")
 NDL_PID_RE = re.compile(r"(?:dl\.ndl\.go\.jp/pid/|ndljp/pid/|R100000039-I)(\d+)")
 
@@ -231,6 +232,13 @@ def ndl_fields(it, ndl_pids):
     ):
         out["excerptMode"] = "ndl_snippet"
     return out
+
+
+ERA_END = [1907, 1910, 1925, 1945, 1967, 1977, 2001, 9999]
+
+
+def era_of_year(y):
+    return next(i for i, end in enumerate(ERA_END) if y <= end)
 
 
 def viewer_eras(item):
@@ -310,6 +318,8 @@ def main():
     if set(SAME_AS_PRESET.values()) - pids:
         raise SystemExit(f"없는 사진 프리셋: {sorted(set(SAME_AS_PRESET.values()) - pids)}")
 
+    lw = json.load(open(os.path.join(ROOT, "contents/later_writings.json"), encoding="utf-8"))
+    later, not_later = lw["published"], set(lw["firsthand"])
     fixes_all = json.load(open(os.path.join(ROOT, "scripts/contents_text_fixes.json"), encoding="utf-8"))
     ndl_pids = load_ndl_access_map()
     excerpt_ko_map = load_excerpt_translations()
@@ -321,7 +331,14 @@ def main():
     os.makedirs(OUT_TXT, exist_ok=True)
     out, era_rows, wanted, wanted_txt = [], [], set(), set()
     problems = []
-    for no, it in enumerate(items, 1):
+    # 지운 자료의 번호는 비워 두어 뒤의 자료의 번호가 밀리지 않게 한다(contents/removed_items.json)
+    removed = json.load(open(os.path.join(ROOT, "contents/removed_items.json"), encoding="utf-8"))["items"]
+    back = sorted({x["id"] for x in removed} & ids)
+    if back:
+        raise SystemExit(f"지운 자료가 수집 자료에 다시 들어 있습니다: {back}")
+    skip = {x["no"] for x in removed}
+    numbers = (n for n in itertools.count(1) if n not in skip)
+    for no, it in zip(numbers, items):
         rid = it["record_id"]
         missing = [b for b in it["target_building_ids"] if b not in bids]
         if missing:
@@ -359,6 +376,11 @@ def main():
         eras = viewer_eras(it)
         blds = rules.linked(it["target_building_ids"], eras, blinks["add"].get(rid, []), blinks["remove"].get(rid, []))
         era_rows.append([no, rid, it["era_ids"], eras, it["date_or_period"], it["title"]])
+        # 시대별 목록에 보일 시대: 뒤에 나온 연구·기사는 글이 나온 해의 시대에만 보인다(contents/later_writings.json)
+        first = min([int(y) for y in re.findall(r"(?<!\d)(?:1[89]|20)\d\d(?!\d)", re.sub(r"\([^)]*\)", "", clean(it["date_or_period"])))] or [0])
+        list_eras = [e for e in eras if e == era_of_year(later[rid])] if rid in later else None
+        if rid not in later and rid not in not_later and eras and first >= 1946 and ERA_END[min(eras)] < first:
+            raise SystemExit(f"{no}번 {rid}: {first}년에 나온 글이 {min(eras)}기에 들어 있다. 뒤에 나온 연구·기사면 contents/later_writings.json 의 published 에, 겪은 사람의 회고나 그때의 자료면 firsthand 에 적는다")
         rec = {
             "no": no, "id": rid, "category": it["category"], "reality": it["reality_type"],
             "title": title, "original": original, "date": clean(it["date_or_period"]), "eras": eras,
@@ -369,7 +391,7 @@ def main():
             "look": refine(clean(it.get("visual_description")), fixes),
             "source": clean(it["source_title"]), "institution": clean(it["source_institution"]), "ref": clean(it.get("archive_ref")), "url": it["source_url"],
             "rights": clean(it["rights_and_usage"]), "check": clean(it["source_check"]), "onlineAccess": clean(it.get("online_access")),
-            "region": it["origin_region"], "wave": clean(it.get("wave")), "images": list(dict.fromkeys(images)), "texts": texts,
+            "region": it["origin_region"], "wave": clean(it.get("wave")), "images": list(dict.fromkeys(images)), "texts": texts, "listEras": list_eras,
         }
         if preset:
             rec["presetId"] = preset
@@ -380,8 +402,9 @@ def main():
             if rec.get(fk):
                 rec[fk] = reader_text.clean(rec[fk])
         reader_text.apply_fixes("contents", no, rec, READER_FIELDS)
+        reader_text.tilde(rec, READER_FIELDS)
         problems += reader_text.check("이야기·기록", f"{no} {rid}", rec, READER_FIELDS)
-        out.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings")})
+        out.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings") or (k == "listEras" and v == [])})
 
     reader_text.finish(problems)
 

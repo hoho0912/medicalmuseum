@@ -208,7 +208,7 @@ try {
     <p class="lead">${esc(guide.lead || '')}</p>
     ${statsHtml}
     ${sectionsHtml}
-    <div class="foot">갱신일: ${esc(guide.updatedAt || '')} · 이 안내는 뷰어의 모든 일본 국립국회도서관(NDL) 자료 카드 하단에서도 펼쳐 볼 수 있습니다.</div>`;
+    <div class="foot">갱신일: ${esc(guide.updatedAt || '')}</div>`;
 } catch (err) {
   root.textContent = '안내 데이터를 불러오지 못했습니다.';
 }

@@ -192,7 +192,7 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
       const linkTitle = x && x.ndlAccess === 'ndl_only'
         ? '국립국회도서관 관내 한정 자료(외부에서는 서지만 열립니다)'
         : (x && x.ndlAccess === 'ooc' ? '국립국회도서관 송신 서비스 한정 자료(로그인 시 원문 열람)' : '');
-      const extra = x && x.excerptMode === 'ndl_snippet' ? ' · NDL 발췌 확인' : '';
+      const extra = x && x.excerptMode === 'ndl_snippet' ? ' · 발췌 조각만 확인' : '';
       return {
         label: x ? x.title : id,
         vurl: x ? './index.html#content=' + encodeURIComponent(id) : '',
@@ -200,11 +200,11 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
         linkText,
         linkTitle,
         isNdl: Boolean(x && x.isNdl),
-        grade: (x && x.check ? `이야기·기록 · ${x.check}` : '이야기·기록') + extra,
+        grade: '이야기·기록' + extra,
       };
     }
     if (k === 'r') { const x = rMap.get(id); return { label: (x ? x.title : id), vurl: x ? './index.html#report=' + encodeURIComponent(id) : '', url: '', linkText: '원문', linkTitle: '', isNdl: false, grade: '주제 연구 보고서' }; }
-    const x = D.sources[id] || {}; return { label: x.label || id, url: x.url || '', linkText: '원문', linkTitle: '', isNdl: /ndl\.go\.jp/.test(x.url || ''), grade: x.grade || '' };
+    const x = D.sources[id] || {}; return { label: x.label || id, url: x.url || '', linkText: '원문', linkTitle: '', isNdl: /ndl\.go\.jp/.test(x.url || ''), grade: /^(원문|직접) 읽음$/.test(x.grade || '') ? '' : (x.grade || '') };
   }
 
   const $ = (id) => document.getElementById(id);
@@ -316,7 +316,7 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
       const extTitle = s.linkTitle ? ` title="${esc(s.linkTitle)}"` : '';
       return `<li id="s${i + 1}"><span class="n">${i + 1}</span>${s.vurl ? `<button type="button" class="src-t" aria-expanded="false" title="이 근거의 설명과 원문을 여기에 펼칩니다" data-key="${esc(k)}" data-n="${i + 1}">${esc(s.label)}</button>${s.url ? `<a class="vw" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${extTitle}>${esc(s.linkText)}</a>` : ''}` : (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${extTitle}>${esc(s.label)}</a>` : esc(s.label))}${s.grade ? `<span class="gr">${esc(s.grade)}</span>` : ''}</li>`;
     }).join('');
-    const ndlNote = hasNdl ? '<p class="person-note">일본 국립국회도서관(NDL) 송신·관내 한정 자료는 본문 검색 발췌로 확인했다. <a href="./ndl_guide.html" target="_blank" rel="noopener noreferrer" style="color:#deb266">NDL 검색·열람 안내 보기 →</a></p>' : '';
+    const ndlNote = hasNdl ? '<p class="person-note"><a href="./ndl_guide.html" target="_blank" rel="noopener noreferrer" style="color:#deb266">NDL 검색·열람 안내 보기 →</a></p>' : '';
     return body + `<div class="sec">근거</div><ul class="src">${rows}</ul>${ndlNote}`; }
 
   // 그 사람의 소개·약력·관계가 근거로 든 주제 연구 보고서
@@ -417,7 +417,7 @@ import { personHeadHtml, personRefs, personReports, personShots, personShotsHtml
       <div class="cc-meta">${esc([x ? x.date : '', s.grade.replace(' · 있음', ' · 원문 확인: 있음')].filter(Boolean).join(' · '))}</div>
       ${x && x.images && x.images.length ? `<img src="${esc(x.images[0])}" alt="${esc(x.title)}" loading="lazy">` : ''}
       ${x || r ? `<p class="cc-sum">${esc((x || r).summary)}</p>` : ''}
-      ${x ? part(snip ? 'NDL 본문 검색 발췌 조각 (전문 아님)' : '원문에서 옮긴 글', x.excerpt) + part('해석 (자체번역)', x.excerptKo) + part('출처', [x.source, x.institution].filter(Boolean).join(' · ')) : ''}
+      ${x ? part(snip ? 'NDL 본문 검색 발췌 조각 (전문 아님)' : '원문에서 옮긴 글', x.excerpt) + part('자체번역', x.excerptKo) + part('출처', [x.source, x.institution].filter(Boolean).join(' · ')) : ''}
       <div class="cc-links">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"${s.linkTitle ? ` title="${esc(s.linkTitle)}"` : ''}>${esc(s.linkText)} 열기</a>` : ''}${s.vurl ? `<a href="${esc(s.vurl)}">${r ? '보고서 읽기' : '3D 뷰어에서 이 자료 보기'}</a>` : ''}</div></div>`;
   }
   panel.addEventListener('click', (ev) => {

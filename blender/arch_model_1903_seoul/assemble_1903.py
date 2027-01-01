@@ -61,18 +61,16 @@ for a, b, *o in P['corridor']:
     a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); n = 1; d = (b - a) / L
     for j in range(n):
         p = a + d * (j + .5) * L / n; add('hall', *p, math.degrees(math.atan2(d[1], d[0])) + 90, q, nm, True, L / 128.3 / q)
-# 창덕궁·창경궁의 전각과 행각(동궐도형): 곧은 행각 모델을 길이와 폭에 맞춰 놓는다. 모델이 있는 전각과 겹치는 것은 뺀다
+# 창덕궁·창경궁의 전각과 행각: 동궐도형의 칸대로 그린 건물(palace_kan.json, palace_build.py). 모델을 늘이거나 줄여 채우지 않는다
 from shapely.geometry import MultiPoint, Polygon
-_big = [MultiPoint(it['xy'][::97]).convex_hull for it in items if -870 < it['xy'][:, 0].mean() < -220 and -130 < it['xy'][:, 1].mean() < 640]; _n = 0; _t, _c = model('hall'); _wd = np.ptp(_t[:, 0]); _hh = np.percentile(_t[:, 1], 99.5)
-for x0, y0, x1, y1, w in json.load(open(HERE / 'palace_1908.json'))['전각']:
-    p, q = np.array([x0, y0]), np.array([x1, y1]); L = np.hypot(*(q - p)); u = (q - p) / L; nr = np.array([-u[1], u[0]]) * w / 2; R4 = Polygon([p + nr, q + nr, q - nr, p - nr])
-    if any(b.intersection(R4).area > .3 * R4.area for b in _big): _n += 1; continue
-    if L < w: L, w, u = w, L, np.array([-u[1], u[0]])
-    zz = zmap(samp(h, *np.array([(p + q) / 2 + u * k for k in np.linspace(-L / 2, L / 2, 9)]).T)); k_ = int(min(np.ceil(np.ptp(zz) / .7), L // max(7, w)) or 1); mid_ = (p + q) / 2; tot, L = L, L / k_   # 비탈에 걸친 긴 행각은 높이 차 0.7 m 마다 나눠 층지게 놓는다
-    for m in [mid_ + u * ((j + .5) * L - tot / 2) for j in range(k_)]:
-      t = _t * [(w + 1.5) / _wd, (3.6 + .32 * min(w, 11)) / _hh, (L + .6) / 128.3]; a = math.atan2(u[1], u[0]) + math.pi / 2
-      items.append(dict(name='궁궐 전각', id='hall', xy=np.c_[m[0] + math.cos(a) * t[:, 0] + math.sin(a) * t[:, 2], m[1] + math.sin(a) * t[:, 0] - math.cos(a) * t[:, 2]], z=t[:, 1], c=_c, recenter=True))
-print('궁궐 전각', sum(i['name'] == '궁궐 전각' for i in items), '모델과 겹쳐 뺀 것', _n, '행각 모델 폭·높이', round(float(_wd), 1), round(float(_hh), 1))
+import palace_set, palace_build as _pb
+_code = {_pb.STONE: 0, _pb.WALL: 0, _pb.WOOD: 0, _pb.DOOR: 0, _pb.OPEN: 2, _pb.GIWA: 1, _pb.RIDGE: 0, _pb.SOFFIT: 0, _pb.PLANK: 0}
+_lut = np.array([_code[k] for k in range(9)], 'i1')
+for r, q, t, c in palace_set.place(lambda x, y: zmap(samp(h, x, y))):
+    xy, z = palace_set.world(q, t)
+    if xy[:, 0].min() < X0 + 8 or xy[:, 0].max() > X1 - 8 or xy[:, 1].min() < Y0 + 8 or xy[:, 1].max() > Y1 - 8: _out = globals().get('_out', 0) + 1; continue      # 모형의 가장자리 밖
+    items.append(dict(name=r['이름'] if r.get('이름') in ('돈화문', '인정문', '인정전', '선정전', '대조전') else '궁궐 전각', id='kan', xy=xy, z=z, c=_lut[c], recenter=True, base=np.repeat((c == _pb.STONE) & (t[:, :, 2].min(1) < .1), 3)))
+print('궁궐 건물(칸대로)', sum(i['id'] == 'kan' for i in items), '모형 밖이라 뺀 것', globals().get('_out', 0))
 from shapely import contains_xy
 hosp = Polygon([(-66, -14), (52, -14), (52, 150), (-30, 150), (-66, 110)])
 HOSP = {'본관·병동': hosp}
@@ -88,8 +86,15 @@ def pad(poly, blend):
     v = np.median(h[s][inn]); d = distance_transform_edt(~inn) * C; w = np.clip(1 - d / blend, 0, 1); w = w * w * (3 - 2 * w)
     W[s] += w ** 3 * 50 * inn + w ** 3; A[s] += (w ** 3 * 50 * inn + w ** 3) * v; near[s] = np.maximum(near[s], w); return v
 for n, q in HOSP.items(): base[n] = pad(q, 26 if n == '본관·병동' else 14)
-for it in items: it['v'] = 0. if it['id'] in DRAPE else pad(MultiPoint(it['xy'][::max(1, len(it['xy']) // 4000)]).convex_hull, 16)
-g = W > 0; h2 = h.copy(); h2[g] = h[g] * (1 - near[g]) + near[g] * A[g] / W[g]; h = h2
+nearK = np.zeros_like(h); near_o = np.zeros_like(h)
+for it in sorted(items, key=lambda i: i['id'] == 'kan'):   # 궁궐 건물의 터는 맨 나중에 고른다
+    k_ = it['id'] == 'kan'
+    if k_ and not near_o.any(): near_o = near.copy()
+    it['v'] = 0. if it['id'] in DRAPE else pad(MultiPoint(it['xy'][::max(1, len(it['xy']) // 4000)]).convex_hull, 9 if k_ else 16)
+nearK = np.where(near > near_o, near, 0)
+g = W > 0; h2 = h.copy(); h2[g] = h[g] * (1 - near[g]) + near[g] * A[g] / W[g]
+# 비탈에 놓인 궁궐 건물의 터는 2.5 m 넘게 깎거나 돋우지 않는다. 남는 높이 차는 기단을 땅까지 내려 메운다
+h2 = np.where((nearK > 0) & (near_o <= 0), h + np.clip(h2 - h, -2.5 / STEP, 2.5 / STEP), h2); h = h2
 
 # ── 하천: 푸르게 칠한 곳을 둑에서 부드럽게 낮춘다
 im = Image.new('L', (nx * 3, ny * 3)); d = ImageDraw.Draw(im)
@@ -177,7 +182,7 @@ join([strip(w, 4.6, 6.2, 3, m) for w, m in zip(F['wall'], (-1, -1, -1))] + gate,
 dense = lambda w: [(float(np.interp(t, c, [p[0] for p in w])), float(np.interp(t, c, [p[1] for p in w]))) for c in [np.r_[0, np.cumsum(np.hypot(*np.diff(np.array(w), axis=0).T))]] for t in np.arange(0, c[-1] + .01, 2.)]
 # 창덕궁·창경궁·종묘의 바깥담과 두 궁 사이의 담: 영희전 외벽처럼 흰 담에 기와지붕을 얹는다. 문 모델이 선 곳은 비운다
 PW = json.load(open(HERE / 'palace_1908.json'))['담']; _t, _c = model('yonghuijeon_outer_wall'); print('영희전 외벽 높이', np.percentile(_t[:, 1], [1, 50, 99]).round(1))
-_gate = [MultiPoint(it['xy'][::97]).convex_hull.buffer(.3) for it in items if it['name'] in ('돈화문', '홍화문', '선인문', '월근문', '종묘 정문', '남십자각', '북십자각', '창경궁 남십자각', '창경궁 북십자각')]
+_gate = [MultiPoint(it['xy'][::97]).convex_hull.buffer(.3) for it in items if it['name'] in ('돈화문', '홍화문', '선인문', '월근문', '종묘 정문', '남십자각', '북십자각', '창경궁 남십자각', '창경궁 북십자각') or it['id'] == 'kan']
 def parts(w):                                  # 문에서 끊는다
     out, cur = [], []
     for p in dense(w):
@@ -208,7 +213,7 @@ for it in items:
         if lo > .1: z += lo; zz = zz + lo; print('올린 건물', it['name'], round(lo, 2))
     if it['name'] == '궁궐 전각':                # 등고선의 단에 걸친 전각은 높은 쪽 땅에 맞춰 올리고, 낮은 쪽은 기단을 땅까지 내린다
         g_ = Z(*it['xy'][::7].T) - z; up_ = max(0., float(g_.max()) - .15); dn_ = max(0., up_ - float(g_.min()))
-        if up_ > .3 or dn_ > .3: base_ = it['z'] < np.percentile(it['z'], 1) + .4; zz = zz + up_; zz[base_] -= dn_ + .3; z += up_; it['dn'] = dn_
+        if up_ > .3 or dn_ > .3: base_ = it['z'] < .1; zz = zz + up_; zz[base_] -= dn_ + .3; z += up_; it['dn'] = dn_
     p = np.c_[it['xy'], zz].reshape(-1, 3, 3); c = it['c'].copy()
     nn = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); nn /= np.linalg.norm(nn, axis=1)[:, None] + 1e-9
     m = c < 0; zc = p[:, :, 2].mean(1) - z; top = np.percentile(zc, 99); c[m] = np.where((np.abs(nn[m, 2]) > .28) & (zc[m] > .42 * top), 1, 0)

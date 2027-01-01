@@ -7171,34 +7171,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
-      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
-      "rights_and_usage": "만료저작물 (1930년 신문, 국립중앙도서관 공개)",
-      "record_id": "p3_kn_19300816_adachi_seoul",
-      "title": "경성일보 1930년 8월 16일 — 서울 재판에 오는 변호사 아다치",
-      "date_or_period": "1930-08-16",
-      "target_building_ids": [],
-      "summary": "경성지방법원의 뇌물 사건 재판을 전한 기사다. 형사 변론으로 이름난 오사카변호사회 회장 아다치 신자부로가 피고를 변호하러 온다고 했다. 아다치는 小笛事件에서 히로카와를 변호한 사람이다.",
-      "key_excerpt_or_fact": "「大阪から刑事辯論界の雄として驍名を馳せてゐる大阪辯護士會長足立進三郎」",
-      "source_title": "京城日報 1930년 8월 16일 2면 「次回には足立氏も來る」",
-      "archive_ref": "CNTS-00120989734",
-      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00120989734",
-      "plates": [
-        "supplement_20261223/plates/163_kn_19300816_adachi_seoul.jpg"
-      ]
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
         2
       ],
       "reality_type": "real",
@@ -7276,86 +7248,6 @@
       "source_title": "緒方正義, 『九大と人物』(1926) 76번 그림",
       "archive_ref": "info:ndljp/pid/940236",
       "source_url": "https://dl.ndl.go.jp/pid/940236"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
-      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
-      "rights_and_usage": "만료저작물 (1935년 신문, 국립중앙도서관 공개)",
-      "record_id": "p3_kn_19351206_takayama_president",
-      "title": "경성일보 1935년 12월 6일 — 경성제국대학 총장으로 뽑힌 다카야마",
-      "date_or_period": "1935-12-06",
-      "target_building_ids": [
-        "daehan_main"
-      ],
-      "summary": "경성제국대학 교수들이 다음 총장으로 뽑은 나가사키의과대학 학장 다카야마 마사오가 자리를 받아들였다는 소식이 사실이 아니라는 기사다.",
-      "key_excerpt_or_fact": "「同學長の城大總長就任の正式承諾の報は全く虛報と判明するに至つてゐる」",
-      "source_title": "京城日報 1935년 12월 6일 1면 「城大後任總長問題 五里霧中の觀」",
-      "archive_ref": "CNTS-00128757103",
-      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00128757103",
-      "plates": [
-        "supplement_20261223/plates/166_kn_19351206_takayama_president.jpg"
-      ]
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko_hanja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_da_19350621_yi_sutak",
-      "title": "동아일보 1935년 6월 21일 — 감정으로 살아난 사형수 이수탁",
-      "date_or_period": "1935-06-21",
-      "target_building_ids": [],
-      "summary": "아버지를 해쳤다는 혐의로 사형을 선고받고 아홉 해 동안 갇혀 있던 이수탁이 무죄를 받았다는 기사다. 재판장이 원래의 판결을 깨고 무죄를 선고하자 방청석에서 박수가 나왔다고 했다.",
-      "key_excerpt_or_fact": "「原審判决을 破棄하고 無罪로함」",
-      "source_title": "동아일보 1935년 6월 21일 2면 「三死에서一生한李洙倬」",
-      "archive_ref": "1935062100209202001",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1935062100209202001&officeId=00020&publishDate=1935-06-21"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko_hanja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_da_19350516_mita_opinion",
-      "title": "동아일보 1935년 5월 16일 — 도쿄제국대학에서 온 감정서",
-      "date_or_period": "1935-05-16",
-      "target_building_ids": [],
-      "summary": "이수탁 사건의 재판에 쓰인 도쿄제국대학의 감정서를 실은 기사다. 미타 사다노리 등이 앞서 나온 감정을 다시 살피고, 아편 중독으로 숨졌다고 인정하지 않았다. 이 감정이 이수탁의 목숨을 가를 열쇠라고 적었다.",
-      "key_excerpt_or_fact": "「李健鎬의死因을阿片中毒으론不認定」 / 「동대학 교수 의학박사삼전정측(三田定則)과」",
-      "source_title": "동아일보 1935년 5월 16일 2면 이수탁 사건 「鑑定書全文」",
-      "archive_ref": "1935051600209102006",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1935051600209102006&officeId=00020&publishDate=1935-05-16"
     },
     {
       "track": "p3_report_basis",
@@ -7771,34 +7663,6 @@
       "source_tier": "primary_press",
       "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
       "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
-      "rights_and_usage": "만료저작물 (1928년 신문, 국립중앙도서관 공개)",
-      "record_id": "p3_cs_19281228_tabata_memorial",
-      "title": "조선신문 1928년 12월 28일 — 숨진 경찰의 추도회와 유족",
-      "date_or_period": "1928-12-28",
-      "target_building_ids": [],
-      "summary": "의거 2년 뒤 숨진 경부보 다바타의 추도회를 연다는 기사다. 아내와 아이는 고향 구마모토로 돌아가 있어, 총독부에서 일하는 동생이 대신 나온다고 했다.",
-      "key_excerpt_or_fact": "「鄕里熊本に歸省せる妻子代りに警務局在勤の同氏弟田畑又雄氏が列席すると」",
-      "source_title": "朝鮮新聞 1928년 12월 28일 5면 「犧牲警官の追悼會」",
-      "archive_ref": "CNTS-00099273732",
-      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00099273732",
-      "plates": [
-        "supplement_20261223/plates/172_cs_19281228_tabata_memorial.jpg"
-      ]
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
-      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
       "rights_and_usage": "만료저작물 (1944년 신문, 국립중앙도서관 공개)",
       "record_id": "p3_kn_19441108_takagi_obituary",
       "title": "경성일보 1944년 11월 8일 — 대학병원에서 숨진 다카기 요시에",
@@ -7839,31 +7703,6 @@
       "source_title": "동아일보 1947년 12월 6일 2면 「羅錫疇義士追悼式」",
       "archive_ref": "1947120600209202001",
       "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1947120600209202001&officeId=00020&publishDate=1947-12-06"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        6
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_da_19780304_yi_hwaik_obituary",
-      "title": "동아일보 1978년 3월 4일 — 이화익의 부고",
-      "date_or_period": "1978-03-04",
-      "target_building_ids": [],
-      "summary": "나석주와 함께 가려다 붙잡혀 옥살이를 한 이화익이 1978년 3월 2일 78세로 숨졌다는 부고다. 광복회장을 지냈다고 적었다.",
-      "key_excerpt_or_fact": "「獨立鬪士 李化翼옹」",
-      "source_title": "동아일보 1978년 3월 4일 7면 「獨立鬪士 李化翼옹」",
-      "archive_ref": "1978030400209207019",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1978030400209207019&officeId=00020&publishDate=1978-03-04"
     },
     {
       "track": "p3_report_basis",
@@ -8454,31 +8293,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        6
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_ch_19861209_jeong_obituary",
-      "title": "조선일보 1986년 12월 9일 — 정구충의 부고",
-      "date_or_period": "1986-12-09",
-      "target_building_ids": [],
-      "summary": "의사 정구충이 1986년 12월 8일 91세로 숨졌다는 부고다. 경성여자의학전문학교 교수와 서울여자의과대학장을 지냈다고 적었다.",
-      "key_excerpt_or_fact": "「경성여자의전교수 서울여자의대학장등을 역임했다」",
-      "source_title": "조선일보 1986년 12월 9일 11면 「원로醫學者 鄭求忠씨 별세」",
-      "archive_ref": "1986120900239111012",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1986120900239111012&officeId=00023&publishDate=1986-12-09"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
         7
       ],
       "reality_type": "real",
@@ -8656,56 +8470,6 @@
       "source_title": "徳島新聞社 편, 『徳島年鑑』 1977年版 59번 그림",
       "archive_ref": "info:ndljp/pid/9770040",
       "source_url": "https://dl.ndl.go.jp/pid/9770040"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        7
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "primary_official",
-      "source_institution": "四国厚生支局(시코쿠 후생지국)",
-      "verification_method": "공개된 목록 파일의 글자를 읽음(인터넷 보관본)",
-      "rights_and_usage": "일본 정부 공개 자료 (출처를 적고 인용)",
-      "record_id": "p3_web_kawamura_clinic_list_2023",
-      "title": "보험 의료기관 목록(2023년 8월) — 이름이 그대로 남은 가와무라 의원",
-      "date_or_period": "2023-08-01",
-      "target_building_ids": [],
-      "summary": "일본 정부가 공개하는 도쿠시마현의 보험 의료기관 목록이다. 이시이초 우라쇼의 川村医院이 내과·정신과·신경과·심료내과를 보는 진료소로 있고, 법인의 이사장과 병원의 관리자가 모두 도이(土井章良)로 적혀 있다.",
-      "key_excerpt_or_fact": "「川村医院」 / 「土井 章良」 / 「内 精 神 心内」",
-      "source_title": "四国厚生支局, 「コード内容別医療機関一覧表」 徳島県 医科 令和5年8月1日現在 58쪽",
-      "archive_ref": "000286847",
-      "source_url": "https://web.archive.org/web/20230822/https://kouseikyoku.mhlw.go.jp/shikoku/gyomu/gyomu/hoken_kikan/shitei/000286847.pdf"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        7
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "primary_official",
-      "source_institution": "四国厚生支局(시코쿠 후생지국)",
-      "verification_method": "공개된 목록 파일의 글자를 읽고 이름과 번호로 찾음",
-      "rights_and_usage": "일본 정부 공개 자료 (출처를 적고 인용)",
-      "record_id": "p3_web_kawamura_clinic_list_2026",
-      "title": "보험 의료기관 목록(2026년 12월) — 목록에서 빠진 가와무라 의원",
-      "date_or_period": "2026-12-01",
-      "target_building_ids": [],
-      "summary": "같은 목록의 2026년 12월판이다. 2023년 8월판에 있던 川村医院의 이름과 번호가 없다. 앞뒤 번호의 다른 진료소들은 그대로 있다.",
-      "key_excerpt_or_fact": "「令和8年12月1日現在 医科 現存/休止」",
-      "source_title": "四国厚生支局, 「コード内容別医療機関一覧表」 徳島県 医科 令和8年12月1日現在",
-      "archive_ref": "000509138",
-      "source_url": "https://kouseikyoku.mhlw.go.jp/shikoku/000509138.pdf"
     },
     {
       "track": "p3_report_basis",
@@ -9104,32 +8868,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        2,
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "real_figure",
-      "source_tier": "secondary_official",
-      "source_institution": "한국학중앙연구원",
-      "verification_method": "공개된 전문을 읽음",
-      "rights_and_usage": "공공기관 공개 자료",
-      "record_id": "p3_encykorea_iwangjik",
-      "title": "한국민족문화대백과사전 — 이왕직은 어떤 기구였나",
-      "date_or_period": "1910～1945",
-      "target_building_ids": [],
-      "summary": "일제강점기에 옛 대한제국 황실의 일을 맡은 기구 이왕직을 설명한 글이다. 일본이 황실을 이왕가로 낮추면서 궁내부를 이어 만들었고, 조선총독부가 아니라 일본 궁내성에 딸려 있었다. 사무와 직원, 재정은 조선총독이 감독했다고 적었다.",
-      "key_excerpt_or_fact": "「조선총독부가 아닌 일본의 궁내성(宮內省)에 소속된 기구였다」",
-      "source_title": "한국민족문화대백과사전 「이왕직」(신명호 집필)",
-      "archive_ref": "E0045238",
-      "source_url": "https://encykorea.aks.ac.kr/Article/E0045238"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
         2
       ],
       "reality_type": "real",
@@ -9452,33 +9190,6 @@
       "source_title": "대한제국 직원록 1909년도 內部 大韓醫院",
       "archive_ref": "jw_1909_0146~0147",
       "source_url": "https://db.history.go.kr"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-24",
-      "era_ids": [
-        1
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko_hanja",
-      "category": "historical_story",
-      "source_tier": "primary_record",
-      "target_building_ids": [
-        "daehan_main"
-      ],
-      "source_institution": "국사편찬위원회 조선왕조실록",
-      "verification_method": "고종실록의 국역과 원문을 읽음",
-      "rights_and_usage": "국사편찬위원회 조선왕조실록 열람 자료",
-      "record_id": "p4_gojong_19000417_medal_ordinance",
-      "title": "고종실록 1900년 4월 17일 — 훈장 조례의 등급과 다는 곳",
-      "date_or_period": "1900-04-17",
-      "summary": "대한제국이 1900년에 반포한 칙령 제13호 훈장 조례다. 태극장은 8등급이고, 8등에서 시작해 정해진 햇수를 근무하면 한 등급씩 올라간다. 2등의 부장과 3등은 끈으로 목 밑에 달고, 4등에서 8등까지는 왼쪽 가슴에 단다. 6등 이상의 주임관은 9년 이상 근무해야 처음으로 6등장을 받는다. 특별한 공이 있으면 햇수와 관계없이 받을 수 있다.",
-      "key_excerpt_or_fact": "「三等은 中綬로 喉下에 佩」 / 「四等至八等은 小綬로 左肋에 佩」 / 「奏任官六等以上과 陸海軍尉官中九年以上勤勞」",
-      "source_title": "고종실록 40권, 고종 37년 4월 17일 양력 2번째기사 「훈장 조례를 반포하다」",
-      "archive_ref": "kza_13704017_002",
-      "source_url": "https://sillok.history.go.kr/id/kza_13704017_002"
     },
     {
       "track": "p3_report_basis",

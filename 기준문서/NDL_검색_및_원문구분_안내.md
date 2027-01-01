@@ -23,14 +23,14 @@ NDL 서지 메타데이터(`permission.rule`)를 기준으로 `contents/ndl_acce
 
 - **판정 기준**: NDL 항목 가운데 `verification_method` 또는 `rights_and_usage`에 NDL 본문 검색 발췌 확인이 적힌 항목(원문 전체 쪽 이미지를 열어 읽지 않고 NDL 본문 검색의 50~100자 OCR 발췌 조각을 조회·연결해 확인한 항목)에는 `excerptMode: "ndl_snippet"`을 부여한다.
 - **화면 구분**:
-  1. `excerptMode === "ndl_snippet"` 항목은 상세 화면에 별도 안내 상자(`부분 발췌 확인 · 관내 한정` / `송신 서비스 한정` / `인터넷 공개`)를 접지 않고 바로 표시한다.
+  1. `excerptMode === "ndl_snippet"` 항목은 상세 화면에 `발췌 조각만 확인 · 관내 한정` / `송신 서비스 한정` / `인터넷 공개`를 한 줄로 보인다. 설명 문단은 붙이지 않는다(2026-12-31 사용자 말씀).
   2. 인용 접힘 제목을 `원문에서 옮긴 글`이 아니라 **`NDL 본문 검색 발췌 조각 (전문 아님)`**으로 바꾸고, 발췌 본문은 점선 테두리 상자(`.ndl-snippet-excerpt`) 안에 담아 앞뒤 생략·미확인 구간 표지와 OCR 오인식·누락 가능성을 명시한다. 여러 조각을 이어 붙인 항목은 조각 사이의 미확인 공백 구간과 OCR 훼손 지점을 생략하거나 임의 보정하지 않고 그대로 표기한다.
-  3. 외국어 발췌가 있는 항목에는 `contents/excerpt_translations.json`(`excerptKo`)으로 한국어 해석을 첨부하고, 원문 아래에 **`해석 (자체번역)`** 상자와 자체번역 단서 문구를 함께 표시한다(`기준문서/주제연구보고서_작성기준.md` 5절).
+  3. 외국어 발췌가 있는 항목에는 `contents/excerpt_translations.json`(`excerptKo`)으로 한국어 해석을 첨부하고, 원문 아래에 「자체번역」이라는 제목으로만 보인다(2026-12-31 사용자 말씀)(`기준문서/주제연구보고서_작성기준.md` 5절).
   4. `출처와 원문 확인` 표에 `NDL 공개 범위`와 `인용 성격` 행을 함께 표시한다.
 - **원문 확인 등급(`source_check`)**: NDL `ooc`·`ndl_only` 자료에서 본문 검색 발췌만 읽은 항목은 `있음(직접 읽음)`으로 적지 않고 `있음(일부 확인 못 함)`으로 적는다.
 
 ## 4. 모든 NDL 자료에 공통 안내 부착
 
-- 뷰어의 모든 NDL 자료(`isNdl: true`, 인터넷 공개·송신 한정·관내 한정 전체)에는 `viewer/data/ndl_search_guide.json`을 불러와 **`일본 국립국회도서관(NDL) 검색·열람 안내`** 접힘 블록과 별도 안내 페이지(`./ndl_guide.html`) 링크를 자동으로 붙인다.
+- 뷰어의 모든 NDL 자료(`isNdl: true`, 인터넷 공개·송신 한정·관내 한정 전체)에는 `viewer/data/ndl_search_guide.json`을 불러와 **`일본 국립국회도서관(NDL) 검색·열람 안내`** 페이지(`./ndl_guide.html`)로 가는 링크 1줄만 붙인다. 안내 글을 자료마다 펼치거나 접어 넣지 않는다(2026-12-31 사용자 말씀).
 - 인물 관계도(`viewer/people.html`)에서도 NDL 제한 자료의 링크를 `NDL 서지`로 구분하고, NDL 근거가 포함된 인물의 근거 목록 아래에 `./ndl_guide.html` 링크를 붙인다.
 - 새 NDL PID를 `contents/`에 추가할 때는 `contents/ndl_access_map.json`에도 해당 PID의 공개 등급(`internet` / `ooc` / `ndl_only`)을 함께 기록한 뒤 `scripts/build_contents_data.py`를 돌린다.

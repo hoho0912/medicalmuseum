@@ -5,13 +5,13 @@ topic: 대한의원 개원식
 searchWords: 開院式, 1908년 10월 24일, 개원 기념엽서, 낙성식
 title: 1908년 대한의원 개원식
 period: 1908년
-date: 2026-12-26
-answer: 대한의원 개원식은 1908년 10월 24일 새로 지은 병원에서 열렸다. 순종이 보낸 칙어를 낭독하고 연설을 한 뒤 넓은 마당에서 원유회를 열었다. 이날을 기념한 그림엽서가 남아 있어 개원 당시 병원의 모습을 볼 수 있다.
+date: 2026-12-31
+answer: 대한의원 개원식은 1908년 10월 24일 새로 지은 병원에서 열렸다. 순종이 보낸 칙어를 낭독하고 연설을 한 뒤 넓은 마당에서 원유회를 열었다. 이날을 기념한 그림엽서가 남아 있다.
 related: kr_media_waks_04053_1908_ward_interior, kr_media_dongeun_1908_rear_postcard, supp_ukus_buffalo_med_1908_11_opening, supp_jp_jstage_1908_pjmj_daehan_opening, jp_story_juntendo_sato_daehan
 ---
 ## 배경
 
-대한의원은 1907년 3월에 만들어졌지만 새 건물은 1908년 10월에야 모두 완성되었다. 정부는 건물의 준공을 알리며 10월 24일 개원식을 열었다. [[news_hwangseong_190703_edict]] [[supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening]]
+대한의원은 1907년 3월에 만들어졌고, [[news_hwangseong_190703_edict]] 그해 11월 9일과 10일 마등산에 새로 지은 병원으로 옮겼다. [[news_hwangseong_190711_madusan]] 나머지 건물까지 모두 완성된 것은 1908년 10월이며, 정부는 준공을 알리며 10월 24일 개원식을 열었다. [[supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening]]
 
 ## 경과
 
@@ -21,10 +21,9 @@ related: kr_media_waks_04053_1908_ward_interior, kr_media_dongeun_1908_rear_post
 
 ## 이 기록으로 알 수 있는 것
 
-- **초대장의 발송과 초청 범위**: 개원 이레 전에 사토 원장 이름으로 초대장을 보냈고, 일본인 개신교 목사와 프랑스인 천주교 주교가 모두 초청되었다. [[p4_kcda_19081017_opening_invitation]] [[jp_lit_honda_yoichi_daehan_opening]]
 - **높은 터**: 혼다는 대한의원이 도쿄의 적십자병원보다 멀리서 바라보기에 좋아 한층 돋보이며 경성의 명소가 되었다고 적었다. [[jp_lit_honda_yoichi_daehan_opening]]
 - **기념엽서**: 병원 전경과 병실 안을 담은 엽서 두 장이 봉투와 함께 남아 있다. [[kr_media_much_18906_1908_opening_set]] 시계탑을 그린 엽서에는 한글로 개원식 기념이라고 새긴 도장이 찍혀 있다. [[kr_media_snuh_1908_opening_postcard_set]]
-- **개원 전의 병실**: 개원식을 한 달 앞둔 때 병원을 방문한 일본인 마타노도 새로 지은 병실과 정원을 둘러보고 배치와 구획이 볼 만하다고 평했다. [[jp_lit_matano_ashikui_yuki_daehan]]
+- **개원 전의 병실**: 1908년 9월 26일 병원을 방문한 일본인 한학자 마타노 다쿠는 사토 원장과 함께 새로 지은 병실과 정원을 둘러보고 배치와 구획이 볼 만하다고 평했다. [[jp_lit_matano_ashikui_yuki_daehan]]
 
 ## 기록이 서로 다른 점
 

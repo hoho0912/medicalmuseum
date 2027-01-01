@@ -177,6 +177,24 @@ def collect_pdfs():
     return [(p, g) for p, g in zip(fs, got) if not p.startswith(os.path.join(HOME, "Downloads")) or TOPIC.search("".join(g))]
 
 
+def original_files(keys):
+    """원본 파일 목록(main 자료목록/원본파일_목록.csv)에서 걸린 파일을 빼지 않고 출력한다. 제목을 폴더 이름으로 넣은 파일은 폴더마다 한 줄로 묶는다."""
+    print("\n## 원본 파일 목록 (지도·도면·사진·문헌 — 걸린 것 전부)")
+    n, folders = 0, {}
+    with open(os.path.join(MAIN, "자료목록/원본파일_목록.csv"), encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if not any(k in norm(" ".join(r[c] or "" for c in ("드라이브 경로", "제목", "연도", "소장처", "쓰인 곳", "비고"))) for k in keys):
+                continue
+            n += 1
+            if "제목은 폴더 이름" in (r["비고"] or ""):
+                folders.setdefault(os.path.dirname(r["드라이브 경로"]), []).append(os.path.basename(r["드라이브 경로"]))
+            else:
+                print(f"- {r['번호']}번 {r['제목']} · {r['연도'] or '연도 없음'} · {r['소장처'] or '소장처 없음'} — {r['드라이브 경로']}" + (f" · 쓰인 곳 {r['쓰인 곳']}" if r["쓰인 곳"] else "") + (f" · {r['비고']}" if r["비고"] else ""))
+    for d, fs in sorted(folders.items()):
+        print(f"- {d}/ — {len(fs)}개: {', '.join(fs[:3])}" + (" …" if len(fs) > 3 else ""))
+    print(f"- 모두 {n}건" if n else "- 없음")
+
+
 def blank_ranges(pages):
     no = [i + 1 for i, t in enumerate(pages) if len(norm(t)) < 40]
     out, s = [], None
@@ -325,6 +343,7 @@ def main():
             print(f"    {pg}쪽: {re.sub(chr(32) + '+', ' ', l)[:110]}")
     if none:
         print("- 낱말이 나오지 않은 PDF: " + ", ".join(os.path.basename(p) + ("(글자 없음 — 직접 연다)" if blank_ranges(g)[0] > len(g) * .8 else "") for p, g, _ in none))
+    original_files(keys)
     print("\n## 글 자료 (목록·수집 대장·신문·콘텐츠·작업일지)")
     T = []
     for d in TEXT_DIRS:

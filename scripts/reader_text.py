@@ -17,6 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FIXES = json.load(open(os.path.join(HERE, "reader_text_fixes.json"), encoding="utf-8"))
 RULES = json.load(open(os.path.join(HERE, "reader_text_rules.json"), encoding="utf-8"))
 DRAFT_RE = re.compile("|".join(f"(?:{p})" for p in RULES["draftPatterns"]), re.ASCII)  # 자바스크립트 정규식과 낱말 경계를 같게
+TITLE_RE = re.compile("|".join(f"(?:{p})" for p in RULES["titlePatterns"]))  # 제목만 보고 뜻을 알 수 없게 하는 말(기준문서/설명글_작성기준.md 2-2절)
+
+FIELD_RE = {f: re.compile("|".join(f"(?:{p})" for p in ps)) for f, ps in RULES["fieldPatterns"].items()}  # 칸마다 있으면 안 되는 말(같은 문서 2-3절)
 
 SIZE = r"(?:각 |가로 )?\d[\d,]*\s*[×x]\s*\d[\d,]*\s*(?:px|픽셀)?(?:\s*(?:JPEG|세로형 1매|세로 구도|축소 렌더링|초고해상도))*"
 SUBS = [(re.compile(a), b) for a, b in [
@@ -54,6 +57,12 @@ SUBS = [(re.compile(a), b) for a, b in [
     (r"HTTP \d{3} ?(?:차단 응답|\([^)]*\))?", "접속 오류"),
     (r" ?\((?:plates|raw|contents|sources|media|japan)/[^)]*\)", ""), (r"교차병합(?:\(p2_[^)]*\))?: ?", "함께 볼 기록: "), (r"\[병합 보강\] ?", ""),
     (r" ?\(p2_[a-z_·0-9]+\)", ""),
+    # 출처·관리번호·제공·이용 조건·원문 확인 칸에 적힌 확인 경로(2026-12-31)
+    (r", 판권기 NDL \d+코마 확인", ""), (r" ?\([^()]*교차 ?확인\)", ""), (r" ?\(교차 색인: [^()]*\)", ""), (r"\((?:병행 확인|병행 판독|교차): ", "(함께 본 자료: "),
+    (r", (?:원문 OCR|원판 스캔 이미지|판권기 코마)[^()]*직접 (?:대조 )?(?:확인|판독)\)", ")"), (r"인터넷 공개·PDM 자료", "인터넷 공개 자료"), (r"디지털컬렉션 PDM · 인터넷", "디지털컬렉션 인터넷"),
+    (r"공개 번각 텍스트 및 IIIF 원판 이미지 날짜 직접 대조; ", "공개 자료. "), (r"\(본문 검색 발췌 확인 · ", "("),
+    (r"^있음\(글자 조각 대조\)$", "있음(검색에 나온 구절만 읽음)"), (r"^있음\(추정 표시\)$", "있음(일부 추정)"), (r"^있음\(원본 스캔 판독\)$", "있음(원본 그림을 읽음)"),
+    (r"^있음\((?:API 메타|목록)·초록 확인\)$", "있음(목록과 초록만 읽음)"), (r"^고침\(원문과 달랐음\)$", "있음(직접 읽음)"), (r"^열지 못함\(PDF 받기 끊김\)$", "열지 못함"),
     # 누리집 주소에 붙는 값(글에 옮겨 적힌 것). 주소 칸(url)은 이 규칙을 거치지 않는다
     (r" ?\((?:menuId=\d+&)?cid=\d+\)", ""), (r"\((?:menuId=\d+&)?cid=\d+, ?", "("), (r" (?:menuId=\d+&)?cid=\d+(?=[ ,)]|$)", ""), (r"^wr_id=\d+$", ""),
     (r" ?\(alt: '[^']*'\)", ""), (r", alt: '[^']*'(?=\))", ""),
@@ -102,6 +111,7 @@ def note(text):
     """건물 설명(note)의 정해진 틀을 독자용 문장으로 바꾼다. 틀에 맞지 않는 글은 그대로 돌려준다."""
     for rx, to in NOTE_SUBS:
         text = rx.sub(to, text)
+    text = re.sub(r"\s?~\s?", "～", text)
     return text.replace("일본식 집로 추정", "일본식 집으로 추정").replace("기와집로 추정", "기와집으로 추정")
 
 
@@ -117,7 +127,7 @@ def apply_fixes(kind, key, record, fields):
     """record의 글 칸에 고침표를 적용한다. 고칠 글이 없으면 고침표가 낡은 것이므로 멈춘다."""
     for old, new in FIXES[kind].get(str(key), []):
         if old.startswith("="):  # "=칸 이름": 그 칸의 글 전체를 새 글로 바꾼다
-            if not record.get(old[1:]):
+            if not record.get(old[1:]) and old not in ("=original", "=place", "=look", "=excerptKo", "=ref"):  # 이 칸들은 비어 있어도 적을 수 있다
                 raise SystemExit(f"reader_text_fixes.json {kind} {key}: 칸이 없습니다 — {old}")
             record[old[1:]] = new
             continue
@@ -130,10 +140,22 @@ def apply_fixes(kind, key, record, fields):
             STALE.append(f"{kind} {key}: {old[:90]}")
 
 
+def tilde(record, fields):
+    """우리가 쓴 글의 범위 표시를 전각 물결로 맞춘다. 원문을 옮긴 칸(excerpt·original)은 그대로 둔다."""
+    for f in fields:
+        if f not in ("excerpt", "original") and isinstance(record.get(f), str) and "~" in record[f]:
+            record[f] = re.sub(r"\s?~\s?", "～", record[f])
+
+
 def check(kind, key, record, fields):
     bad = []
     for f in fields:
         v = record.get(f)
         if isinstance(v, str):
             bad += [f"{kind} {key}.{f}: …{v[max(0, m.start() - 45):m.end() + 45]}…" for m in DRAFT_RE.finditer(v)]
+        if kind == "이야기·기록" and f in FIELD_RE and isinstance(v, str):
+            bad += [f"{kind} {key}.{f}: 이 칸에 적지 않을 말 「{m[0]}」 — {v[:120]}" for m in FIELD_RE[f].finditer(re.sub(r"「[^」]*」|『[^』]*』|《[^》]*》", "", v))]
+        # 「」『』 안은 원문이어서 보지 않는다
+        if f == "title" and isinstance(v, str):
+            bad += [f"{kind} {key}.title: 풀어 쓸 말 「{m[0]}」 — {v}" for m in TITLE_RE.finditer(re.sub(r"「[^」]*」|『[^』]*』", "", v))]
     return bad

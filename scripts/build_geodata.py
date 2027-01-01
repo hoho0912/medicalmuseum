@@ -1261,7 +1261,7 @@ def write_map_calibration_metrics():
                 "checkPointCount": 0,
                 "checkPointRmsM": None,
                 "checkPoints": [],
-                "note": "1990년 지형·6기(1978~2001) 건물·도로 벡터 6400x3520 직접 렌더링 (등고선 분리)",
+                "note": "1990년 지형과 6기(1978～2001) 건물·도로로 그린 디지털 지도",
             }
             native_ppm = std["defaultNativePxPerM"]
         elif key == "1970_ams_l952":
@@ -1297,7 +1297,7 @@ def write_map_calibration_metrics():
                 "checkPointCount": 0,
                 "checkPointRmsM": None,
                 "checkPoints": [],
-                "note": "2023년 국토지리정보원 1:5,000 수치지형도·OSM 도로·7기 건물 벡터 6400x3520 직접 렌더링 (등고선 분리)",
+                "note": "2023년 국토지리정보원 1:5,000 수치지형도와 OSM 도로, 7기 건물로 그린 디지털 지도",
             }
             native_ppm = std["defaultNativePxPerM"]
         else:

@@ -7,12 +7,15 @@
   python3 scripts/page_review.py status          대상마다 검수함·검수 전·그 뒤 바뀜을 보인다(검수 전이 있으면 끝 값 1)
   python3 scripts/page_review.py table           보고에 붙일 표
 
-브라우저를 움직이지 않는다. 대상을 뽑고 기록을 적고 빠진 것을 세기만 한다. 화면은 세션이 브라우저 도구로 직접 열어 누른다.
+브라우저를 움직이지 않는다. 대상을 뽑고 기록을 적고 빠진 것을 센다.
+앞 줄을 적은 뒤 화면 그림을 보지 않은 줄은 적지 못하게 한다. 막지 못하는 것: 그림을 보았지만 다른 화면의 그림인 것, 그림을 보고도 틀리게 적은 것. 화면은 세션이 브라우저 도구로 직접 열어 누른다.
 """
 import argparse
+import glob
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -104,10 +107,53 @@ def todo():
     print(f"대상 {len(t)}, 남은 것 {sum(1 for k in t if not state((k, t[k]), rec).startswith('검수함'))}")
 
 
+def shots_since_last_seen():
+    """이 세션이 앞 줄을 적은 뒤 브라우저 화면 그림을 몇 장 보았는지 세션 기록에서 센다. (그림 수, 이번 명령에서 적는 줄 수)를 돌려주고, 기록을 못 찾으면 None"""
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+    found = glob.glob(os.path.expanduser(f"~/.claude/projects/*/{sid}.jsonl")) if sid else []
+    if not found:
+        return None
+    calls, shots, now, ego = {}, 0, 1, ""  # ego: ego-browser 명령과 그 출력(찍은 그림의 경로가 들어 있다)
+    with open(found[0], encoding="utf-8") as f:
+        for line in f:
+            if '"tool_use"' not in line and '"tool_result"' not in line:
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            body = (o.get("message") or {}).get("content")
+            for b in body if isinstance(body, list) else []:
+                if b.get("type") == "tool_use":
+                    cmd = (b.get("input") or {}).get("command") or ""
+                    n = len(re.findall(r"page_review\.py[\"']?\s+seen\b", cmd)) if b.get("name") == "Bash" else 0
+                    pic = str((b.get("input") or {}).get("file_path") or "")
+                    calls[b["id"]] = (b.get("name") or "", n, pic, "ego-browser" in cmd)
+                    if "ego-browser" in cmd:
+                        ego += cmd
+                    if n:
+                        now = n  # 아직 결과가 없는 마지막 것이 지금 이 명령이다
+                elif b.get("type") == "tool_result":
+                    name, n, pic, is_ego = calls.get(b.get("tool_use_id"), ("", 0, "", False))
+                    if is_ego:
+                        ego += json.dumps(b.get("content"), ensure_ascii=False)
+                    if n and "로 적음" in json.dumps(b.get("content"), ensure_ascii=False):
+                        shots = 0  # 앞 줄을 적었으면 그 뒤에 본 것만 센다
+                    elif name == "Read" and pic.lower().endswith((".png", ".jpg", ".jpeg", ".webp")) and pic in ego:
+                        shots += 1  # ego-browser로 찍은 화면 그림을 읽기 도구로 열어 본 것
+    return shots, now
+
+
 def seen(a):
     t = targets()
     if a.target not in t:
         raise SystemExit(f"{a.target}: 대상에 없는 이름이다(python3 scripts/page_review.py todo)")
+    # 화면 그림을 보지 않고 글자로만 확인한 줄은 받지 않는다(기준 4절 5번, 2026-12-31 사용자 지시)
+    got = shots_since_last_seen()
+    if got is None:
+        raise SystemExit("세션 기록을 찾지 못해 화면 그림을 보았는지 알 수 없다. 브라우저 도구로 화면을 열어 본 그 세션에서 적는다")
+    if got[0] < got[1]:
+        raise SystemExit(f"앞 줄을 적은 뒤 화면 그림을 {got[0]}장 보았는데 {got[1]}줄을 적으려 한다. 그 화면을 다시 열어 화면 그림을 보고, 글자로도 견준 뒤 1줄씩 적는다. 기록 파일의 크기나 시간을 까닭으로 화면 그림을 줄이지 않는다(기준 4절 5번)")
     # 그림은 걸린 것(고칠것)에만 붙인다. 맞는 줄마다 찍어 저장하지 않는다(기준 5절)
     img = None
     if a.image:

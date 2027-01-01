@@ -174,7 +174,7 @@ def same_groups(items):
     with open(os.path.join(names.ROOT, "contents/building_links.json"), encoding="utf-8") as f:
         more = json.load(f)["photos"]
     photos = {p["id"]: list(dict.fromkeys([l["id"] for l in p.get("landmarks") or [] if l.get("id")] + more.get(p["id"], []))) for p in load("photo_presets.json")}
-    gone = [k for k in more if k not in photos] + [b for v in photos.values() for b in v if b not in bld] + [k for k, v in photos.items() if not v]
+    gone = [k for k in more if k not in photos] + [b for v in photos.values() for b in v if b not in bld] + [k for k, v in photos.items() if not v and k not in more]  # 어느 건물인지 모르는 사진은 building_links.json 에 빈 목록으로 적는다
     if gone:
         raise SystemExit("옛 사진과 건물의 연결에 없는 사진·건물이나 건물이 없는 사진: " + " ".join(gone))
     return {"photoBuildings": photos, "days": [[d, v] for d, v in sorted(days.items()) if len(v) > 1], "sameBuildings": [g["ids"] for g in same], "zoneBuildings": zones}
@@ -187,9 +187,13 @@ def main():
     ids = {r["번호"] for r in entries}
     with open(os.path.join(names.ROOT, "viewer/data/contents.json"), encoding="utf-8") as f:
         want = [c["id"] for c in json.load(f)["items"]]
+    with open(os.path.join(names.ROOT, "contents/removed_items.json"), encoding="utf-8") as f:
+        removed = {x["id"] for x in json.load(f)["items"]}  # 뷰어에서 지운 자료는 분류표에 남아 있어도 읽지 않는다
     contents, themes, cut = {}, {}, {}
     with open(CLASSES, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
+            if r["콘텐츠 번호"] in removed:
+                continue
             cid, fs = r["콘텐츠 번호"], [r["대표 분야"], *names.split(r["함께 넣는 분야"])]
             refs = [x.split(" ", 1)[0] for x in names.split(r["사건"])]
             listed = [x.split(" ", 1)[0] for x in names.split(r["나오는 인물"])]  # 글에 이름이 있다는 표시일 뿐이어서 잇는 데 쓰지 않는다. 번호만 검사한다

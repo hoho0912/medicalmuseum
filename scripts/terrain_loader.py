@@ -211,17 +211,21 @@ def load_terrain_periods(periods_path=None, dem=None):
     }
 
 
-def compose_heights_for_year(bundle, year, return_winners=False):
+def compose_heights_for_year(bundle, year, return_winners=False, raw_year=None):
     """단일 합성 규칙: 바탕(행 0) 위에 연도 조건을 만족하는 행을 순서대로 덮어쓴다."""
     h = list(bundle["base_heights"])
     base_idx = bundle.get("base_row_index", 0)
     winners = [base_idx] * len(h) if return_winners else None
     y = normalize_terrain_year(year=year, era_default_year=bundle.get("era_default_year"))
+    if raw_year is None and not isinstance(year, dict):
+        raw_year = parse_year(year)
     matched_rows = []
     if y is not None:
         for pr in bundle["patch_rows"]:
             yf, yt = pr["year_from"], pr["year_to"]
-            if (yf is None or y >= yf) and (yt is None or y <= yt):
+            # 1907년까지만 해당하는 행(0기의 건극당 마당)은 1908년으로 앞당기기 전의 연도로 고른다
+            t = (raw_year if raw_year is not None else y) if (yt is not None and yt < 1908) else y
+            if (yf is None or t >= yf) and (yt is None or t <= yt):
                 matched_rows.append(pr["row_index"])
                 if pr["heights"] is not None:
                     h = list(pr["heights"])
@@ -261,7 +265,10 @@ def load_dem(era=None, year=None, shot_from=None, shot_to=None, year_published=N
         try:
             bundle = load_terrain_periods(pp, dem=dem)
             if bundle is not None:
-                dem["heights"] = compose_heights_for_year(bundle, resolved_year)
+                raw = parse_year(year) if not isinstance(year, dict) else None
+                if raw is None and era is not None and int(era) < 1000 and shot_from is None and shot_to is None:
+                    raw = era_default_year.get(int(era))
+                dem["heights"] = compose_heights_for_year(bundle, resolved_year, raw_year=raw)
                 dem["resolved_year"] = resolved_year
                 return dem
         except Exception:

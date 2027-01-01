@@ -18,8 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_geodata as bg  # noqa: E402
 
-SRC_NOTE = "1906 마등산실형도(장서각 RD04549 · 광무 10년 7월 · 1:1,200) 원도 픽셀 1:1 추출"
-YH_SRC_NOTE = "1906 마등산실형도(永禧殿 표기) + 1916 총독부의원 배치도 외담장 1:1 실측"
+SRC_NOTE = "1906 마등산실형도(장서각 RD04549 · 광무 10년 7월 · 1:1,200)"
+YH_SRC_NOTE = "1906 마등산실형도(永禧殿 표기) + 1916 총독부의원 배치도의 외담장"
 
 # 10종 기주(記註) 원도 항목(우→좌, 상→하 배열 순) + 원도 북측 기재 구역 영희전(永禧殿)
 LEGEND_CATEGORIES = [
@@ -408,7 +408,7 @@ def build_madeungsan_data():
             "id": "z06_yeonghuijeon_compound",
             "category": "yeonghuijeon",
             "name": "영희전(永禧殿 · 옛 경모궁 터) 외담장 일곽",
-            "label": "영희전(永禧殿, 어진 봉안 전각 일곽)",
+            "label": "영희전(永禧殿)",
             "labelPos": [-52.0, -230.0],
             "pts": [
                 [-98.0, -308.0], [-58.0, -313.0], [-25.0, -318.0], [25.0, -315.0],
@@ -424,32 +424,32 @@ def build_madeungsan_data():
     ]
 
     uv_polygons = [
-        {"id": "z06_gov_wild_hamchun", "category": "gov_wild", "name": "관유원야 · 송림 (함춘원)", "label": "관유원야(官有原野, 국유 들판·임야)", "labelPos": [1120, 1210]},
+        {"id": "z06_gov_wild_hamchun", "category": "gov_wild", "name": "관유원야 · 송림 (함춘원)", "label": "관유원야(官有原野)", "labelPos": [1120, 1210]},
         # 함춘원 안 굽은 길이 북쪽 경계와 동쪽 길에 닿아 땅이 둘로 나뉜다
         {"id": "z06_gov_wild_hamchun_n", "category": "gov_wild", "name": "관유원야 · 송림 (함춘원)", "label": ""},
-        {"id": "z06_gov_wild_madeung", "category": "gov_wild", "name": "관유원야 · 초지 (마등산)", "label": "관유원야(官有原野, 국유 들판·임야)", "labelPos": [1545, 1485]},
+        {"id": "z06_gov_wild_madeung", "category": "gov_wild", "name": "관유원야 · 초지 (마등산)", "label": "관유원야(官有原野)", "labelPos": [1545, 1485]},
         {"id": "z06_gov_wild_s_strip", "category": "gov_wild", "name": "관유원야 · 초지 (남측 길 동변 방추형 녹지)", "label": ""},
         {"id": "z06_gov_wild_sw_wedge", "category": "gov_wild", "name": "관유원야 · 초지 (남서 녹지)", "label": ""},
-        {"id": "z06_gov_wild_ne_west", "category": "gov_wild", "name": "관유원야 · 초지 (동북 사면 서측)", "label": "관유원야(官有原野, 국유 들판·임야)", "labelPos": [2005, 1295]},
-        {"id": "z06_gov_wild_ne_ridge", "category": "gov_wild", "name": "관유원야 · 송림 (동북 능선)", "label": "송림(松林, 소나무 숲)", "labelPos": [2280, 1340]},
-        {"id": "z06_gov_lot_chaekeung_main", "category": "gov_lot", "name": "관유택지 (책응소 서측 주건물)", "label": "관유택지(官有宅地, 국유 건물터)", "labelPos": [885, 1695]},
+        {"id": "z06_gov_wild_ne_west", "category": "gov_wild", "name": "관유원야 · 초지 (동북 사면 서측)", "label": "관유원야(官有原野)", "labelPos": [2005, 1295]},
+        {"id": "z06_gov_wild_ne_ridge", "category": "gov_wild", "name": "관유원야 · 송림 (동북 능선)", "label": "송림(松林)", "labelPos": [2280, 1340]},
+        {"id": "z06_gov_lot_chaekeung_main", "category": "gov_lot", "name": "관유택지 (책응소 서측 주건물)", "label": "관유택지(官有宅地)", "labelPos": [885, 1695]},
         {"id": "z06_gov_lot_chaekeung_nw", "category": "gov_lot", "name": "관유택지 (책응소 북서 ㄱ자 전각)", "label": ""},
         {"id": "z06_gov_lot_chaekeung_se", "category": "gov_lot", "name": "관유택지 (책응소 동남 ㄴ자 전각)", "label": ""},
         {"id": "z06_gov_lot_chaekeung_ne", "category": "gov_lot", "name": "관유택지 (책응소 북동 부속건물)", "label": ""},
         {"id": "z06_gov_lot_shrine", "category": "gov_lot", "name": "관유택지 (동측 방형단 건물)", "label": ""},
-        {"id": "z06_priv_field_ne", "category": "priv_field", "name": "민유경지 (영희전 남측 대경지)", "label": "민유경지(民有耕地, 사유 농지·밭)", "labelPos": [1685, 1085]},
-        {"id": "z06_priv_field_se", "category": "priv_field", "name": "민유경지 (마등산 동남측)", "label": "민유경지(民有耕地, 사유 농지·밭)", "labelPos": [1825, 1605]},
-        {"id": "z06_priv_field_sc", "category": "priv_field", "name": "민유경지 (마등산 남측)", "label": "민유경지(民有耕地, 사유 농지·밭)", "labelPos": [1385, 1765]},
-        {"id": "z06_priv_field_sw", "category": "priv_field", "name": "민유경지 (책응소 남동측)", "label": "민유경지(民有耕地, 사유 농지·밭)", "labelPos": [1115, 1845]},
+        {"id": "z06_priv_field_ne", "category": "priv_field", "name": "민유경지 (영희전 남측 대경지)", "label": "민유경지(民有耕地)", "labelPos": [1685, 1085]},
+        {"id": "z06_priv_field_se", "category": "priv_field", "name": "민유경지 (마등산 동남측)", "label": "민유경지(民有耕地)", "labelPos": [1825, 1605]},
+        {"id": "z06_priv_field_sc", "category": "priv_field", "name": "민유경지 (마등산 남측)", "label": "민유경지(民有耕地)", "labelPos": [1385, 1765]},
+        {"id": "z06_priv_field_sw", "category": "priv_field", "name": "민유경지 (책응소 남동측)", "label": "민유경지(民有耕地)", "labelPos": [1115, 1845]},
         {"id": "z06_priv_field_w1", "category": "priv_field", "name": "민유경지 (통내대로 북서변 상단)", "label": ""},
         {"id": "z06_priv_field_w1b", "category": "priv_field", "name": "민유경지 (통내대로 서변 좁은 필지)", "label": ""},
         {"id": "z06_priv_field_w2", "category": "priv_field", "name": "민유경지 (책응소 북동 ㄴ자 경지)", "label": ""},
         {"id": "z06_priv_field_w3", "category": "priv_field", "name": "민유경지 (중서 민유택지 안마당 경지)", "label": ""},
-        {"id": "z06_priv_lot_nw", "category": "priv_lot", "name": "민유택지 (통내대로 북서단)", "label": "민유택지(民有宅地, 사유 집터)", "labelPos": [838, 1000]},
+        {"id": "z06_priv_lot_nw", "category": "priv_lot", "name": "민유택지 (통내대로 북서단)", "label": "민유택지(民有宅地)", "labelPos": [838, 1000]},
         {"id": "z06_priv_lot_w_front", "category": "priv_lot", "name": "민유택지 (책응소 북측 서변 집터)", "label": ""},
-        {"id": "z06_priv_lot_w_mid", "category": "priv_lot", "name": "민유택지 (책응소 북측 계단형 대지)", "label": "민유택지(民有宅地, 사유 집터)", "labelPos": [982, 1395]},
-        {"id": "z06_priv_lot_sw", "category": "priv_lot", "name": "민유택지 (책응소 남측)", "label": "민유택지(民有宅地, 사유 집터)", "labelPos": [832, 1855]},
-        {"id": "z06_priv_lot_ne1", "category": "priv_lot", "name": "민유택지 (동북 민가 1)", "label": "민유택지(民有宅地, 사유 집터)", "labelPos": [2275, 1082]},
+        {"id": "z06_priv_lot_w_mid", "category": "priv_lot", "name": "민유택지 (책응소 북측 계단형 대지)", "label": "민유택지(民有宅地)", "labelPos": [982, 1395]},
+        {"id": "z06_priv_lot_sw", "category": "priv_lot", "name": "민유택지 (책응소 남측)", "label": "민유택지(民有宅地)", "labelPos": [832, 1855]},
+        {"id": "z06_priv_lot_ne1", "category": "priv_lot", "name": "민유택지 (동북 민가 1)", "label": "민유택지(民有宅地)", "labelPos": [2275, 1082]},
         {"id": "z06_priv_lot_ne2", "category": "priv_lot", "name": "민유택지 (동북 민가 2)", "label": ""},
         {"id": "z06_priv_lot_ne3", "category": "priv_lot", "name": "민유택지 (동북 민가 3)", "label": ""},
         {"id": "z06_priv_lot_ne4", "category": "priv_lot", "name": "민유택지 (동북 민가 4)", "label": ""},
@@ -459,8 +459,8 @@ def build_madeungsan_data():
         {"id": "z06_priv_lot_s1", "category": "priv_lot", "name": "민유택지 (남서단 민가)", "label": ""},
         {"id": "z06_priv_lot_s2", "category": "priv_lot", "name": "민유택지 (남동 하단 민가)", "label": ""},
         {"id": "z06_priv_lot_s3", "category": "priv_lot", "name": "민유택지 (남동 상단 ㄴ자 민가)", "label": ""},
-        {"id": "z06_slope_ne_north", "category": "slope", "name": "경사지 (동북 능선 북·동·남 사면)", "label": "경사지(傾斜地, 비탈면)", "labelPos": [2540, 1256]},
-        {"id": "z06_slope_madeung_south", "category": "slope", "name": "경사지 (마등산 남단 급경사)", "label": "경사지(傾斜地, 비탈면)", "labelPos": [1665, 1795]},
+        {"id": "z06_slope_ne_north", "category": "slope", "name": "경사지 (동북 능선 북·동·남 사면)", "label": "경사지(傾斜地)", "labelPos": [2540, 1256]},
+        {"id": "z06_slope_madeung_south", "category": "slope", "name": "경사지 (마등산 남단 급경사)", "label": "경사지(傾斜地)", "labelPos": [1665, 1795]},
     ]
 
     for up in uv_polygons:
@@ -555,9 +555,9 @@ def build_madeungsan_data():
         "boundary": boundary_ring,
         "polygons": polygons,
         "streams": streams_06,
-        "streamLabel": {"text": "천수(川水, 개울·하천)", "pos": uv2w([773, 1620])},
-        "grassLabel": {"text": "초지(草地, 풀밭)", "pos": uv2w([1145, 1605])},
-        "boundaryLabel": {"text": "관·민지 전부(官·民地全部, 측량 전체 경계)", "pos": uv2w([2110, 1525])},
+        "streamLabel": {"text": "천수(川水)", "pos": uv2w([773, 1620])},
+        "grassLabel": {"text": "초지(草地)", "pos": uv2w([1145, 1605])},
+        "boundaryLabel": {"text": "관·민지 전부(官·民地全部)", "pos": uv2w([2110, 1525])},
         "govLotPlanLines": [],
         "symbols": symbols,
     }

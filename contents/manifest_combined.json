@@ -10,21 +10,21 @@
   "updatedAt": "2026-12-28",
   "verificationStatus": "1~12차 532건 전수 교차검증 완료, 13차 459건 가운데 375건은 원문을 열어 확인, 84건은 공개된 문장 일부만 확인, 14차 519건 가운데 435건은 원문을 열어 확인, 84건은 목록이나 일부만 확인 (1~9차 252건 원문 직접 대조 + 10차 보저 23건 카본 3기 재검증 + 11~12차 257건 독립감사 및 3회 연속 ALL PASS)",
   "summary": {
-    "totalItems": 1512,
+    "totalItems": 1487,
     "byOriginRegion": {
-      "KR": 623,
-      "JP": 730,
-      "EN": 158
+      "KR": 612,
+      "JP": 717,
+      "EN": 157
     },
     "byCategory": {
-      "real_figure": 317,
-      "historical_story": 521,
-      "newspaper_article": 396,
-      "literature_essay": 59,
-      "media_visual_audio": 219
+      "real_figure": 311,
+      "historical_story": 513,
+      "newspaper_article": 389,
+      "literature_essay": 58,
+      "media_visual_audio": 216
     },
     "byRealityType": {
-      "real": 1447,
+      "real": 1422,
       "nonfiction_essay": 57,
       "fiction": 8
     },
@@ -41,31 +41,31 @@
       "10차": 23,
       "11차": 139,
       "12차": 118,
-      "13차": 459,
-      "14차": 519,
+      "13차": 448,
+      "14차": 505,
       "15차": 2
     },
     "byViewerEra": {
-      "0": 105,
-      "1": 449,
-      "2": 599,
-      "3": 551,
+      "0": 103,
+      "1": 448,
+      "2": 592,
+      "3": 534,
       "4": 168,
       "5": 30,
-      "6": 41,
-      "7": 47
+      "6": 39,
+      "7": 45
     },
-    "uniqueSourceUrls": 1510,
-    "uniqueTargetBuildings": 67,
+    "uniqueSourceUrls": 1487,
+    "uniqueTargetBuildings": 71,
     "bySourceCheck": {
       "있음(글자 조각 대조)": 131,
-      "있음(직접 읽음)": 1028,
+      "있음(직접 읽음)": 1007,
       "열지 못함(원문 비공개·관내 열람)": 6,
       "있음(일부 확인 못 함)": 93,
       "고침(원문과 달랐음)": 2,
       "열지 못함(PDF 받기 끊김)": 2,
       "있음(추정 표시)": 2,
-      "있음(목록·초록 확인)": 91,
+      "있음(목록·초록 확인)": 87,
       "있음(원본 스캔 1:1 크롭 판독)": 104,
       "있음(API 메타·초록 확인)": 51
     },
@@ -157,6 +157,7 @@
       "title": "고종 (高宗) — 칙령 제9호 대한의원 관제 반포",
       "date_or_period": "1907년 3월 착공 ~ 1908년 5월 준공 (칙령 제9호 대한의원 설립)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관 (함춘원 마두산 언덕)",
@@ -195,7 +196,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "fig_emperor_sunjong",
@@ -251,6 +253,7 @@
       "title": "야바시 켄키치 (矢橋賢吉) — 탁지부 건축소 촉탁·대한의원 본관 설계 관여",
       "date_or_period": "1906년~1908년 (대한의원 부지 정지 및 본관·병실 건축공사)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관 및 초기 병동군",
@@ -321,7 +324,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "fig_sato_susumu",
@@ -330,6 +334,7 @@
       "title": "사토 스스무 (佐藤進) — 대한의원 창설준비위원장·초대 원장",
       "date_or_period": "1906년 6월~1909년 초 (창설위원장·고문·초대 원장)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관 및 초기 캠퍼스 전역",
@@ -400,7 +405,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "\"1906년 6월에는 … 실무 총책에 임명했다. 사토는 7월에 부임\" · \"1908년부터 1909년초까지는 명실상부한 원장\""
+      "source_check_note": "\"1906년 6월에는 … 실무 총책에 임명했다. 사토는 7월에 부임\" · \"1908년부터 1909년초까지는 명실상부한 원장\"",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "fig_ji_seokyeong",
@@ -409,9 +415,8 @@
       "title": "지석영 (池錫永) — 관립의학교 교장·대한의원 의육부 학감",
       "date_or_period": "1899년~1910년 (관립의학교 교장 및 1907~1910 대한의원 의육부 학감)",
       "era_ids": [
-        1,
-        4,
-        5
+        0,
+        1
       ],
       "spatial_anchor": "대한의원 본관 2층 의육부 강의실 및 본관 앞 동상 터",
       "target_building_ids": [
@@ -449,7 +454,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "fig_sim_hoseop",
@@ -459,7 +465,7 @@
       "date_or_period": "1913년~1918년 (총독부의원·경성의전) / 1945년~1947년 (경성의전 교장·서울의대 초대 학장)",
       "era_ids": [
         2,
-        3
+        4
       ],
       "spatial_anchor": "조선총독부의원 · 경성의학전문학교 교사 · 국립서울의대 본관",
       "target_building_ids": [
@@ -528,7 +534,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "\"1913년 3월 조선총독부 부속의학교 제3회 졸업생으로\" · \"1946년 국립서울대학교 의과대학 초대학장에 취임\""
+      "source_check_note": "\"1913년 3월 조선총독부 부속의학교 제3회 졸업생으로\" · \"1946년 국립서울대학교 의과대학 초대학장에 취임\"",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "fig_paik_inje",
@@ -1058,7 +1065,7 @@
       "date_or_period": "조선 성종대(1470~1494) ~ 1900년 (1973년 사적 지정)",
       "era_ids": [
         0,
-        1
+        5
       ],
       "spatial_anchor": "서울 경모궁지(구 함춘원지)·함춘문·영희전 터",
       "target_building_ids": [
@@ -1129,7 +1136,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_daehan_opening_edict",
@@ -1234,10 +1242,7 @@
       "date_or_period": "1908년 설치 / 2014년 2월~5월 복원 및 5월 8일 공개",
       "era_ids": [
         1,
-        2,
-        3,
-        4,
-        5
+        7
       ],
       "spatial_anchor": "대한의원 본관 시계탑 (3층 시계탑 전시실)",
       "target_building_ids": [
@@ -1275,7 +1280,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0, 1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0, 1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_ggc_hospital_expansion",
@@ -1284,7 +1290,8 @@
       "title": "1910년 조선총독부의원 개편과 날개채·간호부기숙사·정신병실 확장",
       "date_or_period": "1910년 9월~1926년 말 (국가기록원 건축도면 1907.03~1928.05 기준)",
       "era_ids": [
-        2
+        2,
+        3
       ],
       "spatial_anchor": "대한의원 본관 동·서쪽 날개채, 간호부기숙사, 제생원 정신병실(동 제8호 병실)",
       "target_building_ids": [
@@ -1398,7 +1405,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_march1_yeongeon_medical",
@@ -1787,9 +1795,8 @@
       "title": "1950년 6월 28일 한국전쟁 서울대학교병원 집단 학살사건 진실규명 의결 (한겨레 보도)",
       "date_or_period": "1950년 6월 28일~29일 (2025년 4월 8일 진실화해위 제104차 전체위원회 의결)",
       "era_ids": [
-        3,
         4,
-        5
+        7
       ],
       "spatial_anchor": "연건동 서울대학교 의과대학 제1부속병원 경내 및 구 영안실 부근 현충탑(이름 모를 자유전사비)",
       "target_building_ids": [
@@ -1858,7 +1865,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_wartime_refuge_minnesota_project",
@@ -2106,8 +2114,7 @@
       "date_or_period": "1908년 준공 (사적 제248호 서울 대한의원)",
       "era_ids": [
         1,
-        4,
-        5
+        7
       ],
       "spatial_anchor": "대한의원 제1병동 터 (대한의원 본관 북서측 보존 유구)",
       "target_building_ids": [
@@ -2176,7 +2183,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_hamchunmun_place_memory_nursing",
@@ -2186,10 +2194,8 @@
       "date_or_period": "1973년 8월 14일 사적 지정 / 2011년 7월 28일 명칭 변경 / 2017·2020년 사적정기조사",
       "era_ids": [
         0,
-        1,
-        2,
-        4,
-        5
+        5,
+        7
       ],
       "spatial_anchor": "함춘문(서울 경모궁지)·대한의원 앞 지석영 동상·서울대학교 간호학박물관",
       "target_building_ids": [
@@ -2275,7 +2281,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "news_hwangseong_190703_edict",
@@ -2284,6 +2291,7 @@
       "title": "勅令 (칙령 제9호 大韓醫院官制)",
       "date_or_period": "1907-03-29",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "한성 대한의원 본원 (의정부 직속)",
@@ -2322,7 +2330,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "news_hwangseong_190711_madusan",
@@ -2331,6 +2340,7 @@
       "title": "本院이 本月九, 十 兩日에 統內馬登山新築大韓醫院으로 移接홈",
       "date_or_period": "1907-11-08",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "동서 통내 마두산(옛 함춘원 구릉) 신축 대한의원",
@@ -2401,7 +2411,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "news_hwangseong_190810_opening",
@@ -2733,7 +2744,6 @@
       "title": "東八號室狂人 又一名脫走!",
       "date_or_period": "1927-06-03",
       "era_ids": [
-        2,
         3
       ],
       "spatial_anchor": "조선총독부의원 동 제8호실 (정신병실 · 1927년 신축 정신병동 전환기)",
@@ -2782,7 +2792,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "\"감시인의 눈을피하야 어대로인지 뛰어나갓다는바\"·\"龍山방면에배회하는것을\" (한글변환 표기 용산)"
+      "source_check_note": "\"감시인의 눈을피하야 어대로인지 뛰어나갓다는바\"·\"龍山방면에배회하는것을\" (한글변환 표기 용산)",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "news_donga_192806_transfer",
@@ -3103,8 +3114,7 @@
       "title": "医學박물관 내달 개관 서울大병원 국내 처음",
       "date_or_period": "1992-02-28",
       "era_ids": [
-        4,
-        5
+        6
       ],
       "spatial_anchor": "서울대학교병원 의학박물관 (구 대한의원 본관 시계탑 건물)",
       "target_building_ids": [
@@ -3142,7 +3152,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "\"6백56점의 소장품중\"·\"의료기기 1백96점,도서 2백권\""
+      "source_check_note": "\"6백56점의 소장품중\"·\"의료기기 1백96점,도서 2백권\"",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "news_joongang_201405_clockrestore",
@@ -3199,9 +3210,8 @@
       "title": "北 서울대병원 ‘집단 학살’ 진실화해위 20년 만에 인정",
       "date_or_period": "2025-04-08",
       "era_ids": [
-        3,
         4,
-        5
+        7
       ],
       "spatial_anchor": "서울대학교병원 구 본관·병동 일대 및 후문 야산 (현 이름 모를 자유전사비 일곽)",
       "target_building_ids": [
@@ -3270,7 +3280,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "\"'최소 330명' 규정\" · \"2025.04.08\" · \"KWC\" · \"'이름 모를 자유전사(自由戰士)비'\""
+      "source_check_note": "\"'최소 330명' 규정\" · \"2025.04.08\" · \"KWC\" · \"'이름 모를 자유전사(自由戰士)비'\"",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "lit_gyeongmogung_jeryeak",
@@ -4120,8 +4131,7 @@
       "title": "서울대학교 의과대학 동창회 함춘문예회 《함춘문집 2》",
       "date_or_period": "2023년 11월 간행(도서출판 지누, 창립 10주년 기념)",
       "era_ids": [
-        4,
-        5
+        7
       ],
       "spatial_anchor": "연건동 시계탑(대한의원 본관) 및 비원(창덕궁·창경궁) 돌담길 일대",
       "target_building_ids": [
@@ -4193,7 +4203,8 @@
       "origin_region": "KR",
       "original_language": "ko",
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "lit_park_kim_sigyetap_book",
@@ -4734,6 +4745,7 @@
       "title": "國枝博 (구니에다 히로시, 1879~1943) — 탁지부 건축소 건축계장·대한의원 창립위원 및 실시설계 실무",
       "date_or_period": "1906년~1908년 (대한의원 창립위원·본관 및 부속건물 건축 실무; 생몰 1879년 6월 20일~1943년 8월 6일)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관 (현 서울대병원 의학박물관) · 약국 · 동서 창건 병실",
@@ -4818,7 +4830,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_fig_kubo_takeshi",
@@ -4829,6 +4842,7 @@
       "title": "久保武 (구보 다케시, 1879~1922) — 조선총독부의원·경성의학전문학교 해부학 교수 (1921년 두개골 사건 당사자)",
       "date_or_period": "1907년~1922년 8월 (대한의원·총독부의원·경성의전 해부학 교수 재임; 생몰 1879년~1922년)",
       "era_ids": [
+        0,
         1,
         2
       ],
@@ -4892,7 +4906,8 @@
         }
       ],
       "source_check": "있음(일부 확인 못 함)",
-      "source_check_note": "부가 문장의 고베대 1916년 기사 못 찾음 / \"此際勲六等ニ叙シ瑞宝章ヲ授ケラレ度此段允裁ヲ仰ク 大正十一年八月二十四日\" — 부가: 고베대 1916.7.9 「朝鮮人の人種的特徴」 교차 확인 문장"
+      "source_check_note": "부가 문장의 고베대 1916년 기사 못 찾음 / \"此際勲六等ニ叙シ瑞宝章ヲ授ケラレ度此段允裁ヲ仰ク 大正十一年八月二十四日\" — 부가: 고베대 1916.7.9 「朝鮮人の人種的特徴」 교차 확인 문장",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_fig_iwai_seishiro",
@@ -5210,6 +5225,7 @@
       "title": "順天堂と大韓医院 — 준텐도 제3대 당주 사토 스스무의 대한의원 건설위원장·초대 원장 파견과 개원(1907~1908)",
       "date_or_period": "1907~1908 (明治40~41年)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관 (大韓医院本館, 현 서울대병원 의학박물관)",
@@ -5246,7 +5262,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_story_army_surgeons_colonial_medicine",
@@ -5257,6 +5274,7 @@
       "title": "일본 현역 육군 군의(現役軍医) 체제와 대한의원·조선총독부의원·자혜의원 계보 (사쿠마 하루미, 1984)",
       "date_or_period": "1906년~1917년 (논문 발표: 1984년 4월)",
       "era_ids": [
+        0,
         1,
         2
       ],
@@ -5326,7 +5344,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_story_ggc_hospital_20yr_history",
@@ -5337,6 +5356,7 @@
       "title": "《朝鮮総督府医院二十年史》(1928) 및 《朝鮮総督府医院年報》(1911~) — 일본 국립국회도서관 소장 연건동 병원 20년 공식 기관사",
       "date_or_period": "1911~1928 (明治44年~昭和3年)",
       "era_ids": [
+        0,
         1,
         2,
         3
@@ -5423,7 +5443,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "\"朝鮮総督府医院二十年史 … 出版年 1928 … 82p 図 肖像 ; 24cm\" · \"EG231-68\" · \"info:ndljp/pid/1915354\""
+      "source_check_note": "\"朝鮮総督府医院二十年史 … 出版年 1928 … 82p 図 肖像 ; 24cm\" · \"EG231-68\" · \"info:ndljp/pid/1915354\"",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_story_kubo_skull_strike_1921",
@@ -6131,7 +6152,6 @@
       "title": "朝鮮の教育 (上・下) : 寺内総督報告の一節 (대만일일신보: 데라우치 총독 보고 중 대한의원 부속 의학교의 총독부의원 부속 의학강습소 개편 기록)",
       "date_or_period": "1914-06-30/1914-07-01",
       "era_ids": [
-        1,
         2
       ],
       "spatial_anchor": "대한의원 부속 의학교 및 조선총독부의원 부속 의학강습소 (大韓医院附属医学校 → 総督府医院附属医学講習所)",
@@ -6184,7 +6204,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_news_asahi_191905_keijo_med_school_march1",
@@ -7390,10 +7411,7 @@
       "title": "植民地建築紀行 : 満洲・朝鮮・台湾を歩く (식민지 건축기행 : 만주·조선·대만을 걷다 — 西澤泰彦 건축답사기)",
       "date_or_period": "2011 간행 (2021 POD판)",
       "era_ids": [
-        1,
-        2,
-        3,
-        5
+        7
       ],
       "spatial_anchor": "구 대한의원 본관 (旧大韓医院本館・現ソウル大学病院医学博物館)",
       "target_building_ids": [
@@ -7429,7 +7447,8 @@
         }
       ],
       "source_check": "열지 못함(원문 비공개·관내 열람)",
-      "source_check_note": "재검증 작업자·반영 작업자 모두 원문을 열지 못함, 목록에 「원문 미확인」 표시"
+      "source_check_note": "재검증 작업자·반영 작업자 모두 원문을 열지 못함, 목록에 「원문 미확인」 표시",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_lit_takahama_chosen_daehan",
@@ -8734,8 +8753,7 @@
       "title": "朝鮮總督府醫院平面圖 (조선총독부의원 평면도 — 『朝鮮總督府醫院第十回年報』 수록, 1924)",
       "date_or_period": "1924년 12월 28일 발행 (大正 13년 12월 28일 발행 · 大正 12년 연보 부록)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "spatial_anchor": "조선총독부의원 연건동 전역(본관 1·2층 각 실, 동·서측 병실, 신축 외래진찰소, 회춘원 내·외원, 영희전, 정신병실, 간호부기숙사, 창경원 앞 전차·인력거 구역)",
       "target_building_ids": [
@@ -8909,7 +8927,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "범례 '一、院長室 二、庶務課 十五、臨床講義室 十六、大手術室 十八、エツキス光線室' · 'カ 回春園內園 · タ 精神病室 · ラ 人力車置場 · ム 門衛所 · ウ 電車待合所 · ヤ 永禧殿 · コ 外來診察所 · エ 新機關室' · 판권기 '大正十三年十二月二十八日發行 … 京城府旭町二丁目十番地 … 京城印刷所'"
+      "source_check_note": "범례 '一、院長室 二、庶務課 十五、臨床講義室 十六、大手術室 十八、エツキス光線室' · 'カ 回春園內園 · タ 精神病室 · ラ 人力車置場 · ム 門衛所 · ウ 電車待合所 · ヤ 永禧殿 · コ 外來診察所 · エ 新機關室' · 판권기 '大正十三年十二月二十八日發行 … 京城府旭町二丁目十番地 … 京城印刷所'",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_media_illus_sato_gozo_keijo_medical_ads_1929",
@@ -9570,8 +9589,7 @@
       "title": "志賀潔博士の肉声記録 — 世界的細菌学者「志賀潔」博士の肉声が現代によみがえる (시가 기요시 박사 육성 기록, 1952년경 NHK 센다이 라디오 수록 인터뷰)",
       "date_or_period": "1952년경 수록 (NHK 센다이 라디오용 인터뷰 추정 · 2026-08-30/09-05 야마모토초 공식 공개)",
       "era_ids": [
-        2,
-        3
+        4
       ],
       "spatial_anchor": "조선총독부의원 본관 · 경성의학전문학교 교사 · 경성제국대학 의학부 본관",
       "target_building_ids": [
@@ -9648,7 +9666,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[0.5]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[0.5]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_media_video_shiga_kiyoshi_80th",
@@ -9660,8 +9679,7 @@
       "title": "満八十歳を迎えた志賀潔氏 — 戦後ニュース映像 No.CFNH(G)-0276_6 (만 80세를 맞은 시가 기요시 박사 — 1951년 주니치영화사 뉴스영화)",
       "date_or_period": "1951-04-06 촬영 · 1951-04-17 공개 (쇼와 26년)",
       "era_ids": [
-        2,
-        3
+        4
       ],
       "spatial_anchor": "조선총독부의원 본관 · 경성제국대학 의학부 본관 및 법문학부 일곽",
       "target_building_ids": [
@@ -9737,7 +9755,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_media_artifact_utokyo_daehan_ume_report",
@@ -9939,6 +9958,7 @@
       "title": "佐藤進 肖像 — 国立国会図書館電子展示会「近代日本人の肖像」(사토 스스무 초상 — 대한의원 창설준비위원장·초대 원장)",
       "date_or_period": "1954년 간행 수록 도판 (원 촬영: 메이지~다이쇼기, 생몰 1845~1921)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관 및 1908년 초기 캠퍼스 전역",
@@ -10017,7 +10037,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "'佐藤 さとう 進 すすむ' · '1845年12月23日〜1921年7月25日' · '職業・身分 医師・薬剤師等'"
+      "source_check_note": "'佐藤 さとう 進 すすむ' · '1845年12月23日〜1921年7月25日' · '職業・身分 医師・薬剤師等'",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_media_artifact_ndl_portrait_shiga_kiyoshi",
@@ -11105,6 +11126,7 @@
       "title": "『男爵佐藤進先生畧伝』 口絵「男爵佐藤進先生胸像」 및 「九、大韓醫院を建設す」 (사토 스스무 흉상 도판 및 대한의원 건설 전기, 1935)",
       "date_or_period": "1935-11-25 발행 (昭和 10년 11월 21일 인쇄 · 昭和 10년 11월 25일 발행 판권기 확인)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관·약국·창건 병동(사토 스스무가 1906~1908년 창설위원장·초대 원장으로 건립 주관) 및 1935년 고향 오타마치 건립 기념 흉상",
@@ -11204,7 +11226,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "비문 '從六位古茂田敬太郞撰' · '堅貞所以悠久也' · 전기 '醫事衛生に關して施設をせねばならぬ必要を痛感さ' · '銳意之に從つて翌々年盛大な開院式を擧げる事が出來た' · '後任には大阪なる菊地軍醫總監を推擧し' · 판권기 '茨城縣久慈郡太田町'"
+      "source_check_note": "비문 '從六位古茂田敬太郞撰' · '堅貞所以悠久也' · 전기 '醫事衛生に關して施設をせねばならぬ必要を痛感さ' · '銳意之に從つて翌々年盛大な開院式を擧げる事が出來た' · '後任には大阪なる菊地軍醫總監を推擧し' · 판권기 '茨城縣久慈郡太田町'",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_lit_yanagi_shinto_bi_sister",
@@ -11491,7 +11514,6 @@
       "title": "おかげばなし — 「御神米の霊異」 (은덕 이야기 — 「어신미의 영험」, 「조선 의사의 신」이라 불린 경성 대한병원장조차 포기한 폐결핵 딸의 미시사)",
       "date_or_period": "1916-09 서문 탈고 · 1916-10-20 발행 (大正 5년 10월 20일, 宗徳書院 판권기 77코마 확인; 작중 사건 1914~1915 전후 회고)",
       "era_ids": [
-        1,
         2
       ],
       "spatial_anchor": "대한의원 (경성 대한병원) 원장 진료권",
@@ -11555,7 +11577,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "'一粒種なるおひで(二十)が肺病に罹つた'(OCR은 '一〓'로 읽었으나 그림은 '二十')"
+      "source_check_note": "'一粒種なるおひで(二十)が肺病に罹つた'(OCR은 '一〓'로 읽었으나 그림은 '二十')",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_lit_matano_ashikui_yuki_daehan",
@@ -11749,6 +11772,7 @@
       "title": "韓国防疫記事 (『한국방역기사』, 1908년 4월 통감부 편 — 1907년 한성 콜레라 대유행과 대한의원 세균부·광희문 외 부속병실·1:20,000 경성 환자 발생지 약도)",
       "date_or_period": "1907년 9~10월 한성 콜레라 방역 / 1908년 4월(明治41年 4月) 간행",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원 본관·세균부 및 광희문 외 삼거리 대한의원 부속 콜레라 임시병실, 경성 시내 환자 발생지 일대",
@@ -11811,7 +11835,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "약도 표제 '京城虎列拉患者發生地略圖'"
+      "source_check_note": "약도 표제 '京城虎列拉患者發生地略圖'",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_story_kashida_ggc_psychiatry_1913",
@@ -12257,7 +12282,6 @@
       "title": "朝鮮總督府醫院內庭・普通病室・施療病室・醫學講習所 — 『朝鮮総督府救療機関』 1912년 초판 도판 (본관 배면 내정·병동 6컷 합판)",
       "date_or_period": "JACAR 서지 資料作成年月日 1931-03-18 (昭和 6년 3월 18일 · 내각문고 ヨ498-0147, 『大正八年虎列刺病防疫誌』 합철; 수록 사진은 총독부의원·의학강습소 시기)",
       "era_ids": [
-        1,
         2
       ],
       "spatial_anchor": "본관 북측 배면 내정(中庭) · 서·동 목조 병동 · 부속 의학강습소",
@@ -12375,7 +12399,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "'件名標題 朝鮮総督府救療機関 レファレンスコード A06032027700 … ヨ498-0147' · 도판 설명 '(1)朝鮮總督府醫院 (2)朝鮮總督府醫院普通病室 (3)朝鮮總督府醫院施療病室 (4)朝鮮總督府醫院內庭 (5)朝鮮總督府醫院附屬醫學講習所敎室 (6)朝鮮總督府醫院醫學講習所'"
+      "source_check_note": "'件名標題 朝鮮総督府救療機関 レファレンスコード A06032027700 … ヨ498-0147' · 도판 설명 '(1)朝鮮總督府醫院 (2)朝鮮總督府醫院普通病室 (3)朝鮮總督府醫院施療病室 (4)朝鮮總督府醫院內庭 (5)朝鮮總督府醫院附屬醫學講習所敎室 (6)朝鮮總督府醫院醫學講習所'",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "jp_media_plate_ndl_annual8_1923_sw_ne",
@@ -14268,9 +14293,9 @@
         2,
         3
       ],
-      "spatial_anchor": "창경궁 명정문·명정전 일곽(w788188054) → 정동향 연건동 병원 서측 보일러 굴뚝(west_boiler_main_1916 / west_boiler_1936)",
+      "spatial_anchor": "창경궁 명정문·명정전 일곽(w788188056) → 정동향 연건동 병원 서측 보일러 굴뚝(west_boiler_main_1916 / west_boiler_1936)",
       "target_building_ids": [
-        "w788188054",
+        "w788188056",
         "west_boiler_main_1916",
         "west_boiler_1936",
         "daehan_main"
@@ -14289,13 +14314,13 @@
       "source_url": "https://www.emuseum.go.kr/detail?relicId=PS0100100102001651800000",
       "verification_method": "web_direct_fetch",
       "rights_and_usage": "공공누리 제1유형 (출처표시 · 상업적 이용 및 변경 가능, 로컬 고해상도 저장)",
-      "map_alignment_notes": "w788188054(창경궁 명정전·명정문)에서 정동향(W→E)으로 시선을 연장해 west_boiler_main_1916 / west_boiler_1936 굴뚝의 가시성과 표고 비례를 3D 뷰어에서 검증합니다.",
+      "map_alignment_notes": "w788188056(창경궁 명정전·명정문)에서 정동향(W→E)으로 시선을 연장해 west_boiler_main_1916 / west_boiler_1936 굴뚝의 가시성과 표고 비례를 3D 뷰어에서 검증합니다.",
       "relative_card_path": "media/kr_media_nmk_16518_changgyeong_east_glass.md",
       "relative_media_path": "media/images/kr_media_nmk_16518_changgyeong_east_glass.jpg",
       "resolved_anchors": [
         {
-          "building_id": "w788188054",
-          "building_name": "창경궁 명정전 · 문정전 일곽",
+          "building_id": "w788188056",
+          "building_name": "명정문",
           "building_eras": [
             1,
             2,
@@ -14691,8 +14716,7 @@
       "title": "1904~1925년 대한의원 사진이 포함된 사진첩 — 국립한글박물관 한구 18933 (1908 동측면 급사각·낙산 운동회·부속의학교 제2회 졸업 단체사진)",
       "date_or_period": "1908년·明治44年(1911.11 수기) 촬영 포함 (사진첩 전체 1904~1925년, 국립한글박물관 한구 18933)",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "spatial_anchor": "대한의원 본관 동측면(daehan_main) · 大韓醫院附屬醫學校 현관 · 낙산 운동회 부지",
       "target_building_ids": [
@@ -14777,7 +14801,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "붉은 글씨 '京城大韓醫院' · '明治四十一年六月 駱山 大韓醫院運動會 大関 矢野' · 현판 '大韓醫院附屬醫學校' · 연필 '明治四十四年十一月 第二回卒業式' · 앞줄 10·가운데 11·뒷줄 10 = 31명 · '出征前 明治三十七年十月 步兵第三聯隊ニ於テ見習醫官一同' · 소장품번호 '한구18933'"
+      "source_check_note": "붉은 글씨 '京城大韓醫院' · '明治四十一年六月 駱山 大韓醫院運動會 大関 矢野' · 현판 '大韓醫院附屬醫學校' · 연필 '明治四十四年十一月 第二回卒業式' · 앞줄 10·가운데 11·뒷줄 10 = 31명 · '出征前 明治三十七年十月 步兵第三聯隊ニ於テ見習醫官一同' · 소장품번호 '한구18933'",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "kr_media_much_18906_1908_opening_set",
@@ -15484,8 +15509,7 @@
       "title": "조선총독부의원 전경 (1925.10.1 소인) — 사진그림엽서 아카이브 PPA 124266 (ESE→WNW 서측 저층 회랑·굴뚝 포함)",
       "date_or_period": "1925년 10월 1일 이전 발행 (실물 우편 소인 1925.10.1 확인)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "spatial_anchor": "본관(daehan_main) · 서측 별관(annex_west) · 서측 저층 벽돌 회랑·굴뚝 · 동측 별관(annex_east)",
       "target_building_ids": [
@@ -15580,7 +15604,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "'조선총독부 시정15주년을 기념하는 인장과 함께 대정14년(1925년) 10월 01일' · 소인 '朝鮮總督府始政十五周年紀念 … 大正十四年十月一日' · 'The Government-General Hospital in Keijo (Seoul) 朝鮮總督府醫院' · 왼쪽 굴뚝·저층 건물"
+      "source_check_note": "'조선총독부 시정15주년을 기념하는 인장과 함께 대정14년(1925년) 10월 01일' · 소인 '朝鮮總督府始政十五周年紀念 … 大正十四年十月一日' · 'The Government-General Hospital in Keijo (Seoul) 朝鮮總督府醫院' · 왼쪽 굴뚝·저층 건물",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "kr_media_waks_1274_naksan_overview",
@@ -18093,8 +18118,7 @@
       "title": "岡山醫學會雜誌 雜報(1925년 — 조선총독부의원·경성의전 근무 의료진의 만철 대련병원 전근 등 제국 의료 인력 이동 네트워크)",
       "date_or_period": "1925년 2월 28일 발행 (『岡山醫學會雜誌』 제37권 제421호 pp.245-248, 해당 기사 p.245)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "spatial_anchor": "조선총독부의원 및 경성의학전문학교 (연건동 → 만주 대련 이동 경로)",
       "target_building_ids": [
@@ -18156,7 +18180,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_kee1992_keijo_univ_med_314_graduates",
@@ -18255,6 +18280,7 @@
       "title": "기창덕(1994) 「의학교육의 현대화 과정」 — 관립의학교·대한의원 부속의학교(의학·약학·산파·간호학과)·의학강습소·경성의전·경성제대 제도 변천과 교수진 표",
       "date_or_period": "1994년 발행 (대상 기간: 1885~1945년, 『의사학』 제3권 제1호 pp.73-142, PDF 1-70쪽)",
       "era_ids": [
+        0,
         1,
         2,
         3
@@ -18335,7 +18361,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "story_park2004_ggc_med_institute_careers",
@@ -18742,8 +18769,7 @@
       "title": "Han-Yang (Seoul) — Kyung-mo-kung & 1900 Relocation of Yung-heui-jun (Yeonghuijeon)",
       "date_or_period": "1902 (recording 1900 relocation, pp. 17, 22-24)",
       "era_ids": [
-        0,
-        1
+        0
       ],
       "spatial_anchor": "경모궁지·영희전 정전(구 진고개→연건동 경모궁지 이전, 지도 격자 G.3)",
       "target_building_ids": [
@@ -18752,6 +18778,7 @@
       ],
       "anchor_precision": "campus_zone",
       "summary": "캐나다 선교사 제임스 스카스 게일(Rev. J. S. Gale)이 1902년 왕립아시아학회 한국지부(RAS Korea)에 발표한 영문 서울 역사지리지이다. 1900년 일본인 거류지 인근 진고개의 영희전(Yung-heui-jun, 永禧殿)이 외국인 밀집으로 불길해져 역대 6왕 어진을 경모궁(Kyung-mo-kung, 景慕宮, 지도 격자 G.3) 6실로 옮기고 고종 어진용 제7실을 준비 중임을 당대 서구인 시각으로 기록했다.",
+      "visual_description": "글에 딸린 서울 지도이다. 가로는 A～I, 세로는 1～9로 나눈 칸이 있고, 산과 성벽, 궁궐, 길, 다리, 동네 이름을 한자와 한글로 함께 적었다. 글의 지명 목록에 적힌 「G. 3.」은 이 지도의 G열 3행을 가리키며, 담으로 둘러싸인 「景慕宮 경모궁」이 G열 3행에서 4행에 걸쳐 그려져 있다. 「永禧殿 영희뎐」은 옮기기 전 위치인 남산 북쪽 E열 7행에 적혀 있다.",
       "key_excerpt_or_fact": "The Yung-heui-jun [永禧殿], Hall of War Kings, near the Japanese Settlement, was discovered to be rendered unpropitious by the presence of so many foreigners, and on this account the six portraits of T'a-jo, Se-jo, Sung-jong, Suk-jong, Hon-jong and Yung-jong were removed to six rooms in the palace of Coffin King. There is also a Sil or room being prepared for the portrait of his present Imperial Majesty.",
       "media_format_or_resolution": "RAS Korea 정본 발췌(로컬 3.2KB) + RAS Korea 전문 디지털 텍스트(로컬 93.8KB, pp. 1-43)",
       "local_primary_text_file": "contents/english/primary_texts/03_1902_gale_ras_hanyang_kyungmokung_yungheuijun.txt; contents/english/primary_texts/12_1902_gale_ras_hanyang_fulltext.txt",
@@ -18800,7 +18827,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[0.92] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[0.92] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_west_scranton_1908_kmf_taihan",
@@ -18912,6 +18940,7 @@
       "title": "In Korea with Marquis Ito (1908) — Tai-han-ui-won ('Great Korean Hospital'), 1907 Construction Budget and Building Start",
       "date_or_period": "1908 (describing 1907 Seoul, pp. 331-333)",
       "era_ids": [
+        0,
         1
       ],
       "spatial_anchor": "대한의원(Tai-han-ui-won) 신축 부지 및 건축 공사(1907년 착공)",
@@ -18954,7 +18983,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[] bc=[1.0]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[] bc=[1.0]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_west_fer_1910_taihan",
@@ -18971,8 +19001,7 @@
       "title": "The Far Eastern Review (Vol. 7, No. 4, Sept. 1910) — 'Japan in Korea': Tai-Han Hospital at Seoul and Sanitation Experimental Section",
       "date_or_period": "1910-09 (Vol. 7, No. 4)",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "spatial_anchor": "대한의원(Tai-Han Hospital at Seoul) 및 구내 위생시험·우두 제조 시설",
       "target_building_ids": [
@@ -19014,7 +19043,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[0.96, 0.96] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[0.96, 0.96] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_west_kmf_1913_govhosp",
@@ -19221,9 +19251,9 @@
       "title": "The New Korea (1926) — Amalgamation into Tai-han Hospital, Baron Sato's Building Advisory Role, and Enlargement in Keijo",
       "date_or_period": "1926 (pp. 102, 213, 220, 227-228)",
       "era_ids": [
+        0,
         1,
-        2,
-        3
+        2
       ],
       "spatial_anchor": "대한의원(Tai-han Hospital) 설립 및 경성 조선총독부의원(former Tai-han Iin) 증축",
       "target_building_ids": [
@@ -19317,7 +19347,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 0.85] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 0.85] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_west_grajdanzev_1944_modernkorea",
@@ -19504,7 +19535,6 @@
       "title": "Assimilating Seoul: Japanese Rule and the Politics of Public Space in Colonial Korea, 1910-1945",
       "date_or_period": "2014 (초판 양장) / 2016-10 (해당 URL 페이퍼백 ISBN 9780520293151, 320쪽)",
       "era_ids": [
-        1,
         2,
         3
       ],
@@ -19583,7 +19613,8 @@
         }
       ],
       "source_check": "있음(직접 읽음)",
-      "source_check_note": "'Through microhistories of Shinto festivals' · 장 제목 3개 · 'Publication Date: Oct 2016 … Pages: 320 ISBN: 9780520293151' · 2014년판은 출판사 쪽에 없고 Open Library 'first_publish_year 2014'로 확"
+      "source_check_note": "'Through microhistories of Shinto festivals' · 장 제목 3개 · 'Publication Date: Oct 2016 … Pages: 320 ISBN: 9780520293151' · 2014년판은 출판사 쪽에 없고 Open Library 'first_publish_year 2014'로 확",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_west_kendall_2015_iu",
@@ -19677,8 +19708,8 @@
       "title": "KP 16.5.1 — 'The Seoul Hospital,, undated' (Rutgers University Libraries William Elliot Griffis Collection MC 1015)",
       "date_or_period": "undated (Rutgers SCUA MC 1015)",
       "era_ids": [
-        1,
-        2
+        0,
+        1
       ],
       "spatial_anchor": "대한의원 본관 (전면 원경 고사진)",
       "target_building_ids": [
@@ -19720,7 +19751,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[] bc=[1.0]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[] bc=[1.0]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_usarch_harvard_postcards_ggc",
@@ -19968,7 +20000,7 @@
       "title": "야바시 켄키치(矢橋賢吉) 대장성 건축관료 기록 — 일본 국립국회도서관 『本の万華鏡』 제28회 제2장",
       "date_or_period": "1927년 작고 기록 (국립국회도서관 기획전 『本の万華鏡』 제28회)",
       "era_ids": [
-        1
+        3
       ],
       "spatial_anchor": "대한의원 본관 설계자 야바시 겐키치(矢橋賢吉)",
       "target_building_ids": [
@@ -20010,7 +20042,8 @@
         }
       ],
       "source_check": "있음(글자 조각 대조)",
-      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]"
+      "source_check_note": "인용 조각 6자 단위 60% 이상 일치 qc=[1.0, 1.0] bc=[]",
+      "era_scheme": "viewer8"
     },
     {
       "record_id": "en_wiki_snuh_massacre_1950",
@@ -21626,7 +21659,7 @@
       "title": "The London Gazette, Issue 25790, Page 1225 — Richard Wharton Boger 왕립포병(Royal Artillery) 임관 공고",
       "date_or_period": "1888-02-24 (발령일 1888-02-17)",
       "era_ids": [
-        1
+        0
       ],
       "spatial_anchor": "경성 밖 맥락: 영국 (왕립포병 임관, 정식 성명 1차 확정)",
       "target_building_ids": [],
@@ -21662,7 +21695,7 @@
       "title": "The London Gazette, Issue 27895, Page 1882 — Major R. W. Boger 명예중령(Brevet Lieutenant-Colonel) 진급 공고",
       "date_or_period": "1906-03-16 (발령일 1906-03-17)",
       "era_ids": [
-        1
+        0
       ],
       "spatial_anchor": "경성 밖 맥락: 영국 육군성 (러일전쟁 관전 무관 복무 후 진급)",
       "target_building_ids": [],
@@ -21698,7 +21731,7 @@
       "title": "The London Gazette, Issue 28033, Page 4346 — Richard W. Boger 주일 영국대사관 무관 임명 공고",
       "date_or_period": "1907-06-25 (발령일 1907-06-09)",
       "era_ids": [
-        1
+        0
       ],
       "spatial_anchor": "경성 밖 맥락: 영국 육군성 → 도쿄 주일 영국대사관",
       "target_building_ids": [],
@@ -21770,7 +21803,7 @@
       "title": "TNA FO 371/85/3 — 1906년 러일전쟁 관전 무관 보저 소령 영국 귀국 보고 (주일 영국대사 발 외무성 전문)",
       "date_or_period": "1906-01-13",
       "era_ids": [
-        1
+        0
       ],
       "spatial_anchor": "경성 밖 맥락: 도쿄 주일 영국대사관",
       "target_building_ids": [],
@@ -21932,7 +21965,6 @@
       "title": "The Japan Weekly Mail (1910년 12월 31일자) — DEATH OF COLONEL BOGER (양측성 폐렴 발병·경과·사망 상세 부고 및 1910년 활동 기사)",
       "date_or_period": "1910-07-30 ~ 1910-12-31 (부고 p.813 / leaf 800, 부록 투병 단신 Supplement p.I / leaf 806)",
       "era_ids": [
-        1,
         2
       ],
       "spatial_anchor": "경성 밖 맥락: 도쿄 아카사카 다이마치 자택",
@@ -22130,6 +22162,7 @@
       "title": "Annual Report for 1907 on Reforms and Progress in Korea (Sec. 52 Tai-Han Hospital & Sec. 53 Medical School, pp. 90-92) — 대한의원 1907년 입원료·약가·외국인 차등 요금·직원·환자 통계 및 3등병실 도판",
       "date_or_period": "1907 (published Dec. 1908)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -22405,8 +22438,7 @@
       "title": "The Third Annual Report on Reforms and Progress in Korea (1909-10) (Sec. 111 & Sec. 113 Tai-han Hospital, pp. 139-141) — 1909년 진료수입 71,900엔·유지비 188,700엔·종두관 판매가(5전)·직원 및 환자 국적별 연표",
       "date_or_period": "1909-1910 (published Dec. 1910)",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main",
@@ -23042,6 +23074,7 @@
       "title": "Annual Report on Reforms and Progress in Chosen (Korea) (1918-21) — 통감부기 'Taikan Iin (Korean General Hospital)' 설립 회고 및 제생원·병원 특별회계 연동",
       "date_or_period": "1918-1921 (published 1921)",
       "era_ids": [
+        0,
         1,
         2
       ],
@@ -23831,8 +23864,7 @@
       "title": "The Japan Times (Aug. 27, 1910, leaf n2) & The Japan Weekly Mail (Sept. 3, 1910) — 통감부 법률고문 우메 겐지로(梅謙次郎) 박사의 1910년 8월 25일 대한의원('Taihan / Daikan Hospital') 장티푸스 사망 당대 영문 부고",
       "date_or_period": "1910-08-27 (death 1910-08-25)",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main",
@@ -24391,8 +24423,7 @@
       "title": "The Chemist and Druggist (London, 1910, Wellcome Library leaf n49) — 영국 약학저널의 'Tai-Han Hospital, Seoul, Corea' 부속 의학교 약학과 신설 보도",
       "date_or_period": "1910",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main",
@@ -24737,6 +24768,7 @@
       "title": "The Indian Medical Gazette (British India, Vol. 61, No. 7, July 1926, pp. 355-356, PMC5232114) — 제6차 극동열대의학회 총독부의원 시가 기요시 원장 나병 연구 및 와타비키·미즈시마 성홍열 통계 보고",
       "date_or_period": "1926-07 (congress Oct. 1925; cross-ref 1927 FEATM Guide)",
       "era_ids": [
+        2,
         3
       ],
       "target_building_ids": [
@@ -24820,7 +24852,6 @@
       "date_or_period": "1928-07",
       "era_ids": [
         1,
-        2,
         3
       ],
       "target_building_ids": [
@@ -24906,13 +24937,9 @@
       "date_or_period": "1906-06-26 & 1911-03",
       "era_ids": [
         0,
-        1,
         2
       ],
-      "target_building_ids": [
-        "daehan_main",
-        "keijo_med_1916_old"
-      ],
+      "target_building_ids": [],
       "summary": "기존 아카이브의 1908년 7월호 스크랜턴 기고문(en_west_scranton_1908_kmf_taihan)을 보완하는 스크랜턴 박사 전후 1차 영문 사료. 'The Japan Times'(1906.06.26)는 통감부 총무장관 쓰루하라 사다키치가 만찬에서 스크랜턴 박사를 위해 건배를 제의하며 한국인을 위한 공헌을 치하한 사실을 기록해, 1907년 대한의원 의학교 미국인 교원 초빙의 배경을 보여준다. 'The Korea Mission Field' 제7권 3호(1911년 3월)는 스크랜턴 박사가 운산금광(O. C. Mining Concession) 놀런 박사 대리로 1년간 부임하면서 자신이 운영하던 'Seoul Sanitarium'을 1년간 휴업한다고 전하였다.",
       "key_excerpt_or_fact": "The Korea Mission Field, Vol. 7, No. 3, March 1911 (korea-mission-field_1911-03-01_7_3): 'Dr. Scranton will go to the O. C. Mining Concession to take the place of Dr. Nolan for one year while the latter takes his vacation. Consequently the Seoul Sanitarium will be closed for that period.' / Cross-ref The Japan Times, June 26, 1906: 'Chairman next proposed the health of Dr. Scranton. Dr. Scranton, said Mr. Tsurubara, was to the Koreans...'",
       "source_title": "The Korea Mission Field, Vol. 7, No. 3 (March 1911); cross-ref The Japan Times (1906.06.26)",
@@ -24962,8 +24989,8 @@
           ]
         }
       ],
-      "spatial_anchor": "대한의원 본관 · 경성의학전문학교 의화학·약물 실습실",
-      "anchor_precision": "campus_zone",
+      "spatial_anchor": "서울 일본인 클럽 · 서울 요양원 · 운산금광",
+      "anchor_precision": "",
       "relative_card_path": "supplement_20261221/대한의원_보완조사_종합보고서.md"
     },
     {
@@ -25220,8 +25247,7 @@
       "title": "朝鮮總督府醫院及道慈惠醫院收價規程 (1920년 개정·1922~1924년 재개정 조선총독부의원·도자혜의원 이용요금표 전문)",
       "date_or_period": "1920-05-15 시행 (大正9年5月 總告第145號; 改正 大正11年12月第258號·大正13年4月第477號)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main",
@@ -25474,6 +25500,7 @@
       "title": "韓国施政年報 明治39・40年 第15章第1節「大韓醫院」 (초기 건축비·직원·시료 정한 및 한국인·타국인 약가·입원료 차등 규정)",
       "date_or_period": "1907~1908 (1911년 간행, 明治39~40년 사적 수록)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -25889,6 +25916,7 @@
       "title": "統監府統計年報 第4次 (明治42年) 第105・106表「舊大韓醫院職員及經費」「患者及死亡者」 (1907~1909년 정밀 수입·경비 및 1909년 청국인·외국인 입원 각주)",
       "date_or_period": "1907~1909 (明治40~42年, 1911년 간행)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -26514,12 +26542,9 @@
       "title": "統監府官吏等陸軍病院に於て治療方の件 (1906년 6월 대한의원 창설 이전 통감부 관리 육군병원 약가·입원치료비 규정)",
       "date_or_period": "1906-06 (明治39年6月, 陸軍省送達 滿發第2493號)",
       "era_ids": [
-        0,
-        1
+        0
       ],
-      "target_building_ids": [
-        "daehan_main"
-      ],
+      "target_building_ids": [],
       "summary": "대한의원 건립 직전인 1906년 6월, 개업의가 없는 한국 내 지역 근무 통감부 관리가 부득이 한국주차군 육군병원에서 치료받을 때 육군병원조례 제7·9조 정액에 따라 약가 및 입원치료비를 납부하고 양식은 자변하도록 육군성이 달시한 1차 공문이다.",
       "key_excerpt_or_fact": "JACAR Ref. C03027150800 (8면, 滿參第310號 1906.6.15 결료): 「韓國內...開業醫在ラサル地方ニ在勤スル統監府ノ官吏等傷疾ヲ受ケ又ハ疾病ニ罹リ事情止ヲ得サル場合ハ所在地陸軍病院ニ於テ治療ヲ施スコトヲ得 但シ藥價又ハ入院治療費ハ陸軍病院條例第九條又ハ第七條ノ定額ヲ納付セシメ糧食ハ自辨セシムルモノトス」.",
       "source_title": "明治39年「満大日記 6月上」",
@@ -26553,8 +26578,8 @@
           ]
         }
       ],
-      "spatial_anchor": "대한의원 본관",
-      "anchor_precision": "site_wide",
+      "spatial_anchor": "",
+      "anchor_precision": "",
       "relative_card_path": "supplement_20261221/대한의원_보완조사_종합보고서.md"
     },
     {
@@ -26641,7 +26666,6 @@
       "title": "東京平和記念博覧会関係一件／分割５ (1910년 대한의원 부속의학교 졸업생 나영환 봉천 협제병원 원장 이력 명부)",
       "date_or_period": "1922-04 ~ 1924-01 (大正11~13年)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -26712,8 +26736,7 @@
       "title": "１３．万国赤痢血清大会（寿府） (조선총독부의원장 시가 기요시 제네바 만국이질혈청대회 외교문서)",
       "date_or_period": "1924 (大正13年)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -26882,7 +26905,6 @@
       "title": "朝鮮總督府醫院第九回年報 : 大正十一年 (1922년 구 대한의원 인수 건물·설비 평가액 및 외국인 환자 통계)",
       "date_or_period": "1922 (大正11年, 1923년 10월 간행)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -27073,6 +27095,7 @@
       "title": "小竹軍医正韓国政府応聘継続願の件 (1907년 5~6월 고타케 다케지 대한의원 교육부장·교관 촉탁 계약안 — 박제순 명의 연봉 3,600원)",
       "date_or_period": "1907-05-25 ~ 1907-06-12 (明治40年5~6月)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -27197,6 +27220,7 @@
       "title": "愛知県立医学専門学校教諭久保武韓国政府ノ聘用ニ応シ俸給ヲ受クルノ件 (1907년 7월 구보 다케시 대한의원 교육부 교관 초빙 각의 청의서)",
       "date_or_period": "1907-07-26 ~ 1907-07-31 (明治40年7月)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -27482,7 +27506,7 @@
       "title": "海軍中将男爵伊集院五郎外六名外国勲章受領及佩用ノ件 (1907년 12월 초대 대한의원장 사토 스스무 한국 훈1등 태극장 수령·패용 재가서)",
       "date_or_period": "1907-11-20 ~ 1907-12-12 (明治40年11~12月)",
       "era_ids": [
-        1
+        0
       ],
       "target_building_ids": [
         "daehan_main"
@@ -28087,8 +28111,7 @@
       "title": "韓国慈恵医院に傭聘人員照会の件 (1910년 8월 한일병합 직전 지방 자혜의원 육군 군의 20명·간호장 11명 파견 전보)",
       "date_or_period": "1910-08-01 (明治43年8月1日, 貳第1674號)",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -28143,9 +28166,7 @@
       "era_ids": [
         0
       ],
-      "target_building_ids": [
-        "daehan_main"
-      ],
+      "target_building_ids": [],
       "summary": "대한의원 창설 이전 러일전쟁기(1904년 8월)에 '재한국병원(在韓国病院)' 자금을 일본 임시사건예비비에서 지출하도록 대장대신이 상주·재가받은 1차 공문류취 문서로, 이표기 '韓国病院'이 공식 내각문서에 사용된 전사(前史) 기록이다.",
       "key_excerpt_or_fact": "JACAR Ref. A01200950700 (7면, 大甲325): 「大蔵大臣上奏 一 英貨公債利子臨時事件予備費ヨリ支出ノ件 一 在韓国病院資金臨時事件予備費ヨリ支出ノ件 右謹テ裁可ヲ仰ク 明治三十七年八月二十六日」.",
       "source_title": "公文類聚・第28編・明治37年・第11巻",
@@ -28179,8 +28200,8 @@
           ]
         }
       ],
-      "spatial_anchor": "대한의원 본관",
-      "anchor_precision": "site_wide",
+      "spatial_anchor": "",
+      "anchor_precision": "",
       "relative_card_path": "supplement_20261221/대한의원_보완조사_종합보고서.md"
     },
     {
@@ -28194,6 +28215,7 @@
       "title": "統監府施政一斑 第15「大韓醫院ノ設立」 (1907년 3월 원 관제 정원 및 3부 편제 1차 보고)",
       "date_or_period": "1907 (明治40年 간행)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -28247,6 +28269,7 @@
       "title": "韓国財務経過報告 第1回 (1908년 대한의원 증기온수공급·조리·급수공사 17,246원 도급 계약 기록)",
       "date_or_period": "1907~1908 (光武11年~隆熙2年, 1908년 간행)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -28610,6 +28633,7 @@
       "title": "順天堂醫事研究會雜誌 第412號 (1907년 4월 30일)「法令一束 ◎大韓醫院官制」",
       "date_or_period": "1907-04-30 (明治40年4月30日)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -28839,7 +28863,6 @@
       "title": "大野太幹・柏原洋太「統監府・朝鮮総督府の組織変遷について」(『北の丸 ―国立公文書館報―』 제50호, 2018)",
       "date_or_period": "2018 (대상 시기: 1906~1945)",
       "era_ids": [
-        1,
         2,
         3
       ],
@@ -29035,6 +29058,7 @@
       "title": "度支部統計年報 第2回 (隆熙2年度) — 대한의원 각소 신영(建築所) 및 설비비 결산 원표",
       "date_or_period": "1908 (隆熙2年度; 제1회 PID 1081287 隆熙元年度 연계)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -29261,6 +29285,7 @@
       "title": "三千七百廿二號 光武十一年三月二十五日 敍任及辭令 — 지석영 대한의원 교관 주임관 2등 발령",
       "date_or_period": "1907-03-15 (관보 1907-03-25, 신문 전재 1907-03-26)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -29315,6 +29340,7 @@
       "title": "敎官請願 — 지석영의 대한의원 교관 사직청원 보도 (1907.4.23)",
       "date_or_period": "1907-04-23",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -29368,6 +29394,7 @@
       "title": "敍任及辭令 — 1907년 5월 31일 지석영 대한의원 학감(學監) 전임 발령",
       "date_or_period": "1907-05-31 (보도 1907-06-02~06-04)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -29421,6 +29448,7 @@
       "title": "隆熙元年十二月二十七日 勅令第七十三號 大韓醫院官制 전문 — 학생감(學生監) 전임 1인 신설",
       "date_or_period": "1907-12-27 (시행 1908-01-01, 신문 전재 1908-03-10)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -30344,8 +30372,7 @@
       "title": "황성신문 1900년 1월 관보 전재 「叙任及辭令」 — 내부병원 의사 피병준·이규선(李圭璿)·박형래(朴馨來) 급봉 기록",
       "date_or_period": "1900-01 (광무 4년 1월)",
       "era_ids": [
-        0,
-        1
+        0
       ],
       "target_building_ids": [
         "daehan_main"
@@ -30398,6 +30425,7 @@
       "title": "황성신문 1907년 3월 26일 관보 제3722호 전재 「敍任及辭令」 — 1907년 3월 15일 대한의원 최초 한국인 직원 13인 일괄 발령",
       "date_or_period": "1907-03-15 발령 (1907-03-26 게재)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -30467,6 +30495,7 @@
       "title": "황성신문 1907년 6월 29일 관보 전재 「敍任及辭令」 — 최규익 주임관 승진 및 육군 3등군의 최국현(崔國鉉) 대한의원 의원 임명",
       "date_or_period": "1907-06-26 발령 (1907-06-29 게재)",
       "era_ids": [
+        0,
         1
       ],
       "target_building_ids": [
@@ -31062,8 +31091,7 @@
       "title": "황성신문 1910년 8월 23일 「劉氏開業」 — 전 대한의원 교수 유병필(劉秉珌)의 황토현 보생의원(普生醫院) 개업",
       "date_or_period": "1910-08-23",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -31116,8 +31144,7 @@
       "title": "대한매일신보(국한문) 1910년 8월 2일 「醫校敎師選定」 — 대한의사총합소 의학교 설립 추진과 유병필·안상호 교사 선정",
       "date_or_period": "1910-08-02",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -31803,7 +31830,6 @@
       "title": "매일신보 1910년 10월 23일 「교육계: 醫校 우등생」 — 대한의원 부속의학교 최종 기수(→1911년 의학강습소 1회) 27명 실명 명단과 전국 진출 추적",
       "date_or_period": "1910-10-23 (졸업 및 개업장 수여: 1911-05)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -32157,7 +32183,6 @@
       "title": "이꽃메(2012) 「일제강점기 산파 정종명의 삶과 대중운동」 — 대한의원 통역과의 혼인 및 세브란스 간호부양성소 소속 구분 검증",
       "date_or_period": "2012-12 발행 (대상 기간: 1910~1945)",
       "era_ids": [
-        1,
         2,
         3
       ],
@@ -32228,8 +32253,7 @@
       "title": "明治43年 勅令第319號 朝鮮總督府設置ニ關スル件 (1910.8.29) — 구한국 관청 잠정 존치 및 관리 대우 규정",
       "date_or_period": "1910-08-29",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -32282,7 +32306,7 @@
       "title": "朝鮮總督府官報 第9號 (1910.9.7) 彙報「廢官」 — 구한국 관청 폐청·빙용관계 소멸에 따른 폐관 처리 실례",
       "date_or_period": "1910-08-29 (관보 1910-09-07)",
       "era_ids": [
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -32335,7 +32359,7 @@
       "title": "朝鮮總督府官報 第10號 (1910.9.8) 敍任及辭令 — 육군 군의감 후지타 쓰구아키라 대한의원장 사무촉탁 발령(1910.9.7)",
       "date_or_period": "1910-09-07 (관보 1910-09-08)",
       "era_ids": [
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -32388,7 +32412,7 @@
       "title": "매일신보 1910년 9월 9일 「醫院長 사무촉탁」 외 9월 전환기 보도군",
       "date_or_period": "1910-09-02 ~ 1910-09-30",
       "era_ids": [
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -32441,7 +32465,7 @@
       "title": "황성신문 1910년 9월 11일 「朝鮮總督府官報(照謄)」 — 사토 고조 평양자혜의원 의무촉탁 및 월수당 200원 급여",
       "date_or_period": "1910-08-31 (관보 1910-09-10, 신문 전재 1910-09-11)",
       "era_ids": [
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -32494,7 +32518,7 @@
       "title": "朝鮮總督府官報 第40號 (1910.10.14) 敍任及辭令 — 1910.9.30 구한국 촉탁 일괄 해촉 및 구 학부 관료 촉탁 전환·월수당 발령",
       "date_or_period": "1910-09-30 (관보 1910-10-14)",
       "era_ids": [
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main"
@@ -33146,8 +33170,7 @@
       "title": "陸軍省 壹大日記 明治32年7月 「韓人工業練習の件」 — 대한의원 전 교수 최규익(崔奎翼) 도쿄공업학교 염직공과 졸업 및 천주제융소 현업연습 공문",
       "date_or_period": "1899-07-01 (明治32年7月)",
       "era_ids": [
-        0,
-        1
+        0
       ],
       "target_building_ids": [
         "daehan_main"
@@ -33720,8 +33743,7 @@
       "title": "국가보훈부 공훈전자사료관 오복원(吳復元) 공적조서(1963 독립장) 및 《독립운동사자료집 11》 오복원·김용문 심문조서 — 학적 소급 오기 교정 및 김용문 미포상 확인",
       "date_or_period": "1909-11 ~ 1910-07 (1963년 서훈, 1976·1990년 간행)",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "target_building_ids": [
         "daehan_main",
@@ -34017,8 +34039,7 @@
       "title": "고등법원 1919년 형사 판결문(《독립운동사자료집 5》) 및 조선일보 1924년 7월 24일 「朴聲行氏의篤志」 — 의학강습소 출신 해주 일신병원 의사 박성행(朴聲行) 3·1운동 보안법 수형 및 출옥 후 진료",
       "date_or_period": "1919-03-30 시위 ~ 1919-05-31 복심·고등법원 상고기각 / 1924-07-24 출옥 보도",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main",
@@ -34158,8 +34179,7 @@
       "title": "外務省記録 「在満朝鮮人会嘱託医ノ会同ニ関スル件」(1923.5.1) 및 「柳河保民会嘱託医皮煕泰ニ関スル件」(1922.12) — 1910 대한의원 졸업생 나영환(羅英煥) 봉천 협제병원장 등 대만주 촉탁의 회동",
       "date_or_period": "1922-12-03 ~ 1924-02-22",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -34273,8 +34293,7 @@
       "title": "국가보훈부 공훈전자사료관·국가기록원 판결문 DB 교차 검증 — 1907~1915 대한의원·의학강습소 초기 기수와 1916년 이후 경성의전·세브란스·동명이인 수형자 엄격 분리 기준",
       "date_or_period": "1919-03 ~ 1922-03 (공훈록·판결문 대조)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "keijo_med_1916_old",
@@ -34344,7 +34363,6 @@
       "title": "조선총독부 관보 제224호(1911.05.31) 「醫術開業認許狀下附」 — 구 대한의원 부속의학교·평양의학교 졸업생 35인 일괄 면허 등록(제52호~제86호)",
       "date_or_period": "1911-05-09 발급 (1911-05-31 관보 제224호 3면 게재)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -34419,7 +34437,6 @@
       "title": "조선총독부 관보 제285호(1911.08.10) 「醫籍登錄」 원판 1:1 판독 — 피병준(제98호)·유세환(제99호) 1911년 8월 4일 의술개업인허장 하부 확정",
       "date_or_period": "1911-08-04 발급 (1911-08-10 관보 제285호 2면 게재)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -35496,8 +35513,7 @@
       "title": "『日本医籍録』(1925) p.1198 — 대한의원 졸업생 권영직(의조 제74호) 경북 봉화 내성 개업 및 공의 재직",
       "date_or_period": "1925 발행 (1921 현지 개업)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -36574,7 +36590,7 @@
       "title": "동아일보 1924년 4월 2일 「京畿道評議員任命」 — 유병필 경성부 민선 경기도평의원 임명 1차 보도",
       "date_or_period": "1924-04-01 임명 (1924-04-02 보도)",
       "era_ids": [
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -36627,7 +36643,7 @@
       "title": "동아일보 1924년 11월 30일 「學生自殺未遂」 — 경성 청진동 개업의 이규선(李圭璿) 응급 진료 1차 보도",
       "date_or_period": "1924-11-30",
       "era_ids": [
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -36948,7 +36964,6 @@
       "title": "조선총독부관보 제470호(1914.02.25) 「敍任及辭令」 — 조선총독부의원 조수 강대식(康大植) 의원면본관 및 강만식·강대식 동일계보 확인",
       "date_or_period": "1914-02-24 발령 (1914-02-25 관보 제470호)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -37161,7 +37176,6 @@
       "title": "조선총독부관보 제290호(1911.08.16) 「敍任及辭令」 — 대한의원 통역 출신 이은즙(李殷楫)의 조선총독부 군서기(5급봉) 임용",
       "date_or_period": "1911-08-12 발령 (1911-08-16 관보 제290호)",
       "era_ids": [
-        1,
         2
       ],
       "target_building_ids": [
@@ -37327,7 +37341,6 @@
       "title": "매일신보 1944년 11월 19일 부고 광고 — 대한의원 통역생 출신 희성(稀姓) 호근하(扈根夏)의 1944년 11월 16일 별세 확인",
       "date_or_period": "1944-11-16 별세 (1944-11-19 게재)",
       "era_ids": [
-        1,
         3
       ],
       "target_building_ids": [
@@ -37439,9 +37452,8 @@
       "title": "국사편찬위원회 『대한제국관원이력서』·『직원록』(1908~1943) 교차 감사 — 김상섭·박형래·유일환·김철주·권태완/권태원 생년·부서 확정 및 동명이인 분리",
       "date_or_period": "1908 ~ 1943",
       "era_ids": [
-        1,
-        2,
-        3
+        0,
+        1
       ],
       "target_building_ids": [
         "daehan_main",
@@ -37616,7 +37628,7 @@
       "title": "동아일보 1924년 9월 1일 「操心할 換節時期」 — 수표교·관수동 개업의 김용채(金溶埰)의 가을 환절기 전염병·위생 계몽 기고",
       "date_or_period": "1924-09-01",
       "era_ids": [
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -37722,7 +37734,6 @@
       "title": "동아일보 1932년 1월 15일 「金溶埰氏別世 杏林界의 損失」 및 조선일보 1월 16일 — 김용채의 1932년 1월 14일 향년 41세 별세와 경력 요약",
       "date_or_period": "1932-01-14 별세 (1932-01-15·16 게재)",
       "era_ids": [
-        2,
         3
       ],
       "target_building_ids": [
@@ -38000,8 +38011,7 @@
       "title": "매일신보 1915년 8월 5일 「鮮人公醫의 효시」 및 동아일보 1925년 5월 1일 — 총독부의원 조수 김교창(金敎昌)의 한국인 최초 공의(公醫) 임명과 전북 이리 지역사회 활동",
       "date_or_period": "1915-08-01 ~ 1925-05-01",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -38356,8 +38366,7 @@
       "title": "매일신보 1915년 12월 12일 「漢城醫師會 조직」 및 여인석·이규창(1992) — 대한의원·총독부의원 한국인 의료진 8인이 발기한 최초 한국인 지역의사회 창립",
       "date_or_period": "1915-12-01 창립 (1915-12-12 게재)",
       "era_ids": [
-        2,
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main"
@@ -38587,7 +38596,7 @@
       "title": "동아일보 1924년 7월 9일 「斯界名流들 網羅하야」 및 1925년 8월 4일 — 총독부의원 한국인 의사의 전국 하계 순회 무료진료반 참여와 총독부의원 시료부 한계 보도 대조",
       "date_or_period": "1924-07-09 ~ 1925-08-04",
       "era_ids": [
-        3
+        2
       ],
       "target_building_ids": [
         "daehan_main",
@@ -38777,6 +38786,7 @@
       "title": "조선일보 1924년 4월 3일·4월 5일·10월 18일 및 1927년 3월 24일 — 유병필(劉秉珌)의 경성부 학교평의원·경기도평의원(민선) 당선과 학교비·위생비 질의 활동",
       "date_or_period": "1924-03-22 ~ 1927-03-24",
       "era_ids": [
+        2,
         3
       ],
       "target_building_ids": [
@@ -38953,7 +38963,6 @@
       "title": "김선형(2021) 「해방 직후 보건의료체제 논쟁과 통일국가의 보건의료정책」 — 조선의사협회·한성의사회 계보 의료인의 해방 후 공공의료·의료단체 재편 분석",
       "date_or_period": "2021-12 발행 (대상 기간: 1932~1948)",
       "era_ids": [
-        3,
         4
       ],
       "target_building_ids": [
@@ -39069,7 +39078,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -39600,7 +39609,8 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        1,
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -39653,6 +39663,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -39708,7 +39719,7 @@
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
       "era_ids": [
-        2
+        1
       ],
       "origin_region": "KR",
       "original_language": "ko_hanja",
@@ -39743,7 +39754,7 @@
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
       "era_ids": [
-        2
+        1
       ],
       "origin_region": "KR",
       "original_language": "ko_hanja",
@@ -39810,7 +39821,7 @@
       "source_check": "있음(직접 읽음)",
       "record_id": "p3_directory_1906_rondon",
       "era_ids": [
-        1
+        0
       ],
       "origin_region": "EN",
       "original_language": "en",
@@ -40531,7 +40542,10 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0,
+        1,
+        2,
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -41499,7 +41513,8 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        1,
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -41530,7 +41545,9 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        2,
+        3,
+        4
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -41561,7 +41578,10 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        1,
+        2,
+        3,
+        4
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -41592,7 +41612,8 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        1,
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -41626,8 +41647,7 @@
       "source_check": "있음(직접 읽음)",
       "record_id": "p3_nak_myeongdong_cathedral",
       "era_ids": [
-        0,
-        1
+        0
       ],
       "origin_region": "KR",
       "original_language": "ko",
@@ -42067,7 +42087,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42623,7 +42643,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42654,7 +42674,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42689,7 +42709,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42724,7 +42744,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42755,7 +42775,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42790,7 +42810,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -42825,6 +42845,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -43132,6 +43153,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -43163,7 +43185,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -43194,7 +43216,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -43229,7 +43251,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -43264,7 +43286,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -43299,7 +43321,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -44711,7 +44733,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        4
+        5
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -45626,7 +45648,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        3
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -45699,7 +45721,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        3
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -45752,7 +45774,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        3
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -47589,6 +47611,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        3,
         4
       ],
       "reality_type": "real",
@@ -47962,6 +47985,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        2,
         3
       ],
       "reality_type": "real",
@@ -48184,41 +48208,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
-      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
-      "rights_and_usage": "만료저작물 (1930년 신문, 국립중앙도서관 공개)",
-      "record_id": "p3_kn_19300816_adachi_seoul",
-      "title": "경성일보 1930년 8월 16일 — 서울 재판에 오는 변호사 아다치",
-      "date_or_period": "1930-08-16",
-      "target_building_ids": [],
-      "summary": "경성지방법원의 뇌물 사건 재판을 전한 기사다. 형사 변론으로 이름난 오사카변호사회 회장 아다치 신자부로가 피고를 변호하러 온다고 했다. 아다치는 小笛事件에서 히로카와를 변호한 사람이다.",
-      "key_excerpt_or_fact": "「大阪から刑事辯論界の雄として驍名を馳せてゐる大阪辯護士會長足立進三郎」",
-      "source_title": "京城日報 1930년 8월 16일 2면 「次回には足立氏も來る」",
-      "archive_ref": "CNTS-00120989734",
-      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00120989734",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": "",
-      "relative_media_path": "supplement_20261223/plates/163_kn_19300816_adachi_seoul.jpg",
-      "media_type": "1차 원판 도판",
-      "media_format_or_resolution": "PNG 1매",
-      "visual_description": "京城日報 1930년 8월 16일 2면 「次回には足立氏も來る」 가운데 이 이야기가 실린 부분"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
         2
       ],
       "reality_type": "real",
@@ -48289,8 +48278,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        1,
-        2
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -48310,125 +48298,6 @@
       "source_title": "緒方正義, 『九大と人物』(1926) 76번 그림",
       "archive_ref": "info:ndljp/pid/940236",
       "source_url": "https://dl.ndl.go.jp/pid/940236",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
-      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
-      "rights_and_usage": "만료저작물 (1935년 신문, 국립중앙도서관 공개)",
-      "record_id": "p3_kn_19351206_takayama_president",
-      "title": "경성일보 1935년 12월 6일 — 경성제국대학 총장으로 뽑힌 다카야마",
-      "date_or_period": "1935-12-06",
-      "target_building_ids": [
-        "daehan_main"
-      ],
-      "summary": "경성제국대학 교수들이 다음 총장으로 뽑은 나가사키의과대학 학장 다카야마 마사오가 자리를 받아들였다는 소식이 사실이 아니라는 기사다.",
-      "key_excerpt_or_fact": "「同學長の城大總長就任の正式承諾の報は全く虛報と判明するに至つてゐる」",
-      "source_title": "京城日報 1935년 12월 6일 1면 「城大後任總長問題 五里霧中の觀」",
-      "archive_ref": "CNTS-00128757103",
-      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00128757103",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [
-        {
-          "id": "daehan_main",
-          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
-          "center_xz": [
-            0,
-            0
-          ],
-          "ground_y": 52.25,
-          "height": 14.13,
-          "eras": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
-        }
-      ],
-      "spatial_anchor": "대한의원 본관",
-      "anchor_precision": "site_wide",
-      "relative_card_path": "",
-      "relative_media_path": "supplement_20261223/plates/166_kn_19351206_takayama_president.jpg",
-      "media_type": "1차 원판 도판",
-      "media_format_or_resolution": "PNG 1매",
-      "visual_description": "京城日報 1935년 12월 6일 1면 「城大後任總長問題 五里霧中の觀」 가운데 이 이야기가 실린 부분"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko_hanja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_da_19350621_yi_sutak",
-      "title": "동아일보 1935년 6월 21일 — 감정으로 살아난 사형수 이수탁",
-      "date_or_period": "1935-06-21",
-      "target_building_ids": [],
-      "summary": "아버지를 해쳤다는 혐의로 사형을 선고받고 아홉 해 동안 갇혀 있던 이수탁이 무죄를 받았다는 기사다. 재판장이 원래의 판결을 깨고 무죄를 선고하자 방청석에서 박수가 나왔다고 했다.",
-      "key_excerpt_or_fact": "「原審判决을 破棄하고 無罪로함」",
-      "source_title": "동아일보 1935년 6월 21일 2면 「三死에서一生한李洙倬」",
-      "archive_ref": "1935062100209202001",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1935062100209202001&officeId=00020&publishDate=1935-06-21",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko_hanja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_da_19350516_mita_opinion",
-      "title": "동아일보 1935년 5월 16일 — 도쿄제국대학에서 온 감정서",
-      "date_or_period": "1935-05-16",
-      "target_building_ids": [],
-      "summary": "이수탁 사건의 재판에 쓰인 도쿄제국대학의 감정서를 실은 기사다. 미타 사다노리 등이 앞서 나온 감정을 다시 살피고, 아편 중독으로 숨졌다고 인정하지 않았다. 이 감정이 이수탁의 목숨을 가를 열쇠라고 적었다.",
-      "key_excerpt_or_fact": "「李健鎬의死因을阿片中毒으론不認定」 / 「동대학 교수 의학박사삼전정측(三田定則)과」",
-      "source_title": "동아일보 1935년 5월 16일 2면 이수탁 사건 「鑑定書全文」",
-      "archive_ref": "1935051600209102006",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1935051600209102006&officeId=00020&publishDate=1935-05-16",
       "wave": "13차",
       "era_scheme": "viewer8",
       "resolved_anchors": [],
@@ -48737,6 +48606,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        2,
         3
       ],
       "reality_type": "real",
@@ -49040,41 +48910,6 @@
       "source_tier": "primary_press",
       "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
       "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
-      "rights_and_usage": "만료저작물 (1928년 신문, 국립중앙도서관 공개)",
-      "record_id": "p3_cs_19281228_tabata_memorial",
-      "title": "조선신문 1928년 12월 28일 — 숨진 경찰의 추도회와 유족",
-      "date_or_period": "1928-12-28",
-      "target_building_ids": [],
-      "summary": "의거 2년 뒤 숨진 경부보 다바타의 추도회를 연다는 기사다. 아내와 아이는 고향 구마모토로 돌아가 있어, 총독부에서 일하는 동생이 대신 나온다고 했다.",
-      "key_excerpt_or_fact": "「鄕里熊本に歸省せる妻子代りに警務局在勤の同氏弟田畑又雄氏が列席すると」",
-      "source_title": "朝鮮新聞 1928년 12월 28일 5면 「犧牲警官の追悼會」",
-      "archive_ref": "CNTS-00099273732",
-      "source_url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00099273732",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": "",
-      "relative_media_path": "supplement_20261223/plates/172_cs_19281228_tabata_memorial.jpg",
-      "media_type": "1차 원판 도판",
-      "media_format_or_resolution": "PNG 1매",
-      "visual_description": "朝鮮新聞 1928년 12월 28일 5면 「犧牲警官の追悼會」 가운데 이 이야기가 실린 부분"
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ja",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "국립중앙도서관 대한민국 신문 아카이브",
-      "verification_method": "신문 원본 면의 그림을 열어 기사 글자를 읽음",
       "rights_and_usage": "만료저작물 (1944년 신문, 국립중앙도서관 공개)",
       "record_id": "p3_kn_19441108_takagi_obituary",
       "title": "경성일보 1944년 11월 8일 — 대학병원에서 숨진 다카기 요시에",
@@ -49142,37 +48977,6 @@
       "source_title": "동아일보 1947년 12월 6일 2면 「羅錫疇義士追悼式」",
       "archive_ref": "1947120600209202001",
       "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1947120600209202001&officeId=00020&publishDate=1947-12-06",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        6
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_da_19780304_yi_hwaik_obituary",
-      "title": "동아일보 1978년 3월 4일 — 이화익의 부고",
-      "date_or_period": "1978-03-04",
-      "target_building_ids": [],
-      "summary": "나석주와 함께 가려다 붙잡혀 옥살이를 한 이화익이 1978년 3월 2일 78세로 숨졌다는 부고다. 광복회장을 지냈다고 적었다.",
-      "key_excerpt_or_fact": "「獨立鬪士 李化翼옹」",
-      "source_title": "동아일보 1978년 3월 4일 7면 「獨立鬪士 李化翼옹」",
-      "archive_ref": "1978030400209207019",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1978030400209207019&officeId=00020&publishDate=1978-03-04",
       "wave": "13차",
       "era_scheme": "viewer8",
       "resolved_anchors": [],
@@ -49268,6 +49072,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
+        2,
         3
       ],
       "reality_type": "real",
@@ -49709,7 +49514,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        4
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -50005,37 +49810,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        6
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "newspaper_article",
-      "source_tier": "primary_press",
-      "source_institution": "네이버 뉴스라이브러리",
-      "verification_method": "신문 기사의 공개된 전문 글자를 읽음",
-      "rights_and_usage": "네이버 뉴스라이브러리 열람 자료 (짧은 구절만 인용)",
-      "record_id": "p3_ch_19861209_jeong_obituary",
-      "title": "조선일보 1986년 12월 9일 — 정구충의 부고",
-      "date_or_period": "1986-12-09",
-      "target_building_ids": [],
-      "summary": "의사 정구충이 1986년 12월 8일 91세로 숨졌다는 부고다. 경성여자의학전문학교 교수와 서울여자의과대학장을 지냈다고 적었다.",
-      "key_excerpt_or_fact": "「경성여자의전교수 서울여자의대학장등을 역임했다」",
-      "source_title": "조선일보 1986년 12월 9일 11면 「원로醫學者 鄭求忠씨 별세」",
-      "archive_ref": "1986120900239111012",
-      "source_url": "https://newslibrary.naver.com/viewer/index.naver?articleId=1986120900239111012&officeId=00023&publishDate=1986-12-09",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
         7
       ],
       "reality_type": "real",
@@ -50182,7 +49956,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        7
+        6
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -50265,68 +50039,6 @@
       "source_title": "徳島新聞社 편, 『徳島年鑑』 1977年版 59번 그림",
       "archive_ref": "info:ndljp/pid/9770040",
       "source_url": "https://dl.ndl.go.jp/pid/9770040",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        7
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "primary_official",
-      "source_institution": "四国厚生支局(시코쿠 후생지국)",
-      "verification_method": "공개된 목록 파일의 글자를 읽음(인터넷 보관본)",
-      "rights_and_usage": "일본 정부 공개 자료 (출처를 적고 인용)",
-      "record_id": "p3_web_kawamura_clinic_list_2023",
-      "title": "보험 의료기관 목록(2023년 8월) — 이름이 그대로 남은 가와무라 의원",
-      "date_or_period": "2023-08-01",
-      "target_building_ids": [],
-      "summary": "일본 정부가 공개하는 도쿠시마현의 보험 의료기관 목록이다. 이시이초 우라쇼의 川村医院이 내과·정신과·신경과·심료내과를 보는 진료소로 있고, 법인의 이사장과 병원의 관리자가 모두 도이(土井章良)로 적혀 있다.",
-      "key_excerpt_or_fact": "「川村医院」 / 「土井 章良」 / 「内 精 神 心内」",
-      "source_title": "四国厚生支局, 「コード内容別医療機関一覧表」 徳島県 医科 令和5年8月1日現在 58쪽",
-      "archive_ref": "000286847",
-      "source_url": "https://web.archive.org/web/20230822/https://kouseikyoku.mhlw.go.jp/shikoku/gyomu/gyomu/hoken_kikan/shitei/000286847.pdf",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        7
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "primary_official",
-      "source_institution": "四国厚生支局(시코쿠 후생지국)",
-      "verification_method": "공개된 목록 파일의 글자를 읽고 이름과 번호로 찾음",
-      "rights_and_usage": "일본 정부 공개 자료 (출처를 적고 인용)",
-      "record_id": "p3_web_kawamura_clinic_list_2026",
-      "title": "보험 의료기관 목록(2026년 12월) — 목록에서 빠진 가와무라 의원",
-      "date_or_period": "2026-12-01",
-      "target_building_ids": [],
-      "summary": "같은 목록의 2026년 12월판이다. 2023년 8월판에 있던 川村医院의 이름과 번호가 없다. 앞뒤 번호의 다른 진료소들은 그대로 있다.",
-      "key_excerpt_or_fact": "「令和8年12月1日現在 医科 現存/休止」",
-      "source_title": "四国厚生支局, 「コード内容別医療機関一覧表」 徳島県 医科 令和8年12月1日現在",
-      "archive_ref": "000509138",
-      "source_url": "https://kouseikyoku.mhlw.go.jp/shikoku/000509138.pdf",
       "wave": "13차",
       "era_scheme": "viewer8",
       "resolved_anchors": [],
@@ -50919,8 +50631,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-23",
       "era_ids": [
-        0,
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -50940,38 +50651,6 @@
       "source_title": "한국민족문화대백과사전 「순명효황후」(한희숙 집필)",
       "archive_ref": "E0031888",
       "source_url": "https://encykorea.aks.ac.kr/Article/E0031888",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [],
-      "spatial_anchor": "대한의원 · 연건동 일대 (외부 연계 기록)",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-23",
-      "era_ids": [
-        2,
-        3
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "real_figure",
-      "source_tier": "secondary_official",
-      "source_institution": "한국학중앙연구원",
-      "verification_method": "공개된 전문을 읽음",
-      "rights_and_usage": "공공기관 공개 자료",
-      "record_id": "p3_encykorea_iwangjik",
-      "title": "한국민족문화대백과사전 — 이왕직은 어떤 기구였나",
-      "date_or_period": "1910～1945",
-      "target_building_ids": [],
-      "summary": "일제강점기에 옛 대한제국 황실의 일을 맡은 기구 이왕직을 설명한 글이다. 일본이 황실을 이왕가로 낮추면서 궁내부를 이어 만들었고, 조선총독부가 아니라 일본 궁내성에 딸려 있었다. 사무와 직원, 재정은 조선총독이 감독했다고 적었다.",
-      "key_excerpt_or_fact": "「조선총독부가 아닌 일본의 궁내성(宮內省)에 소속된 기구였다」",
-      "source_title": "한국민족문화대백과사전 「이왕직」(신명호 집필)",
-      "archive_ref": "E0045238",
-      "source_url": "https://encykorea.aks.ac.kr/Article/E0045238",
       "wave": "13차",
       "era_scheme": "viewer8",
       "resolved_anchors": [],
@@ -51583,59 +51262,6 @@
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
-      "origin_region": "KR",
-      "original_language": "ko_hanja",
-      "category": "historical_story",
-      "source_tier": "primary_record",
-      "target_building_ids": [
-        "daehan_main"
-      ],
-      "source_institution": "국사편찬위원회 조선왕조실록",
-      "verification_method": "고종실록의 국역과 원문을 읽음",
-      "rights_and_usage": "국사편찬위원회 조선왕조실록 열람 자료",
-      "record_id": "p4_gojong_19000417_medal_ordinance",
-      "title": "고종실록 1900년 4월 17일 — 훈장 조례의 등급과 다는 곳",
-      "date_or_period": "1900-04-17",
-      "summary": "대한제국이 1900년에 반포한 칙령 제13호 훈장 조례다. 태극장은 8등급이고, 8등에서 시작해 정해진 햇수를 근무하면 한 등급씩 올라간다. 2등의 부장과 3등은 끈으로 목 밑에 달고, 4등에서 8등까지는 왼쪽 가슴에 단다. 6등 이상의 주임관은 9년 이상 근무해야 처음으로 6등장을 받는다. 특별한 공이 있으면 햇수와 관계없이 받을 수 있다.",
-      "key_excerpt_or_fact": "「三等은 中綬로 喉下에 佩」 / 「四等至八等은 小綬로 左肋에 佩」 / 「奏任官六等以上과 陸海軍尉官中九年以上勤勞」",
-      "source_title": "고종실록 40권, 고종 37년 4월 17일 양력 2번째기사 「훈장 조례를 반포하다」",
-      "archive_ref": "kza_13704017_002",
-      "source_url": "https://sillok.history.go.kr/id/kza_13704017_002",
-      "wave": "13차",
-      "era_scheme": "viewer8",
-      "resolved_anchors": [
-        {
-          "id": "daehan_main",
-          "name": "대한의원 본관 (현 서울대병원 의학박물관)",
-          "center_xz": [
-            0,
-            0
-          ],
-          "ground_y": 52.25,
-          "height": 14.13,
-          "eras": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
-        }
-      ],
-      "spatial_anchor": "대한의원 본관",
-      "anchor_precision": "site_wide",
-      "relative_card_path": ""
-    },
-    {
-      "track": "p3_report_basis",
-      "collected_date": "2026-12-24",
-      "era_ids": [
-        1
-      ],
-      "reality_type": "real",
-      "source_check": "있음(직접 읽음)",
       "origin_region": "JP",
       "original_language": "ja",
       "category": "historical_story",
@@ -51689,7 +51315,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -51909,7 +51535,9 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0,
+        1,
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -51966,7 +51594,10 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0,
+        1,
+        2,
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52023,7 +51654,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -52076,7 +51707,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52129,6 +51760,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -52186,6 +51818,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -52504,7 +52137,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52557,7 +52190,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52614,7 +52247,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52667,7 +52300,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52720,7 +52353,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52773,7 +52406,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -52826,7 +52459,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -52879,7 +52512,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -52932,7 +52565,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -52985,7 +52618,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -53042,7 +52675,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -53095,7 +52728,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -53205,7 +52838,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -53258,7 +52891,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -53315,6 +52948,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -53368,7 +53002,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -53421,7 +53055,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        2
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -53474,7 +53108,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -53527,7 +53161,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        3
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -53580,7 +53214,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -53633,6 +53267,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
+        0,
         1
       ],
       "reality_type": "real",
@@ -53739,7 +53374,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-24",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -55479,6 +55114,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-25",
       "era_ids": [
+        2,
         3
       ],
       "reality_type": "real",
@@ -56704,7 +56340,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-25",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(일부 확인 못 함)",
@@ -57261,6 +56897,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-25",
       "era_ids": [
+        2,
         3
       ],
       "reality_type": "real",
@@ -57984,7 +57621,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-25",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -58015,7 +57652,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-25",
       "era_ids": [
-        1
+        0
       ],
       "reality_type": "real",
       "source_check": "있음(직접 읽음)",
@@ -58582,8 +58219,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-26",
       "era_ids": [
-        1,
-        2
+        1
       ],
       "reality_type": "real",
       "online_access": "metadata_only",
@@ -58669,7 +58305,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-26",
       "era_ids": [
-        2
+        1
       ],
       "reality_type": "real",
       "online_access": "metadata_only",
@@ -58981,7 +58617,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-26",
       "era_ids": [
-        1,
         2
       ],
       "reality_type": "real",
@@ -59018,7 +58653,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-26",
       "era_ids": [
-        2,
         3
       ],
       "reality_type": "real",
@@ -59111,7 +58745,6 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-26",
       "era_ids": [
-        2,
         3
       ],
       "reality_type": "real",
@@ -60221,8 +59854,7 @@
       "track": "p3_report_basis",
       "collected_date": "2026-12-26",
       "era_ids": [
-        1,
-        4
+        1
       ],
       "reality_type": "real",
       "online_access": "public",
@@ -60417,6 +60049,7 @@
       "title": "110年の歩み — 여자미술학교를 이은 사토 시즈와 사토 스스무",
       "date_or_period": "1901～1919년의 일 (2010년 작성)",
       "era_ids": [
+        0,
         1,
         2
       ],
@@ -60451,6 +60084,7 @@
       "title": "佐藤家（佐藤進の家系図・子孫） — 사토 스스무와 준텐도 사토가의 계보",
       "date_or_period": "2020-03-19 (1845～1921년의 일)",
       "era_ids": [
+        0,
         2
       ],
       "era_scheme": "viewer8",
@@ -60541,6 +60175,7 @@
       "title": "4、幕末から明治の佐藤家・順天堂 — 사토 스스무의 입문, 혼인, 베를린 유학과 준텐도 경영",
       "date_or_period": "2024-04-01 (1859～1919년의 일)",
       "era_ids": [
+        0,
         2
       ],
       "era_scheme": "viewer8",
@@ -60664,6 +60299,7 @@
       "title": "東京都文京区本駒込 吉祥寺 佐藤進墓 — 도쿄 기치조지의 사토 스스무 묘소",
       "date_or_period": "2024-09-06 (1867～1908년의 일)",
       "era_ids": [
+        0,
         1
       ],
       "era_scheme": "viewer8",
@@ -60730,7 +60366,6 @@
       "title": "日本初のドクトル 佐藤進の遺墨 — 고향 히타치오타에서 연 사토 스스무 유묵전",
       "date_or_period": "2017-05-10～2017-07-12",
       "era_ids": [
-        1,
         7
       ],
       "era_scheme": "viewer8",
@@ -60765,7 +60400,8 @@
       "date_or_period": "1868～1912 (메이지 시대, 만든 해는 적혀 있지 않음)",
       "era_ids": [
         0,
-        1
+        1,
+        2
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "지바현 사쿠라시",
@@ -60864,6 +60500,7 @@
       "title": "「佐藤進と順天堂大学」について — 사토 스스무 약연보(1845～1921)",
       "date_or_period": "2021-05-20 (1845～1921년의 일)",
       "era_ids": [
+        0,
         1,
         2
       ],
@@ -60931,6 +60568,7 @@
       "title": "佐倉順天堂に関わった人物たち — 사쿠라시가 정리한 사토 스스무의 약력",
       "date_or_period": "2026-05-12 (1845～1921년의 일)",
       "era_ids": [
+        0,
         2
       ],
       "era_scheme": "viewer8",
@@ -61597,6 +61235,7 @@
       "title": "福島県に関係する人物として芳賀栄次郎さんという方がいるとのことですが — 후쿠시마현립도서관이 답한 하가 에이지로의 이력과 문헌",
       "date_or_period": "2019-03-15 (1864～1953년의 일)",
       "era_ids": [
+        0,
         4
       ],
       "era_scheme": "viewer8",
@@ -61762,6 +61401,8 @@
       "title": "志賀潔（赤痢菌の発見） — 이질균의 발견과 경성에서 보낸 50대, 1924년 서명이 있는 시가 기요시의 초상",
       "date_or_period": "2024-06-10 (1896～1951년의 일)",
       "era_ids": [
+        0,
+        2,
         3,
         4
       ],
@@ -61831,6 +61472,7 @@
       "date_or_period": "2007～2009 (1899～1945년의 일)",
       "era_ids": [
         0,
+        1,
         2,
         3
       ],
@@ -61933,6 +61575,7 @@
       "title": "明治･大正･昭和期の細菌学者、志賀潔(宮城県） — 1898년 도쿄아사히신문의 이질균 발견 보도와 시가 기요시의 이력",
       "date_or_period": "2013-01-26 (1870～1957년의 일)",
       "era_ids": [
+        0,
         2,
         3,
         4
@@ -62003,6 +61646,7 @@
       "title": "志賀 潔 -赤痢菌を発見する- — 미야기현 초·중학교 교재 『미래로의 가교』의 시가 기요시 이야기",
       "date_or_period": "2021-04-12 (1870～1949년의 일)",
       "era_ids": [
+        0,
         4
       ],
       "era_scheme": "viewer8",
@@ -62801,6 +62445,8 @@
       "title": "荒木教授時代 — 아라키 도라사부로 문하에서 배운 사토 고조",
       "date_or_period": "1899～1915",
       "era_ids": [
+        0,
+        1,
         2,
         3
       ],
@@ -62869,6 +62515,7 @@
       "title": "DNDメルマガ vol.245 — 사토 고조의 발자취를 찾아가는 서울 답사와 1928년 부속의원 지진제 사진",
       "date_or_period": "2007-10-10 (1902～1960년의 일)",
       "era_ids": [
+        0,
         1,
         2,
         3,
@@ -63599,6 +63246,7 @@
       "title": "『アイヌ民族の遺骨は告発する』の紹介 — 구보 다케시의 연구와 경성의학전문학교 학생들의 항의를 다룬 글의 목차",
       "date_or_period": "2017 (1907～1922년의 일)",
       "era_ids": [
+        0,
         1,
         2
       ],
@@ -64828,41 +64476,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w07b_en_western_people_allen_ymj_2017_pmc5447096",
-      "track": "w07b_en_western_people",
-      "origin_region": "EN",
-      "original_language": "en",
-      "category": "real_figure",
-      "source_tier": "C_secondary_lead",
-      "reality_type": "real",
-      "title": "Allen (Horace N. Allen, 安連, 1858–1932) — 의사이자 선교사, 외교관이던 호러스 알렌의 생애",
-      "date_or_period": "2017 (1858～1932년의 일)",
-      "era_ids": [
-        0,
-        1,
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "제중원",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "연세대학교 의과대학의 여인석과 윤도흠이 쓴 호러스 알렌의 약전이다. 알렌은 1884년 9월 20일 제물포에 도착했고, 그해 12월 갑신정변 때 크게 다친 민영익을 치료해 고종의 신임을 얻었다. 그의 제안으로 1885년 4월 10일 제중원이 문을 열었고, 이듬해 의학교육을 시작했다. 1897년 주한 미국 공사가 되었으나 미국의 대한 정책에 반대하다가 1905년 해임되어 6월 9일 한국을 떠났으며, 1932년 12월 11일에 숨졌다.",
-      "key_excerpt_or_fact": "upon approval from the Board on July 22, he arrived in Jemulpo on September 20. … Allen first appeared as a physician in the Gapsin Coup, which occurred on December 4, 1884. Allen saved the life of Young-ik Min, a royal relative who suffered a fatal injury in the midst of the Gapsin Coup, through Western medical techniques. … The Joseon government immediately accepted the suggestion of Allen, and as a result, the Chejungwon, the first Westernized hospital, opened on April 10, 1885. … After 1 year from the opening of the hospital, Allen established a medical school as he planned at the beginning and started medical education to selected students. … appointed as the U.S. minister and consul general in Korea on July 27, 1897. … Allen left his long-time beloved Joseon on June 9, 1905 … he died at the age of 74, on December 11, 1932.",
-      "key_excerpt_ko": "7월 22일 선교본부의 승인을 받아 9월 20일 제물포에 도착했다. … 알렌이 의사로 처음 나선 것은 1884년 12월 4일에 일어난 갑신정변 때였다. 알렌은 갑신정변의 와중에 치명상을 입은 왕실의 친척 민영익의 목숨을 서양 의술로 구했다. … 조선 정부는 알렌의 제안을 곧바로 받아들였고, 그 결과 최초의 서양식 병원인 제중원이 1885년 4월 10일에 문을 열었다. … 병원이 문을 연 지 1년 뒤 알렌은 처음 계획한 대로 의학교를 세우고 선발한 학생들에게 의학교육을 시작했다. … 1897년 7월 27일 주한 미국 공사 겸 총영사에 임명되었다. … 알렌은 오랫동안 사랑한 조선을 1905년 6월 9일에 떠났다 … 1932년 12월 11일 일흔네 살로 숨졌다.",
-      "source_title": "In-Sok Yeo · Do Heum Yoon, Yonsei Medical Journal 58(4), 2017",
-      "source_institution": "Yonsei University College of Medicine",
-      "archive_ref": "58권 4호 685～688쪽",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5447096/",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w07b_en_western_people_huber_studeo_ostasiendeutsche",
       "track": "w07b_en_western_people",
       "origin_region": "EN",
@@ -65376,6 +64989,8 @@
       "title": "中村與資平─世界を見た日本人建築家 — 바다를 건넌 1905년 동기 건축가들과 구니에다 히로시",
       "date_or_period": "2011 (1905～1943년의 일)",
       "era_ids": [
+        0,
+        1,
         2,
         3
       ],
@@ -65632,40 +65247,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w10_jp_genealogy_city_alumni_jahis_who8_mita_sadanori",
-      "track": "w10_jp_genealogy_city_alumni",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "real_figure",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "三田定則 (人事興信録 第8版) — 1928년 인명록에 실린 도쿄제국대학 교수 미타 사다노리",
-      "date_or_period": "1928-07 (1876～1928년의 일)",
-      "era_ids": [
-        2,
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "일본 도쿄",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "일본의 인명록 『인사흥신록』 제8판의 미타 사다노리 항목이다. 미타는 1876년에 태어난 이와테현 사람으로 1901년 도쿄제국대학 의과대학을 졸업했고 1903년 미타 집안의 양자가 되었다. 조수와 조교수를 거쳐 독일과 프랑스에서 법의학을 공부했고, 1914년 의학박사 학위를 받았다. 1928년 당시 도쿄제국대학 의학부 교수였다.",
-      "key_excerpt_or_fact": "君は岩手縣士族關定昌の三男にして三田義正の養甥なり明治九年一月を以て生れ同三十六年三田家の養子となる同三十四年東京帝國大學醫科大學を卒業し同大學助手同助教授を經て法醫學硏究の爲獨佛兩國に留學し大正三年醫學博士の學位を受く現に東京帝國大學教授にして醫學部勤務たり",
-      "key_excerpt_ko": "그는 이와테현 사족 關定昌의 셋째 아들이고 三田義正의 양조카이다. 1876년 1월에 태어나 1903년 미타 집안의 양자가 되었다. 1901년 도쿄제국대학 의과대학을 졸업하고 같은 대학 조수와 조교수를 거쳐 법의학을 연구하러 독일과 프랑스에 유학했으며, 1914년 의학박사 학위를 받았다. 지금 도쿄제국대학 교수로 의학부에 근무한다.",
-      "source_title": "人事興信録 第8版 (1928)",
-      "source_institution": "名古屋大学大学院法学研究科",
-      "archive_ref": "",
-      "source_url": "https://jahis.law.nagoya-u.ac.jp/who/docs/who8-21273",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w01_jp_people_1_mita_morioka_city_bio",
       "track": "w01_jp_people_1",
       "origin_region": "JP",
@@ -65701,39 +65282,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w01_jp_people_1_mita_ndl_1930_forensic",
-      "track": "w01_jp_people_1",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "literature_essay",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "法醫學講話 — 미타 사다노리의 법의학 책(1930년)",
-      "date_or_period": "1930",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "일본 도쿄",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "미타 사다노리가 쓴 법의학 책의 속표지다. 1930년 도쿄의 쇼카도서점에서 냈고, 저자를 의학박사, 도쿄제국대학 교수로 적었다.",
-      "key_excerpt_or_fact": "法醫學講話 三田定則 醫學博士 東京帝國大學教授 1930 東京 松華堂書店 發行",
-      "key_excerpt_ko": "법의학강화, 미타 사다노리, 의학박사, 도쿄제국대학 교수, 1930, 도쿄 쇼카도서점 발행",
-      "source_title": "三田定則 『法醫學講話』 (松華堂書店, 1930)",
-      "source_institution": "国立国会図書館",
-      "archive_ref": "info:ndljp/pid/1050756",
-      "source_url": "https://lab.ndl.go.jp/dl/book/1050756",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "원문 쪽 그림을 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "supplement_20261228/images/w01_mita_sadanori_1930_forensic_title.jpg",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w10_jp_genealogy_city_alumni_jahis_who8_kobayashi_harujiro",
       "track": "w10_jp_genealogy_city_alumni",
       "origin_region": "JP",
@@ -65744,7 +65292,6 @@
       "title": "小林晴治郞 (人事興信録 第8版) — 1928년 인명록에 실린 총독부의원 기사 고바야시 하루지로",
       "date_or_period": "1928-07 (1884～1928년의 일)",
       "era_ids": [
-        1,
         2,
         3
       ],
@@ -66278,7 +65825,7 @@
       "title": "藤田嗣治・藤田嗣章 — 다테야마 호조에 반세기 동안 본적을 둔 후지타 쓰구아키와 아들 쓰구하루",
       "date_or_period": "2019-08-30 (1868～1922년의 일)",
       "era_ids": [
-        1,
+        0,
         2
       ],
       "era_scheme": "viewer8",
@@ -66580,6 +66127,7 @@
       "title": "『同仁会三十年史』 派遣医師氏名表 — 동인회가 대한의원에 보낸 사사키 시호시 등 다섯 사람",
       "date_or_period": "1932 (오쿠마 회장 시대의 일)",
       "era_ids": [
+        0,
         1
       ],
       "era_scheme": "viewer8",
@@ -67410,9 +66958,7 @@
         0,
         1,
         2,
-        3,
         4,
-        5,
         6
       ],
       "era_scheme": "viewer8",
@@ -68043,7 +67589,8 @@
       "title": "鶴田善重 『人事興信錄』 第8版 — 대한의원 의관 겸 의학교 교수를 지낸 쓰루타 요시시게의 이력",
       "date_or_period": "1928-07 (1907～1920년의 일)",
       "era_ids": [
-        1
+        1,
+        2
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "",
@@ -68056,40 +67603,6 @@
       "source_institution": "名古屋大学大学院法学研究科 『人事興信録』データベース",
       "archive_ref": "제8판 鶴田善重",
       "source_url": "https://jahis.law.nagoya-u.ac.jp/who/docs/who8-14695",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
-      "record_id": "r2_w10_jp_genealogy_city_alumni_jahis_who8_yoshida_junichiro",
-      "track": "w10_jp_genealogy_city_alumni",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "real_figure",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "吉田準一郞 『人事興信錄』 第8版 — 도자혜의원장을 거친 청주의원장 요시다 준이치로의 이력",
-      "date_or_period": "1928-07 (1920～1927년의 일)",
-      "era_ids": [
-        2,
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "충청북도 청주의원",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "1928년 7월에 나온 『인사흥신록』 제8판에 실린 요시다 준이치로의 이력이다. 가가와현 출신으로 1909년 도쿄제국대학 의과대학을 졸업하고 병리학 교실과 사토 외과교실에서 배웠다. 1913년 야마구치현병원 외과부장, 1920년 일본적십자사 야마구치지부병원 외과의장이 되었고, 같은 해 조선총독부 도자혜의원장으로 옮겨 1928년 당시 충청북도 청주의원장이었다. 1925년 11월 총독부에서 구미 출장을 명받아 각국의 대학과 의사위생 상태를 시찰하고 1927년 1월에 돌아왔으며, 1926년 의학박사 학위를 받았다.",
-      "key_excerpt_or_fact": "大正二年山口縣病院外科部長となり同九年日本赤十字社山口支部病院外科醫長に任じ更に同年朝鮮總督府道慈惠醫院長に轉じ現に忠清北道清州醫院長たり同十四年十一月朝鮮總督府より歐米各國に出張を命ぜられ海外各國の大學並に醫事衞生狀態を視察昭和二年一月歸朝歸任現在に及ぶ大正十五年醫學博士の學位を受く",
-      "key_excerpt_ko": "1913년 야마구치현병원 외과부장이 되었고 1920년 일본적십자사 야마구치지부병원 외과의장에 임명되었으며, 다시 같은 해 조선총독부 도자혜의원장으로 옮겨 지금 충청북도 청주의원장이다. 1925년 11월 조선총독부에서 구미 각국 출장을 명받아 해외 각국의 대학과 의사위생 상태를 시찰하고 1927년 1월 귀국해 임지로 돌아와 지금에 이른다. 1926년 의학박사 학위를 받았다.",
-      "source_title": "『人事興信録』第8版(1928) — 吉田準一郞 (第8版)",
-      "source_institution": "名古屋大学大学院法学研究科 『人事興信録』データベース",
-      "archive_ref": "제8판 吉田準一郞",
-      "source_url": "https://jahis.law.nagoya-u.ac.jp/who/docs/who8-24439",
       "source_check": "있음(직접 읽음)",
       "verification_method": "공개된 웹 문서를 열어 읽음",
       "rights_and_usage": "소장처의 이용 조건을 따른다",
@@ -68311,7 +67824,6 @@
       "title": "御署名原本・昭和三年・勅令第九八号・高等官官等俸給令中改正 — 총독부의원장과 의관의 이름을 지운 고등관 봉급령 개정",
       "date_or_period": "1928-05-28",
       "era_ids": [
-        2,
         3
       ],
       "era_scheme": "viewer8",
@@ -69244,7 +68756,6 @@
       "title": "京城帝国大学附属図書館和漢書書名目録 第2輯 第1冊 — 경성제대 도서관이 가진 『조선총독부의원 연보』와 경성의전 일람",
       "date_or_period": "1931～1935",
       "era_ids": [
-        2,
         3
       ],
       "era_scheme": "viewer8",
@@ -71577,40 +71088,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w15_jp_prefecture_city_museums_hamamatsu_nakamura_yoshihei",
-      "track": "w15_jp_prefecture_city_museums",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "real_figure",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "中村與資平関連資料 年譜 — 조선은행 본점을 설계한 건축가 나카무라 요시헤이의 경성 활동",
-      "date_or_period": "1908～1915",
-      "era_ids": [
-        1,
-        2
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "경성",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "하마마쓰시립중앙도서관이 공개한 건축가 나카무라 요시헤이(中村與資平)의 연보이다. 1908년 제일은행 한국총지점의 설계를 맡아 제일은행 임시건축부 공무장으로 경성에 왔고, 조선은행 본점이 된 그 건물은 1912년 1월에 준공했다. 그해 조선은행 건축고문이 되었고 4월 경성에 나카무라건축사무소를 열었다. 1913년 선린상업학교, 1915년 기독교청년회관도 그의 작품으로 적혀 있다.",
-      "key_excerpt_or_fact": "1908 M41 28 第一銀行韓国総支店の設計を担当 … 第一銀行臨時建築部工務長として京城に渡る … 1912 M45 32 1月朝鮮銀行本店竣工 … 朝鮮銀行建築顧問に就任 … 4月中村建築事務所開設(京城市)",
-      "key_excerpt_ko": "1908년(메이지 41년, 28세) 제일은행 한국총지점의 설계를 담당 … 제일은행 임시건축부 공무장으로 경성으로 건너감 … 1912년(메이지 45년, 32세) 1월 조선은행 본점 준공 … 조선은행 건축고문에 취임 … 4월 나카무라건축사무소 개설(경성시)",
-      "source_title": "浜松市文化遺産デジタルアーカイブ — 中村與資平関連資料",
-      "source_institution": "静岡県浜松市立中央図書館（ADEAC）",
-      "archive_ref": "",
-      "source_url": "https://adeac.jp/hamamatsu-city/texthtml/d200110/mp200060-200110/ht003270",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w15_jp_prefecture_city_museums_gifu_yaotsu_sugihara_keijo_med",
       "track": "w15_jp_prefecture_city_museums",
       "origin_region": "JP",
@@ -71710,39 +71187,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w15_jp_prefecture_city_museums_ymg_arase_letter_keijo_1931",
-      "track": "w15_jp_prefecture_city_museums",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "荒瀬進書状（京城） — 1931년 1월 경성의 아라세 스스무가 야마구치에 보낸 편지",
-      "date_or_period": "1931-01-13",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "경성",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "아라세 스스무(荒瀬進)가 1931년 1월 13일 경성에서 미소노 히데타로(御園生秀太郎)에게 보낸 편지 1통이다. 목록에는 대관루 그림에 관한 편지라고 적혀 있다. 같은 아라세가 문서에는 그가 쓴 경성제국대학 의학부 해부학교실 일지도 있다.",
-      "key_excerpt_or_fact": "荒瀬進書状（京城） 年代 昭和6年[1931]1月13日 作成・受取 進→御園生秀太郎 数量 封書1 内容 大観楼の絵画（荒瀬家文書1）につき",
-      "key_excerpt_ko": "아라세 스스무 서장(경성). 연대: 쇼와 6년(1931) 1월 13일. 작성·수신: 스스무 → 미소노 히데타로. 수량: 봉서 1통. 내용: 대관루의 그림(아라세가 문서 1)에 관하여.",
-      "source_title": "山口県文書館 荒瀬家文書（防府市） 荒瀬進書状（京城）",
-      "source_institution": "山口県文書館（荒瀬家文書・防府市）",
-      "archive_ref": "荒瀬家（防府市）44",
-      "source_url": "https://archives.pref.yamaguchi.lg.jp/msearch/detail_doc/297237",
-      "source_check": "있음(목록·초록 확인)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w15_jp_prefecture_city_museums_ymg_arase_anatomy_diary_2",
       "track": "w15_jp_prefecture_city_museums",
       "origin_region": "JP",
@@ -71766,39 +71210,6 @@
       "source_institution": "山口県文書館（荒瀬家文書・防府市）",
       "archive_ref": "荒瀬家（防府市）184",
       "source_url": "https://archives.pref.yamaguchi.lg.jp/msearch/detail_doc/297377",
-      "source_check": "있음(목록·초록 확인)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
-      "record_id": "r2_w15_jp_prefecture_city_museums_fukuoka_museum_mokuroku_2010",
-      "track": "w15_jp_prefecture_city_museums",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "証明書（法文学部夏季講習会受講） — 1926년 경성제국대학 법문학부 하기강습회 수강 증명서",
-      "date_or_period": "1926-07-31",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "경성제국대학이 1926년 7월 31일 이키 사부로(一鬼三郎)에게 준 법문학부 하기강습회 수강 증명서이다. 강의는 「조선고대사 개관」과 「한문학의 형식 및 내용」이다. 이키는 나가사키현의 소학교 교원으로 있다가 1921년 전라남도로 옮겨 교원과 교장을 지냈다.",
-      "key_excerpt_or_fact": "証明書（法文学部夏季講習会受講） 大正15年7月31日 京城帝国大学→一鬼三郎 印刷・墨書・朱印 26.9×19.3 1通 朝鮮古代史概観、漢文学ノ形式及内容",
-      "key_excerpt_ko": "증명서(법문학부 하기강습회 수강). 다이쇼 15년 7월 31일. 경성제국대학 → 이키 사부로. 인쇄·묵서·주인. 26.9×19.3. 1통. 조선고대사 개관, 한문학의 형식 및 내용.",
-      "source_title": "福岡市博物館 平成22年度収集 収蔵品目録 28 — 一鬼秀之助資料",
-      "source_institution": "福岡市博物館",
-      "archive_ref": "2010P2358",
-      "source_url": "https://museum.city.fukuoka.jp/archives/collection/pdf/mokuroku_2010_28.pdf",
       "source_check": "있음(목록·초록 확인)",
       "verification_method": "공개된 웹 문서를 열어 읽음",
       "rights_and_usage": "소장처의 이용 조건을 따른다",
@@ -72357,39 +71768,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w15_jp_prefecture_city_museums_yamagata_lib_keijo_u_catalog",
-      "track": "w15_jp_prefecture_city_museums",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "京城帝國大學附属圖書館洋書目録 第１輯 — 경성제국대학 부속도서관 양서 목록 제1집",
-      "date_or_period": "간행 연도 미기재",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "경성제국대학 부속도서관이 갖고 있던 서양책의 목록 제1집이다. 야마가타현립도서관의 웹 서가에 제목과 청구기호가 올라 있고, 간행 연도와 내용은 적혀 있지 않다.",
-      "key_excerpt_or_fact": "京城帝國大學附属圖書館洋書目録 第１輯 … 029.7 ｹｲ 1(1-4)",
-      "key_excerpt_ko": "경성제국대학 부속도서관 양서 목록 제1집 … 029.7 ｹｲ 1(1-4)",
-      "source_title": "京城帝國大學附属圖書館洋書目録 第1輯（山形県立図書館）",
-      "source_institution": "山形県立図書館",
-      "archive_ref": "029.7 ｹｲ 1(1-4)",
-      "source_url": "https://opac.lib.pref.yamagata.jp/iLisvirtual/?keycode=1&count=7&type=2&holcd=100266827",
-      "source_check": "있음(목록·초록 확인)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w15_jp_prefecture_city_museums_ymg_arase_cv",
       "track": "w15_jp_prefecture_city_museums",
       "origin_region": "JP",
@@ -72680,8 +72058,9 @@
       "source_tier": "A_primary",
       "reality_type": "real",
       "title": "過去の開催INDEX — 일본외과학회 제45·46회 총회 회장 기리하라 신이치",
-      "date_or_period": "1946-05-01～1946-05-03",
+      "date_or_period": "1945～1946-05-03",
       "era_ids": [
+        3,
         4
       ],
       "era_scheme": "viewer8",
@@ -73208,40 +72587,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w16_jp_med_societies_univs_okayama_alumni_127_imperial_univ",
-      "track": "w16_jp_med_societies_univs",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "C_secondary_lead",
-      "reality_type": "real",
-      "title": "大阪帝大設立事情 — 경성제국대학 설립이 오사카제국대학 설립 운동에 준 영향",
-      "date_or_period": "2019-10 (1924～1931년의 일)",
-      "era_ids": [
-        2,
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "오카야마대학 의학부 동창회보에 실린 제국대학 설립 과정에 관한 글이다. 오사카의 제국대학 설립 운동은 1924년 경성제국대학, 1928년 타이베이제국대학처럼 식민지에도 종합대학이 생겼는데 오사카에는 관립 단과대학조차 없다고 호소해 성공했다고 적었다. 1929년 중의원에서 설립 건의안이 가결되었고 오사카제국대학은 1931년에 세워졌다.",
-      "key_excerpt_or_fact": "大阪の帝国大学設立運動が成功したのは、大正13年（1924）に京城帝国大学、昭和３年（1928）に台北帝国大学と、植民地にも総合大学が出来たのに、商工業の大都市である大阪に官立の単科大学さえ無い事を遺憾として、国家総動員の為にも、戦争に役立つ産業技術の研究・開発の為の人材養成として、国の経費を使わずに、基礎的研究の為の理学部と医科を有する総合大学を設置したい、との訴えが功を奏したからであった。",
-      "key_excerpt_ko": "오사카의 제국대학 설립 운동이 성공한 것은, 다이쇼 13년(1924)에 경성제국대학, 쇼와 3년(1928)에 타이베이제국대학으로 식민지에도 종합대학이 생겼는데 상공업의 대도시인 오사카에 관립 단과대학조차 없는 것을 유감으로 여겨, 국가총동원을 위해서도, 전쟁에 쓸모 있는 산업기술의 연구·개발을 위한 인재 양성으로서, 나라의 경비를 쓰지 않고, 기초 연구를 위한 이학부와 의과를 둔 종합대학을 설치하고 싶다는 호소가 주효했기 때문이었다.",
-      "source_title": "岡山医学同窓会報 第127号 (2019年10月1日発行)",
-      "source_institution": "岡山大学医学部同窓会 (鶴翔会)",
-      "archive_ref": "127호 37쪽",
-      "source_url": "https://kakushoukai.oumed.okayama-u.ac.jp/assets/file/pdf/kaihou/kaihou_127.pdf",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w16_jp_med_societies_univs_nagoya_150th_kobayashi_kirihara_sato",
       "track": "w16_jp_med_societies_univs",
       "origin_region": "JP",
@@ -73517,39 +72862,6 @@
       ]
     },
     {
-      "record_id": "r2_w16_jp_med_societies_univs_hokudai_hoppo_keijo_set2",
-      "track": "w16_jp_med_societies_univs",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "media_visual_audio",
-      "source_tier": "A_primary",
-      "reality_type": "real",
-      "title": "京城帝国大学 第2輯 — 경성제국대학 도서관과 법문학부 그림엽서 6장의 소장 목록",
-      "date_or_period": "제작 연대 미기재",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "경성제국대학 도서관과 법문학부",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "홋카이도대학 북방자료실에 있는 그림엽서 「경성제국대학 제2집」 6장의 목록이다. 도서관 열람실, 도서관이 소장한 『이조실록』과 『고려사절요』, 『전요지』, 법문학부 민속참고품실, 그곳에 있던 산대희 가면을 찍은 엽서다. 목록에 제작 연대와 그림은 올라 있지 않다.",
-      "key_excerpt_or_fact": "京城帝国大学　第2輯 … 請求記号 絵はがきアルバム(第23箱7-12) (北大北方資料室) … 京城帝国大学図書館閲覧室 京城帝国大学図書館所蔵　李朝實録 京城帝国大学図書館所蔵　高麗史節要 京城帝国大学図書館所蔵　全遼志 京城帝国大学法文学部民俗参考品室 京城帝国大学法文学部民俗参考品　山台戯假面",
-      "key_excerpt_ko": "경성제국대학 제2집 … 청구기호 그림엽서 앨범(제23상자 7-12)(홋카이도대학 북방자료실) … 경성제국대학 도서관 열람실, 경성제국대학 도서관 소장 이조실록, 경성제국대학 도서관 소장 고려사절요, 경성제국대학 도서관 소장 전요지, 경성제국대학 법문학부 민속참고품실, 경성제국대학 법문학부 민속참고품 산대희 가면",
-      "source_title": "北海道大学北方資料データベース: 京城帝国大学 第2輯",
-      "source_institution": "北海道大学附属図書館 北方資料室",
-      "archive_ref": "絵はがきアルバム(第23箱7-12)",
-      "source_url": "https://www.lib.hokudai.ac.jp/cgi-bin/hoppodb/record.cgi?id=0B061740000000000",
-      "source_check": "있음(목록·초록 확인)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w16_jp_med_societies_univs_nagoya_kirihara_1937_device",
       "track": "w16_jp_med_societies_univs",
       "origin_region": "JP",
@@ -73646,39 +72958,6 @@
       "wave": "14차",
       "collected_date": "2026-12-28",
       "relative_media_path": "supplement_20261228/images/w16_nagasaki_1955_tsuioku_kunifusa.png",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
-      "record_id": "r2_w17_jp_blogs_personal_genealogy_murata_clinic_hidemaru",
-      "track": "w17_jp_blogs_personal_genealogy",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "real_figure",
-      "source_tier": "B_oral_memoir",
-      "reality_type": "real",
-      "title": "医療法人村田クリニックの歴史 — 1931년 경성의학전문학교를 졸업하고 고쿠라에서 개업한 무라타 히데마루",
-      "date_or_period": "2013-08-30 (1904～1976년의 일)",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "경성의학전문학교",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "기타큐슈 고쿠라의 의원이 집안의 역대 의사 10대를 소개한 글이다. 8대 무라타 히데마루(村田秀丸)는 1904년에 태어나 1931년 경성의학전문학교를 졸업했다. 규슈제국대학 피부과비뇨기과교실에서 배운 뒤 1933년 11월 무렵 고쿠라 교마치에서 개업했다. 1976년에 73세로 숨졌다.",
-      "key_excerpt_or_fact": "8代目　　村田　秀丸　（昭和51年没73歳） … 当代の祖父にあたる。 明治37年生まれ、京城医専を昭和6年に卒後、九州大皮膚科泌尿器科教室で学び、昭和8年11月頃に小倉へ出て市内京町で開業。",
-      "key_excerpt_ko": "8대 무라타 히데마루(쇼와 51년(1976) 73세로 사망). 현 원장의 할아버지다. 메이지 37년(1904)에 태어나 경성의전을 쇼와 6년(1931)에 졸업한 뒤 규슈대 피부과비뇨기과교실에서 배우고, 쇼와 8년(1933) 11월 무렵 고쿠라로 나와 시내 교마치에서 개업.",
-      "source_title": "医療法人村田クリニックの歴史＠北九州小倉",
-      "source_institution": "医療法人 村田クリニック（理事長・10代目 村田宏爾）",
-      "archive_ref": "",
-      "source_url": "https://www.murata-cl.com/blog/413/",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
       "relative_card_path": "",
       "resolved_anchors": []
     },
@@ -74003,40 +73282,6 @@
       "resolved_anchors": []
     },
     {
-      "record_id": "r2_w17_jp_blogs_personal_genealogy_onepine_sungidong_1924_campus",
-      "track": "w17_jp_blogs_personal_genealogy",
-      "origin_region": "JP",
-      "original_language": "ja",
-      "category": "historical_story",
-      "source_tier": "C_secondary_lead",
-      "reality_type": "real",
-      "title": "洞・町内の名物(20) 崇二洞　自働車修繕工場 — 1924년 숭이동의 자동차 수리공장과 둘레의 학교",
-      "date_or_period": "2025-04-29 (1924～1926년의 일)",
-      "era_ids": [
-        2,
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "숭이동",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "1924년 8월 3일 『동아일보』에 실린 숭이동의 자동차 수리공장 기사를 풀어 쓴 일본어 블로그 글이다. 숭이동은 지금의 명륜동 2가로, 1924년에 그 남쪽에는 경성의학전문학교가 있었으나 경성제국대학의 의학부와 법문학부는 아직 없었다. 청량리의 예과는 문을 열었고 동숭동의 학부는 1926년에 개학했다고 적었다. 수리공장은 1898년에 전차 공사 기술자로 조선에 온 모리스(James Henry Morris)의 경성공업사로 보았다.",
-      "key_excerpt_or_fact": "この記事が出た1924年当時には、南側に京城医学専門学校はあったが、まだ京城帝国大学の医学部と法文学部はできていなかった。清涼里の予科は開校していたが、東崇洞の学部は1926年の開学である。",
-      "key_excerpt_ko": "이 기사가 나온 1924년 당시에는 남쪽에 경성의학전문학교는 있었지만, 아직 경성제국대학의 의학부와 법문학부는 생기지 않았다. 청량리의 예과는 개교해 있었지만, 동숭동의 학부는 1926년에 개학했다.",
-      "source_title": "洞・町内の名物(20) 崇二洞 自働車修繕工場",
-      "source_institution": "一松書院のブログ（Ameba個人歴史研究ブログ）",
-      "archive_ref": "",
-      "source_url": "https://ameblo.jp/onepine/entry-12897783657.html",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "공개된 웹 문서를 열어 읽음",
-      "rights_and_usage": "소장처의 이용 조건을 따른다",
-      "wave": "14차",
-      "collected_date": "2026-12-28",
-      "relative_media_path": "",
-      "relative_card_path": "",
-      "resolved_anchors": []
-    },
-    {
       "record_id": "r2_w17_jp_blogs_personal_genealogy_juraian_shin_kyuhwan_review",
       "track": "w17_jp_blogs_personal_genealogy",
       "origin_region": "JP",
@@ -74047,7 +73292,8 @@
       "title": "辛圭煥『疾病の社会史——東アジア医学の再発見』 — 광제원을 대한의원으로 바꾼 일을 다룬 신규환의 책을 읽은 일본 독자의 글",
       "date_or_period": "2025-09-04 (1907년의 일)",
       "era_ids": [
-        0
+        0,
+        1
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "광제원 · 대한의원",
@@ -74179,21 +73425,18 @@
       "category": "historical_story",
       "source_tier": "C_secondary_lead",
       "reality_type": "real",
-      "title": "大日本帝国における医療と衛生 — 일본제국의 의료와 위생에 관한 서지와 총독부의원 연표",
-      "date_or_period": "1934～1943 (1899～1945년의 일)",
+      "title": "大日本帝国における医療と衛生 — 1931～1945년 의학·위생 간행물 목록을 올린 이케다 미쓰호의 웹페이지",
+      "date_or_period": "2026-05-28 고침 (1931～1945년의 간행물, 1899～1945년의 연표)",
       "era_ids": [
-        0,
-        1,
-        2,
         3
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "경성",
       "target_building_ids": [],
       "anchor_precision": "",
-      "summary": "이케다 미쓰호가 1931년부터 1945년까지 나온 의학·위생 관련 책과 잡지를 해마다 정리한 서지다. 《경성의학전문학교 기요》는 1931년 6월의 1권 1호부터 1943년 9월의 13권 9호까지 나온 것으로 적혀 있고, 1934년 항목에는 제4권(1934년 1～12월)과 제5권(1935년 1～12월)이 실려 있다. 끝에는 조선총독부의원의 연표를 붙여 1907년 대한의원 설립과 광제원 통합, 1908년 사토 스스무 부임, 1910년 조선총독부의원 개원, 1920년 시가 기요시 착임, 1928년 경성제국대학 의학부 부속의원 편입을 적었다.",
-      "key_excerpt_or_fact": "1907 総監伊藤博文の計画により、大韓医院が設立、廣済院は統合 … 1908 軍医総監佐藤進が院長として着任 1910 韓国併合条約公布。治療目的と、附属医学講習所における医師、産婆、看護婦の養成のために朝鮮総督府医院が開院 1920 志賀潔が第3代総督府医院院長に着任。微生物、薬理学、衛生学、病理学に拡大 1928 京城帝国大学医学部附属医院に編入",
-      "key_excerpt_ko": "1907년 통감 이토 히로부미의 계획으로 대한의원이 설립되고 광제원은 통합되었다. … 1908년 군의총감 사토 스스무가 원장으로 부임했다. 1910년 한국병합조약이 공포되었다. 치료와, 부속 의학강습소에서 의사·산파·간호부를 양성하는 것을 목적으로 조선총독부의원이 개원했다. 1920년 시가 기요시가 제3대 총독부의원장으로 부임했다. 미생물, 약리학, 위생학, 병리학으로 확대했다. 1928년 경성제국대학 의학부 부속의원에 편입되었다.",
+      "summary": "이케다 미쓰호가 자기 누리집에 올린 웹페이지다. 1931년부터 1945년까지 나온 의학·위생 관련 책과 잡지를 해마다 나열했다. 《경성의학전문학교 기요》는 1권 1호(1931년 6월)부터 13권 9호(1943년 9월)까지 나온 것으로 적혀 있다. 페이지 끝에는 조선총독부의원과 만주의과대학의 연표가 따로 붙어 있다. 조선총독부의원 연표에는 1907년 대한의원 설립과 광제원 통합, 1908년 사토 스스무 부임, 1910년 조선총독부의원 개원, 1920년 시가 기요시 착임, 1928년 경성제국대학 의학부 부속의원 편입이 올라 있다.",
+      "key_excerpt_or_fact": "［目録］京城医学専門学校紀要 … 1巻1号 (昭6.6)-13巻9号 (1943.9). -- 京城 ／ ［ページ末尾の朝鮮総督府医院年表］1907 総監伊藤博文の計画により、大韓医院が設立、廣済院は統合 … 1908 軍医総監佐藤進が院長として着任 1910 韓国併合条約公布。治療目的と、附属医学講習所における医師、産婆、看護婦の養成のために朝鮮総督府医院が開院 1920 志賀潔が第3代総督府医院院長に着任。微生物、薬理学、衛生学、病理学に拡大 1928 京城帝国大学医学部附属医院に編入",
+      "key_excerpt_ko": "［목록］경성의학전문학교 기요 … 1권 1호(1931년 6월)～13권 9호(1943년 9월), 경성 ／ ［페이지 끝의 조선총독부의원 연표］1907년 통감 이토 히로부미의 계획으로 대한의원이 설립되고 광제원은 통합되었다. … 1908년 군의총감 사토 스스무가 원장으로 부임했다. 1910년 한국병합조약이 공포되었다. 치료와, 부속 의학강습소에서 의사·산파·간호부를 양성하는 것을 목적으로 조선총독부의원이 개원했다. 1920년 시가 기요시가 제3대 총독부의원장으로 부임했다. 미생물, 약리학, 위생학, 병리학으로 확대했다. 1928년 경성제국대학 의학부 부속의원에 편입되었다.",
       "source_title": "大日本帝国における医療と衛生：Medicine and Hygiene in the Japanese Empire: 1931-1945",
       "source_institution": "池田光穂 (navymule9.sakura.ne.jp)",
       "archive_ref": "",
@@ -74442,7 +73685,6 @@
       "title": "朝鮮総督府官報目録19(1928・昭和3年) — 관보 목록의 총독부의원 사무분장규정 폐지와 경성제국대학 관제 개정",
       "date_or_period": "1928-04-23, 1928-06-01",
       "era_ids": [
-        2,
         3
       ],
       "era_scheme": "viewer8",
@@ -74614,6 +73856,7 @@
       "date_or_period": "2007-10-22 (2007-10-13～17의 방문)",
       "era_ids": [
         0,
+        1,
         3,
         7
       ],
@@ -76666,7 +75909,7 @@
       "title": "1927년 산부인과 수술",
       "date_or_period": "1927",
       "era_ids": [
-        2
+        3
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "",
@@ -76700,7 +75943,7 @@
       "title": "1928년 조선총독부의원 외과 임상강의",
       "date_or_period": "1928",
       "era_ids": [
-        2
+        3
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "",
@@ -76734,7 +75977,7 @@
       "title": "1928년 조선총독부의원 정형외과 진료",
       "date_or_period": "1928",
       "era_ids": [
-        2
+        3
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "",
@@ -76860,7 +76103,8 @@
       "title": "본관과 외래진료소를 멀리서 찍은 총독부의원 엽서",
       "date_or_period": "촬영한 때 모름 (외래진료소가 선 1924년 이후)",
       "era_ids": [
-        2
+        2,
+        3
       ],
       "era_scheme": "viewer8",
       "spatial_anchor": "외래진료소 · 대한의원 본관",
@@ -77929,40 +77173,6 @@
       "visual_description": "실습실 양쪽의 긴 책상에 흰 가운을 입은 학생들이 줄지어 앉아 현미경을 들여다본다. 가운데 통로에 교원이 서 있다."
     },
     {
-      "record_id": "exp29_ph_1924_harris_hospital_nurses",
-      "track": "exp29_photos",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "media_visual_audio",
-      "source_tier": "primary_photo",
-      "reality_type": "real",
-      "title": "1924년 동대문부인병원의 간호사와 갓난아기들 — 현덕신",
-      "date_or_period": "1924",
-      "era_ids": [
-        2
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "동대문부인병원",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "릴리안해리스기념병원에서 태어난 갓난아기들을 간호사들이 안고 찍은 1924년 사진이다. 왼쪽에 선 사람이 의사 현덕신이다. 이 병원은 동대문부인병원으로도 불렸다.",
-      "key_excerpt_or_fact": "릴리안해리스 기념병원에서 태어난 아이들과 간호사들(1924년). 왼쪽은 현덕신 의사.",
-      "key_excerpt_ko": "",
-      "source_title": "이화의료원 보구녀관 게시판",
-      "source_institution": "이화의료원 보구녀관",
-      "archive_ref": "",
-      "source_url": "https://part.eumc.ac.kr/dept/pogoonyogoan/bbs/bbsView.do?menuId=003020&&cid=2516",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "사진과 소장처의 설명 글을 열어 읽음",
-      "rights_and_usage": "이화의료원 공개 자료 — 내부 연구용",
-      "wave": "14차",
-      "collected_date": "2026-12-29",
-      "relative_media_path": "supplement_20261228/images/exp29_ph_1924_harris_hospital_nurses.jpg",
-      "relative_card_path": "",
-      "resolved_anchors": [],
-      "visual_description": "앞줄에 앉은 간호사 여섯이 아기를 하나씩 안고 있고, 뒷줄에 간호사들이 서 있다. 양쪽 끝에 흰 가운을 입은 사람이 서 있다. 벽에는 성모자를 그린 그림이 걸려 있다."
-    },
-    {
       "record_id": "exp29_ph_keijo_dental_college",
       "track": "exp29_photos",
       "origin_region": "KR",
@@ -78993,6 +78203,8 @@
       "title": "박계양의 사진",
       "date_or_period": "촬영한 때 모름",
       "era_ids": [
+        0,
+        1,
         2
       ],
       "era_scheme": "viewer8",
@@ -79051,40 +78263,6 @@
       "visual_description": "왼쪽 위에 각모를 쓴 학생의 사진, 가운데에 세로로 적힌 명단, 오른쪽에 신문에 실린 양복 차림의 사진이 있다. 아래는 기사 글이다."
     },
     {
-      "record_id": "exp29_ph_portrait_jeong_gucheung",
-      "track": "exp29_photos",
-      "origin_region": "KR",
-      "original_language": "ko",
-      "category": "media_visual_audio",
-      "source_tier": "primary_photo",
-      "reality_type": "real",
-      "title": "정구충의 사진",
-      "date_or_period": "촬영한 때 모름",
-      "era_ids": [
-        3
-      ],
-      "era_scheme": "viewer8",
-      "spatial_anchor": "",
-      "target_building_ids": [],
-      "anchor_precision": "",
-      "summary": "외과 의사 정구충의 사진이다. 의사신문이 그의 생애를 소개한 글에 실었다. 정구충은 1939년 경성여자의학전문학교 외과 교수로 부임했고, 광복 뒤 경성여자의과대학 학장을 맡았다.",
-      "key_excerpt_or_fact": "그리고 1939년에는 경성여자의학전문학교 외과교수로 부임하여 여성의학교육에 힘을 기울여 후진양성에 노력하였다. 광복과 더불어 경성여자의과대학 학장에 취임하여",
-      "key_excerpt_ko": "",
-      "source_title": "「사회활동가, 외과의사 - 정구충」 — 의사신문",
-      "source_institution": "의사신문",
-      "archive_ref": "",
-      "source_url": "http://www.doctorstimes.com/news/articleView.html?idxno=146062",
-      "source_check": "있음(직접 읽음)",
-      "verification_method": "사진과 소장처의 설명 글을 열어 읽음",
-      "rights_and_usage": "의사신문 — 내부 연구용",
-      "wave": "14차",
-      "collected_date": "2026-12-29",
-      "relative_media_path": "supplement_20261228/images/exp29_ph_portrait_jeong_gucheung.jpg",
-      "relative_card_path": "",
-      "resolved_anchors": [],
-      "visual_description": "노년의 정구충이 줄무늬 양복을 입고 앉아 말하고 있다. 뒤에 꽃무늬 병풍이 있다."
-    },
-    {
       "record_id": "exp29_ph_portrait_lee_gapsu",
       "track": "exp29_photos",
       "origin_region": "KR",
@@ -79129,6 +78307,7 @@
       "title": "한격부의 사진",
       "date_or_period": "촬영한 때 모름",
       "era_ids": [
+        3,
         4
       ],
       "era_scheme": "viewer8",

@@ -338,7 +338,17 @@ def normalize_supp_item(raw_it, wave, card_map, plate_map, plate_meta, bmap):
     return it
 
 
-def item_to_csv_row(no, it, bmap, sub_type_override=None):
+def number_at(position):
+    """차례(1부터)를 번호로 바꾼다. 지운 자료의 번호는 다시 쓰지 않는다(contents/removed_items.json)."""
+    with open(os.path.join(CONTENTS_DIR, "removed_items.json"), encoding="utf-8") as f:
+        no = position
+        for gone in sorted(x["no"] for x in json.load(f)["items"]):
+            no += gone <= no
+    return no
+
+
+def item_to_csv_row(position, it, bmap, sub_type_override=None):
+    no = number_at(position)
     bids = it.get("target_building_ids") or []
     bnames = "; ".join(bmap[b]["name"] for b in bids)
     eids = ", ".join(str(e) for e in (it.get("era_ids") or []))
@@ -432,7 +442,7 @@ def build_wave_table_md(items, start_no, track_labels=None):
         "|---:|---|---|---|---|---|---|---|---|---|---|",
     ]
     for offset, it in enumerate(items):
-        no = start_no + offset
+        no = number_at(start_no + offset)
         rid = it["record_id"]
         card = it.get("relative_card_path", "")
         id_cell = f"[`{rid}`](./{card})" if card else f"`{rid}`"

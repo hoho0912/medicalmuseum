@@ -21,6 +21,14 @@ VIEWER_CONTENTS_JSON = os.path.join(VIEWER_DIR, "data/contents.json")
 OUT_JSON = os.path.join(VIEWER_DIR, "data/reports.json")
 
 
+# 건물마다 서 있던 시대. 보고서의 시대에 없던 건물은 잇지 않는다
+BUILDING_ERAS = {b["id"]: set(b["eras"]) for b in json.load(open(os.path.join(VIEWER_DIR, "data/buildings.json"), encoding="utf-8"))}
+
+
+def era_of_year(year):
+    return next((e for e, last in enumerate((1907, 1910, 1925, 1945, 1967, 1977, 2001)) if year <= last), 7)
+
+
 def report_record(idx, spec, matched_ids, unverified, body_html, vmap):
     # 시대, 주요 건물, 도판 목록 집계
     eras_set = set()
@@ -46,6 +54,11 @@ def report_record(idx, spec, matched_ids, unverified, body_html, vmap):
                 "date": vit.get("date", ""),
             })
 
+    # 근거 자료에 뒤에 나온 연구가 있으면 보고서가 다루지 않는 시대까지 들어온다. 보고서의 기간(period)에 드는 시대만 둔다
+    years = [int(y) for y in re.findall(r"(?<!\d)(?:1[4-9]|20)\d\d(?!\d)", spec["period"])]
+    if years:
+        eras_set = {e for e in eras_set if era_of_year(min(years)) <= e <= era_of_year(max(years))} or eras_set
+
     plain_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body_html))).strip()
     # 검색용 압축 텍스트 (중복 토큰 정리, 제목·요약·키워드·핵심 본문 포함)
     item_titles = " ".join(vmap[rid]["title"] for rid in matched_ids)
@@ -67,7 +80,7 @@ def report_record(idx, spec, matched_ids, unverified, body_html, vmap):
         "itemCount": len(matched_ids),
         "plateCount": len(plates),
         "unverifiedCount": len(unverified),
-        "buildings": [b for b, _ in bldg_counter.most_common()],
+        "buildings": [b for b, _ in bldg_counter.most_common() if BUILDING_ERAS[b] & eras_set],
         "plates": plates,
         "unverified": unverified,
         "searchText": search_blob,

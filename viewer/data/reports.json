@@ -37,7 +37,7 @@
     "en_west_kr_1892_kyengmokung"
    ],
    "itemCount": 8,
-   "plateCount": 3,
+   "plateCount": 5,
    "unverifiedCount": 1,
    "buildings": [
     "yonghuijeon_main",
@@ -71,6 +71,18 @@
      "itemId": "en_west_gale_1902_hanyang",
      "title": "게일의 「Han-Yang (Seoul)」(1902) — 경모궁과 1900년에 옮긴 영희전",
      "date": "1902 (1900년의 일)"
+    },
+    {
+     "url": "assets/contents/supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees_o356.jpg",
+     "itemId": "supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees",
+     "title": "『한국시정연보』 제1차(1906～1907) — 대한의원의 건축비와 직원, 약값과 입원료",
+     "date": "1906～1907"
+    },
+    {
+     "url": "assets/contents/supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees_o357.jpg",
+     "itemId": "supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees",
+     "title": "『한국시정연보』 제1차(1906～1907) — 대한의원의 건축비와 직원, 약값과 입원료",
+     "date": "1906～1907"
     },
     {
      "url": "assets/contents/jp_media_map_ggc_hospital_plan_1923.jpg",
@@ -333,7 +345,7 @@
     "p4_yano_commend_1942"
    ],
    "itemCount": 36,
-   "plateCount": 14,
+   "plateCount": 21,
    "unverifiedCount": 8,
    "buildings": [
     "daehan_main",
@@ -377,6 +389,12 @@
      "date": "1939년"
     },
     {
+     "url": "assets/contents/p4_yano_kanpo_1905_o9437.jpg",
+     "itemId": "p4_yano_kanpo_1905",
+     "title": "일본 관보 1905년 2월 25일 — 야노, 육군 3등 군의가 되다",
+     "date": "1905-02-25 게재"
+    },
+    {
      "url": "assets/contents/YANO_8_iris1909.jpg",
      "itemId": "p4_yano_iris_1909",
      "title": "마키노 도미타로가 적은 북한산 노란 붓꽃의 원산지",
@@ -387,6 +405,18 @@
      "itemId": "p4_yano_iris_1909",
      "title": "마키노 도미타로가 적은 북한산 노란 붓꽃의 원산지",
      "date": "1909년 2월"
+    },
+    {
+     "url": "assets/contents/p4_yano_redcross_total_o6930_p18.jpg",
+     "itemId": "p4_yano_redcross_total",
+     "title": "대한적십자병원 25개월의 진료 — 의원 요시모토와 야노",
+     "date": "1905년 9월～1907년 10월"
+    },
+    {
+     "url": "assets/contents/p4_yano_redcross_total_o6930_p19.jpg",
+     "itemId": "p4_yano_redcross_total",
+     "title": "대한적십자병원 25개월의 진료 — 의원 요시모토와 야노",
+     "date": "1905년 9월～1907년 10월"
     },
     {
      "url": "assets/contents/YANO_7_patient1907.jpg",
@@ -419,10 +449,34 @@
      "date": "1909-11-16 촬영"
     },
     {
+     "url": "assets/contents/p4_yano_kanpo_1910_o9439.jpg",
+     "itemId": "p4_yano_kanpo_1910",
+     "title": "일본 관보 1910년 4월 1일 — 야노, 도쿄 전염병연구소의 강습을 마치다",
+     "date": "1910-03-29"
+    },
+    {
+     "url": "assets/contents/p4_yano_kanpo_1920_o9443.jpg",
+     "itemId": "p4_yano_kanpo_1920",
+     "title": "일본 관보 1920년 2월 27일 — 야노의 훈5등",
+     "date": "1920년 2월"
+    },
+    {
      "url": "assets/contents/YANO_5_medal1913.jpg",
      "itemId": "p4_yano_kanpo_1913",
      "title": "일본 관보 1913년 5월 28일 — 한국병합기념장을 받은 대한의원 사람들",
      "date": "1912-08-01 수여 (1913-05-28 게재)"
+    },
+    {
+     "url": "assets/contents/p4_yano_school_1922_o9326.jpg",
+     "itemId": "p4_yano_school_1922",
+     "title": "오이타현 학교 직원 명단 1922년 — 학교 의사 야노",
+     "date": "1922년"
+    },
+    {
+     "url": "assets/contents/p4_yano_ishaku_1925_o9496.jpg",
+     "itemId": "p4_yano_ishaku_1925",
+     "title": "일본의적록 1925년판 — 오이타현의 의사 야노",
+     "date": "1925년"
     }
    ],
    "unverified": [
@@ -663,12 +717,24 @@
     "p4_kcda_daigaku_byoin_film_p1111"
    ],
    "itemCount": 24,
-   "plateCount": 15,
+   "plateCount": 28,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main"
    ],
    "plates": [
+    {
+     "url": "assets/contents/p3_kr_190210_italian_consul_funeral_o288.jpg",
+     "itemId": "p3_kr_190210_italian_consul_funeral",
+     "title": "첫 이탈리아 영사 프란체세티 백작의 가톨릭 대성당 장례식",
+     "date": "1902-10 (13일 장례)"
+    },
+    {
+     "url": "assets/contents/p3_kr_190210_italian_consul_funeral_o289.jpg",
+     "itemId": "p3_kr_190210_italian_consul_funeral",
+     "title": "첫 이탈리아 영사 프란체세티 백작의 가톨릭 대성당 장례식",
+     "date": "1902-10 (13일 장례)"
+    },
     {
      "url": "assets/contents/13_BMC19091213_casati_funeral.jpg",
      "itemId": "p3_bmc_190912_casati_funeral",
@@ -706,6 +772,42 @@
      "date": "1909-12-28～1910-01-28"
     },
     {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p2.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p3.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p4.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p5.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p6.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p9.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
      "url": "assets/contents/04_UKUS_JWM_19091218_casati.jpg",
      "itemId": "supp_ukus_jwm_1909_12_casati_death",
      "title": "The Japan Weekly Mail 1909년 12월 18일 — 이탈리아 영사 카사티의 대한의원 사망",
@@ -736,6 +838,24 @@
      "date": "1910-01-12 (10일 결혼)"
     },
     {
+     "url": "assets/contents/p4_bmc_192102_bodin_xray_o709_p3.jpg",
+     "itemId": "p4_bmc_192102_bodin_xray",
+     "title": "서울 선교회보 1921년 2～5월 — 각혈 뒤 총독부의원에서 흉부 방사선 촬영을 받은 보댕 신부",
+     "date": "1921-02-28～1921-05-23"
+    },
+    {
+     "url": "assets/contents/p4_bmc_192102_bodin_xray_o709_p4.jpg",
+     "itemId": "p4_bmc_192102_bodin_xray",
+     "title": "서울 선교회보 1921년 2～5월 — 각혈 뒤 총독부의원에서 흉부 방사선 촬영을 받은 보댕 신부",
+     "date": "1921-02-28～1921-05-23"
+    },
+    {
+     "url": "assets/contents/p4_bmc_192102_bodin_xray_o709_p12.jpg",
+     "itemId": "p4_bmc_192102_bodin_xray",
+     "title": "서울 선교회보 1921년 2～5월 — 각혈 뒤 총독부의원에서 흉부 방사선 촬영을 받은 보댕 신부",
+     "date": "1921-02-28～1921-05-23"
+    },
+    {
      "url": "assets/contents/15_BMC19090101_rondon_family.jpg",
      "itemId": "p3_bmc_1909_emilia_joseph_rondon",
      "title": "서울 선교회보 1909년 — 제물포에서 온 조제프 롱동과 에밀리아 카사티의 약혼",
@@ -752,6 +872,18 @@
      "itemId": "p3_bmc_1909_emilia_joseph_rondon",
      "title": "서울 선교회보 1909년 — 제물포에서 온 조제프 롱동과 에밀리아 카사티의 약혼",
      "date": "1909-01-01～1909-12-30"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o275.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o276.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
     },
     {
      "url": "assets/contents/11_HS19100514_myeongdong_french_church.jpg",
@@ -803,7 +935,7 @@
     "story_kee1992_keijo_univ_med_314_graduates"
    ],
    "itemCount": 8,
-   "plateCount": 1,
+   "plateCount": 4,
    "unverifiedCount": 1,
    "buildings": [
     "charity_ward_sw_1916",
@@ -811,6 +943,24 @@
     "keijo_med_1916_old"
    ],
    "plates": [
+    {
+     "url": "assets/contents/story_kee1994_modern_medical_education_lineage_o6948_p11.jpg",
+     "itemId": "story_kee1994_modern_medical_education_lineage",
+     "title": "기창덕(1994) 「의학교육의 현대화 과정」 — 관립의학교에서 경성제대까지의 제도와 교수진",
+     "date": "1994년 발행 (1885～1945년을 다룸)"
+    },
+    {
+     "url": "assets/contents/story_park2004_ggc_med_institute_careers_o6958_p4.jpg",
+     "itemId": "story_park2004_ggc_med_institute_careers",
+     "title": "박윤재(2004) 「일제 초 의학교육기관의 정비와 임상의사의 양성」 — 1902～1915년 졸업생 196명의 취업 통계",
+     "date": "2004년 6월 발행 (1902～1926년을 다룸)"
+    },
+    {
+     "url": "assets/contents/story_park2004_ggc_med_institute_careers_o6958_p5.jpg",
+     "itemId": "story_park2004_ggc_med_institute_careers",
+     "title": "박윤재(2004) 「일제 초 의학교육기관의 정비와 임상의사의 양성」 — 1902～1915년 졸업생 196명의 취업 통계",
+     "date": "2004년 6월 발행 (1902～1926년을 다룸)"
+    },
     {
      "url": "assets/contents/nl_ms_19140329_graduation.jpg",
      "itemId": "supp_krstaff_maeil_1914_ggc_midwife_nurse_grad_hanjeonghye",
@@ -1049,7 +1199,7 @@
    ],
    "relatedIds": [],
    "itemCount": 9,
-   "plateCount": 2,
+   "plateCount": 3,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main"
@@ -1066,6 +1216,12 @@
      "itemId": "supp_krstaff_ndl_1929_isekiroku_leegyuseon_yubyeongpil_parkgyeyang",
      "title": "『일본의적록』(1929)의 이규선·유병필·박계양",
      "date": "1929년 발행"
+    },
+    {
+     "url": "assets/contents/p2_biz_ggk_19290615_leegyuseon_license_return_o406.jpg",
+     "itemId": "p2_biz_ggk_19290615_leegyuseon_license_return",
+     "title": "조선총독부 관보 1929년 6월 15일 — 이규선의 사망(1929년 4월 28일)과 면허증 반납",
+     "date": "1929-04-28 별세 (1929-06-15 게재)"
     }
    ],
    "unverified": [
@@ -1106,7 +1262,7 @@
    ],
    "relatedIds": [],
    "itemCount": 10,
-   "plateCount": 3,
+   "plateCount": 5,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main"
@@ -1129,6 +1285,18 @@
      "itemId": "p2_biz_ggk_19110810_pibyeongjun_yusehwan_registry",
      "title": "조선총독부 관보 1911년 8월 10일 — 피병준·유세환의 의사 면허(제98·99호)",
      "date": "1911-08-04 발급 (1911-08-10 게재)"
+    },
+    {
+     "url": "assets/contents/p2_biz_ggk_19150611_pibyeongjun_parkgyeyang_open_o398.jpg",
+     "itemId": "p2_biz_ggk_19150611_pibyeongjun_parkgyeyang_open",
+     "title": "조선총독부 관보 1915년 6월 11일 — 피병준과 박계양의 개업",
+     "date": "1915-03～1915-04 개업 (1915-06-11 게재)"
+    },
+    {
+     "url": "assets/contents/p2_biz_ggk_19210115_pibyeongjun_license_return_o402.jpg",
+     "itemId": "p2_biz_ggk_19210115_pibyeongjun_license_return",
+     "title": "조선총독부 관보 1921년 1월 15일 — 피병준의 사망(1920년 11월 28일)과 면허증 반납",
+     "date": "1920-11-28 별세 (1921-01-15 게재)"
     }
    ],
    "unverified": [
@@ -1172,12 +1340,25 @@
    ],
    "relatedIds": [],
    "itemCount": 12,
-   "plateCount": 0,
+   "plateCount": 2,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/p2_biz_ggk_19280202_yubyeongpil_death_notice_o404.jpg",
+     "itemId": "p2_biz_ggk_19280202_yubyeongpil_death_notice",
+     "title": "조선총독부 관보 1928년 2월 2일 — 경기도 평의회원 유병필의 사망(1928년 1월 14일)",
+     "date": "1928-01-14 별세 (1928-02-02 게재)"
+    },
+    {
+     "url": "assets/contents/p2_biz_ggk_19280509_yubyeongpil_license_return_o405.jpg",
+     "itemId": "p2_biz_ggk_19280509_yubyeongpil_license_return",
+     "title": "조선총독부 관보 1928년 5월 9일 — 유병필의 면허증(제8호) 반납",
+     "date": "1928-02 반납 (1928-05-09 게재)"
+    }
+   ],
    "unverified": [
     {
      "title": "대한의원을 그만둔 정확한 날짜와 까닭은 찾지 못했다.",
@@ -1531,13 +1712,19 @@
    ],
    "relatedIds": [],
    "itemCount": 14,
-   "plateCount": 10,
+   "plateCount": 11,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main",
     "keijo_med_1916_old"
    ],
    "plates": [
+    {
+     "url": "assets/contents/p3_paper_hong_2013_kudo_o6829_p5.jpg",
+     "itemId": "p3_paper_hong_2013_kudo",
+     "title": "홍양희 논문(2013) — 의사 구도 다케키의 생애와 여성 범죄 연구",
+     "date": "1878～1936"
+    },
     {
      "url": "assets/contents/152_ms_19130504_kudo_half_price.jpg",
      "itemId": "p3_ms_19130504_kudo_half_price",
@@ -1660,7 +1847,7 @@
    ],
    "relatedIds": [],
    "itemCount": 25,
-   "plateCount": 20,
+   "plateCount": 29,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main",
@@ -1673,6 +1860,24 @@
     "charity_ward_sw_1916"
    ],
    "plates": [
+    {
+     "url": "assets/contents/p3_neff_2018_casati_korea_o740_p14.jpg",
+     "itemId": "p3_neff_2018_casati_korea",
+     "title": "대한제국의 마지막 이탈리아 영사 카사티의 서울 생활과 죽음",
+     "date": "2018 (1906～1910년을 다룸)"
+    },
+    {
+     "url": "assets/contents/p3_neff_2018_casati_korea_o740_p15.jpg",
+     "itemId": "p3_neff_2018_casati_korea",
+     "title": "대한제국의 마지막 이탈리아 영사 카사티의 서울 생활과 죽음",
+     "date": "2018 (1906～1910년을 다룸)"
+    },
+    {
+     "url": "assets/contents/p3_caroli_2018_casati_japan_o738_p31.jpg",
+     "itemId": "p3_caroli_2018_casati_japan",
+     "title": "베네치아에서 일본어를 배운 카사티의 일본 근무와 서울 영사 임명",
+     "date": "2018 (1873～1909년을 다룸)"
+    },
     {
      "url": "assets/contents/05_JP_JACAR_B18010529800_casati.jpg",
      "itemId": "supp_jp_jacar_1909_casati_daehan_hospital",
@@ -1752,6 +1957,18 @@
      "date": "1909-12-12"
     },
     {
+     "url": "assets/contents/p3_kr_190210_italian_consul_funeral_o288.jpg",
+     "itemId": "p3_kr_190210_italian_consul_funeral",
+     "title": "첫 이탈리아 영사 프란체세티 백작의 가톨릭 대성당 장례식",
+     "date": "1902-10 (13일 장례)"
+    },
+    {
+     "url": "assets/contents/p3_kr_190210_italian_consul_funeral_o289.jpg",
+     "itemId": "p3_kr_190210_italian_consul_funeral",
+     "title": "첫 이탈리아 영사 프란체세티 백작의 가톨릭 대성당 장례식",
+     "date": "1902-10 (13일 장례)"
+    },
+    {
      "url": "assets/contents/15_BMC19090101_rondon_family.jpg",
      "itemId": "p3_bmc_1909_emilia_joseph_rondon",
      "title": "서울 선교회보 1909년 — 제물포에서 온 조제프 롱동과 에밀리아 카사티의 약혼",
@@ -1770,6 +1987,12 @@
      "date": "1909-01-01～1909-12-30"
     },
     {
+     "url": "assets/contents/p3_yanghwajin_burial_list_2024_o741_p1.jpg",
+     "itemId": "p3_yanghwajin_burial_list_2024",
+     "title": "양화진외국인선교사묘원 — 묘역별 지도와 안장자 명단 (2024년)",
+     "date": "2024-08-27"
+    },
+    {
      "url": "assets/contents/12_DIR1906_p586_rondon_chemulpo.jpg",
      "itemId": "p3_directory_1906_rondon",
      "title": "The Directory & Chronicle for China, Japan, Corea, 1906 — 롱동 상점(Rondon, Plaisant & Co.)의 서울 본점과 제물포 지점 직원",
@@ -1786,6 +2009,24 @@
      "itemId": "p3_hs_19100514_myeongdong_french_church",
      "title": "황성신문 1910년 5월 14일 — 이재명 공판 기사에 「명치정 법국 교회당」으로 적힌 명동의 성당",
      "date": "1910-05-14"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o275.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o276.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/p4_denicola_2024_casati_typhoid_o739_p65.jpg",
+     "itemId": "p4_denicola_2024_casati_typhoid",
+     "title": "주세피나 데 니콜라(2024) — 카사티의 사인을 장티푸스로 적은 각주",
+     "date": "2024 (1909년을 다룸)"
     },
     {
      "url": "assets/contents/08_JP_NDL805853_toukei4_p249.jpg",
@@ -1844,7 +2085,7 @@
    ],
    "relatedIds": [],
    "itemCount": 15,
-   "plateCount": 10,
+   "plateCount": 13,
    "unverifiedCount": 4,
    "buildings": [
     "daehan_main"
@@ -1909,6 +2150,24 @@
      "itemId": "p3_dmk_19100722_kang_satire",
      "title": "대한매일신보 1910년 7월 22일 — 강석호의 땅문서를 꼬집은 「헛ㅅ혼슈작」",
      "date": "1910-07-22"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jwm_1908_yang_kitak_transfer_o281.jpg",
+     "itemId": "supp_ukus_jwm_1908_yang_kitak_transfer",
+     "title": "The Japan Weekly Mail 1908년 8월 — 대한의원으로 보내려던 양기탁이 감옥에서 나간 일",
+     "date": "1908-08"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o275.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o276.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
     }
    ],
    "unverified": [
@@ -1966,7 +2225,7 @@
     "jp_lit_nomura_sanei_daigaku_byoin"
    ],
    "itemCount": 14,
-   "plateCount": 0,
+   "plateCount": 4,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main",
@@ -1977,7 +2236,32 @@
     "pharm_1908",
     "iso_1908"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/p4_lee_2026_daehan_layout_o746_p11.jpg",
+     "itemId": "p4_lee_2026_daehan_layout",
+     "title": "이규철, 「대한의원 건축공사의 과정과 배치계획적 특성 연구」(2026) — 파빌리온 플랜과 지균공사",
+     "date": "2026년 간행"
+    },
+    {
+     "url": "assets/contents/p4_lee_2016_daehan_main_plan_o745_p13.jpg",
+     "itemId": "p4_lee_2016_daehan_main_plan",
+     "title": "이규철, 「대한의원 본관의 건축 과정과 건축 계획적 특성」(2016) — 부지 매입과 시각적 상징성",
+     "date": "2016년 간행"
+    },
+    {
+     "url": "assets/contents/p4_jsg_190607_madeungsan_map_o186.jpg",
+     "itemId": "p4_jsg_190607_madeungsan_map",
+     "title": "장서각 《마등산실형도(馬登山實形圖)》(1906년 7월) — 한성부 측량 도면과 관유지·민유지 분포",
+     "date": "1906-07 측량"
+    },
+    {
+     "url": "assets/contents/jp_lit_honda_yoichi_daehan_opening_o6548.jpg",
+     "itemId": "jp_lit_honda_yoichi_daehan_opening",
+     "title": "혼다 요이치의 여행기 — 1908년 10월 24일 대한의원 개원식 참석",
+     "date": "1918-11-13 발행 (1908-10-24의 일)"
+    }
+   ],
    "unverified": [
     {
      "title": "1906년 7월 회의록 원문에 경희궁 명칭이나 폭발 연도가 직접 적혀 있지 않아, 이토 히로부미가 말한 폭발이 1883년 경희궁 자초소 화재를 가리킨 것인지, 아니면 성 밖에 있던 다른 화약 시설의 화재 소문이 전해지는 과정에서 섞인 것인지는 단정할 수 없다.",
@@ -2019,7 +2303,7 @@
    ],
    "relatedIds": [],
    "itemCount": 5,
-   "plateCount": 3,
+   "plateCount": 4,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main",
@@ -2034,6 +2318,12 @@
     "iso_1908"
    ],
    "plates": [
+    {
+     "url": "assets/contents/story_kee1994_modern_medical_education_lineage_o6948_p11.jpg",
+     "itemId": "story_kee1994_modern_medical_education_lineage",
+     "title": "기창덕(1994) 「의학교육의 현대화 과정」 — 관립의학교에서 경성제대까지의 제도와 교수진",
+     "date": "1994년 발행 (1885～1945년을 다룸)"
+    },
     {
      "url": "assets/contents/01_UKUS_AR1907_p91_fees_stats.jpg",
      "itemId": "supp_ukus_ar_1907_taihan_fees_stats",
@@ -2116,7 +2406,7 @@
     "boger_jacar_C04014669554"
    ],
    "itemCount": 20,
-   "plateCount": 22,
+   "plateCount": 24,
    "unverifiedCount": 5,
    "buildings": [
     "daehan_main",
@@ -2129,6 +2419,12 @@
     "iso_1908"
    ],
    "plates": [
+    {
+     "url": "assets/contents/boger_uk_gazette_28033_o6481_p1.jpg",
+     "itemId": "boger_uk_gazette_28033",
+     "title": "The London Gazette 제28033호 — 보저의 주일 영국대사관 무관 임명 공고",
+     "date": "1907-06-25 (6월 9일 발령)"
+    },
     {
      "url": "assets/contents/p4_bystander_19070612_boger.jpg",
      "itemId": "p4_bystander_19070612_boger",
@@ -2205,6 +2501,12 @@
      "url": "assets/contents/p4_cs_19091204_boger_recovered.jpg",
      "itemId": "p4_cs_19091204_boger_recovered",
      "title": "조선신문 1909년 12월 4일 — 다 나아 돌아갈 보저 중령",
+     "date": "1909-12-04"
+    },
+    {
+     "url": "assets/contents/p4_bmc_19091204_boger_taihan_o702_p35.jpg",
+     "itemId": "p4_bmc_19091204_boger_taihan",
+     "title": "서울 선교회보 1909년 12월 4일 — 키치너를 수행하다 대한의원에서 치료받고 회복한 보저 중령",
      "date": "1909-12-04"
     },
     {
@@ -2310,12 +2612,18 @@
    ],
    "relatedIds": [],
    "itemCount": 4,
-   "plateCount": 2,
+   "plateCount": 3,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main"
    ],
    "plates": [
+    {
+     "url": "assets/contents/supp_ukus_usphs_1909_11_seoul_cholera_o295.jpg",
+     "itemId": "supp_ukus_usphs_1909_11_seoul_cholera",
+     "title": "미국 부총영사 굴드의 1909년 9월 서울 콜레라 보고 — 환자 1,072명, 사망 651명",
+     "date": "1909-11-12 (9월 23일, 29일 작성)"
+    },
     {
      "url": "assets/contents/jp_story_kankoku_boeki_daehan_1908.jpg",
      "itemId": "jp_story_kankoku_boeki_daehan_1908",
@@ -2378,7 +2686,7 @@
     "supp_jp_ndl_1922_ggc_hosp_annual7"
    ],
    "itemCount": 9,
-   "plateCount": 6,
+   "plateCount": 15,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main",
@@ -2398,6 +2706,18 @@
    ],
    "plates": [
     {
+     "url": "assets/contents/supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees_o356.jpg",
+     "itemId": "supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees",
+     "title": "『한국시정연보』 제1차(1906～1907) — 대한의원의 건축비와 직원, 약값과 입원료",
+     "date": "1906～1907"
+    },
+    {
+     "url": "assets/contents/supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees_o357.jpg",
+     "itemId": "supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees",
+     "title": "『한국시정연보』 제1차(1906～1907) — 대한의원의 건축비와 직원, 약값과 입원료",
+     "date": "1906～1907"
+    },
+    {
      "url": "assets/contents/01_UKUS_AR1907_p91_fees_stats.jpg",
      "itemId": "supp_ukus_ar_1907_taihan_fees_stats",
      "title": "통감부 영문 연보 1907년판 — 대한의원의 입원료·약값·직원·환자 수와 3등 병실 사진",
@@ -2416,6 +2736,42 @@
      "date": "1910-01-06～06-30 (1909-10-30～12-15 입원)"
     },
     {
+     "url": "assets/contents/supp_jp_ndl_1911_ggc_shisei_nenpo_m44_fee_reform_o383.jpg",
+     "itemId": "supp_jp_ndl_1911_ggc_shisei_nenpo_m44_fee_reform",
+     "title": "『조선총독부시정연보』 1911년 — 입원료에서 식비를 뗀 일과 무료 진료부의 별관 이전",
+     "date": "1911"
+    },
+    {
+     "url": "assets/contents/supp_jp_ndl_1911_ggc_shisei_nenpo_m44_fee_reform_o384.jpg",
+     "itemId": "supp_jp_ndl_1911_ggc_shisei_nenpo_m44_fee_reform",
+     "title": "『조선총독부시정연보』 1911년 — 입원료에서 식비를 뗀 일과 무료 진료부의 별관 이전",
+     "date": "1911"
+    },
+    {
+     "url": "assets/contents/supp_ukus_ar_1911_12_fee_reduction_expansion_o246.jpg",
+     "itemId": "supp_ukus_ar_1911_12_fee_reduction_expansion",
+     "title": "총독부 영문 연보 1911～1912년판 — 한국인 입원료 인하와 5만 4천 평·290병상",
+     "date": "1911～1912 (1912-12 간행)"
+    },
+    {
+     "url": "assets/contents/supp_ukus_ar_1911_12_fee_reduction_expansion_o247.jpg",
+     "itemId": "supp_ukus_ar_1911_12_fee_reduction_expansion",
+     "title": "총독부 영문 연보 1911～1912년판 — 한국인 입원료 인하와 5만 4천 평·290병상",
+     "date": "1911～1912 (1912-12 간행)"
+    },
+    {
+     "url": "assets/contents/supp_ukus_ar_1912_13_gratis_rule_foreigners_o248.jpg",
+     "itemId": "supp_ukus_ar_1912_13_gratis_rule_foreigners",
+     "title": "총독부 영문 연보 1912～1913년판 — 무료 진료의 조건과 따로 세기 시작한 외국인 환자",
+     "date": "1912～1913 (1913-12 간행)"
+    },
+    {
+     "url": "assets/contents/supp_ukus_ar_1912_13_gratis_rule_foreigners_o249.jpg",
+     "itemId": "supp_ukus_ar_1912_13_gratis_rule_foreigners",
+     "title": "총독부 영문 연보 1912～1913년판 — 무료 진료의 조건과 따로 세기 시작한 외국인 환자",
+     "date": "1912～1913 (1913-12 간행)"
+    },
+    {
      "url": "assets/contents/06_JP_NDL1621991_shuka_kitei_LT.jpg",
      "itemId": "supp_jp_ndl_1920_ggc_hospital_shuka_kitei",
      "title": "1920년 조선총독부의원·도자혜의원의 요금 규정 전문",
@@ -2426,6 +2782,12 @@
      "itemId": "supp_jp_ndl_1920_ggc_hospital_shuka_kitei",
      "title": "1920년 조선총독부의원·도자혜의원의 요금 규정 전문",
      "date": "1920-05-15 시행"
+    },
+    {
+     "url": "assets/contents/supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening_o358.jpg",
+     "itemId": "supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening",
+     "title": "『한국시정연보』 제2차(1908) — 대한의원 개원식과 환자 수, 종두 백신 제조",
+     "date": "1908"
     },
     {
      "url": "assets/contents/04_UKUS_JWM_19091218_casati.jpg",
@@ -2670,7 +3032,7 @@
    ],
    "relatedIds": [],
    "itemCount": 25,
-   "plateCount": 16,
+   "plateCount": 19,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main"
@@ -2735,6 +3097,24 @@
      "itemId": "p3_bmc_191001_martin_huber",
      "title": "서울 선교회보 1909년 12월～1910년 1월 — 마르틴 수사의 대한의원 입원과 죽음, 장례",
      "date": "1909-12-28～1910-01-28"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1912_1915_paiktong_gov_hospital_o706_p1.jpg",
+     "itemId": "p4_bmc_1912_1915_paiktong_gov_hospital",
+     "title": "서울 선교회보 1912년 3월·1915년 8월 — 병원에 입원한 백동 수도원의 수사들과 안셀모 신부",
+     "date": "1912-03-21 · 1915-08-02"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1912_1915_paiktong_gov_hospital_o706_p2.jpg",
+     "itemId": "p4_bmc_1912_1915_paiktong_gov_hospital",
+     "title": "서울 선교회보 1912년 3월·1915년 8월 — 병원에 입원한 백동 수도원의 수사들과 안셀모 신부",
+     "date": "1912-03-21 · 1915-08-02"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1912_1915_paiktong_gov_hospital_o706_p4.jpg",
+     "itemId": "p4_bmc_1912_1915_paiktong_gov_hospital",
+     "title": "서울 선교회보 1912년 3월·1915년 8월 — 병원에 입원한 백동 수도원의 수사들과 안셀모 신부",
+     "date": "1912-03-21 · 1915-08-02"
     },
     {
      "url": "assets/contents/47_BMC19090315_benedictines_arrival.jpg",
@@ -2914,7 +3294,7 @@
    ],
    "relatedIds": [],
    "itemCount": 13,
-   "plateCount": 11,
+   "plateCount": 17,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main"
@@ -2931,6 +3311,24 @@
      "itemId": "p3_bmc_190912_casati_funeral",
      "title": "서울 선교회보 1909년 12월 — 카사티 영사의 마지막 성사와 대성당 장례",
      "date": "1909-12-09～1909-12-13"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p2.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p3.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p4.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
     },
     {
      "url": "assets/contents/45_BMC19080919_ottilien_letter.jpg",
@@ -2985,6 +3383,24 @@
      "itemId": "p3_bmc_191001_martin_huber",
      "title": "서울 선교회보 1909년 12월～1910년 1월 — 마르틴 수사의 대한의원 입원과 죽음, 장례",
      "date": "1909-12-28～1910-01-28"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p5.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p6.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p9.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
     }
    ],
    "unverified": [
@@ -3034,7 +3450,7 @@
     "jp_story_juntendo_sato_daehan"
    ],
    "itemCount": 11,
-   "plateCount": 2,
+   "plateCount": 7,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main",
@@ -3043,6 +3459,36 @@
     "pharm_1908"
    ],
    "plates": [
+    {
+     "url": "assets/contents/supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening_o358.jpg",
+     "itemId": "supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening",
+     "title": "『한국시정연보』 제2차(1908) — 대한의원 개원식과 환자 수, 종두 백신 제조",
+     "date": "1908"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1908_10_25_inauguration_o271.jpg",
+     "itemId": "supp_ukus_jt_1908_10_25_inauguration",
+     "title": "The Japan Times 1908년 10월 25일 — 대한의원 개원식과 원유회",
+     "date": "1908-10-25 (24일의 일)"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1908_10_29_imperial_edict_o272.jpg",
+     "itemId": "supp_ukus_jt_1908_10_29_imperial_edict",
+     "title": "The Japan Times 1908년 10월 29일 — 영어로 옮긴 순종의 대한의원 개원 칙서",
+     "date": "1908-10-29"
+    },
+    {
+     "url": "assets/contents/jp_lit_honda_yoichi_daehan_opening_o6548.jpg",
+     "itemId": "jp_lit_honda_yoichi_daehan_opening",
+     "title": "혼다 요이치의 여행기 — 1908년 10월 24일 대한의원 개원식 참석",
+     "date": "1918-11-13 발행 (1908-10-24의 일)"
+    },
+    {
+     "url": "assets/contents/kr_media_much_18906_1908_opening_set_o6684.jpg",
+     "itemId": "kr_media_much_18906_1908_opening_set",
+     "title": "대한의원 개원식 기념엽서 2장과 봉투 — 대한민국역사박물관 한박 18906",
+     "date": "1908년 10월 24일 발행"
+    },
     {
      "url": "assets/contents/kr_media_snuh_1908_opening_postcard_set.jpg",
      "itemId": "kr_media_snuh_1908_opening_postcard_set",
@@ -3095,7 +3541,7 @@
    ],
    "relatedIds": [],
    "itemCount": 13,
-   "plateCount": 7,
+   "plateCount": 8,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main"
@@ -3106,6 +3552,12 @@
      "itemId": "p3_hs_19080814_yang_released",
      "title": "황성신문 1908년 8월 14일 — 감옥에서 대한의원으로 가려다 신문사로 돌아간 양기탁",
      "date": "1908-08-14"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jwm_1908_yang_kitak_transfer_o281.jpg",
+     "itemId": "supp_ukus_jwm_1908_yang_kitak_transfer",
+     "title": "The Japan Weekly Mail 1908년 8월 — 대한의원으로 보내려던 양기탁이 감옥에서 나간 일",
+     "date": "1908-08"
     },
     {
      "url": "assets/contents/23_JT19080816_flag.jpg",
@@ -3196,13 +3648,19 @@
    ],
    "relatedIds": [],
    "itemCount": 18,
-   "plateCount": 17,
+   "plateCount": 36,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main",
     "w380863258"
    ],
    "plates": [
+    {
+     "url": "assets/contents/supp_ukus_usphs_1909_11_seoul_cholera_o295.jpg",
+     "itemId": "supp_ukus_usphs_1909_11_seoul_cholera",
+     "title": "미국 부총영사 굴드의 1909년 9월 서울 콜레라 보고 — 환자 1,072명, 사망 651명",
+     "date": "1909-11-12 (9월 23일, 29일 작성)"
+    },
     {
      "url": "assets/contents/69_HS19090916_palace_worker_cholera.jpg",
      "itemId": "p3_hs_19090916_palace_worker_cholera",
@@ -3214,6 +3672,114 @@
      "itemId": "p3_hs_19091009_fly_prize",
      "title": "황성신문 1909년 10월 9일 — 대한의원장의 건의와 파리 잡기 상품",
      "date": "1909-10-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p1.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p2.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p3.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p4.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p5.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p6.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p7.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p8.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p9.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p10.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p11.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p12.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p13.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p14.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p15.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p16.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p17.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p18.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
     },
     {
      "url": "assets/contents/70_CS19090916_yongsan_patient.jpg",
@@ -3540,13 +4106,25 @@
     "p2_biz_ggk_19390708_jeongyunhae_license_return"
    ],
    "itemCount": 10,
-   "plateCount": 4,
+   "plateCount": 7,
    "unverifiedCount": 1,
    "buildings": [
     "charity_ward_sw_1916",
     "daehan_main"
    ],
    "plates": [
+    {
+     "url": "assets/contents/supp_krstaff_uisahak_yeopark2002_medical_license_o7043_p6.jpg",
+     "itemId": "supp_krstaff_uisahak_yeopark2002_medical_license",
+     "title": "여인석·박윤재(2002) 「한국 의사면허제도의 역사적 변천」 — 1909～1913년의 의사 면허",
+     "date": "2002-12 발행 (1899～1914년을 다룸)"
+    },
+    {
+     "url": "assets/contents/supp_krstaff_uisahak_yeopark2002_medical_license_o7043_p8.jpg",
+     "itemId": "supp_krstaff_uisahak_yeopark2002_medical_license",
+     "title": "여인석·박윤재(2002) 「한국 의사면허제도의 역사적 변천」 — 1909～1913년의 의사 면허",
+     "date": "2002-12 발행 (1899～1914년을 다룸)"
+    },
     {
      "url": "assets/contents/09_BIZ_GGK19110531_224_35grads.jpg",
      "itemId": "p2_biz_ggk_19110531_35graduates_licenses",
@@ -3570,6 +4148,12 @@
      "itemId": "p2_biz_ggk_19170314_yusehwan_license_return",
      "title": "조선총독부 관보 1917년 3월 14일 — 유세환의 사망(1917년 1월 6일)과 면허증 반납",
      "date": "1917-01-06 별세 (1917-03-14 게재)"
+    },
+    {
+     "url": "assets/contents/p2_biz_ggk_19360525_naseongyeon_suspension_o408.jpg",
+     "itemId": "p2_biz_ggk_19360525_naseongyeon_suspension",
+     "title": "조선총독부 관보 1936년 5월 25일 — 나성연의 3개월 의업 정지",
+     "date": "1936-05-23～1936-08-22 (1936-05-25 게재)"
     }
    ],
    "unverified": [
@@ -3620,7 +4204,7 @@
     "fig_ji_seokyeong"
    ],
    "itemCount": 20,
-   "plateCount": 11,
+   "plateCount": 40,
    "unverifiedCount": 4,
    "buildings": [
     "daehan_main",
@@ -3689,10 +4273,184 @@
      "date": "1911-03-28 (1911-03-29 게재)"
     },
     {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p1.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p2.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p3.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p4.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p5.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p6.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p7.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p8.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p9.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p10.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p11.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p12.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p13.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p14.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p15.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p16.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p17.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p18.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o275.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o276.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/supp_jp_naj_1907_kubo_takeshi_daehan_appointment_o316_p1.jpg",
+     "itemId": "supp_jp_naj_1907_kubo_takeshi_daehan_appointment",
+     "title": "1907년 7월 구보 다케시를 대한의원 교관으로 보내는 일본 내각 문서",
+     "date": "1907-07-26～1907-07-31"
+    },
+    {
+     "url": "assets/contents/supp_jp_naj_1907_kubo_takeshi_daehan_appointment_o316_p2.jpg",
+     "itemId": "supp_jp_naj_1907_kubo_takeshi_daehan_appointment",
+     "title": "1907년 7월 구보 다케시를 대한의원 교관으로 보내는 일본 내각 문서",
+     "date": "1907-07-26～1907-07-31"
+    },
+    {
+     "url": "assets/contents/supp_jp_naj_1907_kubo_takeshi_daehan_appointment_o316_p3.jpg",
+     "itemId": "supp_jp_naj_1907_kubo_takeshi_daehan_appointment",
+     "title": "1907년 7월 구보 다케시를 대한의원 교관으로 보내는 일본 내각 문서",
+     "date": "1907-07-26～1907-07-31"
+    },
+    {
+     "url": "assets/contents/supp_jp_naj_1907_kubo_takeshi_daehan_appointment_o316_p4.jpg",
+     "itemId": "supp_jp_naj_1907_kubo_takeshi_daehan_appointment",
+     "title": "1907년 7월 구보 다케시를 대한의원 교관으로 보내는 일본 내각 문서",
+     "date": "1907-07-26～1907-07-31"
+    },
+    {
+     "url": "assets/contents/supp_jp_naj_1907_kubo_takeshi_daehan_appointment_o316_p5.jpg",
+     "itemId": "supp_jp_naj_1907_kubo_takeshi_daehan_appointment",
+     "title": "1907년 7월 구보 다케시를 대한의원 교관으로 보내는 일본 내각 문서",
+     "date": "1907-07-26～1907-07-31"
+    },
+    {
+     "url": "assets/contents/supp_jp_naj_1907_kubo_takeshi_daehan_appointment_o316_p6.jpg",
+     "itemId": "supp_jp_naj_1907_kubo_takeshi_daehan_appointment",
+     "title": "1907년 7월 구보 다케시를 대한의원 교관으로 보내는 일본 내각 문서",
+     "date": "1907-07-26～1907-07-31"
+    },
+    {
+     "url": "assets/contents/jp_story_kubo_skull_strike_1921_o6664_p7.jpg",
+     "itemId": "jp_story_kubo_skull_strike_1921",
+     "title": "경성의전 해부실의 두개골 분실, 구보 다케시 교수의 인종 차별 발언과 동맹휴학",
+     "date": "1921년 5월 26일～6월 28일"
+    },
+    {
+     "url": "assets/contents/jp_story_kubo_skull_strike_1921_o6664_p8.jpg",
+     "itemId": "jp_story_kubo_skull_strike_1921",
+     "title": "경성의전 해부실의 두개골 분실, 구보 다케시 교수의 인종 차별 발언과 동맹휴학",
+     "date": "1921년 5월 26일～6월 28일"
+    },
+    {
      "url": "assets/contents/KG19080630_kanai_medal.jpg",
      "itemId": "p4_kanpo_19080630_kanai_medal",
      "title": "일본 관보 1908년 6월 30일 — 가나이 도요시치의 훈6등과 즉위 기념장",
      "date": "1908-06-19 허가 (1908-06-30 게재)"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_11_18_med_school_ceremony_o274.jpg",
+     "itemId": "supp_ukus_jt_1909_11_18_med_school_ceremony",
+     "title": "The Japan Times 1909년 11월 18일 — 대한의원 의학교의 새 건물 낙성식과 졸업식",
+     "date": "1909-11-18 (16일의 일)"
     }
    ],
    "unverified": [
@@ -3756,7 +4514,7 @@
     "supp_jp_jacar_1910_kikuchi_tokyo_banquet"
    ],
    "itemCount": 20,
-   "plateCount": 20,
+   "plateCount": 39,
    "unverifiedCount": 4,
    "buildings": [
     "daehan_main"
@@ -3779,6 +4537,114 @@
      "itemId": "p3_hs_19090827_attending_doctor",
      "title": "통감의 주치의 대한의원장 기쿠치",
      "date": "1909-08-27"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p1.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p2.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p3.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p4.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p5.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p6.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p7.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p8.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p9.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p10.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p11.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p12.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p13.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p14.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p15.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p16.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p17.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
+    },
+    {
+     "url": "assets/contents/supp_jp_jacar_1909_kikuchi_director_contract_o308_p18.jpg",
+     "itemId": "supp_jp_jacar_1909_kikuchi_director_contract",
+     "title": "1909년 7월 사토의 후임 대한의원장으로 기쿠치 쓰네사부로를 부른 공문 — 봉급 2,200원과 수당 5,450원",
+     "date": "1909-07-01～1909-07-09"
     },
     {
      "url": "assets/contents/29_hs19090727_kikuchi_appointed_start.jpg",
@@ -3881,6 +4747,12 @@
      "itemId": "p3_mhs_19100915_sone_death",
      "title": "전 통감 소네 아라스케의 죽음",
      "date": "1910-09-13 별세 (1910-09-15 보도)"
+    },
+    {
+     "url": "assets/contents/jp_story_leewanyong_daehan_surgery_1909_o6666.jpg",
+     "itemId": "jp_story_leewanyong_daehan_surgery_1909",
+     "title": "고마쓰 미도리가 적은 이완용의 부상과 대한의원 입원 치료(1909～1910)",
+     "date": "1909-12-22 (1934-06-25 발행)"
     }
    ],
    "unverified": [
@@ -3932,12 +4804,31 @@
     "p2_futei_jacar_19091224_chosen_shinbun_leewanyong"
    ],
    "itemCount": 8,
-   "plateCount": 0,
+   "plateCount": 3,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o275.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jt_1909_1910_yi_wanyong_o276.jpg",
+     "itemId": "supp_ukus_jt_1909_1910_yi_wanyong",
+     "title": "이재명에게 습격당한 이완용의 대한의원 수술과 입원, 퇴원을 전한 영문 기사들",
+     "date": "1909-12-23～1910-02-16"
+    },
+    {
+     "url": "assets/contents/jp_story_leewanyong_daehan_surgery_1909_o6666.jpg",
+     "itemId": "jp_story_leewanyong_daehan_surgery_1909",
+     "title": "고마쓰 미도리가 적은 이완용의 부상과 대한의원 입원 치료(1909～1910)",
+     "date": "1909-12-22 (1934-06-25 발행)"
+    }
+   ],
    "unverified": [
     {
      "title": "이재명이 습격한 까닭을 스스로 밝힌 글은 이 글이 근거로 삼은 자료에 없다.",
@@ -3974,12 +4865,49 @@
    ],
    "relatedIds": [],
    "itemCount": 5,
-   "plateCount": 0,
+   "plateCount": 6,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p2.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p3.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p4.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_192102_bodin_xray_o709_p3.jpg",
+     "itemId": "p4_bmc_192102_bodin_xray",
+     "title": "서울 선교회보 1921년 2～5월 — 각혈 뒤 총독부의원에서 흉부 방사선 촬영을 받은 보댕 신부",
+     "date": "1921-02-28～1921-05-23"
+    },
+    {
+     "url": "assets/contents/p4_bmc_192102_bodin_xray_o709_p4.jpg",
+     "itemId": "p4_bmc_192102_bodin_xray",
+     "title": "서울 선교회보 1921년 2～5월 — 각혈 뒤 총독부의원에서 흉부 방사선 촬영을 받은 보댕 신부",
+     "date": "1921-02-28～1921-05-23"
+    },
+    {
+     "url": "assets/contents/p4_bmc_192102_bodin_xray_o709_p12.jpg",
+     "itemId": "p4_bmc_192102_bodin_xray",
+     "title": "서울 선교회보 1921년 2～5월 — 각혈 뒤 총독부의원에서 흉부 방사선 촬영을 받은 보댕 신부",
+     "date": "1921-02-28～1921-05-23"
+    }
+   ],
    "unverified": [
     {
      "title": "보댕 신부가 1911년 12월 21일에 입원한 뒤 언제 퇴원해 통원하며 마사지 치료를 받기 시작했는지는 회보에 적혀 있지 않다.",
@@ -4016,12 +4944,31 @@
    ],
    "relatedIds": [],
    "itemCount": 4,
-   "plateCount": 0,
+   "plateCount": 3,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p5.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p6.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1915_1921_korean_priests_grand_hopital_o707_p9.jpg",
+     "itemId": "p4_bmc_1915_1921_korean_priests_grand_hopital",
+     "title": "서울 선교회보 1915·1920년 — 총독부의원에서 진찰·입원 치료를 받은 라리보·최문식·서병익 신부",
+     "date": "1915-02-12～1920-02-05"
+    }
+   ],
    "unverified": [
     {
      "title": "최문식 신부가 1915년 5～6월 한 달 동안 총독부의원의 몇 등 병실에 머물렀고 입원 치료비를 서울대목구가 어떻게 정산했는지는 선교회보에 적혀 있지 않다.",
@@ -4057,12 +5004,18 @@
    ],
    "relatedIds": [],
    "itemCount": 5,
-   "plateCount": 2,
+   "plateCount": 4,
    "unverifiedCount": 1,
    "buildings": [
     "charity_ward_sw_1916"
    ],
    "plates": [
+    {
+     "url": "assets/contents/supp_jp_jacar_1922_na_yeonghwan_mukden_o303_p1.jpg",
+     "itemId": "supp_jp_jacar_1922_na_yeonghwan_mukden",
+     "title": "1910년 대한의원 의학교 졸업생 나영환 — 봉천 협제병원 원장 때의 이력",
+     "date": "1922-04～1924-01"
+    },
     {
      "url": "assets/contents/09_BIZ_GGK19110531_224_35grads.jpg",
      "itemId": "p2_biz_ggk_19110531_35graduates_licenses",
@@ -4074,6 +5027,12 @@
      "itemId": "p2_futei_jacar_1923_na_yeonghwan_manchuria_doctors",
      "title": "1923년 봉천 촉탁의 회의에 참석한 대한의원 의학교 졸업생 나영환",
      "date": "1922-12-03～1924-02-22"
+    },
+    {
+     "url": "assets/contents/p2_futei_jacar_1920_bominhoe_korean_med_doctors_o300_p1.jpg",
+     "itemId": "p2_futei_jacar_1920_bominhoe_korean_med_doctors",
+     "title": "1920년 만주 보민회에 조선의 의학교 졸업생 9명을 촉탁 의사로 두자는 건의",
+     "date": "1920-11-04"
     }
    ],
    "unverified": [
@@ -4094,7 +5053,6 @@
    "period": "1910～1914년",
    "date": "2026-12-31",
    "eras": [
-    1,
     2
    ],
    "summary": "총독부는 촉탁을 정규 관리와 달리 임용이 아니라 채용 형식으로 두었다. 촉탁은 봉급 대신 수당을 받았고, 관제의 정원에도 포함되지 않았다. 1910년 10월 대한의원이 조선총독부의원으로 바뀐 뒤, 지석영과 피병준 같은 한국인 직원은 정식 관리가 아니라 촉탁으로 남았다.",
@@ -4117,7 +5075,7 @@
     "p2_shok_ggk_19141015_kantsucho378_shokutaku_dismiss_pay"
    ],
    "itemCount": 8,
-   "plateCount": 5,
+   "plateCount": 11,
    "unverifiedCount": 2,
    "buildings": [
     "daehan_main",
@@ -4129,6 +5087,30 @@
      "itemId": "p2_shok_ndl_19110414_kunrei35_shokutaku_teate_rule",
      "title": "1911년 4월 14일 총독부 촉탁원·고원·용인의 수당 규칙 전문 — 훈령 제35호",
      "date": "1911-04-14 (1911-04-19 게재)"
+    },
+    {
+     "url": "assets/contents/p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats_o363.jpg",
+     "itemId": "p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats",
+     "title": "『조선총독부시정연보』 1910년 — 총독부 직원 15,113명 가운데 관원과 촉탁·고원의 수",
+     "date": "1911-03 (1912-01 간행)"
+    },
+    {
+     "url": "assets/contents/p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats_o364.jpg",
+     "itemId": "p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats",
+     "title": "『조선총독부시정연보』 1910년 — 총독부 직원 15,113명 가운데 관원과 촉탁·고원의 수",
+     "date": "1911-03 (1912-01 간행)"
+    },
+    {
+     "url": "assets/contents/p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats_o365.jpg",
+     "itemId": "p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats",
+     "title": "『조선총독부시정연보』 1910년 — 총독부 직원 15,113명 가운데 관원과 촉탁·고원의 수",
+     "date": "1911-03 (1912-01 간행)"
+    },
+    {
+     "url": "assets/contents/p2_shok_ggk_19100908_fujita_daehan_shokutaku_o412.jpg",
+     "itemId": "p2_shok_ggk_19100908_fujita_daehan_shokutaku",
+     "title": "1910년 9월 7일 육군 군의감 후지타 쓰구아키의 대한의원장 사무촉탁 임명",
+     "date": "1910-09-07 발령 (1910-09-08 게재)"
     },
     {
      "url": "assets/contents/02_SHOK_GGK19101031_053_oct1_panim.jpg",
@@ -4153,6 +5135,18 @@
      "itemId": "p2_shok_ggk_19110715_pibyeongjun_hosp_shokutaku_28yen",
      "title": "1911년 6월 30일 피병준의 조선총독부의원 의무보조촉탁 임명 — 월수당 28원",
      "date": "1911-06-30 발령 (1911-07-15 게재)"
+    },
+    {
+     "url": "assets/contents/p2_shok_ggk_19101019_matsubayashi_hosp_shokutaku_o414.jpg",
+     "itemId": "p2_shok_ggk_19101019_matsubayashi_hosp_shokutaku",
+     "title": "1910년 10월 1일 조선총독부의원의 과장 임명 — 서무과장 마쓰바야시 진지로",
+     "date": "1910-10-01 발령 (1910-10-19 게재)"
+    },
+    {
+     "url": "assets/contents/p2_shok_ggk_19110408_yoshida_hosp_shokutaku_to_clerk_o419.jpg",
+     "itemId": "p2_shok_ggk_19110408_yoshida_hosp_shokutaku_to_clerk",
+     "title": "1911년 4월 7일 촉탁 요시다 야고에몬의 조선총독부의원 서기 임명",
+     "date": "1911-04-07 발령 (1911-04-08 게재)"
     }
    ],
    "unverified": [
@@ -4192,12 +5186,49 @@
    ],
    "relatedIds": [],
    "itemCount": 5,
-   "plateCount": 0,
+   "plateCount": 6,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/p4_bmc_1912_1915_paiktong_gov_hospital_o706_p1.jpg",
+     "itemId": "p4_bmc_1912_1915_paiktong_gov_hospital",
+     "title": "서울 선교회보 1912년 3월·1915년 8월 — 병원에 입원한 백동 수도원의 수사들과 안셀모 신부",
+     "date": "1912-03-21 · 1915-08-02"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1912_1915_paiktong_gov_hospital_o706_p2.jpg",
+     "itemId": "p4_bmc_1912_1915_paiktong_gov_hospital",
+     "title": "서울 선교회보 1912년 3월·1915년 8월 — 병원에 입원한 백동 수도원의 수사들과 안셀모 신부",
+     "date": "1912-03-21 · 1915-08-02"
+    },
+    {
+     "url": "assets/contents/p4_bmc_1912_1915_paiktong_gov_hospital_o706_p4.jpg",
+     "itemId": "p4_bmc_1912_1915_paiktong_gov_hospital",
+     "title": "서울 선교회보 1912년 3월·1915년 8월 — 병원에 입원한 백동 수도원의 수사들과 안셀모 신부",
+     "date": "1912-03-21 · 1915-08-02"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p2.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p3.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    },
+    {
+     "url": "assets/contents/p4_bmc_191112_bodin_gov_hospital_o705_p4.jpg",
+     "itemId": "p4_bmc_191112_bodin_gov_hospital",
+     "title": "서울 선교회보 1911년 11월～1912년 3월 — 모리야스 수석의의 권고로 총독부의원에 입원해 전기·마사지 치료를 받은 보댕 신부",
+     "date": "1911-11-09～1912-03-19"
+    }
+   ],
    "unverified": [
     {
      "title": "1915년 8월 2일자 회보가 「다시」 보름을 보냈다고 적었으므로 그 전에도 입원한 것으로 보이나, 앞선 입원과 수술의 때, 수술한 의사의 이름은 1912～1915년 선교회보에 나오지 않는다.",
@@ -4229,7 +5260,7 @@
    ],
    "relatedIds": [],
    "itemCount": 5,
-   "plateCount": 1,
+   "plateCount": 4,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main",
@@ -4247,6 +5278,24 @@
     "iso_1908"
    ],
    "plates": [
+    {
+     "url": "assets/contents/jp_lit_watase_hizume_kaishunen_o5372.jpg",
+     "itemId": "jp_lit_watase_hizume_kaishunen",
+     "title": "와타세 쓰네요시의 『말발굽의 자취』 — 1913년 8월 총독부의원 병실 방문과 회춘원의 아침 식사",
+     "date": "1914-02-09 발행 (1913-08-05의 일)"
+    },
+    {
+     "url": "assets/contents/jp_lit_watase_hizume_kaishunen_o5373.jpg",
+     "itemId": "jp_lit_watase_hizume_kaishunen",
+     "title": "와타세 쓰네요시의 『말발굽의 자취』 — 1913년 8월 총독부의원 병실 방문과 회춘원의 아침 식사",
+     "date": "1914-02-09 발행 (1913-08-05의 일)"
+    },
+    {
+     "url": "assets/contents/jp_lit_nunami_senman_kaishunen_o5374.jpg",
+     "itemId": "jp_lit_nunami_senman_kaishunen",
+     "title": "누나미 게이온의 『선만풍물기』 — 1919년 7월 총독부의원 회춘원의 밤 하이쿠 모임",
+     "date": "1920-11-07 발행 (1919-07-11의 일)"
+    },
     {
      "url": "assets/contents/jp_media_map_ggc_hospital_plan_1923.jpg",
      "itemId": "jp_media_map_ggc_hospital_plan_1923",
@@ -4293,7 +5342,7 @@
     "story_ggc_hospital_expansion"
    ],
    "itemCount": 8,
-   "plateCount": 3,
+   "plateCount": 6,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main",
@@ -4339,6 +5388,24 @@
      "itemId": "kr_media_snuh_1932_psych_ward",
      "title": "[1932] 경성제국대학 의학부 부속의원 신경정신과 병동 — 서울대병원 의학역사문화원",
      "date": "1932년 촬영"
+    },
+    {
+     "url": "assets/contents/kr_media_mm2015_1950s_aerial_and_1979_demo_o6681_529-228-970-537.jpg",
+     "itemId": "kr_media_mm2015_1950s_aerial_and_1979_demo",
+     "title": "1950년대 후반의 항공사진과 1979년 정신과 병동 철거 — 서울대병원 의학박물관 2015 특별전 7쪽",
+     "date": "1950년대 후반, 1979년 촬영"
+    },
+    {
+     "url": "assets/contents/kr_media_mm2015_1950s_aerial_and_1979_demo_o6681_529-1044-888-1270.jpg",
+     "itemId": "kr_media_mm2015_1950s_aerial_and_1979_demo",
+     "title": "1950년대 후반의 항공사진과 1979년 정신과 병동 철거 — 서울대병원 의학박물관 2015 특별전 7쪽",
+     "date": "1950년대 후반, 1979년 촬영"
+    },
+    {
+     "url": "assets/contents/kr_media_mm2015_1950s_aerial_and_1979_demo_o6681.jpg",
+     "itemId": "kr_media_mm2015_1950s_aerial_and_1979_demo",
+     "title": "1950년대 후반의 항공사진과 1979년 정신과 병동 철거 — 서울대병원 의학박물관 2015 특별전 7쪽",
+     "date": "1950년대 후반, 1979년 촬영"
     }
    ],
    "unverified": [
@@ -4371,7 +5438,7 @@
    ],
    "relatedIds": [],
    "itemCount": 3,
-   "plateCount": 0,
+   "plateCount": 1,
    "unverifiedCount": 1,
    "buildings": [
     "charity_ward_sw_1916",
@@ -4379,7 +5446,14 @@
     "keijo_med_1916_old",
     "keijo_med_main_1926"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/story_kee1994_modern_medical_education_lineage_o6948_p11.jpg",
+     "itemId": "story_kee1994_modern_medical_education_lineage",
+     "title": "기창덕(1994) 「의학교육의 현대화 과정」 — 관립의학교에서 경성제대까지의 제도와 교수진",
+     "date": "1994년 발행 (1885～1945년을 다룸)"
+    }
+   ],
    "unverified": [
     {
      "title": "1924년 학교 일람에서 세 사람의 이름이 왜 빠졌는지는 밝혀지지 않았다.",
@@ -4420,12 +5494,43 @@
     "p2_soc_chosun_19351004_choseon_med_assoc_officers"
    ],
    "itemCount": 7,
-   "plateCount": 0,
+   "plateCount": 5,
    "unverifiedCount": 1,
    "buildings": [
     "daehan_main"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/p2_soc_ndl_1928_kim_taejin_kyushu_first_o4689.jpg",
+     "itemId": "p2_soc_ndl_1928_kim_taejin_kyushu_first",
+     "title": "규슈제국대학 의학부에 처음 입학한 조선인 김태진 — 1915년 총독부의원 의원",
+     "date": "1911-09～1914-12 (1928년 간행)"
+    },
+    {
+     "url": "assets/contents/p2_soc_ndl_1928_kim_taejin_kyushu_first_o4690.jpg",
+     "itemId": "p2_soc_ndl_1928_kim_taejin_kyushu_first",
+     "title": "규슈제국대학 의학부에 처음 입학한 조선인 김태진 — 1915년 총독부의원 의원",
+     "date": "1911-09～1914-12 (1928년 간행)"
+    },
+    {
+     "url": "assets/contents/p2_soc_ndl_1928_kim_taejin_kyushu_first_o4691.jpg",
+     "itemId": "p2_soc_ndl_1928_kim_taejin_kyushu_first",
+     "title": "규슈제국대학 의학부에 처음 입학한 조선인 김태진 — 1915년 총독부의원 의원",
+     "date": "1911-09～1914-12 (1928년 간행)"
+    },
+    {
+     "url": "assets/contents/p2_soc_ndl_1928_kim_taejin_kyushu_first_o4692.jpg",
+     "itemId": "p2_soc_ndl_1928_kim_taejin_kyushu_first",
+     "title": "규슈제국대학 의학부에 처음 입학한 조선인 김태진 — 1915년 총독부의원 의원",
+     "date": "1911-09～1914-12 (1928년 간행)"
+    },
+    {
+     "url": "assets/contents/p2_soc_ndl_1928_kim_taejin_kyushu_first_o4693.jpg",
+     "itemId": "p2_soc_ndl_1928_kim_taejin_kyushu_first",
+     "title": "규슈제국대학 의학부에 처음 입학한 조선인 김태진 — 1915년 총독부의원 의원",
+     "date": "1911-09～1914-12 (1928년 간행)"
+    }
+   ],
    "unverified": [
     {
      "title": "한성의사회가 언제 어떻게 없어졌는지는 확인하지 못했다.",
@@ -4501,7 +5606,7 @@
     "r2_w10_jp_genealogy_city_alumni_jahis_who8_tominaga_tadashi"
    ],
    "itemCount": 6,
-   "plateCount": 2,
+   "plateCount": 4,
    "unverifiedCount": 3,
    "buildings": [
     "endemic_lab_1916",
@@ -4521,6 +5626,18 @@
      "itemId": "supp30_endemic_lab_work_1916_1921",
      "title": "전염병·지방병 연구과의 콜레라 예방액과 폐디스토마 연구",
      "date": "1916～1921년"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jama_jp_1920_kobayashi_seoul_o268.jpg",
+     "itemId": "supp_ukus_jama_jp_1920_kobayashi_seoul",
+     "title": "총독부의원 고바야시 하루지로(小林晴治郎)의 기생충 신종 보고와 미국의사협회지의 논평, 1920",
+     "date": "1920-03, 1920-07-17"
+    },
+    {
+     "url": "assets/contents/supp_ukus_jama_jp_1920_kobayashi_seoul_o269.jpg",
+     "itemId": "supp_ukus_jama_jp_1920_kobayashi_seoul",
+     "title": "총독부의원 고바야시 하루지로(小林晴治郎)의 기생충 신종 보고와 미국의사협회지의 논평, 1920",
+     "date": "1920-03, 1920-07-17"
     }
    ],
    "unverified": [
@@ -4725,7 +5842,7 @@
    ],
    "relatedIds": [],
    "itemCount": 31,
-   "plateCount": 12,
+   "plateCount": 30,
    "unverifiedCount": 3,
    "buildings": [
     "daehan_main",
@@ -4737,6 +5854,36 @@
      "itemId": "p3_kn_19370508_kim_jongik_will",
      "title": "경성일보 1937년 5월 8일 — 숨지기 전 병상에서 불러 쓴 유언",
      "date": "1937-05-08"
+    },
+    {
+     "url": "assets/contents/p3_paper_kim_sangdeok_1993_o6832_p1.jpg",
+     "itemId": "p3_paper_kim_sangdeok_1993",
+     "title": "김상덕 논문(1993) — 여자의학강습소의 10년",
+     "date": "1928～1938"
+    },
+    {
+     "url": "assets/contents/p3_paper_kim_sangdeok_1993_o6832_p2.jpg",
+     "itemId": "p3_paper_kim_sangdeok_1993",
+     "title": "김상덕 논문(1993) — 여자의학강습소의 10년",
+     "date": "1928～1938"
+    },
+    {
+     "url": "assets/contents/p3_paper_kim_sangdeok_1993_o6832_p3.jpg",
+     "itemId": "p3_paper_kim_sangdeok_1993",
+     "title": "김상덕 논문(1993) — 여자의학강습소의 10년",
+     "date": "1928～1938"
+    },
+    {
+     "url": "assets/contents/p3_paper_kim_sangdeok_1993_o6832_p4.jpg",
+     "itemId": "p3_paper_kim_sangdeok_1993",
+     "title": "김상덕 논문(1993) — 여자의학강습소의 10년",
+     "date": "1928～1938"
+    },
+    {
+     "url": "assets/contents/p3_paper_kim_sangdeok_1993_o6832_p5.jpg",
+     "itemId": "p3_paper_kim_sangdeok_1993",
+     "title": "김상덕 논문(1993) — 여자의학강습소의 10년",
+     "date": "1928～1938"
     },
     {
      "url": "assets/contents/179_kn_19270607_kim_takwon_clinic.jpg",
@@ -4755,6 +5902,84 @@
      "itemId": "p3_ms_19370508_kim_jongik_daughter",
      "title": "매일신보 1937년 5월 8일 — 딸을 결핵으로 잃은 김종익",
      "date": "1937-05-08"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p1.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p2.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p3.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p4.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p5.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p6.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p7.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p8.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p9.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p10.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p11.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p12.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
+    },
+    {
+     "url": "assets/contents/p3_paper_ki_changdeok_1993_o6830_p13.jpg",
+     "itemId": "p3_paper_ki_changdeok_1993",
+     "title": "기창덕 논문(1993) — 여자 의학교가 세워진 과정",
+     "date": "1928～1945"
     },
     {
      "url": "assets/contents/175_ms_19380403_directors_resign.jpg",
@@ -4840,13 +6065,20 @@
    ],
    "relatedIds": [],
    "itemCount": 1,
-   "plateCount": 0,
+   "plateCount": 1,
    "unverifiedCount": 1,
    "buildings": [
     "keijo_med_main_1926",
     "w380863258"
    ],
-   "plates": [],
+   "plates": [
+    {
+     "url": "assets/contents/jp_story_jvms_1935_changgyeongwon_lions_autopsy_o6660_p5.jpg",
+     "itemId": "jp_story_jvms_1935_changgyeongwon_lions_autopsy",
+     "title": "창경원 동물원 맹수의 비저병 폐사(1934～1935)와 경성제대 의학부의 부검",
+     "date": "1935년 5월 20일 발행 (1934-11～1935-01의 일)"
+    }
+   ],
    "unverified": [
     {
      "title": "맹수들이 말고기에서 병을 얻었는지는 확정되지 않았다.",

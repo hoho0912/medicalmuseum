@@ -1,8 +1,8 @@
 {
-  "edition": "제1.0.67판 (Edition 1.0.67 · Build 2026.12.31)",
-  "version": "1.0.67",
-  "editionCode": "DAU-3D-v1.0.67",
-  "releasedAt": "2026-12-31T07:28:39+09:00",
+  "edition": "제1.0.68판 (Edition 1.0.68 · Build 2027.01.02)",
+  "version": "1.0.68",
+  "editionCode": "DAU-3D-v1.0.68",
+  "releasedAt": "2027-01-02T10:57:41+09:00",
   "title": "대한의원 · 연건동 3D 지형복원 및 고사진 시프트 렌즈 정합 아카이브",
   "originLonLat": [
     126.998964,
@@ -11,7 +11,7 @@
   "summary": {
     "eras": 8,
     "eraLabels": [
-      "0기 · ~1907 (대한의원 이전)",
+      "0기 · ～1907 (대한의원 이전)",
       "1기 · 1908–1910 (대한의원)",
       "2기 · 1910–1925 (조선총독부의원 · 경성의학전문학교)",
       "3기 · 1926–1945 (경성제대 의학부 · 부속의원)",
@@ -42,15 +42,28 @@
       0.01,
       24.07
     ],
-    "totalBuildings3D": 5744,
-    "blenderGlbModelsMapped": 5744,
-    "uniqueBlenderGlbFiles": 232,
+    "totalBuildings3D": 6133,
+    "blenderGlbModelsMapped": 6133,
+    "uniqueBlenderGlbFiles": 257,
     "calibratedPhotoPresets": 72,
     "landmarks3dPoints": 165,
     "excavationSurveyZones": 16,
     "externalVerifiedSources": 54
   },
   "editionHistory": [
+    {
+      "version": "1.0.68",
+      "edition": "제1.0.68판",
+      "date": "2027-01-02",
+      "highlights": [
+        "이야기·기록의 상세 창 안에서 그림, 원문 글, 영상을 바로 봄: 받아 둔 원본을 이어 1,487건 가운데 1,202건이 창 안에서 보임. 상세 창의 폭을 보고서 창과 같게 맞춤",
+        "그림을 누르면 화면에 맞춰 크게 뜨게 고침. 표기·인장의 전체 원판 44장에 큰 그림을 더하고, 글자가 읽히지 않던 지도 3장(DH-VIS-024·028·061)을 더 큰 원본으로 바꿈",
+        "지도 설정 창을 「고른 시대에 쓰는 지도」와 「다른 시대의 지도」 목록 하나로 합침. 지도마다 무엇을 그린 지도인지와 바깥을 채운 지도를 글로 적고, 다른 시대의 지도를 깔면 알림과 되돌리기 단추가 나옴",
+        "1910년 자료라도 조선총독부의원에 관한 12건을 1기에서 2기로 옮김(이야기·기록 9건, 표기·인장 2건, 보고서 1편)",
+        "「처음 화면」 단추가 3D 뷰어, 인물 관계도, 연표, 일본 국회도서관 자료 안내에서 모두 첫 페이지로 감",
+        "목록, 읽는 창의 종이색, 글자 크기, 시대 단추와 첫 페이지의 잘림과 가림을 고침"
+      ]
+    },
     {
       "version": "1.0.67",
       "edition": "제1.0.67판",
@@ -744,5 +757,5 @@
       ]
     }
   ],
-  "fileManifest": "data/archive_files_v1.0.67.json"
+  "fileManifest": "data/archive_files_v1.0.68.json"
 }

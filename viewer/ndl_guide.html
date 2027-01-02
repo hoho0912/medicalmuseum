@@ -34,7 +34,6 @@
     z-index: 10;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
     padding: 12px 24px;
     background: rgba(20, 23, 21, 0.94);
@@ -48,7 +47,9 @@
     font-weight: 600;
   }
   .top a:hover { text-decoration: underline; }
-  .top .brand { color: var(--dim); font-size: 12.5px; }
+  .top .home { color: inherit; font-weight: 400; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; white-space: nowrap; }
+  .top .home:hover { text-decoration: none; border-color: var(--brass); }
+  .top .brand { color: var(--dim); font-size: 12.5px; margin-left: auto; }
   main {
     max-width: 820px;
     margin: 28px auto 64px;
@@ -163,7 +164,8 @@
 </head>
 <body>
 <header class="top">
-  <a href="./index.html">← 대한의원 3D 뷰어로 돌아가기</a>
+  <a class="home" href="./index.html" title="사이트의 첫 페이지로 갑니다">처음 화면</a>
+  <a href="./index.html#era=1">← 대한의원 3D 뷰어로 돌아가기</a>
   <span class="brand">자료 출처·검색 참고 안내</span>
 </header>
 <main>

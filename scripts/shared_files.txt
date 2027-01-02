@@ -10,6 +10,7 @@ AGENTS.md
 scripts/shared_files.py
 scripts/shared_files.txt
 scripts/worklog_sync.py
+scripts/directive_sync.py
 scripts/git_hooks/*
 scripts/realign_presets.py
 scripts/check_after_change.py

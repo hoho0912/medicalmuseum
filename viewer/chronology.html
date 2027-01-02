@@ -9,12 +9,13 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif; font-size: 15px; line-height: 1.75; }
   header, main { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
-  header { padding-top: 28px; }
+  header { padding-top: 18px; }
   h1 { font-size: 26px; margin: 0; font-weight: 600; }
   h1 span { font-size: 16px; color: var(--dim); font-weight: 400; margin-left: 8px; }
   .role { color: var(--dim); margin: 4px 0 0; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 6px; font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; }
   .bar select, .bar button, .bar a { font: inherit; padding: 6px 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 4px; text-decoration: none; cursor: pointer; }
+  .bar.home { margin: 0 0 14px; }
   .count { color: var(--dim); margin-left: auto; }
   table { width: 100%; border-collapse: collapse; margin: 10px 0 60px; }
   th { text-align: left; font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; color: var(--dim); font-weight: 600; border-bottom: 2px solid var(--ink); padding: 8px 10px; position: sticky; top: 0; background: var(--paper); }
@@ -34,13 +35,14 @@
 </head>
 <body>
 <header>
+  <p class="bar home"><a href="./index.html" title="사이트의 첫 페이지로 갑니다">처음 화면</a></p>
   <h1 id="name"></h1>
   <p class="role" id="role"></p>
   <div class="bar">
     <select id="who" aria-label="사람 고르기"></select>
     <button type="button" id="csv">표 내려받기 (CSV)</button>
     <button type="button" onclick="print()">인쇄</button>
-    <a href="./index.html">지도로 돌아가기</a>
+    <a href="./index.html#era=1">지도로 돌아가기</a>
     <span class="count" id="count"></span>
   </div>
 </header>

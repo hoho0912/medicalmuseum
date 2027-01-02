@@ -1,0 +1,33 @@
+File:Portrait of Shiga Kiyoshi - Isohama Sakamoto village Miyagi prefecture - 1949 - Domon Ken.png
+[edit]  DescriptionPortrait of Shiga Kiyoshi - Isohama Sakamoto village Miyagi prefecture - 1949 - Domon Ken.png  English:  Shiga Kiyoshi 日本語： 志賀潔
+Date
+Source  長野重一・飯沢耕太郎・木下直之編『日本の写真家 16 土門拳』、岩波書店、1998年03月25日、ISBN 4-00-008356-2
+Author
+Permission (Reusing this file)
+
+Note InfoField  1949年、宮城県亘理郡坂元村磯浜の自宅にて撮影
+[edit]  This file is in the public domain because it is a mere mechanical scan or photocopy of a public domain original, or – from the available evidence – is so similar to such a scan or photocopy that no copyright protection can be expected to arise. The original itself is in the public domain for the following reason:
+
+This tag is designed for use where there may be a need to assert that any enhancements (eg brightness, contrast, colour-matching, sharpening) are in themselves insufficiently creative to generate a new copyright. It can be used where it is unknown whether any enhancements have been made, as well as when the enhancements are clear but insufficient. For known raw unenhanced scans you can use an appropriate {{PD-old}} tag instead. For usage, see Commons:When to use the PD-scan tag. Note: This tag applies to scans and photocopies only. For photographs of public domain originals taken from afar, {{PD-Art}} may be applicable. See Commons:When to use the PD-Art tag.
+Click on a date/time to view the file as it appeared at that time.
+Date/Time  Thumbnail  Dimensions  User  Comment
+
+current  01:40, 23 October 2022  1,337 × 1,882 (2.21 MB)  HinokisOfRoma (talk  contribs)  == {{int:filedesc}} == {{Information  Description={{Multilingual description  ja = 志賀潔  en =Shiga Kiyoshi }}  Source=長野重一・飯沢耕太郎・木下直之編『日本の写真家 16 土門拳』、岩波書店、1998年03月25日、{{ISBN  4-00-008356-2}}  Date=1949  Author={{Multilingual description  ja = 土門拳  en = Domon Ken }}  Permission={{PD-Japan-oldphoto}}  other_versions=  other_fields = {{Information field  Name=Note  Value=}} }} == {{int:license-header}} == {{PD-scan  PD-Japan-ol...
+You cannot overwrite this file.
+File usage on Commons
+There are no pages that use this file.
+This file contains additional information such as Exif metadata which may have been added by the digital camera, scanner, or software program used to create or digitize it. If the file has been modified from its original state, some details such as the timestamp may not fully reflect those of the original file. The timestamp is only as accurate as the clock in the camera, and it may be completely wrong.
+Author  type="Seq" Domon Ken
+
+Image title  The file was scanned and uploaded on Wikimedia Commons by HinokisOfRoma.
+
+Short title  Portrait of Shiga Kiyoshi - Isohama Sakamoto village Miyagi prefecture - 1949 - Domon Ken
+
+PNG file comment  「志賀潔」
+『日本の写真家 土門拳』岩波書店、1998年3年25日 ISBN 4-00-00836-2 1949年、宮城県亘理郡坂元村磯浜の自宅にて撮影The file was scanned and uploaded on Wikimedia Commons by HinokisOfRoma.
+
+Unique ID of original document  xmp.did:62011b2d-d1df-4968-8639-3b76af1e63da
+Software used  GIMP 2.10
+Horizontal resolution  118.11 dpc
+Vertical resolution  118.11 dpc
+File change date and time  15:48, 29 August 2022

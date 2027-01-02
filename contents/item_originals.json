@@ -1,0 +1,1138 @@
+{
+ "note": "이야기·기록 항목의 상세 창에 보일 그림을 원본파일_목록.csv의 번호로 적는다. page는 PDF의 쪽. box는 원본에서 잘라 낼 범위(왼쪽·위·오른쪽·아래 화소), max는 긴 변의 화소. youtube는 창 안에서 재생할 공식 공개 영상의 번호. noImage는 소장처가 그림을 공개하지 않아 보일 그림이 없는 사진·영상 항목과 그 까닭. scripts/build_contents_data.py 가 읽는다.",
+ "youtube": {
+  "jp_media_audio_shiga_kiyoshi_voice": "86wJt4RA-28",
+  "jp_media_video_shiga_kiyoshi_80th": "LlvYfqHRUT0"
+ },
+ "noImage": {
+  "r2_w03_jp_photos_postcards_kosho_62030254_keijo_med_school_album_lead": "판매 목록에 사진이 실려 있지 않다",
+  "r2_w03_jp_photos_postcards_fcm_817613_gov_hospital_taisho_catalog": "소장 목록에 그림이 실려 있지 않다",
+  "r2_w11_japansearch_ndl_iiif_nmj_daehan_opening_postcard_cat": "박물관이 그림을 공개하지 않는다",
+  "r2_w11_japansearch_ndl_iiif_nmj_daehan_completion_postcard_cat": "박물관이 그림을 공개하지 않는다",
+  "r2_w12_jp_auctions_ehagaki_kosho_633521605_iwata_photostudio": "판매 목록에 사진이 실려 있지 않다",
+  "r2_w16_jp_med_societies_univs_hokudai_hoppo_1921_chousen_hosp": "소장 목록에 사진이 올라 있지 않다",
+  "r2_w16_jp_med_societies_univs_hokudai_hoppo_keijo_med_set3": "소장 목록에 그림이 올라 있지 않다"
+ },
+ "items": {
+  "jp_fig_shiga_kiyoshi": [
+   {"no": 6529, "page": 1}
+  ],
+  "jp_fig_sato_gozo": [
+   {"no": 6528, "page": 1}
+  ],
+  "jp_fig_kunieda_hiroshi": [
+   {"no": 745, "page": 10}
+  ],
+  "jp_story_army_surgeons_colonial_medicine": [
+   {"no": 6639, "page": 3}
+  ],
+  "jp_story_kubo_skull_strike_1921": [
+   {"no": 6664, "page": 7},
+   {"no": 6664, "page": 8}
+  ],
+  "jp_story_shiga_kiyoshi_keijo_research": [
+   {"no": 6668, "page": 1}
+  ],
+  "jp_story_sugihara_kampo_pharmacology": [
+   {"no": 6669, "page": 1},
+   {"no": 6669, "page": 5}
+  ],
+  "jp_story_1945_defeat_handover_repatriation": [
+   {"no": 6637, "page": 2}
+  ],
+  "jp_story_aij_redbrick_daehan_architecture": [
+   {"no": 6638, "page": 4},
+   {"no": 6638, "page": 6}
+  ],
+  "jp_news_kanpo_191009_govgen_hosp_edict": [
+   {"no": 350}
+  ],
+  "jp_news_yamato_191206_fujita_hospital_tour": [
+   {"no": 6625},
+   {"no": 6628},
+   {"no": 6629},
+   {"no": 6630},
+   {"no": 6631},
+   {"no": 6632},
+   {"no": 6633},
+   {"no": 6634},
+   {"no": 6635},
+   {"no": 6626},
+   {"no": 6627}
+  ],
+  "jp_news_tainichi_191406_terauchi_med_school": [
+   {"no": 6609},
+   {"no": 6610},
+   {"no": 6611}
+  ],
+  "jp_news_asahi_191905_keijo_med_school_march1": [
+   {"no": 6589}
+  ],
+  "jp_news_mainichi_191909_namdaemun_bombing_hosp": [
+   {"no": 6606},
+   {"no": 6607},
+   {"no": 6608}
+  ],
+  "jp_news_yushin_192601_keijo_univ_med_faculty": [
+   {"no": 6636}
+  ],
+  "jp_news_kanpo_192805_keijo_hosp_transfer_edict": [
+   {"no": 6593}
+  ],
+  "jp_news_keijo_192903_shiga_antifreeze_faucet": [
+   {"no": 6594},
+   {"no": 6595},
+   {"no": 6596},
+   {"no": 6597}
+  ],
+  "jp_news_tounichi_193107_shiga_president_profile": [
+   {"no": 6613},
+   {"no": 6617},
+   {"no": 6618},
+   {"no": 6619},
+   {"no": 6620},
+   {"no": 6621},
+   {"no": 6622},
+   {"no": 6623},
+   {"no": 6624},
+   {"no": 6614},
+   {"no": 6615},
+   {"no": 6616}
+  ],
+  "jp_news_keijo_193605_keijo_univ_10th": [
+   {"no": 6599},
+   {"no": 6600},
+   {"no": 6601}
+  ],
+  "jp_lit_okino_chikyu_wa_kumoru": [
+   {"no": 6559},
+   {"no": 6560}
+  ],
+  "jp_lit_higuchi_kazen_nichibei": [
+   {"no": 6546},
+   {"no": 6547}
+  ],
+  "jp_lit_aoyagi_shinsen_keijo_annai": [
+   {"no": 6538},
+   {"no": 6539}
+  ],
+  "jp_lit_ashizu_shinryoroku": [
+   {"no": 6540}
+  ],
+  "jp_lit_tetsudokyoku_keijo_guide": [
+   {"no": 12035},
+   {"no": 12036}
+  ],
+  "jp_lit_takahama_chosen_daehan": [
+   {"no": 6573}
+  ],
+  "jp_lit_okino_yurushienu_nayami": [
+   {"no": 6561},
+   {"no": 6562},
+   {"no": 6563},
+   {"no": 6564},
+   {"no": 6565}
+  ],
+  "jp_lit_honda_yoichi_daehan_opening": [
+   {"no": 6548}
+  ],
+  "jp_lit_watase_hizume_kaishunen": [
+   {"no": 5372},
+   {"no": 5373}
+  ],
+  "jp_lit_nunami_senman_kaishunen": [
+   {"no": 5374}
+  ],
+  "jp_lit_maruyama_zaisen_michiko": [
+   {"no": 6552}
+  ],
+  "jp_lit_chiba_chosen_dokuritsu_hosp": [
+   {"no": 6542},
+   {"no": 6543},
+   {"no": 6544}
+  ],
+  "jp_lit_nomura_sanei_daigaku_byoin": [
+   {"no": 6558},
+   {"no": 6556}
+  ],
+  "jp_lit_abe_kinikisho_byoinmae": [
+   {"no": 6535},
+   {"no": 6536},
+   {"no": 6537}
+  ],
+  "jp_news_keijo_193403_osawa_moxol_toad": [
+   {"no": 6598}
+  ],
+  "jp_story_tanaka_motoko_fujita_1910": [
+   {"no": 6670}
+  ],
+  "jp_story_leewanyong_daehan_surgery_1909": [
+   {"no": 6666}
+  ],
+  "jp_news_hochi_192001_oh_taeyeong_medstudent": [
+   {"no": 6590},
+   {"no": 6591},
+   {"no": 6592}
+  ],
+  "jp_news_kokumin_193111_keijo_antiwar_med": [
+   {"no": 6604},
+   {"no": 6605}
+  ],
+  "jp_news_tainichi_193909_keijo_manchuria_flies": [
+   {"no": 6612}
+  ],
+  "jp_media_postcard_nichibun_ggc_panorama_40105": [
+   {"no": 6583},
+   {"no": 6584}
+  ],
+  "jp_media_postcard_nichibun_yoshida_daigakudori_20067": [
+   {"no": 871},
+   {"no": 6586}
+  ],
+  "jp_media_plate_nichibun_fuzoku_hosp_1913_390109": [
+   {"no": 858}
+  ],
+  "jp_news_keijo_193802_keijo_univ_chosenology": [
+   {"no": 6602},
+   {"no": 6603}
+  ],
+  "jp_story_yakushi_1913_ggc_med_institute": [
+   {"no": 6671, "page": 32}
+  ],
+  "jp_lit_pjmj_1939_sato_seiichiro_keijo": [
+   {"no": 6567, "page": 5}
+  ],
+  "jp_story_jjhp_2018_roche_keijo_pharmacy": [
+   {"no": 6652, "page": 3},
+   {"no": 6652, "page": 4}
+  ],
+  "jp_media_postcard_nichibun_470147_frontal_scaffold": [
+   {"no": 6581},
+   {"no": 6582}
+  ],
+  "jp_media_postcard_ritsumeikan_mwp16976_sw_ne": [
+   {"no": 12029}
+  ],
+  "jp_media_postcard_harvard_30468688_sw_closeup": [
+   {"no": 12030}
+  ],
+  "kr_media_mm2015_1908_rear_wards_low": [
+   {"no": 6679, "box": [530, 1038, 888, 1266]},
+   {"no": 6679, "box": [125, 1038, 485, 1266]},
+   {"no": 6679, "box": [530, 225, 888, 451]},
+   {"no": 6679}
+  ],
+  "kr_media_mm2014_1963_west_rooftop": [
+   {"no": 12018, "box": [399, 1362, 996, 1781]},
+   {"no": 12018, "box": [1005, 1362, 1305, 1781]},
+   {"no": 12018}
+  ],
+  "kr_media_heritage_1624754_west_side": [
+   {"no": 6677}
+  ],
+  "kr_media_heritage_1624757_rear_elevated": [
+   {"no": 6678}
+  ],
+  "kr_media_busan_4047_sw_ne_oblique": [
+   {"no": 6673}
+  ],
+  "kr_media_busan_1632_sw_ne_tennis": [
+   {"no": 6672}
+  ],
+  "kr_media_donghak_2617_sw_ne_5bldg": [
+   {"no": 6676}
+  ],
+  "kr_media_busan_4139_ssw_elevated_poplar": [
+   {"no": 6675}
+  ],
+  "kr_media_much_18906_1908_opening_set": [
+   {"no": 6684}
+  ],
+  "kr_media_busan_4049_se_sharp_driveway": [
+   {"no": 6674}
+  ],
+  "kr_media_suwon_51086_athletic_field": [
+   {"no": 6685}
+  ],
+  "kr_media_mm2015_1930_wonnam_panorama": [
+   {"no": 6680, "box": [84, 228, 973, 464]},
+   {"no": 6680, "box": [487, 538, 846, 764]},
+   {"no": 6680}
+  ],
+  "kr_media_mm2015_1950s_aerial_and_1979_demo": [
+   {"no": 6681, "box": [529, 228, 970, 537]},
+   {"no": 6681, "box": [529, 1044, 888, 1270]},
+   {"no": 6681}
+  ],
+  "kr_media_mmspec_1929_keijo_grad_group": [
+   {"no": 12019}
+  ],
+  "jp_story_jbrew_1922_leehobyeok_soy_tofu": [
+   {"no": 6650, "page": 1}
+  ],
+  "jp_story_jvms_1925_kawata_elephant_cartilage": [
+   {"no": 6659, "page": 1}
+  ],
+  "jp_story_fpj_1930_minbyeonggi_diabetes_herbs": [
+   {"no": 6640, "page": 1}
+  ],
+  "jp_story_fpj_1931_minbyeonggi_korean_ginseng": [
+   {"no": 6642, "page": 1}
+  ],
+  "jp_story_fpj_1931_leebyeonghun_atophan_uric": [
+   {"no": 6641, "page": 1},
+   {"no": 6641, "page": 3},
+   {"no": 6641, "page": 5}
+  ],
+  "jp_story_jvms_1935_changgyeongwon_lions_autopsy": [
+   {"no": 6660, "page": 5}
+  ],
+  "jp_story_jshhe_1935_choiuiyeong_demography": [
+   {"no": 6655, "page": 13},
+   {"no": 6655, "page": 14}
+  ],
+  "jp_story_fpj_1941_choiyeongsik_retina_photodynamic": [
+   {"no": 6643, "page": 1}
+  ],
+  "jp_story_fpj_1942_kangseungho_xray_retina": [
+   {"no": 6644, "page": 1}
+  ],
+  "jp_story_naika_1942_keijo_med_gastroscopy": [
+   {"no": 6667, "page": 59}
+  ],
+  "jp_story_ggs_1942_makiyama_polydactyly": [
+   {"no": 6649, "page": 1}
+  ],
+  "jp_story_jhsj_2024_imjeonghyeok_hanyak_dept": [
+   {"no": 6651, "page": 4}
+  ],
+  "jp_story_joma_1911_ggc_med_institute_rules": [
+   {"no": 6653, "page": 3},
+   {"no": 6653, "page": 4}
+  ],
+  "jp_story_joma_1925_manchuria_transfer_network": [
+   {"no": 6654, "page": 1}
+  ],
+  "story_kee1992_keijo_univ_med_314_graduates": [
+   {"no": 6947, "page": 11},
+   {"no": 6947, "page": 13}
+  ],
+  "story_kee1994_modern_medical_education_lineage": [
+   {"no": 6948, "page": 11}
+  ],
+  "story_park2004_ggc_med_institute_careers": [
+   {"no": 6958, "page": 4},
+   {"no": 6958, "page": 5}
+  ],
+  "story_kim2014_colonial_doctors_phd_careers": [
+   {"no": 6951, "page": 26},
+   {"no": 6951, "page": 27}
+  ],
+  "en_usarch_rutgers_murakami": [
+   {"no": 69}
+  ],
+  "en_usarch_harvard_postcards_ggc": [
+   {"no": 12031}
+  ],
+  "en_usarch_harvard_keijo_univ": [
+   {"no": 12032},
+   {"no": 12033}
+  ],
+  "en_usarch_harvard_album_012163622": [
+   {"no": 12034}
+  ],
+  "en_wiki_snuh_massacre_1950": [
+   {"no": 6491, "page": 1}
+  ],
+  "boger_uk_gazette_25790": [
+   {"no": 6479, "page": 1}
+  ],
+  "boger_uk_gazette_27895": [
+   {"no": 6480, "page": 1}
+  ],
+  "boger_uk_gazette_28033": [
+   {"no": 6481, "page": 1}
+  ],
+  "boger_uk_gazette_28466": [
+   {"no": 6482, "page": 1}
+  ],
+  "supp_ukus_ar_1909_10_taihan_receipts_plates": [
+   {"no": 236},
+   {"no": 239},
+   {"no": 240},
+   {"no": 241}
+  ],
+  "supp_ukus_ar_1910_11_taikan_transition": [
+   {"no": 243},
+   {"no": 244},
+   {"no": 245}
+  ],
+  "supp_ukus_ar_1911_12_fee_reduction_expansion": [
+   {"no": 246},
+   {"no": 247}
+  ],
+  "supp_ukus_ar_1912_13_gratis_rule_foreigners": [
+   {"no": 248},
+   {"no": 249}
+  ],
+  "supp_ukus_ar_1914_15_foreign_patients_haga": [
+   {"no": 250},
+   {"no": 251},
+   {"no": 252}
+  ],
+  "supp_ukus_kr_1906_korean_hospital_loan": [
+   {"no": 290},
+   {"no": 291},
+   {"no": 292}
+  ],
+  "supp_ukus_jwm_1908_sato_taikan_iin": [
+   {"no": 280}
+  ],
+  "supp_ukus_jt_1908_06_05_ito_sammons_taikan": [
+   {"no": 270}
+  ],
+  "supp_ukus_jwm_1908_yang_kitak_transfer": [
+   {"no": 281}
+  ],
+  "supp_ukus_jt_1908_10_25_inauguration": [
+   {"no": 271}
+  ],
+  "supp_ukus_jt_1908_10_29_imperial_edict": [
+   {"no": 272}
+  ],
+  "supp_ukus_jt_1909_04_20_oka_chief": [
+   {"no": 273}
+  ],
+  "supp_ukus_hkwp_1909_05_10_emperor_vaccine": [
+   {"no": 260}
+  ],
+  "supp_ukus_hkwp_1909_11_kikuchi_manchuria": [
+   {"no": 261}
+  ],
+  "supp_ukus_jt_1909_11_18_med_school_ceremony": [
+   {"no": 274}
+  ],
+  "supp_ukus_jt_1909_1910_yi_wanyong": [
+   {"no": 275},
+   {"no": 276}
+  ],
+  "supp_ukus_jt_1911_04_27_med_assoc_fujita": [
+   {"no": 278}
+  ],
+  "supp_ukus_jt_1915_11_16_hospital_fire": [
+   {"no": 279}
+  ],
+  "supp_ukus_buffalo_med_1908_11_opening": [
+   {"no": 254}
+  ],
+  "supp_ukus_usphs_1909_11_seoul_cholera": [
+   {"no": 295}
+  ],
+  "supp_ukus_cd_1910_pharmacy_course": [
+   {"no": 255},
+   {"no": 256}
+  ],
+  "supp_ukus_usphs_1917_08_polio_seoul": [
+   {"no": 296}
+  ],
+  "supp_ukus_jama_jp_1920_kobayashi_seoul": [
+   {"no": 268},
+   {"no": 269}
+  ],
+  "supp_ukus_uk_parasitology_1920_1923": [
+   {"no": 259},
+   {"no": 294}
+  ],
+  "supp_ukus_biometrika_1928_kubo_taihan": [
+   {"no": 253}
+  ],
+  "supp_ukus_kmf_1911_1913_fujita_scidmore": [
+   {"no": 285},
+   {"no": 286},
+   {"no": 287}
+  ],
+  "supp_ukus_rcw_1914_04_budget_comparison": [
+   {"no": 298},
+   {"no": 299}
+  ],
+  "supp_jp_ndl_1922_shuka_kitei_amendment": [
+   {"no": 336},
+   {"no": 337}
+  ],
+  "supp_jp_ndl_1908_kankoku_shisei_nenpo1_fees": [
+   {"no": 356},
+   {"no": 357}
+  ],
+  "supp_jp_ndl_1908_kankoku_shisei_nenpo2_opening": [
+   {"no": 358}
+  ],
+  "supp_jp_ndl_1909_kankoku_shisei_nenpo3_stats": [
+   {"no": 359},
+   {"no": 360}
+  ],
+  "supp_jp_ndl_1910_ggc_shisei_nenpo_m43": [
+   {"no": 361},
+   {"no": 362}
+  ],
+  "supp_jp_ndl_1911_ggc_shisei_nenpo_m44_fee_reform": [
+   {"no": 383},
+   {"no": 384}
+  ],
+  "supp_jp_ndl_1912_ggc_shisei_nenpo_t01_foreigners": [
+   {"no": 385},
+   {"no": 386}
+  ],
+  "supp_jp_ndl_1911_kanpo_oshin_kango_fee": [
+   {"no": 369}
+  ],
+  "supp_jp_ndl_1910_kanpo_vaccine_price": [
+   {"no": 367}
+  ],
+  "supp_jp_jacar_1906_residency_army_hosp_fees": [
+   {"no": 305, "page": 1},
+   {"no": 305, "page": 2},
+   {"no": 305, "page": 3},
+   {"no": 305, "page": 4},
+   {"no": 305, "page": 5},
+   {"no": 305, "page": 6},
+   {"no": 305, "page": 7},
+   {"no": 305, "page": 8}
+  ],
+  "supp_jp_jacar_1922_na_yeonghwan_mukden": [
+   {"no": 303, "page": 1}
+  ],
+  "supp_jp_ndl_1922_ggc_hosp_annual7": [
+   {"no": 3310},
+   {"no": 11973}
+  ],
+  "supp_jp_ndl_1923_ggc_hosp_annual9_handover": [
+   {"no": 3306},
+   {"no": 3307}
+  ],
+  "supp_jp_jacar_1909_kikuchi_director_contract": [
+   {"no": 308, "page": 1},
+   {"no": 308, "page": 2},
+   {"no": 308, "page": 3},
+   {"no": 308, "page": 4},
+   {"no": 308, "page": 5},
+   {"no": 308, "page": 6},
+   {"no": 308, "page": 7},
+   {"no": 308, "page": 8},
+   {"no": 308, "page": 9},
+   {"no": 308, "page": 10},
+   {"no": 308, "page": 11},
+   {"no": 308, "page": 12},
+   {"no": 308, "page": 13},
+   {"no": 308, "page": 14},
+   {"no": 308, "page": 15},
+   {"no": 308, "page": 16},
+   {"no": 308, "page": 17},
+   {"no": 308, "page": 18}
+  ],
+  "supp_jp_jacar_1907_kotake_edu_director_contract": [
+   {"no": 312, "page": 1},
+   {"no": 312, "page": 2},
+   {"no": 312, "page": 3},
+   {"no": 312, "page": 4},
+   {"no": 312, "page": 5}
+  ],
+  "supp_jp_jacar_1910_kotake_daehan_abolition": [
+   {"no": 314, "page": 1},
+   {"no": 314, "page": 2},
+   {"no": 314, "page": 3},
+   {"no": 314, "page": 4},
+   {"no": 314, "page": 5}
+  ],
+  "supp_jp_naj_1907_kubo_takeshi_daehan_appointment": [
+   {"no": 316, "page": 1},
+   {"no": 316, "page": 2},
+   {"no": 316, "page": 3},
+   {"no": 316, "page": 4},
+   {"no": 316, "page": 5},
+   {"no": 316, "page": 6}
+  ],
+  "supp_jp_jacar_1909_fujii_daehan_assistant": [
+   {"no": 307, "page": 1},
+   {"no": 307, "page": 2},
+   {"no": 307, "page": 3},
+   {"no": 307, "page": 4},
+   {"no": 307, "page": 5},
+   {"no": 307, "page": 6},
+   {"no": 307, "page": 7},
+   {"no": 307, "page": 8}
+  ],
+  "supp_jp_jacar_1910_tatami_daehan_resign": [
+   {"no": 309, "page": 1},
+   {"no": 309, "page": 2},
+   {"no": 309, "page": 3}
+  ],
+  "supp_jp_ndl_1911_ggc_shokuinroku_staff": [
+   {"no": 354},
+   {"no": 355}
+  ],
+  "supp_jp_naj_1912_law6_special_account": [
+   {"no": 315, "page": 1},
+   {"no": 315, "page": 2},
+   {"no": 315, "page": 3},
+   {"no": 315, "page": 4}
+  ],
+  "supp_jp_ndl_1910_bunsho_kitei": [
+   {"no": 368}
+  ],
+  "supp_jp_jacar_1910_charity_hosp_surgeons": [
+   {"no": 313, "page": 1},
+   {"no": 313, "page": 2},
+   {"no": 313, "page": 3},
+   {"no": 313, "page": 4}
+  ],
+  "supp_jp_ndl_1907_tokanfu_shisei_ippan": [
+   {"no": 366}
+  ],
+  "supp_jp_ndl_1908_zaimu_keika_heating": [
+   {"no": 12037}
+  ],
+  "supp_jp_ndl_1909_kankoku_kyoiku_medschool": [
+   {"no": 324}
+  ],
+  "supp_jp_jstage_1906_pjmj_daehan_design": [
+   {"no": 392, "page": 1}
+  ],
+  "supp_jp_jstage_1907_pjmj_daehan_edict": [
+   {"no": 393, "page": 1}
+  ],
+  "supp_jp_jstage_1908_pjmj_daehan_opening": [
+   {"no": 394, "page": 1}
+  ],
+  "supp_jp_jstage_1912_yakushi_annual1_donation": [
+   {"no": 395, "page": 2}
+  ],
+  "supp_jp_jstage_2021_cheon_redcross_daehan": [
+   {"no": 390, "page": 21}
+  ],
+  "supp_jp_jstage_2018_ono_kitanomaru_org": [
+   {"no": 391, "page": 24},
+   {"no": 391, "page": 25}
+  ],
+  "supp_jp_ndl_1910_takjibu_toukei_nenpo2": [
+   {"no": 12038}
+  ],
+  "supp_jp_jstage_2025_tsuji_keijo_yakuho": [
+   {"no": 6978, "page": 1}
+  ],
+  "supp_jp_jstage_2015_seo_delalande_keijo": [
+   {"no": 6977, "page": 8}
+  ],
+  "supp_krstaff_ndl_1911_choi_gukhyeon_shinshimeikan": [
+   {"no": 389}
+  ],
+  "supp_krstaff_ndl_1911_oh_seonggeun_shinshimeikan": [
+   {"no": 388}
+  ],
+  "supp_krstaff_ndl_1912_ggc_roster_korean_assistants": [
+   {"no": 353}
+  ],
+  "supp_krstaff_uisahak_leehk2010_early_private_practice": [
+   {"no": 7041, "page": 28},
+   {"no": 7041, "page": 29}
+  ],
+  "supp_krstaff_uisahak_yeopark2002_medical_license": [
+   {"no": 7043, "page": 6},
+   {"no": 7043, "page": 8}
+  ],
+  "supp_krstaff_uisahak_yigm2012_nurse_midwife_boundary": [
+   {"no": 7044, "page": 4},
+   {"no": 7044, "page": 10},
+   {"no": 7044, "page": 11}
+  ],
+  "p2_shok_ndl_19100829_edict319_ggc_setup": [
+   {"no": 348},
+   {"no": 349}
+  ],
+  "p2_shok_ggk_19100907_haikan_notice": [
+   {"no": 411}
+  ],
+  "p2_shok_ggk_19100908_fujita_daehan_shokutaku": [
+   {"no": 412}
+  ],
+  "p2_shok_ggk_19101014_oldkr_officials_shokutaku": [
+   {"no": 413}
+  ],
+  "p2_shok_ggk_19101019_matsubayashi_hosp_shokutaku": [
+   {"no": 414}
+  ],
+  "p2_shok_ndl_1910_shisei_nenpo_m43_staff_stats": [
+   {"no": 363},
+   {"no": 364},
+   {"no": 365}
+  ],
+  "p2_shok_ggk_19110317_kantsucho33_shokutaku_leave": [
+   {"no": 416}
+  ],
+  "p2_shok_ggk_19110327_zanmu_shokutaku_10_dismiss": [
+   {"no": 417}
+  ],
+  "p2_shok_ggk_19110408_yoshida_hosp_shokutaku_to_clerk": [
+   {"no": 419}
+  ],
+  "p2_shok_ggk_19110901_kantsucho256_shokutaku_tiers": [
+   {"no": 422}
+  ],
+  "p2_shok_ggk_19141015_kantsucho378_shokutaku_dismiss_pay": [
+   {"no": 425}
+  ],
+  "p2_futei_jacar_1920_bominhoe_korean_med_doctors": [
+   {"no": 300, "page": 1}
+  ],
+  "p2_biz_ggk_19150611_pibyeongjun_parkgyeyang_open": [
+   {"no": 398}
+  ],
+  "p2_biz_ggk_19210115_pibyeongjun_license_return": [
+   {"no": 402}
+  ],
+  "p2_biz_ggk_19230430_tongyang_dyeing_board_change": [
+   {"no": 403}
+  ],
+  "p2_biz_ggk_19280202_yubyeongpil_death_notice": [
+   {"no": 404}
+  ],
+  "p2_biz_ggk_19280509_yubyeongpil_license_return": [
+   {"no": 405}
+  ],
+  "p2_biz_ggk_19290615_leegyuseon_license_return": [
+   {"no": 406}
+  ],
+  "p2_biz_ggk_19320205_kimyongchae_license_return": [
+   {"no": 407}
+  ],
+  "p2_biz_ggk_19360525_naseongyeon_suspension": [
+   {"no": 408}
+  ],
+  "p2_biz_ggk_19390708_jeongyunhae_license_return": [
+   {"no": 409}
+  ],
+  "p2_biz_ndl_1921_yakuinroku_tongyang_choigyuik": [
+   {"no": 378}
+  ],
+  "p2_biz_ndl_1921_chosen_kaishacho_tongyang": [
+   {"no": 381}
+  ],
+  "p2_biz_ndl_1921_tokusanhin_choigyuik_textile": [
+   {"no": 382}
+  ],
+  "p2_biz_ndl_1931_chosen_kaishahyo_tongyang": [
+   {"no": 325}
+  ],
+  "p2_biz_ndl_1934_chosen_kojomeibo_tongyang": [
+   {"no": 343}
+  ],
+  "p2_biz_ndl_1925_isekiroku_kwonyeongjik": [
+   {"no": 377}
+  ],
+  "p2_biz_ndl_1929_isekiroku_kimgyochang": [
+   {"no": 322}
+  ],
+  "p2_biz_ndl_1936_isekiroku_parkgyeyang": [
+   {"no": 319}
+  ],
+  "p2_biz_ndl_1936_isekiroku_naseongyeon": [
+   {"no": 320}
+  ],
+  "p2_biz_ndl_1936_isekiroku_leegyuchan_jeongyunhae": [
+   {"no": 321}
+  ],
+  "p2_soc_ggk_19140225_kang_daesik_resign": [
+   {"no": 427}
+  ],
+  "p2_soc_ggk_19110816_lee_eunjeup_clerk": [
+   {"no": 429}
+  ],
+  "p2_soc_ggk_19111212_lee_eungwon_homonym_split": [
+   {"no": 428}
+  ],
+  "p2_soc_ndl_1928_kim_taejin_kyushu_first": [
+   {"no": 4689},
+   {"no": 4690},
+   {"no": 4691},
+   {"no": 4692},
+   {"no": 4693}
+  ],
+  "p2_soc_uisahak_2009_yeongheung_emetine_colonial_gongui": [
+   {"no": 6792, "page": 1},
+   {"no": 6792, "page": 10}
+  ],
+  "p2_soc_uisahak_2021_postliberation_medical_debate": [
+   {"no": 6793, "page": 30},
+   {"no": 6793, "page": 40}
+  ],
+  "p3_neff_2018_casati_korea": [
+   {"no": 740, "page": 14},
+   {"no": 740, "page": 15}
+  ],
+  "p3_caroli_2018_casati_japan": [
+   {"no": 738, "page": 31}
+  ],
+  "p3_kr_190210_italian_consul_funeral": [
+   {"no": 288},
+   {"no": 289}
+  ],
+  "p3_yanghwajin_burial_list_2024": [
+   {"no": 741, "page": 1}
+  ],
+  "p3_parkja_2007_kang_kyongae": [
+   {"no": 6834, "page": 2}
+  ],
+  "p3_paper_hong_2013_kudo": [
+   {"no": 6829, "page": 5}
+  ],
+  "p3_paper_kim_sangdeok_1993": [
+   {"no": 6832, "page": 1},
+   {"no": 6832, "page": 2},
+   {"no": 6832, "page": 3},
+   {"no": 6832, "page": 4},
+   {"no": 6832, "page": 5}
+  ],
+  "p3_paper_ki_changdeok_1993": [
+   {"no": 6830, "page": 1},
+   {"no": 6830, "page": 2},
+   {"no": 6830, "page": 3},
+   {"no": 6830, "page": 4},
+   {"no": 6830, "page": 5},
+   {"no": 6830, "page": 6},
+   {"no": 6830, "page": 7},
+   {"no": 6830, "page": 8},
+   {"no": 6830, "page": 9},
+   {"no": 6830, "page": 10},
+   {"no": 6830, "page": 11},
+   {"no": 6830, "page": 12},
+   {"no": 6830, "page": 13}
+  ],
+  "p4_yano_kanpo_1905": [
+   {"no": 9437}
+  ],
+  "p4_yano_kanpo_1910": [
+   {"no": 9439}
+  ],
+  "p4_yano_kanpo_1920": [
+   {"no": 9443}
+  ],
+  "p4_yano_school_1922": [
+   {"no": 9326}
+  ],
+  "p4_yano_ishaku_1925": [
+   {"no": 9496}
+  ],
+  "p4_yano_redcross_total": [
+   {"no": 6930, "page": 18},
+   {"no": 6930, "page": 19}
+  ],
+  "p4_ms_19160325_graduation": [
+   {"no": 622, "max": 2800}
+  ],
+  "p4_iseki_1930_kim_dalhwan": [
+   {"no": 10733}
+  ],
+  "p4_kanpo_19300308_im_degree": [
+   {"no": 6899}
+  ],
+  "p4_tokei_1923_im_ji": [
+   {"no": 6910}
+  ],
+  "p4_nenpo7_1919_1920_staff": [
+   {"no": 11973},
+   {"no": 12039},
+   {"no": 12040}
+  ],
+  "p4_nenpo9_1922_staff": [
+   {"no": 11977}
+  ],
+  "p4_ilan_1940_former_staff": [
+   {"no": 334, "box": [0, 0, 789, 1890]},
+   {"no": 335, "box": [0, 0, 2000, 1660]}
+  ],
+  "p4_da_yu_iljun_articles": [
+   {"no": 617, "max": 2800},
+   {"no": 618, "max": 2800},
+   {"no": 619, "max": 2800},
+   {"no": 620, "max": 2800}
+  ],
+  "p4_denicola_2024_casati_typhoid": [
+   {"no": 739, "page": 65}
+  ],
+  "p4_jsg_190607_madeungsan_map": [
+   {"no": 186}
+  ],
+  "p4_lee_2016_daehan_main_plan": [
+   {"no": 745, "page": 13}
+  ],
+  "p4_lee_2026_daehan_layout": [
+   {"no": 746, "page": 11}
+  ],
+  "p4_bmc_19091204_boger_taihan": [
+   {"no": 702, "page": 35}
+  ],
+  "p4_bmc_191112_bodin_gov_hospital": [
+   {"no": 705, "page": 2},
+   {"no": 705, "page": 3},
+   {"no": 705, "page": 4}
+  ],
+  "p4_bmc_1912_1915_paiktong_gov_hospital": [
+   {"no": 706, "page": 1},
+   {"no": 706, "page": 2},
+   {"no": 706, "page": 4}
+  ],
+  "p4_bmc_1915_1921_korean_priests_grand_hopital": [
+   {"no": 707, "page": 5},
+   {"no": 707, "page": 6},
+   {"no": 707, "page": 9}
+  ],
+  "p4_bmc_192102_bodin_xray": [
+   {"no": 709, "page": 3},
+   {"no": 709, "page": 4},
+   {"no": 709, "page": 12}
+  ],
+  "r2_w17_jp_blogs_personal_genealogy_kasuisai_sato_susumu_bio": [
+   {"no": 11416, "page": 1}
+  ],
+  "r2_w17_jp_blogs_personal_genealogy_urizura_sato_susumu_chronology": [
+   {"no": 11418, "page": 2}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_sakai_2011_sato_susumu": [
+   {"no": 11419, "page": 1}
+  ],
+  "r2_w02_jp_people_2_kikuchi_utokyo_miyake_photo": [
+   {"no": 12020},
+   {"no": 12021}
+  ],
+  "r2_w01_jp_people_1_haga_jjrt_1968_xray": [
+   {"no": 11558, "page": 2}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_kiyose_city_shiga_kiyoshi_bcg": [
+   {"no": 11423, "page": 1}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_keio_iijima_wp008_daehan_shiga_kobayashi": [
+   {"no": 11425, "page": 10}
+  ],
+  "r2_w15_jp_prefecture_city_museums_miyagi_pref_senjin_shiga": [
+   {"no": 11559, "page": 1},
+   {"no": 11559, "page": 2},
+   {"no": 11559, "page": 3},
+   {"no": 11559, "page": 4}
+  ],
+  "exp28_w3_jrc_vol4_kanto_shiga_suzuki": [
+   {"no": 11427, "page": 183}
+  ],
+  "exp28_w3_docnet_war_medicine_panels": [
+   {"no": 11428, "page": 42}
+  ],
+  "r2_w09_missing_primary_chosengakuhou_index_sato_gozo": [
+   {"no": 11432, "page": 64},
+   {"no": 11432, "page": 136}
+  ],
+  "r2_w02_jp_people_2_sato_gozo_shimane_repo": [
+   {"no": 11433, "page": 4}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_lee_2021_fujinami_yun": [
+   {"no": 11450, "page": 1}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_hokudai_150_news_arima_eiji_collection": [
+   {"no": 11458, "page": 6}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_gifu_univ_med_alumni_sugihara_noriyuki": [
+   {"no": 11460, "page": 1}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_watanabe_2000_sugihara_abs": [
+   {"no": 11462, "page": 1}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_ritsumeikan_core_ethics_takai_toshio_pku": [
+   {"no": 11464, "page": 3},
+   {"no": 11464, "page": 4}
+  ],
+  "r2_w01_jp_people_1_kobayashi_rokuzo_keio_2013": [
+   {"no": 11465, "page": 37}
+  ],
+  "r2_w01_jp_people_1_kobayashi_rokuzo_jjc_2020": [
+   {"no": 11466, "page": 3},
+   {"no": 11466, "page": 4},
+   {"no": 11466, "page": 12}
+  ],
+  "r2_w07b_en_western_people_boger_london_gazette_19070705": [
+   {"no": 11564, "page": 1}
+  ],
+  "r2_w01_jp_people_1_tatami_joma_1918_okayama": [
+   {"no": 11563, "page": 3}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_fukushima_pref_yabashi_koriyama_hall": [
+   {"no": 11470, "page": 5}
+  ],
+  "r2_w15_jp_prefecture_city_museums_gifu_pref_yabashi_kenkichi": [
+   {"no": 11471, "page": 6}
+  ],
+  "r2_w19_architecture_maps_gardens_jstage_aijt_2023_takjibu_arch_office": [
+   {"no": 11565, "page": 1},
+   {"no": 11565, "page": 5}
+  ],
+  "r2_w02_jp_people_2_yabashi_researchmap_diet": [
+   {"no": 11472, "page": 20}
+  ],
+  "r2_w10_jp_genealogy_city_alumni_shiga_pref_kunieda_prefectural_office": [
+   {"no": 11473, "page": 1}
+  ],
+  "r2_w01_jp_people_1_kunieda_nabunken_seokguram": [
+   {"no": 11474, "page": 6}
+  ],
+  "r2_w01_jp_people_1_kunieda_lixil_inax187": [
+   {"no": 11475, "page": 2}
+  ],
+  "r2_w01_jp_people_1_kobayashi_harujiro_jsp_1990": [
+   {"no": 11480, "page": 1},
+   {"no": 11480, "page": 2}
+  ],
+  "r2_w09_missing_primary_jrc_2012_koyama_yoshitaka_diary": [
+   {"no": 11482, "page": 148}
+  ],
+  "r2_w09_missing_primary_jacar_1900_suzuki_kennosuke": [
+   {"no": 11566, "page": 1},
+   {"no": 11566, "page": 2},
+   {"no": 11566, "page": 3}
+  ],
+  "exp28_w1_jstage_jhsj_2018_korea_med_hist": [
+   {"no": 11570, "page": 3}
+  ],
+  "exp28_w2_fujita_geidai_foujita_diary": [
+   {"no": 11483, "page": 10}
+  ],
+  "r2_w07b_en_western_people_casati_cafoscari_neff_2018_pdf": [
+   {"no": 740, "page": 15}
+  ],
+  "exp28_w2_sasaki_aichi_bio": [
+   {"no": 11485, "page": 12}
+  ],
+  "r2_w01_jp_people_1_sasaki_jjpsy_1920": [
+   {"no": 11572, "page": 1}
+  ],
+  "r2_w01_jp_people_1_uchida_jacar_1921": [
+   {"no": 11567, "page": 1},
+   {"no": 11567, "page": 2},
+   {"no": 11567, "page": 3},
+   {"no": 11567, "page": 4},
+   {"no": 11567, "page": 5},
+   {"no": 11567, "page": 6},
+   {"no": 11567, "page": 7}
+  ],
+  "r2_w07b_en_western_people_brown_1959_udc_snu_med_adviser": [
+   {"no": 11573, "page": 6}
+  ],
+  "r2_w07b_en_western_people_williams_1959_udc_snu_nursing": [
+   {"no": 11574, "page": 2},
+   {"no": 11574, "page": 4},
+   {"no": 11574, "page": 24}
+  ],
+  "r2_w09_missing_primary_uchida_1917_jstage_ent": [
+   {"no": 11575, "page": 1},
+   {"no": 11575, "page": 2},
+   {"no": 11575, "page": 3}
+  ],
+  "r2_w09_missing_primary_ndl_tetsudo_1924_keijo": [
+   {"no": 12022}
+  ],
+  "r2_w09_missing_primary_cho_2010_minnesota_gault": [
+   {"no": 11576, "page": 15},
+   {"no": 11576, "page": 22},
+   {"no": 11576, "page": 23}
+  ],
+  "r2_w11_japansearch_ndl_iiif_jacar_b16080414300_sasaki_nanjing_1899": [
+   {"no": 11568, "page": 1},
+   {"no": 11568, "page": 2},
+   {"no": 11568, "page": 3}
+  ],
+  "r2_w11_japansearch_ndl_iiif_jacar_b04012776700_keijo_med_jiandao_1933": [
+   {"no": 11569, "page": 1},
+   {"no": 11569, "page": 2},
+   {"no": 11569, "page": 3},
+   {"no": 11569, "page": 4}
+  ],
+  "r2_w15_jp_prefecture_city_museums_hokkaido_art_keijo_med_art": [
+   {"no": 11512, "page": 11}
+  ],
+  "r2_w15_jp_prefecture_city_museums_shimane_pref_keijo_biochem_bib": [
+   {"no": 11522, "page": 53}
+  ],
+  "r2_w16_jp_med_societies_univs_chiba_30th_parasitology_keijo": [
+   {"no": 11557, "page": 42}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_miki_1987_memoir": [
+   {"no": 11524, "page": 1}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_ki_1995_overseas_students": [
+   {"no": 11527, "page": 1},
+   {"no": 11527, "page": 2}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_guo_2010_miki_song_letter": [
+   {"no": 11529, "page": 1}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_guo_2011_miki_kitasato": [
+   {"no": 11530, "page": 1}
+  ],
+  "r2_w16_jp_med_societies_univs_jshm_oda_2011_colonial_med": [
+   {"no": 11531, "page": 1}
+  ],
+  "r2_w16_jp_med_societies_univs_osaka_ouka_2015_kato_repatriation": [
+   {"no": 11532, "page": 3}
+  ],
+  "r2_w16_jp_med_societies_univs_nagoya_150th_kobayashi_kirihara_sato": [
+   {"no": 11534, "page": 187},
+   {"no": 11534, "page": 277},
+   {"no": 11534, "page": 286}
+  ],
+  "r2_w16_jp_med_societies_univs_utokyo_tsudo_2012_snu_report": [
+   {"no": 11536, "page": 2}
+  ],
+  "r2_w17_jp_blogs_personal_genealogy_osumi_syooku_postcard_catalog": [
+   {"no": 12041}
+  ],
+  "r2_w19_architecture_maps_gardens_jstage_aijax_1993_korea_univ_campus": [
+   {"no": 11561, "page": 2}
+  ],
+  "r2_w19_architecture_maps_gardens_jstage_cpij_2005_keijo_jongno_urban": [
+   {"no": 11562, "page": 5},
+   {"no": 11562, "page": 6}
+  ],
+  "r2_w19_architecture_maps_gardens_rekininken_hoechunwon_azalea_garden_memoir": [
+   {"no": 11545, "page": 4}
+  ],
+  "exp28_w1_kurokawa_blog_20071022_seoul": [
+   {"no": 12023},
+   {"no": 12024},
+   {"no": 12025}
+  ],
+  "exp28_w3_jams120th_colonial_medschools": [
+   {"no": 11560, "page": 144}
+  ],
+  "exp28_w3_qsay55_keijo_campus_survey": [
+   {"no": 12026},
+   {"no": 12027},
+   {"no": 12028}
+  ],
+  "exp28_w4_rac_cmb_keijo_snuh": [
+   {"no": 11554, "page": 3},
+   {"no": 11554, "page": 4},
+   {"no": 11554, "page": 5}
+  ],
+  "exp28_w4_umn_quie_oral_history": [
+   {"no": 11555, "page": 22},
+   {"no": 11555, "page": 23}
+  ],
+  "exp29_nl_hs_19080423_school_building": [
+   {"no": 11582, "max": 2800}
+  ],
+  "exp29_nl_dm_19080423_school_building": [
+   {"no": 11583, "max": 2800}
+  ],
+  "exp29_nl_hs_19080605_school_start": [
+   {"no": 11584, "max": 2800}
+  ],
+  "exp29_nl_hs_19080918_school_rain": [
+   {"no": 11585, "max": 2800}
+  ]
+ }
+}

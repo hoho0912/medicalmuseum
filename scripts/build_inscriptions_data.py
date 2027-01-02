@@ -29,17 +29,24 @@ import shutil
 import sys
 import unicodedata
 
+from PIL import Image
+
 import building_link_rules as rules
 import originals
 import reader_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = os.path.join(ROOT, "out/daehan_text_layer")
+Image.MAX_IMAGE_PIXELS = None
 SRC_JSON = os.path.join(SRC_DIR, "daehan_inscriptions_dataset.json")
 OUT_JSON = os.path.join(ROOT, "viewer/data/inscriptions.json")
 OUT_ASSETS = os.path.join(ROOT, "viewer/assets/inscriptions")
 BUILDINGS_JSON = os.path.join(ROOT, "viewer/data/buildings.json")
 CONTENTS_JSON = os.path.join(ROOT, "viewer/data/contents.json")
+ORIGINALS_JSON = os.path.join(ROOT, "contents/inscription_originals.json")  # 더 큰 원본에서 다시 자를 그림
+# 1910년은 1기와 2기에 걸린다. 대한의원 때의 글자가 없고 조선총독부의원에 관한 것만이면 2기에 둔다(기준문서/자료연결_기준.md)
+ERA_FIX = {"DH-VIS-046": [2], "DH-VIS-063": [2]}
+LARGE_PX = 4000  # 「전체 원판」을 눌렀을 때 뜨는 그림의 긴 변
 
 READER_FIELDS = ("title", "inscription", "readingNote", "excerpt", "story", "place", "location", "rights", "source", "institution", "catalogId")
 
@@ -162,6 +169,32 @@ def media_path(src_dir, rel):
     return p if os.path.isfile(p) else originals.locate("daehan_text_layer/" + rel) or p
 
 
+def cut_from_original(oid, src, spec, wanted, full_fn):
+    """드라이브 원본에서 「글자 부분」과 「전체 원판」을 만든다. 상세 창에는 1600화소, 누르면 큰 그림이 뜬다.
+    큰 그림은 large 폴더에 「전체 원판」과 같은 이름으로 둔다(뷰어가 폴더 이름만 바꿔 찾는다). 이미 있으면 다시 만들지 않는다.
+    inscription_originals.json에 적은 것은 이름에 원본과 자른 범위의 표지가 들어가, 원본을 바꾸면 새로 만들어진다."""
+    cap = spec.get("large", LARGE_PX)
+    key = hashlib.sha1(f"{os.path.basename(src)}:{os.path.getsize(src)}:{spec.get('box')}:{cap}{':r%d' % spec['rotate'] if 'rotate' in spec else ''}".encode()).hexdigest()[:8]
+    out, im = {}, None
+    if spec.get("box"):
+        full_fn = f"{oid}_{key}.jpg"
+    jobs = [("large", full_fn, cap, 82)]
+    if spec.get("box"):
+        jobs += [("full", full_fn, 1600, 84), ("detail", f"{oid}_{key}_detail.jpg", None, 90)]
+    for sub, fn, px, q in jobs:
+        dst = os.path.join(OUT_ASSETS, sub, fn)
+        if not os.path.isfile(dst):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            im = im or Image.open(src).convert("RGB").rotate(spec.get("rotate", 0), expand=True)
+            pic = im.crop(spec["box"]) if sub == "detail" else im.copy()
+            if px:
+                pic.thumbnail((px, px), Image.LANCZOS)
+            pic.save(dst, "JPEG", quality=q, optimize=True)
+        wanted[sub].add(fn)
+        out[sub] = f"assets/inscriptions/{sub}/{fn}"
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default=SRC_JSON if os.path.isfile(SRC_JSON) else originals.locate("daehan_inscriptions_dataset.json"), help="daehan_inscriptions_dataset.json 경로")
@@ -179,6 +212,10 @@ def main():
     valid_official_ids = {it["id"] for it in dataset["visual_items"] + dataset["text_items"]}
     wanted_full = set()
     wanted_detail = set()
+    wanted_large = set()
+    wanted = {"full": wanted_full, "detail": wanted_detail, "large": wanted_large}
+    bigger = json.load(open(ORIGINALS_JSON, encoding="utf-8"))["items"]
+    by_no = {r["번호"]: r for rows in originals.rows().values() for r in rows}
     out_items = []
 
     no = 0
@@ -190,7 +227,7 @@ def main():
         for it in arr:
             no += 1
             oid = clean_str(it["id"])
-            eras = sorted(set(int(e) for e in (it.get("era_ids") or [])))
+            eras = ERA_FIX.get(oid) or sorted(set(int(e) for e in (it.get("era_ids") or [])))
             for e in eras:
                 if not (0 <= e <= 7):
                     raise SystemExit(f"{oid}: 잘못된 시대 번호 {e}")
@@ -251,12 +288,22 @@ def main():
                     raise SystemExit(f"{oid}: 이미지 파일 없음 ({full_src}, {detail_src})")
                 full_fn = os.path.basename(full_rel)
                 detail_fn = os.path.basename(detail_rel)
-                sync_image(full_src, os.path.join(OUT_ASSETS, "full", full_fn))
-                sync_image(detail_src, os.path.join(OUT_ASSETS, "detail", detail_fn))
-                wanted_full.add(full_fn)
-                wanted_detail.add(detail_fn)
-                rec["fullImage"] = f"assets/inscriptions/full/{full_fn}"
-                rec["detailImage"] = f"assets/inscriptions/detail/{detail_fn}"
+                spec = bigger.get(oid, {})
+                orig = originals.path_of(by_no[str(spec["no"])]) if "no" in spec else originals.locate(str(it.get("source_original_path")))
+                if not orig:
+                    raise SystemExit(f"{oid}: 드라이브 원본을 찾지 못했다 ({spec.get('no') or it.get('source_original_path')})")
+                with Image.open(orig) as im0:
+                    made = cut_from_original(oid, orig, spec, wanted, full_fn) if spec or max(im0.size) > 2000 else {}
+                if "full" not in made:
+                    sync_image(full_src, os.path.join(OUT_ASSETS, "full", full_fn))
+                    sync_image(detail_src, os.path.join(OUT_ASSETS, "detail", detail_fn))
+                    wanted_full.add(full_fn)
+                    wanted_detail.add(detail_fn)
+                rec["fullImage"] = made.get("full") or f"assets/inscriptions/full/{full_fn}"
+                rec["detailImage"] = made.get("detail") or f"assets/inscriptions/detail/{detail_fn}"
+                if "large" in made:
+                    rec["hasLarge"] = True
+                rec.update({k: spec[k] for k in ("catalogId", "url", "rights") if k in spec})
             else:
                 rec["docType"] = clean_str(it.get("doc_type"))
                 rec["excerpt"] = excerpt
@@ -279,11 +326,11 @@ def main():
     reader_text.finish(problems)
 
     # 잔여 미사용 이미지 정리
-    for sub, wanted in (("full", wanted_full), ("detail", wanted_detail)):
+    for sub, keep in wanted.items():
         sdir = os.path.join(OUT_ASSETS, sub)
         if os.path.isdir(sdir):
             for fn in os.listdir(sdir):
-                if fn not in wanted:
+                if fn not in keep:
                     os.remove(os.path.join(sdir, fn))
 
     themes = [

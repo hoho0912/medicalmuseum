@@ -4,7 +4,7 @@
 
 만드는 것
 - viewer/data/contents.json        뷰어의 통합 검색과 상세 화면이 읽는 자료
-- viewer/assets/contents/*.jpg     수집 폴더에 저장된 그림과 sources/contents_images/ 에 따로 받아 둔 그림을 화면 크기로 줄인 것
+- viewer/assets/contents/*.jpg     수집 폴더에 저장된 그림, sources/contents_images/ 에 따로 받아 둔 그림, contents/item_originals.json 에 번호로 적은 드라이브 원본을 화면 크기로 줄인 것
 - viewer/assets/contents/texts/    수집 폴더에 저장된 원문 글 파일
 - out/contents/era_map.csv  시대를 옮긴 결과(확인용)
 
@@ -21,10 +21,13 @@
 import argparse
 import csv
 import hashlib
+import io
 import itertools
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unicodedata
 
@@ -272,6 +275,63 @@ def add_image(full, stem, wanted):
     return f"assets/contents/{name}"
 
 
+# 목록 줄에 보일 매체 이름. 출처 칸에 가장 먼저 나온 것을 쓴다(앞이 보일 이름, 뒤가 자료에 적힌 다른 표기)
+MEDIA = [
+    ("황성신문", "皇城新聞"), ("대한매일신보", "大韓每日申報"), ("매일신보", "每日申報"), ("동아일보", "東亞日報"), ("조선일보", "朝鮮日報"), ("중앙일보", ""), ("매일경제", ""),
+    ("한성신문", "漢城新聞"), ("조선신문", "朝鮮新聞"), ("조선신보", "朝鮮新報"), ("경성신보", "京城新報"), ("경성일보", "京城日報"), ("만주일일신문", "滿洲日日新聞|満洲日日新聞"),
+    ("도쿄아사히신문", "東京朝日新聞"), ("요미우리신문", "讀賣新聞|読売新聞"), ("오사카아사히신문", "大阪朝日新聞"), ("오사카마이니치신문", "大阪毎日新聞"), ("대만일일신보", "台湾日日新報|臺灣日日新報"),
+    ("도쿄니치니치신문", "東京日日新聞"), ("The Japan Times", "Japan Times|재팬 타임스"), ("The Japan Weekly Mail", "Japan Weekly Mail"), ("The Korea Review", "Korea Review"),
+    ("The Korea Mission Field", "Korea Mission Field"), ("The Korean Repository", "Korean Repository"), ("Army and Navy Journal", ""), ("The Korea Times", "Korea Times"),
+    ("The North-China Herald", "North-China Herald|노스 차이나 헤럴드"), ("Hong Kong Daily Press", "Hongkong Daily Press|Hongkong Weekly Press"),
+    ("조선총독부 관보", "朝鮮總督府官報|朝鮮総督府官報|조선총독부관보"), ("대한제국 관보", "舊韓國官報|구한국 관보"), ("일본 관보", "『官報』"),
+]
+# 같은 기관이 한국어와 일본어로 섞여 적힌 것을 목록 줄에서는 1가지로 보인다(상세의 「제공」 칸은 원래 글자 그대로)
+HOLDERS = [("国立国会図書館|일본 국립국회도서관", "일본 국립국회도서관"), ("国立公文書館", "일본 국립공문서관"), ("アジア歴史資料センター", "일본 아시아역사자료센터"),
+           ("防衛省防衛研究所|방위성 방위연구소", "일본 방위연구소"), ("外務省外交史料館", "일본 외교사료관")]
+IN_TITLE = re.compile(r"신문|신보|일보|Times|Herald|Review|관보|Press|Mail|헤럴드|타임스")
+
+
+def medium_of(rec):
+    """목록 줄에 보일 매체나 소장처. 제목에 매체 이름이 이미 있으면 비운다."""
+    hits = [(rec["source"].find(n), ko, alt) for ko, alt in MEDIA for n in [ko, *filter(None, alt.split("|"))] if n in rec["source"]]
+    if hits:
+        _, ko, alt = min(hits)
+        return "" if any(n in rec["title"] for n in [ko, *filter(None, alt.split("|"))]) else ko
+    if rec["category"] == "newspaper_article" and IN_TITLE.search(rec["title"].split("—")[0]):
+        return ""
+    first = re.split(r"\s*[/(（;·]\s*", rec["institution"])[0].strip()
+    return next((ko for pat, ko in HOLDERS if re.match(pat, first)), first)
+
+
+def original_rows():
+    """원본파일_목록.csv 의 번호 → 줄."""
+    return {r["번호"]: r for v in originals.rows().values() for r in v}
+
+
+def add_original(rid, spec, by_no, wanted):
+    """contents/item_originals.json 에 적힌 원본 1개를 화면 크기로 줄인다. 이름에 번호와 자른 범위가 들어 있어, 이미 만든 것은 드라이브에서 다시 읽지 않는다."""
+    box = spec.get("box")
+    name = f"{rid}_o{spec['no']}" + (f"_p{spec['page']}" if spec.get("page") else "") + ("_" + "-".join(map(str, box)) if box else "") + ".jpg"
+    out = os.path.join(OUT_IMG, name)
+    if not os.path.isfile(out):
+        row = by_no.get(str(spec["no"]))
+        full = originals.path_of(row) if row else None
+        if not full:
+            raise SystemExit(f"{rid}: 원본 {spec['no']}번이 목록이나 드라이브에 없다")
+        if spec.get("page"):  # PDF의 1쪽
+            ppm = subprocess.run(["pdftoppm", "-f", str(spec["page"]), "-l", str(spec["page"]), "-scale-to", str(spec.get("max", MAX_PX)), full], capture_output=True, check=True).stdout
+            im = Image.open(io.BytesIO(ppm))
+        else:
+            im = Image.open(full)
+        im = im.crop(box) if box else im
+        im = im.convert("RGB")
+        px = spec.get("max", MAX_PX)
+        im.thumbnail((px, px), Image.LANCZOS)
+        im.save(out, "JPEG", quality=84, optimize=True)
+    wanted.add(name)
+    return f"assets/contents/{name}"
+
+
 def people_photo_names():
     """인물 관계도(viewer/data/people_relations.json)가 사람 사진으로 쓰는 그림의 파일 이름.
 
@@ -331,6 +391,12 @@ def main():
     os.makedirs(OUT_TXT, exist_ok=True)
     out, era_rows, wanted, wanted_txt = [], [], set(), set()
     problems = []
+    shown = json.load(open(os.path.join(ROOT, "contents/item_originals.json"), encoding="utf-8"))
+    by_no = original_rows()
+    gone = (set(shown["items"]) | set(shown["youtube"]) | set(shown["noImage"])) - ids
+    if gone:
+        raise SystemExit(f"item_originals.json 에 적힌 항목이 수집 자료에 없습니다: {sorted(gone)}")
+    no_picture = []
     # 지운 자료의 번호는 비워 두어 뒤의 자료의 번호가 밀리지 않게 한다(contents/removed_items.json)
     removed = json.load(open(os.path.join(ROOT, "contents/removed_items.json"), encoding="utf-8"))["items"]
     back = sorted({x["id"] for x in removed} & ids)
@@ -373,6 +439,16 @@ def main():
             for fn in sorted(os.listdir(EXTRA_IMG)):
                 if re.fullmatch(re.escape(rid) + r"(_\d+)?\.(jpe?g|png|webp)", fn, re.I):
                     images.append(add_image(os.path.join(EXTRA_IMG, fn), os.path.splitext(fn)[0], wanted))
+        if not preset:
+            images += [add_original(rid, s, by_no, wanted) for s in shown["items"].get(rid, [])]
+        # 사진·그림·영상·음원 항목은 창 안에서 실물이 보여야 한다. 보일 것이 없으면 까닭을 적어야 통과한다
+        if it["category"] == "media_visual_audio" and not (images or preset or rid in shown["youtube"] or rid in shown["noImage"]):
+            no_picture.append(f"{no} {rid}")
+        held = os.path.join(ROOT, "contents/original_texts", rid + ".txt")  # 받아 둔 원문에서 뽑은 글(scripts/link_originals.py)
+        if not texts and os.path.isfile(held):
+            shutil.copyfile(held, os.path.join(OUT_TXT, rid + ".txt"))
+            wanted_txt.add(rid + ".txt")
+            texts.append(f"assets/contents/texts/{rid}.txt")
         eras = viewer_eras(it)
         blds = rules.linked(it["target_building_ids"], eras, blinks["add"].get(rid, []), blinks["remove"].get(rid, []))
         era_rows.append([no, rid, it["era_ids"], eras, it["date_or_period"], it["title"]])
@@ -395,6 +471,8 @@ def main():
         }
         if preset:
             rec["presetId"] = preset
+        if rid in shown["youtube"]:
+            rec["youtube"] = shown["youtube"][rid]
         rec.update(ndl_fields(it, ndl_pids))
         # 독자가 읽는 글로 맞추고, 작업 경위를 적은 말이 남았으면 멈춘다(scripts/reader_text.py)
         rec["place"] = PLACE_ID.sub("", rec["place"])
@@ -403,10 +481,13 @@ def main():
                 rec[fk] = reader_text.clean(rec[fk])
         reader_text.apply_fixes("contents", no, rec, READER_FIELDS)
         reader_text.tilde(rec, READER_FIELDS)
+        rec["medium"] = medium_of(rec)
         problems += reader_text.check("이야기·기록", f"{no} {rid}", rec, READER_FIELDS)
         out.append({k: v for k, v in rec.items() if v not in ("", [], None) or k in ("eras", "buildings") or (k == "listEras" and v == [])})
 
     reader_text.finish(problems)
+    if no_picture:
+        raise SystemExit(f"그림이나 영상이 없는 사진·영상 항목 {len(no_picture)}건: {no_picture} — contents/item_originals.json 의 items·youtube 에 적거나, 공개된 그림이 없으면 noImage 에 까닭을 적는다")
 
     keep = wanted | people_photo_names()
     for fn in os.listdir(OUT_IMG):

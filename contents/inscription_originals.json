@@ -1,0 +1,46 @@
+{
+ "note": "표기·인장의 그림을 드라이브 원본에서 다시 자를 때 적는다. no는 자료목록/원본파일_목록.csv의 번호, box는 「글자 부분」으로 잘라 낼 범위(왼쪽·위·오른쪽·아래 화소), large는 「전체 원판」을 눌렀을 때 뜨는 그림의 긴 변 화소(적지 않으면 4000). rotate는 옆으로 누운 원본을 바로 세우는 각도(반시계). catalogId·url·rights는 그 원본의 것. scripts/build_inscriptions_data.py 가 읽는다.",
+ "items": {
+  "DH-VIS-042": {
+   "rotate": 90
+  },
+  "DH-VIS-024": {
+   "no": 12043,
+   "box": [
+    7132,
+    3030,
+    8539,
+    4236
+   ],
+   "large": 6000,
+   "catalogId": "H-TRNS-9156-60",
+   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY59&type=A&upperNodeId=CTGRY60&fileSn=300&fileId=H-TRNS-9156-60",
+   "rights": "공공누리 제2유형 (서울역사박물관)"
+  },
+  "DH-VIS-028": {
+   "no": 12042,
+   "box": [
+    9496,
+    2856,
+    11496,
+    4756
+   ],
+   "large": 6000,
+   "catalogId": "H-TRNS-8460-60",
+   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY59&type=A&upperNodeId=CTGRY60&fileSn=300&fileId=H-TRNS-8460-60",
+   "rights": "공공누리 제2유형 (서울역사박물관)"
+  },
+  "DH-VIS-061": {
+   "no": 12044,
+   "box": [
+    1964,
+    264,
+    2346,
+    529
+   ],
+   "catalogId": "서277",
+   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY1241&type=C&upperNodeId=CTGRY1241&fileSn=2924&fileId=34ae32fd-db3e-43b7-b4f3-7aab0fefa48d",
+   "rights": "공공누리 제1유형 (서울역사박물관)"
+  }
+ }
+}

@@ -13,7 +13,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const mix = (a, b, t) => a + (b - a) * t;
   const step = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  try { sessionStorage.setItem('introOpen', '1'); } catch (_) { /* 저장소를 막아 둔 브라우저 */ }
+  try { sessionStorage.setItem('introOpen', window.navigation?.currentEntry?.key || '1'); } catch (_) { /* 저장소를 막아 둔 브라우저 */ }
 
   // ── 광역(한성 동부) / 근경(대한의원 구내) 2시점 사양
   const VIEWS = {
@@ -197,7 +197,13 @@
       if (sunPair[2] < .04) sunPair = [i, i, 0]; else if (sunPair[2] > .96) sunPair = [i + 1, i + 1, 0];
     }
     const dull0 = goal.amb[1] * .55 + goal.sun[1] * .5;
-    el.classList.toggle('is-dark', dull0 < .2);
+    const dark = dull0 < .2;
+    el.classList.toggle('is-dark', dark);
+    // 글 뒤에 까는 색은 그때의 빛을 받은 모형의 색에서 만든다. 정해 둔 흰색을 깔면 새벽과 저녁에 얼룩처럼 보인다
+    const lit = goal.amb.map((v, k) => 255 * Math.pow(clamp(1 - Math.exp(-2.2 * (v + goal.sun[k] * .7))), 1 / 2.2));
+    const tint = lit.map((v) => Math.round(dark ? v * .45 : mix(v, 244, .2)));
+    el.style.setProperty('--veil', `rgba(${tint}, .8)`);
+    el.style.setProperty('--halo', `rgba(${tint}, .5)`);
     paintStill();
   }
 
@@ -265,6 +271,8 @@
   function updatePins(k, zoom, focus, tiltVec) {
     if (!pinEls.length) return;
     const VP = V.vp, EYE = V.eye;
+    // 좁은 화면에서 이름표가 소개 글 위에 겹치지 않게, 글이 놓인 곳의 이름표는 감춘다
+    const R = el.getBoundingClientRect(), T = subEl.getBoundingClientRect();
     for (const { p, btn } of pinEls) {
       const [x, y, z] = p.pos;
       const w = VP[2][0] * x + VP[2][1] * y + VP[2][2] * z + VP[2][3];
@@ -273,7 +281,9 @@
       const n = .5 - (VP[1][0] * x + VP[1][1] * y + VP[1][2] * z + VP[1][3]) / w * .5 - tiltVec[1] * (far - .35);
       const qx = (u - focus[0] * (1 - k[0] / zoom)) * zoom / k[0];
       const qy = (n - focus[1] * (1 - k[1] / zoom)) * zoom / k[1];
-      const vis = qx > .03 && qx < .97 && qy > .08 && qy < .88;
+      const px = qx * R.width, py = qy * R.height;
+      const onText = px > T.left - R.left - 20 && px < T.right - R.left + 20 && py > T.top - R.top - 12 && py < T.bottom - R.top + 12;
+      const vis = qx > .03 && qx < .97 && qy > .08 && qy < .88 && !onText;
       btn.hidden = !vis;
       if (vis) {
         btn.style.left = `${(qx * 100).toFixed(2)}%`;
@@ -535,7 +545,16 @@ void main(){
     };
     go();
   }
-  function enter(targetBid) {
+  // 「자료 목록 보기」: 3D 지도로 들어가면서 왼쪽 목록을 연다
+  function openListIn3D() {
+    let tries = 0;
+    const go = () => {
+      const btn = document.getElementById('btn-open-list');
+      if (window.__APP__ && btn) { if (btn.getAttribute('aria-expanded') !== 'true') btn.click(); } else if (++tries < 40) setTimeout(go, 250);
+    };
+    go();
+  }
+  function enter(targetBid, withList = false) {
     if (leaveAt) return;
     leaveAt = performance.now();
     el.classList.add('leaving');
@@ -546,9 +565,11 @@ void main(){
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
       root.classList.remove('intro-open'); el.remove();
       if (typeof targetBid === 'string' && targetBid) focusIn3D(targetBid);
+      if (withList) openListIn3D();
     }, calm ? 0 : 950);
   }
   $('.intro-enter').addEventListener('click', () => enter());
+  $('.intro-list').addEventListener('click', () => enter(null, true));
   el.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' || (ev.key === 'Enter' && ev.target === el)) enter(); ev.stopPropagation(); });
   if (!calm && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', (ev) => {
     if (!steady) return;

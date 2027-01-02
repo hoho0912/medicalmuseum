@@ -598,34 +598,61 @@ export function createExplorer(api) {
     }
   }
 
-  // ---------- 시대별로 쓴 지도 ----------
-  const OUTER_KO = {
-    '1903_keijo_10k_polynomial2_outer': '1903 한국경성전도 (1:10,000)',
-    '1907_keijo_10k_affine_outer': '1907 최신경성전도 (1:10,000)',
-    map_1922_topo_outer: '1922 조선총독부 경성도 (1:10,000)',
-    '1927_daehakro_7500_similarity_outer_6400x3520': '1927 지형도 (1:7,500)',
-    none_full_coverage: '없음 (기본 지도가 전체를 덮음)',
+  // ---------- 지도 설정: 땅에 까는 지도 ----------
+  // 고른 시대의 지도를 먼저 보이고, 다른 시대의 지도는 접어 둔다. 정식 이름은 index.html 의 #sel-map-layer 에, 시대와의 짝은 지도 기록(mapMetrics)과 app.js 에 있다.
+  // what: 무엇을 그린 지도인지 · part: 일부만 그린 지도가 덮는 곳 · note: 지도 아래에 보일 글 · from: 소장처와 자료 번호 · also: 함께 쓰는 다른 시대 · when: 깔리는 때
+  const MAP_INFO = {
+    '1906_madeungsan': { name: '1906년 마등산실형도', what: '한성부가 측량한 도면 · 1:1,200', part: '마등산 둘레만', note: '마등산 둘레만 그린 지도여서, 그 바깥은 1903년 한국경성전도로 채웠다.', from: '한국학중앙연구원 장서각 RD04549' },
+    '1908_blueprint': { name: '1908년 대한의원 배치도', what: '병원 건물의 배치를 그린 도면 · 1:300', part: '병원과 창경궁만', note: '병원은 대한의원 배치도, 서쪽 창경궁은 1908년 창경궁 평면도다. 그 바깥은 1907년 최신경성전도로 채웠다.', from: '국가기록원 제19호 대한의원배치도, 한국학중앙연구원 장서각 RD04548' },
+    '1908_changgyeong': { name: '1908년 창경궁 평면도', what: '창경궁과 비원을 측량한 도면 · 1:2,000', part: '창경궁 둘레만', note: '창경궁 둘레만 그린 지도여서, 그 바깥은 1907년 최신경성전도로 채웠다.', from: '한국학중앙연구원 장서각 RD04548', also: [0] },
+    '1913_cadastral': { name: '1913년 지적원도', what: '땅의 경계를 그린 지도 · 1:600', part: '연건·원남·동숭동만', note: '연건동, 원남동, 동숭동만 그린 지도여서, 그 바깥은 1922년 경성도로 채웠다. 병원 터 안에는 길이 그려져 있지 않다.', from: '국가기록원', when: '1910～16년에 깔리는 지도' },
+    '1922_topo': { name: '1922년 경성도', what: '조선총독부 · 1:10,000', from: '위키미디어 공용(조선총독부 육지측량부 제작)', when: '1917～25년에 깔리는 지도' },
+    '1916_site': { name: '1916년 총독부의원 부지평면도', what: '병원 터를 그린 도면 · 1:1,200', part: '병원 터만', note: '병원 터만 그린 지도여서, 그 바깥은 1922년 경성도로 채웠다.', from: '국가기록원 54-3' },
+    '1937_topo': { name: '1937년 경성지형도', what: '조선총독부 · 1:10,000', from: '스탠퍼드대학 도서관 외방도 京城其三·其一' },
+    '1936_parcel': { name: '1936년 대경성정도', what: '지번이 적힌 지도 · 1:6,000', part: '일부 구역만', note: '제5·4·2호만 쓴 지도여서, 그 바깥은 1927년 지형도로 채웠다. 지번이 없는 큰 부지(대학병원, 창경원, 제국대학)의 건물 기호는 제 위치에서 벗어나 있다.', from: '서울역사박물관' },
+    '1951_ams_l952': { name: '1951년 서울북부도', what: '미 육군지도국 · 1:12,500', note: '1947년, 1948년, 1950년에 찍은 항공사진으로 그린 지도다.', from: '프린스턴대학 도서관 AMS L952' },
+    '1946_ams': { name: '1946년 서울도', what: '미 육군지도국 · 1:12,500 · 1951년 지도와 견주는 지도', note: '1918～1937년 일본 육지측량부 지형도와 1945년 항공사진을 합쳐 그린 지도다.', from: '프린스턴대학 도서관 AMS L951' },
+    '1970_ams_l952': { name: '1970년대 서울 시가도', what: '미 육군 측지사령부 · 1:20,000', from: '미국 국립문서기록관리청 L952' },
+    '1968_seoul': { name: '1968년 최신서울특별시가도', what: '지번이 적힌 시가도 · 1:9,000', note: '대학로와 대학천의 폭이 실제보다 넓게 그려져 있다.', from: '서울역사박물관' },
+    '1989_era6_map': { name: '1989～1996년 디지털 지도', what: '이 사이트에서 그린 지도', note: '1990년 지형과 6기(1978～2001)의 건물과 도로로 그린 지도다.' },
+    '1989_ortho': { name: '1989년 항공사진', what: '하늘에서 찍은 사진 · 서울시', note: '연건동 동쪽 주택지와 KT 혜화전화국 일대의 숲은 보안 처리로 가린 것이다.', from: '서울특별시 항공 정사영상' },
+    '1996_ortho': { name: '1996년 항공사진', what: '하늘에서 찍은 사진 · 서울시', from: '서울특별시 항공 정사영상' },
+    present_osm: { name: '2023년 디지털 지도', what: '이 사이트에서 그린 지도', note: '국토지리정보원의 2023년 1:5,000 수치지형도, OSM 도로, 7기 건물로 그린 지도다.' },
+    '2020_ortho': { name: '2020년 항공사진', what: '하늘에서 찍은 사진 · 서울시', from: '서울특별시 항공 정사영상' },
   };
-  function renderMapUsage() {
-    const el = $('map-usage');
+  let shownMap = null; // 마지막으로 그린 지도. 지도가 바뀔 때만 접힌 목록을 편다
+  function renderMapList() {
     const layers = api.mapMetrics()?.layers;
-    if (!el || !layers) return;
-    const name = (key) => document.querySelector(`#sel-map-layer option[value="${key}"]`)?.textContent.replace(/ — .*$/, '') || key;
-    const rows = [];
-    for (let era = 0; era <= 7; era++) {
-      const mine = Object.values(layers).filter((l) => l.assignedEra === era);
-      const order = { primary: 0, sub_primary: 1, secondary: 2 };
-      mine.sort((a, b) => (order[a.eraRole] ?? 9) - (order[b.eraRole] ?? 9));
-      mine.forEach((l, i) => {
-        const role = { primary: l.layerKey === '1913_cadastral' ? '기본 (1910～16)' : '기본', sub_primary: '기본 (1917～25)', secondary: '비교', secondary_ortho: '비교' }[l.eraRole] || '비교';
-        rows.push(`<tr data-map="${esc(l.layerKey)}" class="${l.layerKey === state.mapLayer ? 'on' : ''}">
-          ${i === 0 ? `<th rowspan="${mine.length}">${era}기</th>` : ''}
-          <td><button type="button" class="link-btn">${esc(name(l.layerKey))}</button><span class="map-role">${role}</span></td>
-          <td>${typeof l.canvasCoveragePct === 'number' ? `${Math.round(l.canvasCoveragePct)}%` : '-'}</td>
-          <td>${esc(OUTER_KO[l.outerBackdrop] || l.outerBackdrop || '-')}</td></tr>`);
-      });
+    if (!$('map-era-list') || !layers) return;
+    const era = Number(state.era), now = state.mapLayer, info = (key) => MAP_INFO[key] || { name: key };
+    const focused = document.activeElement?.closest?.('.map-opt')?.dataset.map;
+    const order = { primary: 0, sub_primary: 1, secondary: 2 };
+    const mapsOf = (e) => Object.values(layers).filter((l) => l.assignedEra === e || MAP_INFO[l.layerKey]?.also?.includes(e))
+      .sort((a, b) => (order[a.eraRole] ?? 3) - (order[b.eraRole] ?? 3)).map((l) => l.layerKey);
+    const mine = mapsOf(era);
+    const option = (key, body) => `<button type="button" role="radio" class="map-opt${key === now ? ' on' : ''}" aria-checked="${key === now}" data-map="${esc(key)}"><i aria-hidden="true"></i><span>${body}</span></button>`;
+    $('map-era-head').textContent = `${era}기에 쓰는 지도`;
+    $('map-era-list').innerHTML = mine.map((key) => {
+      const m = info(key), when = m.when || (key === api.defaultMapForEra(era) ? '처음에 깔리는 지도' : '');
+      return option(key, `<b>${esc(m.name)}</b>${when ? `<em>${esc(when)}</em>` : ''}<small>${esc([m.what, m.part].filter(Boolean).join(' · '))}</small>`);
+    }).join('');
+    const seen = new Set(mine), rows = [];
+    for (let e = 0; e <= 7; e++) {
+      const keys = mapsOf(e).filter((key) => layers[key].assignedEra === e && !seen.has(key));
+      keys.forEach((key, i) => { seen.add(key); rows.push(`<span class="map-era-no">${i ? '' : `${e}기`}</span>${option(key, esc(info(key).name))}`); });
     }
-    el.innerHTML = `<table><thead><tr><th>시대</th><th>지도</th><th>덮는 범위</th><th>바깥에 깐 지도</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    $('map-other-head').textContent = `다른 시대의 지도 ${rows.length}장`;
+    $('map-other-list').innerHTML = rows.join('');
+    const away = !mine.includes(now), m = info(now);
+    if (away && shownMap !== now) $('map-other-wrap').open = true;
+    shownMap = now;
+    if (focused) document.querySelector(`#drawer-map .map-opt[data-map="${focused}"]`)?.focus();
+    $('map-mismatch').classList.toggle('hidden', !away);
+    $('map-mismatch-text').textContent = away ? `${era}기의 건물 아래에 ${m.name.split(' ')[0]} ${/항공사진/.test(m.name) ? '항공사진이' : '지도가'} 깔려 있습니다.` : '';
+    $('btn-map-reset').textContent = `${era}기 지도로 되돌리기`;
+    $('map-note').textContent = m.note || '';
+    const full = document.querySelector(`#sel-map-layer option[value="${now}"]`)?.textContent.replace(/ — .*$| \([^)]*비교\)$/, '').replace(/ · 장서각 RD\d+/, '') || m.name;
+    $('map-source').textContent = m.from ? `${full} · 소장처: ${m.from}` : full;
   }
 
   // ---------- 첫 화면의 자료 안내 ----------
@@ -663,7 +690,7 @@ export function createExplorer(api) {
       + medSchoolInteriorBtn;
   }
 
-  // ---------- 지나온 화면: 뒤로 가기와 처음 화면 ----------
+  // ---------- 지나온 화면: 뒤로 가기 ----------
   let trail = [];
   let replaying = false;
   let baseView = null;
@@ -822,24 +849,6 @@ export function createExplorer(api) {
   const back = () => goBack(trail[trail.length - 2] || null);
   // 읽던 보고서로(「보고서로 돌아가기」, 「앞에 읽던 보고서로」)
   const returnToReport = () => { const step = lastReportStep(); if (step) goBack(step); };
-  function home() {
-    trail = [];
-    if (activeReportId) hideReport();
-    api.leavePhoto();
-    // 발굴 구역을 열면서 켜진 구역 표시도 끈다
-    state.showExcavation = false;
-    api.clearSelection();
-    api.setClockVisibility?.(false);
-    showDetail(false);
-    openDrawer(null);
-    if (isListOpen()) closeList();
-    $('inp-bldg-search').value = '';
-    state.searchQuery = '';
-    state.searchScope = 'era';
-    api.flyHome();
-    syncBack();
-    renderSummary();
-  }
 
   // ---------- 목록 ----------
   const eraText = (eras) => (eras.length ? eras.map((e) => `${e}기`).join('·') : '시대 없음');
@@ -852,13 +861,18 @@ export function createExplorer(api) {
     return state.selectedExcavationId === id;
   }
   function row(kind, id, title, meta, extra = '') {
-    return `<button type="button" class="res-item${isSelected(kind, id) ? ' selected' : ''}" data-kind="${kind}" data-id="${esc(id)}">${extra}<span class="res-body"><span class="res-title">${esc(title)}</span><span class="res-meta">${esc(meta)}</span></span></button>`;
+    return `<button type="button" class="res-item${isSelected(kind, id) ? ' selected' : ''}" data-kind="${kind}" data-id="${esc(id)}">${extra}<span class="res-body"><span class="res-title">${esc(title)}</span>${Array.isArray(meta) ? metaParts(meta) : `<span class="res-meta">${esc(meta)}</span>`}</span></button>`;
   }
+  // 이야기·기록 줄의 둘째 줄: 자리가 모자라면 매체나 소장처부터 줄이고, 날짜와 창 안에서 볼 수 있는 것은 남긴다
+  const metaParts = (parts) => `<span class="res-meta res-parts" title="${esc(parts.map((p) => p[1]).filter(Boolean).join(' · '))}">${parts.filter((p) => p[1]).map(([k, v]) => `<span class="${k}">${esc(v)}</span>`).join('')}</span>`;
+  // 그림이 있는 자료는 오른쪽의 작은 그림으로 알 수 있어 글자로는 적지 않는다
+  const seenInside = (c) => [c.youtube ? '영상' : '', c.texts ? '원문 글' : ''].filter(Boolean).join('·');
   const thumb = (url) => `<img class="res-thumb" src="${esc(url)}" alt="" loading="lazy" />`;
   const contentRow = (c) => row('content', c.id, contentTitle(c),
-    `${CATEGORY_KO[c.category]}${c.reality === 'fiction' ? ' · 소설·영화(지어낸 이야기)' : ''}${c.onlineAccess ? ` · ${ONLINE_ACCESS_SHORT[c.onlineAccess]}` : ''} · ${c.date}${c.onlineAccess ? ` · ${c.institution}` : ''}`,
+    [['res-kind', state.leftIndexTab === 'contents' && $('sel-content-cat')?.value === c.category ? '' : CATEGORY_KO[c.category]], ['res-kind', c.reality === 'fiction' ? '소설·영화(지어낸 이야기)' : ''],
+      ['res-date', c.date], ['res-from', c.medium], ['res-has', seenInside(c)]],
     c.images ? thumb(c.images[0]) : (c.onlineAccess === 'metadata_only' ? '<span class="insc-kind-dot is-meta-only">서지 기록</span>' : ''));
-  const reportRow = (r) => `<button type="button" class="res-item res-item-report${activeReportId === r.id ? ' selected' : ''}" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-badge-dot">보고서</span><span class="res-body"><span class="res-title">${esc(r.shortTitle)}</span><span class="rpt-answer">${esc(r.summary)}</span><span class="res-meta">${esc(r.period)} · 자료 ${r.itemCount}건${r.plateCount ? ` · 도판 ${r.plateCount}장` : ''}${r.unverifiedCount ? ` · 모르는 것 ${r.unverifiedCount}가지` : ''}</span></span></button>`;
+  const reportRow = (r) => `<button type="button" class="res-item res-item-report${activeReportId === r.id ? ' selected' : ''}" data-kind="report" data-id="${esc(r.id)}"><span class="rpt-badge-dot">보고서</span><span class="res-body"><span class="res-title">${esc(r.shortTitle)}</span><span class="rpt-answer">${esc(r.summary)}</span><span class="res-meta">${[r.period, `자료 ${r.itemCount}건`, r.plateCount ? `도판 ${r.plateCount}장` : '', r.unverifiedCount ? `모르는 것 ${r.unverifiedCount}가지` : ''].filter(Boolean).map((v) => `<span class="res-keep">${esc(v)}</span>`).join(' · ')}</span></span></button>`;
   const inscriptionRow = (x) => row('inscription', x.id, x.title,
     `${INSC_SCOPE_KO[x.scope] || x.scope} · ${x.theme} · ${x.date}`,
     x.detailImage ? thumb(x.detailImage) : `<span class="insc-kind-dot">${esc(x.docType || '문헌')}</span>`);
@@ -936,6 +950,21 @@ export function createExplorer(api) {
     box.classList.toggle('hidden', !canWiden);
   }
 
+  // 거르는 칸은 접어 두고, 고른 것을 단추에 적는다
+  const FILTERS = { buildings: ['sel-bldg-cat'], contents: ['sel-content-cat', 'sel-content-field', 'sel-content-region'], inscriptions: ['sel-insc-scope', 'sel-insc-kind', 'sel-insc-theme'] };
+  let filtersOpen = false;
+  function renderFilterButton(tab) {
+    const btn = $('btn-list-filter');
+    if (!btn) return;
+    const ids = tab === 'contents' && contentMode === 'reports' ? [] : FILTERS[tab] || [];
+    const chosen = ids.map($).filter((s) => s && s.value !== 'all').map((s) => s.selectedOptions[0].textContent.replace(/ \([\d,]+\)$/, '').trim());
+    btn.classList.toggle('hidden', !ids.length);
+    btn.classList.toggle('active', chosen.length > 0);
+    btn.setAttribute('aria-expanded', String(filtersOpen));
+    $('list-filter-label').textContent = ['거르기', ...chosen].join(' · ');
+    $('panel-left').classList.toggle('filters-open', filtersOpen);
+  }
+
   function render() {
     if (!api.ready() || !isListOpen()) return;
     renderNameNote();
@@ -955,6 +984,7 @@ export function createExplorer(api) {
     const tab = state.leftIndexTab;
     $('list-tools')?.classList.toggle('hidden', tab === 'all');
     $('sel-list-sort')?.classList.toggle('hidden', tab === 'excavation');
+    renderFilterButton(tab);
     if (tab === 'all') {
       const groups = [
         ...(reports.length ? [['reports', '주제 연구 보고서', findReports(), reportRow]] : []),
@@ -1217,6 +1247,17 @@ export function createExplorer(api) {
     return '';
   }
 
+  // 받아 둔 원문 글은 펼친 때에 읽어 온다. 상세 창과 보고서 안의 근거 자료가 함께 쓴다
+  document.addEventListener('toggle', (e) => {
+    const box = e.target.open && e.target.classList?.contains('held-original') && e.target.querySelector('.held-text[data-src]');
+    if (!box) return;
+    const src = box.dataset.src;
+    delete box.dataset.src;
+    fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => { box.textContent = t.trim(); })
+      .catch(() => { box.dataset.src = src; box.textContent = '원문 글을 불러오지 못했습니다. 접었다가 다시 펼치면 다시 불러옵니다.'; });
+  }, true);
+
   // 자료의 원문과 출처: 이야기·기록 상세와 인물 칸의 맨 아래에 같은 모양으로 놓는다
   function sourceHtml(c) {
     const isSnippet = c.excerptMode === 'ndl_snippet';
@@ -1248,9 +1289,9 @@ export function createExplorer(api) {
     const linkLabel = ONLINE_ACCESS_LINK[c.onlineAccess] || NDL_LINK_LABEL[c.ndlAccess] || '원문 열기';
     return `${ndlSnippetNoteHtml(c)}
       ${folded(excerptTitle, excerptBody, '', true)}
+      ${(c.texts || []).map((t, i) => folded(`받아 둔 원문 글${c.texts.length > 1 ? ` ${i + 1}` : ''}`, `<div class="held-text" data-src="${esc(t)}">불러오는 중…</div>`, 'held-original', !(c.images || []).length)).join('')}
       ${folded('그림·사진에 보이는 것', para(c.look))}
       ${folded('출처와 원문 확인', `<dl class="exc-insp-kv">${facts}</dl>`, '', true)}
-      ${(c.texts || []).map((t, i) => `<a class="btn-secondary detail-link" href="${esc(t)}" target="_blank" rel="noopener">저장해 둔 원문 글 열기${c.texts.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}
       ${originalsHtml(c.id)}
       ${linkHtml(c.url, linkLabel)}
       ${ndlGuideHtml(c)}`;
@@ -1371,7 +1412,13 @@ export function createExplorer(api) {
     const from = backToBuilding && !inReport ? api.buildingById(backToBuilding) : null;
     const relReports = (reportsByContent.get(c.id) || []).filter((r) => r.id !== (inReport || lastReportStep()?.id));
     const relInscs = inscriptionsByContent.get(c.id) || [];
-    const imgs = (c.images || []).map((u) => `<button type="button" class="detail-img" data-zoom="${esc(u)}" title="크게 보기"><img src="${esc(u)}" alt="${esc(c.title)}" /></button>`).join('');
+    const img = (u) => `<button type="button" class="detail-img" data-zoom="${esc(u)}" title="크게 보기"><img src="${esc(u)}" alt="${esc(c.title)}" loading="lazy" /></button>`;
+    // 여러 쪽짜리 자료는 앞의 3장만 펼쳐 두어 설명 글이 아래로 밀리지 않게 한다
+    const all = c.images || [];
+    const first = all.length > 4 ? 3 : all.length;
+    const imgs = (c.youtube ? `<iframe class="detail-video" src="https://www.youtube-nocookie.com/embed/${esc(c.youtube)}" title="${esc(c.title)}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>` : '')
+      + all.slice(0, first).map(img).join('')
+      + (all.length > first ? `<details class="more"><summary>그림 ${all.length - first}장 더 보기</summary>${all.slice(first).map(img).join('')}</details>` : '');
     return `${from ? `<button type="button" class="link-btn" data-kind="building" data-id="${esc(from.id)}">← ${esc(shortName(from))}</button>` : ''}
       <div class="insp-title">${esc(c.title)}</div>
       ${c.original ? `<div class="detail-original">${esc(c.original)}</div>` : ''}
@@ -1404,7 +1451,7 @@ export function createExplorer(api) {
       : (x.docType || '원문 텍스트');
     const imagesHtml = x.kind === 'visual'
       ? `${x.detailImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">글자 부분 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.detailImage)}" title="글자 부분 크게 보기"><img src="${esc(x.detailImage)}" alt="${esc(x.title)} 글자 부분" /></button></div>` : ''}
-         ${x.fullImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">전체 원판 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.fullImage)}" title="전체 원판 크게 보기"><img src="${esc(x.fullImage)}" alt="${esc(x.title)} 전체 원판" /></button></div>` : ''}`
+         ${x.fullImage ? `<div class="detail-img-wrap"><div class="detail-img-cap">전체 원판 (누르면 크게 보기)</div><button type="button" class="detail-img" data-zoom="${esc(x.hasLarge ? x.fullImage.replace('/full/', '/large/') : x.fullImage)}" title="전체 원판 크게 보기"><img src="${esc(x.fullImage)}" alt="${esc(x.title)} 전체 원판" /></button></div>` : ''}`
       : '';
     const facts = [
       ['항목 번호', x.id],
@@ -1698,6 +1745,21 @@ export function createExplorer(api) {
     touchAddress();
   }
 
+  // 그림 크게 보기: 작은 그림도 화면에 맞춰 키운다. 그림 파일의 크기대로 두면 글자 부분처럼 작게 잘라 둔 그림은 상세 창에서보다 작게 보인다
+  function fitLightbox() {
+    const box = $('lightbox'), img = $('lightbox-img'), w = img.naturalWidth, h = img.naturalHeight;
+    if (box.classList.contains('hidden') || !w) return;
+    const fit = Math.min((window.innerWidth - 48) / w, (window.innerHeight - 80) / h);
+    img.style.width = `${Math.round(w * (box.classList.contains('zoomed') ? Math.max(1, fit * 2.5) : fit))}px`;
+    img.style.visibility = '';
+  }
+  function openLightbox(url) {
+    const box = $('lightbox'), img = $('lightbox-img');
+    box.classList.remove('zoomed', 'hidden');
+    img.style.visibility = 'hidden'; // 앞서 본 그림이 남아 보이지 않게, 다 받은 뒤에 보인다
+    img.src = url;
+  }
+
   function onPick(e) {
     const moreBtn = e.target.closest('[data-more-list]');
     if (moreBtn) {
@@ -1709,9 +1771,7 @@ export function createExplorer(api) {
     }
     const zoom = e.target.closest('[data-zoom]');
     if (zoom) {
-      $('lightbox-img').src = zoom.dataset.zoom;
-      $('lightbox').classList.remove('zoomed');
-      $('lightbox').classList.remove('hidden');
+      openLightbox(zoom.dataset.zoom);
       return;
     }
     const fieldBtn = e.target.closest('[data-field]');
@@ -1807,6 +1867,7 @@ export function createExplorer(api) {
     $('sel-insc-theme')?.addEventListener('change', render);
     $('sel-list-sort')?.addEventListener('change', (e) => { listSort = e.target.value; render(); });
     $('btn-list-csv')?.addEventListener('click', downloadList);
+    $('btn-list-filter')?.addEventListener('click', () => { filtersOpen = !filtersOpen; renderFilterButton(state.leftIndexTab); });
     $('btn-copy-link')?.addEventListener('click', copyAddress);
     $('btn-rpt-copy-link')?.addEventListener('click', copyAddress);
     $('btn-rpt-print')?.addEventListener('click', () => window.print());
@@ -1867,10 +1928,17 @@ export function createExplorer(api) {
       if (tabBtn) { setReportTab(tabBtn.dataset.rptTab); return; }
       onPick(e);
     });
-    $('btn-home').addEventListener('click', home);
-    $('map-usage').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-map]'); if (tr) api.setMapLayer(tr.dataset.map); });
+    // 좁은 창에서 시대 단추의 「1기」와 연도를 두 줄로 놓을 수 있게 칸을 나눈다(글자는 그대로다)
+    document.querySelectorAll('.era-btn .era-year').forEach((e) => {
+      const [no, span] = e.textContent.split(' · ');
+      if (span) e.innerHTML = `<span class="era-no">${esc(no)}</span><span class="era-dot"> · </span><span class="era-span">${esc(span)}</span>`;
+    });
+    // 「처음 화면」은 어느 페이지에서나 사이트의 첫 페이지로 간다. 보던 것은 브라우저의 뒤로 가기로 돌아온다
+    $('btn-home').addEventListener('click', () => { location.href = './index.html'; });
+    for (const id of ['map-era-list', 'map-other-list']) $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-map]'); if (b) api.setMapLayer(b.dataset.map); });
+    $('btn-map-reset').addEventListener('click', () => api.setMapLayer(api.defaultMapForEra(state.era)));
     $('page-version').addEventListener('click', () => openDrawer('help'));
-    renderMapUsage();
+    renderMapList();
     $('btn-detail-back').addEventListener('click', back);
     // 무엇을 누르든 화면이 바뀌기 전에 보던 곳을 적어 둔다(snap)
     document.addEventListener('click', snap, true);
@@ -1891,10 +1959,17 @@ export function createExplorer(api) {
     document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', () => { openDrawer(null); touchAddress(); }));
     document.querySelector('[data-close-detail]').addEventListener('click', closeDetail);
     $('btn-pcb-info').addEventListener('click', () => openDrawer(state.drawer === 'photo' ? null : 'photo'));
-    // 그림을 누르면 원래 크기와 화면에 맞춘 크기를 오가고, 그림 밖을 누르면 닫는다
+    // 그림을 누르면 화면에 맞춘 크기와 더 큰 크기를 오가고, 그림 밖을 누르면 닫는다
+    $('lightbox-img').addEventListener('load', fitLightbox);
+    window.addEventListener('resize', fitLightbox);
     $('lightbox').addEventListener('click', (e) => {
-      if (e.target === $('lightbox-img')) $('lightbox').classList.toggle('zoomed');
-      else $('lightbox').classList.add('hidden');
+      const box = $('lightbox'), img = $('lightbox-img');
+      if (e.target !== img) { box.classList.add('hidden'); return; }
+      const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      box.classList.toggle('zoomed');
+      fitLightbox();
+      // 누른 곳이 화면 가운데에 오게 한다
+      box.scrollTo(img.offsetLeft + fx * img.offsetWidth - box.clientWidth / 2, img.offsetTop + fy * img.offsetHeight - box.clientHeight / 2);
     });
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -1936,7 +2011,7 @@ export function createExplorer(api) {
 
   return {
     askData,
-    wire, render, renderSummary, renderMapUsage, applyAddress, addressFor, visit, back, home, onTab, openList, closeList, openDrawer, showDetail, openContent, openPerson, openInscription, openReport, closeReport, openPhoto, relatedHtml, zoneRelatedHtml, presetContentHtml,
+    wire, render, renderSummary, renderMapList, applyAddress, addressFor, visit, back, onTab, openList, closeList, openDrawer, showDetail, openContent, openPerson, openInscription, openReport, closeReport, openPhoto, relatedHtml, zoneRelatedHtml, presetContentHtml,
     findContents, findReports, findPeople, findInscriptions, findBuildings, findPhotos, findZones,
   };
 }

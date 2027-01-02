@@ -232,7 +232,8 @@
    "location": "도면 상단 중앙 표제 영역",
    "readingNote": "상단 중앙에 오른쪽에서 왼쪽으로 3행이 적혀 있다. 1행은 행서 '第十九号', 2행은 굵은 예서풍 '大韓醫院配置啚'(이체자 '啚'), 3행은 '縮尺叄百分之壹'이다. 2002년 실측조사보고서에 실린 청사진과 필체와 획이 같다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-005.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-005_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-005_detail.png",
+   "hasLarge": true
   },
   {
    "no": 6,
@@ -265,7 +266,8 @@
    "location": "2002년 보고서 216쪽 청사진 상단 표제 및 우상단 사각 방인 영역",
    "readingNote": "청사진 상단 중앙에 오른쪽에서 왼쪽으로 흰 글씨 '大韓醫院本舘平面圖'(이체자 '舘')와 '縮尺百分之壹'이 적혀 있다. 우상단 '大'자 바로 오른쪽에는 3열로 새긴 큰 사각 전서 도장이 찍혀 있다. 오른쪽 열은 한글 전서 '서울', 왼쪽 열은 한자 '圖書'이고, 가운데 열은 청사진의 남색 바탕과 겹쳐 읽히지 않아 '…'로 적었다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-006.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-006_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-006_detail.png",
+   "hasLarge": true
   },
   {
    "no": 7,
@@ -369,6 +371,7 @@
    "readingNote": "오른쪽에서 왼쪽으로 쓴 해서체 「院醫韓大」(大韓醫院) 네 글자다. 우상단과 좌측 「院」자 옆에 작은 인장이 있고, 좌하단에는 큰 사각 전서 인장이 찍혀 있다. 이 인장은 소장처의 도장으로 보이며 '서울大…醫科…大學(??)'의 일부 획만 읽힌다. 도판 아래에는 「황태자 전하 어필액(御筆額)」이라는 설명이 붙어 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-009.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-009_detail.png",
+   "hasLarge": true,
    "relatedIds": [
     "DH-VIS-030"
    ]
@@ -405,6 +408,7 @@
    "readingNote": "정문 우측 주석주 앞면에 걸린 세로 목재 문패에 「大韓醫院」 4자가 세로로 적혀 있다. 상단의 못과 고리 흔적 아래로 「大」「韓」「醫」「院」이 차례로 있고, 문기둥 사이의 나무 위로 대한의원 본관 시계탑 상부가 보인다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-010.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-010_detail.png",
+   "hasLarge": true,
    "relatedIds": [
     "DH-VIS-078"
    ]
@@ -547,7 +551,8 @@
    "location": "207쪽 좌상단 사진첩 표지 중앙 3행 제호 및 상단 상징 도안",
    "readingNote": "표지 중앙의 틀 안에 전서풍 글씨가 오른쪽에서 왼쪽으로 3행에 걸쳐 적혀 있다. 1행은 「式院開院醫韓大」(大韓醫院開院式), 2행은 「念 紀」(紀念), 3행은 「帖眞寫」(寫眞帖)이다. 상단 중앙에는 교차한 태극기 두 자루 사이에 시계탑 실루엣이 있고, 좌우 모서리에는 대한제국 황실의 이화문(오얏꽃)과 월계수관이 대칭으로 놓여 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-014.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-014_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-014_detail.png",
+   "hasLarge": true
   },
   {
    "no": 15,
@@ -582,6 +587,7 @@
    "readingNote": "대한의원 본관을 동남쪽에서 비스듬히 찍은 사진의 왼쪽 여백에 붉은 붓글씨(주묵)로 「京城大韓醫院」 6자가 세로로 적혀 있다. 바로 왼쪽 맞은편 쪽의 끝 여백에는 대한의원에 통합된 기관의 이름이 든 「大韓赤十字病院秘苑観覧」이 붉은 먹으로 세로로 적혀 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-015.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-015_detail.png",
+   "hasLarge": true,
    "contentId": "kr_media_hangeul_18933_1908_album"
   },
   {
@@ -617,6 +623,7 @@
    "readingNote": "건물 현관 출입구 상방에 걸린 가로 목제 현판에 오른쪽에서 왼쪽으로 '校學醫屬附院醫韓大'(大韓醫院附屬醫學校) 9자가 새겨져 있거나 먹으로 적혀 있다. X자 형태로 교차된 국기 깃대 두 개가 현판 앞을 지나가며, 왼쪽 깃대가 두 번째 '醫' 자 왼쪽을 일부 가리지만, 오른쪽과 아래쪽 '酉'의 획이 뚜렷해 9자를 모두 읽을 수 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-016.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-016_detail.png",
+   "hasLarge": true,
    "contentId": "kr_media_hangeul_18933_1908_album"
   },
   {
@@ -651,6 +658,7 @@
    "readingNote": "붉은 먹으로 오른쪽부터 세로 3행에 걸쳐 '明治四十一年六月 駱山 / 大韓医院運動會 / 大関 矢野'라고 적혀 있다. 1908년 6월의 이 글에는 '醫院' 대신 약자 '医'를 쓴 '大韓医院'이 보인다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-017.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-017_detail.png",
+   "hasLarge": true,
    "contentId": "kr_media_hangeul_18933_1908_album"
   },
   {
@@ -720,7 +728,8 @@
    "location": "도판 사진 하단 중앙 여백 2행 인쇄 캡션",
    "readingNote": "사진 하단 중앙에 명조체로 「院 醫 韓 大」(大韓醫院)가 오른쪽에서 왼쪽으로 적혀 있고, 그 아래에 세리프체 영문 「Tai-han Hospital, Seoul.」이 하이픈을 넣어 적혀 있다. 사진 속 본관 현관 포치에는 현판이 걸려 있지 않다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-019.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-019_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-019_detail.png",
+   "hasLarge": true
   },
   {
    "no": 20,
@@ -832,6 +841,7 @@
    "readingNote": "배치도 상단 중앙에 오른쪽에서 왼쪽으로 명조풍 정자 '大韓醫院配置圖' 7자가 적혀 있다. 같은 구내 배치를 담은 1910년경의 다른 배치도(F-55-6)와 1906년 제19호 원도의 붓글씨 표제와는 서체와 자형이 다르다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-022.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-022_detail.png",
+   "hasLarge": true,
    "relatedIds": [
     "DH-VIS-043"
    ]
@@ -868,7 +878,8 @@
    "location": "배치도 상부 중앙 표제부",
    "readingNote": "오른쪽에서 왼쪽으로 굵은 붓글씨 '大韓醫院配置圖'가 적혀 있고, 그 아래에 이중 수평 밑줄이 있다. '圖'는 이체 자형으로 썼다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-023.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-023_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-023_detail.png",
+   "hasLarge": true
   },
   {
    "no": 24,
@@ -878,15 +889,15 @@
    "priority": "A",
    "themeId": "map_toponymy",
    "theme": "지도 지명·공간 변천",
-   "title": "「경성시가전도」(1910)의 연건동 지명 「大韓醫院」·「醫學校」·「景慕宮」",
-   "inscription": "大韓醫院 / 醫學校 / 景慕宮 / 測候所 / 馬頭山 / 建德坊 / 蓮花坊",
+   "title": "「경성시가전도」(1910)의 연건동 지명 「大韓医院」·「医学校」·「景慕宮」",
+   "inscription": "大韓医院 / 医学校 / 景慕宮 / 永禧 / 測候所 / 馬頭川 / 建德坊 / 蓮花坊",
    "date": "1910",
    "sortYear": 1910,
    "eras": [
     1,
     2
    ],
-   "story": "1910년 오사카 아르모인쇄합자회사가 병합을 기념해 간행한 「경성시가전도」이다. 상업용 시가지도에 '大韓醫院'과 부속 '醫學校'가 나란히 인쇄되어 있다. 같은 블록의 북쪽에는 '景慕宮', 중앙에는 '馬頭山'과 '測候所'가 있다.",
+   "story": "1910년 오사카 아르모인쇄합자회사가 병합을 기념해 간행한 「경성시가전도」이다. 상업용 시가지도에 '大韓医院'과 부속 '医学校'가 나란히 인쇄되어 있다. 같은 블록의 북쪽에는 '景慕宮', 중앙에는 '馬頭川'과 '測候所'가 있다.",
    "buildings": [
     "daehan_main",
     "yonghuijeon_main",
@@ -896,15 +907,16 @@
    "precision": "campus_zone",
    "source": "경성시가전도 (京城市街全圖, 1910)",
    "institution": "서울역사박물관 (서울역사아카이브)",
-   "catalogId": "H-TRNS-67472-785",
-   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY785&type=C&upperNodeId=CTGRY785&fileSn=300&fileId=H-TRNS-67472-785",
-   "rights": "공공누리 제1유형 (서울역사박물관)",
+   "catalogId": "H-TRNS-9156-60",
+   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY59&type=A&upperNodeId=CTGRY60&fileSn=300&fileId=H-TRNS-9156-60",
+   "rights": "공공누리 제2유형 (서울역사박물관)",
    "mediaType": "historical_map",
    "scriptStyle": "한자(인쇄)",
    "location": "지도 중앙 우측 상부, 창경궁(昌慶宮) 동편 연화방·건덕방 경계",
-   "readingNote": "창경궁 동편 건덕방·연화방 경계선 좌우에 세로로 '大韓醫院'(왼쪽)과 '醫學校'(오른쪽)가 인쇄되어 있다. 위쪽에는 '景慕宮', '馬頭山'(끝 글자의 획이 일부 번짐), '測候所'가 함께 있다. '大韓醫院' 네 글자는 획이 작지만, 같은 동판으로 찍은 1911년판 「용산합병 경성시가전도」와 자형이 같다.",
-   "fullImage": "assets/inscriptions/full/DH-VIS-024.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-024_detail.png"
+   "readingNote": "창경궁 동편 건덕방·연화방 경계선 좌우에 세로로 '大韓医院'(왼쪽)과 '医学校'(오른쪽)가 인쇄되어 있다. '醫'와 '學'을 약자 '医'와 '学'으로 적었다. 위쪽에는 '景慕宮', '永禧'(아래 '殿'자는 인쇄되지 않음), '測候所'가 있다. '馬頭' 아래의 글자는 '川'으로 인쇄되어 있는데, '馬頭山'을 잘못 찍은 것으로 보인다.",
+   "fullImage": "assets/inscriptions/full/DH-VIS-024_0b614ec6.jpg",
+   "detailImage": "assets/inscriptions/detail/DH-VIS-024_0b614ec6_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 25,
@@ -939,6 +951,7 @@
    "readingNote": "우상단의 붉은 사각 발신번호 스탬프에는 '大醫院發第' 5자가 세로로 새겨져 있고, 그 아래에 먹으로 쓴 '三七七'과 붉은 '號'가 이어진다. 본문의 '大韓醫院' 가운데 '院'자 위아래에 걸쳐 붉은 정방형 전서체 관인이 찍혀 있다. 관인은 오른쪽 열 '大韓醫', 왼쪽 열 '院之印'의 2열로 되어 있어 '大韓醫院之印' 6자로 읽힌다. 우측 여백에는 도쿄제국대학의 접수인 '坤第 三八〇 號'와 '〔明治〕四十三年八月廿九日', 문서를 돌려 본 사람들의 도장 일부가 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-025.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-025_detail.jpg",
+   "hasLarge": true,
    "contentId": "jp_media_artifact_utokyo_daehan_ume_report"
   },
   {
@@ -974,6 +987,7 @@
    "readingNote": "우측 접힘선(판심) 하단에 주홍색 활자체로 '大韓醫院' 4자가 세로로 인쇄되어 있다. 좌측 끝 행에는 먹으로 '隆熙四年八月二十二日'과 '大韓醫院内科'('内' 약자형, '醫' 정자형)가 세로로 적혀 있다. 본문에는 '今日ノ体温ハ最低三十七度五分最高三十八度八分脉搏百二十乃至百四十性質甚タ悪シ、食塩注入ヲ行フ' 라는 내과의 경과 기록이 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-026.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-026_detail.jpg",
+   "hasLarge": true,
    "contentId": "jp_media_artifact_utokyo_daehan_ume_report"
   },
   {
@@ -1010,7 +1024,8 @@
    "location": "권두 2컷 도판 우측 여백 「元大韓醫院」 (및 좌측 여백 「朝鮮總督府醫院」)",
    "readingNote": "권두 도판 두 컷은 가로로 눕혀 인쇄되어 있다. 우측 여백(상단의 구 본관 사진 아래)에는 「院 醫 韓 大 元」(元大韓醫院) 5자가, 좌측 여백(하단의 증축 전경 사진 아래)에는 「院 醫 府 督 總 鮮 朝」(朝鮮總督府醫院)가 오른쪽에서 왼쪽으로 적혀 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-027.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-027_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-027_detail.png",
+   "hasLarge": true
   },
   {
    "no": 28,
@@ -1020,15 +1035,15 @@
    "priority": "A",
    "themeId": "renaming_annexation",
    "theme": "국권피탈·명칭 개칭 흔적",
-   "title": "「용산합병 경성시가전도」(1911년 3월)에 남은 옛 이름 「大韓醫院」·「醫學校」",
-   "inscription": "大韓醫院 / 醫學校 / 景慕宮 / 永禧(殿?) / 馬頭山 / 測候所",
+   "title": "「용산합병 경성시가전도」(1911년 3월)에 남은 옛 이름 「大韓医院」·「医学校」",
+   "inscription": "大韓医院 / 医学校 / 景慕宮 / 永禧 / 馬頭川 / 測候所",
    "date": "1911-03",
    "sortYear": 1911,
    "eras": [
     1,
     2
    ],
-   "story": "1910년 10월 대한의원이 조선총독부의원으로 개칭되고 5개월 뒤인 1911년 3월, 명치옥 경성지점이 발행한 상업용 시가지도이다. 표제에는 '합병 후 신조사(合併後新調查)'라고 적었지만 지도에는 '大韓醫院'과 '醫學校'가 그대로 인쇄되어 있다.",
+   "story": "1910년 10월 대한의원이 조선총독부의원으로 개칭되고 5개월 뒤인 1911년 3월, 명치옥 경성지점이 발행한 상업용 시가지도이다. 표제에는 '합병 후 신조사(合併後新調查)'라고 적었지만 지도에는 '大韓医院'과 '医学校'가 그대로 인쇄되어 있다.",
    "buildings": [
     "daehan_main",
     "yonghuijeon_main",
@@ -1038,15 +1053,16 @@
    "precision": "campus_zone",
    "source": "용산합병경성시가전도 (合併後新調查 龍山合併 京城市街全圖, 1911.3)",
    "institution": "서울역사박물관 (서울역사아카이브)",
-   "catalogId": "H-TRNS-67474-785",
-   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY785&type=C&upperNodeId=CTGRY785&fileSn=300&fileId=H-TRNS-67474-785",
-   "rights": "공공누리 제1유형 (서울역사박물관)",
+   "catalogId": "H-TRNS-8460-60",
+   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY59&type=A&upperNodeId=CTGRY60&fileSn=300&fileId=H-TRNS-8460-60",
+   "rights": "공공누리 제2유형 (서울역사박물관)",
    "mediaType": "historical_map",
    "scriptStyle": "한자(인쇄)",
    "location": "지도 우측 상단 창경궁 동편 건덕방·연화방 접경부",
-   "readingNote": "창경궁(昌慶宮)·홍화문(弘化門) 동편 건덕방·연화방 경계에 세로로 '大韓醫院'(왼쪽)과 '醫學校'(오른쪽)가 인쇄되어 있다. 위쪽에는 '永禧'(아래 '殿'자는 인쇄되지 않음), '景慕宮', '馬頭山'(끝 글자가 '川'에 가깝게 보임), '測候所'가 있다. 지도 상단의 제목은 '合併後新調查 龍山合併 京城市街全圖 明治四十四年三月發行'이다.",
-   "fullImage": "assets/inscriptions/full/DH-VIS-028.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-028_detail.png"
+   "readingNote": "창경궁(昌慶宮)·홍화문(弘化門) 동편 건덕방·연화방 경계에 세로로 '大韓医院'(왼쪽)과 '医学校'(오른쪽)가 인쇄되어 있다. '醫'와 '學'을 약자 '医'와 '学'으로 적었다. 위쪽에는 '永禧'(아래 '殿'자는 인쇄되지 않음), '景慕宮', '測候所'가 있다. '馬頭' 아래의 글자는 '川'으로 인쇄되어 있는데, '馬頭山'을 잘못 찍은 것으로 보인다. 지도 상단의 제목은 '合併後新調查 龍山合併 京城市街全圖 明治四十四年三月發行'이다.",
+   "fullImage": "assets/inscriptions/full/DH-VIS-028_32a2d9d0.jpg",
+   "detailImage": "assets/inscriptions/detail/DH-VIS-028_32a2d9d0_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 29,
@@ -1297,6 +1313,7 @@
    "readingNote": "청사진 상단 중앙에 오른쪽에서 왼쪽으로 흰 글씨 '第十九号 / 大韓醫院配置啚 / 縮尺叄百分之壹'(이체자 '啚')이 적혀 있다. 국가기록원의 세피아 원도와 획이 같은 도면이며, 우상단 경계에는 소장처의 사각 전서 도장 아래쪽 절반이 걸쳐 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-035.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-035_detail.png",
+   "hasLarge": true,
    "relatedIds": [
     "DH-VIS-005"
    ]
@@ -1331,7 +1348,8 @@
    "location": "암색 원판 대지 상단 중앙 백색 타자 라벨 (및 우하단 사진관 금박 각인)",
    "readingNote": "상단의 어두운 대지 위에 붙인 흰 종이 라벨에 타자체로 「IX. A THE SEOUL HOSPITAL」이라고 적혀 있다. 우하단 대지에는 금박 양각으로 「K. Murakami / SEOUL, KOREA.」가 있고, 그 오른쪽에 잘린 한자 「東(??)」이 보인다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-036.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-036_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-036_detail.png",
+   "hasLarge": true
   },
   {
    "no": 37,
@@ -1402,6 +1420,7 @@
    "readingNote": "도판 하단 중앙에 「THE GENERAL HOSPITAL, SEOUL.」, 우하단에 「To face p. 356.」이 인쇄되어 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-038.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-038_detail.jpg",
+   "hasLarge": true,
    "relatedIds": [
     "DH-VIS-019"
    ]
@@ -1473,7 +1492,8 @@
    "location": "지도 중앙 좌하부, 서울대학교병원 본관 남측 구 대한의원 본관 위치",
    "readingNote": "주황색 문화재 건물 위에 한글 가로쓰기로 '대한의원(의학박물관)', 북쪽의 큰 청색 건물에 '서울대학교병원 본관', 동쪽에 '대한외래'가 적혀 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-040.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-040_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-040_detail.png",
+   "hasLarge": true
   },
   {
    "no": 41,
@@ -1509,6 +1529,7 @@
    "readingNote": "1906년 7월 한성부 기수 김한표가 측량한 원도 위에 세로 붓글씨로 '含春苑', '馬登山', '策應所', '永禧殿', '民有地'가 적혀 있다. 병원 건물이나 '대한의원'이라는 이름은 아직 나오지 않는다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-041.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-041_detail.jpg",
+   "hasLarge": true,
    "contentId": "story_hamchunwon_gyeongmogung"
   },
   {
@@ -1542,7 +1563,8 @@
    "location": "지도 중앙 우측(창경궁 동편 건덕방·연화방 구역)",
    "readingNote": "창경궁('昌慶宮'·'明政殿'·'弘化洞') 동편 건덕방·연화방에 '永禧殿', '景慕宮', '馬頭山'(1906년 실형도의 '馬登山'과 다른 표기), '景慕宮契'가 인쇄되어 있다. 대한의원 건물과 이름은 아직 나오지 않는다. 판권란에는 '明治四十年三月二十日發行 / 明治四十年十一月廿五日訂正再版 / 日韓書房'이라고 적혀 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-042.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-042_detail.jpg"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-042_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 43,
@@ -1674,7 +1696,6 @@
    "date": "1910-09-29",
    "sortYear": 1910,
    "eras": [
-    1,
     2
    ],
    "story": "대한제국의 대한의원을 조선총독 직할의 '조선총독부의원'으로 바꾼 메이지 43년 칙령 제368호의 원본으로, 메이지 천황의 친필 서명이 있다. 대한의원이 '大韓醫院之印' 관인을 찍은 공문을 도쿄제국대학에 보낸 다음 달의 문서이다.",
@@ -1698,6 +1719,7 @@
    "readingNote": "내각 괘지의 오른쪽부터 먹으로 '朕朝鮮總督府醫院官制ヲ裁可シ茲ニ之ヲ公布セシム'이라고 정서했고, '茲ニ'의 글자도 뚜렷하다. 중앙에는 굵은 친필 '睦仁'이 있고, 그 아래에 전서체로 새긴 큰 사각 어새 '天皇御璽'(오른쪽 열 天皇, 왼쪽 열 御璽)가 찍혀 있다. 왼쪽 끝에는 '明治四十三年九月二十九日'이라는 날짜가 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-046.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-046_detail.jpg",
+   "hasLarge": true,
    "contentId": "jp_media_artifact_naj_ggc_hospital_edict_original",
    "relatedIds": [
     "DH-TXT-005"
@@ -1735,7 +1757,8 @@
    "location": "지도 우측 상부 창경궁·홍화문 동편(본도) 및 좌측 여백 영문 색인",
    "readingNote": "창덕궁·창경원('博物館'·'動物園'·'弘化門') 동편에 빗살 모양 병동 윤곽과 함께 '總督府醫院'이 세로로 인쇄되어 있고, 붉은 영문 기호 '(G)'가 붙어 있다. 지도 좌측의 영문 범례에는 이 기호에 맞는 설명 '(G) Government Hospital.'이 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-047.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-047_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-047_detail.png",
+   "hasLarge": true
   },
   {
    "no": 48,
@@ -1769,7 +1792,8 @@
    "location": "전도 중상부 창경원 동편 연건동 구역",
    "readingNote": "빗살 모양 병동 한가운데에 '總督府醫院'이 세로로 인쇄되어 있다. 북쪽 외담장 안에는 오른쪽에서 왼쪽으로 쓴 '永禧殿', 서쪽 길 건너에는 '昌慶苑'·'明政殿'·'博物館'·'動物園'이 있고, 45m·47.7m 표고도 적혀 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-048.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-048_detail.jpg"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-048_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 49,
@@ -1838,6 +1862,7 @@
    "readingNote": "우측 테두리 안에 '朝鮮總督府醫院平面圖'가 세로로 인쇄되어 있다. 상단의 이로하(イ~ヤ) 범례표에는 'イ、本館各室', 'カ、回春園內園', 'ワ、回春園外園', 'ヤ、永禧殿'이 있다. 1924년 제10회 연보의 부록 평면도에도 같은 표기가 이어진다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-050.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-050_detail.png",
+   "hasLarge": true,
    "contentId": "jp_media_map_ggc_hospital_plan_1923"
   },
   {
@@ -1874,6 +1899,7 @@
    "readingNote": "연건동 28번지 병원 동쪽에 '總督府醫院'이 세로로 인쇄되어 있고, 북쪽에는 '永禧殿'과 1926년에 새로 지은 의학부 본관 '醫科大學', 동숭동에는 '京城大學校'와 '法文科大學'이 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-051.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-051_detail.jpg",
+   "hasLarge": true,
    "contentId": "story_keijo_imperial_med_transfer"
   },
   {
@@ -1910,6 +1936,7 @@
    "readingNote": "도판 하단 테두리 아래에 오른쪽에서 왼쪽으로 '(城 京) 院醫屬附學大國帝城京'(京城帝國大學附屬醫院 (京城))이 인쇄되어 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-052.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-052_detail.png",
+   "hasLarge": true,
    "contentId": "jp_media_plate_ndl_yoran_1928_sw_panorama",
    "relatedIds": [
     "DH-TXT-024"
@@ -1947,7 +1974,8 @@
    "location": "『京城帝國大學一覽』 沿革略 9쪽 우측 상·중·하단 3개 행",
    "readingNote": "본문 9쪽 우측 3~5행에 세로쓰기 활자로 '六月一日 官制改正ノ結果朝鮮總督府醫院ハ本學醫學部附屬醫院トシテ移 / 管セラレ本日同院ニ於テ開院式ヲ擧行ス / 京城帝國大學醫學部附屬醫院規程、看護婦養成科規程、産婆養成科'가 인쇄되어 있다. 앞쪽 8쪽 끝에 실린 5월 29일 칙령 제96호 공포에 이어지는 연혁이다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-053.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-053_detail.jpg"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-053_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 54,
@@ -2015,7 +2043,8 @@
    "location": "부분도 중앙부 연건동·동숭동 캠퍼스 일대",
    "readingNote": "1927년판과 같은 판형, 같은 곳에 있던 '總督府醫院'이 '大學病院'으로 바뀌어 있다. 동쪽의 '京城大學校'는 '帝國大學'으로, '醫科大學'은 '醫科'로, '法文科大學'은 '法文科'로 바뀌었다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-055.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-055_detail.jpg"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-055_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 56,
@@ -2052,6 +2081,7 @@
    "readingNote": "1908년에 지은 대한의원 본관 평면 안에 오른쪽에서 왼쪽으로 '附屬醫院本館'이 적혀 있다. 북쪽 언덕에는 '回春園'과 '永禧殿', 서쪽에는 '手術室'·'精神科研究室及病室', 동쪽에는 '研究室'·'動物舎'가 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-056.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-056_detail.png",
+   "hasLarge": true,
    "contentId": "jp_media_map_keijo_univ_site_plan_1934"
   },
   {
@@ -2085,7 +2115,8 @@
    "location": "권두 사진 도판 상단 사진(구 대한의원 본관) 바로 아래 중앙~우측",
    "readingNote": "옛 대한의원 본관 시계탑 사진 바로 아래에 오른쪽에서 왼쪽으로 '院醫屬附部學醫'(醫學部附屬醫院) 7자가 인쇄되어 있다. 오른쪽 설명 글 '醫學部' 위에서 하단 여백에 걸쳐 톱니 모양 테두리를 두른 큰 청색 원형 장서인 '朝鮮總督府圖書館'이 약 160도 돌아간 방향으로 찍혀 있다. 도장 중앙의 둥근 도안은 '圖' 자를 변형한 것이다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-057.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-057_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-057_detail.png",
+   "hasLarge": true
   },
   {
    "no": 58,
@@ -2153,6 +2184,7 @@
    "readingNote": "'20 YŎNGŬN-JŎNG (RENKENCHŌ)', 'University hospital', 화살표로 가리킨 'Isolation hospital', 'Medical College', '(Keijō) University'가 영문으로 인쇄되어 있다. 서쪽에는 'Myongjongjon (Myōsei-den)', '(Shōkei) Park', 'Zoo', 'Museum'이 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-059.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-059_detail.jpg",
+   "hasLarge": true,
    "contentId": "story_liberation_snuh_founding"
   },
   {
@@ -2197,7 +2229,7 @@
    "themeId": "map_toponymy",
    "theme": "지도 지명·공간 변천",
    "title": "「서울특별시지도」(1957)의 「대학병원」·「연근동」·「의과대학」",
-   "inscription": "대학병원 / 연근동 / 의과대학 Medical College / 서울대학교 Seoul National University",
+   "inscription": "대학병원 / 연근동 / 의과대학 Medical College / 서울대학 Seoul National University",
    "date": "1957",
    "sortYear": 1957,
    "eras": [
@@ -2212,15 +2244,16 @@
    "precision": "site_wide",
    "source": "서울특별시(SEOUL SPECIAL CITY)지도 시트 5 (1957, 1901공병기지측지부대, 1:12,500)",
    "institution": "서울역사박물관 (서울역사아카이브)",
-   "catalogId": "H-TRNS-67515-785",
-   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY785&type=C&upperNodeId=CTGRY785&fileSn=300&fileId=H-TRNS-67515-785",
+   "catalogId": "서277",
+   "url": "https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY1241&type=C&upperNodeId=CTGRY1241&fileSn=2924&fileId=34ae32fd-db3e-43b7-b4f3-7aab0fefa48d",
    "rights": "공공누리 제1유형 (서울역사박물관)",
    "mediaType": "historical_map",
    "scriptStyle": "혼용",
    "location": "시트 5(sheetD) 상부 우측 연건동·창경원 구역",
-   "readingNote": "빗살 모양 병원 북쪽에 한글 '대학병원', 동쪽에 '연근동'('연건동'을 잘못 찍은 것), 북쪽에 '의과대학 / Medical College', 동숭동 우하단에 '서울대학교 / Seoul National University'가 있다. 서쪽의 '창경원'·'동물원'·'종묘'와 남쪽의 '원남동'·'연지동'도 한글로 인쇄되어 있다.",
-   "fullImage": "assets/inscriptions/full/DH-VIS-061.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-061_detail.png"
+   "readingNote": "빗살 모양 병원 북쪽에 한글 '대학병원', 동쪽에 '연근동'('연건동'을 잘못 찍은 것), 북쪽에 '의과대학 / Medical College', 동숭동 우하단에 '서울대학 / Seoul National University'가 있다. 서쪽의 '창경원'·'동물원'·'종묘'와 남쪽의 '원남동'·'연지동'도 한글로 인쇄되어 있다.",
+   "fullImage": "assets/inscriptions/full/DH-VIS-061_a907a2b7.jpg",
+   "detailImage": "assets/inscriptions/detail/DH-VIS-061_a907a2b7_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 62,
@@ -2273,7 +2306,6 @@
    "date": "1912 (1931 합철)",
    "sortYear": 1912,
    "eras": [
-    1,
     2
    ],
    "story": "총독부의 공식 홍보 책자에 실린 6컷 도판과 그 제목이다. 대한의원이 조선총독부의원으로, 부속의학교가 부속의학강습소로 개편된 직후에 인쇄되었다. 사진 속의 본관, 병실, 내정, 의학교 건물은 대한의원 때와 같지만 제목에는 모두 '朝鮮總督府醫院'과 '醫學講習所'라는 새 이름을 적었다.",
@@ -2296,6 +2328,7 @@
    "readingNote": "흑백 도판의 왼쪽 여백에 세로로 (1)~(6)의 번호와 각 사진의 제목이 인쇄되어 있고 모두 읽을 수 있다. (4)의 '内庭'에는 약자 '内'를, (5)의 '敎室'에는 정자 '敎'를 썼다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-063.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-063_detail.jpg",
+   "hasLarge": true,
    "contentId": "jp_media_plate_jacar_kyuryo_1912_courtyard"
   },
   {
@@ -2329,7 +2362,8 @@
    "location": "지적원도 제10호 중앙부 연건동 28번지 대필지 내부",
    "readingNote": "큰 필지 중앙에 '建'(세로로 떨어뜨려 쓴 '蓮建洞'의 가운데 글자)이 있고, 좌측에 '二八', '垈', 괄호 속 '國'(국유지), 하단에 '275-1'이 적혀 있다. 우측 변에는 '京城府東部崇四洞外二洞原圖 十七枚之內第十號 十五筆'이 있다. 지적원도여서 기관 이름 대신 지번, 지목, 소유 구분만 적었다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-064.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-064_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-064_detail.png",
+   "hasLarge": true
   },
   {
    "no": 65,
@@ -2363,6 +2397,7 @@
    "readingNote": "60쪽 왼쪽 면의 4월 항목에, 1913년(다이쇼 2년) 4월 관제 개정에 따라 '朝鮮總督府醫院醫療部'가 '朝鮮總督府醫院精神科'로 이름을 바꾸고 독립했다고 적혀 있다. 병실의 소재지는 '京城府南苑洞'이고 부지는 500평, 건평은 160평, 수용정원은 24명이다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-065.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-065_detail.jpg",
+   "hasLarge": true,
    "contentId": "jp_story_kashida_ggc_psychiatry_1913"
   },
   {
@@ -2503,6 +2538,7 @@
    "readingNote": "도판 하단 테두리 아래에 명조체 활자를 오른쪽에서 왼쪽으로 배열한 '(面前舘本) 院醫府督總鮮朝'(朝鮮總督府醫院 (本舘前面))가 인쇄되어 있다. '館'은 이체자 '舘'으로 적었다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-069.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-069_detail.png",
+   "hasLarge": true,
    "contentId": "jp_media_plate_ndl_annual8_1923_sw_ne",
    "relatedIds": [
     "DH-VIS-052"
@@ -2544,6 +2580,7 @@
    "readingNote": "이중 직사각형 테두리 안에 손으로 제도한 해서체(석판 인쇄)로 '朝鮮總督府醫院平面圖' 10자를 세로로 적었다. 도면에는 본관 1·2층의 실 이름 44개와 부지 안 시설 34개의 색인이 함께 실려 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-070.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-070_detail.png",
+   "hasLarge": true,
    "contentId": "jp_media_map_ggc_hospital_plan_1924"
   },
   {
@@ -2657,6 +2694,7 @@
    "readingNote": "상단에 큰 가타카나 'サクラ タクシー'와 '店主 石原將義'가, 하단에 명조체로 세로쓰기한 부분의 오른쪽 첫 줄에 '京城大學病院前' 7자가 인쇄되어 있고, '貸切自動車 / 車數六臺 / 創昭和四年 / 電光化門二二三九' 등도 읽을 수 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-073.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-073_detail.png",
+   "hasLarge": true,
    "contentId": "jp_media_illus_sakura_taxi_hosp_front_ad_1933"
   },
   {
@@ -2690,7 +2728,8 @@
    "location": "도엽 제5호 우측 상단 연건정 구역",
    "readingNote": "빗금 친 병원 본관·병동 좌측에 '大學病院', 우측 길가에 '蓮建町'(1936년 4월 행정명 개편으로 '洞'이 '町'으로 바뀜)이 세로로 인쇄되어 있고, 좌측 전차 정류장에는 '昌慶園'이 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-074.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-074_detail.jpg"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-074_detail.jpg",
+   "hasLarge": true
   },
   {
    "no": 75,
@@ -2725,6 +2764,7 @@
    "readingNote": "표의 왼쪽 끝 열에 영화명 '筋萎縮症', 권수 '一', 길이 '一六〇'(미터), 적요 '京城大學病院伊藤内科ニテ研究治療セラレタル筋萎縮症症状及治 / 療法ナリ'가 인쇄되어 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-075.jpg",
    "detailImage": "assets/inscriptions/detail/DH-VIS-075_detail.jpg",
+   "hasLarge": true,
    "contentId": "jp_media_catalog_ggc_cinema_1936"
   },
   {
@@ -2794,7 +2834,8 @@
    "location": "입체전경도 우측 상단 긴급전화 안내표",
    "readingNote": "전경도 우측 상단의 '緊急電話' 안내표 둘째 줄에 '國立서울大學校醫大附屬病院(交)(72)0151'이 한글과 한자를 섞어 가로로 인쇄되어 있다. 같은 전경도의 연건동 그림에는 붉은 지명표 '蓮建(洞)'과 '서울大學校'가 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-077.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-077_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-077_detail.png",
+   "hasLarge": true
   },
   {
    "no": 78,
@@ -2866,7 +2907,8 @@
    "location": "전도 중상부 종로구 연건동·동숭동 구역",
    "readingNote": "빗살 모양의 구 병동군 좌측에 가로로 '大學病院', 우측에 '蓮建洞', 북쪽에 '医科大學'('医'는 약자)과 '藥大', 남쪽에 '昌慶國民'과 '美大', 동숭동에 '서울文理大'·'大學本部'·'中央工業研究所'가 인쇄되어 있다.",
    "fullImage": "assets/inscriptions/full/DH-VIS-079.jpg",
-   "detailImage": "assets/inscriptions/detail/DH-VIS-079_detail.png"
+   "detailImage": "assets/inscriptions/detail/DH-VIS-079_detail.png",
+   "hasLarge": true
   },
   {
    "no": 80,

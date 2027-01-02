@@ -29,6 +29,10 @@ def era_of_year(year):
     return next((e for e, last in enumerate((1907, 1910, 1925, 1945, 1967, 1977, 2001)) if year <= last), 7)
 
 
+# 근거 자료에는 대한의원 때의 것이 섞여 있어도 보고서가 조선총독부의원에 관한 것이면 2기에만 둔다(기준문서/자료연결_기준.md)
+ERA_FIX = {"report_shokutaku": {2}}
+
+
 def report_record(idx, spec, matched_ids, unverified, body_html, vmap):
     # 시대, 주요 건물, 도판 목록 집계
     eras_set = set()
@@ -58,6 +62,7 @@ def report_record(idx, spec, matched_ids, unverified, body_html, vmap):
     years = [int(y) for y in re.findall(r"(?<!\d)(?:1[4-9]|20)\d\d(?!\d)", spec["period"])]
     if years:
         eras_set = {e for e in eras_set if era_of_year(min(years)) <= e <= era_of_year(max(years))} or eras_set
+    eras_set = ERA_FIX.get(spec["id"], eras_set)
 
     plain_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body_html))).strip()
     # 검색용 압축 텍스트 (중복 토큰 정리, 제목·요약·키워드·핵심 본문 포함)

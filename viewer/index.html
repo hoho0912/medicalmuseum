@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.67판 · v1.0.67)</title>
+  <title>대한의원 연건동 3D 지형복원 · 카메라 사각 검증 워크스테이션 (제1.0.68판 · v1.0.68)</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=1.0.67" />
+  <link rel="stylesheet" href="./style.css?v=1.0.68" />
   <style>
     .era-sub-bar {
       position: fixed;
@@ -44,11 +44,15 @@
     }
   </style>
   <!-- 첫 페이지(intro/): 시대나 자료를 가리키는 주소(#…)로 들어오거나 자동 도구가 열면 띄우지 않는다. ?intro=1 은 늘 띄우고 ?intro=0 은 띄우지 않는다 -->
-  <link rel="stylesheet" href="./intro/intro.css?v=1.0.67" />
+  <link rel="stylesheet" href="./intro/intro.css?v=1.0.68" />
   <script>
     (function () {
       var f = new URLSearchParams(location.search).get('intro'), again = false;
-      try { again = sessionStorage.getItem('introOpen') === '1'; } catch (e) {}
+      // 첫 페이지를 보던 그 방문 기록으로 돌아왔거나 새로 고친 때만 다시 띄운다. 지도를 보던 기록이나 다른 페이지의 지도 링크로 들어오면 띄우지 않는다
+      try {
+        var kept = sessionStorage.getItem('introOpen'), here = window.navigation && navigation.currentEntry && navigation.currentEntry.key, nav = performance.getEntriesByType('navigation')[0];
+        again = !!kept && (here ? kept === here : !!nav && nav.type === 'reload');
+      } catch (e) {}
       if (f === '1' || (f !== '0' && !navigator.webdriver && (again || location.hash.length < 2))) document.documentElement.classList.add('intro-open');
     })();
   </script>
@@ -103,6 +107,10 @@
     <div class="intro-head">
       <h2>대한의원</h2>
       <p class="intro-sub">1908년에 본관을 준공한 대한의원을 멀리서 내려다본 건축모형이다. 땅과 길은 1903년 지도 「韓國京城全圖」를 따랐고, 집은 1912～13년 지적원도를 참고해 추정했다. 지금 시각과 연건동 날씨에 따라 빛이 바뀐다.</p>
+      <div class="intro-actions">
+        <button type="button" class="intro-enter">3D 지도로 들어가기</button>
+        <button type="button" class="intro-list">자료 목록 보기</button>
+      </div>
       <div class="intro-view-bar" role="group" aria-label="모형 시점 선택">
         <button type="button" class="intro-view-btn" data-view="wide" aria-pressed="true">광역 · 한성 동부</button>
         <button type="button" class="intro-view-btn" data-view="closeup" aria-pressed="false">근경 · 대한의원</button>
@@ -119,11 +127,10 @@
         <button type="button" class="intro-wx-btn" data-w="fog" aria-pressed="false">안개</button>
       </div>
       <div class="intro-row"><button type="button" class="intro-live" hidden>지금 시각으로</button><span class="intro-credit" hidden>날씨 자료 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></div>
-      <button type="button" class="intro-enter">3D 지도로 들어가기</button>
       <p class="intro-version"></p>
     </div>
   </section>
-  <script src="./intro/intro.js?v=1.0.67"></script>
+  <script src="./intro/intro.js?v=1.0.68"></script>
   <!-- 3D Canvas & Photo Calibration Overlay Stack -->
   <div id="stage">
     <div id="webgl-container"></div>
@@ -148,7 +155,7 @@
 
   <!-- Top Header & Era Timeline Bar -->
   <header class="topbar">
-    <button type="button" class="brand" id="btn-home" title="열어 둔 것을 모두 닫고 처음 화면으로 돌아갑니다">
+    <button type="button" class="brand" id="btn-home" title="사이트의 첫 페이지로 갑니다">
       <h1>대한의원 일대 3D 지도</h1>
       <span class="brand-home">처음 화면</span>
     </button>
@@ -346,19 +353,20 @@
       </div>
       <div id="name-note" class="name-note hidden" aria-live="polite"></div>
       <div class="list-tools hidden" id="list-tools">
+        <button type="button" class="chip-btn" id="btn-list-filter" aria-expanded="false" title="목록을 종류나 분야로 거르는 칸을 펴고 접습니다"><span id="list-filter-label">거르기</span></button>
         <select id="sel-list-sort" aria-label="목록 차례">
           <option value="default">기본 차례</option>
           <option value="old">오래된 것부터</option>
           <option value="new">최근 것부터</option>
           <option value="name">이름 차례</option>
         </select>
-        <button type="button" class="chip-btn" id="btn-list-csv" title="지금 목록에 나온 것을 모두 표 파일(CSV)로 받습니다. 엑셀에서 열립니다">목록 받기 (CSV)</button>
+        <button type="button" class="chip-btn" id="btn-list-csv" title="지금 목록에 나온 것을 모두 표 파일(CSV)로 받습니다. 엑셀에서 열립니다">CSV 받기</button>
       </div>
       <div id="pane-idx-all" class="idx-pane">
         <div id="all-list" class="scroll-list"></div>
       </div>
       <div id="pane-idx-buildings" class="idx-pane hidden">
-        <div class="search-row">
+        <div class="search-row list-filters">
           <select id="sel-bldg-cat" aria-label="건물 종류">
             <option value="all">모든 건물</option>
             <option value="heritage">근대 문화유산</option>
@@ -375,12 +383,12 @@
           <button type="button" class="pcb-btn" id="btn-content-mode-reports">주제 보고서</button>
           <button type="button" class="pcb-btn active" id="btn-content-mode-items">개별 자료</button>
         </div>
-        <div class="search-row" id="content-field-row">
+        <div class="search-row list-filters" id="content-field-row">
           <select id="sel-content-field" aria-label="이야기·기록 분야">
             <option value="all">모든 분야</option>
           </select>
         </div>
-        <div class="search-row" id="content-item-filters">
+        <div class="search-row list-filters" id="content-item-filters">
           <select id="sel-content-cat" aria-label="이야기·기록 종류">
             <option value="all">모든 종류</option>
             <option value="real_figure">인물</option>
@@ -399,7 +407,7 @@
         <div id="content-list" class="scroll-list"></div>
       </div>
       <div id="pane-idx-inscriptions" class="idx-pane hidden">
-        <div class="search-row">
+        <div class="search-row list-filters">
           <select id="sel-insc-scope" aria-label="표기 층위">
             <option value="all">직접 표기·전환 비교</option>
             <option value="direct_daehan">대한의원 직접 표기</option>
@@ -411,7 +419,7 @@
             <option value="text">원문 텍스트</option>
           </select>
         </div>
-        <div class="search-row">
+        <div class="search-row list-filters">
           <select id="sel-insc-theme" aria-label="표기·인장 테마">
             <option value="all">모든 테마</option>
           </select>
@@ -471,8 +479,25 @@
         <h2>지도 설정</h2>
         <button type="button" class="panel-close" data-close-drawer aria-label="지도 설정 닫기">✕</button>
       </div>
-      <div class="field">
-        <label for="sel-map-layer">바탕 지도</label>
+      <div id="map-mismatch" class="map-mismatch hidden" role="status"><span id="map-mismatch-text"></span><button type="button" id="btn-map-reset"></button></div>
+      <div class="sub-head" id="map-era-head"></div>
+      <div id="map-era-list" class="map-list" role="radiogroup" aria-labelledby="map-era-head"></div>
+      <details class="more" id="map-other-wrap">
+        <summary id="map-other-head">다른 시대의 지도</summary>
+        <div id="map-other-list" class="map-list is-other" role="radiogroup" aria-labelledby="map-other-head"></div>
+      </details>
+      <div class="map-note">
+        <p id="map-note"></p>
+        <details class="more">
+          <summary>소장처, 자료 번호, 정확도</summary>
+          <div id="map-source" class="pnp-range-note"></div>
+          <div id="map-era-hint" class="map-era-hint hidden"></div>
+          <div id="map-calib-meta" class="pnp-range-note"></div>
+          <div id="map-road-meta" class="pnp-range-note"></div>
+        </details>
+      </div>
+      <!-- 지도의 정식 이름과 지금 깔린 지도의 값. 화면의 목록은 js/explore.js 의 renderMapList 가 그린다 -->
+      <div hidden>
         <select id="sel-map-layer">
           <optgroup label="기본 지도">
             <option value="1906_madeungsan">1906 마등산실형도 · 장서각 RD04549 — 0기</option>
@@ -526,12 +551,6 @@
         <div id="madeungsan-legend-grid" class="madeungsan-legend-grid"></div>
       </div>
 
-      <details class="more" id="map-usage-wrap">
-        <summary>시대별로 쓴 지도</summary>
-        <div id="map-usage" class="map-usage"></div>
-        <p class="pnp-range-note">0기와 1기, 2기(1910～16)의 기본 지도는 일부 구역만 그린 지도여서, 지도가 덮지 않는 바깥에는 그 시기와 가까운 지형도를 깔았다.</p>
-        <p class="pnp-range-note">줄을 누르면 그 지도로 바뀝니다.</p>
-      </details>
       <details class="more">
         <summary>이름표 색 안내</summary>
       <div id="label-color-legend" class="label-legend" aria-label="건물·도로 이름표 색 기준">
@@ -592,12 +611,6 @@
         </div>
         <label class="chk"><input type="checkbox" id="chk-wireframe" /><span>건물 모서리 선 강조</span></label>
         <label class="chk"><input type="checkbox" id="chk-frustums-all-eras" /><span>모든 시대의 촬영 위치 함께 보기</span></label>
-      </details>
-      <details class="more">
-        <summary>이 지도의 정확도와 출처</summary>
-        <div id="map-era-hint" class="map-era-hint hidden"></div>
-        <div id="map-calib-meta" class="pnp-range-note"></div>
-        <div id="map-road-meta" class="pnp-range-note"></div>
         <div class="pnp-range-note">땅 높이 격자: DEM 5m · 1600×880m</div>
         <div id="non-dem-visual-note" class="pnp-range-note">참고: 6·7기 새 본관 남쪽 상부 데크·현대 포장·사면 수목·성곽·원경 산 능선은 격자 DEM(5m)에 없는 시각 참고 요소다.</div>
       </details>
@@ -688,7 +701,7 @@
         <h2>안내</h2>
         <button type="button" class="panel-close" data-close-drawer aria-label="안내 닫기">✕</button>
       </div>
-      <p class="help-text" id="brand-sub-summary">8개 시대 건물 5,744동을 실제 땅 높이 위에 세우고, 옛 사진 72장을 찍힌 자리에서 겹쳐 봅니다</p>
+      <p class="help-text" id="brand-sub-summary">8개 시대 건물 6,133동을 실제 땅 높이 위에 세우고, 옛 사진 72장을 찍힌 자리에서 겹쳐 봅니다</p>
       <p class="help-text" id="help-contents-summary"></p>
       <div class="sub-head">움직이는 법</div>
       <ul class="help-list">
@@ -703,11 +716,12 @@
       <ul class="help-list">
         <li>/ : 검색 칸으로 가기 · Esc : 열어 둔 창 닫기</li>
         <li>목록의 「차례」: 오래된 것부터·최근 것부터·이름 차례로 다시 놓기</li>
-        <li>목록의 「목록 받기 (CSV)」: 지금 목록을 표 파일로 받기(엑셀에서 열림, 줄마다 이 사이트의 주소가 들어 있음)</li>
+        <li>목록의 「거르기」: 종류·분야·나온 곳으로 거르는 칸을 펴고 접기</li>
+        <li>목록의 「CSV 받기」: 지금 목록을 표 파일로 받기(엑셀에서 열림, 줄마다 이 사이트의 주소가 들어 있음)</li>
         <li>「주소 복사」: 지금 보는 보고서·자료·건물·옛 사진을 바로 여는 주소. 받은 사람이 열면 같은 화면이 나옵니다</li>
-        <li>크게 띄운 그림을 누르면 원래 크기로 바뀌고, 그림 밖을 누르면 닫힙니다</li>
+        <li>크게 띄운 그림을 누르면 더 커지고, 다시 누르면 돌아오며, 그림 밖을 누르면 닫힙니다</li>
       </ul>
-      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.67판</div>
+      <div class="brand-badge" id="brand-edition-badge">사적 서울 대한의원 · 1906년~현재 · 제1.0.68판</div>
     </section>
   </aside>
 
@@ -821,10 +835,10 @@
       </div>
     </div>
   </div>
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="그림 크게 보기"><img id="lightbox-img" alt="" /><div class="lightbox-hint" id="lightbox-hint">그림을 누르면 원래 크기 · 그림 밖을 누르거나 Esc 로 닫기</div></div>
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="그림 크게 보기"><img id="lightbox-img" alt="" /><div class="lightbox-hint" id="lightbox-hint">그림을 누르면 더 크게 · 그림 밖을 누르거나 Esc 로 닫기</div></div>
 
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=1.0.67"></script>
+  <script type="module" src="./js/app.js?v=1.0.68"></script>
 </body>
 </html>
